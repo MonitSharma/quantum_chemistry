@@ -11,16 +11,20 @@ iteration to discover; read before submitting.
   account has: **Helios-1E** (emulator), **Helios-1** (hardware), **Helios-1SC**
   (syntax checker), plus `H2-1E/H2-2E/H2-1/H2-2`, `H1-1`, Aer sims, etc.
 
-## 2. Helios needs QIR/HUGR, NOT pytket circuits
+## 2. Helios needs HUGR/Guppy, NOT pytket circuits — SOLVED with Guppy ✅
 - Submitting a pytket `CircuitRef` to `QuantinuumConfig(device_name="Helios-1E")`
   → **"Pytket circuits are not supported for this BackendConfig."** Helios runs the
-  new **HUGR/Guppy** stack. (This is the "Guppy or QIR?" question — answer: yes.)
-- Convert with `pytket.qir.pytket_to_qir(...)` and upload via `qnexus.qir.upload`.
-- **Remaining gap:** pytket-qir emits `__quantum__qis__read_result__body`, which the
-  Helios checker rejects (`Unsupported QIR QIS function`, code 422) — under every
-  profile (BASE/AZUREBASE/ADAPTIVE). The robust Helios path is to **write the ansatz
-  in Guppy** (native HUGR, correct measurement recording), or wait for a pytket-qir
-  fix. Also: Helios QIR rejects `phasedx` — use `rx/ry/rz` + `rzz`.
+  new **HUGR/Guppy** stack. (The "Guppy or QIR?" question — answer: Guppy/HUGR.)
+- **pytket-qir does NOT work:** it emits `__quantum__qis__read_result__body`, which
+  the Helios checker rejects (code 422) under every profile (BASE/AZUREBASE/ADAPTIVE);
+  it also rejects `phasedx`.
+- **WORKING PATH — write the ansatz in Guppy, compile to HUGR, upload via
+  `qnexus.hugr.upload`:** see `chemistry/sqd/guppy_ansatz.py`. Gotchas: Guppy rotation
+  arg order is `ry(qubit, angle(x))`; `angle(...)`/`pi` only inside a `@guppy`
+  function; Guppy parses function *source* so it must live in a real file (generate
+  + import, not `python -c`). This **passed Helios-1SC and ran on Helios-1E** (98%
+  valid configs). Local Selene emulator is broken on this Mac (socket ConnectionRefused)
+  — validate on the free **Helios-1SC** syntax checker instead.
 
 ## 3. H1/H2 accept pytket (server-side QIR conversion) — use for dev now
 - `H2-1E` etc. accept a pytket `CircuitRef`; they convert server-side. **Supported

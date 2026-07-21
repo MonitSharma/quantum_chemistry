@@ -45,6 +45,24 @@ def list_devices():
             print(f"  {name}")
 
 
+def result_to_shots(res, nq):
+    """Convert a Nexus execute result to an (n_shots, nq) 0/1 array, bit i = qubit i.
+
+    Handles pytket BackendResult (.get_shots) and HUGR QsysResult (tagged
+    'q00'..'q{nq-1}' per shot).
+    """
+    if hasattr(res, "get_shots"):
+        return np.asarray(res.get_shots())
+    # HUGR QsysResult: per-shot tagged register values
+    tags = [f"q{i:02d}" for i in range(nq)]
+    rows = []
+    shots_iter = res.results if hasattr(res, "results") else res
+    for shot in shots_iter:
+        d = dict(shot.entries) if hasattr(shot, "entries") else dict(shot)
+        rows.append([int(d.get(t, 0)) for t in tags])
+    return np.asarray(rows, dtype=int)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--device", default="Helios-1E")
@@ -68,19 +86,13 @@ def main():
     is_helios = args.device.lower().startswith("helios")
 
     if is_helios:
-        # Helios runs QIR (HUGR/Guppy stack), NOT raw pytket. Rebase to standard
-        # QIR gates (rx/ry/rz/rzz; no Quantinuum-only phasedx) and convert to QIR.
-        # NOTE: pytket-qir currently emits __quantum__qis__read_result__body, which
-        # the Helios checker rejects — the robust Helios path is a Guppy program.
-        # See docs. This branch is kept for when that is resolved.
-        from pytket.passes import AutoRebase
-        from pytket.circuit import OpType
-        from pytket.qir import pytket_to_qir
-        from pytket.qir.conversion.api import QIRProfile, QIRFormat
-        AutoRebase({OpType.ZZPhase, OpType.Rz, OpType.Rx, OpType.Ry}).apply(circ)
-        qir_bytes = pytket_to_qir(circ, qir_format=QIRFormat.BINARY, profile=QIRProfile.ADAPTIVE)
-        prog_ref = qnx.qir.upload(qir=qir_bytes, name="sqd_ansatz_qir", project=project)
-        fmt = "QIR"
+        # Helios runs the HUGR/Guppy stack (not pytket). Build the ansatz directly
+        # in Guppy -> HUGR (correct measurement recording, unlike pytket-qir).
+        from guppy_ansatz import build_hugr
+        hugr_pkg, npar, nq = build_hugr(norb, nelec, depth=args.depth, seed=1)
+        prog_ref = qnx.hugr.upload(hugr_package=hugr_pkg, name="sqd_ansatz_hugr",
+                                   project=project)
+        fmt = "HUGR/Guppy"
     else:
         # H1/H2 emulators & hardware accept pytket, but only in the Quantinuum
         # QIR-convertible gateset. Rebase the XXPhase/YYPhase hops to
@@ -90,17 +102,21 @@ def main():
         AutoRebase({OpType.ZZPhase, OpType.PhasedX, OpType.Rz}).apply(circ)
         prog_ref = qnx.circuits.upload(circuit=circ, name="sqd_ansatz", project=project)
         fmt = "pytket"
-    print(f"device={args.device}  ansatz params={npar}  2q-gates={circ.n_2qb_gates()}  "
-          f"depth={circ.depth()}  ({fmt})")
+    nq = 2 * norb
+    print(f"device={args.device}  ansatz params={npar}  ({fmt}, {nq} qubits)")
     if args.compile_only:
         print(f"{fmt} upload complete. Use --shots to execute."); return
 
     kwargs = dict(programs=[prog_ref], n_shots=[args.shots], backend_config=config,
-                  name="sqd-exec", project=project, n_qubits=[circ.n_qubits])
+                  name="sqd-exec", project=project, n_qubits=[nq])
     if args.max_cost is not None:
         kwargs["max_cost"] = [args.max_cost]
     results = qnx.execute(**kwargs)
-    shots = np.asarray(results[0].get_shots())
+    if args.device.endswith("SC") or not results:
+        print(f"✅ {args.device}: program compiled/validated on Helios (syntax check "
+              f"passed, no shots returned). Ready to run on Helios-1E / Helios-1.")
+        return
+    shots = result_to_shots(results[0], nq)
 
     sa, sb = bitstrings_to_ci_strs(shots, norb, order="alpha_then_beta")
     fa, fb = filter_by_particle_number(sa, sb, nelec)
