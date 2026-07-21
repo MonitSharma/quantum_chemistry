@@ -1,0 +1,57 @@
+# Quantinuum Nexus / Helios — platform notes (hard-won)
+
+Findings from wiring up the SQD pipeline. These are non-obvious and cost real
+iteration to discover; read before submitting.
+
+## 1. Two different access paths — use qnexus, not the legacy backend
+- `QuantinuumBackend.available_devices()` (pytket-quantinuum, legacy Quantinuum
+  Systems API) only lists **H1-1, H2-1, H2-2** — it does **not** see Helios or the
+  emulators. That's why Helios "didn't show up".
+- **Helios is Nexus-native.** List devices with `qnexus.devices.get_all()`. Your
+  account has: **Helios-1E** (emulator), **Helios-1** (hardware), **Helios-1SC**
+  (syntax checker), plus `H2-1E/H2-2E/H2-1/H2-2`, `H1-1`, Aer sims, etc.
+
+## 2. Helios needs QIR/HUGR, NOT pytket circuits
+- Submitting a pytket `CircuitRef` to `QuantinuumConfig(device_name="Helios-1E")`
+  → **"Pytket circuits are not supported for this BackendConfig."** Helios runs the
+  new **HUGR/Guppy** stack. (This is the "Guppy or QIR?" question — answer: yes.)
+- Convert with `pytket.qir.pytket_to_qir(...)` and upload via `qnexus.qir.upload`.
+- **Remaining gap:** pytket-qir emits `__quantum__qis__read_result__body`, which the
+  Helios checker rejects (`Unsupported QIR QIS function`, code 422) — under every
+  profile (BASE/AZUREBASE/ADAPTIVE). The robust Helios path is to **write the ansatz
+  in Guppy** (native HUGR, correct measurement recording), or wait for a pytket-qir
+  fix. Also: Helios QIR rejects `phasedx` — use `rx/ry/rz` + `rzz`.
+
+## 3. H1/H2 accept pytket (server-side QIR conversion) — use for dev now
+- `H2-1E` etc. accept a pytket `CircuitRef`; they convert server-side. **Supported
+  gate set** (from the compiler error) — rebase to this before upload:
+  `Measure, Reset, PhasedX, Barrier, ZZMax, ZZPhase, Z, X, Y, S/Sdg, T/Tdg, H,
+   Rx, Ry, Rz, TK2, CX, CZ, Conditional, ...`
+  → i.e. `AutoRebase({ZZPhase, PhasedX, Rz})`. **Do not** leave `XXPhase/YYPhase` in
+  the circuit (unsupported).
+
+## 4. Every Helios/H2 job requires, per item:
+- `n_shots=[...]`, `n_qubits=[circ.n_qubits]`, and a **`max_cost=[...]`** guard
+  (HQC). Without `max_cost` → 400 "Please specify a maximum cost". Jobs whose cost
+  exceeds the cap are rejected **before** running (no spend) → code 1002.
+- **Compile errors (400/422) do not spend credits.** Only a job that passes the
+  cost guard and runs consumes HQC.
+
+## 5. Cost reality (credits are bottlenecked — spend deliberately)
+- A 12-qubit, ~40-2q-gate, 200-shot H2-1E job costs **>30 HQC** (guard tripped at 30).
+  Rough H-series model: `HQC ≈ 5 + (N_1q + 10·N_2q + 5·N_meas)·N_shots/5000`.
+- **Recommendation:** validate ansatz quality on the **local AerBackend** (free) and
+  spend emulator/hardware credits only once the ansatz is good (CCSD-seeded LUCJ),
+  so credits buy a meaningful number, not a plateau.
+
+## Working commands
+```bash
+python chemistry/sqd/run_helios.py --list                          # devices (qnexus)
+python chemistry/sqd/run_helios.py --device H2-1E --shots 200 --max-cost 60   # dev emulator (pytket)
+python chemistry/sqd/run_helios.py --device Helios-1E --shots 200 --max-cost 60  # needs Guppy path (see #2)
+```
+Local, free, already validated:
+```bash
+python chemistry/sqd/demo_local.py        # SQD core -> FCI
+python chemistry/sqd/run_local_sim.py     # full loop on AerBackend
+```
