@@ -1,0 +1,193 @@
+{
+  "system": {
+    "norb": 8,
+    "nelec": [
+      4,
+      4
+    ],
+    "e_fci": -326.5829228112775,
+    "e_hf": -326.5474154727441
+  },
+  "rows": [
+    {
+      "variant": "S",
+      "n2q": 648,
+      "noise": 0.0,
+      "shots": 500,
+      "method": "postselect",
+      "valid": 100.0,
+      "E_SQD": -326.56975352813106,
+      "err_mHa": 13.169283146453381
+    },
+    {
+      "variant": "S",
+      "n2q": 648,
+      "noise": 0.0,
+      "shots": 2000,
+      "method": "postselect",
+      "valid": 100.0,
+      "E_SQD": -326.56976210238594,
+      "err_mHa": 13.160708891575723
+    },
+    {
+      "variant": "S",
+      "n2q": 648,
+      "noise": 0.03,
+      "shots": 500,
+      "method": "postselect",
+      "valid": 61.6,
+      "E_SQD": -326.5704125466087,
+      "err_mHa": 12.510264668833315
+    },
+    {
+      "variant": "S",
+      "n2q": 648,
+      "noise": 0.03,
+      "shots": 500,
+      "method": "s-core",
+      "valid": 61.6,
+      "E_SQD": -326.5806052939868,
+      "err_mHa": 2.3175172906917396
+    },
+    {
+      "variant": "S",
+      "n2q": 648,
+      "noise": 0.03,
+      "shots": 2000,
+      "method": "postselect",
+      "valid": 63.1,
+      "E_SQD": -326.5711822266875,
+      "err_mHa": 11.740584590029357
+    },
+    {
+      "variant": "S",
+      "n2q": 648,
+      "noise": 0.03,
+      "shots": 2000,
+      "method": "s-core",
+      "valid": 63.1,
+      "E_SQD": -326.5815784325087,
+      "err_mHa": 1.3443787688061093
+    },
+    {
+      "variant": "D1",
+      "n2q": 688,
+      "noise": 0.0,
+      "shots": 500,
+      "method": "postselect",
+      "valid": 100.0,
+      "E_SQD": -326.5701384816725,
+      "err_mHa": 12.784329605040057
+    },
+    {
+      "variant": "D1",
+      "n2q": 688,
+      "noise": 0.0,
+      "shots": 2000,
+      "method": "postselect",
+      "valid": 100.0,
+      "E_SQD": -326.58106247036875,
+      "err_mHa": 1.8603409087631917
+    },
+    {
+      "variant": "D1",
+      "n2q": 688,
+      "noise": 0.03,
+      "shots": 500,
+      "method": "postselect",
+      "valid": 61.6,
+      "E_SQD": -326.57078651673646,
+      "err_mHa": 12.13629454105103
+    },
+    {
+      "variant": "D1",
+      "n2q": 688,
+      "noise": 0.03,
+      "shots": 500,
+      "method": "s-core",
+      "valid": 61.6,
+      "E_SQD": -326.5814763947387,
+      "err_mHa": 1.4464165388403671
+    },
+    {
+      "variant": "D1",
+      "n2q": 688,
+      "noise": 0.03,
+      "shots": 2000,
+      "method": "postselect",
+      "valid": 63.1,
+      "E_SQD": -326.5815751223116,
+      "err_mHa": 1.3476889658932123
+    },
+    {
+      "variant": "D1",
+      "n2q": 688,
+      "noise": 0.03,
+      "shots": 2000,
+      "method": "s-core",
+      "valid": 63.1,
+      "E_SQD": -326.5821388770269,
+      "err_mHa": 0.7839342505917557
+    },
+    {
+      "variant": "D2",
+      "n2q": 792,
+      "noise": 0.0,
+      "shots": 500,
+      "method": "postselect",
+      "valid": 100.0,
+      "E_SQD": -326.56985541455845,
+      "err_mHa": 13.067396719065982
+    },
+    {
+      "variant": "D2",
+      "n2q": 792,
+      "noise": 0.0,
+      "shots": 2000,
+      "method": "postselect",
+      "valid": 100.0,
+      "E_SQD": -326.57035896762034,
+      "err_mHa": 12.563843657176221
+    },
+    {
+      "variant": "D2",
+      "n2q": 792,
+      "noise": 0.03,
+      "shots": 500,
+      "method": "postselect",
+      "valid": 61.6,
+      "E_SQD": -326.58055712865195,
+      "err_mHa": 2.3656826255660235
+    },
+    {
+      "variant": "D2",
+      "n2q": 792,
+      "noise": 0.03,
+      "shots": 500,
+      "method": "s-core",
+      "valid": 61.6,
+      "E_SQD": -326.58072025901487,
+      "err_mHa": 2.2025522626449856
+    },
+    {
+      "variant": "D2",
+      "n2q": 792,
+      "noise": 0.03,
+      "shots": 2000,
+      "method": "postselect",
+      "valid": 63.1,
+      "E_SQD": -326.5815711954675,
+      "err_mHa": 1.3516158099946551
+    },
+    {
+      "variant": "D2",
+      "n2q": 792,
+      "noise": 0.03,
+      "shots": 2000,
+      "method": "s-core",
+      "valid": 63.1,
+      "E_SQD": -326.5818339089442,
+      "err_mHa": 1.0889023333220393
+    }
+  ]
+}

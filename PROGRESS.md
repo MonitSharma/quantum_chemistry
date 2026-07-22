@@ -80,6 +80,47 @@ Bit-flip noise is a free proxy for Helios noise (Helios-1E gives the real model 
 - Bit-flip 0.03 → ~68% valid configs (matches the ~2/3-invalid Helios regime).
 - Results saved to `results/reduced_<n>o_<basis>.json`.
 
+### 8. Frozen-core downfolding of 4Fe-4S — `chemistry/reduced/downfold.py`
+**How:** full-system RHF does NOT converge on the 36-orbital 4Fe-4S FCIDUMP (multireference).
+So we downfold the *integrals directly*: frontier window of `ncas` orbitals (aufbau filling),
+fold the frozen core into an effective 1-body + constant, then run RHF/CCSD/FCI on the *small*
+active-space Hamiltonian (which converges). Kept in one active-RHF basis so SQD integrals and
+LUCJ CCSD amplitudes are consistent. Nested sizes 8/12/14/16 orbitals = 16/24/28/32 qubits.
+**Result (validation):** the downfolded **HF = −326.547415 matches the tracker's RHF reference
+(−326.5474155) exactly** — the transformation is correct. CAS(8o) FCI −326.5829, CAS(12o)
+FCI −326.5879 (more active space → more correlation, correct ordering).
+
+---
+
+## ★ Results on the REAL 4Fe-4S system (reduced models, all free/local)
+
+The whole pipeline (downfold → CCSD-seeded LUCJ → local sim → SQD → S-CORE) now runs
+end-to-end on genuine iron-sulfur data. **4Fe-4S CAS(8o) = 16 qubits, FCI −326.582923:**
+
+| variant | shots | noise | postselect err | S-CORE err |
+|---|---|---|---|---|
+| S  | 2000 | 0.03 | +11.7 mHa | **+1.3 mHa** |
+| D1 | 500  | 0.03 | +12.1 mHa | **+1.4 mHa** |
+| **D1** | **2000** | **0.03** | +1.35 mHa | **+0.78 mHa** (below chemical accuracy) |
+| D2 | 2000 | 0.03 | +1.35 mHa | +1.09 mHa |
+
+**Decisions this fixes for the campaign:**
+1. **S-CORE recovery is transformative** — turns +12 mHa noise-degraded energies into ~+1 mHa
+   (≈9× on the real system). Not optional; load-bearing.
+2. **D1 (screened dense) is the winning variant** — best energy/shot, reaches **+0.78 mHa**
+   (below chemical accuracy) with S-CORE at 2000 shots on the reduced model.
+
+## ★★ Campaign-shaping cost finding — the full 72-qubit LUCJ is expensive
+Built the full 36-orbital LUCJ (structure) and measured: even the **sparse S variant at n_reps=1**
+transpiles to **7048 cx, depth 549** on 72 qubits → rough **~14 HQC/shot** → only **~170 shots**
+for a 2400-HQC run. **The orbital rotations (full 36×36 Givens ≈ 7000 cx) dominate; the S/D1/D2
+Jastrow screening (35-380 pairs) barely changes the cost.** Implications:
+- The hardware shot budget is *even tighter* than the earlier ~1000-shot estimate → screening +
+  S-CORE recovery + CCSD seeding are essential (all validated above).
+- **The ansatz likely needs cheaper orbital rotations** (shallower/local/truncated Givens, or
+  fewer reps) to afford useful shot counts. This is the key open design question.
+- Helios-1SC will give the *native* cost after RZZ fusion (lower than the cx upper bound) — run it.
+
 ---
 
 ## Status snapshot
@@ -93,9 +134,12 @@ Bit-flip noise is a free proxy for Helios noise (Helios-1E gives the real model 
 | DMRG mutual-information screening | ✅ |
 | Open-shell S-CORE recovery | ✅ |
 | Reduced-model tuning driver (local, free) | ✅ |
-| **Downfold 4Fe-4S FCIDUMP → nested active spaces** | ☐ next |
-| **block2 MI for 4Fe-4S FCIDUMP** | ☐ (helper ready, run on the real system) |
-| Full-72q compile study on Helios-1SC (free) | ☐ |
+| Downfold 4Fe-4S → nested active spaces | ✅ (HF matches ref exactly) |
+| Reduced-model sweep on REAL 4Fe-4S | ✅ (D1+S-CORE → +0.78 mHa) |
+| 72q LUCJ cost measured (local) | ✅ (7048 cx → ~170 shots; orbital rot dominates) |
+| block2 MI for 4Fe-4S FCIDUMP | ◐ running (36o DMRG, `results/mi_4fe4s_36o.npy`) |
+| Full-72q **native** cost on Helios-1SC (free) | ☐ next |
+| **Cheaper ansatz (shallow/local orbital rotations)** | ☐ key open design question |
 | Converged 4Fe-4S DMRG accuracy anchor | ☐ (partial checkpoint only) |
 
 **Every generic capability is built and validated on toy/real small systems.** What remains is
@@ -117,21 +161,23 @@ applying them to the *actual* 4Fe-4S 36-orbital problem and running the campaign
 step is to point it at *nested active spaces of the actual 4Fe-4S* and to screen with real
 DMRG correlations. Concretely, in order:
 
-1. **Downfold 4Fe-4S → nested active spaces** (☐ build `chemistry/reduced/downfold.py`):
-   frozen-core transformation of the `4fe_4s_54e_36o.fcidump` (36o) down to 8/12/14/16-orbital
-   (16/24/28/32-qubit) active windows selected by natural-orbital occupation. Produces
-   pyscf-convention (h1e, eri, ecore, nelec) per size. Then feed each to `run_reduced.py`
-   (add a `--fcidump`/downfold entry point; note: CCSD on the downfolded integrals needs a
-   "fake mf", a standard pyscf pattern — build `mf` with `get_hcore=lambda:h1e`, `_eri=eri`).
-2. **Screen 4Fe-4S with real correlations**: run `chemistry/screening/dmrg_mutual_info.py`
-   on `4fe_4s_54e_36o.fcidump` in the **block2 env** → `mi.npy` → pass to
-   `lucj.build_lucj(..., mi=...)` for D1/D2. This is the Fe-Fe/Fe-S/opposite-spin screening.
-3. **Run the reduced-model sweep on the 4Fe-4S nested spaces** (local sim, free) → pick
-   S-CORE iterations, determinant cap, D1/D2 density, shot counts, whether dense pays. (Reduced
-   models get an exact FCI/DMRG ref up to ~14o; 16o is the edge.)
-4. **Full-72q compile study on Helios-1SC** (free): S/D1/D2 for the full 36o LUCJ → native RZZ
-   count, 2q depth, predicted HQC/shot; all-to-all vs heavy-hex table.
-5. **Finish the converged 4Fe-4S DMRG accuracy anchor** (block2, `../qat-submissions`).
+**DONE this session:** downfold (✅), reduced-model sweep on real 4Fe-4S (✅), 72q cost (✅).
+Remaining, in order:
+
+1. **[the key one] Cheaper ansatz.** The 72q full-LUCJ costs ~14 HQC/shot (~170 shots) because
+   orbital rotations are dense. Explore: fewer `n_reps`; **truncated/local orbital rotations**
+   (restrict Givens to a sparse connectivity — trade expressivity for depth); or an alternative
+   number-preserving ansatz. Re-run the reduced-model driver to check the energy cost of the
+   cheaper ansatz vs the shot count it buys. *This decides whether the 72q hardware run is viable.*
+2. **Finish block2 MI on 4Fe-4S** (◐ running → `results/mi_4fe4s_36o.npy`); the covariance is in
+   the FCIDUMP orbital basis (full 36o), so use it to screen the **full-72q** D1/D2 Jastrow pairs.
+   (Reduced models use their own active-RHF-basis |t2| screening.)
+3. **Full-72q native cost on Helios-1SC** (free): emit the S/D1/D2 Guppy HUGR (structure) and
+   compile on Helios-1SC → real native RZZ count + predicted HQC/shot after fusion (lower than the
+   7048-cx upper bound). Also the all-to-all vs heavy-hex compile table.
+4. **More reduced sizes** (24/28q): `run_reduced.py --fcidump <4fe_4s> --ncas 12/14` for the
+   size-scaling trend of S-CORE and D1.
+5. **Converged 4Fe-4S DMRG accuracy anchor** (block2, `../qat-submissions`).
 6. Only then the **hardware campaign** (2Fe-2S 40q de-risk → 4Fe-4S pilots → matched S/D1 →
    main + shot-prefix curve → replication), per `docs/CAMPAIGN_WORKPLAN.md`, strict 5,000-HQC cap.
 

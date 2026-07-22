@@ -72,6 +72,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--atom", default="N 0 0 0; N 0 0 1.1")
     ap.add_argument("--basis", default="6-31g")
+    ap.add_argument("--fcidump", default=None,
+                    help="downfold a large FCIDUMP (e.g. 4Fe-4S) to CAS(ncas) instead of a molecule")
     ap.add_argument("--ncas", type=int, default=6)
     ap.add_argument("--nelecas", type=int, default=6)
     ap.add_argument("--n-reps", type=int, default=2)
@@ -80,9 +82,15 @@ def main():
     ap.add_argument("--variants", nargs="+", default=["S", "D1", "D2"])
     args = ap.parse_args()
 
-    s = build_reduced_system(args.atom, args.basis, args.ncas, args.nelecas)
+    if args.fcidump:
+        from downfold import downfold_fcidump
+        s = downfold_fcidump(args.fcidump, args.ncas, args.nelecas)
+        label = f"{os.path.basename(args.fcidump)} (downfolded)"
+    else:
+        s = build_reduced_system(args.atom, args.basis, args.ncas, args.nelecas)
+        label = f"{args.atom} / {args.basis}"
     nq = 2 * s["norb"]
-    print(f"Reduced model: {args.atom} / {args.basis}  CAS({sum(s['nelec'])}e,{s['norb']}o) "
+    print(f"Reduced model: {label}  CAS({sum(s['nelec'])}e,{s['norb']}o) "
           f"= {nq} qubits  HF={s['e_hf']:.6f}  FCI={s['e_fci']:.6f}")
     print(f"{'variant':>7} {'noise':>6} {'shots':>6} {'method':>11} {'valid%':>7} "
           f"{'E_SQD':>12} {'err_mHa':>9}")
@@ -112,7 +120,8 @@ def main():
                           f"{e_sc:>12.6f} {(e_sc-s['e_fci'])*1e3:>9.3f}")
     outdir = os.path.join(os.path.dirname(__file__), "..", "..", "results")
     os.makedirs(outdir, exist_ok=True)
-    out = os.path.join(outdir, f"reduced_{s['norb']}o_{args.basis}.json")
+    tag = "4fe4s" if args.fcidump else args.basis
+    out = os.path.join(outdir, f"reduced_{tag}_{s['norb']}o.json")
     json.dump({"system": {k: s[k] for k in ("norb", "nelec", "e_fci", "e_hf")},
                "rows": rows}, open(out, "w"), indent=2, default=str)
     print("wrote", out)
