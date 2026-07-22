@@ -227,6 +227,30 @@ Remaining, in order:
    main + shot-prefix curve → replication), per `docs/CAMPAIGN_WORKPLAN.md`, strict 5,000-HQC cap.
    **Use the correlation-aware brick-wall, not full LUCJ.**
 
+## Helios cost of LUCJ (estimate — live query tool-blocked)
+Native 2q counts (pytket rebase to Helios ZZPhase gateset) + rough H-series cost model:
+
+| ansatz | native 2q | HQC/shot* | shots/2400 HQC | shots/5000 HQC |
+|---|---|---|---|---|
+| LUCJ S  r1 | 7048 | 14.2 | 169 | 352 |
+| LUCJ D1 r1 | 7972 | 16.0 | 149 | 312 |
+| LUCJ D1 r2 | 14036 | 28.1 | 85 | 177 |
+
+*rough `(10·N_2q + 5·N_meas)/5000`. **LUCJ is genuinely expensive at 72q (~85-350 shots for the
+whole hardware budget).** All-to-all keeps these O(norb²) orbital-rotation gates *native* (no SWAP
+inflation — the Helios advantage; on heavy-hex they'd balloon further), but the absolute count is
+high. Decision-relevant: with S-CORE the reduced models reached chemical accuracy at ~2000 shots —
+72q affords far fewer, so the **shot-scaling extrapolation is the real go/no-go**, and LUCJ-r1 (not
+r2) is the affordability sweet spot.
+
+> ⚠️ **TOOLING BLOCKER (fix before any live Helios run):** installing ffsim/qiskit-addon-sqd pulled
+> **pydantic 2.13.4**, whose stricter `BaseModel.__init__` breaks **qnexus 0.46.0** submission
+> (`execute`/`start_execute_job` → `TypeError: BaseModel.__init__() takes 1 positional argument`).
+> qnexus is already latest, so the fix is a **separate qnexus env** (qnexus + `pydantic<2.11`) that
+> submits pre-built HUGR files, OR pin `pydantic<2.11` and re-check the chemistry stack. The
+> construction/sim pipeline is unaffected — only Nexus submission is blocked. This is why the exact
+> Helios-1SC cost query couldn't run; the table above is the native-gate estimate instead.
+
 ## How to resume (orientation for a future agent)
 - **Read order:** this file → `README.md` → `docs/CAMPAIGN_WORKPLAN.md` → `HELIOS_DEV_GUIDE.md`.
 - **Envs:** `.venv-qtm` (Py3.11, pytket/ffsim/qiskit-addon-sqd) for everything except DMRG;
