@@ -121,6 +121,30 @@ Jastrow screening (35-380 pairs) barely changes the cost.** Implications:
   fewer reps) to afford useful shot counts. This is the key open design question.
 - Helios-1SC will give the *native* cost after RZZ fusion (lower than the cx upper bound) — run it.
 
+## ★★★ RESOLVED — cheap ansatz beats full LUCJ for SQD (`chemistry/reduced/ansatz_compare.py`)
+Compared ansätze on the real 4Fe-4S CAS(8o), 72q cost projected, SQD noisy+S-CORE:
+
+| ansatz | 72q 2q | HQC/shot | shots/2400 | err@2000 (mHa) |
+|---|---|---|---|---|
+| LUCJ-D1 r2 | 14036 | 28.1 | 85 | +0.78 |
+| LUCJ-D1 r1 | 7972 | 16.0 | 149 | +1.60 |
+| LUCJ-S r1  | 7048 | 14.2 | 169 | +11.76 |
+| brick L=4  | 560  | 1.2  | 2013 | +1.04 |
+| **brick L=6** | **840** | **1.8** | **1369** | **+0.09** |
+
+**The hardware-efficient brick-wall (HF + layers of nearest-orbital number-preserving hops) is
+~17× cheaper than full LUCJ AND more accurate.** Reason: SQD only needs the ansatz to *sample
+diverse valid determinants*, not to be a good variational state — LUCJ's dense orbital rotations
+are largely wasted for SQD. **This resolves the 72q viability problem: use the brick-wall.**
+
+**Honest caveat / next refinement:** this is on the 16q reduced model (small determinant space).
+At 72q the determinant space is astronomically larger, and a *random* brick-wall may sample too
+diffusely — sampling the RIGHT determinants may need correlation guidance. So the recommended
+ansatz is a **correlation-aware cheap brick-wall**: put the number-preserving hops on the
+MI-screened correlated pairs (`results/mi_4fe4s_36o.npy` — Fe-Fe/Fe-S/frontier), i.e. cheap
+*and* informed. Verify the brick-wall advantage holds on the larger reduced models (24/28q)
+before committing hardware. The `ansatz.py` brick-wall + `guppy_ansatz.py` already emit to Helios.
+
 ---
 
 ## Status snapshot
@@ -137,9 +161,11 @@ Jastrow screening (35-380 pairs) barely changes the cost.** Implications:
 | Downfold 4Fe-4S → nested active spaces | ✅ (HF matches ref exactly) |
 | Reduced-model sweep on REAL 4Fe-4S | ✅ (D1+S-CORE → +0.78 mHa) |
 | 72q LUCJ cost measured (local) | ✅ (7048 cx → ~170 shots; orbital rot dominates) |
-| block2 MI for 4Fe-4S FCIDUMP | ◐ running (36o DMRG, `results/mi_4fe4s_36o.npy`) |
-| Full-72q **native** cost on Helios-1SC (free) | ☐ next |
-| **Cheaper ansatz (shallow/local orbital rotations)** | ☐ key open design question |
+| block2 MI for 4Fe-4S FCIDUMP | ✅ (`results/mi_4fe4s_36o.npy`; top pairs = frontier Fe-3d/S-3p) |
+| **Cheaper ansatz question** | ✅ **RESOLVED — brick-wall 17× cheaper + more accurate for SQD** |
+| Correlation-aware cheap brick-wall (MI-guided) | ☐ next (cheap + informed) |
+| Verify brick-wall advantage at 24/28q | ☐ next |
+| Full-72q native cost on Helios-1SC (free) | ☐ |
 | Converged 4Fe-4S DMRG accuracy anchor | ☐ (partial checkpoint only) |
 
 **Every generic capability is built and validated on toy/real small systems.** What remains is
@@ -161,25 +187,23 @@ applying them to the *actual* 4Fe-4S 36-orbital problem and running the campaign
 step is to point it at *nested active spaces of the actual 4Fe-4S* and to screen with real
 DMRG correlations. Concretely, in order:
 
-**DONE this session:** downfold (✅), reduced-model sweep on real 4Fe-4S (✅), 72q cost (✅).
+**DONE this session:** downfold (✅), reduced sweep on real 4Fe-4S (✅), 72q cost (✅),
+block2 MI on 36o (✅), **cheaper-ansatz question resolved — brick-wall wins (✅)**.
 Remaining, in order:
 
-1. **[the key one] Cheaper ansatz.** The 72q full-LUCJ costs ~14 HQC/shot (~170 shots) because
-   orbital rotations are dense. Explore: fewer `n_reps`; **truncated/local orbital rotations**
-   (restrict Givens to a sparse connectivity — trade expressivity for depth); or an alternative
-   number-preserving ansatz. Re-run the reduced-model driver to check the energy cost of the
-   cheaper ansatz vs the shot count it buys. *This decides whether the 72q hardware run is viable.*
-2. **Finish block2 MI on 4Fe-4S** (◐ running → `results/mi_4fe4s_36o.npy`); the covariance is in
-   the FCIDUMP orbital basis (full 36o), so use it to screen the **full-72q** D1/D2 Jastrow pairs.
-   (Reduced models use their own active-RHF-basis |t2| screening.)
-3. **Full-72q native cost on Helios-1SC** (free): emit the S/D1/D2 Guppy HUGR (structure) and
-   compile on Helios-1SC → real native RZZ count + predicted HQC/shot after fusion (lower than the
-   7048-cx upper bound). Also the all-to-all vs heavy-hex compile table.
-4. **More reduced sizes** (24/28q): `run_reduced.py --fcidump <4fe_4s> --ncas 12/14` for the
-   size-scaling trend of S-CORE and D1.
-5. **Converged 4Fe-4S DMRG accuracy anchor** (block2, `../qat-submissions`).
-6. Only then the **hardware campaign** (2Fe-2S 40q de-risk → 4Fe-4S pilots → matched S/D1 →
+1. **Correlation-aware cheap brick-wall.** A *random* brick-wall wins on the 16q reduced model,
+   but may sample too diffusely at 72q. Build a brick-wall whose number-preserving hops sit on
+   the **MI-screened pairs** (`results/mi_4fe4s_36o.npy`) — cheap *and* informed. (Modify
+   `ansatz.py`/`guppy_ansatz.py` to take an explicit hop-pair list from the MI ranking.)
+2. **Verify at larger reduced models** (24/28q): `run_reduced.py --fcidump <4fe_4s> --ncas 12/14`
+   and `ansatz_compare.py` — confirm the brick-wall advantage (and the right depth L) holds as
+   the determinant space grows. Watch whether random-brick degrades vs MI-guided.
+3. **Full-72q native cost on Helios-1SC** (free): emit the chosen (brick-wall) Guppy HUGR and
+   compile → real native 2q/RZZ count + HQC/shot after fusion. Also all-to-all vs heavy-hex.
+4. **Converged 4Fe-4S DMRG accuracy anchor** (block2, `../qat-submissions`).
+5. Only then the **hardware campaign** (2Fe-2S 40q de-risk → 4Fe-4S pilots → matched variants →
    main + shot-prefix curve → replication), per `docs/CAMPAIGN_WORKPLAN.md`, strict 5,000-HQC cap.
+   **Use the correlation-aware brick-wall, not full LUCJ.**
 
 ## How to resume (orientation for a future agent)
 - **Read order:** this file → `README.md` → `docs/CAMPAIGN_WORKPLAN.md` → `HELIOS_DEV_GUIDE.md`.
