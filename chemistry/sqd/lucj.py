@@ -54,12 +54,17 @@ def _coupling_importance(t1, t2, norb):
     return J
 
 
-def screen_pairs(t1, t2, norb, variant="D1", frac=None):
+def screen_pairs(t1, t2, norb, variant="D1", frac=None, mi=None):
     """Return (pairs_aa, pairs_ab) for the requested variant.
 
     variant: 'S' sparse | 'D1' screened dense | 'D2' expanded dense.
     Same-spin (aa=bb) and opposite-spin (ab) pair lists of (i,j), i<j (ab also
     includes on-site (i,i)).
+
+    `mi`: optional norb x norb correlation matrix (DMRG density-density covariance
+    from chemistry/screening/dmrg_mutual_info.py). If given, pairs are ranked by the
+    *physical* DMRG correlation (Fe-Fe/Fe-S/opposite-spin) rather than the bare
+    diagonal-Coulomb |J| from CCSD t2 — the recommended screening for D1/D2.
     """
     if variant == "S":
         # topology-conscious baseline: nearest-orbital same-spin chain + on-site ab
@@ -67,9 +72,9 @@ def screen_pairs(t1, t2, norb, variant="D1", frac=None):
         ab = [(i, i) for i in range(norb)]
         return aa, ab
 
-    J = _coupling_importance(t1, t2, norb)
+    M = np.abs(np.asarray(mi)) if mi is not None else _coupling_importance(t1, t2, norb)
     iu = np.triu_indices(norb, k=1)
-    scores = J[iu]
+    scores = M[iu]
     order = np.argsort(scores)[::-1]
     npairs_all = len(order)
     if frac is None:
@@ -86,9 +91,9 @@ def screen_pairs(t1, t2, norb, variant="D1", frac=None):
 
 # ---------- 3. build the LUCJ operator ----------
 
-def build_lucj(t1, t2, norb, n_reps=1, variant="D1", interaction_pairs=None):
+def build_lucj(t1, t2, norb, n_reps=1, variant="D1", interaction_pairs=None, mi=None):
     if interaction_pairs is None:
-        interaction_pairs = screen_pairs(t1, t2, norb, variant=variant)
+        interaction_pairs = screen_pairs(t1, t2, norb, variant=variant, mi=mi)
     op = ffsim.UCJOpSpinBalanced.from_t_amplitudes(
         t2, t1=t1, n_reps=n_reps, interaction_pairs=interaction_pairs)
     return op, interaction_pairs
