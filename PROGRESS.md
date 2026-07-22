@@ -60,10 +60,25 @@ actual Fe-Fe / Fe-S / opposite-spin edges (better than bare |t2|).
 ### 6. Open-shell S-CORE recovery — `chemistry/sqd/sqd_recovery.py`
 **How:** qiskit-addon-sqd self-consistent configuration recovery — recover noise-corrupted
 shots toward the ground-state occupancy (open-shell, `spin_sq` for the Fe-S multiplet), then
-diagonalize; iterate. Convention bridge to our shots verified (HF-det → exact HF energy).
+diagonalize; iterate. Convention bridge to our shots verified (HF-det → exact HF energy). Loop
+order matters: **recover-to-valid first, then diagonalize** (solve_fermion needs a fixed-N
+subspace).
 **Result:** from noisy 43%-valid samples on H4, S-CORE **−2.08565 (+5.78 mHa)** beats plain
-postselection **−2.08452 (+6.91 mHa)** — ~16% error reduction on a toy; larger where shots are
-scarce relative to the determinant space (i.e. real 4Fe-4S).
+postselection **−2.08452 (+6.91 mHa)**; larger gains at scale (see driver below).
+
+### 7. Reduced-model tuning driver — `chemistry/reduced/run_reduced.py`  (FREE, local sim)
+**How:** for a nested reduced active space (pyscf CASCI frontier window → pyscf integrals +
+FCI ref + ffsim CCSD amplitudes), sweep **variant {S,D1,D2} × noise {0, bit-flip p} × shots ×
+recovery {postselect, S-CORE}** on the local AerBackend, report E_SQD vs FCI. Same LUCJ→Guppy
+pipeline; only the backend differs, so it tunes every campaign knob **without spending HQC**.
+Bit-flip noise is a free proxy for Helios noise (Helios-1E gives the real model when wanted).
+**Result (N₂ CAS(6,6), 12q, FCI −108.9470):**
+- **S-CORE beats postselection under noise**, most at higher shots / denser variants:
+  D2 @1000 shots +11.9 → **+3.2 mHa**; S @4000 +3.6 → **+1.4 mHa**; D1 @4000 +3.5 → **+1.3 mHa**.
+- **D1 (screened dense) converges fastest**; **D2's extra pairs don't help at fixed CCSD params**
+  — a real design insight (dense needs parameter optimization or MI-screening to pay off).
+- Bit-flip 0.03 → ~68% valid configs (matches the ~2/3-invalid Helios regime).
+- Results saved to `results/reduced_<n>o_<basis>.json`.
 
 ---
 
@@ -77,12 +92,15 @@ scarce relative to the determinant space (i.e. real 4Fe-4S).
 | LUCJ → Guppy → Helios (the bridge) | ✅ |
 | DMRG mutual-information screening | ✅ |
 | Open-shell S-CORE recovery | ✅ |
-| **4Fe-4S reduced-model driver** | ☐ next |
+| Reduced-model tuning driver (local, free) | ✅ |
+| **Downfold 4Fe-4S FCIDUMP → nested active spaces** | ☐ next |
 | **block2 MI for 4Fe-4S FCIDUMP** | ☐ (helper ready, run on the real system) |
+| Full-72q compile study on Helios-1SC (free) | ☐ |
 | Converged 4Fe-4S DMRG accuracy anchor | ☐ (partial checkpoint only) |
 
-**Every core capability is built and validated.** The remaining work is assembling them on the
-actual 4Fe-4S active space and running the campaign (`docs/CAMPAIGN_WORKPLAN.md`).
+**Every generic capability is built and validated on toy/real small systems.** What remains is
+applying them to the *actual* 4Fe-4S 36-orbital problem and running the campaign
+(`docs/CAMPAIGN_WORKPLAN.md`).
 
 ## Key findings that shape the campaign
 1. **Guppy/HUGR is the only Helios path** — pytket and pytket-qir do not work.
@@ -93,14 +111,36 @@ actual 4Fe-4S active space and running the campaign (`docs/CAMPAIGN_WORKPLAN.md`
 4. **DMRG density-density covariance** is a robust screening signal (block2's entropy code is
    broken in 0.5.3 — documented workaround in place).
 
-## Next plans (all free / low-HQC)
-1. **Reduced-model driver** (16/24/28/32q nested active spaces): pyscf downfold → FCI/DMRG ref →
-   run S/D1/D2 × {noiseless, QSystemErrorModel} × shot counts × {postselect, S-CORE}. This tunes
-   every knob without touching the 72q hardware budget.
-2. **Screen 4Fe-4S**: run `dmrg_mutual_info.py` on the 4fe_4s FCIDUMP (block2 env) → MI matrix →
-   D1/D2 edge sets → LUCJ → Guppy.
-3. **Full-72q compile study on Helios-1SC** (free): native RZZ counts, 2q depth, predicted
-   HQC/shot; all-to-all vs heavy-hex comparison.
-4. **Finish the 4Fe-4S DMRG accuracy anchor** (block2), and integrate the reduced-model +
-   compile-study results into the submission narrative.
-5. Only then: the hardware campaign (2Fe-2S de-risk → 4Fe-4S pilots → matched S/D1 → main → replication).
+## Next plans (all free / low-HQC) — for whoever picks this up
+
+**The reduced-model DRIVER is done and validated on real small systems** (N₂). The next
+step is to point it at *nested active spaces of the actual 4Fe-4S* and to screen with real
+DMRG correlations. Concretely, in order:
+
+1. **Downfold 4Fe-4S → nested active spaces** (☐ build `chemistry/reduced/downfold.py`):
+   frozen-core transformation of the `4fe_4s_54e_36o.fcidump` (36o) down to 8/12/14/16-orbital
+   (16/24/28/32-qubit) active windows selected by natural-orbital occupation. Produces
+   pyscf-convention (h1e, eri, ecore, nelec) per size. Then feed each to `run_reduced.py`
+   (add a `--fcidump`/downfold entry point; note: CCSD on the downfolded integrals needs a
+   "fake mf", a standard pyscf pattern — build `mf` with `get_hcore=lambda:h1e`, `_eri=eri`).
+2. **Screen 4Fe-4S with real correlations**: run `chemistry/screening/dmrg_mutual_info.py`
+   on `4fe_4s_54e_36o.fcidump` in the **block2 env** → `mi.npy` → pass to
+   `lucj.build_lucj(..., mi=...)` for D1/D2. This is the Fe-Fe/Fe-S/opposite-spin screening.
+3. **Run the reduced-model sweep on the 4Fe-4S nested spaces** (local sim, free) → pick
+   S-CORE iterations, determinant cap, D1/D2 density, shot counts, whether dense pays. (Reduced
+   models get an exact FCI/DMRG ref up to ~14o; 16o is the edge.)
+4. **Full-72q compile study on Helios-1SC** (free): S/D1/D2 for the full 36o LUCJ → native RZZ
+   count, 2q depth, predicted HQC/shot; all-to-all vs heavy-hex table.
+5. **Finish the converged 4Fe-4S DMRG accuracy anchor** (block2, `../qat-submissions`).
+6. Only then the **hardware campaign** (2Fe-2S 40q de-risk → 4Fe-4S pilots → matched S/D1 →
+   main + shot-prefix curve → replication), per `docs/CAMPAIGN_WORKPLAN.md`, strict 5,000-HQC cap.
+
+## How to resume (orientation for a future agent)
+- **Read order:** this file → `README.md` → `docs/CAMPAIGN_WORKPLAN.md` → `HELIOS_DEV_GUIDE.md`.
+- **Envs:** `.venv-qtm` (Py3.11, pytket/ffsim/qiskit-addon-sqd) for everything except DMRG;
+  `../qat-submissions/.venv` (Py3.13) for block2 DMRG + the MI helper.
+- **Entry points that already work:** `chemistry/sqd/run_lucj_helios.py` (`--local` free,
+  `--device Helios-1SC` free, `--device Helios-1E` costs HQC), `chemistry/reduced/run_reduced.py`
+  (all free), `chemistry/sqd/sqd_recovery.py` (self-test), `chemistry/screening/dmrg_mutual_info.py`.
+- **Do NOT** spend hardware HQC without an explicit go; validate on local sim + Helios-1SC first.
+- **Budgets:** hardware 7,539 HQC (campaign cap 5,000); emulators 187,022 HQC.
