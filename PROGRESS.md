@@ -163,8 +163,8 @@ before committing hardware. The `ansatz.py` brick-wall + `guppy_ansatz.py` alrea
 | 72q LUCJ cost measured (local) | ✅ (7048 cx → ~170 shots; orbital rot dominates) |
 | block2 MI for 4Fe-4S FCIDUMP | ✅ (`results/mi_4fe4s_36o.npy`; top pairs = frontier Fe-3d/S-3p) |
 | **Cheaper ansatz question** | ✅ **RESOLVED — brick-wall 17× cheaper + more accurate for SQD** |
-| Correlation-aware cheap brick-wall (MI-guided) | ☐ next (cheap + informed) |
-| Verify brick-wall advantage at 24/28q | ☐ next |
+| Correlation-aware cheap brick-wall (MI-guided) | ✅ built (`ansatz.py hop_pairs=`); cheap-confirmed |
+| Verify MI-guided helps vs random at 24/28q | ☐ next (accuracy, larger det space) |
 | Full-72q native cost on Helios-1SC (free) | ☐ |
 | Converged 4Fe-4S DMRG accuracy anchor | ☐ (partial checkpoint only) |
 
@@ -191,13 +191,15 @@ DMRG correlations. Concretely, in order:
 block2 MI on 36o (✅), **cheaper-ansatz question resolved — brick-wall wins (✅)**.
 Remaining, in order:
 
-1. **Correlation-aware cheap brick-wall.** A *random* brick-wall wins on the 16q reduced model,
-   but may sample too diffusely at 72q. Build a brick-wall whose number-preserving hops sit on
-   the **MI-screened pairs** (`results/mi_4fe4s_36o.npy`) — cheap *and* informed. (Modify
-   `ansatz.py`/`guppy_ansatz.py` to take an explicit hop-pair list from the MI ranking.)
-2. **Verify at larger reduced models** (24/28q): `run_reduced.py --fcidump <4fe_4s> --ncas 12/14`
-   and `ansatz_compare.py` — confirm the brick-wall advantage (and the right depth L) holds as
-   the determinant space grows. Watch whether random-brick degrades vs MI-guided.
+1. **[DONE] Correlation-aware cheap brick-wall** — `ansatz.py build_correlated_ansatz(hop_pairs=...)`
+   places hops on the MI-screened Fe-Fe/Fe-S pairs. Confirmed cheap at 72q: top-35 pairs L=6 =
+   **840 2q-gates** (same as random brick, 17× below LUCJ); tunable 432-1440 by pair count.
+   → **This is the recommended campaign ansatz.**
+2. **[NEXT] Verify MI-guided helps at larger reduced models** (24/28q): use
+   `run_reduced.py --fcidump <4fe_4s> --ncas 12/14` with the brick-wall (random vs MI-guided
+   hop_pairs from the *reduced-basis* correlation) — does MI-guidance beat random as the
+   determinant space grows? Pick the depth L and pair count. (24q AerBackend sims are slower —
+   use modest shots.) `guppy_ansatz.py` needs a `hop_pairs` passthrough too for the Helios emit.
 3. **Full-72q native cost on Helios-1SC** (free): emit the chosen (brick-wall) Guppy HUGR and
    compile → real native 2q/RZZ count + HQC/shot after fusion. Also all-to-all vs heavy-hex.
 4. **Converged 4Fe-4S DMRG accuracy anchor** (block2, `../qat-submissions`).

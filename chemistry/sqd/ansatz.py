@@ -31,11 +31,13 @@ def _givens(circ: Circuit, q1: int, q2: int, theta: float):
 
 
 def build_correlated_ansatz(norb, nelec, depth=1, params=None, seed=0,
-                            measure=True):
+                            measure=True, hop_pairs=None):
     """Build the HF-seeded number-preserving ansatz.
 
     Returns (circuit, n_params). If `params` is None, small random angles are used
-    (a stand-in for CCSD-seeded parameters).
+    (a stand-in for CCSD-seeded parameters). If `hop_pairs` (list of (i,j) orbital
+    pairs) is given, hops are placed on those pairs — e.g. the MI-screened correlated
+    pairs — making the cheap brick-wall correlation-aware; otherwise nearest-orbital.
     """
     na, nb = nelec
     nq = 2 * norb
@@ -46,14 +48,21 @@ def build_correlated_ansatz(norb, nelec, depth=1, params=None, seed=0,
     for i in range(nb):
         circ.X(norb + i)
 
-    # parameterized number-preserving layers within each spin sector
+    # parameterized number-preserving layers within each spin sector.
+    # hop_pairs (optional): explicit list of (i,j) orbital pairs to entangle — e.g. the
+    # MI-screened correlated pairs (Fe-Fe/Fe-S). Cheap AND correlation-aware. If None,
+    # fall back to a nearest-orbital brick-wall.
     rng = np.random.default_rng(seed)
     pairs = []
     for _ in range(depth):
-        for off in (0, 1):  # brick-wall of nearest-orbital hops
-            for i in range(off, norb - 1, 2):
-                pairs.append(("a", i, i + 1))
-                pairs.append(("b", i, i + 1))
+        if hop_pairs is not None:
+            for (i, j) in hop_pairs:
+                pairs.append(("a", i, j)); pairs.append(("b", i, j))
+        else:
+            for off in (0, 1):  # brick-wall of nearest-orbital hops
+                for i in range(off, norb - 1, 2):
+                    pairs.append(("a", i, i + 1))
+                    pairs.append(("b", i, i + 1))
     if params is None:
         params = rng.normal(0, 0.2, size=len(pairs))
     params = np.asarray(params, dtype=float)
