@@ -18,9 +18,9 @@ import qnexus as qnx
 #      @guppy def main() -> None: ... result("q00", measure(q0)) ...
 # 2. compile to HUGR:            hugr_pkg = main.compile()
 # 3. upload:                     ref = qnx.hugr.upload(hugr_package=hugr_pkg, name=..., project=proj)
-# 4. validate FREE:             qnx.execute(programs=[ref], backend_config=qnx.QuantinuumConfig("Helios-1SC"),
+# 4. validate FREE:             qnx.execute(programs=[ref], backend_config=qnx.QuantinuumConfig(device_name="Helios-1SC"),
 #                                           n_shots=[10], n_qubits=[NQ], max_cost=[10])
-# 5. run:                        ...QuantinuumConfig("Helios-1E") or ("Helios-1"), with a real max_cost
+# 5. run:                        ...QuantinuumConfig(device_name="Helios-1E") or device_name="Helios-1", with a real max_cost
 # 6. parse QsysResult:           per-shot tagged values q00..q{NQ-1}
 ```
 
@@ -143,9 +143,11 @@ Recipe (do this before choosing shots):
 2. Variable cost/shot:  c_v = (C_v(n) - 5) / n
 3. Max shots for budget B:  n_max = floor((B - 5) / c_v)
 ```
-Observed anchor: a 12-qubit, 40-native-2q, 100-shot job cost < 40 HQC. A **dense 72-qubit
-LUCJ** (~10³ native 2q) is roughly **~2 HQC/shot**, so a 2400-HQC job ≈ **~1000 shots** — shot
-counts are *tight*; correlation screening and shot-prefix reuse matter (see PLAN doc).
+Observed anchor: a 12-qubit, 40-native-2q, 100-shot job cost < 40 HQC. The live Helios-1SC
+estimator for the full 72-qubit LUCJ gives **19.76 HQC/shot (S r1), 21.97 (D1 r1), and 38.47
+(D1 r2)** at 95% confidence. A 2400-HQC job therefore buys only 121, 108, or 62 shots after
+fixed overhead. Full LUCJ is not viable at the reduced-model's ~2000-shot accuracy point;
+truncation and shot-scaling are the go/no-go work (see PLAN doc).
 
 ---
 

@@ -9,6 +9,9 @@ validation and Helios — only the backend changes.
 | `sqd_core.py` | subspace solver: sampled configs → energy (pyscf selected-CI) | ✅ validated → FCI |
 | `ansatz.py` | number-preserving ansatz (pytket, for local sim) | ✅ 100% valid configs |
 | `guppy_ansatz.py` | **same ansatz as Guppy → HUGR (the Helios path)** | ✅ **runs on Helios-1E** |
+| `lucj.py` / `lucj_to_guppy.py` | CCSD-seeded screened LUCJ → Guppy/HUGR | ✅ local + Helios-1SC |
+| `sqd_recovery.py` | open-shell S-CORE configuration recovery | ✅ validated |
+| `cost_full_lucj.py` | free 72q Helios-1SC native cost query | ✅ live costs recorded |
 | `demo_local.py` | SQD core check: *ideal* samples → recovers FCI | ✅ err 4e-10 @ 5k shots |
 | `run_local_sim.py` | full loop on local shot sim (AerBackend) | ✅ 100% valid configs |
 | `run_helios.py` | full loop on **Helios** via Nexus (Guppy/HUGR) | ✅ **ran on Helios-1E** |
@@ -22,14 +25,19 @@ gap is the placeholder ansatz (see "Next").
 ## Run
 
 ```bash
+# from the repository root
+uv venv --python 3.11 .venv-qtm
+uv pip sync --python .venv-qtm/bin/python requirements.txt
+.venv-qtm/bin/python scripts/check_environment.py --compile-smoke
+
 # local validation (no auth)
-python demo_local.py          # SQD core -> FCI
-python run_local_sim.py       # full ansatz->shots->SQD loop on a local simulator
+.venv-qtm/bin/python chemistry/sqd/demo_local.py
+.venv-qtm/bin/python chemistry/sqd/run_local_sim.py
 
 # Helios (after one-time login: python -c "import qnexus; qnexus.login()")
-python run_helios.py --list-devices          # confirm the emulator's exact name
-python run_helios.py --device Helios-1E --shots 4000     # emulator
-python run_helios.py --device Helios-1  --shots 2000     # hardware (spends credits)
+.venv-qtm/bin/python chemistry/sqd/run_helios.py --list
+.venv-qtm/bin/python chemistry/sqd/run_lucj_helios.py --device Helios-1SC --shots 1 --max-cost 10
+# Helios-1E and Helios-1 spend credits: always supply a deliberate --max-cost.
 ```
 
 ## Validated so far
@@ -38,10 +46,10 @@ python run_helios.py --device Helios-1  --shots 2000     # hardware (spends cred
   **100% valid electron configurations**; the ansatz compiles to Quantinuum's
   native trapped-ion `ZZPhase` gateset (40 2q-gates for the 12-qubit test).
 
-## Next (M2 milestone)
-The current random-parameter ansatz plateaus ~170 mHa above FCI — **accuracy is
-ansatz-limited**, not post-processing-limited. Upgrade path:
-1. Seed the ansatz from **CCSD amplitudes** (proper LUCJ), so it samples the
-   important correlated determinants.
-2. Add SQD **configuration recovery** (iterative subspace expansion).
-3. Scale from the N₂ toy to the real **2Fe-2S** active space on Helios-1E.
+## Current decision point
+
+CCSD-seeded LUCJ and S-CORE are implemented, but live 72q cost is 19.76–38.47
+HQC/shot. Reduced models needed roughly 2,000 shots while the complete 7,000-HQC
+hardware balance buys at most ~181–354 full-LUCJ shots. The next milestone is a
+chemistry-guided truncated LUCJ or shallow-circuit ensemble that retains reliable
+determinant sampling, followed by shot scaling and the 2Fe-2S hardware de-risk.

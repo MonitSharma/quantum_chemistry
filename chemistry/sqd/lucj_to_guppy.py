@@ -12,10 +12,11 @@ diagonal-Coulomb (number-number Jastrow) layers transpile through cx-rz-cx, whic
 the Helios compiler fuses back to native parameterized RZZ.
 """
 from __future__ import annotations
-import os, importlib.util
+import importlib.util
+import os
+import tempfile
 import numpy as np
 
-GEN_PATH = os.path.join(os.path.dirname(__file__), "_generated_lucj_guppy.py")
 GUPPY_BASIS = ["rz", "ry", "rx", "cx", "x", "h"]  # all exist in guppylang.std.quantum
 
 
@@ -62,13 +63,18 @@ def build_lucj_hugr(op, norb, nelec):
     """LUCJ operator -> compiled HUGR package (+ n_qubits, 2q-gate count)."""
     tqc = lucj_qiskit_circuit(op, norb, nelec)
     src, nq = _guppy_lines_from_qiskit(tqc)
-    with open(GEN_PATH, "w") as f:
-        f.write(src)
-    spec = importlib.util.spec_from_file_location("_generated_lucj_guppy", GEN_PATH)
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
+    # Guppy introspects a real source file. A temporary file avoids dirtying or
+    # racing on a shared generated file when checks run with different circuits.
+    with tempfile.TemporaryDirectory(prefix="lucj-guppy-") as tmpdir:
+        source_path = os.path.join(tmpdir, "generated_lucj_guppy.py")
+        with open(source_path, "w") as f:
+            f.write(src)
+        spec = importlib.util.spec_from_file_location("_generated_lucj_guppy", source_path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        hugr_package = mod.main.compile()
     n2q = sum(1 for i in tqc.data if i.operation.name == "cx")
-    return mod.main.compile(), nq, n2q, tqc
+    return hugr_package, nq, n2q, tqc
 
 
 def validate_local(tqc, h1e, eri, norb, nelec, ecore, n_shots=4000, seed=1):

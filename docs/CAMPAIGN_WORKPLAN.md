@@ -1,8 +1,10 @@
 # 4Fe-4S SQD on Helios — detailed execution workplan
 
 Operationalizes the four-phase plan (with the five refinements from
-`PLAN_4FE4S_CAMPAIGN.md`). **Budget:** hardware 7,539 HQC (strict 5,000 cap for the
-campaign), emulators 187,022 HQC. **No HQC is spent before Phase 2.**
+`PLAN_4FE4S_CAMPAIGN.md`). **Balance (23 Jul 2026):** 7,000 hardware HQC and
+186,109.24 Helios-1E HQC. Keep a **5,000-HQC hardware campaign cap** and a 2,000-HQC
+emergency/finale reserve. Cap pre-hardware emulator development at 50,000 HQC unless
+the shot-scaling evidence justifies more. **Phase 2 is free; no paid HQC before Phase 3.**
 
 Legend: 🖥️ classical/laptop (free) · 🧪 emulator (HQC) · ⚛️ hardware (HQC) · ✅ done.
 
@@ -17,33 +19,38 @@ Legend: 🖥️ classical/laptop (free) · 🧪 emulator (HQC) · ⚛️ hardwar
 | 0.3 | Helios path (Guppy→HUGR→Nexus) | `run_helios.py`, `guppy_ansatz.py` (ran on Helios-1E) | ✅ |
 | 0.4 | **LUCJ + CCSD seeding + S/D1/D2 screening** | `chemistry/sqd/lucj.py` (validated on H₂O) | ✅ |
 | 0.5 | Helios coding reference | `HELIOS_DEV_GUIDE.md` | ✅ |
+| 0.6 | Reproducible Python 3.11 environment | `requirements.txt`, environment preflight | ✅ |
 
 ## Phase 1 — classical screening & circuit design (🖥️ free)
 
 Goal: produce S / D1 / D2 **for 4Fe-4S** and the reduced models, seeded + screened.
 
-1. **CCSD seed on 4Fe-4S** (36o): `molecular_data_from_fcidump(4fe_4s.fcidump)` →
-   `ccsd_amplitudes` (polynomial cost; runs on the laptop — *not* a qubit simulation).
-2. **Screening inputs**: natural-orbital occupations (pyscf), **DMRG mutual-information
-   matrix** (block2 — add `orbital_mutual_information` helper), large-|t2| and Jastrow-|J_ij|
-   couplings. Prioritize **Fe–Fe, Fe–S, and opposite-spin** pairs.
-3. **Build S / D1 / D2** with `lucj.build_lucj(..., variant=...)` (screening via
-   `interaction_pairs`). Start D1≈30% of pairs, D2≈60% — refine from the reduced-model sweep.
+1. **Full-system seed:** direct 36-orbital RHF/CCSD does not converge for this multireference
+   FCIDUMP. Use the validated downfolded CCSD seeds and the full 36-orbital DMRG-covariance
+   screening map; do not present a fictitious full-system CCSD solution.
+2. **Screening inputs complete:** `results/mi_4fe4s_36o.npy` ranks the physical Fe–Fe/Fe–S
+   correlations; nested 16/24/28q downfolded models are built and benchmarked.
+3. **S / D1 / D2 LUCJ complete:** construction, screening, S-CORE, and Guppy emission are
+   implemented. The remaining design problem is truncating the costly orbital rotations while
+   retaining chemistry-guided sampling reliability.
 4. **Symmetry asserts (by construction)**: `N_α`, `N_β`, `S_z` conserved (ffsim sector +
    number-preserving gates). ⚠️ **`S²` is NOT** — plan spin-adapted / open-shell S-CORE and
    target the intended [4Fe-4S] multiplet in the classical diagonalization.
-5. **LUCJ → Guppy emitter** (the next code bridge): translate each rep's orbital rotations
+5. **LUCJ → Guppy emitter complete:** translate each rep's orbital rotations
    (Givens networks) + diagonal Coulomb (native **`RZZ` via `cx-rz-cx`**) into a Guppy program.
    Reuse `guppy_ansatz.py`'s generator pattern.
 
-**Exit:** S/D1/D2 Guppy programs for 4Fe-4S (72q) + the 16/24/28/32q reduced models,
-particle-number-verified, ready to compile.
+**Exit achieved for full LUCJ.** The next exit is a truncated/ensemble candidate that meets both
+the reduced-model accuracy curve and an affordable Helios-1SC shot budget.
 
 ## Phase 2 — full-72q compile & cost study (🖥️ free — Helios-1SC)
 
-Run S/D1/D2 (72q) through **Helios-1SC** (`run_helios.py --device Helios-1SC`). Record per
+**Cost query complete (23 Jul 2026):** S r1 = 19.76, D1 r1 = 21.97, and D1 r2 = 38.47
+marginal HQC/shot (all 95% confidence). Raw results: `results/lucj_helios_cost.json`.
+
+Still record per
 variant: native **`RZZ` count**, total native 2q, 2q depth, 1q count, SPAM ops, **predicted
-HQC/shot**, `n_qubits`. Compute `c_v = (C_v(n)-5)/n`, `n_max = ⌊(B-5)/c_v⌋`.
+HQC/shot**, `n_qubits` for the eventual truncated candidate ansatz.
 Also compile each to a **heavy-hex (IBM-style)** coupling map vs **Helios all-to-all** and
 tabulate 2q/SWAP/depth — the architecture claim. **Do not pick shot counts before this.**
 
@@ -60,21 +67,25 @@ Optionally add the **MPS emulator** for a full-72q *noiseless* S reference (boun
 iterations, D1/D2 density threshold, whether an extra LUCJ layer pays, dense-vs-sparse
 energy-per-sample.
 
+Use the 186,109.24-HQC emulator balance deliberately: local Aer remains the broad sweep engine;
+Helios-1E validates only finalists under the realistic error model. Initial Helios-1E cap:
+**50,000 HQC**, leaving >136,000 HQC for finalist tuning and reproductions.
+
 ## Phase 3.5 — 2Fe-2S (40q) hardware de-risk (⚛️, ~300 HQC)
 
 Before spending 72q budget, run the full pipeline on **2Fe-2S (40q)** hardware once: confirms
 Guppy 40q → Helios-1 → S-CORE end-to-end at real scale, cheaply.
 
-## Phase 4 — 4Fe-4S hardware campaign (⚛️, 5,000-HQC cap)
+## Phase 4 — 4Fe-4S hardware campaign (⚛️, 4,700 HQC after the 300-HQC de-risk)
 
 `max_cost` per job = a hard cap; jobs self-terminate above it.
 
 | Stage | Cap | Purpose | Stop-if |
 |-------|----:|---------|---------|
-| 4A pilots (S ≤250, D1 ≤350) | 600 | does 72q run? real cost? valid-`N` frac? unique dets? | cost ≫ predicted; valid-`N` collapses; D1 ≤ S |
-| 4B matched S vs D1 | 1,400 | **same shot count** (+ equal-HQC aux); energy/shot & /HQC | — |
-| 4C main (winner) | 2,400 | one big job; **shot-prefix curve** 25/50/100/200/400; bootstrap CI | — |
-| 4D replication | 400 | 2nd independent job → stability/reproducibility | — |
+| 4A full-LUCJ diagnostic | 1,100 | S r1 and D1 r1 at 25 matched shots; hardware baseline only | do not scale if diversity/validity is poor |
+| 4B truncated/ensemble pilot | 600 | validate the affordable finalist selected in Phase 3 | stop if projected accuracy needs more than 5,000 HQC |
+| 4C main (candidate winner) | 2,200 | one job/ensemble; shot-prefix curve sized from its live cost | — |
+| 4D replication | 600 | independent repeat → stability/reproducibility | — |
 | 4E reserve | 200 | not preallocated | — |
 
 ## Post-processing discipline
@@ -95,7 +106,11 @@ Guppy 40q → Helios-1 → S-CORE end-to-end at real scale, cheaply.
 4. Classical comparison (TrimCI −327.175; converged DMRG/SHCI when ready; E vs det count / time / memory).
 
 ## Immediate next code (🖥️ free, no HQC)
-1. `orbital_mutual_information` helper in block2 (screening input).
-2. **LUCJ → Guppy emitter** (native `RZZ`) — the one missing bridge; unblocks Phases 2-4.
-3. `qiskit-addon-sqd` integration in `sqd_core.py` (open-shell S-CORE recovery).
-4. Reduced-model driver (downfold → ref → emulator sweep).
+1. Run the **shot-scaling curve** on 16/24/28q with multiple seeds and extrapolate the required
+   determinant diversity to 72q.
+2. Build **chemistry-guided truncated LUCJ / circuit ensembles**: threshold small Givens angles,
+   preserve a connected spanning graph, and pool samples from complementary shallow circuits.
+3. Cost every finalist with `cost_full_lucj.py`'s 1/100-shot Helios-1SC method; reject candidates
+   whose 5,000-HQC shot count cannot meet the extrapolated requirement.
+4. Finish the 2Fe-2S 40q hardware-de-risk input and the converged 4Fe-4S DMRG/SHCI anchor.
+5. Produce the Helios all-to-all vs heavy-hex SWAP/depth comparison.

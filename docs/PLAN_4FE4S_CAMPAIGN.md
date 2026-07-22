@@ -33,8 +33,9 @@ refinements that matter, and the code stack to execute it most efficiently.
    + hardware. Net: S gets a full-72q *noiseless emulator* reference; D1/D2 don't.
 
 2. **The shot budget is genuinely tight — quantify it up front.** A dense 72q LUCJ is
-   ~2 HQC/shot, so the 2400-HQC main run buys **~1000 shots**. SQD on 72 qubits from ~1000
-   noisy shots is the campaign's central risk: you may not sample enough distinct valid
+   ~20–38 HQC/shot from the live Helios-1SC estimate, so the 2400-HQC main run buys only
+   **~62–121 shots** with full LUCJ. SQD on 72 qubits from such a small sample is the
+   campaign's central risk: you may not sample enough distinct valid
    determinants. This *raises* the stakes on (a) correlation screening (concentrate amplitude
    on few important configs), (b) configuration recovery (S-CORE), and (c) a *good* CCSD-seeded
    ansatz so HF-region samples aren't wasted. Your plan already leans this way — make it the
@@ -62,11 +63,11 @@ refinements that matter, and the code stack to execute it most efficiently.
 | Stage | Best tool | Status |
 |-------|-----------|--------|
 | Integrals, active spaces, CCSD seed, frozen-core reductions | **pyscf** (`CASCI/CASSCF`, `AVAS`, `mp2/ccsd`) | ✅ installed |
-| DMRG reference + **orbital mutual information** for screening | **block2** (`get_orbital_entropies`, 1-/2-orbital RDMs) | ✅ installed; MI helper to add |
-| **LUCJ ansatz** construction + CCSD seeding + screening | **ffsim** (Flatiron) — purpose-built for LUCJ (orbital rotations + diagonal Coulomb `RZZ`), t2→LUCJ params | ⬜ add `pip install ffsim` (build in a scratch env; use it to *design* params/edges, then emit Guppy) |
-| Circuit → Helios | **Guppy → HUGR → qnexus** | ✅ working (`guppy_ansatz.py`, `run_helios.py`) — generalize to LUCJ (native `RZZ` via `cx-rz-cx`) |
-| **SQD + S-CORE recovery** (open-shell) | **qiskit-addon-sqd** (self-consistent configuration recovery, spin-aware) feeding Helios samples; `pyscf.fci.selected_ci` for the fixed-space solve | ✅ core built (`sqd_core.py`); add qiskit-addon-sqd for recovery |
-| Cost/shot budgeting | Helios-1SC predicted cost → `n_max` formula | ✅ pattern in `run_helios.py` / HELIOS_DEV_GUIDE §4 |
+| DMRG correlation map for screening | **block2** density-density covariance workaround | ✅ `results/mi_4fe4s_36o.npy` built; block2 0.5.3 entropy path is broken |
+| **LUCJ ansatz** construction + CCSD seeding + screening | **ffsim** (Flatiron) — purpose-built for LUCJ (orbital rotations + diagonal Coulomb `RZZ`), t2→LUCJ params | ✅ implemented and pinned |
+| Circuit → Helios | **Guppy → HUGR → qnexus** | ✅ LUCJ passed Helios-1SC and small circuits ran on Helios-1E |
+| **SQD + S-CORE recovery** (open-shell) | **qiskit-addon-sqd** feeding Helios samples; `pyscf.fci.selected_ci` for the fixed-space solve | ✅ implemented and validated on noisy reduced models |
+| Cost/shot budgeting | Helios-1SC 1/100-shot native estimate → marginal cost | ✅ full LUCJ: 19.76–38.47 HQC/shot |
 
 **Why this stack is optimal:** ffsim gives you the *correct, efficient* LUCJ structure and
 CCSD-seeded parameters (don't hand-roll it); block2 gives the mutual-information matrix to
@@ -76,21 +77,21 @@ the only thing that actually runs on Helios. You already own the two hardest-won
 validated SQD core and the working Helios path).
 
 ### Build order (no HQC spent until Phase 2)
-1. **Screening kit** (classical, free): FCIDUMP hash-check → pyscf CASCI/NOs → block2 MI matrix
-   → rank Fe–Fe / Fe–S / opposite-spin pairs → emit S / D1 / D2 **edge sets**.
-2. **LUCJ→Guppy emitter**: ffsim LUCJ (orbital rotations + `RZZ` Jastrow on the selected edges,
+1. **Screening kit complete** (classical, free): downfolded models + block2 covariance matrix
+   rank Fe–Fe / Fe–S / opposite-spin pairs and emit S / D1 / D2 edge sets.
+2. **LUCJ→Guppy emitter complete**: ffsim LUCJ (orbital rotations + `RZZ` Jastrow on selected edges,
    CCSD-seeded) → generate Guppy source (native `RZZ` via `cx-rz-cx`) → HUGR. Assert
    `N_α, N_β, S_z` conservation by construction.
-3. **Reduced-model harness** (16/24/28/32q): pyscf downfold → FCI/DMRG ref → Helios-1E
+3. **Reduced-model harness built; extend it** (16/24/28/32q): pyscf downfold → FCI/DMRG ref → Helios-1E
    (noiseless + `QSystemErrorModel`) × {S,D1,D2} × {100,500,1000,5000 shots} × {postselect,
    S-CORE, cluster-aware} → SQD energy curves. **This chooses all tunables.**
-4. **Full-72q compile study** (Helios-1SC, free): S/D1/D2 → native `RZZ` count, 2q depth,
-   predicted cost, `n_max`. Plus the IBM-heavy-hex-vs-Helios-all-to-all compile comparison.
-5. **Hardware campaign** exactly as your Phase 4 (add the 2Fe-2S stepping-stone), strict
+4. **Full-72q LUCJ costing complete**; next cost truncated/ensemble finalists and finish the
+   IBM-heavy-hex-vs-Helios-all-to-all compile comparison.
+5. **Hardware campaign only after the shot-scaling gate**, with the 2Fe-2S stepping-stone and strict
    per-job `max_cost`, shot-prefix energy curves, ≥2 independent runs.
 
 ## Bottom line
-Viable — and better structured than most. The two things that will decide success are (a)
-**ansatz quality + screening** (because shots are scarce) and (b) **spin-correct S-CORE
-recovery**. Build the screening kit and the ffsim→Guppy LUCJ emitter next; both are free
-(no HQC) and unblock everything downstream.
+The original full-LUCJ hardware plan is **not viable at the available shot count**. The project
+remains viable if a chemistry-guided truncated ansatz or circuit ensemble passes reduced-model
+shot scaling. Spin-correct S-CORE is already working; cheap, reliable determinant sampling is
+now the decisive research contribution and the hardware go/no-go gate.

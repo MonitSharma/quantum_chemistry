@@ -1,3 +1,10 @@
+# Fully pinned, tested environment lock for CPython 3.11.
+# Do not install project packages into this environment without re-running:
+#   uv pip sync --python .venv-qtm/bin/python requirements.txt
+# Critical compatibility tuple: guppylang==0.21.16, hugr==0.16.0,
+# qnexus==0.46.0, pydantic==2.13.4. HUGR 0.18.2 imports successfully but
+# breaks Guppy compilation at runtime (Node.metadata is missing).
+
 annotated-types==0.7.0
 anyio==4.14.2
 certifi==2026.6.17

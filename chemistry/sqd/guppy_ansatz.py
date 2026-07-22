@@ -10,10 +10,10 @@ built from cx + ry (identity on |00>,|11>, mixes |01><->|10>), so every measured
 bitstring is a valid electron configuration.
 """
 from __future__ import annotations
-import os, importlib.util
+import importlib.util
+import os
+import tempfile
 import numpy as np
-
-GEN_PATH = os.path.join(os.path.dirname(__file__), "_generated_guppy_ansatz.py")
 
 
 def _hop_lines(a, b, theta):
@@ -63,12 +63,16 @@ def generate_source(norb, nelec, depth=2, seed=1):
 def build_hugr(norb, nelec, depth=2, seed=1):
     """Generate, import, and compile the Guppy ansatz to a HUGR package."""
     src, npar, nq = generate_source(norb, nelec, depth, seed)
-    with open(GEN_PATH, "w") as f:
-        f.write(src)
-    spec = importlib.util.spec_from_file_location("_generated_guppy_ansatz", GEN_PATH)
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    hugr_pkg = mod.main.compile()
+    # Guppy needs a real source file for introspection. Keep it temporary so a
+    # smoke test cannot overwrite the checked-in example generated program.
+    with tempfile.TemporaryDirectory(prefix="guppy-ansatz-") as tmpdir:
+        source_path = os.path.join(tmpdir, "generated_guppy_ansatz.py")
+        with open(source_path, "w") as f:
+            f.write(src)
+        spec = importlib.util.spec_from_file_location("_generated_guppy_ansatz", source_path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        hugr_pkg = mod.main.compile()
     return hugr_pkg, npar, nq
 
 

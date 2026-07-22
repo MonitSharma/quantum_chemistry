@@ -85,15 +85,25 @@ quantinuum-challenge/
   chemistry/
     validate/                 # DMRG / FCI classical anchors (block2, pyscf)
     sqd/                      # SQD pipeline (pytket → Helios → pyscf diagonalization)
-  requirements-qtm.txt        # pinned Quantinuum + chemistry stack
+  requirements.txt            # canonical install entrypoint
+  requirements-qtm.txt        # exact 103-package Python 3.11 lock
 ```
 
 ## Environment
 
 ```bash
 uv venv --python 3.11 .venv-qtm && source .venv-qtm/bin/activate
-uv pip install -r requirements-qtm.txt      # pytket 2.18, pytket-quantinuum, qnexus, pyscf 2.14
+uv pip sync requirements.txt                 # install the exact tested stack
+python scripts/check_environment.py --compile-smoke
 ```
+
+Use `uv pip sync requirements.txt` again after experimenting with additional
+packages. In particular, Guppy 0.21.16 requires the pinned `hugr==0.16.0` at
+runtime even though the published transitive constraints allow newer HUGR releases.
+
+**Available balance (23 Jul 2026):** 7,000 Helios hardware HQC and 186,109.24
+Helios-1E HQC. The full 72-qubit LUCJ costs 19.76–38.47 marginal HQC/shot, so it
+is a diagnostic baseline, not the primary hardware ansatz; see `PROGRESS.md`.
 
 Classical DMRG anchors use the separate block2 environment (Python 3.13) in
 `../qat-submissions`. Quantinuum access is via **Nexus** (already connected).

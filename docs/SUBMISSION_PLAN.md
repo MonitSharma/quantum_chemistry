@@ -71,10 +71,10 @@ visual strong-correlation showcase.
    - `pyscf` FCI for spaces where it fits in 36 GB (2Fe-2S borderline; N₂ points) →
      **exact** anchor.
    - **MettleQ** independent laptop tensor-network cross-check.
-3. **Ansatz:** LUCJ (local unitary cluster Jastrow) / k-uCJ style correlated state —
-   hardware-efficient on all-to-all, parameters seeded from CCSD amplitudes.
-4. **Quantum execution:** compile with `pytket` → run on **Helios-1E emulator**
-   first; measure in the computational basis; collect shot samples. Move to Helios
+3. **Ansatz:** chemistry-guided truncated LUCJ / shallow circuit ensemble, retaining
+   CCSD/DMRG-informed determinant sampling while removing full LUCJ's dominant orbital rotations.
+4. **Quantum execution:** construct with ffsim/pytket, emit **Guppy/HUGR**, and submit through
+   qnexus to **Helios-1E** first; measure in the computational basis. Move to Helios
    hardware only once emulator accuracy is validated.
 5. **SQD post-processing:** take the unique sampled configurations, build and
    diagonalize the Hamiltonian in that subspace (`pyscf` selected-CI machinery) →

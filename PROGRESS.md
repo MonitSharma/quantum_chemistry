@@ -112,14 +112,15 @@ end-to-end on genuine iron-sulfur data. **4Fe-4S CAS(8o) = 16 qubits, FCI −326
 
 ## ★★ Campaign-shaping cost finding — the full 72-qubit LUCJ is expensive
 Built the full 36-orbital LUCJ (structure) and measured: even the **sparse S variant at n_reps=1**
-transpiles to **7048 cx, depth 549** on 72 qubits → rough **~14 HQC/shot** → only **~170 shots**
-for a 2400-HQC run. **The orbital rotations (full 36×36 Givens ≈ 7000 cx) dominate; the S/D1/D2
+transpiles to **7048 cx, depth 549** on 72 qubits. The first local model estimated ~14 HQC/shot;
+the later live Helios-1SC query gives **19.76 HQC/shot → only 121 shots per 2400 HQC**.
+**The orbital rotations (full 36×36 Givens ≈ 7000 cx) dominate; the S/D1/D2
 Jastrow screening (35-380 pairs) barely changes the cost.** Implications:
 - The hardware shot budget is *even tighter* than the earlier ~1000-shot estimate → screening +
   S-CORE recovery + CCSD seeding are essential (all validated above).
 - **The ansatz likely needs cheaper orbital rotations** (shallower/local/truncated Givens, or
   fewer reps) to afford useful shot counts. This is the key open design question.
-- Helios-1SC will give the *native* cost after RZZ fusion (lower than the cx upper bound) — run it.
+- Helios-1SC native costing is complete; see the live table below.
 
 ## ★★★ RESOLVED — cheap ansatz beats full LUCJ for SQD (`chemistry/reduced/ansatz_compare.py`)
 Compared ansätze on the real 4Fe-4S CAS(8o), 72q cost projected, SQD noisy+S-CORE:
@@ -179,12 +180,12 @@ confirmed at the hardware pilot with a strict stop condition) before committing 
 | Reduced-model tuning driver (local, free) | ✅ |
 | Downfold 4Fe-4S → nested active spaces | ✅ (HF matches ref exactly) |
 | Reduced-model sweep on REAL 4Fe-4S | ✅ (D1+S-CORE → +0.78 mHa) |
-| 72q LUCJ cost measured (local) | ✅ (7048 cx → ~170 shots; orbital rot dominates) |
+| 72q LUCJ cost measured (Helios-1SC) | ✅ (S r1: 19.76 HQC/shot → 121 shots/2400) |
 | block2 MI for 4Fe-4S FCIDUMP | ✅ (`results/mi_4fe4s_36o.npy`; top pairs = frontier Fe-3d/S-3p) |
 | Cheaper-ansatz question | ⚠️ **NUANCED — random cheap ansatz is UNRELIABLE at scale (see CORRECTION)** |
 | Ansatz scaling verification (16/24/28q) | ✅ done — LUCJ reliable; random cheap erratic (0→135 mHa) |
 | **Cheap + reliable ansatz (shallow/truncated LUCJ)** | ☐ the real open problem |
-| Full-72q native cost on Helios-1SC (free) | ☐ |
+| Full-72q cost on Helios-1SC (free) | ✅ 95%-confidence native cost estimate |
 | Converged 4Fe-4S DMRG accuracy anchor | ☐ (partial checkpoint only) |
 
 **Every generic capability is built and validated on toy/real small systems.** What remains is
@@ -195,8 +196,8 @@ applying them to the *actual* 4Fe-4S 36-orbital problem and running the campaign
 1. **Guppy/HUGR is the only Helios path** — pytket and pytket-qir do not work.
 2. **Hardware noise breaks particle number in ~2/3 of shots** (measured on Helios-1E) — so
    S-CORE recovery is not optional, it's load-bearing.
-3. **Shots are the scarce resource** (~2 HQC/shot for a dense 72q LUCJ → ~1000 shots per main
-   run) — so correlation screening + a CCSD-seeded ansatz + recovery must do the heavy lifting.
+3. **Shots are the scarce resource** (Helios-1SC: ~20 HQC/shot for S r1, ~22 for D1 r1,
+   ~38 for D1 r2) — so full LUCJ cannot supply the ~2000 shots that worked on reduced models.
 4. **DMRG density-density covariance** is a robust screening signal (block2's entropy code is
    broken in 0.5.3 — documented workaround in place).
 
@@ -220,36 +221,41 @@ Remaining, in order:
 2. **Shot-scaling study** at fixed ansatz: how many shots to hold chemical accuracy as size grows
    16→24→28q? Extrapolate to 72q to see if the HQC budget can reach it *for any ansatz*. This is
    the go/no-go for the whole 72q SQD approach.
-3. **Full-72q native cost on Helios-1SC** (free): emit the chosen (brick-wall) Guppy HUGR and
-   compile → real native 2q/RZZ count + HQC/shot after fusion. Also all-to-all vs heavy-hex.
+3. **Full-72q candidate-ansatz cost on Helios-1SC** (free): full LUCJ is now costed; repeat the
+   same native cost query for whichever truncated/optimized ansatz survives reduced-model tests.
 4. **Converged 4Fe-4S DMRG accuracy anchor** (block2, `../qat-submissions`).
 5. Only then the **hardware campaign** (2Fe-2S 40q de-risk → 4Fe-4S pilots → matched variants →
    main + shot-prefix curve → replication), per `docs/CAMPAIGN_WORKPLAN.md`, strict 5,000-HQC cap.
-   **Use the correlation-aware brick-wall, not full LUCJ.**
+   **Do not commit to full LUCJ or the unreliable brick-wall until the cheap-reliable study passes.**
 
-## Helios cost of LUCJ (estimate — live query tool-blocked)
-Native 2q counts (pytket rebase to Helios ZZPhase gateset) + rough H-series cost model:
+## Helios cost of full 72-qubit LUCJ (live Helios-1SC estimate)
 
-| ansatz | native 2q | HQC/shot* | shots/2400 HQC | shots/5000 HQC |
-|---|---|---|---|---|
-| LUCJ S  r1 | 7048 | 14.2 | 169 | 352 |
-| LUCJ D1 r1 | 7972 | 16.0 | 149 | 312 |
-| LUCJ D1 r2 | 14036 | 28.1 | 85 | 177 |
+Queried with `qnexus.hugr.cost_confidence` at 1 and 100 shots on 23 Jul 2026. The marginal
+cost removes the fitted ~5–6 HQC fixed overhead. Nexus reported **95% confidence** for every
+point. CX counts are pre-fusion circuit counts; the HQC figures are the Helios-native estimate.
 
-*rough `(10·N_2q + 5·N_meas)/5000`. **LUCJ is genuinely expensive at 72q (~85-350 shots for the
-whole hardware budget).** All-to-all keeps these O(norb²) orbital-rotation gates *native* (no SWAP
+| ansatz | pre-fusion CX | marginal HQC/shot | shots/2400 | shots/5000 | shots/7000 |
+|---|---|---|---|---|---|
+| LUCJ S r1 | 7048 | 19.76 | 121 | 252 | 354 |
+| LUCJ D1 r1 | 7972 | 21.97 | 108 | 227 | 318 |
+| LUCJ D1 r2 | 14036 | 38.47 | 62 | 129 | 181 |
+
+**LUCJ is genuinely expensive at 72q (~60–250 shots for the stated budgets).** All-to-all keeps
+these O(norb²) orbital-rotation gates native (no SWAP
 inflation — the Helios advantage; on heavy-hex they'd balloon further), but the absolute count is
 high. Decision-relevant: with S-CORE the reduced models reached chemical accuracy at ~2000 shots —
 72q affords far fewer, so the **shot-scaling extrapolation is the real go/no-go**, and LUCJ-r1 (not
 r2) is the affordability sweet spot.
 
-> ⚠️ **TOOLING BLOCKER (fix before any live Helios run):** installing ffsim/qiskit-addon-sqd pulled
-> **pydantic 2.13.4**, whose stricter `BaseModel.__init__` breaks **qnexus 0.46.0** submission
-> (`execute`/`start_execute_job` → `TypeError: BaseModel.__init__() takes 1 positional argument`).
-> qnexus is already latest, so the fix is a **separate qnexus env** (qnexus + `pydantic<2.11`) that
-> submits pre-built HUGR files, OR pin `pydantic<2.11` and re-check the chemistry stack. The
-> construction/sim pipeline is unaffected — only Nexus submission is blocked. This is why the exact
-> Helios-1SC cost query couldn't run; the table above is the native-gate estimate instead.
+> ✅ **TOOLING BLOCKER RESOLVED (23 Jul 2026):** the environment had drifted from the checked-in
+> pins: `hugr==0.18.2` was installed although `requirements-qtm.txt` specifies `hugr==0.16.0`.
+> That mismatch breaks Guppy compilation (`AttributeError: 'Node' object has no attribute
+> 'metadata'`). Restoring HUGR 0.16.0 fixes the complete path: LUCJ construction → Guppy/HUGR →
+> qnexus 0.46.0 → Helios-1SC. **Pydantic 2.13.4 is working and was not the root cause; no separate
+> Nexus environment is needed.** The 8-qubit LUCJ smoke passed Helios-1SC after the repair. Use
+> `uv pip sync requirements.txt` plus `python scripts/check_environment.py --compile-smoke`
+> before Nexus work. The full 72-qubit costing jobs now succeed; raw results are in
+> `results/lucj_helios_cost.json` and the reusable driver is `chemistry/sqd/cost_full_lucj.py`.
 
 ## How to resume (orientation for a future agent)
 - **Read order:** this file → `README.md` → `docs/CAMPAIGN_WORKPLAN.md` → `HELIOS_DEV_GUIDE.md`.
@@ -259,4 +265,5 @@ r2) is the affordability sweet spot.
   `--device Helios-1SC` free, `--device Helios-1E` costs HQC), `chemistry/reduced/run_reduced.py`
   (all free), `chemistry/sqd/sqd_recovery.py` (self-test), `chemistry/screening/dmrg_mutual_info.py`.
 - **Do NOT** spend hardware HQC without an explicit go; validate on local sim + Helios-1SC first.
-- **Budgets:** hardware 7,539 HQC (campaign cap 5,000); emulators 187,022 HQC.
+- **Balances (23 Jul 2026):** hardware 7,000 HQC (working campaign cap 5,000; reserve 2,000);
+  Helios-1E 186,109.24 HQC (initial development cap 50,000).
