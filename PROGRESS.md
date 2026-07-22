@@ -137,13 +137,32 @@ Compared ansätze on the real 4Fe-4S CAS(8o), 72q cost projected, SQD noisy+S-CO
 diverse valid determinants*, not to be a good variational state — LUCJ's dense orbital rotations
 are largely wasted for SQD. **This resolves the 72q viability problem: use the brick-wall.**
 
-**Honest caveat / next refinement:** this is on the 16q reduced model (small determinant space).
-At 72q the determinant space is astronomically larger, and a *random* brick-wall may sample too
-diffusely — sampling the RIGHT determinants may need correlation guidance. So the recommended
-ansatz is a **correlation-aware cheap brick-wall**: put the number-preserving hops on the
-MI-screened correlated pairs (`results/mi_4fe4s_36o.npy` — Fe-Fe/Fe-S/frontier), i.e. cheap
-*and* informed. Verify the brick-wall advantage holds on the larger reduced models (24/28q)
-before committing hardware. The `ansatz.py` brick-wall + `guppy_ansatz.py` already emit to Helios.
+## ★★★★ CORRECTION — the "brick-wall wins" claim does NOT survive scaling (`verify_scaling.py`)
+Tested random vs correlation-guided brick vs LUCJ across sizes (SQD noisy+S-CORE, 2000 shots):
+
+| size | LUCJ-D1 r2 | brick random L6 | brick MI-only L6 | brick NN+corr L6 |
+|---|---|---|---|---|
+| 16q | 0.78 | 0.09 | 12.92 | 0.00 |
+| 24q | 3.61 | 3.07 | 37.74 | **135.31** |
+| 28q | 7.57 | 7.99 | 40.12 | — |
+
+**Conclusions (these overturn the earlier over-claim):**
+1. **MI-only hops break sampling connectivity** — some orbitals get no hop → whole determinant
+   classes unreachable → terrible (13-40 mHa). Correlation-focus without a *spanning* graph fails.
+2. **Random-parameter cheap ansätze are UNRELIABLE at scale** — NN+corr swings 0.00 mHa (16q) →
+   135 mHa (24q). A single random-seed run cannot be trusted; the variance is huge.
+3. **LUCJ degrades *smoothly and predictably* (0.78→3.61→7.57)** because it is CCSD-seeded — good
+   parameters concentrate amplitude on the physically important determinants. This reliability is
+   *why the SQD literature uses LUCJ*, not (only) its energy.
+4. **All ansätze degrade with system size at fixed shots** — the determinant space grows and 2000
+   shots cover less of it. This is the fundamental SQD-at-scale challenge, ansatz-independent, and
+   the real risk at 72q.
+
+**Corrected takeaway:** "random cheap ansatz" is NOT the answer (the user's skepticism was right).
+The real tension is *cheap + reliable + samples-the-right-determinants*, which is an open problem.
+Candidates: a **shallow/truncated LUCJ** (keep the CCSD-seeded chemistry, cut depth/reps to reduce
+cost) or parameter-*optimizing* a cheap ansatz. This must be resolved on the reduced models (and
+confirmed at the hardware pilot with a strict stop condition) before committing 72q budget.
 
 ---
 
@@ -162,9 +181,9 @@ before committing hardware. The `ansatz.py` brick-wall + `guppy_ansatz.py` alrea
 | Reduced-model sweep on REAL 4Fe-4S | ✅ (D1+S-CORE → +0.78 mHa) |
 | 72q LUCJ cost measured (local) | ✅ (7048 cx → ~170 shots; orbital rot dominates) |
 | block2 MI for 4Fe-4S FCIDUMP | ✅ (`results/mi_4fe4s_36o.npy`; top pairs = frontier Fe-3d/S-3p) |
-| **Cheaper ansatz question** | ✅ **RESOLVED — brick-wall 17× cheaper + more accurate for SQD** |
-| Correlation-aware cheap brick-wall (MI-guided) | ✅ built (`ansatz.py hop_pairs=`); cheap-confirmed |
-| Verify MI-guided helps vs random at 24/28q | ☐ next (accuracy, larger det space) |
+| Cheaper-ansatz question | ⚠️ **NUANCED — random cheap ansatz is UNRELIABLE at scale (see CORRECTION)** |
+| Ansatz scaling verification (16/24/28q) | ✅ done — LUCJ reliable; random cheap erratic (0→135 mHa) |
+| **Cheap + reliable ansatz (shallow/truncated LUCJ)** | ☐ the real open problem |
 | Full-72q native cost on Helios-1SC (free) | ☐ |
 | Converged 4Fe-4S DMRG accuracy anchor | ☐ (partial checkpoint only) |
 
@@ -191,15 +210,16 @@ DMRG correlations. Concretely, in order:
 block2 MI on 36o (✅), **cheaper-ansatz question resolved — brick-wall wins (✅)**.
 Remaining, in order:
 
-1. **[DONE] Correlation-aware cheap brick-wall** — `ansatz.py build_correlated_ansatz(hop_pairs=...)`
-   places hops on the MI-screened Fe-Fe/Fe-S pairs. Confirmed cheap at 72q: top-35 pairs L=6 =
-   **840 2q-gates** (same as random brick, 17× below LUCJ); tunable 432-1440 by pair count.
-   → **This is the recommended campaign ansatz.**
-2. **[NEXT] Verify MI-guided helps at larger reduced models** (24/28q): use
-   `run_reduced.py --fcidump <4fe_4s> --ncas 12/14` with the brick-wall (random vs MI-guided
-   hop_pairs from the *reduced-basis* correlation) — does MI-guidance beat random as the
-   determinant space grows? Pick the depth L and pair count. (24q AerBackend sims are slower —
-   use modest shots.) `guppy_ansatz.py` needs a `hop_pairs` passthrough too for the Helios emit.
+1. **[THE open problem] A cheap AND reliable ansatz.** Scaling showed random cheap ansätze are
+   erratic and MI-only breaks connectivity; LUCJ is reliable but ~17× too expensive at 72q. Try:
+   (a) **shallow/truncated LUCJ** — keep the CCSD-seeded orbital rotations but cap the Givens
+   depth / use `n_reps=1` / drop small-angle gates, and measure the accuracy-vs-cost curve on the
+   reduced models; (b) **parameter-optimize** a cheap connected ansatz (VQE-lite) so it isn't
+   random. Resolve on 16/24/28q with **multiple seeds** (single runs are untrustworthy — see the
+   135 mHa swing). Only a *reliable* cheap ansatz justifies the 72q run.
+2. **Shot-scaling study** at fixed ansatz: how many shots to hold chemical accuracy as size grows
+   16→24→28q? Extrapolate to 72q to see if the HQC budget can reach it *for any ansatz*. This is
+   the go/no-go for the whole 72q SQD approach.
 3. **Full-72q native cost on Helios-1SC** (free): emit the chosen (brick-wall) Guppy HUGR and
    compile → real native 2q/RZZ count + HQC/shot after fusion. Also all-to-all vs heavy-hex.
 4. **Converged 4Fe-4S DMRG accuracy anchor** (block2, `../qat-submissions`).
