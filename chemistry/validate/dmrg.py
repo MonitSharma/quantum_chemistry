@@ -156,12 +156,22 @@ class ResourceMonitor:
     def sample(self) -> None:
         if self._process is not None:
             try:
-                self.peak_rss_bytes = max(
-                    self.peak_rss_bytes,
-                    int(self._process.memory_info().rss),
-                )
-                times = self._process.cpu_times()
-                self.cpu_time_s = float(times.user + times.system)
+                procs = [self._process]
+                try:
+                    procs.extend(self._process.children(recursive=True))
+                except Exception:
+                    pass
+                total_rss = 0
+                total_cpu = 0.0
+                for proc in procs:
+                    try:
+                        total_rss += proc.memory_info().rss
+                        times = proc.cpu_times()
+                        total_cpu += times.user + times.system
+                    except Exception:
+                        pass
+                self.peak_rss_bytes = max(self.peak_rss_bytes, int(total_rss))
+                self.cpu_time_s = float(total_cpu)
             except Exception:
                 pass
         try:
@@ -514,12 +524,16 @@ def _parse_stage(
         if len(discarded_weights) and math.isfinite(float(discarded_weights[-1]))
         else None
     )
-    final_noise = float(noises[min(n - 1, len(noises) - 1)]) if noises else 0.0
-    converged = bool(
-        n >= 2
-        and final_noise == 0.0
-        and abs(float(energies_array[-1] - energies_array[-2])) <= energy_tolerance
-    )
+    n_stable = 3
+    if n < n_stable + 1:
+        converged = False
+    else:
+        tail_noises = noises[-n_stable:] if len(noises) >= n_stable else noises
+        tail_deltas = np.diff(energies_array[-(n_stable + 1):])
+        converged = bool(
+            all(noise == 0.0 for noise in tail_noises)
+            and np.max(np.abs(tail_deltas)) <= energy_tolerance
+        )
 
     return StageResult(
         phase=phase,

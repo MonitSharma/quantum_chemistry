@@ -60,6 +60,11 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
         help="Scan the full CI vector for inverse participation statistics",
     )
+    parser.add_argument(
+        "--initial-ci-vector",
+        type=Path,
+        help="Optional path to a saved numpy .npy CI vector to resume/seed the Davidson solver",
+    )
     parser.add_argument("--skip-rdm", action="store_true")
     parser.add_argument("--force", action="store_true")
     return parser.parse_args()
@@ -163,12 +168,22 @@ class ProcessMonitor:
         if self._process is None:
             return
         try:
-            self.peak_rss_bytes = max(
-                self.peak_rss_bytes,
-                int(self._process.memory_info().rss),
-            )
-            times = self._process.cpu_times()
-            self.cpu_time_s = float(times.user + times.system)
+            procs = [self._process]
+            try:
+                procs.extend(self._process.children(recursive=True))
+            except Exception:
+                pass
+            total_rss = 0
+            total_cpu = 0.0
+            for proc in procs:
+                try:
+                    total_rss += proc.memory_info().rss
+                    times = proc.cpu_times()
+                    total_cpu += times.user + times.system
+                except Exception:
+                    pass
+            self.peak_rss_bytes = max(self.peak_rss_bytes, int(total_rss))
+            self.cpu_time_s = float(total_cpu)
         except Exception:
             pass
 
@@ -349,6 +364,16 @@ def main() -> int:
         )
         atomic_write_json(output, result)
 
+        ci0 = None
+        if args.initial_ci_vector is not None:
+            ci_path = args.initial_ci_vector.expanduser().resolve()
+            if ci_path.is_file():
+                logger.info("Loading initial CI vector from %s", ci_path)
+                ci0 = np.load(ci_path)
+                config["initial_ci_vector"] = str(ci_path)
+            else:
+                logger.warning("Initial CI vector file not found: %s", ci_path)
+
         solver, solver_name = make_solver(fci, args.solver, ms2, nelec)
         solver.max_memory = int(args.max_memory_mb)
         solver.conv_tol = float(args.conv_tol)
@@ -372,6 +397,7 @@ def main() -> int:
                 norb,
                 nelec,
                 ecore=ecore,
+                ci0=ci0,
             )
         except Exception as first_error:
             if args.solver != "auto" or solver_name != "direct_spin0":
@@ -394,6 +420,7 @@ def main() -> int:
                 norb,
                 nelec,
                 ecore=ecore,
+                ci0=ci0,
             )
 
         solver_wall = time.perf_counter() - solver_started
