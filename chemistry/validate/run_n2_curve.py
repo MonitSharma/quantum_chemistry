@@ -392,6 +392,9 @@ def main() -> int:
         )
 
     summary["best_curve"] = best_rows
+    has_unconverged = any(bool(row.get("is_bound_only")) for row in best_rows)
+    summary["contains_unconverged_points"] = has_unconverged
+
     curve_points = [
         (float(row["bond_length_angstrom"]), float(row["best_variational_energy"]))
         for row in best_rows
@@ -402,11 +405,19 @@ def main() -> int:
             "bond_length_angstrom": grid_minimum[0],
             "energy_hartree": grid_minimum[1],
         }
-        summary["quadratic_minimum"] = quadratic_minimum(curve_points)
-        largest_r = max(curve_points, key=lambda pair: pair[0])
-        summary["finite_grid_dissociation_difference_hartree"] = (
-            largest_r[1] - grid_minimum[1]
-        )
+        if has_unconverged:
+            logger.warning(
+                "N2 curve contains unconverged (bound-only) points; "
+                "setting quadratic_minimum and dissociation difference to None."
+            )
+            summary["quadratic_minimum"] = None
+            summary["finite_grid_dissociation_difference_hartree"] = None
+        else:
+            summary["quadratic_minimum"] = quadratic_minimum(curve_points)
+            largest_r = max(curve_points, key=lambda pair: pair[0])
+            summary["finite_grid_dissociation_difference_hartree"] = (
+                largest_r[1] - grid_minimum[1]
+            )
 
     summary["finished_unix"] = time.time()
     summary["n_failures"] = failures
