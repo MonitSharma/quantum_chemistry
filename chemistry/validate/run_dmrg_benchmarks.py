@@ -66,7 +66,7 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--only",
-        choices=("all", "anderson", "4fe4s"),
+        choices=("all", "anderson", "4fe4s", "2fe2s"),
         default="all",
     )
     parser.add_argument("--threads", type=int, default=8)
@@ -130,6 +130,13 @@ def resolve_unique_file(root: Path, filename: str) -> Path:
 def specs_for_profile(profile: str) -> dict[str, BenchmarkSpec]:
     if profile == "smoke":
         return {
+            "2fe2s": BenchmarkSpec(
+                name="2fe_2s_30e_20o",
+                filename="2fe_2s_30e_20o.fcidump",
+                bond_dimensions=(250, 500),
+                reverse_bond_dimensions=(),
+                stack_memory_gb=6.0,
+            ),
             "anderson": BenchmarkSpec(
                 name="anderson_impurity_model",
                 filename="anderson_impurity_model_4i_28b_32e.fcidump",
@@ -147,6 +154,13 @@ def specs_for_profile(profile: str) -> dict[str, BenchmarkSpec]:
         }
     if profile == "laptop":
         return {
+            "2fe2s": BenchmarkSpec(
+                name="2fe_2s_30e_20o",
+                filename="2fe_2s_30e_20o.fcidump",
+                bond_dimensions=(500, 1000, 2000, 4000),
+                reverse_bond_dimensions=(4000, 3000, 2000, 1000),
+                stack_memory_gb=10.0,
+            ),
             "anderson": BenchmarkSpec(
                 name="anderson_impurity_model",
                 filename="anderson_impurity_model_4i_28b_32e.fcidump",
@@ -164,6 +178,13 @@ def specs_for_profile(profile: str) -> dict[str, BenchmarkSpec]:
         }
     if profile == "hpc":
         return {
+            "2fe2s": BenchmarkSpec(
+                name="2fe_2s_30e_20o",
+                filename="2fe_2s_30e_20o.fcidump",
+                bond_dimensions=(500, 1000, 2000, 4000, 6000),
+                reverse_bond_dimensions=(6000, 5000, 4000, 3000),
+                stack_memory_gb=32.0,
+            ),
             "anderson": BenchmarkSpec(
                 name="anderson_impurity_model",
                 filename="anderson_impurity_model_4i_28b_32e.fcidump",

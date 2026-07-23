@@ -427,7 +427,24 @@ def main() -> int:
                 },
             }
         )
-        atomic_write_json(output, result)
+        analysis_dir = output.parent / f"{output.stem}_analysis"
+        analysis_dir.mkdir(parents=True, exist_ok=True)
+        ci_checkpoint_path = analysis_dir / "ci_vector.npy"
+
+        def davidson_checkpoint_callback(envs):
+            civec_current = envs.get("civec")
+            if civec_current is None:
+                civec_current = envs.get("x0")
+            if civec_current is None:
+                civec_current = envs.get("ci0")
+            if civec_current is not None:
+                try:
+                    np.save(ci_checkpoint_path, np.asarray(civec_current, dtype=np.float64))
+                except Exception:
+                    pass
+
+        if args.save_ci_vector:
+            solver.callback = davidson_checkpoint_callback
 
         logger.info(
             "Starting %s: %d alpha strings x %d beta strings = %d determinants",

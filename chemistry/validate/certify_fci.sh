@@ -6,6 +6,9 @@ export MKL_NUM_THREADS=1
 export OPENBLAS_NUM_THREADS=1
 export VECLIB_MAXIMUM_THREADS=1
 
+export PYSCF_TMPDIR="${HOME}/scratch/pyscf"
+mkdir -p "${PYSCF_TMPDIR}"
+
 WORKSPACE_DIR="/mnt/c/Users/monitsharma/Downloads/quantinuum-challenge"
 HAMILTONIAN_ROOT="/mnt/c/Users/monitsharma/Downloads/SMU-Quantum-Repos/qat-peaked-p11-p12/quantum-advantage-tracker.github.io-main/data/variational-problems/hamiltonians"
 PYTHON_BIN="/home/monitsharma/.venv-block2/bin/python"
