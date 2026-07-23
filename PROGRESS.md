@@ -3,6 +3,14 @@
 A running record of what's built, how, the results, and next steps. Companion to
 `README.md` (overview), `docs/` (plans), and `HELIOS_DEV_GUIDE.md` (how to code for Helios).
 
+> **▶ Current focus (2026-07-23): N₂.** Start here, not below —
+> `docs/N2_CAMPAIGN.md` (state, open questions, next actions) ·
+> `docs/N2_PROBLEM.md` (what the problem is and why it's hard) ·
+> `docs/INFRA_STATE.md` (how to run the suite, machine limits, what was fixed).
+> The [2Fe-2S] certification track is **paused** — it does not fit in 15.5 GB of RAM as
+> configured; see `docs/INFRA_STATE.md` §4. [4Fe-4S] is deprioritised and now opt-in behind
+> `--with-4fe4s`. Anderson impurity model is problem three.
+
 **Goal:** a rigorous, hardware-validated **SQD** (sample-based quantum diagonalization)
 workflow for strongly-correlated iron-sulfur clusters, running on **Quantinuum Helios**,
 benchmarked against DMRG/FCI — for the Chemistry theme.

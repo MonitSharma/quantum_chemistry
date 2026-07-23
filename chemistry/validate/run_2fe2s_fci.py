@@ -71,6 +71,25 @@ def parse_args() -> argparse.Namespace:
         type=Path,
         help="Optional path to a saved numpy .npy CI vector to resume/seed the Davidson solver",
     )
+    parser.add_argument(
+        "--checkpoint-dir",
+        type=Path,
+        help=(
+            "Directory for periodic Davidson CI checkpoints. Defaults to "
+            "$PYSCF_TMPDIR/<output stem>_ckpt so the multi-GB writes stay on "
+            "the native scratch filesystem, falling back to the analysis dir"
+        ),
+    )
+    parser.add_argument(
+        "--checkpoint-min-interval-s",
+        type=float,
+        default=120.0,
+        help=(
+            "Minimum wall seconds between CI checkpoint writes. A CAS(30e,20o) "
+            "vector is ~1.9 GB, so writing every Davidson cycle is pure I/O "
+            "cost; 0 disables throttling"
+        ),
+    )
     parser.add_argument("--skip-rdm", action="store_true")
     parser.add_argument("--force", action="store_true")
     return parser.parse_args()
@@ -80,14 +99,17 @@ def configure_threads(n_threads: int) -> None:
     if n_threads <= 0:
         raise ValueError("--threads must be positive")
     value = str(n_threads)
+    # OMP drives the PySCF parallel region and always follows --threads.
+    os.environ["OMP_NUM_THREADS"] = value
+    # The BLAS layers default to serial so they cannot oversubscribe that
+    # region; a value already set in the environment is left untouched.
     for name in (
-        "OMP_NUM_THREADS",
         "MKL_NUM_THREADS",
         "OPENBLAS_NUM_THREADS",
         "VECLIB_MAXIMUM_THREADS",
         "NUMEXPR_NUM_THREADS",
     ):
-        os.environ[name] = value
+        os.environ.setdefault(name, "1")
 
 
 def setup_logging(output: Path) -> logging.Logger:
@@ -141,6 +163,25 @@ def atomic_write_json(path: Path, payload: dict[str, Any]) -> None:
     temporary = path.with_suffix(path.suffix + ".tmp")
     with temporary.open("w", encoding="utf-8") as handle:
         json.dump(payload, handle, indent=2, sort_keys=True)
+        handle.flush()
+        os.fsync(handle.fileno())
+    os.replace(temporary, path)
+
+
+def atomic_save_npy(path: Path, array: Any) -> None:
+    """Write a .npy through a temp file so an interrupt cannot corrupt it.
+
+    ``np.save`` truncates the destination in place, which would leave a
+    half-written checkpoint exactly in the case checkpointing exists for.
+    The temp file is opened by handle because ``np.save`` appends ``.npy``
+    to any path that does not already end in it.
+    """
+    import numpy as np
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name(path.name + ".tmp")
+    with temporary.open("wb") as handle:
+        np.save(handle, array)
         handle.flush()
         os.fsync(handle.fileno())
     os.replace(temporary, path)
@@ -429,22 +470,60 @@ def main() -> int:
         )
         analysis_dir = output.parent / f"{output.stem}_analysis"
         analysis_dir.mkdir(parents=True, exist_ok=True)
-        ci_checkpoint_path = analysis_dir / "ci_vector.npy"
 
-        def davidson_checkpoint_callback(envs):
-            civec_current = envs.get("civec")
-            if civec_current is None:
-                civec_current = envs.get("x0")
-            if civec_current is None:
-                civec_current = envs.get("ci0")
-            if civec_current is not None:
-                try:
-                    np.save(ci_checkpoint_path, np.asarray(civec_current, dtype=np.float64))
-                except Exception:
-                    pass
+        # A CAS(30e,20o) CI vector is ~1.9 GB, so keep the periodic checkpoints
+        # off the 9p /mnt/c mount and on the native scratch filesystem.
+        if args.checkpoint_dir is not None:
+            checkpoint_dir = args.checkpoint_dir.expanduser().resolve()
+        elif os.environ.get("PYSCF_TMPDIR"):
+            checkpoint_dir = (
+                Path(os.environ["PYSCF_TMPDIR"]).expanduser().resolve()
+                / f"{output.stem}_ckpt"
+            )
+        else:
+            checkpoint_dir = analysis_dir
+        checkpoint_dir.mkdir(parents=True, exist_ok=True)
+        ci_checkpoint_path = checkpoint_dir / "ci_vector.npy"
+        result["ci_checkpoint_path"] = str(ci_checkpoint_path)
+        checkpoint_state = {"last_write": 0.0, "count": 0}
 
-        if args.save_ci_vector:
-            solver.callback = davidson_checkpoint_callback
+        def davidson_checkpoint_callback(envs: dict[str, Any]) -> None:
+            # lib.davidson1 exposes the current Ritz vectors as ``x0`` and has
+            # no ``civec``/``ci0`` locals. ``x0`` is a 2-D (nroots, ndet) array
+            # at the in-loop callback site and a list of vectors at the later
+            # one, so index it rather than testing it for truthiness.
+            vectors = envs.get("x0")
+            if vectors is None:
+                return
+            try:
+                current = np.asarray(vectors[0])
+            except (IndexError, KeyError, TypeError):
+                return
+            if current.ndim != 1 or current.size == 0:
+                return
+            now = time.perf_counter()
+            elapsed = now - checkpoint_state["last_write"]
+            if checkpoint_state["count"] and elapsed < args.checkpoint_min_interval_s:
+                return
+            try:
+                atomic_save_npy(ci_checkpoint_path, current)
+            except Exception:
+                logger.warning("CI checkpoint write failed", exc_info=True)
+                return
+            checkpoint_state["last_write"] = time.perf_counter()
+            checkpoint_state["count"] += 1
+            logger.info(
+                "CI checkpoint %d written at Davidson cycle %s: %s",
+                checkpoint_state["count"],
+                envs.get("icyc"),
+                ci_checkpoint_path,
+            )
+
+        # PySCF's FCI solvers never read a ``callback`` attribute; the hook only
+        # reaches lib.davidson1 when forwarded through kernel(**kwargs).
+        checkpoint_callback = (
+            davidson_checkpoint_callback if args.save_ci_vector else None
+        )
 
         logger.info(
             "Starting %s: %d alpha strings x %d beta strings = %d determinants",
@@ -462,6 +541,7 @@ def main() -> int:
                 nelec,
                 ecore=ecore,
                 ci0=ci0,
+                callback=checkpoint_callback,
             )
         except Exception as first_error:
             if args.solver != "auto" or solver_name != "direct_spin0":
@@ -486,6 +566,7 @@ def main() -> int:
                 nelec,
                 ecore=ecore,
                 ci0=ci0,
+                callback=checkpoint_callback,
             )
 
         solver_wall = time.perf_counter() - solver_started
@@ -504,8 +585,7 @@ def main() -> int:
             }
         )
 
-        analysis_dir = output.parent / f"{output.stem}_analysis"
-        analysis_dir.mkdir(parents=True, exist_ok=True)
+        result["ci_checkpoints_written"] = checkpoint_state["count"]
 
         if not args.skip_rdm:
             rdm_started = time.perf_counter()
@@ -537,7 +617,7 @@ def main() -> int:
 
         if args.save_ci_vector:
             vector_path = analysis_dir / "ci_vector.npy"
-            np.save(vector_path, np.asarray(civec))
+            atomic_save_npy(vector_path, np.asarray(civec))
             result["ci_vector_path"] = str(vector_path)
 
         monitor.sample()

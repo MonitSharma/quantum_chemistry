@@ -40,7 +40,8 @@ echo "Start Time: $(date)"
   --threads 8 \
   --compute-observables \
   --force \
-  > "${RESULTS_ROOT}/stage_2fe2s_dmrg.log" 2>&1
+  > "${RESULTS_ROOT}/stage_2fe2s_dmrg.log" 2>&1 \
+  || echo "[WARNING] 2Fe-2S DMRG exited non-zero (failure or non-convergence); see stage_2fe2s_dmrg.log"
 echo "[DMRG STAGE 1/3] Completed at $(date)"
 
 # --------------------------------------------------------------------------
@@ -58,7 +59,8 @@ echo "Start Time: $(date)"
   --compute-observables \
   --sample-csfs 100000 \
   --force \
-  > "${RESULTS_ROOT}/stage_anderson.log" 2>&1
+  > "${RESULTS_ROOT}/stage_anderson.log" 2>&1 \
+  || echo "[WARNING] Anderson DMRG exited non-zero (failure or non-convergence); see stage_anderson.log"
 echo "[DMRG STAGE 2/3] Completed at $(date)"
 
 # --------------------------------------------------------------------------
@@ -74,7 +76,8 @@ echo "Start Time: $(date)"
   --threads 8 \
   --compute-observables \
   --force \
-  > "${RESULTS_ROOT}/stage_n2_curve.log" 2>&1
+  > "${RESULTS_ROOT}/stage_n2_curve.log" 2>&1 \
+  || echo "[WARNING] N2 curve DMRG exited non-zero (failure or non-convergence); see stage_n2_curve.log"
 echo "[DMRG STAGE 3/3] Completed at $(date)"
 
 # --------------------------------------------------------------------------

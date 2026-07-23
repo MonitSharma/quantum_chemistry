@@ -75,7 +75,7 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--profile",
-        choices=("smoke", "laptop", "high_accuracy"),
+        choices=("smoke", "laptop", "high_accuracy", "overnight", "overnight_deep"),
         default="laptop",
     )
     parser.add_argument(
@@ -116,6 +116,18 @@ def profile_settings(name: str) -> CurveProfile:
             (2000, 1600, 1200, 800),
             16.0,
         )
+    # Profiles sized for a 15.5 GB workstation from measured R=0.8 timings:
+    # 53.9 s/sweep at M=250 and 207.0 s/sweep at M=500, i.e. 3.83x per doubling
+    # (~M^1.94). The reverse schedule is dropped because dmrg.py spends a full
+    # maximum_sweeps at *each* reverse bond dimension, which alone exceeds an
+    # overnight budget; the forward stages still give three (M, DW, E) points to
+    # extrapolate from, against the two we have today.
+    if name == "overnight":
+        # ~3.5 h per geometry at --max-sweeps 12. Three geometries fit 10-12 h.
+        return CurveProfile((250, 500, 1000), (), 6.0)
+    if name == "overnight_deep":
+        # Single geometry only: M=1500 costs ~2.2x the M=1000 stage.
+        return CurveProfile((250, 500, 1000, 1500), (), 6.0)
     raise ValueError(name)
 
 

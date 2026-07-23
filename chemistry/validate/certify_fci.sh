@@ -30,7 +30,7 @@ cat <<EOF > "${RESULTS_ROOT}/fci_certification_metadata.json"
 {
   "git_commit": "${GIT_COMMIT}",
   "git_branch": "${GIT_BRANCH}",
-  "git_tag": "classical-certification-v1",
+  "git_tag": "classical-certification-v2",
   "started_timestamp": "$(date -u +"%Y-%m-%dT%H:%M:%SZ")"
 }
 EOF
@@ -45,13 +45,22 @@ echo "Start Time: $(date)"
 INITIAL_CI_FLAG=""
 PREV_VECTOR="${INITIAL_CI_VECTOR:-}"
 if [ -z "${PREV_VECTOR}" ]; then
+    # The most recently written candidate wins: a mid-Davidson checkpoint from
+    # an interrupted run is newer, and therefore closer to converged, than the
+    # final vector of any older completed run.
+    NEWEST_MTIME=0
     for cand in \
+        "${PYSCF_TMPDIR}/2fe2s_fci_spin1_ckpt/ci_vector.npy" \
+        "${RESULTS_ROOT}/2fe2s_fci_spin1_analysis/ci_vector.npy" \
         "${WORKSPACE_DIR}/results/production_fresh/2fe2s_fci_results_fresh_analysis/ci_vector.npy" \
         "${WORKSPACE_DIR}/results/2fe2s_fci_spin1_analysis/ci_vector.npy" \
         "${WORKSPACE_DIR}/results/ci_vector.npy"; do
         if [ -f "${cand}" ]; then
-            PREV_VECTOR="${cand}"
-            break
+            CAND_MTIME=$(stat -c %Y "${cand}")
+            if [ "${CAND_MTIME}" -gt "${NEWEST_MTIME}" ]; then
+                NEWEST_MTIME="${CAND_MTIME}"
+                PREV_VECTOR="${cand}"
+            fi
         fi
     done
 fi
@@ -63,7 +72,10 @@ else
     echo "[NOTICE] No pre-existing CI vector found; starting FCI from Davidson pspace initial guess."
 fi
 
-MAX_MEM_MB="${MAX_MEMORY_MB:-12000}"
+# This box has ~15 GB total RAM and a 1.9 GB CI vector, several of which are
+# resident at once. 12000 exceeded free RAM and invited the OOM killer instead
+# of a clean spill to PYSCF_TMPDIR. Override with MAX_MEMORY_MB on a larger host.
+MAX_MEM_MB="${MAX_MEMORY_MB:-7000}"
 
 /usr/bin/time -v ${PYTHON_BIN} chemistry/validate/run_2fe2s_fci.py \
   --fcidump "${HAMILTONIAN_ROOT}/2fe_2s/2fe_2s_30e_20o.fcidump" \

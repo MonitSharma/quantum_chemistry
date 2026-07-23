@@ -7,6 +7,11 @@ results/smoke/
 results/n2_smoke/
 results/**/scratch/
 chemistry/*/scratch/
+# Transient run artifacts from the detached runners
+.suite.pid
+.n2_overnight.pid
+suite_*.out
+n2_overnight_*.out
 _generated_lucj_guppy.py
 _generated_guppy_ansatz.py
 .DS_Store

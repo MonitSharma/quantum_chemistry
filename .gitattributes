@@ -1,0 +1,5 @@
+# core.autocrlf=true would otherwise rewrite these to CRLF on checkout, and the
+# WSL bash that runs the certification suite fails on \r with
+# "$'\r': command not found". Keep anything executed under Linux at LF.
+*.sh text eol=lf
+*.py text eol=lf
