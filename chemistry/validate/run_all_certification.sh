@@ -1,5 +1,5 @@
-#!/bin/bash
-set -euo pipefail
+#!/usr/bin/env bash
+set -e
 
 WORKSPACE_DIR="/mnt/c/Users/monitsharma/Downloads/quantinuum-challenge"
 cd "${WORKSPACE_DIR}"

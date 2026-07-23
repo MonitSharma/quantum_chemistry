@@ -1,5 +1,5 @@
-#!/bin/bash
-set -euo pipefail
+#!/usr/bin/env bash
+set -e
 
 export OMP_NUM_THREADS=8
 export MKL_NUM_THREADS=1

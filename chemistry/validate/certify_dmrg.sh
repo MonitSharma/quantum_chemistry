@@ -1,5 +1,5 @@
-#!/bin/bash
-set -euo pipefail
+#!/usr/bin/env bash
+set -e
 
 export OMP_NUM_THREADS=8
 export MKL_NUM_THREADS=1
@@ -74,7 +74,6 @@ echo "Start Time: $(date)"
   > "${RESULTS_ROOT}/stage_n2_curve.log" 2>&1
 echo "[DMRG STAGE 3/3] Completed at $(date)"
 
-echo ""
 echo "=========================================================================="
 echo " ALL CLASSICAL DMRG PRODUCTION BENCHMARKS COMPLETED!"
 echo " End Time: $(date)"
