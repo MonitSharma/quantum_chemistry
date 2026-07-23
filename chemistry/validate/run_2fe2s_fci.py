@@ -58,7 +58,7 @@ def parse_args() -> argparse.Namespace:
         help="Explicit Davidson residual convergence threshold",
     )
     parser.add_argument("--max-cycle", type=int, default=200)
-    parser.add_argument("--max-space", type=int, default=20)
+    parser.add_argument("--max-space", type=int, default=10)
     parser.add_argument("--pspace-size", type=int, default=400)
     parser.add_argument("--save-ci-vector", action="store_true")
     parser.add_argument(
@@ -189,7 +189,7 @@ class ProcessMonitor:
                 except Exception:
                     pass
             self.peak_rss_bytes = max(self.peak_rss_bytes, int(total_rss))
-            self.cpu_time_s = float(total_cpu)
+            self.cpu_time_s = max(self.cpu_time_s, float(total_cpu))
         except Exception:
             pass
 

@@ -171,7 +171,7 @@ class ResourceMonitor:
                     except Exception:
                         pass
                 self.peak_rss_bytes = max(self.peak_rss_bytes, int(total_rss))
-                self.cpu_time_s = float(total_cpu)
+                self.cpu_time_s = max(self.cpu_time_s, float(total_cpu))
             except Exception:
                 pass
         try:
@@ -526,13 +526,15 @@ def _parse_stage(
         else None
     )
     n_stable = max(int(n_stable_sweeps), 1)
+    completed_noises = list(noises[:n])
     if n < n_stable + 1:
         converged = False
     else:
-        tail_noises = noises[-n_stable:] if len(noises) >= n_stable else noises
+        tail_noises = completed_noises[-n_stable:]
         tail_deltas = np.diff(energies_array[-(n_stable + 1):])
         converged = bool(
-            all(noise == 0.0 for noise in tail_noises)
+            len(completed_noises) >= n_stable
+            and all(noise == 0.0 for noise in tail_noises)
             and np.max(np.abs(tail_deltas)) <= energy_tolerance
         )
 

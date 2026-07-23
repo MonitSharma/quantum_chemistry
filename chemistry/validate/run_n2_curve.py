@@ -352,8 +352,23 @@ def main() -> int:
             and row.get("final_variational_energy") is not None
         ]
         if not candidates:
-            continue
-        best = min(candidates, key=lambda row: float(row["final_variational_energy"]))
+            logger.warning(
+                "No converged calculation found for N2 at R=%.4f A. "
+                "Falling back to best variational bound with converged=False.",
+                bond,
+            )
+            all_for_bond = [
+                row
+                for row in runs
+                if row.get("bond_length_angstrom") == bond
+                and row.get("final_variational_energy") is not None
+            ]
+            if not all_for_bond:
+                continue
+            best = min(all_for_bond, key=lambda row: float(row["final_variational_energy"]))
+        else:
+            best = min(candidates, key=lambda row: float(row["final_variational_energy"]))
+
         best_rows.append(
             {
                 "bond_length_angstrom": bond,
@@ -361,6 +376,7 @@ def main() -> int:
                 "best_extrapolated_energy": best.get("extrapolated_energy"),
                 "ordering": best["ordering"],
                 "seed": best["seed"],
+                "converged": best.get("converged", False),
                 "wall_time_s": best["wall_time_s"],
                 "peak_rss_bytes": best["peak_rss_bytes"],
                 "result_path": best["result_path"],
