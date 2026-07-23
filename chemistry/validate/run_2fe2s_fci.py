@@ -51,6 +51,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--threads", type=int, default=8)
     parser.add_argument("--max-memory-mb", type=int, default=30000)
     parser.add_argument("--conv-tol", type=float, default=1e-10)
+    parser.add_argument(
+        "--conv-tol-residual",
+        type=float,
+        default=1e-8,
+        help="Explicit Davidson residual convergence threshold",
+    )
     parser.add_argument("--max-cycle", type=int, default=200)
     parser.add_argument("--max-space", type=int, default=20)
     parser.add_argument("--pspace-size", type=int, default=400)
@@ -301,6 +307,7 @@ def main() -> int:
             "threads": args.threads,
             "max_memory_mb": args.max_memory_mb,
             "conv_tol": args.conv_tol,
+            "conv_tol_residual": args.conv_tol_residual,
             "max_cycle": args.max_cycle,
             "max_space": args.max_space,
             "pspace_size": args.pspace_size,
@@ -337,6 +344,62 @@ def main() -> int:
         determinant_count = n_alpha_strings * n_beta_strings
         one_vector_bytes = determinant_count * np.dtype(np.float64).itemsize
 
+        solver, solver_name = make_solver(fci, args.solver, ms2, nelec)
+        solver.max_memory = int(args.max_memory_mb)
+        solver.conv_tol = float(args.conv_tol)
+        solver.conv_tol_residual = float(args.conv_tol_residual)
+        solver.max_cycle = int(args.max_cycle)
+        solver.max_space = int(args.max_space)
+        solver.pspace_size = int(args.pspace_size)
+        solver.verbose = 5
+
+        ci0 = None
+        warm_start_info = None
+        if args.initial_ci_vector is not None:
+            ci_path = args.initial_ci_vector.expanduser().resolve()
+            if ci_path.is_file():
+                logger.info("Loading initial CI vector from %s", ci_path)
+                loaded_civec = np.load(ci_path)
+                expected_shape = (n_alpha_strings, n_beta_strings)
+                if loaded_civec.size != n_alpha_strings * n_beta_strings:
+                    raise ValueError(
+                        f"CI vector has {loaded_civec.size} elements; expected {n_alpha_strings * n_beta_strings}"
+                    )
+                ci_matrix = np.asarray(
+                    loaded_civec.reshape(expected_shape),
+                    dtype=np.float64,
+                    order="C",
+                )
+                norm_before = float(np.linalg.norm(ci_matrix))
+                projected_to_singlet = False
+
+                if solver_name.startswith("direct_spin0"):
+                    # Project general Ms=0 vector into singlet-symmetric CI form
+                    ci_matrix = 0.5 * (ci_matrix + ci_matrix.T)
+                    norm_after = float(np.linalg.norm(ci_matrix))
+                    if norm_after == 0.0:
+                        raise ValueError("Singlet projection of initial CI vector has zero norm")
+                    ci_matrix /= norm_after
+                    projected_to_singlet = True
+                    logger.info("Projected initial CI vector into symmetric singlet state (norm %.6f -> %.6f)", norm_before, norm_after)
+                else:
+                    norm_after = norm_before
+
+                ci0 = ci_matrix
+                warm_start_info = {
+                    "initial_ci_vector_path": str(ci_path),
+                    "initial_ci_vector_sha256": sha256_file(ci_path),
+                    "initial_ci_vector_source_solver": (
+                        "direct_spin1" if "spin1" in str(ci_path) else "previous_run"
+                    ),
+                    "initial_ci_vector_projected_to_singlet": projected_to_singlet,
+                    "initial_ci_vector_norm_before_projection": norm_before,
+                    "initial_ci_vector_norm_after_projection": norm_after,
+                }
+                config["warm_start"] = warm_start_info
+            else:
+                logger.warning("Initial CI vector file not found: %s", ci_path)
+
         result.update(
             {
                 "fcidump_path": str(fcidump),
@@ -353,6 +416,7 @@ def main() -> int:
                 "fci_determinants": determinant_count,
                 "minimum_bytes_per_real_ci_vector": one_vector_bytes,
                 "settings": config,
+                "warm_start": warm_start_info,
                 "hardware": hardware_metadata(),
                 "software": {
                     "python": sys.version.replace("\n", " "),
@@ -363,24 +427,6 @@ def main() -> int:
             }
         )
         atomic_write_json(output, result)
-
-        ci0 = None
-        if args.initial_ci_vector is not None:
-            ci_path = args.initial_ci_vector.expanduser().resolve()
-            if ci_path.is_file():
-                logger.info("Loading initial CI vector from %s", ci_path)
-                ci0 = np.load(ci_path)
-                config["initial_ci_vector"] = str(ci_path)
-            else:
-                logger.warning("Initial CI vector file not found: %s", ci_path)
-
-        solver, solver_name = make_solver(fci, args.solver, ms2, nelec)
-        solver.max_memory = int(args.max_memory_mb)
-        solver.conv_tol = float(args.conv_tol)
-        solver.max_cycle = int(args.max_cycle)
-        solver.max_space = int(args.max_space)
-        solver.pspace_size = int(args.pspace_size)
-        solver.verbose = 5
 
         logger.info(
             "Starting %s: %d alpha strings x %d beta strings = %d determinants",
@@ -410,6 +456,7 @@ def main() -> int:
             solver_name = "direct_spin1_fallback"
             solver.max_memory = int(args.max_memory_mb)
             solver.conv_tol = float(args.conv_tol)
+            solver.conv_tol_residual = float(args.conv_tol_residual)
             solver.max_cycle = int(args.max_cycle)
             solver.max_space = int(args.max_space)
             solver.pspace_size = int(args.pspace_size)
