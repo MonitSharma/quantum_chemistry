@@ -56,7 +56,7 @@ fi
   --conv-tol 1e-10 \
   --conv-tol-residual 1e-8 \
   --max-cycle 500 \
-  --max-space 20 \
+  --max-space 10 \
   --pspace-size 1000 \
   --wavefunction-statistics \
   --save-ci-vector \
@@ -95,7 +95,7 @@ SPIN1_VECTOR="${RESULTS_ROOT}/2fe2s_fci_spin1_analysis/ci_vector.npy"
   --conv-tol 1e-10 \
   --conv-tol-residual 1e-8 \
   --max-cycle 500 \
-  --max-space 20 \
+  --max-space 10 \
   --pspace-size 1000 \
   --wavefunction-statistics \
   --save-ci-vector \
