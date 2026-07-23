@@ -3,6 +3,12 @@
 Living document. Physics reference is `N2_PROBLEM.md`; harness and machine limits are
 `INFRA_STATE.md`. Last updated 2026-07-23.
 
+> **🟢 RUN IN FLIGHT** — `run_n2_overnight.sh` launched 2026-07-23, both phases, 8 threads,
+> `--max-sweeps 12`, ~9.6 h estimate. R = 3.0 Å FCIDUMP SHA-256
+> `5c80d819ebedf73bfdc3c2a9c9507378aad82a15dd9b27096812194fee47e4fb`.
+> Do not edit `run_n2_curve.py` or `run_n2_overnight.sh` until it finishes.
+> Results land in `results/n2_overnight_<UTC>/`.
+
 **Current focus: N₂.** The [2Fe-2S] FCI/DMRG certification track is paused (see
 `INFRA_STATE.md` §4 for why). The Anderson impurity model is parked as problem three.
 
@@ -146,13 +152,20 @@ R = 1.5 Å is deliberately left for a second night.
 
 ### Profiles in `run_n2_curve.py`
 
-| Profile | Forward M | Reverse M | Stack GB | Runnable here? |
+| Profile | Forward M | Reverse M | Stack GB | Runnable at 25 GB RAM? |
 |---|---|---|---|---|
 | `smoke` | 250, 500 | — | 5 | yes |
 | `laptop` | 250, 500, 1000 | 1000, 800, 600 | 8 | yes |
-| `high_accuracy` | 250, 500, 1000, 1500, 2000 | 2000, 1600, 1200, 800 | 16 | **no — exceeds 15.5 GB RAM** |
-| `overnight` | 250, 500, 1000 | — | 6 | yes — sized for this box |
-| `overnight_deep` | 250, 500, 1000, 1500 | — | 6 | one geometry only |
+| `high_accuracy` | 250, 500, 1000, 1500, 2000 | 2000, 1600, 1200, 800 | 16 | now viable on memory, but the reverse schedule makes it multi-day |
+| `overnight` | 250, 500, 1000 | — | 6 | yes — **currently conservative**, see below |
+| `overnight_deep` | 250, 500, 1000, 1500 | — | 6 | yes, one geometry per night |
+
+> **The box grew.** `.wslconfig` now allocates 26 GB (25 total, ~23 available) with 8 GB swap,
+> up from 15.5 GB. The `overnight` profiles were sized against the old ceiling and are now
+> leaving headroom unused: the stack can rise above 6 GB, and `overnight_deep` at M = 1500 is
+> comfortably affordable. Deferred until the live run finishes — each stage spawns a fresh
+> `run_n2_curve.py`, so editing profiles mid-run would have later stages executing different
+> code than earlier ones. See `INFRA_STATE.md` §3.
 
 The `overnight` profiles drop the reverse schedule because `dmrg.py:903` spends a full
 `maximum_sweeps` at *each* reverse bond dimension, which alone blows an overnight budget. The

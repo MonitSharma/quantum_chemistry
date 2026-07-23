@@ -9,13 +9,25 @@ Last updated 2026-07-23.
 
 Measured, not assumed:
 
-| Resource | Value |
-|---|---|
-| RAM | 15.5 GB total, ~7 GB typically available |
-| Swap | 4 GB |
-| Cores | 24 logical (`nproc`) |
-| ext4 free (`/`, WSL native) | ~750 GB |
-| Windows mount | `/mnt/c`, 9p filesystem — **slow** |
+| Resource | Value (from 2026-07-23) | Previously |
+|---|---|---|
+| RAM | **25 GB total, ~23 GB available** | 15.5 GB / ~7 GB |
+| Swap | **8 GB** | 4 GB |
+| Cores | 24 logical (`nproc`) | unchanged |
+| ext4 free (`/`, WSL native) | ~750 GB | unchanged |
+| Windows mount | `/mnt/c`, 9p filesystem — **slow** | unchanged |
+
+The RAM increase came from `C:\Users\monitsharma\.wslconfig`:
+
+```ini
+[wsl2]
+memory=26GB
+swap=8GB
+```
+
+This materially changes what fits — several ceilings recorded below were measured against the
+old 15.5 GB and have been restated. Anything still marked as not fitting was re-checked
+against 25 GB.
 
 Two consequences that have already bitten us:
 
@@ -78,16 +90,32 @@ per-stage logs, `run_metadata.json` (commit, branch, dirty flag, host, settings)
 
 ## 3. Profile ceilings — what will not fit
 
-| Runner | Profile | Stack GB | Verdict |
+| Runner | Profile | Stack GB | Verdict at 25 GB |
 |---|---|---|---|
-| `run_dmrg_benchmarks.py` | `laptop`, all instances | 10 | tight; 2Fe-2S OOMs before M=4000 |
+| `run_dmrg_benchmarks.py` | `laptop`, all instances | 10 | fits to ~M=1500; M=4000 still out of reach |
 | `run_n2_curve.py` | `laptop` | 8 | fits |
-| `run_n2_curve.py` | `high_accuracy` | 16 | **exceeds 15.5 GB RAM — will not run** |
+| `run_n2_curve.py` | `overnight` / `overnight_deep` | 6 | fits, with headroom to spare |
+| `run_n2_curve.py` | `high_accuracy` | 16 | **now viable** — was impossible at 15.5 GB |
 
-Measured during the 2026-07-23 2Fe-2S run: RSS 4.46 → 6.59 → 7.20 → 8.25 GB across a few
-minutes at M = 1000, VSZ 18.9 GB against 15.5 GB physical. Memory tracks roughly M², so
-M = 2000 projects to ~30 GB. Reaching M = 2000 on this box requires a custom profile with a
-reduced stack, not the shipped `high_accuracy`.
+Measured during the 2026-07-23 2Fe-2S run (20 orbitals): RSS 4.46 → 6.59 → 7.20 → 8.25 GB
+across a few minutes at M = 1000. Memory tracks roughly M², which projects to:
+
+| M | projected RSS (20 orbitals) | fits in 25 GB? |
+|---|---|---|
+| 1000 | 8.3 GB (measured) | yes |
+| 1500 | ~19 GB | yes, tight |
+| 2000 | ~33 GB | no |
+| 4000 | ~130 GB | no |
+
+N₂ has 28 orbitals rather than 20, so expect more at equal M; M = 1000 for N₂ remains the
+first genuinely untested point.
+
+**The `overnight` profiles are now conservative.** They were sized at a 6 GB stack against
+the old 15.5 GB ceiling. With 25 GB there is room to raise the stack and to push to M = 1500
+via `overnight_deep`, or to use `high_accuracy` for a single geometry. Not changed yet — the
+profile edit must wait until the live run finishes, because each stage spawns a fresh
+`run_n2_curve.py` process and editing mid-run would make later stages execute different code
+than earlier ones.
 
 Timing from the same run, 2Fe-2S at 8 threads: M = 500 took 89 s/sweep (20 sweeps, 31 min);
 the first M = 1000 sweep took 313 s, a 3.5× ratio per doubling. Extrapolated, the full
@@ -99,21 +127,25 @@ The reverse schedule runs a full `maximum_sweeps` at *each* reverse bond dimensi
 
 ## 4. Why the [2Fe-2S] track is paused
 
-Three findings from the 2026-07-23 run, in order of severity:
+Three findings from the 2026-07-23 run. **The first is now partly relieved by the RAM
+increase; the other two stand unchanged and are the real blockers.**
 
-1. **Memory.** The M = 500→4000 schedule cannot fit in 15.5 GB. It would be OOM-killed
-   around M = 2000.
-2. **Runtime.** ~3 days for stage 1 alone, before Anderson, N₂, or FCI.
-3. **Structural.** The reverse schedule, the DW extrapolation, *and* the observables are all
-   gated on `forward_converged`, which requires the final M = 4000 stage to reach
-   `converged` — DE < 1e−8 sustained over 3 sweeps (`dmrg.py:875-936`). At M = 500 the energy
-   was still oscillating at ~1e−6 after 19 sweeps and burned the full 20-sweep cap. If
-   M = 4000 also caps out, the run yields no extrapolation and no observables after days of
-   compute.
+1. **Memory — partly relieved.** At 15.5 GB the M = 500→4000 schedule would have been
+   OOM-killed around M = 2000. At 25 GB, M = 1500 now fits (~19 GB projected). M = 2000
+   (~33 GB) and M = 4000 (~130 GB) remain out of reach, so the shipped schedule still cannot
+   complete — but a re-scoped M ≤ 1500 run is now viable where it previously was not.
+2. **Runtime — unchanged.** ~3 days for stage 1 alone at 8 threads, before Anderson, N₂, or
+   FCI. More RAM does not make sweeps faster. More *threads* would; only 8 of 24 cores are
+   currently used.
+3. **Structural — unchanged.** The reverse schedule, the DW extrapolation, *and* the
+   observables are all gated on `forward_converged`, which requires the final forward stage
+   to reach `converged` — DE < 1e−8 sustained over 3 sweeps (`dmrg.py:875-936`). At M = 500
+   the energy was still oscillating at ~1e−6 after 19 sweeps and burned the full 20-sweep
+   cap. If the top stage also caps out, the run yields no extrapolation and no observables
+   after days of compute.
 
-None of these is a code defect. They are the `laptop` profile being sized for a larger
-machine. Re-scoping 2Fe-2S to M ≤ 2000 with a ~6 GB stack and fewer warm-up sweeps is the
-open remedy, not yet applied.
+None of these is a code defect. They are the `laptop` profile being sized for a different
+machine. Re-scoping 2Fe-2S to M ≤ 1500 with more threads is the open remedy, not yet applied.
 
 ---
 
