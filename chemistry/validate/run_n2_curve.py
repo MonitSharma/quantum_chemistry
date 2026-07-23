@@ -217,6 +217,8 @@ def write_curve_csv(path: Path, rows: Iterable[dict[str, object]]) -> None:
         "best_extrapolated_energy",
         "ordering",
         "seed",
+        "converged",
+        "is_bound_only",
         "wall_time_s",
         "peak_rss_bytes",
         "result_path",
@@ -303,6 +305,7 @@ def main() -> int:
                         "status": result.status,
                         "converged": result.converged,
                         "final_variational_energy": result.final_variational_energy,
+                        "latest_variational_energy": result.latest_variational_energy,
                         "extrapolated_energy": (
                             result.extrapolation.energy_at_zero_discarded_weight
                             if result.extrapolation and result.extrapolation.accepted
@@ -354,29 +357,34 @@ def main() -> int:
         if not candidates:
             logger.warning(
                 "No converged calculation found for N2 at R=%.4f A. "
-                "Falling back to best variational bound with converged=False.",
+                "Falling back to latest_variational_energy (unconverged bound).",
                 bond,
             )
             all_for_bond = [
                 row
                 for row in runs
                 if row.get("bond_length_angstrom") == bond
-                and row.get("final_variational_energy") is not None
+                and row.get("latest_variational_energy") is not None
             ]
             if not all_for_bond:
                 continue
-            best = min(all_for_bond, key=lambda row: float(row["final_variational_energy"]))
+            best = min(all_for_bond, key=lambda row: float(row["latest_variational_energy"]))
+            is_converged = False
+            best_energy = float(best["latest_variational_energy"])
         else:
             best = min(candidates, key=lambda row: float(row["final_variational_energy"]))
+            is_converged = True
+            best_energy = float(best["final_variational_energy"])
 
         best_rows.append(
             {
                 "bond_length_angstrom": bond,
-                "best_variational_energy": best["final_variational_energy"],
+                "best_variational_energy": best_energy,
                 "best_extrapolated_energy": best.get("extrapolated_energy"),
                 "ordering": best["ordering"],
                 "seed": best["seed"],
-                "converged": best.get("converged", False),
+                "converged": is_converged,
+                "is_bound_only": not is_converged,
                 "wall_time_s": best["wall_time_s"],
                 "peak_rss_bytes": best["peak_rss_bytes"],
                 "result_path": best["result_path"],
