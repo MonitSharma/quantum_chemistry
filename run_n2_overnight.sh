@@ -1,32 +1,39 @@
 #!/usr/bin/env bash
 #
-# Overnight N2 campaign, sized for a ~10-12 h unattended run on a 15.5 GB box.
+# Bundled overnight N2 campaign. One unattended job, ~12.8-13.6 h, self-limiting.
 #
-#   bash run_n2_overnight.sh --preflight     # checks + time estimate, then exit
-#   bash run_n2_overnight.sh --detach        # run both phases, detached
-#   bash run_n2_overnight.sh --phase1        # ordering diagnostic only  (~2.6 h)
-#   bash run_n2_overnight.sh --phase2        # depth run only            (~7.0 h)
+#   bash run_n2_overnight.sh --preflight     # checks + plan + estimate, then exit
+#   bash run_n2_overnight.sh --detach        # run everything, detached
+#   bash run_n2_overnight.sh --phase1        # ordering diagnostic alone (~3.3 h)
+#   bash run_n2_overnight.sh --phase2        # depth alone (~7.2-8.1 h)
+#   BUDGET_HOURS=10 bash run_n2_overnight.sh --detach     # tighter budget
 #
-# Phase 1 answers the open question in docs/N2_CAMPAIGN.md section 3: is the
+# Stages run most-valuable-first, and each one is skipped if it would not finish
+# inside BUDGET_HOURS. An overrun therefore costs the least important stage, not
+# a truncated run with nothing to show.
+#
+#   1. ordering diagnostic  R=3.0, M<=500, none/fiedler/gaopt   ~3.3 h
+#   2. depth                R=3.0, M<=1000, winning ordering    ~3.4-4.2 h
+#   3. depth                R=1.1, M<=1000, winning ordering    ~3.9 h
+#   4. seed robustness      R=3.0, M<=500, winner, 2 extra seeds ~2.2 h
+#
+# Stage 1 answers the open question in docs/N2_CAMPAIGN.md section 3: is the
 # R=3.0 A energy limited by bond dimension, or is DMRG trapped in a local
-# minimum / hurt by a bad orbital ordering? Same geometry and same M, varying
-# only the ordering. If the spread across orderings is comparable to the 2 mHa
-# gap to HCI, the fix is the ordering, not a bigger M.
+# minimum / hurt by a bad orbital ordering? Stage 2 then uses whichever ordering
+# stage 1 selected -- that adaptivity is why the phases can share one job.
+# Stage 4 separates the two remaining explanations: if fixed-ordering seeds
+# disagree as much as different orderings did, it is a local minimum rather than
+# the ordering itself.
 #
-# Phase 2 pushes R=1.1 (easy, validates the machinery) and R=3.0 (the contested
-# point) to M=1000, giving three (M, DW, E) points to extrapolate from instead
-# of the two we have today.
-#
-# Timings are calibrated from measured 8-thread runs at the relevant geometry:
+# Timings are measured at 8 threads, geometry-matched:
 #   R=0.8 A:  53.9 s/sweep @ M=250, 207.0 @ M=500  (3.84x per doubling)
 #   R=3.0 A:  86.6 s/sweep @ M=250, 242.0 @ M=500  (2.79x per doubling)
-# R=3.0 is ~1.6x slower per sweep than R=0.8 at equal M, and phase 1 is entirely
-# R=3.0, so estimates below use the geometry-matched figures.
+# R=3.0 is ~1.6x slower per sweep than R=0.8 at equal M.
 #
-# Do NOT raise THREADS. Measured (chemistry/validate/calibrate_threads.sh,
-# 2026-07-23): 16 and 24 threads buy 1.06-1.07x at M=250 and are actually
-# *slower* than 8 at M=500 (0.94x, 0.96x). Parallel efficiency falls to 36% at
-# 24 threads. block2's OpenMP does not scale on this problem size.
+# Do NOT raise THREADS. Measured (chemistry/validate/calibrate_threads.sh):
+# 16 and 24 threads buy 1.06-1.07x at M=250 and are *slower* than 8 at M=500
+# (0.94x, 0.96x); efficiency falls to 36% at 24. block2's OpenMP does not scale
+# on this problem size.
 #
 set -u -o pipefail
 
@@ -37,6 +44,7 @@ HAMILTONIAN_ROOT="${HAMILTONIAN_ROOT:-/mnt/c/Users/monitsharma/Downloads/SMU-Qua
 PYTHON_BIN="${PYTHON_BIN:-/home/monitsharma/.venv-block2/bin/python}"
 THREADS="${THREADS:-8}"
 MAX_SWEEPS="${MAX_SWEEPS:-12}"
+BUDGET_HOURS="${BUDGET_HOURS:-15}"
 MIN_FREE_GB="${MIN_FREE_GB:-60}"
 MIN_FREE_RAM_GB="${MIN_FREE_RAM_GB:-11}"
 
@@ -53,13 +61,16 @@ export VECLIB_MAXIMUM_THREADS=1
 RUN_ID="$(date -u +%Y%m%dT%H%M%SZ)"
 RESULTS_ROOT="${RESULTS_ROOT:-${WORKSPACE_DIR}/results/n2_overnight_${RUN_ID}}"
 
-PREFLIGHT_ONLY=0; DETACH=0; DO_PHASE1=1; DO_PHASE2=1; CHILD_ARGS=""
+# Per-stage estimates in minutes, from the measured costs above.
+EST_S1=198; EST_S2=252; EST_S3=234; EST_S4=132
+
+PREFLIGHT_ONLY=0; DETACH=0; DO_P1=1; DO_P2=1; CHILD_ARGS=""
 for arg in "$@"; do
     case "${arg}" in
         --preflight) PREFLIGHT_ONLY=1 ;;
         --detach)    DETACH=1 ;;
-        --phase1)    DO_PHASE2=0; CHILD_ARGS="${CHILD_ARGS} --phase1" ;;
-        --phase2)    DO_PHASE1=0; CHILD_ARGS="${CHILD_ARGS} --phase2" ;;
+        --phase1)    DO_P2=0; CHILD_ARGS="${CHILD_ARGS} --phase1" ;;
+        --phase2)    DO_P1=0; CHILD_ARGS="${CHILD_ARGS} --phase2" ;;
         *) echo "Unknown option: ${arg}"; exit 64 ;;
     esac
 done
@@ -67,13 +78,23 @@ done
 say()    { echo "[$(date -u +%H:%M:%SZ)] $*"; }
 banner() { echo ""; echo "=========================================================================="; echo " $*"; echo "=========================================================================="; }
 
+SUITE_START=$(date +%s)
+budget_left_min() { echo $(( (BUDGET_HOURS * 3600 - ($(date +%s) - SUITE_START)) / 60 )); }
+
 STAGE_NUM=0
+# run_stage <estimated_minutes> <label> <logname> <command...>
 run_stage() {
-    local label="$1" logname="$2"; shift 2
+    local est="$1" label="$2" logname="$3"; shift 3
     STAGE_NUM=$((STAGE_NUM + 1))
+    local left; left=$(budget_left_min)
+    if [ "${est}" -gt "${left}" ]; then
+        say "[STAGE ${STAGE_NUM}] ${label} -- SKIPPED (needs ~${est} min, ${left} min of budget left)"
+        echo "${label}|skipped|0|-" >> "${RESULTS_ROOT}/.stage_status"
+        return 0
+    fi
     local log="${RESULTS_ROOT}/${logname}.log" started elapsed status
     started=$(date +%s)
-    say "[STAGE ${STAGE_NUM}] ${label} -- starting"
+    say "[STAGE ${STAGE_NUM}] ${label} -- starting (est ~${est} min, ${left} min left)"
     /usr/bin/time -v "$@" > "${log}" 2>&1
     status=$?
     elapsed=$(( $(date +%s) - started ))
@@ -102,9 +123,9 @@ check "R=3.0 FCIDUMP"                         "[ -f '${FCIDUMP_30}' ]"
 check "scratch writable"                      "touch '${PYSCF_TMPDIR}/.probe' && rm -f '${PYSCF_TMPDIR}/.probe'"
 check "scratch >= ${MIN_FREE_GB} GB free"     "[ \$(df -BG --output=avail '${PYSCF_TMPDIR}' | tail -1 | tr -dc 0-9) -ge ${MIN_FREE_GB} ]"
 check "pyscf + block2 import"                 "'${PYTHON_BIN}' -c 'import pyscf, pyblock2' 2>/dev/null"
+check "ordering selector present"             "[ -f '${WORKSPACE_DIR}/chemistry/validate/select_ordering.py' ]"
+check "summariser present"                    "[ -f '${WORKSPACE_DIR}/chemistry/validate/summarize_n2.py' ]"
 
-# M=1000 on 28 orbitals is the untested memory point; refuse to start a 10 h run
-# with the RAM already occupied.
 AVAIL_RAM=$(free -g | awk '/^Mem:/{print $7}')
 check "free RAM >= ${MIN_FREE_RAM_GB} GB (have ${AVAIL_RAM})" "[ ${AVAIL_RAM} -ge ${MIN_FREE_RAM_GB} ]"
 
@@ -115,29 +136,35 @@ case "${SCRATCH_FS}:${SCRATCH_TYPE}" in
     *)                         printf '  [ ok ] scratch filesystem: %s (%s)\n' "${SCRATCH_FS}" "${SCRATCH_TYPE}" ;;
 esac
 
-# Action A from docs/N2_CAMPAIGN.md: the comparison against the tracker's HCI and
-# HI-VQE entries is only meaningful if they used this same Hamiltonian.
 echo ""
 echo "  R=3.0 A FCIDUMP SHA-256 (compare against the tracker submission):"
 echo "    $(sha256sum "${FCIDUMP_30}" 2>/dev/null | cut -d' ' -f1)"
 
 echo ""
-echo "  threads=${THREADS}  max_sweeps=${MAX_SWEEPS}  profile=overnight (M=250,500,1000; no reverse; 12 GB stack)"
-printf '  phases: %s%s\n' "$([ ${DO_PHASE1} -eq 1 ] && echo 'phase1 ordering-diagnostic ' || echo '')" \
-                          "$([ ${DO_PHASE2} -eq 1 ] && echo 'phase2 depth' || echo '')"
-# Minutes, from measured per-sweep costs at 8 threads:
-#   phase 1 = 3 orderings x 12 sweeps x (86.6 + 242.0) s        = 3.3 h
-#   phase 2 = 2 geometries x 12 sweeps x (M250 + M500 + M1000)  = 6.9-8.4 h
-# The phase-2 range is the M=1000 stage, which is still unmeasured; the upper
-# bound assumes the steeper 3.84x per-doubling ratio seen at R=0.8.
+echo "  threads=${THREADS}  max_sweeps=${MAX_SWEEPS}  budget=${BUDGET_HOURS} h"
+echo "  profile=overnight (M=250,500,1000; no reverse; 12 GB stack)"
+echo ""
+echo "  planned stages:"
 EST=0
-[ ${DO_PHASE1} -eq 1 ] && EST=$((EST + 198))
-[ ${DO_PHASE2} -eq 1 ] && EST=$((EST + 504))
-echo "  estimated wall time: ~$((EST / 60)) h $((EST % 60)) min  (measured at 8 threads)"
+if [ ${DO_P1} -eq 1 ]; then
+    printf '    1. ordering diagnostic  R=3.0  M<=500   none/fiedler/gaopt  ~%s h %s min\n' $((EST_S1/60)) $((EST_S1%60))
+    EST=$((EST + EST_S1))
+fi
+if [ ${DO_P2} -eq 1 ]; then
+    printf '    2. depth                R=3.0  M<=1000  winning ordering    ~%s h %s min\n' $((EST_S2/60)) $((EST_S2%60))
+    printf '    3. depth                R=1.1  M<=1000  winning ordering    ~%s h %s min\n' $((EST_S3/60)) $((EST_S3%60))
+    EST=$((EST + EST_S2 + EST_S3))
+fi
+if [ ${DO_P1} -eq 1 ] && [ ${DO_P2} -eq 1 ]; then
+    printf '    4. seed robustness      R=3.0  M<=500   winner, seeds 2/3   ~%s h %s min\n' $((EST_S4/60)) $((EST_S4%60))
+    EST=$((EST + EST_S4))
+fi
+echo ""
+echo "  estimated total: ~$((EST / 60)) h $((EST % 60)) min   (hard budget ${BUDGET_HOURS} h)"
+echo "  stages that would exceed the budget are skipped, most-valuable-first ordering"
 if [ "${THREADS}" -ne 8 ]; then
     echo "  [WARN] THREADS=${THREADS}: calibration found 8 optimal; 16/24 are slower at M=500."
 fi
-[ ${DO_PHASE2} -eq 1 ] && echo "  note: the M=1000 stage is unmeasured; phase 2 may reach ~8.4 h."
 echo "  results -> ${RESULTS_ROOT}"
 
 if [ ${FAIL} -ne 0 ]; then echo ""; echo "Preflight failed. Nothing started."; exit 1; fi
@@ -145,7 +172,8 @@ if [ ${PREFLIGHT_ONLY} -eq 1 ]; then echo ""; echo "Preflight only -- exiting.";
 
 if [ ${DETACH} -eq 1 ]; then
     SUITE_LOG="${WORKSPACE_DIR}/n2_overnight_${RUN_ID}.out"
-    export RESULTS_ROOT PYSCF_TMPDIR WORKSPACE_DIR HAMILTONIAN_ROOT PYTHON_BIN THREADS MAX_SWEEPS
+    export RESULTS_ROOT PYSCF_TMPDIR WORKSPACE_DIR HAMILTONIAN_ROOT PYTHON_BIN \
+           THREADS MAX_SWEEPS BUDGET_HOURS
     setsid nohup bash "${SELF}" ${CHILD_ARGS} > "${SUITE_LOG}" 2>&1 < /dev/null &
     CHILD_PID=$!
     sleep 2
@@ -177,22 +205,23 @@ cat > "${RESULTS_ROOT}/run_metadata.json" <<EOF
   "hostname": "$(hostname)",
   "threads": ${THREADS},
   "max_sweeps": ${MAX_SWEEPS},
-  "phase1_ordering_diagnostic": $([ ${DO_PHASE1} -eq 1 ] && echo true || echo false),
-  "phase2_depth": $([ ${DO_PHASE2} -eq 1 ] && echo true || echo false),
+  "budget_hours": ${BUDGET_HOURS},
+  "phase1_ordering_diagnostic": $([ ${DO_P1} -eq 1 ] && echo true || echo false),
+  "phase2_depth": $([ ${DO_P2} -eq 1 ] && echo true || echo false),
   "n2_3p0_fcidump_sha256": "$(sha256sum "${FCIDUMP_30}" 2>/dev/null | cut -d' ' -f1)",
   "started_utc": "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 }
 EOF
 
-banner "N2 OVERNIGHT CAMPAIGN -- run ${RUN_ID}"
+banner "N2 OVERNIGHT CAMPAIGN -- run ${RUN_ID}  (budget ${BUDGET_HOURS} h)"
 
 # --------------------------------------------------------------------------
-# Phase 1: is R=3.0 A limited by M, or by orbital ordering / a local minimum?
+# Stage 1 -- is R=3.0 limited by M, or by ordering / a local minimum?
 # --------------------------------------------------------------------------
-if [ ${DO_PHASE1} -eq 1 ]; then
-    banner "PHASE 1 -- orbital-ordering diagnostic at R=3.0 A (M<=500)"
+if [ ${DO_P1} -eq 1 ]; then
+    banner "STAGE 1 -- orbital-ordering diagnostic at R=3.0 A (M<=500)"
     for ordering in none fiedler gaopt; do
-        run_stage "R=3.0 ordering=${ordering} M<=500" "phase1_3p0_${ordering}" \
+        run_stage $((EST_S1 / 3)) "R=3.0 ordering=${ordering} M<=500" "s1_3p0_${ordering}" \
             "${PYTHON_BIN}" chemistry/validate/run_n2_curve.py \
             --fcidump-dir "${N2_DIR}" \
             --results-dir "${RESULTS_ROOT}/phase1_ordering/${ordering}" \
@@ -202,31 +231,70 @@ if [ ${DO_PHASE1} -eq 1 ]; then
 fi
 
 # --------------------------------------------------------------------------
-# Phase 2: depth at the validating geometry and the contested one.
+# Choose the ordering the depth stages will use.
 # --------------------------------------------------------------------------
-if [ ${DO_PHASE2} -eq 1 ]; then
-    banner "PHASE 2 -- depth to M=1000 at R=1.1 and R=3.0"
-    for bond in 1.1 3.0; do
-        label=$(echo "${bond}" | tr '.' 'p')
-        run_stage "R=${bond} depth M<=1000" "phase2_depth_${label}" \
-            "${PYTHON_BIN}" chemistry/validate/run_n2_curve.py \
-            --fcidump-dir "${N2_DIR}" \
-            --results-dir "${RESULTS_ROOT}/phase2_depth/R${label}" \
-            --bonds "${bond}" --profile overnight --orderings fiedler --seeds 1234 \
-            --threads "${THREADS}" --max-sweeps "${MAX_SWEEPS}" \
-            --compute-observables --force
-    done
+BEST_ORDERING="fiedler"
+if [ ${DO_P1} -eq 1 ]; then
+    banner "SELECTING ORDERING FROM STAGE 1"
+    # The selector prints the winner on stdout and its reasoning on stderr, so
+    # one call both captures the value and logs the comparison.
+    BEST_ORDERING=$("${PYTHON_BIN}" chemistry/validate/select_ordering.py \
+                    "${RESULTS_ROOT}/phase1_ordering")
+    BEST_ORDERING="${BEST_ORDERING:-fiedler}"
+    say "Depth stages will use ordering: ${BEST_ORDERING}"
+    echo "${BEST_ORDERING}" > "${RESULTS_ROOT}/selected_ordering.txt"
+else
+    say "Stage 1 not run; depth stages use the default ordering: ${BEST_ORDERING}"
+fi
+
+# --------------------------------------------------------------------------
+# Stages 2-3 -- depth. R=3.0 first: it is the contested number.
+# --------------------------------------------------------------------------
+if [ ${DO_P2} -eq 1 ]; then
+    banner "STAGES 2-3 -- depth to M=1000, ordering=${BEST_ORDERING}"
+    run_stage ${EST_S2} "R=3.0 depth M<=1000 (${BEST_ORDERING})" "s2_depth_3p0" \
+        "${PYTHON_BIN}" chemistry/validate/run_n2_curve.py \
+        --fcidump-dir "${N2_DIR}" \
+        --results-dir "${RESULTS_ROOT}/phase2_depth/R3p0" \
+        --bonds 3.0 --profile overnight --orderings "${BEST_ORDERING}" --seeds 1234 \
+        --threads "${THREADS}" --max-sweeps "${MAX_SWEEPS}" \
+        --compute-observables --force
+
+    run_stage ${EST_S3} "R=1.1 depth M<=1000 (${BEST_ORDERING})" "s3_depth_1p1" \
+        "${PYTHON_BIN}" chemistry/validate/run_n2_curve.py \
+        --fcidump-dir "${N2_DIR}" \
+        --results-dir "${RESULTS_ROOT}/phase2_depth/R1p1" \
+        --bonds 1.1 --profile overnight --orderings "${BEST_ORDERING}" --seeds 1234 \
+        --threads "${THREADS}" --max-sweeps "${MAX_SWEEPS}" \
+        --compute-observables --force
+fi
+
+# --------------------------------------------------------------------------
+# Stage 4 -- seed robustness. Fixed ordering, different seeds: separates a
+# local-minimum trap from an ordering effect. First to be dropped on overrun.
+# --------------------------------------------------------------------------
+if [ ${DO_P1} -eq 1 ] && [ ${DO_P2} -eq 1 ]; then
+    banner "STAGE 4 -- seed robustness at R=3.0 A (ordering=${BEST_ORDERING})"
+    run_stage ${EST_S4} "R=3.0 seeds 2345,3456 (${BEST_ORDERING})" "s4_seeds_3p0" \
+        "${PYTHON_BIN}" chemistry/validate/run_n2_curve.py \
+        --fcidump-dir "${N2_DIR}" \
+        --results-dir "${RESULTS_ROOT}/phase3_seeds" \
+        --bonds 3.0 --profile smoke --orderings "${BEST_ORDERING}" --seeds 2345,3456 \
+        --threads "${THREADS}" --max-sweeps "${MAX_SWEEPS}" --force
 fi
 
 # --------------------------------------------------------------------------
 banner "SUMMARY"
-"${PYTHON_BIN}" "${WORKSPACE_DIR}/chemistry/validate/summarize_n2.py" "${RESULTS_ROOT}"
+"${PYTHON_BIN}" chemistry/validate/summarize_n2.py "${RESULTS_ROOT}"
 
 banner "STAGE STATUS"
 while IFS='|' read -r label status elapsed log; do
-    printf '  %-40s exit=%-4s %s min\n' "${label}" "${status}" "$((elapsed/60))"
+    printf '  %-42s %-8s %s min\n' "${label}" "exit=${status}" "$((elapsed/60))"
 done < "${RESULTS_ROOT}/.stage_status"
 
+TOTAL=$(( ($(date +%s) - SUITE_START) / 60 ))
 echo ""
-say "N2 campaign finished. Results: ${RESULTS_ROOT}"
+say "N2 campaign finished in $((TOTAL/60)) h $((TOTAL%60)) min (budget ${BUDGET_HOURS} h)."
+say "Selected ordering: ${BEST_ORDERING}"
+say "Results: ${RESULTS_ROOT}"
 echo ""

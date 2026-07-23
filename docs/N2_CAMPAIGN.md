@@ -3,11 +3,14 @@
 Living document. Physics reference is `N2_PROBLEM.md`; harness and machine limits are
 `INFRA_STATE.md`. Last updated 2026-07-23.
 
-> **🟢 RUN IN FLIGHT** — `run_n2_overnight.sh` launched 2026-07-23, both phases, 8 threads,
-> `--max-sweeps 12`, ~9.6 h estimate. R = 3.0 Å FCIDUMP SHA-256
-> `5c80d819ebedf73bfdc3c2a9c9507378aad82a15dd9b27096812194fee47e4fb`.
-> Do not edit `run_n2_curve.py` or `run_n2_overnight.sh` until it finishes.
-> Results land in `results/n2_overnight_<UTC>/`.
+> **Ready to launch.** `run_n2_overnight.sh` is bundled into one ~13.6 h unattended job with
+> automatic ordering selection and a budget guard — see §5. R = 3.0 Å FCIDUMP SHA-256
+> `5c80d819ebedf73bfdc3c2a9c9507378aad82a15dd9b27096812194fee47e4fb` (still to be checked
+> against the tracker's HCI submission — action A in §4).
+>
+> While a run is in flight, do not edit `run_n2_curve.py` or `run_n2_overnight.sh`: each stage
+> spawns a fresh Python process, so a mid-run edit makes later stages execute different code
+> than earlier ones, and bash reads the runner incrementally.
 
 **Current focus: N₂.** The [2Fe-2S] FCI/DMRG certification track is paused (see
 `INFRA_STATE.md` §4 for why). The Anderson impurity model is parked as problem three.
@@ -104,14 +107,16 @@ extrapolation behaves sanely where correlation is weak and the answer is well kn
 extrapolation misbehaves at 1.1 Å too, the problem is in our pipeline, not in the physics.
 
 **C. Test the local-minimum hypothesis at 3.0 Å** (hours, cheap)
-Same geometry, M = 500 fixed, vary only:
-- orbital ordering: `none`, `fiedler`, `gaopt`
-- seed: at least three values
-
-If the spread in E across orderings/seeds is comparable to the 2 mHa gap to HCI, hypothesis 2
-or 3 is confirmed and the fix is a better ordering or initial state, not a bigger M.
+Same geometry, M = 500 fixed, vary only the ordering (`none`/`fiedler`/`gaopt`), then vary
+only the seed at the winning ordering. If the spread across orderings is comparable to the
+2 mHa gap to HCI, hypothesis 2 or 3 is confirmed and the fix is a better ordering or initial
+state, not a bigger M. If the orderings disagree but the seeds do not, it is the ordering; if
+the seeds disagree too, it is a local-minimum trap.
 `chemistry/screening/dmrg_mutual_info.py` produces the orbital mutual-information matrix that
 motivates a good ordering.
+
+> A–C are all covered by the bundled `run_n2_overnight.sh` (§5): the hash is printed at
+> preflight, stage 1 is the ordering scan, stage 4 is the seed scan.
 
 **D. Only then, the production curve** (days)
 Full nine points, M up to 2000, with reverse schedule and extrapolation.
@@ -138,27 +143,41 @@ RAM is free, and states the estimated wall time. `--phase1` / `--phase2` run one
 Stop with `kill -TERM -<pid>` — the pid is printed at launch. Same `--detach` requirement and
 process-group caveat as the main suite; see `INFRA_STATE.md` §2.
 
-| Phase | Work | Estimate (8 threads, measured) |
-|---|---|---|
-| 1 — ordering diagnostic | R = 3.0 Å, M ≤ 500, orderings `none`/`fiedler`/`gaopt` | **3.3 h** |
-| 2 — depth | R = 1.1 and 3.0 Å, M ≤ 1000 | **6.9–8.4 h** |
-| | | **10.2–11.7 h** |
+One bundled job, ~13.6 h, run most-valuable-first with a hard budget:
 
-The phase-2 range is the M = 1000 stage, still unmeasured; the upper bound assumes the
-steeper 3.84× per-doubling ratio seen at R = 0.8 Å.
+| # | Stage | Work | Estimate (8 threads) |
+|---|---|---|---|
+| 1 | ordering diagnostic | R = 3.0 Å, M ≤ 500, `none`/`fiedler`/`gaopt` | 3 h 18 |
+| 2 | depth | R = 3.0 Å, M ≤ 1000, winning ordering | 4 h 12 |
+| 3 | depth | R = 1.1 Å, M ≤ 1000, winning ordering | 3 h 54 |
+| 4 | seed robustness | R = 3.0 Å, M ≤ 500, winner, seeds 2345/3456 | 2 h 12 |
+| | | | **≈ 13 h 36** |
 
-> **Run the phases on separate nights.** Both together fit 10–12 h with no margin, but the
-> real reason is experimental design: phase 2 must use the ordering that phase 1 selects. Run
-> in one shot, phase 2 would use `fiedler` regardless of what phase 1 found, throwing the
-> diagnostic away.
->
-> ```bash
-> THREADS=8 bash run_n2_overnight.sh --phase1 --detach     # night 1, 3.3 h
-> THREADS=8 bash run_n2_overnight.sh --phase2 --detach     # night 2, with the winner
-> ```
->
+**The ordering is chosen automatically.** `chemistry/validate/select_ordering.py` reads stage
+1, picks the lowest-energy ordering, and stages 2–4 use it — which is what lets the phases
+share one unattended job instead of needing a human between them. The winner is recorded in
+`selected_ordering.txt`. The selector only accepts `none`/`fiedler`/`gaopt` and falls back to
+`fiedler` on anything unexpected, so a malformed stage 1 degrades to a defensible default
+rather than launching a depth run with garbage.
+
+**Stage 4 separates the two remaining explanations.** Stage 1 varies the ordering; if the
+orderings disagree, that could be the ordering itself *or* DMRG landing in different local
+minima. Fixed ordering with different seeds distinguishes them.
+
+**Budget guard.** `BUDGET_HOURS` (default 15) is checked before each stage; anything that
+would not finish is skipped and logged as `skipped`. Stages run most-valuable-first, so an
+overrun costs stage 4, not a truncated run with nothing to show. The M = 1000 stages are the
+real uncertainty — they have never been measured.
+
+```bash
+wsl -e bash -lc 'cd /mnt/c/Users/monitsharma/Downloads/quantinuum-challenge && bash run_n2_overnight.sh --preflight'
+wsl -e bash -lc 'cd /mnt/c/Users/monitsharma/Downloads/quantinuum-challenge && bash run_n2_overnight.sh --detach'
+```
+
+`--phase1` / `--phase2` still run a single phase. `BUDGET_HOURS=10` tightens the cap.
+
 > **Do not raise `THREADS`.** 16 and 24 threads are measurably *slower* than 8 at M = 500.
-> See `INFRA_STATE.md` §7.
+> See `INFRA_STATE.md` §7. The runner warns if you try.
 
 `chemistry/validate/summarize_n2.py` runs at the end and states the phase-1 verdict directly:
 if the spread across orderings exceeds half the gap to HCI, the limitation is the ordering or
