@@ -116,18 +116,27 @@ def profile_settings(name: str) -> CurveProfile:
             (2000, 1600, 1200, 800),
             16.0,
         )
-    # Profiles sized for a 15.5 GB workstation from measured R=0.8 timings:
-    # 53.9 s/sweep at M=250 and 207.0 s/sweep at M=500, i.e. 3.83x per doubling
-    # (~M^1.94). The reverse schedule is dropped because dmrg.py spends a full
+    # Overnight profiles, sized from measured 8-thread timings. Per-sweep cost
+    # is strongly geometry-dependent: R=3.0 A runs ~1.6x slower than R=0.8 A at
+    # equal M, because the stretched geometry is multireference and Davidson
+    # works harder.
+    #
+    #   R=0.8 A:  53.9 s/sweep @ M=250, 207.0 @ M=500  (3.84x per doubling)
+    #   R=3.0 A:  86.6 s/sweep @ M=250, 242.0 @ M=500  (2.79x per doubling)
+    #
+    # The 12 GB stack is deliberate headroom: peak RSS was 3.85 GB at M=500 and
+    # M=1000 is unmeasured, and the box now has 25 GB (see docs/INFRA_STATE.md).
+    #
+    # The reverse schedule is dropped because dmrg.py spends a full
     # maximum_sweeps at *each* reverse bond dimension, which alone exceeds an
     # overnight budget; the forward stages still give three (M, DW, E) points to
     # extrapolate from, against the two we have today.
     if name == "overnight":
-        # ~3.5 h per geometry at --max-sweeps 12. Three geometries fit 10-12 h.
-        return CurveProfile((250, 500, 1000), (), 6.0)
+        # ~3.4-4.2 h per geometry at --max-sweeps 12, 8 threads.
+        return CurveProfile((250, 500, 1000), (), 12.0)
     if name == "overnight_deep":
-        # Single geometry only: M=1500 costs ~2.2x the M=1000 stage.
-        return CurveProfile((250, 500, 1000, 1500), (), 6.0)
+        # Single geometry only: M=1500 costs ~2x the M=1000 stage.
+        return CurveProfile((250, 500, 1000, 1500), (), 12.0)
     raise ValueError(name)
 
 

@@ -134,9 +134,9 @@ increase; the other two stand unchanged and are the real blockers.**
    OOM-killed around M = 2000. At 25 GB, M = 1500 now fits (~19 GB projected). M = 2000
    (~33 GB) and M = 4000 (~130 GB) remain out of reach, so the shipped schedule still cannot
    complete — but a re-scoped M ≤ 1500 run is now viable where it previously was not.
-2. **Runtime — unchanged.** ~3 days for stage 1 alone at 8 threads, before Anderson, N₂, or
-   FCI. More RAM does not make sweeps faster. More *threads* would; only 8 of 24 cores are
-   currently used.
+2. **Runtime — unchanged, and no longer fixable by throwing cores at it.** ~3 days for stage 1
+   alone at 8 threads. More RAM does not make sweeps faster, and *neither do more threads* —
+   see §7. Only 8 of 24 cores are used because using more is measurably not better.
 3. **Structural — unchanged.** The reverse schedule, the DW extrapolation, *and* the
    observables are all gated on `forward_converged`, which requires the final forward stage
    to reach `converged` — DE < 1e−8 sustained over 3 sweeps (`dmrg.py:875-936`). At M = 500
@@ -184,6 +184,45 @@ Verification: the FCI fixes were tested end-to-end on an H8/STO-3G system — 26
 written, energy matching stock PySCF to 1.1e−11, checkpoint↔final vector overlap
 1.000000000000, and a warm start from the checkpoint into `direct_spin0` reproducing the
 identical energy.
+
+---
+
+## 7. Threads do not help — do not re-litigate this
+
+Measured 2026-07-23 with `chemistry/validate/calibrate_threads.sh`, N₂ at R = 3.0 Å, 24 cores
+available, BLAS pinned to 1 thread:
+
+| Threads | s/sweep @ M=250 | speedup | s/sweep @ M=500 | speedup | efficiency |
+|---|---|---|---|---|---|
+| 8 | 86.6 | 1.00× | 242.0 | 1.00× | 100% |
+| 16 | 81.9 | 1.06× | 257.4 | **0.94×** | 47–53% |
+| 24 | 80.9 | 1.07× | 251.8 | **0.96×** | 32–36% |
+
+At M = 500 — the regime that dominates production cost — 16 and 24 threads are **slower than
+8**. block2's OpenMP does not scale on a 28-orbital problem at these bond dimensions; there is
+not enough work per renormalized-operator block, and memory bandwidth saturates.
+
+**Use `THREADS=8`.** The runner warns if you set anything else. This closes off what looked
+like the biggest lever on wall time: the only remaining ways to shorten a run are fewer
+sweeps, fewer bond dimensions, fewer geometries, or splitting across nights.
+
+Untested variant, if someone wants to revisit: letting MKL thread the dense linear algebra
+(`MKL_NUM_THREADS > 1`) instead of block2's own OpenMP. Every runner currently pins BLAS to 1
+to prevent oversubscription, so this has never been measured. Each configuration costs ~28 min
+to test.
+
+### Per-sweep cost is geometry-dependent
+
+| Geometry | M=250 | M=500 | ratio per doubling |
+|---|---|---|---|
+| R = 0.8 Å | 53.9 s | 207.0 s | 3.84× |
+| R = 3.0 Å | 86.6 s | 242.0 s | 2.79× |
+
+R = 3.0 Å costs ~1.6× more per sweep at M = 250 than R = 0.8 Å. The stretched geometry is
+strongly multireference, so Davidson does more work per sweep. Any estimate built from
+equilibrium-geometry timings will be optimistic for the dissociated end of the curve — which
+is exactly where the interesting physics is. Size overnight runs from geometry-matched
+numbers.
 
 ---
 

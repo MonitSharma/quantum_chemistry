@@ -17,9 +17,16 @@
 # point) to M=1000, giving three (M, DW, E) points to extrapolate from instead
 # of the two we have today.
 #
-# Timings are calibrated from the measured R=0.8 run: 53.9 s/sweep at M=250 and
-# 207.0 s/sweep at M=500 on 8 threads, i.e. 3.83x per doubling (~M^1.94).
-# Raising THREADS above 8 should beat these estimates, but invalidates them.
+# Timings are calibrated from measured 8-thread runs at the relevant geometry:
+#   R=0.8 A:  53.9 s/sweep @ M=250, 207.0 @ M=500  (3.84x per doubling)
+#   R=3.0 A:  86.6 s/sweep @ M=250, 242.0 @ M=500  (2.79x per doubling)
+# R=3.0 is ~1.6x slower per sweep than R=0.8 at equal M, and phase 1 is entirely
+# R=3.0, so estimates below use the geometry-matched figures.
+#
+# Do NOT raise THREADS. Measured (chemistry/validate/calibrate_threads.sh,
+# 2026-07-23): 16 and 24 threads buy 1.06-1.07x at M=250 and are actually
+# *slower* than 8 at M=500 (0.94x, 0.96x). Parallel efficiency falls to 36% at
+# 24 threads. block2's OpenMP does not scale on this problem size.
 #
 set -u -o pipefail
 
@@ -115,13 +122,22 @@ echo "  R=3.0 A FCIDUMP SHA-256 (compare against the tracker submission):"
 echo "    $(sha256sum "${FCIDUMP_30}" 2>/dev/null | cut -d' ' -f1)"
 
 echo ""
-echo "  threads=${THREADS}  max_sweeps=${MAX_SWEEPS}  profile=overnight (M=250,500,1000; no reverse; 6 GB stack)"
+echo "  threads=${THREADS}  max_sweeps=${MAX_SWEEPS}  profile=overnight (M=250,500,1000; no reverse; 12 GB stack)"
 printf '  phases: %s%s\n' "$([ ${DO_PHASE1} -eq 1 ] && echo 'phase1 ordering-diagnostic ' || echo '')" \
                           "$([ ${DO_PHASE2} -eq 1 ] && echo 'phase2 depth' || echo '')"
+# Minutes, from measured per-sweep costs at 8 threads:
+#   phase 1 = 3 orderings x 12 sweeps x (86.6 + 242.0) s        = 3.3 h
+#   phase 2 = 2 geometries x 12 sweeps x (M250 + M500 + M1000)  = 6.9-8.4 h
+# The phase-2 range is the M=1000 stage, which is still unmeasured; the upper
+# bound assumes the steeper 3.84x per-doubling ratio seen at R=0.8.
 EST=0
-[ ${DO_PHASE1} -eq 1 ] && EST=$((EST + 156))
-[ ${DO_PHASE2} -eq 1 ] && EST=$((EST + 420))
-echo "  estimated wall time: ~$((EST / 60)) h $((EST % 60)) min  (calibrated at ${THREADS} threads)"
+[ ${DO_PHASE1} -eq 1 ] && EST=$((EST + 198))
+[ ${DO_PHASE2} -eq 1 ] && EST=$((EST + 504))
+echo "  estimated wall time: ~$((EST / 60)) h $((EST % 60)) min  (measured at 8 threads)"
+if [ "${THREADS}" -ne 8 ]; then
+    echo "  [WARN] THREADS=${THREADS}: calibration found 8 optimal; 16/24 are slower at M=500."
+fi
+[ ${DO_PHASE2} -eq 1 ] && echo "  note: the M=1000 stage is unmeasured; phase 2 may reach ~8.4 h."
 echo "  results -> ${RESULTS_ROOT}"
 
 if [ ${FAIL} -ne 0 ]; then echo ""; echo "Preflight failed. Nothing started."; exit 1; fi

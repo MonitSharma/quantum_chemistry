@@ -138,11 +138,27 @@ RAM is free, and states the estimated wall time. `--phase1` / `--phase2` run one
 Stop with `kill -TERM -<pid>` — the pid is printed at launch. Same `--detach` requirement and
 process-group caveat as the main suite; see `INFRA_STATE.md` §2.
 
-| Phase | Work | Estimate |
+| Phase | Work | Estimate (8 threads, measured) |
 |---|---|---|
-| 1 — ordering diagnostic | R = 3.0 Å, M ≤ 500, orderings `none`/`fiedler`/`gaopt` | 2.6 h |
-| 2 — depth | R = 1.1 and 3.0 Å, M ≤ 1000, fiedler | 7.0 h |
-| | | **≈ 9.6 h** |
+| 1 — ordering diagnostic | R = 3.0 Å, M ≤ 500, orderings `none`/`fiedler`/`gaopt` | **3.3 h** |
+| 2 — depth | R = 1.1 and 3.0 Å, M ≤ 1000 | **6.9–8.4 h** |
+| | | **10.2–11.7 h** |
+
+The phase-2 range is the M = 1000 stage, still unmeasured; the upper bound assumes the
+steeper 3.84× per-doubling ratio seen at R = 0.8 Å.
+
+> **Run the phases on separate nights.** Both together fit 10–12 h with no margin, but the
+> real reason is experimental design: phase 2 must use the ordering that phase 1 selects. Run
+> in one shot, phase 2 would use `fiedler` regardless of what phase 1 found, throwing the
+> diagnostic away.
+>
+> ```bash
+> THREADS=8 bash run_n2_overnight.sh --phase1 --detach     # night 1, 3.3 h
+> THREADS=8 bash run_n2_overnight.sh --phase2 --detach     # night 2, with the winner
+> ```
+>
+> **Do not raise `THREADS`.** 16 and 24 threads are measurably *slower* than 8 at M = 500.
+> See `INFRA_STATE.md` §7.
 
 `chemistry/validate/summarize_n2.py` runs at the end and states the phase-1 verdict directly:
 if the spread across orderings exceeds half the gap to HCI, the limitation is the ordering or
