@@ -1,0 +1,72 @@
+{
+  "instance": "4fe_4s_54e_36o",
+  "symm": "SU2",
+  "n_sites": 36,
+  "n_elec": 54,
+  "spin": 0,
+  "reorder": "fiedler",
+  "bond_dims": [
+    250,
+    500,
+    1000
+  ],
+  "energies": {
+    "250": -326.81018542369895,
+    "500": -326.8330034080638
+  },
+  "discarded_weights": {
+    "250": 0.0007741197180089106,
+    "500": 0.0008240235446849009
+  },
+  "block_wall_s": {
+    "250": 1076.7,
+    "500": 4347.4
+  },
+  "final_energy": -326.8330034080638,
+  "extrapolated_energy": null,
+  "extrapolation_error": null,
+  "wall_time_s": 5432.1,
+  "peak_ram_mb": 9044.2,
+  "hardware": "Apple M3 Pro, 36 GB",
+  "seed": 1234,
+  "n_threads": 8,
+  "reorder_idx": [
+    32,
+    29,
+    34,
+    35,
+    30,
+    31,
+    33,
+    28,
+    19,
+    18,
+    22,
+    16,
+    23,
+    24,
+    12,
+    21,
+    3,
+    5,
+    10,
+    11,
+    9,
+    2,
+    1,
+    14,
+    0,
+    15,
+    6,
+    7,
+    8,
+    13,
+    4,
+    17,
+    27,
+    26,
+    25,
+    20
+  ],
+  "notes": "[checkpoint after M=250][checkpoint after M=500]"
+}
