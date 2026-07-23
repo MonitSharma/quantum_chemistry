@@ -1,6 +1,9 @@
-.venv-qtm/
+.venv*/
 __pycache__/
 *.pyc
-results/scratch/
+*.log
+powershell.bat
+results/smoke/
+results/n2_smoke/
+results/**/scratch/
 .DS_Store
-chemistry/*/scratch/
