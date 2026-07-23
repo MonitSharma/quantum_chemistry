@@ -477,6 +477,7 @@ def _parse_stage(
     noises: Sequence[float],
     thresholds: Sequence[float],
     energy_tolerance: float,
+    n_stable_sweeps: int = 3,
 ) -> StageResult:
     bond_dimensions, discarded_weights, energies = driver.get_dmrg_results()
     bond_dimensions = np.asarray(bond_dimensions, dtype=int).ravel()
@@ -524,7 +525,7 @@ def _parse_stage(
         if len(discarded_weights) and math.isfinite(float(discarded_weights[-1]))
         else None
     )
-    n_stable = 3
+    n_stable = max(int(n_stable_sweeps), 1)
     if n < n_stable + 1:
         converged = False
     else:
@@ -598,6 +599,7 @@ def run_dmrg(
     minimum_sweeps: int = 6,
     maximum_sweeps: int = 20,
     zero_noise_sweeps: int = 4,
+    n_stable_sweeps: int = 3,
     energy_tolerance: float = 1e-8,
     final_davidson_threshold: float = 1e-9,
     early_davidson_threshold: float = 1e-6,
@@ -854,6 +856,7 @@ def run_dmrg(
                 noises=noises,
                 thresholds=thresholds,
                 energy_tolerance=energy_tolerance,
+                n_stable_sweeps=n_stable_sweeps,
             )
             result.forward_stages.append(stage)
             result.completed_bond_dimensions.append(bond_dimension)
@@ -912,6 +915,7 @@ def run_dmrg(
                     noises=reverse_noises,
                     thresholds=reverse_thresholds,
                     energy_tolerance=energy_tolerance,
+                    n_stable_sweeps=n_stable_sweeps,
                 )
                 result.reverse_stages.append(stage)
                 result.wall_time_s = round(time.perf_counter() - start_time, 3)
