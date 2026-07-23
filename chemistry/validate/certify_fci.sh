@@ -40,11 +40,27 @@ echo "[STAGE 1/2] Running [2Fe-2S] FCI direct_spin1 (Robust Solver)..."
 echo "Start Time: $(date)"
 
 INITIAL_CI_FLAG=""
-PREV_VECTOR="${WORKSPACE_DIR}/results/production_fresh/2fe2s_fci_results_fresh_analysis/ci_vector.npy"
-if [ -f "${PREV_VECTOR}" ]; then
-    echo "Found pre-existing CI vector: ${PREV_VECTOR}"
-    INITIAL_CI_FLAG="--initial-ci-vector ${PREV_VECTOR}"
+PREV_VECTOR="${INITIAL_CI_VECTOR:-}"
+if [ -z "${PREV_VECTOR}" ]; then
+    for cand in \
+        "${WORKSPACE_DIR}/results/production_fresh/2fe2s_fci_results_fresh_analysis/ci_vector.npy" \
+        "${WORKSPACE_DIR}/results/2fe2s_fci_spin1_analysis/ci_vector.npy" \
+        "${WORKSPACE_DIR}/results/ci_vector.npy"; do
+        if [ -f "${cand}" ]; then
+            PREV_VECTOR="${cand}"
+            break
+        fi
+    done
 fi
+
+if [ -n "${PREV_VECTOR}" ] && [ -f "${PREV_VECTOR}" ]; then
+    echo "Found pre-existing CI vector for warm-start: ${PREV_VECTOR}"
+    INITIAL_CI_FLAG="--initial-ci-vector ${PREV_VECTOR}"
+else
+    echo "[NOTICE] No pre-existing CI vector found; starting FCI from Davidson pspace initial guess."
+fi
+
+MAX_MEM_MB="${MAX_MEMORY_MB:-12000}"
 
 /usr/bin/time -v ${PYTHON_BIN} chemistry/validate/run_2fe2s_fci.py \
   --fcidump "${HAMILTONIAN_ROOT}/2fe_2s/2fe_2s_30e_20o.fcidump" \
@@ -52,11 +68,11 @@ fi
   --solver spin1 \
   ${INITIAL_CI_FLAG} \
   --threads 8 \
-  --max-memory-mb 12000 \
+  --max-memory-mb "${MAX_MEM_MB}" \
   --conv-tol 1e-10 \
   --conv-tol-residual 1e-8 \
   --max-cycle 500 \
-  --max-space 10 \
+  --max-space 14 \
   --pspace-size 1000 \
   --wavefunction-statistics \
   --save-ci-vector \
@@ -91,11 +107,11 @@ SPIN1_VECTOR="${RESULTS_ROOT}/2fe2s_fci_spin1_analysis/ci_vector.npy"
   --solver spin0 \
   --initial-ci-vector "${SPIN1_VECTOR}" \
   --threads 8 \
-  --max-memory-mb 12000 \
+  --max-memory-mb "${MAX_MEM_MB}" \
   --conv-tol 1e-10 \
   --conv-tol-residual 1e-8 \
   --max-cycle 500 \
-  --max-space 10 \
+  --max-space 14 \
   --pspace-size 1000 \
   --wavefunction-statistics \
   --save-ci-vector \
