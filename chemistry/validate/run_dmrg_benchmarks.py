@@ -257,6 +257,7 @@ def main() -> int:
                     seed,
                 )
                 try:
+                    n_stable = 4 if short_name == "4fe4s" else 3
                     result = run_dmrg(
                         fcidump_path=fcidump,
                         instance=spec.name,
@@ -272,6 +273,7 @@ def main() -> int:
                         minimum_sweeps=args.min_sweeps,
                         maximum_sweeps=args.max_sweeps,
                         zero_noise_sweeps=args.zero_noise_sweeps,
+                        n_stable_sweeps=n_stable,
                         energy_tolerance=args.energy_tol,
                         final_davidson_threshold=args.davidson_tol,
                         early_davidson_threshold=args.early_davidson_tol,
