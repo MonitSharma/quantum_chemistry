@@ -30,10 +30,10 @@ hardware** time only on validated circuits.
 - *Deliverable:* `chemistry/validate/` results + error bars = the accuracy axis.
 
 ### Phase B — SQD pipeline on the emulator (weeks 2–4)
-- [ ] `chemistry/sqd/`: FCIDUMP → pyscf integrals → LUCJ ansatz (CCSD-seeded) →
-      `pytket` circuit → Helios-1E emulator via `qnexus` → basis-state samples.
-- [ ] SQD post-processing: unique configurations → subspace diagonalization (pyscf
-      selected-CI) → energy + configuration-recovery loop.
+- [x] `chemistry/sqd/`: integrals → CCSD-seeded LUCJ → Guppy/HUGR → Nexus path.
+- [x] SQD post-processing and open-shell S-CORE configuration recovery.
+- [ ] Find a truncated/ensemble sampler whose reduced-model accuracy survives scaling and whose
+      live Helios-1SC cost supports enough shots.
 - [ ] Converge SQD(2Fe-2S) vs FCI/DMRG in shots and subspace size → chemical accuracy.
 - [ ] Noise study on the emulator (shot budget vs accuracy).
 - *Deliverable:* reproducible, tutorialized pipeline = code-quality axis.
@@ -70,7 +70,7 @@ hardware** time only on validated circuits.
 - **Software/pytket:** ansatz compilation, Nexus/Helios execution, reproducibility.
 
 ## Immediate next actions (this week)
-1. Confirm the exact **registrant-only chemistry brief** (may constrain system/method).
-2. Restart the classical DMRG anchors (2Fe-2S done; resume 4Fe-4S + Anderson + N₂).
-3. Stand up `chemistry/sqd/` and run a **tiny** SQD end-to-end on the Helios-1E
-   emulator (e.g. a 4-orbital toy) to prove the Nexus → sample → diagonalize loop.
+1. Run multi-seed shot scaling on the 16/24/28q reduced models.
+2. Implement chemistry-guided Givens truncation and complementary shallow-circuit ensembles.
+3. Cost finalists on Helios-1SC; only then spend Helios-1E HQC on realistic-noise validation.
+4. Resume the converged 4Fe-4S classical anchor and prepare the 2Fe-2S hardware de-risk.

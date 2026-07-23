@@ -50,10 +50,19 @@ iteration to discover; read before submitting.
 
 ## Working commands
 ```bash
+uv pip sync requirements.txt
+python scripts/check_environment.py --compile-smoke                   # dependency + HUGR preflight
 python chemistry/sqd/run_helios.py --list                          # devices (qnexus)
 python chemistry/sqd/run_helios.py --device H2-1E --shots 200 --max-cost 60   # dev emulator (pytket)
 python chemistry/sqd/run_helios.py --device Helios-1E --shots 200 --max-cost 60  # needs Guppy path (see #2)
 ```
+
+### Environment compatibility note (23 Jul 2026)
+
+Keep `hugr==0.16.0` with the pinned Guppy 0.21.16 stack. HUGR 0.18.2 imports but
+fails during Guppy compilation with `Node.metadata` missing. qnexus 0.46.0 and
+pydantic 2.13.4 have been verified together through a Helios-1SC submission; an
+isolated qnexus environment is not required.
 Local, free, already validated:
 ```bash
 python chemistry/sqd/demo_local.py        # SQD core -> FCI

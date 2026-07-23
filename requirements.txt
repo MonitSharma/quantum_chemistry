@@ -1,0 +1,7 @@
+# Canonical install entrypoint. Tested with CPython 3.11.
+#
+# Create the environment with:
+#   uv venv --python 3.11 .venv-qtm
+#   uv pip sync --python .venv-qtm/bin/python requirements.txt
+#   .venv-qtm/bin/python scripts/check_environment.py --compile-smoke
+-r requirements-qtm.txt
