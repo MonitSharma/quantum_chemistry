@@ -296,6 +296,7 @@ def main() -> int:
 
     try:
         import numpy as np
+        # pyrefly: ignore [missing-import]
         from pyscf import fci, lib, tools
 
         lib.num_threads(args.threads)

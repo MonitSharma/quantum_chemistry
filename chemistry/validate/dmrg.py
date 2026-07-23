@@ -624,6 +624,7 @@ def run_dmrg(
     * Resume works only when the checkpoint, scratch directory, Hamiltonian,
       and complete configuration hash match.
     """
+    # pyrefly: ignore [missing-import]
     from pyblock2.driver.core import DMRGDriver, SymmetryTypes
 
     fcidump = Path(fcidump_path).expanduser().resolve()
