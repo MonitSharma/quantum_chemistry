@@ -3,14 +3,57 @@
 Living document. Physics reference is `N2_PROBLEM.md`; harness and machine limits are
 `INFRA_STATE.md`. Last updated 2026-07-23.
 
-> **Ready to launch.** `run_n2_overnight.sh` is bundled into one ~13.6 h unattended job with
-> automatic ordering selection and a budget guard — see §5. R = 3.0 Å FCIDUMP SHA-256
-> `5c80d819ebedf73bfdc3c2a9c9507378aad82a15dd9b27096812194fee47e4fb` (still to be checked
-> against the tracker's HCI submission — action A in §4).
+> **Overnight run 2026-07-23 complete (12.7 h, all 6 stages). Open question §3 answered.**
+> Results in `results/n2_overnight_20260723T113441Z/`. Summary below in §0. Next action is
+> `gaopt` at M=1000, R=3.0 — see §8, the execution plan.
 >
-> While a run is in flight, do not edit `run_n2_curve.py` or `run_n2_overnight.sh`: each stage
-> spawns a fresh Python process, so a mid-run edit makes later stages execute different code
-> than earlier ones, and bash reads the runner incrementally.
+> **Provenance settled:** we read the tracker's own canonical FCIDUMP
+> (`data/variational-problems/hamiltonians/n2_ccpvdz/`, SHA-256 `5c80d81…e4fb`); its README
+> confirms HF / cc-pVDZ / (14e,28o) and the HI-VQE submission energy matches. Active-space
+> mismatch (§3 hypothesis 4) is retired. Note: the tracker's `submissions.json` holds **only**
+> the HI-VQE entry −108.9612287; the HCI −108.9614962 is a classical reference from issue #115,
+> not a tracked submission. **The bar to top the tracker is HI-VQE.**
+
+---
+
+## 0. Overnight run results (2026-07-23)
+
+**The open question in §3 is answered: the R=3.0 gap was orbital ordering + bond dimension,
+not a local-minimum trap.**
+
+Ordering diagnostic, R=3.0, M=500:
+
+| Ordering | E (Ha) | vs HI-VQE |
+|---|---|---|
+| none | −108.9572681 | +3.96 mHa |
+| fiedler | −108.9595194 | +1.71 mHa |
+| **gaopt** | **−108.9601989** | +1.03 mHa |
+
+Spread across orderings **2.93 mHa**; gaopt beats fiedler by 0.68 mHa. Seed robustness
+(fiedler, M=500, seeds 1234 vs 3456): spread **0.009 mHa** — the solver is stable, so this is
+*not* a local minimum. R=1.1 depth converged monotonically (DW 3.5e−5 → 3.7e−6), confirming
+the pipeline is sound where correlation is weak.
+
+Depth, R=3.0, fiedler:
+
+| M | E (Ha) | vs HI-VQE | vs HCI ref |
+|---|---|---|---|
+| 500 | −108.9595168 | +1.71 mHa | +1.98 mHa |
+| **1000** | **−108.9611597** | **+0.069 mHa** | +0.337 mHa |
+| DW→0 (2-pt) | −108.9615516 | −0.29 mHa | −0.055 mHa |
+
+At M=1000 fiedler we are 0.069 mHa short of HI-VQE variationally; the extrapolation clears it.
+
+**⚠ The best ordering was never taken to depth.** A bug in `select_ordering.py` (reading a JSON
+key that lives only in the per-run file, not the curve summary) made it fall back to `fiedler`
+instead of the lower `gaopt`. Fixed in commit `cc938c9`. Consequence: **gaopt at M=1000 is
+unrun, and if it holds even half its 0.68 mHa edge it lands at or below HI-VQE variationally**
+— the headline number. This is the top next action.
+
+**Memory ceiling hit:** R=3.0 M=1000 peaked at 23.12 GB against the 25 GB cap. M=1500 at R=3.0
+needs a reduced block2 stack or it will OOM.
+
+---
 
 **Current focus: N₂.** The [2Fe-2S] FCI/DMRG certification track is paused (see
 `INFRA_STATE.md` §4 for why). The Anderson impurity model is parked as problem three.
@@ -60,7 +103,15 @@ All three are variational upper bounds, so lower is better and we are last.
 
 ---
 
-## 3. ⚠ Open question that must be settled before spending compute
+## 3. ✅ ANSWERED (2026-07-23) — see §0. Original analysis retained below.
+
+The overnight run settled this: ordering matters (2.93 mHa spread), seeds do not (0.009 mHa),
+so the gap is ordering + bond dimension, not a local-minimum trap. Hypothesis 4 (active-space
+mismatch) is retired — we read the tracker's own FCIDUMP. Hypothesis 1 (two-point extrapolation
+was junk) is confirmed: with three points now (M=250/500/1000) the DW extrapolation is
+well-behaved and lands just below HCI. The original reasoning:
+
+## 3-orig. Open question (historical)
 
 Fitting E = E_inf + a·DW through our two available points at R = 3.0 Å extrapolates to
 
@@ -436,3 +487,60 @@ The credible differentiators are:
 The scientific claim is not “more shots” or “more depth.” It is that a
 Helios-native sampler identifies a compact determinant subspace efficiently
 enough to produce a lower variational energy per determinant and per HQC.
+
+---
+
+## 8. Execution plan (drafted 2026-07-23, post-overnight)
+
+Three tracks, sequenced because classical output feeds the quantum ansatz. Track 1 first.
+
+### Track 1 — Classical: finish the R=3.0 kill
+
+**1.1 (done) Provenance.** We read the tracker's canonical FCIDUMP; HI-VQE energy matches.
+The bar to top the tracker is HI-VQE −108.9612287, not the HCI reference.
+
+**1.2 gaopt at M=1000, R=3.0 — the headline shot** (~4 h, ~23 GB, fits). The selector bug is
+fixed, but rather than re-run the whole 12 h bundle, `run_n2_gaopt_depth.sh` runs just the one
+missing cell, reusing the proven detached-launch mechanics (a raw `nohup … &` does *not*
+survive `wsl -e`; see `INFRA_STATE.md` §2):
+
+```bash
+wsl -e bash -lc 'cd /mnt/c/Users/monitsharma/Downloads/quantinuum-challenge && bash run_n2_gaopt_depth.sh --preflight'
+wsl -e bash -lc 'cd /mnt/c/Users/monitsharma/Downloads/quantinuum-challenge && bash run_n2_gaopt_depth.sh --detach'
+```
+
+Success test: does gaopt M=1000 reach E < −108.9612287 (HI-VQE) variationally? If yes, that is
+a tracker-topping variational number. The script prints the summariser table on completion.
+
+**1.3 Third extrapolation point** (only if 1.2 is close but not below). M=1500 at R=3.0 needs a
+reduced block2 stack to stay under 25 GB — add a `overnight_lowmem` profile (M up to 1500,
+stack ≤ 6 GB) before running. A clean 3-point DW extrapolation is the citable reference.
+
+**1.4 Natural orbitals + entanglement from the gaopt run.** `--compute-observables` already
+emits the 1-RDM and occupations; these are the inputs Track 2 needs. Also run
+`chemistry/screening/dmrg_mutual_info.py` on R=3.0 to get the orbital correlation matrix.
+
+### Track 2 — Quantum: earn the depth-2 choice (gated on Track 1)
+
+Gate 2 of §7.5 is the real blocker: **the random-angle circuit will not beat HI-VQE.** It is
+also genuinely blocked on Track 1 — the chemistry-informed angles are seeded from the gaopt
+ordering and natural occupations produced in 1.4. Do not spend Helios-1 credits before:
+
+- seed Givens angles from the gaopt ordering + natural occupations (needs 1.4);
+- run the depth 1/2/4 comparison on a reduced model at matched 4,000-shot budget (§7.5 gate 3);
+- the full-size post-processing dry run (§7.5 gate 4) — our selected-CI recovery may be the
+  actual bottleneck, not the circuit.
+
+The Helios-1SC preflight (§7.2) is done and passing; nothing more is needed there until the
+angles are chemistry-informed.
+
+### Track 3 — Learning sequence (parallel, no compute)
+
+`N2_PROBLEM.md` §13, now anchored to real data: the gaopt-vs-fiedler ordering result is a
+concrete illustration of why the 1-D DMRG ordering matters at R=3.0 and not at R=1.1.
+
+### Dependency summary
+
+    1.2 gaopt M=1000  ──▶ 1.4 natural orbitals ──▶ Track 2 gate 2 (angles) ──▶ Helios-1 run
+         │
+         └─▶ 1.3 M=1500 extrapolation (citable reference)
