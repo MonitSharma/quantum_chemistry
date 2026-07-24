@@ -3,9 +3,13 @@
 Living document. Physics reference is `N2_PROBLEM.md`; harness and machine limits are
 `INFRA_STATE.md`. Last updated 2026-07-23.
 
+> **★ 2026-07-24 — gaopt M=1000 at R=3.0 beats the IBM HI-VQE entry variationally.**
+> **−108.9612697070 Ha**, 0.041 mHa below HI-VQE. Natural orbitals produced and ready for the
+> quantum ansatz. See §0.1. **The classical DMRG track has now hit its hardware ceiling** —
+> beating HCI variationally needs M≈3000 (~200 GB); see §0.2. Remaining upside is Track 2.
+>
 > **Overnight run 2026-07-23 complete (12.7 h, all 6 stages). Open question §3 answered.**
-> Results in `results/n2_overnight_20260723T113441Z/`. Summary below in §0. Next action is
-> `gaopt` at M=1000, R=3.0 — see §8, the execution plan.
+> Results in `results/n2_overnight_20260723T113441Z/`. Summary below in §0.
 >
 > **Provenance settled:** we read the tracker's own canonical FCIDUMP
 > (`data/variational-problems/hamiltonians/n2_ccpvdz/`, SHA-256 `5c80d81…e4fb`); its README
@@ -56,6 +60,85 @@ unrun, and if it holds even half its 0.68 mHa edge it lands at or below HI-VQE v
 
 **Memory ceiling hit:** R=3.0 M=1000 peaked at 23.12 GB against the 25 GB cap. M=1500 at R=3.0
 needs a reduced block2 stack or it will OOM.
+
+---
+
+## 0.1 gaopt depth result (2026-07-24) — beats the quantum entry
+
+`results/n2_3p0_gaopt_20260724T035150Z/`, R = 3.0 Å, gaopt ordering, seed 1234, 12 sweeps.
+
+| M | E (Ha) | DW | vs HI-VQE | vs HCI |
+|---|---|---|---|---|
+| 250 | −108.9568096082 | 6.63e−05 | +4.419 mHa | +4.687 mHa |
+| 500 | −108.9602220460 | 2.11e−05 | +1.007 mHa | +1.274 mHa |
+| **1000** | **−108.9612697070** | **3.98e−06** | **−0.041 mHa** | +0.226 mHa |
+| DW→0 (diagnostic 2-pt fit) | −108.9615136828 | — | −0.285 mHa | −0.017 mHa |
+
+**The M=1000 number is a genuine variational upper bound below the IBM HI-VQE entry.** A DMRG
+variational energy is always ≥ the true ground state, so being lower than HI-VQE's
+−108.9612287 means we hold a strictly better bound than the 56-qubit Heron r2 result. gaopt
+confirms the ordering diagnostic: it beat fiedler by 0.68 mHa at M=500 and by 0.11 mHa at
+M=1000.
+
+**Two caveats that constrain how this may be reported.**
+
+1. All three stages are `converged: false` / `status: partial` — they hit the 12-sweep cap
+   without passing the strict stable-sweep gate. The energy remains a valid variational bound,
+   but a submission should be made from a run that passes the gate.
+2. The DW→0 value is **not** a variational bound and is fitted from two non-converged points.
+   It is 17 µHa below HCI, which is *encouraging evidence that the exact answer lies just below
+   HCI* — it is not a submittable number. Report −108.9612697070 as the energy.
+
+### Natural orbitals — the broken triple bond, and where to spend quantum gates
+
+`--compute-observables` now emits them (the `analysis_ready` fix). Occupations sum to 14.0:
+
+| Orbitals | Occupation | Character |
+|---|---|---|
+| 0–1 | 1.99993 | doubly occupied core |
+| 2–3 | 1.971 | nearly doubly occupied |
+| **4–9** | **1.130 → 0.859** | **six near-singly-occupied — the broken N≡N triple bond** |
+| 10–27 | ≤ 0.0102 | effectively empty |
+
+This is textbook dissociation: the three bonding/antibonding pairs of the triple bond collapse
+toward six degenerate atomic-p-like orbitals at ~1.0 each. **Eight orbitals carry essentially
+all the correlation; eighteen of twenty-eight are below 1.1% occupancy.** A chemistry-informed
+ansatz should concentrate its entangling gates on orbitals 2–9 in the natural-orbital basis
+rather than spreading a uniform brick wall over all 28. This is the concrete input Track 2 was
+waiting for.
+
+Two analyses failed with a pybind11 cast error and are still missing:
+`Orbital-entropy analysis failed` and `Orbital-interaction analysis failed`. The orbital
+mutual-information matrix would further inform gate placement;
+`chemistry/screening/dmrg_mutual_info.py` is the alternative route.
+
+---
+
+## 0.2 ⛔ The classical track has hit its hardware ceiling
+
+Fitting E = E_inf + a·DW on the two high-M gaopt points gives a = 61.33 Ha per unit DW and
+E_inf = −108.9615137. Inverting for the discarded weight needed to drop *below* HCI
+variationally:
+
+    DW required  <  2.85e-07      (we are at 3.98e-06 at M=1000 — a 14x reduction)
+
+DW falls ~5.3x per doubling of M, so that is ~1.6 doublings: **M ≈ 3000**.
+
+| M | projected DW | projected E | vs HCI | memory (~M²) |
+|---|---|---|---|---|
+| 1000 | 3.98e−06 | −108.9612697 (measured) | +0.226 mHa | 23 GB (measured) |
+| 1500 | 1.59e−06 | −108.9614161 | +0.080 mHa | ~52 GB |
+| 2000 | 7.51e−07 | −108.9614676 | +0.029 mHa | ~92 GB |
+| 3000 | 3.76e−07 | −108.9614906 | +0.006 mHa | ~207 GB |
+
+**M=1500 already needs ~52 GB against a 25 GB box.** Beating HCI variationally is out of reach
+on this hardware — not by a little, by roughly an order of magnitude in memory. HCI
+(−108.9614962, Dice/SHCI, 4,480 cores) sits within 17 µHa of our extrapolated exact answer, so
+it is very nearly converged; matching it variationally means reaching near-exactness.
+
+**Consequence:** the DMRG track has delivered what it can on this machine — a strong classical
+reference that beats the quantum entry, plus the natural orbitals. Further M is not a good use
+of this hardware. The campaign's remaining upside is Track 2.
 
 ---
 
@@ -496,7 +579,47 @@ enough to produce a lower variational energy per determinant and per HQC.
 
 ---
 
-## 8. Execution plan (drafted 2026-07-23, post-overnight)
+## 8b. Execution plan — REVISED 2026-07-24, post-gaopt
+
+Track 1 is essentially done; §0.2 shows further M is not affordable here. Priorities reorder.
+
+### P1 — Make the classical number submittable (~8 h, unattended)
+
+Rerun gaopt M=1000 at R=3.0 with `MAX_SWEEPS=24` so the stages pass the strict convergence
+gate. Two gains: the submission stops carrying `converged: false`, and more sweeps push the
+energy slightly lower (it was still descending at the cap). Memory is unchanged at ~23 GB.
+
+```bash
+wsl -e bash -lc 'cd /mnt/c/Users/monitsharma/Downloads/quantinuum-challenge && MAX_SWEEPS=24 bash run_n2_gaopt_depth.sh --detach'
+```
+
+Do **not** chase M ≥ 1500 on this box (§0.2).
+
+### P2 — Chemistry-informed ansatz, the real remaining upside
+
+The blocker is cleared: natural orbitals and the 1-PDM now exist. §0.1 gives the design rule —
+**concentrate entangling gates on natural orbitals 2–9**, which carry essentially all the
+correlation, instead of a uniform brick wall across all 28. Eighteen orbitals sit below 1.1%
+occupancy and barely deserve gates.
+
+Order of work: rebuild the ansatz in the natural-orbital basis with a correlation-weighted
+brick wall → re-cost on Helios-1SC → reduced-model depth 1/2/4 comparison at matched 4,000
+shots (§7.5 gate 3) → post-processing dry run (gate 4) → Helios-1E pilot (gate 5).
+
+### P3 — Recover the missing orbital-correlation data
+
+The orbital-entropy and orbital-interaction analyses failed with a pybind11 cast error. Either
+fix that call or run `chemistry/screening/dmrg_mutual_info.py` against the R=3.0 FCIDUMP. The
+mutual-information matrix refines *which pairs* among orbitals 2–9 to entangle first.
+
+### P4 — Curve consistency (optional, cheap-ish)
+
+A nine-point curve at gaopt/M=1000 would be a differentiator over single-point tracker
+entries, but at ~4 h per geometry that is ~36 h. Defer until Track 2 is moving.
+
+---
+
+## 8. Execution plan (drafted 2026-07-23, post-overnight — superseded by §8b)
 
 Three tracks, sequenced because classical output feeds the quantum ansatz. Track 1 first.
 

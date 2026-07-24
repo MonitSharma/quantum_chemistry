@@ -10,6 +10,7 @@ chemistry/*/scratch/
 # Transient run artifacts from the detached runners
 .suite.pid
 .n2_overnight.pid
+.n2_gaopt.pid
 suite_*.out
 n2_overnight_*.out
 _generated_lucj_guppy.py
