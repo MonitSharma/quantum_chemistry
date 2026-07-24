@@ -1,0 +1,59 @@
+{
+  "best_curve": [
+    {
+      "best_extrapolated_energy": null,
+      "best_variational_energy": -108.95952821495256,
+      "bond_length_angstrom": 3.0,
+      "converged": false,
+      "is_bound_only": true,
+      "ordering": "fiedler",
+      "peak_rss_bytes": 5632544768,
+      "result_path": "/mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/results/n2_overnight_20260723T113441Z/phase3_seeds/R3p0000/fiedler_seed3456/result.json",
+      "seed": 3456,
+      "wall_time_s": 3450.124
+    }
+  ],
+  "contains_unconverged_points": true,
+  "finished_unix": 1784852254.311682,
+  "finite_grid_dissociation_difference_hartree": null,
+  "grid_minimum": {
+    "bond_length_angstrom": 3.0,
+    "energy_hartree": -108.95952821495256
+  },
+  "instance": "n2_14e_28o_ccpvdz",
+  "n_failures": 2,
+  "profile": "smoke",
+  "quadratic_minimum": null,
+  "runs": [
+    {
+      "bond_length_angstrom": 3.0,
+      "converged": false,
+      "extrapolated_energy": null,
+      "extrapolation_uncertainty": null,
+      "final_variational_energy": null,
+      "latest_variational_energy": -108.95951610107191,
+      "ordering": "fiedler",
+      "peak_rss_bytes": 5031976960,
+      "result_path": "/mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/results/n2_overnight_20260723T113441Z/phase3_seeds/R3p0000/fiedler_seed2345/result.json",
+      "seed": 2345,
+      "status": "partial",
+      "wall_time_s": 3445.827
+    },
+    {
+      "bond_length_angstrom": 3.0,
+      "converged": false,
+      "extrapolated_energy": null,
+      "extrapolation_uncertainty": null,
+      "final_variational_energy": null,
+      "latest_variational_energy": -108.95952821495256,
+      "ordering": "fiedler",
+      "peak_rss_bytes": 5632544768,
+      "result_path": "/mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/results/n2_overnight_20260723T113441Z/phase3_seeds/R3p0000/fiedler_seed3456/result.json",
+      "seed": 3456,
+      "status": "partial",
+      "wall_time_s": 3450.124
+    }
+  ],
+  "schema_version": 2,
+  "started_unix": 1784845356.4698205
+}

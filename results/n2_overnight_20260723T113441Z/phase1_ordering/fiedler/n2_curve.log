@@ -1,0 +1,5 @@
+2026-07-23 20:38:53,323 [INFO] N2 bond lengths: [3.0]
+2026-07-23 20:38:53,332 [INFO] N2 R=3.0000 A | ordering=fiedler seed=1234
+2026-07-23 21:36:16,082 [WARNING] No converged calculation found for N2 at R=3.0000 A. Falling back to latest_variational_energy (unconverged bound).
+2026-07-23 21:36:16,084 [WARNING] N2 curve contains unconverged (bound-only) points; setting quadratic_minimum and dissociation difference to None.
+2026-07-23 21:36:16,099 [INFO] Curve summary written to /mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/results/n2_overnight_20260723T113441Z/phase1_ordering/fiedler/n2_dissociation_curve_v2.json

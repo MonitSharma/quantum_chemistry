@@ -1,0 +1,5 @@
+2026-07-24 02:35:56,023 [INFO] N2 bond lengths: [1.1]
+2026-07-24 02:35:56,032 [INFO] N2 R=1.1000 A | ordering=fiedler seed=1234
+2026-07-24 06:22:34,418 [WARNING] No converged calculation found for N2 at R=1.1000 A. Falling back to latest_variational_energy (unconverged bound).
+2026-07-24 06:22:34,438 [WARNING] N2 curve contains unconverged (bound-only) points; setting quadratic_minimum and dissociation difference to None.
+2026-07-24 06:22:34,459 [INFO] Curve summary written to /mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/results/n2_overnight_20260723T113441Z/phase2_depth/R1p1/n2_dissociation_curve_v2.json

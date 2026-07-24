@@ -1,0 +1,45 @@
+{
+  "best_curve": [
+    {
+      "best_extrapolated_energy": null,
+      "best_variational_energy": -109.28089374437947,
+      "bond_length_angstrom": 1.1,
+      "converged": false,
+      "is_bound_only": true,
+      "ordering": "fiedler",
+      "peak_rss_bytes": 17791987712,
+      "result_path": "/mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/results/n2_overnight_20260723T113441Z/phase2_depth/R1p1/R1p1000/fiedler_seed1234/result.json",
+      "seed": 1234,
+      "wall_time_s": 13596.974
+    }
+  ],
+  "contains_unconverged_points": true,
+  "finished_unix": 1784845354.4396944,
+  "finite_grid_dissociation_difference_hartree": null,
+  "grid_minimum": {
+    "bond_length_angstrom": 1.1,
+    "energy_hartree": -109.28089374437947
+  },
+  "instance": "n2_14e_28o_ccpvdz",
+  "n_failures": 1,
+  "profile": "overnight",
+  "quadratic_minimum": null,
+  "runs": [
+    {
+      "bond_length_angstrom": 1.1,
+      "converged": false,
+      "extrapolated_energy": null,
+      "extrapolation_uncertainty": null,
+      "final_variational_energy": null,
+      "latest_variational_energy": -109.28089374437947,
+      "ordering": "fiedler",
+      "peak_rss_bytes": 17791987712,
+      "result_path": "/mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/results/n2_overnight_20260723T113441Z/phase2_depth/R1p1/R1p1000/fiedler_seed1234/result.json",
+      "seed": 1234,
+      "status": "partial",
+      "wall_time_s": 13596.974
+    }
+  ],
+  "schema_version": 2,
+  "started_unix": 1784831756.0249605
+}
