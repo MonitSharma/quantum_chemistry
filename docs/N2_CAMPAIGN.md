@@ -103,9 +103,14 @@ M=1000.
 This is textbook dissociation: the three bonding/antibonding pairs of the triple bond collapse
 toward six degenerate atomic-p-like orbitals at ~1.0 each. **Eight orbitals carry essentially
 all the correlation; eighteen of twenty-eight are below 1.1% occupancy.** A chemistry-informed
-ansatz should concentrate its entangling gates on orbitals 2–9 in the natural-orbital basis
+ansatz should *weight* its entangling gates toward orbitals 2–9 in the natural-orbital basis
 rather than spreading a uniform brick wall over all 28. This is the concrete input Track 2 was
 waiting for.
+
+> ⚠ **Do not read this as "only gate orbitals 2–9".** `verify_scaling.py` (see `PROGRESS.md`)
+> showed correlation-focused hop graphs that leave some orbitals unreachable score 13–40 mHa,
+> because whole determinant classes become unsamplable. Correlation may **weight** a spanning
+> hop graph; it must never **prune** it. See §8b P2.
 
 Two analyses failed with a pybind11 cast error and are still missing:
 `Orbital-entropy analysis failed` and `Orbital-interaction analysis failed`. The orbital
@@ -595,22 +600,79 @@ wsl -e bash -lc 'cd /mnt/c/Users/monitsharma/Downloads/quantinuum-challenge && M
 
 Do **not** chase M ≥ 1500 on this box (§0.2).
 
-### P2 — Chemistry-informed ansatz, the real remaining upside
+### P2 — Ansatz — ⚠ READ `PROGRESS.md` FIRST, THIS IS A SOLVED-AND-REOPENED PROBLEM
 
-The blocker is cleared: natural orbitals and the 1-PDM now exist. §0.1 gives the design rule —
-**concentrate entangling gates on natural orbitals 2–9**, which carry essentially all the
-correlation, instead of a uniform brick wall across all 28. Eighteen orbitals sit below 1.1%
-occupancy and barely deserve gates.
+**The current N₂ preflight ansatz is a random brick wall. Prior work on this repo already
+showed that exact choice fails at scale.** From `PROGRESS.md`, `verify_scaling.py`, SQD
+noisy+S-CORE at 2,000 shots, error in mHa:
 
-Order of work: rebuild the ansatz in the natural-orbital basis with a correlation-weighted
-brick wall → re-cost on Helios-1SC → reduced-model depth 1/2/4 comparison at matched 4,000
-shots (§7.5 gate 3) → post-processing dry run (gate 4) → Helios-1E pilot (gate 5).
+| size | LUCJ-D1 r2 | brick random L6 | brick MI-only L6 | brick NN+corr L6 |
+|---|---|---|---|---|
+| 16q | 0.78 | 0.09 | 12.92 | 0.00 |
+| 24q | 3.61 | 3.07 | 37.74 | **135.31** |
+| 28q | 7.57 | 7.99 | 40.12 | — |
+
+Three findings from that work bear directly on N₂, and **N₂ is 56 qubits — double the largest
+size ever tested here**:
+
+1. **Random-parameter cheap ansätze are unreliable at scale.** NN+corr swung 0.00 mHa at 16q to
+   135.31 mHa at 24q. A single random-seed run cannot be trusted.
+2. **Correlation-focused hops break sampling connectivity.** MI-only scored 13–40 mHa because
+   some orbitals received no hop, making whole determinant classes unreachable.
+   **This directly refutes the naive reading of §0.1**: "concentrate gates on natural orbitals
+   2–9" is only safe if the hop graph stays *spanning*. Correlation may **weight** the graph;
+   it must never **prune** it. Every orbital needs a path.
+3. **LUCJ degrades smoothly and predictably (0.78 → 3.61 → 7.57) because it is CCSD-seeded.**
+   Good parameters concentrate amplitude on the physically important determinants. That
+   reliability — not its energy — is why the SQD literature uses LUCJ.
+
+A fourth finding is the real risk to the whole N₂ hardware plan: **all ansätze degrade with
+system size at fixed shots**, because the determinant space grows while the shot budget does
+not. At 56 qubits the Ms=0 space is 1.4 × 10¹², and the plan budgets 4,000 shots.
+
+**Revised P2 order of work:**
+
+1. Do **not** submit the random brick wall to Helios-1. It is the documented failure mode.
+2. Candidates, per the corrected takeaway: a **shallow/truncated LUCJ** (keep the CCSD-seeded
+   chemistry, cut depth/reps for cost) or a cheap ansatz with **optimised**, not random,
+   parameters.
+3. Use the natural orbitals as the **basis**, not as a pruning rule — sampling in the natural
+   orbital basis makes the wavefunction maximally compact, so each shot is likelier to land on
+   a heavy determinant. Keep any correlation weighting on top of a spanning hop graph.
+4. Resolve on the reduced models (12–28q) against the classical reference *before* spending
+   Helios-1 budget, and extend `verify_scaling.py` toward 56q if at all affordable — the
+   28q → 56q extrapolation is currently unmeasured.
+5. Then: re-cost on Helios-1SC → depth comparison at matched shots (§7.5 gate 3) →
+   post-processing dry run (gate 4) → Helios-1E pilot (gate 5).
 
 ### P3 — Recover the missing orbital-correlation data
 
 The orbital-entropy and orbital-interaction analyses failed with a pybind11 cast error. Either
 fix that call or run `chemistry/screening/dmrg_mutual_info.py` against the R=3.0 FCIDUMP. The
 mutual-information matrix refines *which pairs* among orbitals 2–9 to entangle first.
+
+### What the classical work actually buys the quantum run
+
+Five concrete dependencies, so the DMRG effort is not mistaken for a detour:
+
+1. **A trusted reference number.** An SQD energy is uninterpretable without one. Our
+   −108.9612697 (variational) and −108.9615137 (extrapolated) bracket the answer, so any
+   hardware result can be scored in mHa rather than asserted.
+2. **The natural-orbital basis — the single biggest lever on shot efficiency.** SQD samples
+   determinants, and determinants are defined *relative to an orbital basis*. In the HF basis
+   at R = 3.0 Å the wavefunction is spread over an enormous number of determinants; in the
+   natural-orbital basis it is maximally compact. Same circuit, same shots, more weight per
+   shot. Given that fixed-shot degradation is the documented scaling risk, this is the cheapest
+   available mitigation.
+3. **A structural target and a free diagnostic.** Occupations say eight orbitals (2–9) carry
+   the correlation and eighteen sit below 1.1%. So the sampled determinants *must* show
+   excitations in the 2–9 window; if hardware shots do not populate it, the circuit is wrong.
+   That is a cheap go/no-go on a pilot, before spending the full budget.
+4. **A classical sampling baseline to beat.** Determinants can be sampled from the DMRG MPS.
+   "Quantum samples beat DMRG-MPS samples and random valid determinants at matched subspace
+   size" is a far stronger claim than a bare energy, and it is the §7.6 differentiator.
+5. **CCSD amplitudes to seed LUCJ.** The reliability in the scaling table comes from the
+   CCSD seeding; that seeding is classical work.
 
 ### P4 — Curve consistency (optional, cheap-ish)
 
