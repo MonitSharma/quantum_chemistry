@@ -242,3 +242,197 @@ all stages — a worthwhile refactor, not yet done.
 - **[4Fe-4S] is deprioritised** for now — it is opt-in behind `--with-4fe4s` in the runner.
 - **Anderson impurity model is problem three**, with the May 2025 *Phys. Rev. Research*
   circuit work as the starting point.
+
+---
+
+## 7. Quantum hardware plan
+
+This section records the hardware configuration we are designing toward. It is
+**provisional** until the classical run establishes the orbital ordering and the
+reduced-model tests establish that the circuit produces a useful determinant
+distribution. Passing Helios-1SC proves syntax and establishes cost; it does not
+prove chemical accuracy.
+
+### 7.1 Verified competing submission
+
+The current verified Quantum Advantage Tracker entry for the stretched geometry is
+[issue #115](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/115):
+
+| Field | Published value |
+|---|---|
+| Hamiltonian | `n2_3-00_14e_28o` |
+| Method | HI-VQE |
+| Hardware | IBM Heron r2 (`ibm_fez` in the paper) |
+| Qubits | 56 |
+| Two-qubit gates | 440 CX |
+| Reported energy | **−108.9612287 Eh** |
+| Quantum runtime | 75 s |
+| Classical runtime | 23,179 s |
+| Classical resource | Intel Xeon 6740E, 192 cores, 1 TiB RAM |
+
+The attached QASM is
+`n2_3-00_EPA_linear_reps2_iteration_19.qasm`. Inspection gives 440 CX,
+1,722 total unitary gates, 56 measurements and logical depth approximately 575
+before hardware-specific scheduling. The authors confirmed Qiskit's
+`ExcitationPreserving(mode="iswap", entanglement="linear", reps=2)`.
+
+The associated
+[HI-VQE paper](https://arxiv.org/pdf/2601.06935) adds information not present
+in the tracker row:
+
+- 4,000 shots for each 56-qubit N₂ sampling calculation;
+- configuration recovery;
+- iterative sampled-subspace diagonalisation and parameter handover;
+- an excitation-preserving linear ansatz with two repetitions;
+- calculations for the full nine-point dissociation curve.
+
+The uploaded proof is labelled iteration 19. The paper describes the shot count
+per sampling iteration, but does not report an unambiguous aggregate shot count.
+If iterations 0–19 all used 4,000 shots, the effective total would be about
+80,000 shots for that geometry; treat this as an inference, not a published
+resource figure.
+
+The paper's full-curve values are:
+
+| R (Å) | HI-VQE (Eh) | HCI, ε=1e−6 (Eh) | HI-VQE error (mHa) |
+|---:|---:|---:|---:|
+| 0.8 | −108.6659061 | −108.665961 | 0.0552 |
+| 0.9 | −109.0625337 | −109.062600 | 0.0667 |
+| 1.0 | −109.2322559 | −109.232376 | 0.1197 |
+| 1.1 | −109.2810451 | −109.281122 | 0.0771 |
+| 1.2 | −109.2684836 | −109.268575 | 0.0910 |
+| 1.5 | −109.1284202 | −109.128547 | 0.1268 |
+| 2.0 | −108.9849804 | −108.985189 | 0.2083 |
+| 2.5 | −108.9640293 | −108.964199 | 0.1698 |
+| 3.0 | −108.9612287 | −108.961496 | 0.2675 |
+
+Only the `R = 3.0 Å` quantum result is currently present in the tracker's
+`submissions.json`. A rigorously documented nine-point Helios result would
+therefore provide stronger tracker coverage, although it would not be the first
+full curve reported in the literature.
+
+### 7.2 Our Helios-1SC preflight
+
+`chemistry/sqd/run_n2_helios.py` prepares the full CAS(14e,28o) sector:
+
+- 56 qubits in alpha-then-beta ordering;
+- exactly 7 alpha and 7 beta electrons;
+- Hartree–Fock initial determinant;
+- number-preserving brick-wall Givens hops;
+- Guppy → HUGR → Nexus;
+- local sector/invariant checks;
+- Helios-1SC syntax checks and native cost estimates.
+
+The deterministic random angles are a structural baseline only. They must be
+replaced by chemistry-informed or optimised values before hardware execution.
+No Helios-1E or Helios-1 credits were spent during this preflight.
+
+Live Helios-1SC results, 95% cost confidence:
+
+| Brick depth | Hops | Pre-fusion CX | Marginal HQC/shot | Cost at 4,000 shots | Shots/5,000 HQC |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 54 | 216 | 0.6566 | 2,631.6 | 7,607 |
+| **2** | **108** | **432** | **1.1919** | **4,773.5** | **4,190** |
+| 4 | 216 | 864 | 2.2727 | 9,096.6 | 2,197 |
+
+Raw results and provenance are in `results/n2_helios_preflight.json`.
+
+### 7.3 Provisional flagship configuration
+
+Design the final hardware campaign around:
+
+| Setting | Choice |
+|---|---|
+| Device | `Helios-1` |
+| Hamiltonian | `n2_3-00_14e_28o` |
+| Qubits / sector | 56 qubits, `(Nα,Nβ)=(7,7)` |
+| Ansatz | chemistry-informed number-preserving brick wall |
+| Depth | **2** |
+| Total hardware shots | **4,000** |
+| Jobs | two independent 2,000-shot circuits |
+| Per-job `max_cost` | **2,450 HQC** |
+| Predicted total | about **4,779 HQC** including two fixed overheads |
+| Recovery | particle-number filter → S-CORE |
+| SQD space | union of recovered determinant pairs from both circuits |
+| Comparison | HCI/DMRG reference from the identical FCIDUMP |
+
+Two 2,000-shot parameter sets cost almost the same as one 4,000-shot job and
+provide ensemble diversity plus protection against one poor parameter
+realisation. The two circuits should use chemistry-informed parameter sets, not
+merely two random seeds.
+
+Depth 2 is the current balance point: its 432 pre-fusion CX are comparable to
+the competing 440-CX circuit and 4,000 shots fit just below the 5,000-HQC cap.
+Depth 4 cannot support the published 4,000-shot scale. Depth 1 buys many more
+shots but may not reach sufficiently high excitation rank at `R = 3.0 Å`.
+Reduced-model evidence may still overturn the depth-2 choice.
+
+### 7.4 Numerical success thresholds
+
+At `R = 3.0 Å`:
+
+| Target | Required energy |
+|---|---:|
+| Beat the existing quantum tracker result | **E < −108.9612287 Eh** |
+| Be within 0.1 mHa of published HCI | **E ≤ −108.9613962 Eh** |
+| Beat the current HCI tracker entry | **E < −108.9614962 Eh** |
+
+The first line is the primary hardware goal. It requires an error below
+0.2675 mHa relative to the published HCI value. The variational energy must be
+reported together with shots, unique sampled determinant pairs, recovered
+determinants, valid-shot rate, HQC, circuit hash and FCIDUMP hash.
+
+The tracker FCIDUMP currently available locally has SHA-256:
+
+    5c80d819ebedf73bfdc3c2a9c9507378aad82a15dd9b27096812194fee47e4fb
+
+Confirm that the overnight machine reports this exact value before comparing
+or combining results.
+
+### 7.5 Gates before any Helios-1 execution
+
+Do not launch the 4,000-shot hardware run until all of these pass:
+
+1. **Classical diagnosis:** settle the `R = 3.0 Å` ordering/local-minimum question
+   and validate the pipeline first at `R = 1.1 Å`.
+2. **Chemistry-informed circuit:** replace random angles/order with parameters
+   informed by the winning DMRG ordering, natural occupations, orbital
+   correlations or an independently optimised reduced model.
+3. **Reduced-model comparison:** compare depths 1/2/4 at a matched 4,000-shot
+   budget on 12–28 qubits. Record energy error, valid-shot rate, unique
+   determinant pairs and S-CORE gain.
+4. **Full-size post-processing dry run:** demonstrate that a realistic
+   4,000-shot determinant set can be recovered and diagonalised within the
+   available classical memory. The competitor used 1 TiB RAM; our current
+   selected-CI routine forms a product of unique alpha and beta strings and may
+   become the actual bottleneck.
+5. **Helios-1E pilot:** run a tightly capped realistic-noise/MPS pilot to verify
+   valid-shot and recovery behaviour. Do not infer full-system accuracy from
+   Helios-1SC.
+6. **Re-cost the final packages:** compile the exact optimised parameter sets on
+   Helios-1SC, save their HUGR/circuit hashes and confirm both 2,000-shot jobs
+   remain below the 2,450-HQC guards.
+7. **Submission integrity:** headline energy must use hardware samples plus
+   declared deterministic recovery. Do not mix ideal/emulator samples into the
+   submitted determinant set.
+
+### 7.6 How we can outperform HI-VQE
+
+The credible differentiators are:
+
+- exploit Helios all-to-all connectivity to keep the circuit materially
+  shallower than the Heron QASM while retaining a comparable two-qubit count;
+- use two chemistry-informed shallow samplers whose determinant union is more
+  diverse than one repeated circuit;
+- report energy convergence versus shots, unique determinants and HQC rather
+  than only a final energy;
+- provide independent hardware replication and complete provenance;
+- submit a consistent nine-point curve rather than only the stretched tracker
+  entry;
+- demonstrate that quantum samples find a more useful determinant set than
+  random valid sampling, DMRG-MPS sampling and a classical selected-CI baseline
+  at matched subspace size.
+
+The scientific claim is not “more shots” or “more depth.” It is that a
+Helios-native sampler identifies a compact determinant subspace efficiently
+enough to produce a lower variational energy per determinant and per HQC.

@@ -1,0 +1,124 @@
+{
+  "ansatz": "HF-seeded number-preserving random brick-wall Givens baseline",
+  "circuits": [
+    {
+      "local": {
+        "checks": {
+          "all_qubits_measured_once": true,
+          "alpha_beta_pair_counts_match": true,
+          "hf_has_14_x_gates": true,
+          "hop_preserves_particle_number": true,
+          "hugr_compiled": true,
+          "n_qubits_is_56": true,
+          "no_cross_spin_hops": true,
+          "parameter_count_matches": true
+        },
+        "depth": 1,
+        "max_forbidden_hop_amplitude": 0.0,
+        "n_cx_prefusion": 216,
+        "n_hops": 54,
+        "n_parameters": 54,
+        "n_qubits": 56,
+        "passed": true,
+        "seed": 1234
+      },
+      "remote": {
+        "confidence_100_shots_pct": 95.0,
+        "confidence_1_shot_pct": 95.0,
+        "cost_100_shots_hqc": 71.0,
+        "cost_1_shot_hqc": 6.0,
+        "device": "Helios-1SC",
+        "fixed_overhead_hqc": 5.343434343434343,
+        "marginal_hqc_per_shot": 0.6565656565656566,
+        "shots_per_1000_hqc": 1514,
+        "shots_per_5000_hqc": 7607,
+        "syntax_check_passed": true
+      }
+    },
+    {
+      "local": {
+        "checks": {
+          "all_qubits_measured_once": true,
+          "alpha_beta_pair_counts_match": true,
+          "hf_has_14_x_gates": true,
+          "hop_preserves_particle_number": true,
+          "hugr_compiled": true,
+          "n_qubits_is_56": true,
+          "no_cross_spin_hops": true,
+          "parameter_count_matches": true
+        },
+        "depth": 2,
+        "max_forbidden_hop_amplitude": 0.0,
+        "n_cx_prefusion": 432,
+        "n_hops": 108,
+        "n_parameters": 108,
+        "n_qubits": 56,
+        "passed": true,
+        "seed": 1234
+      },
+      "remote": {
+        "confidence_100_shots_pct": 95.0,
+        "confidence_1_shot_pct": 95.0,
+        "cost_100_shots_hqc": 125.0,
+        "cost_1_shot_hqc": 7.0,
+        "device": "Helios-1SC",
+        "fixed_overhead_hqc": 5.808080808080808,
+        "marginal_hqc_per_shot": 1.1919191919191918,
+        "shots_per_1000_hqc": 834,
+        "shots_per_5000_hqc": 4190,
+        "syntax_check_passed": true
+      }
+    },
+    {
+      "local": {
+        "checks": {
+          "all_qubits_measured_once": true,
+          "alpha_beta_pair_counts_match": true,
+          "hf_has_14_x_gates": true,
+          "hop_preserves_particle_number": true,
+          "hugr_compiled": true,
+          "n_qubits_is_56": true,
+          "no_cross_spin_hops": true,
+          "parameter_count_matches": true
+        },
+        "depth": 4,
+        "max_forbidden_hop_amplitude": 0.0,
+        "n_cx_prefusion": 864,
+        "n_hops": 216,
+        "n_parameters": 216,
+        "n_qubits": 56,
+        "passed": true,
+        "seed": 1234
+      },
+      "remote": {
+        "confidence_100_shots_pct": 95.0,
+        "confidence_1_shot_pct": 95.0,
+        "cost_100_shots_hqc": 233.0,
+        "cost_1_shot_hqc": 8.0,
+        "device": "Helios-1SC",
+        "fixed_overhead_hqc": 5.727272727272727,
+        "marginal_hqc_per_shot": 2.272727272727273,
+        "shots_per_1000_hqc": 437,
+        "shots_per_5000_hqc": 2197,
+        "syntax_check_passed": true
+      }
+    }
+  ],
+  "created_utc": "2026-07-23T14:43:51.914132+00:00",
+  "finished_utc": "2026-07-23T14:44:35.262217+00:00",
+  "git": {
+    "branch": "n2-campaign",
+    "commit": "260f9cd829cb326396d1194bd07795da91751f36",
+    "dirty": true
+  },
+  "n_alpha": 7,
+  "n_beta": 7,
+  "n_electrons": 14,
+  "n_qubits": 56,
+  "n_spatial_orbitals": 28,
+  "not_an_energy_calculation": true,
+  "passed": true,
+  "purpose": "N2 CAS(14e,28o) Helios sampling-circuit preflight",
+  "schema_version": 1,
+  "scientific_status": "Syntax/cost baseline only; parameters are not chemistry-optimised."
+}

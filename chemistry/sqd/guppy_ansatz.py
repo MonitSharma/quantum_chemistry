@@ -16,6 +16,21 @@ import tempfile
 import numpy as np
 
 
+def brickwork_pairs(norb, depth):
+    """Return spin-orbital hop pairs for the alpha-then-beta brick wall."""
+    if norb < 2:
+        raise ValueError("norb must be at least 2")
+    if depth < 1:
+        raise ValueError("depth must be at least 1")
+    pairs = []
+    for _ in range(depth):
+        for off in (0, 1):
+            for i in range(off, norb - 1, 2):
+                pairs.append((i, i + 1))
+                pairs.append((norb + i, norb + i + 1))
+    return pairs
+
+
 def _hop_lines(a, b, theta):
     # Givens(theta) on (a,b) = cx(a,b); CRY(2*theta, ctrl=b, tgt=a); cx(a,b)
     # CRY(2t,b,a) = ry(t,a); cx(b,a); ry(-t,a); cx(b,a)
@@ -32,14 +47,10 @@ def _hop_lines(a, b, theta):
 def generate_source(norb, nelec, depth=2, seed=1):
     na, nb = nelec
     nq = 2 * norb
+    if not (0 <= na <= norb and 0 <= nb <= norb):
+        raise ValueError(f"invalid electron sector {nelec} for {norb} orbitals")
     rng = np.random.default_rng(seed)
-    # hop pairs (brick-wall within each spin sector), same structure as ansatz.py
-    pairs = []
-    for _ in range(depth):
-        for off in (0, 1):
-            for i in range(off, norb - 1, 2):
-                pairs.append((i, i + 1))          # alpha
-                pairs.append((norb + i, norb + i + 1))  # beta
+    pairs = brickwork_pairs(norb, depth)
     angles = rng.normal(0, 0.2, size=len(pairs))
 
     L = ["from guppylang import guppy",
