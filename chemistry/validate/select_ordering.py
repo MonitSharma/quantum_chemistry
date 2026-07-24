@@ -25,7 +25,13 @@ def note(message: str) -> None:
 
 
 def best_energy(directory: Path) -> float | None:
-    """Lowest final variational energy across every result under `directory`."""
+    """Lowest final variational energy across every result under `directory`.
+
+    The curve summary stores the per-run energy under ``final_variational_energy``
+    (with ``latest_variational_energy`` as a fallback for a run that stopped
+    before its top stage). It does *not* carry ``forward_stages`` -- those live
+    only in the per-run ``result.json`` -- so read the summary's own fields.
+    """
     best = None
     for path in directory.rglob("n2_dissociation_curve_v2.json"):
         try:
@@ -33,13 +39,11 @@ def best_energy(directory: Path) -> float | None:
         except Exception:
             continue
         for run in data.get("runs", []):
-            energies = [
-                float(stage["energy"])
-                for stage in run.get("forward_stages", []) or []
-                if stage.get("energy") is not None
-            ]
-            if energies:
-                candidate = min(energies)
+            energy = run.get("final_variational_energy")
+            if energy is None:
+                energy = run.get("latest_variational_energy")
+            if energy is not None:
+                candidate = float(energy)
                 best = candidate if best is None else min(best, candidate)
     return best
 

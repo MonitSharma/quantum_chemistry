@@ -27,16 +27,36 @@ def curve_files(root: Path):
 
 
 def stages_of(run: dict) -> list[tuple[int, float, float, bool]]:
-    """Return (M, energy, discarded_weight, converged) for each forward stage."""
-    out = []
-    for stage in run.get("forward_stages", []) or []:
-        m = stage.get("requested_bond_dimension")
-        e = stage.get("energy")
-        w = stage.get("discarded_weight")
-        if m is not None and e is not None:
-            out.append((int(m), float(e), float(w) if w is not None else float("nan"),
-                        bool(stage.get("converged"))))
-    return sorted(out)
+    """Return (M, energy, discarded_weight, converged) for each forward stage.
+
+    The per-stage schedule lives in the run's ``result.json`` (pointed to by
+    ``result_path``), not in the curve summary that holds this ``run`` dict. If
+    that file is unavailable, fall back to the single summary energy so the
+    caller still gets the final number.
+    """
+    result_path = run.get("result_path")
+    if result_path:
+        try:
+            detail = json.loads(Path(result_path).read_text())
+        except Exception:
+            detail = None
+        if detail:
+            out = []
+            for stage in detail.get("forward_stages", []) or []:
+                m = stage.get("requested_bond_dimension")
+                e = stage.get("energy")
+                w = stage.get("discarded_weight")
+                if m is not None and e is not None:
+                    out.append((int(m), float(e),
+                                float(w) if w is not None else float("nan"),
+                                bool(stage.get("converged"))))
+            if out:
+                return sorted(out)
+
+    energy = run.get("final_variational_energy") or run.get("latest_variational_energy")
+    if energy is not None:
+        return [(0, float(energy), float("nan"), bool(run.get("converged")))]
+    return []
 
 
 def extrapolate(stages) -> float | None:
