@@ -25,6 +25,7 @@ BONDS="${BONDS:-3.0}"
 MIN_FREE_RAM_GB="${MIN_FREE_RAM_GB:-24}"   # M=1000 at R=3.0 peaked at 23.1 GB
 
 N2_DIR="${HAMILTONIAN_ROOT}/n2_ccpvdz"
+FCIDUMP_30="${N2_DIR}/n2_3-00_14e_28o.fcidump"
 export PYSCF_TMPDIR="${PYSCF_TMPDIR:-${HOME}/scratch/pyscf}"
 mkdir -p "${PYSCF_TMPDIR}"
 export OMP_NUM_THREADS="${THREADS}" MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
@@ -49,11 +50,17 @@ FAIL=0
 chk() { if eval "$2"; then printf '  [ ok ] %s\n' "$1"; else printf '  [FAIL] %s\n' "$1"; FAIL=1; fi; }
 chk "python"                         "[ -x '${PYTHON_BIN}' ]"
 chk "N2 FCIDUMP dir"                 "[ -d '${N2_DIR}' ]"
+chk "R=3.0 FCIDUMP"                  "[ -f '${FCIDUMP_30}' ]"
 chk "ordering is none/fiedler/gaopt" "echo none fiedler gaopt | grep -qw '${ORDERING}'"
 chk "pyscf + block2 import"          "'${PYTHON_BIN}' -c 'import pyscf, pyblock2' 2>/dev/null"
 AVAIL_RAM=$(free -g | awk '/^Mem:/{print $7}')
 chk "free RAM >= ${MIN_FREE_RAM_GB} GB (have ${AVAIL_RAM})" "[ ${AVAIL_RAM} -ge ${MIN_FREE_RAM_GB} ]"
 [ "${THREADS}" -ne 8 ] && echo "  [WARN] THREADS=${THREADS}: 8 is optimal (INFRA_STATE.md s7)."
+case "${RESULTS_ROOT}" in
+    /mnt/*) echo "  [WARN] RESULTS_ROOT is on /mnt (9p/Windows); block2 scratch will be slower." ;;
+    *)      echo "  [ ok ] results/scratch path is WSL-native: ${RESULTS_ROOT}" ;;
+esac
+echo "  R=3.0 FCIDUMP SHA-256: $(sha256sum "${FCIDUMP_30}" 2>/dev/null | cut -d' ' -f1)"
 echo "  estimate: ~4 h (R=3.0, M=1000, 8 threads). results -> ${RESULTS_ROOT}"
 
 if [ ${FAIL} -ne 0 ]; then echo ""; echo "Preflight failed. Nothing started."; exit 1; fi
@@ -79,6 +86,21 @@ fi
 
 mkdir -p "${RESULTS_ROOT}"
 cd "${WORKSPACE_DIR}"
+cat > "${RESULTS_ROOT}/run_metadata.json" <<EOF
+{
+  "run_id": "${RUN_ID}",
+  "campaign": "n2_gaopt_depth",
+  "git_commit": "$(git rev-parse HEAD 2>/dev/null || echo unknown)",
+  "git_branch": "$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo unknown)",
+  "git_dirty": $(test -n "$(git status --porcelain 2>/dev/null)" && echo true || echo false),
+  "ordering": "${ORDERING}",
+  "bonds": "${BONDS}",
+  "threads": ${THREADS},
+  "max_sweeps": ${MAX_SWEEPS},
+  "n2_3p0_fcidump_sha256": "$(sha256sum "${FCIDUMP_30}" 2>/dev/null | cut -d' ' -f1)",
+  "started_utc": "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+}
+EOF
 echo "[$(date -u +%H:%M:%SZ)] starting ${ORDERING} depth at R=${BONDS}"
 /usr/bin/time -v "${PYTHON_BIN}" chemistry/validate/run_n2_curve.py \
     --fcidump-dir "${N2_DIR}" \
@@ -89,5 +111,17 @@ echo "[$(date -u +%H:%M:%SZ)] starting ${ORDERING} depth at R=${BONDS}"
     > "${RESULTS_ROOT}/depth.log" 2>&1
 STATUS=$?
 echo "[$(date -u +%H:%M:%SZ)] finished, exit=${STATUS}"
-"${PYTHON_BIN}" chemistry/validate/summarize_n2.py "${RESULTS_ROOT}" 2>/dev/null || true
+"${PYTHON_BIN}" chemistry/validate/summarize_n2.py "${RESULTS_ROOT}" || true
+if [ ${STATUS} -ne 0 ]; then
+    echo "NOTE: exit=${STATUS} commonly means the top-M stage completed but did not"
+    echo "pass the strict stable-sweep convergence gate. Inspect the table and"
+    echo "result.json; latest_variational_energy remains a variational bound."
+fi
+echo "Analysis artifacts:"
+find "${RESULTS_ROOT}" -type f \( \
+    -name 'one_pdm.npy' -o \
+    -name 'natural_occupations.json' -o \
+    -name 'natural_orbital_coefficients.npy' \
+\) -print 2>/dev/null || true
 echo "Results: ${RESULTS_ROOT}"
+exit "${STATUS}"

@@ -13,6 +13,7 @@ from pathlib import Path
 # Tracker reference values at R = 3.0 A. Both are variational upper bounds.
 HI_VQE = -108.9612287
 HCI = -108.9614962
+REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 
 
 def load(path: Path):
@@ -26,6 +27,24 @@ def curve_files(root: Path):
     return sorted(root.rglob("n2_dissociation_curve_v2.json"))
 
 
+def portable_result_path(value: str) -> Path:
+    """Resolve a recorded result path after moving the repository between hosts.
+
+    Production summaries record absolute WSL paths. Committed fixtures are also
+    inspected on macOS, so fall back to the repository-relative suffix beginning
+    at ``results/`` when the original absolute path is unavailable.
+    """
+    recorded = Path(value)
+    if recorded.is_file():
+        return recorded
+    parts = recorded.parts
+    try:
+        results_index = parts.index("results")
+    except ValueError:
+        return recorded
+    return REPOSITORY_ROOT.joinpath(*parts[results_index:])
+
+
 def stages_of(run: dict) -> list[tuple[int, float, float, bool]]:
     """Return (M, energy, discarded_weight, converged) for each forward stage.
 
@@ -37,7 +56,7 @@ def stages_of(run: dict) -> list[tuple[int, float, float, bool]]:
     result_path = run.get("result_path")
     if result_path:
         try:
-            detail = json.loads(Path(result_path).read_text())
+            detail = json.loads(portable_result_path(result_path).read_text())
         except Exception:
             detail = None
         if detail:
@@ -71,8 +90,55 @@ def extrapolate(stages) -> float | None:
     return e2 - a * w2
 
 
+def print_depth_run(run: dict, fallback_label: str) -> None:
+    """Print one forward schedule and its comparison with tracker references."""
+    st = stages_of(run)
+    if not st:
+        return
+    bond = run.get("bond_length_angstrom")
+    label = run.get("instance") or (
+        f"n2_R_{float(bond):.4f}" if bond is not None else fallback_label
+    )
+    print(f"\n    {label}")
+    print(f"      {'M':>6} {'E (Ha)':>17} {'DW':>11}  {'conv':>5}")
+    for m, e, w, conv in st:
+        print(f"      {m:>6} {e:>17.10f} {w:>11.3e}  {str(conv):>5}")
+    e_inf = extrapolate(st)
+    if e_inf is not None:
+        print(f"      {'DW->0':>6} {e_inf:>17.10f}   "
+              "(diagnostic 2-point forward fit)")
+    is_stretched = (
+        (bond is not None and abs(float(bond) - 3.0) < 1e-9)
+        or "3.0" in label
+        or "3p0" in fallback_label.lower()
+    )
+    if is_stretched:
+        best = st[-1][1]
+        print(f"\n      vs HI-VQE {HI_VQE:.7f} : {(best-HI_VQE)*1000:+.3f} mHa")
+        print(f"      vs HCI    {HCI:.7f} : {(best-HCI)*1000:+.3f} mHa")
+        if e_inf is not None:
+            print(f"      diagnostic fit vs HI-VQE       : "
+                  f"{(e_inf-HI_VQE)*1000:+.3f} mHa")
+            print(f"      diagnostic fit vs HCI          : "
+                  f"{(e_inf-HCI)*1000:+.3f} mHa")
+    if not all(item[3] for item in st):
+        print("\n      NOTE: one or more stages did not pass the strict convergence")
+        print("            gate; energies are latest variational bounds and the")
+        print("            forward fit is diagnostic, not a certified extrapolation.")
+
+
 def main() -> int:
     root = Path(sys.argv[1])
+
+    # A targeted follow-up such as run_n2_gaopt_depth.sh writes its summary
+    # directly under RESULTS_ROOT instead of using the overnight phase layout.
+    direct_summary = root / "n2_dissociation_curve_v2.json"
+    if direct_summary.is_file():
+        data = load(direct_summary)
+        if data:
+            print("\n  TARGETED N2 DEPTH RUN")
+            for run in data.get("runs", []):
+                print_depth_run(run, root.name)
 
     # ---- Phase 1 -------------------------------------------------------
     phase1 = root / "phase1_ordering"
@@ -126,29 +192,7 @@ def main() -> int:
                 if not data:
                     continue
                 for run in data.get("runs", []):
-                    st = stages_of(run)
-                    if not st:
-                        continue
-                    label = run.get("instance", bond_dir.name)
-                    print(f"\n    {label}")
-                    print(f"      {'M':>6} {'E (Ha)':>17} {'DW':>11}  {'conv':>5}")
-                    for m, e, w, conv in st:
-                        print(f"      {m:>6} {e:>17.10f} {w:>11.3e}  {str(conv):>5}")
-                    e_inf = extrapolate(st)
-                    if e_inf is not None:
-                        print(f"      {'DW->0':>6} {e_inf:>17.10f}   (2-point extrapolation)")
-                    if "3.0" in label or "3p0" in bond_dir.name.lower():
-                        best = st[-1][1]
-                        print(f"\n      vs HI-VQE {HI_VQE:.7f} : {(best-HI_VQE)*1000:+.3f} mHa")
-                        print(f"      vs HCI    {HCI:.7f} : {(best-HCI)*1000:+.3f} mHa")
-                        if e_inf is not None:
-                            print(f"      extrapolated vs HCI            : "
-                                  f"{(e_inf-HCI)*1000:+.3f} mHa")
-                            if e_inf > HCI:
-                                print("      NOTE: the extrapolation still sits above HCI. Two")
-                                print("            variational bounds on the same H cannot do")
-                                print("            that, so either the fit is unreliable or the")
-                                print("            active spaces differ. See N2_CAMPAIGN.md s3.")
+                    print_depth_run(run, bond_dir.name)
     print()
     return 0
 

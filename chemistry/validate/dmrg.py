@@ -932,14 +932,32 @@ def run_dmrg(
             )
 
         # Optional diagnostics are deliberately isolated: failure here does not
-        # invalidate a converged variational energy.
-        if forward_converged and (compute_observables or sample_csf_count > 0):
+        # invalidate a variational energy. A completed top-M stage is sufficient
+        # for diagnostics even when it did not satisfy the strict stable-sweep
+        # convergence gate. This matters for long, capped production runs: the
+        # latest MPS is still a valid variational state and its 1-RDM/natural
+        # orbitals are useful inputs for follow-up calculations. Such artifacts
+        # are explicitly labelled through a warning and must not be presented as
+        # diagnostics of a converged state.
+        analysis_ready = bool(
+            all_forward_done
+            and final_stage is not None
+            and final_stage.requested_bond_dimension == forward_dims[-1]
+        )
+        if analysis_ready and (compute_observables or sample_csf_count > 0):
             analysis_dir = checkpoint.parent / f"{checkpoint.stem}_analysis"
             analysis_dir.mkdir(parents=True, exist_ok=True)
-            try:
-                best_ket = driver.load_mps(f"{mps_tag}_BEST", nroots=1)
-            except Exception:
+            if forward_converged:
+                try:
+                    best_ket = driver.load_mps(f"{mps_tag}_BEST", nroots=1)
+                except Exception:
+                    best_ket = ket
+            else:
                 best_ket = ket
+                result.warnings.append(
+                    "Analysis computed from the latest completed top-M MPS, "
+                    "which did not pass the strict convergence gate"
+                )
 
             if compute_observables:
                 try:
@@ -948,15 +966,24 @@ def run_dmrg(
                     np.save(one_pdm_path, one_pdm)
                     result.analysis_files["one_pdm"] = str(one_pdm_path)
 
-                    natural_occupations = np.linalg.eigvalsh(
-                        0.5 * (one_pdm + one_pdm.T.conj())
-                    )[::-1]
+                    hermitian_one_pdm = 0.5 * (one_pdm + one_pdm.T.conj())
+                    natural_occupations, natural_orbitals = np.linalg.eigh(
+                        hermitian_one_pdm
+                    )
+                    descending = np.argsort(natural_occupations)[::-1]
+                    natural_occupations = natural_occupations[descending]
+                    natural_orbitals = natural_orbitals[:, descending]
                     occupations_path = analysis_dir / "natural_occupations.json"
                     atomic_write_json(
                         occupations_path,
                         {"natural_occupations": natural_occupations.tolist()},
                     )
                     result.analysis_files["natural_occupations"] = str(occupations_path)
+                    orbitals_path = analysis_dir / "natural_orbital_coefficients.npy"
+                    np.save(orbitals_path, natural_orbitals)
+                    result.analysis_files["natural_orbital_coefficients"] = str(
+                        orbitals_path
+                    )
                 except Exception as exc:
                     result.warnings.append(f"1PDM analysis failed: {exc!r}")
 

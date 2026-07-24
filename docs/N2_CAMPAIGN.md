@@ -10,9 +10,10 @@ Living document. Physics reference is `N2_PROBLEM.md`; harness and machine limit
 > **Provenance settled:** we read the tracker's own canonical FCIDUMP
 > (`data/variational-problems/hamiltonians/n2_ccpvdz/`, SHA-256 `5c80d81…e4fb`); its README
 > confirms HF / cc-pVDZ / (14e,28o) and the HI-VQE submission energy matches. Active-space
-> mismatch (§3 hypothesis 4) is retired. Note: the tracker's `submissions.json` holds **only**
-> the HI-VQE entry −108.9612287; the HCI −108.9614962 is a classical reference from issue #115,
-> not a tracked submission. **The bar to top the tracker is HI-VQE.**
+> mismatch (§3 hypothesis 4) is retired. The tracker's `submissions.json` contains both the
+> HI-VQE entry −108.9612287 (issue #115) and the HCI entry −108.9614962 (issue #188).
+> **The bar to top the quantum submissions is HI-VQE; the bar to top the tracker overall is
+> HCI.**
 
 ---
 
@@ -30,9 +31,10 @@ Ordering diagnostic, R=3.0, M=500:
 | **gaopt** | **−108.9601989** | +1.03 mHa |
 
 Spread across orderings **2.93 mHa**; gaopt beats fiedler by 0.68 mHa. Seed robustness
-(fiedler, M=500, seeds 1234 vs 3456): spread **0.009 mHa** — the solver is stable, so this is
-*not* a local minimum. R=1.1 depth converged monotonically (DW 3.5e−5 → 3.7e−6), confirming
-the pipeline is sound where correlation is weak.
+(fiedler, M=500, three seeds): full spread **0.012 mHa** — negligible next to the ordering
+effect and strong evidence against a general seed-driven local-minimum problem. R=1.1 improved
+monotonically (DW 3.5e−5 → 3.7e−6), confirming physically sensible behaviour where correlation
+is weak, but it did **not** pass the strict stable-sweep convergence gate.
 
 Depth, R=3.0, fiedler:
 
@@ -40,9 +42,11 @@ Depth, R=3.0, fiedler:
 |---|---|---|---|
 | 500 | −108.9595168 | +1.71 mHa | +1.98 mHa |
 | **1000** | **−108.9611597** | **+0.069 mHa** | +0.337 mHa |
-| DW→0 (2-pt) | −108.9615516 | −0.29 mHa | −0.055 mHa |
+| DW→0 (diagnostic 2-pt forward fit) | −108.9615547 | −0.326 mHa | −0.059 mHa |
 
-At M=1000 fiedler we are 0.069 mHa short of HI-VQE variationally; the extrapolation clears it.
+At M=1000 fiedler we are 0.069 mHa short of HI-VQE variationally. The diagnostic forward fit
+clears it, but all three stages are marked `converged: false`; this is encouraging evidence,
+not a certified extrapolated reference.
 
 **⚠ The best ordering was never taken to depth.** A bug in `select_ordering.py` (reading a JSON
 key that lives only in the per-run file, not the curve summary) made it fall back to `fiedler`
@@ -105,11 +109,13 @@ All three are variational upper bounds, so lower is better and we are last.
 
 ## 3. ✅ ANSWERED (2026-07-23) — see §0. Original analysis retained below.
 
-The overnight run settled this: ordering matters (2.93 mHa spread), seeds do not (0.009 mHa),
-so the gap is ordering + bond dimension, not a local-minimum trap. Hypothesis 4 (active-space
-mismatch) is retired — we read the tracker's own FCIDUMP. Hypothesis 1 (two-point extrapolation
-was junk) is confirmed: with three points now (M=250/500/1000) the DW extrapolation is
-well-behaved and lands just below HCI. The original reasoning:
+The overnight run settled the main diagnosis: ordering matters (2.93 mHa spread), while the
+full three-seed spread is only 0.012 mHa, so the gap is dominated by ordering + bond dimension
+rather than a general seed-driven trap. Hypothesis 4 (active-space mismatch) is retired — we
+read the tracker's own FCIDUMP. Hypothesis 1 is also confirmed in the limited sense that the
+original low-M two-point extrapolation was unreliable. The newer high-M two-point forward fit
+is encouraging, but the stages are not strictly converged and the guarded reverse-schedule
+extrapolation has not run. The original reasoning:
 
 ## 3-orig. Open question (historical)
 
@@ -497,7 +503,8 @@ Three tracks, sequenced because classical output feeds the quantum ansatz. Track
 ### Track 1 — Classical: finish the R=3.0 kill
 
 **1.1 (done) Provenance.** We read the tracker's canonical FCIDUMP; HI-VQE energy matches.
-The bar to top the tracker is HI-VQE −108.9612287, not the HCI reference.
+The bar to top the quantum submissions is HI-VQE −108.9612287. The current HCI submission
+at −108.9614962 remains the bar to top the tracker overall.
 
 **1.2 gaopt at M=1000, R=3.0 — the headline shot** (~4 h, ~23 GB, fits). The selector bug is
 fixed, but rather than re-run the whole 12 h bundle, `run_n2_gaopt_depth.sh` runs just the one
@@ -509,27 +516,43 @@ wsl -e bash -lc 'cd /mnt/c/Users/monitsharma/Downloads/quantinuum-challenge && b
 wsl -e bash -lc 'cd /mnt/c/Users/monitsharma/Downloads/quantinuum-challenge && bash run_n2_gaopt_depth.sh --detach'
 ```
 
-Success test: does gaopt M=1000 reach E < −108.9612287 (HI-VQE) variationally? If yes, that is
-a tracker-topping variational number. The script prints the summariser table on completion.
+Primary success test: does gaopt M=1000 reach E < −108.9612287 (HI-VQE) variationally? If
+yes, it tops the current quantum entry. Reaching E < −108.9614962 is the separate overall
+tracker target. The script prints the per-M table, strict-convergence state and both gaps on
+completion. A nonzero exit commonly means the top-M state completed but missed the strict
+stable-sweep gate; inspect `latest_variational_energy` rather than treating it as a crashed run.
 
-**1.3 Third extrapolation point** (only if 1.2 is close but not below). M=1500 at R=3.0 needs a
-reduced block2 stack to stay under 25 GB — add a `overnight_lowmem` profile (M up to 1500,
-stack ≤ 6 GB) before running. A clean 3-point DW extrapolation is the citable reference.
+**1.3 Certified extrapolation** (after 1.2, especially if close but not below). M=1500 at
+R=3.0 needs a reduced block2 stack to stay under 25 GB — add an `overnight_lowmem` profile
+(M up to 1500, stack ≤ 6 GB) before running. Merely adding a fourth forward point does not
+make the current diagnostic fit citable. The reference needs converged high-M/zero-noise
+points, the guarded reverse-schedule fit in `dmrg.py`, and a reported stability uncertainty.
 
 **1.4 Natural orbitals + entanglement from the gaopt run.** `--compute-observables` already
-emits the 1-RDM and occupations; these are the inputs Track 2 needs. Also run
+emits the 1-RDM, occupations and natural-orbital coefficient matrix after the completed top-M
+stage. If the strict convergence gate is missed, these files are retained with an explicit
+warning that they describe the latest variational MPS, not a converged state. Also run
 `chemistry/screening/dmrg_mutual_info.py` on R=3.0 to get the orbital correlation matrix.
 
 ### Track 2 — Quantum: earn the depth-2 choice (gated on Track 1)
 
 Gate 2 of §7.5 is the real blocker: **the random-angle circuit will not beat HI-VQE.** It is
-also genuinely blocked on Track 1 — the chemistry-informed angles are seeded from the gaopt
-ordering and natural occupations produced in 1.4. Do not spend Helios-1 credits before:
+also genuinely blocked on Track 1 — the chemistry-informed circuit needs the gaopt ordering
+and the 1-RDM/natural-orbital coefficients produced in 1.4. Do not spend Helios-1 credits before:
 
-- seed Givens angles from the gaopt ordering + natural occupations (needs 1.4);
+- derive hop connectivity from gaopt and, if using a rotated basis, decompose the
+  natural-orbital coefficient matrix into Givens rotations (needs 1.4);
 - run the depth 1/2/4 comparison on a reduced model at matched 4,000-shot budget (§7.5 gate 3);
 - the full-size post-processing dry run (§7.5 gate 4) — our selected-CI recovery may be the
   actual bottleneck, not the circuit.
+
+Keep two transformations distinct. The gaopt result is primarily a **permutation** that makes
+the DMRG chain efficient; it can inform qubit layout and hop connectivity without changing
+the Hamiltonian. Natural orbitals are an actual **basis rotation** obtained from the 1-RDM
+eigenvectors. If those eigenvectors are decomposed into Givens angles for the quantum circuit,
+transform `h1`, `h2`, the reference determinant and SQD bitstring convention into the same
+basis. Natural occupations alone are not Givens angles, and a rotated circuit must never be
+scored against unrotated FCIDUMP integrals.
 
 The Helios-1SC preflight (§7.2) is done and passing; nothing more is needed there until the
 angles are chemistry-informed.
