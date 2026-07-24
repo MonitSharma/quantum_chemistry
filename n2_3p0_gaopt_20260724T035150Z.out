@@ -1,0 +1,41 @@
+==========================================================================
+ N2 depth follow-up: ordering=gaopt  bonds=3.0  M<=1000
+==========================================================================
+  [ ok ] python
+  [ ok ] N2 FCIDUMP dir
+  [ ok ] R=3.0 FCIDUMP
+  [ ok ] ordering is none/fiedler/gaopt
+  [ ok ] pyscf + block2 import
+  [ ok ] free RAM >= 24 GB (have 24)
+  [WARN] RESULTS_ROOT is on /mnt (9p/Windows); block2 scratch will be slower.
+  R=3.0 FCIDUMP SHA-256: 5c80d819ebedf73bfdc3c2a9c9507378aad82a15dd9b27096812194fee47e4fb
+  estimate: ~4 h (R=3.0, M=1000, 8 threads). results -> /mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/results/n2_3p0_gaopt_20260724T035150Z
+[03:51:55Z] starting gaopt depth at R=3.0
+[08:15:22Z] finished, exit=1
+
+  TARGETED N2 DEPTH RUN
+
+    n2_R_3.0000
+           M            E (Ha)          DW   conv
+         250   -108.9568096082   6.634e-05  False
+         500   -108.9602220460   2.106e-05  False
+        1000   -108.9612697070   3.978e-06  False
+       DW->0   -108.9615137120   (diagnostic 2-point forward fit)
+
+      vs HI-VQE -108.9612287 : -0.041 mHa
+      vs HCI    -108.9614962 : +0.226 mHa
+      diagnostic fit vs HI-VQE       : -0.285 mHa
+      diagnostic fit vs HCI          : -0.018 mHa
+
+      NOTE: one or more stages did not pass the strict convergence
+            gate; energies are latest variational bounds and the
+            forward fit is diagnostic, not a certified extrapolation.
+
+NOTE: exit=1 commonly means the top-M stage completed but did not
+pass the strict stable-sweep convergence gate. Inspect the table and
+result.json; latest_variational_energy remains a variational bound.
+Analysis artifacts:
+/mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/results/n2_3p0_gaopt_20260724T035150Z/R3p0000/gaopt_seed1234/result_analysis/natural_occupations.json
+/mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/results/n2_3p0_gaopt_20260724T035150Z/R3p0000/gaopt_seed1234/result_analysis/natural_orbital_coefficients.npy
+/mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/results/n2_3p0_gaopt_20260724T035150Z/R3p0000/gaopt_seed1234/result_analysis/one_pdm.npy
+Results: /mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/results/n2_3p0_gaopt_20260724T035150Z

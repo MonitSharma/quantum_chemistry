@@ -1,0 +1,181 @@
+2026-07-24 11:51:55,757 [INFO] N2 bond lengths: [3.0]
+2026-07-24 11:51:55,771 [INFO] N2 R=3.0000 A | ordering=gaopt seed=1234
+symmetrize error =  0.0
+integral symmetrize error =  0.0
+integral cutoff error =  0.0
+mpo terms =     242456
+
+Build MPO | Nsites =    28 | Nterms =     242456 | Algorithm = FastBIP | Cutoff = 1.00e-20
+ Site =     0 /    28 .. Mmpo =    13 DW = 0.00e+00 NNZ =       13 SPT = 0.0000 Tmvc = 0.006 T = 0.021
+ Site =     1 /    28 .. Mmpo =    46 DW = 0.00e+00 NNZ =       54 SPT = 0.9097 Tmvc = 0.006 T = 0.019
+ Site =     2 /    28 .. Mmpo =   100 DW = 0.00e+00 NNZ =      931 SPT = 0.7976 Tmvc = 0.008 T = 0.025
+ Site =     3 /    28 .. Mmpo =   130 DW = 0.00e+00 NNZ =     1207 SPT = 0.9072 Tmvc = 0.008 T = 0.028
+ Site =     4 /    28 .. Mmpo =   168 DW = 0.00e+00 NNZ =     2391 SPT = 0.8905 Tmvc = 0.010 T = 0.033
+ Site =     5 /    28 .. Mmpo =   214 DW = 0.00e+00 NNZ =     3454 SPT = 0.9039 Tmvc = 0.010 T = 0.036
+ Site =     6 /    28 .. Mmpo =   268 DW = 0.00e+00 NNZ =     4569 SPT = 0.9203 Tmvc = 0.012 T = 0.041
+ Site =     7 /    28 .. Mmpo =   330 DW = 0.00e+00 NNZ =     5836 SPT = 0.9340 Tmvc = 0.013 T = 0.044
+ Site =     8 /    28 .. Mmpo =   400 DW = 0.00e+00 NNZ =     6673 SPT = 0.9494 Tmvc = 0.014 T = 0.045
+ Site =     9 /    28 .. Mmpo =   478 DW = 0.00e+00 NNZ =     7709 SPT = 0.9597 Tmvc = 0.014 T = 0.047
+ Site =    10 /    28 .. Mmpo =   564 DW = 0.00e+00 NNZ =    10508 SPT = 0.9610 Tmvc = 0.017 T = 0.051
+ Site =    11 /    28 .. Mmpo =   658 DW = 0.00e+00 NNZ =    11588 SPT = 0.9688 Tmvc = 0.017 T = 0.054
+ Site =    12 /    28 .. Mmpo =   760 DW = 0.00e+00 NNZ =    12545 SPT = 0.9749 Tmvc = 0.021 T = 0.062
+ Site =    13 /    28 .. Mmpo =   870 DW = 0.00e+00 NNZ =    13335 SPT = 0.9798 Tmvc = 0.025 T = 0.067
+ Site =    14 /    28 .. Mmpo =   760 DW = 0.00e+00 NNZ =    99762 SPT = 0.8491 Tmvc = 0.029 T = 0.128
+ Site =    15 /    28 .. Mmpo =   658 DW = 0.00e+00 NNZ =    10107 SPT = 0.9798 Tmvc = 0.009 T = 0.043
+ Site =    16 /    28 .. Mmpo =   564 DW = 0.00e+00 NNZ =     9519 SPT = 0.9744 Tmvc = 0.007 T = 0.027
+ Site =    17 /    28 .. Mmpo =   478 DW = 0.00e+00 NNZ =     8449 SPT = 0.9687 Tmvc = 0.006 T = 0.024
+ Site =    18 /    28 .. Mmpo =   400 DW = 0.00e+00 NNZ =     7997 SPT = 0.9582 Tmvc = 0.005 T = 0.022
+ Site =    19 /    28 .. Mmpo =   330 DW = 0.00e+00 NNZ =     6681 SPT = 0.9494 Tmvc = 0.004 T = 0.019
+ Site =    20 /    28 .. Mmpo =   268 DW = 0.00e+00 NNZ =     5040 SPT = 0.9430 Tmvc = 0.003 T = 0.013
+ Site =    21 /    28 .. Mmpo =   212 DW = 0.00e+00 NNZ =     3799 SPT = 0.9331 Tmvc = 0.002 T = 0.008
+ Site =    22 /    28 .. Mmpo =   166 DW = 0.00e+00 NNZ =     2309 SPT = 0.9344 Tmvc = 0.001 T = 0.006
+ Site =    23 /    28 .. Mmpo =   126 DW = 0.00e+00 NNZ =     1631 SPT = 0.9220 Tmvc = 0.001 T = 0.005
+ Site =    24 /    28 .. Mmpo =    96 DW = 0.00e+00 NNZ =     1087 SPT = 0.9101 Tmvc = 0.001 T = 0.005
+ Site =    25 /    28 .. Mmpo =    48 DW = 0.00e+00 NNZ =      917 SPT = 0.8010 Tmvc = 0.001 T = 0.004
+ Site =    26 /    28 .. Mmpo =    14 DW = 0.00e+00 NNZ =       55 SPT = 0.9182 Tmvc = 0.000 T = 0.001
+ Site =    27 /    28 .. Mmpo =     1 DW = 0.00e+00 NNZ =       14 SPT = 0.0000 Tmvc = 0.000 T = 0.002
+Ttotal =      0.880 Tmvc-total = 0.251 MPO bond dimension =   870 MaxDW = 0.00e+00
+NNZ =       238180 SIZE =      4690917 SPT = 0.9492
+
+Rank =     0 Ttotal =      0.942 MPO method = FastBipartite bond dimension =     870 NNZ =       238180 SIZE =      4690917 SPT = 0.9492
+
+Sweep =    0 | Direction =  forward | Bond dimension =  250 | Noise =  1.00e-04 | Dav threshold =  1.00e-06
+Time elapsed =     69.068 | E =    -100.0244581903 | DW = 7.86321e-09
+
+Sweep =    1 | Direction = backward | Bond dimension =  250 | Noise =  1.00e-04 | Dav threshold =  1.00e-06
+Time elapsed =    155.889 | E =    -104.9600622538 | DE = -4.94e+00 | DW = 3.28476e-05
+
+Sweep =    2 | Direction =  forward | Bond dimension =  250 | Noise =  1.00e-04 | Dav threshold =  1.00e-06
+Time elapsed =    225.915 | E =    -105.1029750247 | DE = -1.43e-01 | DW = 3.04217e-06
+
+Sweep =    3 | Direction = backward | Bond dimension =  250 | Noise =  1.00e-04 | Dav threshold =  1.00e-06
+Time elapsed =    294.800 | E =    -106.9115070409 | DE = -1.81e+00 | DW = 1.10501e-05
+
+Sweep =    4 | Direction =  forward | Bond dimension =  250 | Noise =  1.00e-04 | Dav threshold =  1.00e-06
+Time elapsed =    362.486 | E =    -107.0431397267 | DE = -1.32e-01 | DW = 2.93571e-05
+
+Sweep =    5 | Direction = backward | Bond dimension =  250 | Noise =  0.00e+00 | Dav threshold =  1.00e-09
+Time elapsed =    432.607 | E =    -108.0072946486 | DE = -9.64e-01 | DW = 3.90209e-05
+
+Sweep =    6 | Direction =  forward | Bond dimension =  250 | Noise =  0.00e+00 | Dav threshold =  1.00e-09
+Time elapsed =    501.443 | E =    -108.0256126979 | DE = -1.83e-02 | DW = 4.09759e-05
+
+Sweep =    7 | Direction = backward | Bond dimension =  250 | Noise =  0.00e+00 | Dav threshold =  1.00e-09
+Time elapsed =    566.808 | E =    -108.9118134341 | DE = -8.86e-01 | DW = 6.08223e-06
+
+Sweep =    8 | Direction =  forward | Bond dimension =  250 | Noise =  0.00e+00 | Dav threshold =  1.00e-09
+Time elapsed =    634.114 | E =    -108.9526035645 | DE = -4.08e-02 | DW = 1.81668e-05
+
+Sweep =    9 | Direction = backward | Bond dimension =  250 | Noise =  0.00e+00 | Dav threshold =  1.00e-09
+Time elapsed =    694.996 | E =    -108.9559138361 | DE = -3.31e-03 | DW = 5.85717e-05
+
+Sweep =   10 | Direction =  forward | Bond dimension =  250 | Noise =  0.00e+00 | Dav threshold =  1.00e-09
+Time elapsed =    758.732 | E =    -108.9562267797 | DE = -3.13e-04 | DW = 6.33823e-05
+
+Sweep =   11 | Direction = backward | Bond dimension =  250 | Noise =  0.00e+00 | Dav threshold =  1.00e-09
+Time elapsed =    816.596 | E =    -108.9568096082 | DE = -5.83e-04 | DW = 6.63418e-05
+
+ATTENTION: DMRG is not converged to desired tolerance of 1.00000e-08
+
+Sweep =    0 | Direction =  forward | Bond dimension =  500 | Noise =  1.00e-05 | Dav threshold =  1.00e-06
+Time elapsed =    209.993 | E =    -108.9582719011 | DW = 2.83389e-06
+
+Sweep =    1 | Direction = backward | Bond dimension =  500 | Noise =  1.00e-05 | Dav threshold =  1.00e-06
+Time elapsed =    419.599 | E =    -108.9594868830 | DE = -1.21e-03 | DW = 1.00054e-05
+
+Sweep =    2 | Direction =  forward | Bond dimension =  500 | Noise =  1.00e-05 | Dav threshold =  1.00e-06
+Time elapsed =    647.610 | E =    -108.9598418907 | DE = -3.55e-04 | DW = 1.45954e-05
+
+Sweep =    3 | Direction = backward | Bond dimension =  500 | Noise =  1.00e-05 | Dav threshold =  1.00e-06
+Time elapsed =    863.333 | E =    -108.9599450443 | DE = -1.03e-04 | DW = 1.43536e-05
+
+Sweep =    4 | Direction =  forward | Bond dimension =  500 | Noise =  1.00e-05 | Dav threshold =  1.00e-06
+Time elapsed =   1123.298 | E =    -108.9600769606 | DE = -1.32e-04 | DW = 1.79786e-05
+
+Sweep =    5 | Direction = backward | Bond dimension =  500 | Noise =  0.00e+00 | Dav threshold =  1.00e-09
+Time elapsed =   1365.336 | E =    -108.9600931503 | DE = -1.62e-05 | DW = 1.68323e-05
+
+Sweep =    6 | Direction =  forward | Bond dimension =  500 | Noise =  0.00e+00 | Dav threshold =  1.00e-09
+Time elapsed =   1620.357 | E =    -108.9601624435 | DE = -6.93e-05 | DW = 1.94579e-05
+
+Sweep =    7 | Direction = backward | Bond dimension =  500 | Noise =  0.00e+00 | Dav threshold =  1.00e-09
+Time elapsed =   1858.373 | E =    -108.9601650141 | DE = -2.57e-06 | DW = 1.95733e-05
+
+Sweep =    8 | Direction =  forward | Bond dimension =  500 | Noise =  0.00e+00 | Dav threshold =  1.00e-09
+Time elapsed =   2120.486 | E =    -108.9602083238 | DE = -4.33e-05 | DW = 2.04983e-05
+
+Sweep =    9 | Direction = backward | Bond dimension =  500 | Noise =  0.00e+00 | Dav threshold =  1.00e-09
+Time elapsed =   2353.540 | E =    -108.9602097975 | DE = -1.47e-06 | DW = 2.04790e-05
+
+Sweep =   10 | Direction =  forward | Bond dimension =  500 | Noise =  0.00e+00 | Dav threshold =  1.00e-09
+Time elapsed =   2615.002 | E =    -108.9602217700 | DE = -1.20e-05 | DW = 2.10755e-05
+
+Sweep =   11 | Direction = backward | Bond dimension =  500 | Noise =  0.00e+00 | Dav threshold =  1.00e-09
+Time elapsed =   2873.187 | E =    -108.9602220460 | DE = -2.76e-07 | DW = 2.10579e-05
+
+ATTENTION: DMRG is not converged to desired tolerance of 1.00000e-08
+
+Sweep =    0 | Direction =  forward | Bond dimension = 1000 | Noise =  1.00e-05 | Dav threshold =  1.00e-06
+Time elapsed =   1043.377 | E =    -108.9606962103 | DW = 7.96519e-07
+
+Sweep =    1 | Direction = backward | Bond dimension = 1000 | Noise =  1.00e-05 | Dav threshold =  1.00e-06
+Time elapsed =   1969.946 | E =    -108.9610452209 | DE = -3.49e-04 | DW = 2.73589e-06
+
+Sweep =    2 | Direction =  forward | Bond dimension = 1000 | Noise =  1.00e-05 | Dav threshold =  1.00e-06
+Time elapsed =   3005.336 | E =    -108.9611430181 | DE = -9.78e-05 | DW = 3.49431e-06
+
+Sweep =    3 | Direction = backward | Bond dimension = 1000 | Noise =  1.00e-05 | Dav threshold =  1.00e-06
+Time elapsed =   3970.422 | E =    -108.9612058435 | DE = -6.28e-05 | DW = 3.98424e-06
+
+Sweep =    4 | Direction =  forward | Bond dimension = 1000 | Noise =  1.00e-05 | Dav threshold =  1.00e-06
+Time elapsed =   4969.845 | E =    -108.9612369931 | DE = -3.11e-05 | DW = 3.94762e-06
+
+Sweep =    5 | Direction = backward | Bond dimension = 1000 | Noise =  0.00e+00 | Dav threshold =  1.00e-09
+Time elapsed =   5944.207 | E =    -108.9612467255 | DE = -9.73e-06 | DW = 3.75047e-06
+
+Sweep =    6 | Direction =  forward | Bond dimension = 1000 | Noise =  0.00e+00 | Dav threshold =  1.00e-09
+Time elapsed =   6927.726 | E =    -108.9612550816 | DE = -8.36e-06 | DW = 3.82970e-06
+
+Sweep =    7 | Direction = backward | Bond dimension = 1000 | Noise =  0.00e+00 | Dav threshold =  1.00e-09
+Time elapsed =   7841.796 | E =    -108.9612579474 | DE = -2.87e-06 | DW = 3.89685e-06
+
+Sweep =    8 | Direction =  forward | Bond dimension = 1000 | Noise =  0.00e+00 | Dav threshold =  1.00e-09
+Time elapsed =   8826.402 | E =    -108.9612597320 | DE = -1.78e-06 | DW = 3.91899e-06
+
+Sweep =    9 | Direction = backward | Bond dimension = 1000 | Noise =  0.00e+00 | Dav threshold =  1.00e-09
+Time elapsed =   9741.280 | E =    -108.9612658301 | DE = -6.10e-06 | DW = 3.94092e-06
+
+Sweep =   10 | Direction =  forward | Bond dimension = 1000 | Noise =  0.00e+00 | Dav threshold =  1.00e-09
+Time elapsed =  10781.039 | E =    -108.9612679154 | DE = -2.09e-06 | DW = 3.96881e-06
+
+Sweep =   11 | Direction = backward | Bond dimension = 1000 | Noise =  0.00e+00 | Dav threshold =  1.00e-09
+Time elapsed =  11756.477 | E =    -108.9612697070 | DE = -1.79e-06 | DW = 3.97798e-06
+
+ATTENTION: DMRG is not converged to desired tolerance of 1.00000e-08
+2026-07-24 16:15:21,353 [WARNING] No converged calculation found for N2 at R=3.0000 A. Falling back to latest_variational_energy (unconverged bound).
+2026-07-24 16:15:21,365 [WARNING] N2 curve contains unconverged (bound-only) points; setting quadratic_minimum and dissociation difference to None.
+2026-07-24 16:15:21,384 [INFO] Curve summary written to /mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/results/n2_3p0_gaopt_20260724T035150Z/n2_dissociation_curve_v2.json
+Command exited with non-zero status 1
+	Command being timed: "/home/monitsharma/.venv-block2/bin/python chemistry/validate/run_n2_curve.py --fcidump-dir /mnt/c/Users/monitsharma/Downloads/SMU-Quantum-Repos/qat-peaked-p11-p12/quantum-advantage-tracker.github.io-main/data/variational-problems/hamiltonians/n2_ccpvdz --results-dir /mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/results/n2_3p0_gaopt_20260724T035150Z --bonds 3.0 --profile overnight --orderings gaopt --seeds 1234 --threads 8 --max-sweeps 12 --compute-observables --force"
+	User time (seconds): 28454.46
+	System time (seconds): 1045.54
+	Percent of CPU this job got: 186%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:23:27
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 25238512
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 191
+	Minor (reclaiming a frame) page faults: 142957282
+	Voluntary context switches: 51122766
+	Involuntary context switches: 140974
+	Swaps: 0
+	File system inputs: 265871225
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
