@@ -146,22 +146,24 @@ elsewhere.
 
 ---
 
-## 8. Tracker state and our position
+## 8. Tracker state and our position (updated 2026-07-24)
 
-The tracker holds nine N₂ Hamiltonians but the listed submissions are for the stretched
-R = 3.0 Å instance:
+The tracker holds nine N₂ Hamiltonians. The tracked quantum submission is for the stretched
+R = 3.0 Å instance; HCI is retained here as the stronger classical comparison reference:
 
-| Method | Energy (Ha) |
-|---|---|
-| HI-VQE on IBM Heron r2 (56 qubits, 440 gates) | −108.9612287 |
-| HCI, classical | −108.9614962 |
+| Method | Energy (Ha) | Status |
+|---|---:|---|
+| HI-VQE on IBM Heron r2 (56 qubits, 440 gates) | −108.9612287 | tracked submission |
+| HCI, classical | −108.9614962 | comparison reference |
+| Our gaopt DMRG, M=1000, saved 24-sweep state | **−108.961272389335** | variational; strict gate not passed |
 
-HCI is lower by 0.2675 mHa. Both are variational, so the lower value is the better bound.
+HCI is lower than HI-VQE by 0.2675 mHa. Our DMRG is 0.043689 mHa below HI-VQE and
+0.223811 mHa above HCI. All three energies are variational bounds, so lower is better.
 
-Our DMRG at R = 3.0 Å, M = 500: **−108.9594821718** — above HI-VQE by 1.747 mHa and above
-HCI by 2.014 mHa. Not yet competitive. This does not show DMRG is worse; it shows the bond
-dimension and sweep schedule used so far were insufficient at the stretched geometry.
-See `N2_CAMPAIGN.md` §3 for why "just raise M" may not be the whole story.
+The 24-sweep result did not meet the repository's three-consecutive-ΔE≤1e−08 Ha criterion,
+but its natural orbitals are stable against the earlier 12-sweep run. It is therefore the
+classical energy/orbital anchor for sampler development, not a reason to keep increasing M
+on the 26 GiB WSL machine. See `N2_CAMPAIGN.md` §0.1 and §8b.
 
 ---
 
@@ -190,8 +192,10 @@ where the answer is easy, then walk out along R until it breaks.
 | DMRG | MPS compression, control parameter M | needs large M and good ordering at large R |
 | Coupled cluster | dynamic correlation near equilibrium | dissociation, absent multireference extensions |
 
-For DMRG we study convergence through E(M) at M = 500, 1000, 1500, 2000 and extrapolate in
-the discarded weight.
+For DMRG we studied convergence through E(M) up to M=1000 and diagnostic discarded-weight
+fits. M≥1500 does not fit the current WSL memory cap, and the two-point fit is too sensitive
+to serve as a reported result. The retained MPS is now used for orbital diagnostics and a
+classical determinant-sampling baseline.
 
 ---
 

@@ -1,7 +1,7 @@
 # Infrastructure state — certification harness and machine limits
 
 How to run the classical suite, what the machine can actually take, and what was fixed.
-Last updated 2026-07-23.
+Last updated 2026-07-24.
 
 ---
 
@@ -32,9 +32,10 @@ against 25 GB.
 Two consequences that have already bitten us:
 
 - **Scratch must live on ext4.** `PYSCF_TMPDIR` is set to `~/scratch/pyscf` in all runners.
-  block2's DMRG scratch is *not* covered by this — `run_dmrg_benchmarks.py` hardcodes
-  `scratch = run_dir / "scratch"`, which lands under `results/` on `/mnt/c`. Known, unfixed,
-  costs throughput on the DMRG stages.
+  block2's DMRG scratch is *not* covered by this: it lives below each run's results directory.
+  Generic runners still default to repository-local `results/` on `/mnt/c`, but the N₂ runner
+  accepts `RESULTS_ROOT`. Pointing that variable into `$HOME` moves both results and block2
+  scratch onto native ext4; the measured gain is in §2.1.
 - **Memory ceilings in the profiles were written for a bigger box.** See §3.
 
 ---
@@ -86,6 +87,42 @@ the run always reaches the gate table. Results go to `results/certification_<UTC
 per-stage logs, `run_metadata.json` (commit, branch, dirty flag, host, settings), and
 `certification_gates.json`.
 
+### 2.1 Measured N₂ speedup from native WSL result/scratch storage
+
+The 2026-07-24 gaopt/M=1000 follow-up kept the Git checkout and FCIDUMP on `/mnt/c` but moved
+the expensive run tree to ext4:
+
+```bash
+cd /mnt/c/Users/monitsharma/Downloads/quantinuum-challenge
+weekend_root="$HOME/n2-weekend/gaopt_m1000_s24_$(date -u +%Y%m%dT%H%M%SZ)"
+mkdir -p "$weekend_root"
+export RESULTS_ROOT="$weekend_root"
+MAX_SWEEPS=24 bash run_n2_gaopt_depth.sh --preflight
+MAX_SWEEPS=24 bash run_n2_gaopt_depth.sh --detach
+```
+
+This works because `run_n2_curve.py` creates block2 scratch below `RESULTS_ROOT`. The FCIDUMP
+is a small initial read; repeated solver I/O no longer crosses WSL's `/mnt/c` 9p bridge.
+
+| Run | completed sweeps | storage | wall time | average used cores | peak RSS |
+|---|---:|---|---:|---:|---:|
+| gaopt, 12-sweep cap | 36 | `/mnt/c` | 15,800 s | 1.87 | 21.57 GB |
+| gaopt, 24-sweep cap | 68 | WSL ext4 | 7,971 s | 7.42 | 20.40 GB |
+
+The workloads are not identical, so this is not a controlled filesystem microbenchmark.
+Even so, the ext4 run completed 1.89× as many sweeps in 0.50× the wall time: about **3.7×
+aggregate sweep throughput**. The CPU-time/wall-time ratio shows the mechanism—eight block2
+threads remained busy instead of waiting on 9p I/O.
+
+For future block2 work:
+
+- keep `RESULTS_ROOT`, solver scratch and large checkpoints under `$HOME` or another WSL ext4
+  path;
+- keep `THREADS=8` and BLAS threads pinned to one;
+- prevent Windows sleep while the detached process runs;
+- copy only compact JSON, CSV, NPY, NPZ and logs back to the repository;
+- never commit scratch/MPS trees.
+
 ---
 
 ## 3. Profile ceilings — what will not fit
@@ -94,8 +131,9 @@ per-stage logs, `run_metadata.json` (commit, branch, dirty flag, host, settings)
 |---|---|---|---|
 | `run_dmrg_benchmarks.py` | `laptop`, all instances | 10 | fits to ~M=1500; M=4000 still out of reach |
 | `run_n2_curve.py` | `laptop` | 8 | fits |
-| `run_n2_curve.py` | `overnight` / `overnight_deep` | 6 | fits, with headroom to spare |
-| `run_n2_curve.py` | `high_accuracy` | 16 | **now viable** — was impossible at 15.5 GB |
+| `run_n2_curve.py` | `overnight`, M≤1000 | 12 | fits; 20.40 GB RSS measured at R=3.0 |
+| `run_n2_curve.py` | `overnight_deep`, M≤1500 | 12 | **does not fit** at R=3.0 |
+| `run_n2_curve.py` | `high_accuracy`, M≤2000 | 16 | **does not fit** at R=3.0 |
 
 Measured during the 2026-07-23 2Fe-2S run (20 orbitals): RSS 4.46 → 6.59 → 7.20 → 8.25 GB
 across a few minutes at M = 1000. Memory tracks roughly M², which projects to:
@@ -107,15 +145,10 @@ across a few minutes at M = 1000. Memory tracks roughly M², which projects to:
 | 2000 | ~33 GB | no |
 | 4000 | ~130 GB | no |
 
-N₂ has 28 orbitals rather than 20, so expect more at equal M; M = 1000 for N₂ remains the
-first genuinely untested point.
-
-**The `overnight` profiles are now conservative.** They were sized at a 6 GB stack against
-the old 15.5 GB ceiling. With 25 GB there is room to raise the stack and to push to M = 1500
-via `overnight_deep`, or to use `high_accuracy` for a single geometry. Not changed yet — the
-profile edit must wait until the live run finishes, because each stage spawns a fresh
-`run_n2_curve.py` process and editing mid-run would make later stages execute different code
-than earlier ones.
+N₂ has 28 orbitals rather than 20. M=1000 is now measured at 20.40 GB RSS for R=3.0.
+Using the observed M² trend only as a capacity estimate gives roughly 45.9 GB at M=1500 and
+81.6 GB at M=2000. Those profiles are not viable under the 26 GiB WSL cap. Do not interpret
+the nominal stack allocation as total process memory.
 
 Timing from the same run, 2Fe-2S at 8 threads: M = 500 took 89 s/sweep (20 sweeps, 31 min);
 the first M = 1000 sweep took 313 s, a 3.5× ratio per doubling. Extrapolated, the full

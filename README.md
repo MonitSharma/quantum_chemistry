@@ -22,6 +22,20 @@ This framing scores directly on the two hardest judging axes — **commercial
 impact** and **scientific impact** — while our validation stack and Quantinuum-native
 implementation cover **accuracy**, **hardware utilization**, and **code quality**.
 
+### Active N₂ benchmark campaign
+
+The `n2-campaign` branch is currently being used to validate the sampler strategy before it
+is applied to the larger flagship chemistry. At R=3.0 Å, gaopt DMRG/M=1000 reached
+**−108.961272389335 Ha**, 0.043689 mHa below the tracked HI-VQE entry. The 24-sweep stage did
+not pass the repository's strict convergence gate, but the energy is practically stable and
+the natural-orbital subspace is stable across the 12- and 24-sweep runs.
+
+This does **not** authorize an immediate quantum-hardware run. The next gate is a free/local,
+multi-seed N₂ reduced-model comparison of shallow/truncated LUCJ and optimized spanning
+ansätze. Only its winner is compiled and costed on Helios-1SC; emulator and hardware pilots
+follow only if accuracy, shot scaling and cost all pass. See
+[`docs/N2_CAMPAIGN.md`](docs/N2_CAMPAIGN.md).
+
 ## Current decision: lead with [2Fe-2S], defer [4Fe-4S]
 
 The earlier plan made the 72-qubit [4Fe-4S] cluster the flagship and used
@@ -84,7 +98,7 @@ and a shot-scaling curve compatible with the available HQC budget.
 | **1** | **Exact [2Fe-2S] FCI** | Immediate classical reference | verified convergence, spin, hash, tolerance, iterations, memory, version, code and logs |
 | **2** | **Helios SQD on [2Fe-2S]** | Main quantum project | primary: E < −116.6046821 Eh; report error/shot, error/unique determinant and error/HQC |
 | **3** | **Anderson DMRG** | Reproducible classical resource baseline | rerun at M=2500–4000 or defensible discarded-weight extrapolation |
-| **4** | **N₂ DMRG curve** | Optional benchmark family | converge all nine geometries before selecting any hardware points |
+| **4** | **N₂ sampler benchmark** | De-risk ansatz scaling on a 56-qubit target with a strong DMRG anchor | reduced 12–28q multi-seed gate → Helios-1SC cost → emulator pilot before hardware |
 | **Deferred** | **[4Fe-4S] hardware SQD** | Future scale-up | only after a 2Fe–2S sampler and shot-scaling evidence pass the 72-qubit cost gate |
 
 The older 4Fe–4S campaign documents record useful experiments and lessons, but

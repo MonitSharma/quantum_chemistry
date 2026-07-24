@@ -3,13 +3,16 @@
 A running record of what's built, how, the results, and next steps. Companion to
 `README.md` (overview), `docs/` (plans), and `HELIOS_DEV_GUIDE.md` (how to code for Helios).
 
-> **▶ Current focus (2026-07-23): N₂.** Start here, not below —
+> **▶ Current focus (2026-07-24): N₂ sampler validation.** Start here, not below —
 > `docs/N2_CAMPAIGN.md` (state, open questions, next actions) ·
 > `docs/N2_PROBLEM.md` (what the problem is and why it's hard) ·
 > `docs/INFRA_STATE.md` (how to run the suite, machine limits, what was fixed).
-> The [2Fe-2S] certification track is **paused** — it does not fit in 15.5 GB of RAM as
-> configured; see `docs/INFRA_STATE.md` §4. [4Fe-4S] is deprioritised and now opt-in behind
-> `--with-4fe4s`. Anderson impurity model is problem three.
+> The classical N₂ depth campaign is complete on this machine: gaopt/M=1000 gives
+> **−108.961272389335 Ha**, 0.043689 mHa below HI-VQE, with stable natural orbitals but a
+> strict `converged:false` flag. The next job is a free/local N₂ reduced-model ansatz
+> tournament; no paid Helios hardware run is authorised by the evidence yet. The [2Fe-2S]
+> certification track remains paused under the current profile; see `docs/INFRA_STATE.md` §4.
+> [4Fe-4S] is opt-in and Anderson impurity is problem three.
 
 **Goal:** a rigorous, hardware-validated **SQD** (sample-based quantum diagonalization)
 workflow for strongly-correlated iron-sulfur clusters, running on **Quantinuum Helios**,
@@ -18,6 +21,39 @@ benchmarked against DMRG/FCI — for the Chemistry theme.
 **Environment:** `.venv-qtm` (Python 3.11) — pytket 2.18, qnexus, pyscf 2.14, ffsim 0.0.83,
 qiskit-addon-sqd 0.12.1, guppylang 0.21. DMRG screening uses the separate block2 env
 (Python 3.13) in `../qat-submissions`. Pinned in `requirements-qtm.txt`.
+
+---
+
+## ★ N₂ R=3.0 classical baseline and handoff (2026-07-24)
+
+Canonical result:
+`results/n2_3p0_gaopt_s24_20260724T093411Z/`, tracker FCIDUMP SHA-256
+`5c80d819ebedf73bfdc3c2a9c9507378aad82a15dd9b27096812194fee47e4fb`.
+
+| quantity | value |
+|---|---:|
+| gaopt/M=1000 latest saved-state energy | **−108.961272389335 Ha** |
+| discarded weight | 4.026073e−06 |
+| gap to HI-VQE | **−0.043689 mHa** |
+| gap to HCI reference | +0.223811 mHa |
+| strict status | partial / unconverged |
+| wall time / peak RSS | 7,971 s / 20.40 GB |
+
+The 24-sweep result improves the earlier 12-sweep bound by only 0.002682 mHa. The final
+five energy changes remain above the 1e−08 Ha stable-sweep threshold, so the strict flag is
+correct; the diagnostic two-point DW extrapolation is not a result. Natural occupations
+changed by at most 1.29e−05 and the correlated-orbital projector changed by only 4.98e−05,
+so the orbital basis is stable enough for the quantum-design handoff.
+
+The WSL speedup came from setting `RESULTS_ROOT` under `$HOME`, which moved the block2 scratch
+tree from `/mnt/c` 9p to native ext4. The native run completed 68 sweeps in 7,971 s versus
+36 sweeps in 15,800 s on `/mnt/c`: about 3.7× aggregate sweep throughput, with average CPU
+occupancy rising from 1.87 to 7.42 cores. Exact launch and caveats are in
+`docs/INFRA_STATE.md` §2.1.
+
+**Next gate:** guarded analysis-only sampling from the retained MPS, followed by an N₂-specific
+12q/16q/24q/28q multi-seed ansatz tournament. Helios-1SC compilation/costing follows only
+after that tournament selects a winner; emulator and hardware pilots remain gated.
 
 ---
 

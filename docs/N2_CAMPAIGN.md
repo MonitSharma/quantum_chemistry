@@ -1,12 +1,14 @@
 # N₂ campaign — state, findings, next actions
 
 Living document. Physics reference is `N2_PROBLEM.md`; harness and machine limits are
-`INFRA_STATE.md`. Last updated 2026-07-23.
+`INFRA_STATE.md`. Last updated 2026-07-24.
 
-> **★ 2026-07-24 — gaopt M=1000 at R=3.0 beats the IBM HI-VQE entry variationally.**
-> **−108.9612697070 Ha**, 0.041 mHa below HI-VQE. Natural orbitals produced and ready for the
-> quantum ansatz. See §0.1. **The classical DMRG track has now hit its hardware ceiling** —
-> beating HCI variationally needs M≈3000 (~200 GB); see §0.2. Remaining upside is Track 2.
+> **★ 2026-07-24 — the 24-sweep gaopt/M=1000 follow-up is complete.**
+> The canonical latest-state energy is **−108.961272389335 Ha**, 0.043689 mHa below HI-VQE
+> and 0.223811 mHa above the HCI reference. The final stage remains `converged: false`, but
+> the energy and natural-orbital subspace are practically stable; see §0.1. Further DMRG
+> growth is not a good use of the 26 GiB WSL machine. The next compute target is the
+> N₂-specific reduced-model sampler tournament in §8b, not another depth run.
 >
 > **Overnight run 2026-07-23 complete (12.7 h, all 6 stages). Open question §3 answered.**
 > Results in `results/n2_overnight_20260723T113441Z/`. Summary below in §0.
@@ -14,10 +16,10 @@ Living document. Physics reference is `N2_PROBLEM.md`; harness and machine limit
 > **Provenance settled:** we read the tracker's own canonical FCIDUMP
 > (`data/variational-problems/hamiltonians/n2_ccpvdz/`, SHA-256 `5c80d81…e4fb`); its README
 > confirms HF / cc-pVDZ / (14e,28o) and the HI-VQE submission energy matches. Active-space
-> mismatch (§3 hypothesis 4) is retired. The tracker's `submissions.json` contains both the
-> HI-VQE entry −108.9612287 (issue #115) and the HCI entry −108.9614962 (issue #188).
-> **The bar to top the quantum submissions is HI-VQE; the bar to top the tracker overall is
-> HCI.**
+> mismatch (§3 hypothesis 4) is retired. The tracker's tracked submission is the HI-VQE
+> entry −108.9612287. The HCI value −108.9614962 is a comparison reference, not a tracked
+> submission. **The bar to top the quantum submission is HI-VQE; HCI remains the stronger
+> scientific reference.**
 
 ---
 
@@ -63,31 +65,43 @@ needs a reduced block2 stack or it will OOM.
 
 ---
 
-## 0.1 gaopt depth result (2026-07-24) — beats the quantum entry
+## 0.1 gaopt depth result (2026-07-24) — canonical 24-sweep baseline
 
-`results/n2_3p0_gaopt_20260724T035150Z/`, R = 3.0 Å, gaopt ordering, seed 1234, 12 sweeps.
+Canonical artifact:
+`results/n2_3p0_gaopt_s24_20260724T093411Z/`, R = 3.0 Å, gaopt ordering, seed 1234,
+maximum 24 sweeps. The earlier 12-sweep result remains useful as an independent stability
+check but is superseded as the headline baseline.
 
-| M | E (Ha) | DW | vs HI-VQE | vs HCI |
-|---|---|---|---|---|
-| 250 | −108.9568096082 | 6.63e−05 | +4.419 mHa | +4.687 mHa |
-| 500 | −108.9602220460 | 2.11e−05 | +1.007 mHa | +1.274 mHa |
-| **1000** | **−108.9612697070** | **3.98e−06** | **−0.041 mHa** | +0.226 mHa |
-| DW→0 (diagnostic 2-pt fit) | −108.9615136828 | — | −0.285 mHa | −0.017 mHa |
+| M | sweeps | E (Ha) | DW | vs HI-VQE | vs HCI |
+|---|---:|---:|---:|---:|---:|
+| 250 | 20 | −108.9565274051 | 7.08e−05 | +4.701 mHa | +4.969 mHa |
+| 500 | 24 | −108.9602098344 | 1.99e−05 | +1.019 mHa | +1.286 mHa |
+| **1000** | **24** | **−108.9612723893** | **4.03e−06** | **−0.043689 mHa** | **+0.223811 mHa** |
+| DW→0 (diagnostic 2-pt fit) | — | −108.9615422586 | — | −0.314 mHa | −0.046 mHa |
 
 **The M=1000 number is a genuine variational upper bound below the IBM HI-VQE entry.** A DMRG
 variational energy is always ≥ the true ground state, so being lower than HI-VQE's
 −108.9612287 means we hold a strictly better bound than the 56-qubit Heron r2 result. gaopt
-confirms the ordering diagnostic: it beat fiedler by 0.68 mHa at M=500 and by 0.11 mHa at
-M=1000.
+confirms the ordering diagnostic. Relative to the earlier 12-sweep gaopt run, the latest-state
+M=1000 energy improved by only **0.002682 mHa**, demonstrating diminishing returns.
 
-**Two caveats that constrain how this may be reported.**
+Sweep 23 reached −108.961272547521 Ha, 0.000158 mHa below the saved sweep-24 state. Both are
+variational sweep energies, but the saved MPS and its analysis correspond to sweep 24, so
+**−108.961272389335 Ha is the canonical coherent result**.
 
-1. All three stages are `converged: false` / `status: partial` — they hit the 12-sweep cap
-   without passing the strict stable-sweep gate. The energy remains a valid variational bound,
-   but a submission should be made from a run that passes the gate.
+**Three caveats constrain how this may be reported.**
+
+1. All three stages are `converged: false` / `status: partial`. The final five M=1000 changes
+   span 6.4e−08 to 8.2e−07 Ha, above the required three consecutive changes ≤1e−08 Ha.
+   This is genuine non-convergence under the repository's strict definition, not a parser bug.
+   The energy remains a valid variational bound.
 2. The DW→0 value is **not** a variational bound and is fitted from two non-converged points.
-   It is 17 µHa below HCI, which is *encouraging evidence that the exact answer lies just below
-   HCI* — it is not a submittable number. Report −108.9612697070 as the energy.
+   Its movement between the 12- and 24-sweep runs is much larger than the M=1000 variational
+   improvement, demonstrating fit sensitivity. It is not a submittable number.
+3. `run_metadata.json` records base commit `e71d3df` and the canonical FCIDUMP hash, but also
+   records `git_dirty: true` because workflow files were uncommitted at launch. This is
+   adequate for internal analysis; a formal clean-room replication would need a clean tree or
+   a saved patch hash.
 
 ### Natural orbitals — the broken triple bond, and where to spend quantum gates
 
@@ -117,33 +131,74 @@ Two analyses failed with a pybind11 cast error and are still missing:
 mutual-information matrix would further inform gate placement;
 `chemistry/screening/dmrg_mutual_info.py` is the alternative route.
 
+The 24-sweep run validates that these orbitals are stable enough for ansatz work:
+
+- 1-RDM trace = 14.0; Hermiticity residual = 1.3e−15.
+- Natural-orbital matrix orthogonality residual = 2.3e−15.
+- Maximum occupation change from 12 to 24 sweeps = 1.29e−05.
+- Correlated-orbital projector change (orbitals 2–9) = 4.98e−05 in Frobenius norm.
+
+The 27-value bipartite-entanglement vector peaks at the central gaopt cut. That validates the
+DMRG chain structure but is **not** pairwise mutual information and must not be used directly
+as a quantum edge list.
+
+### Why the WSL-native run was faster
+
+The repository stayed at `/mnt/c/...`, but the expensive result and block2 scratch tree was
+redirected to WSL's native ext4 filesystem by setting `RESULTS_ROOT` before launching:
+
+```bash
+cd /mnt/c/Users/monitsharma/Downloads/quantinuum-challenge
+weekend_root="$HOME/n2-weekend/gaopt_m1000_s24_$(date -u +%Y%m%dT%H%M%SZ)"
+mkdir -p "$weekend_root"
+export RESULTS_ROOT="$weekend_root"
+MAX_SWEEPS=24 bash run_n2_gaopt_depth.sh --preflight
+MAX_SWEEPS=24 bash run_n2_gaopt_depth.sh --detach
+```
+
+`run_n2_curve.py` places `scratch` below each run directory, so moving `RESULTS_ROOT` moved
+both outputs and block2 scratch off the `/mnt/c` 9p bridge. The canonical FCIDUMP remained on
+`/mnt/c`; it is read once and is not the sustained-I/O bottleneck.
+
+| Run | completed sweeps | results/scratch | wall time | CPU time / wall | peak RSS |
+|---|---:|---|---:|---:|---:|
+| 12-sweep baseline | 36 | `/mnt/c` (9p) | 15,800 s | 1.87 cores | 21.57 GB |
+| 24-sweep follow-up | 68 | WSL ext4 (`$HOME`) | 7,971 s | 7.42 cores | 20.40 GB |
+
+This is not a controlled identical-work benchmark—the second run completed more sweeps—but
+the result is stronger than a simple 1.98× wall-clock reduction: aggregate completed-sweep
+throughput improved by about **3.7×**, despite the second run containing more expensive
+M=1000 sweeps. The mechanism is removal of 9p I/O contention, allowing the eight block2
+threads to remain busy. Future block2 result/scratch paths must stay on WSL ext4; copy only
+compact JSON/CSV/NPY/NPZ/log artifacts back into Git.
+
 ---
 
-## 0.2 ⛔ The classical track has hit its hardware ceiling
+## 0.2 ⛔ The classical depth track has hit this machine's useful ceiling
 
-Fitting E = E_inf + a·DW on the two high-M gaopt points gives a = 61.33 Ha per unit DW and
-E_inf = −108.9615137. Inverting for the discarded weight needed to drop *below* HCI
-variationally:
+The two-point DW fit moved from −108.9615137 in the 12-sweep run to −108.9615423 in the
+24-sweep run while the measured M=1000 bound moved by only 0.002682 mHa. That sensitivity
+invalidates precise bond-dimension predictions from the fit. We therefore do **not** claim
+that a specific M will beat HCI.
 
-    DW required  <  2.85e-07      (we are at 3.98e-06 at M=1000 — a 14x reduction)
+The hardware conclusion does not depend on that fit. The measured M=1000 process used
+20.40 GB RSS. A rough M² memory projection is:
 
-DW falls ~5.3x per doubling of M, so that is ~1.6 doublings: **M ≈ 3000**.
+| M | memory estimate | verdict on 26 GiB WSL |
+|---:|---:|---|
+| 1000 | 20.40 GB measured | fits |
+| 1500 | ~45.9 GB | does not fit |
+| 2000 | ~81.6 GB | does not fit |
+| 3000 | ~183.6 GB | does not fit |
 
-| M | projected DW | projected E | vs HCI | memory (~M²) |
-|---|---|---|---|---|
-| 1000 | 3.98e−06 | −108.9612697 (measured) | +0.226 mHa | 23 GB (measured) |
-| 1500 | 1.59e−06 | −108.9614161 | +0.080 mHa | ~52 GB |
-| 2000 | 7.51e−07 | −108.9614676 | +0.029 mHa | ~92 GB |
-| 3000 | 3.76e−07 | −108.9614906 | +0.006 mHa | ~207 GB |
-
-**M=1500 already needs ~52 GB against a 25 GB box.** Beating HCI variationally is out of reach
-on this hardware — not by a little, by roughly an order of magnitude in memory. HCI
-(−108.9614962, Dice/SHCI, 4,480 cores) sits within 17 µHa of our extrapolated exact answer, so
-it is very nearly converged; matching it variationally means reaching near-exactness.
+The projection is only a capacity estimate, not an energy forecast. **M=1500 is already
+outside the configured machine**, and another M=1000 restart offers microhartree-scale
+improvement without resolving the quantum-sampling question.
 
 **Consequence:** the DMRG track has delivered what it can on this machine — a strong classical
-reference that beats the quantum entry, plus the natural orbitals. Further M is not a good use
-of this hardware. The campaign's remaining upside is Track 2.
+reference that beats the quantum entry, stable natural orbitals, and a retained MPS that can
+still be mined for samples and reduced density matrices. Further optimization sweeps are not
+a good use of this hardware. The campaign's remaining upside is Track 2.
 
 ---
 
@@ -272,7 +327,7 @@ why HF works at 1.1 Å and fails at 3.0 Å.
 
 ---
 
-## 5. Running it
+## 5. Historical classical runner (completed; do not relaunch as the next action)
 
 ### The overnight runner
 
@@ -288,7 +343,7 @@ RAM is free, and states the estimated wall time. `--phase1` / `--phase2` run one
 Stop with `kill -TERM -<pid>` — the pid is printed at launch. Same `--detach` requirement and
 process-group caveat as the main suite; see `INFRA_STATE.md` §2.
 
-One bundled job, ~13.6 h, run most-valuable-first with a hard budget:
+The completed bundled job was planned as ~13.6 h, run most-valuable-first with a hard budget:
 
 | # | Stage | Work | Estimate (8 threads) |
 |---|---|---|---|
@@ -312,7 +367,7 @@ minima. Fixed ordering with different seeds distinguishes them.
 **Budget guard.** `BUDGET_HOURS` (default 15) is checked before each stage; anything that
 would not finish is skipped and logged as `skipped`. Stages run most-valuable-first, so an
 overrun costs stage 4, not a truncated run with nothing to show. The M = 1000 stages are the
-real uncertainty — they have never been measured.
+dominant cost. They have now been measured; §0 records the result.
 
 ```bash
 wsl -e bash -lc 'cd /mnt/c/Users/monitsharma/Downloads/quantinuum-challenge && bash run_n2_overnight.sh --preflight'
@@ -336,21 +391,18 @@ R = 1.5 Å is deliberately left for a second night.
 |---|---|---|---|---|
 | `smoke` | 250, 500 | — | 5 | yes |
 | `laptop` | 250, 500, 1000 | 1000, 800, 600 | 8 | yes |
-| `high_accuracy` | 250, 500, 1000, 1500, 2000 | 2000, 1600, 1200, 800 | 16 | now viable on memory, but the reverse schedule makes it multi-day |
-| `overnight` | 250, 500, 1000 | — | 6 | yes — **currently conservative**, see below |
-| `overnight_deep` | 250, 500, 1000, 1500 | — | 6 | yes, one geometry per night |
+| `high_accuracy` | 250, 500, 1000, 1500, 2000 | 2000, 1600, 1200, 800 | 16 | **no** at R=3.0 |
+| `overnight` | 250, 500, 1000 | — | 12 | yes; M=1000 measured at 20.40 GB RSS |
+| `overnight_deep` | 250, 500, 1000, 1500 | — | 12 | **no** at R=3.0 |
 
-> **The box grew.** `.wslconfig` now allocates 26 GB (25 total, ~23 available) with 8 GB swap,
-> up from 15.5 GB. The `overnight` profiles were sized against the old ceiling and are now
-> leaving headroom unused: the stack can rise above 6 GB, and `overnight_deep` at M = 1500 is
-> comfortably affordable. Deferred until the live run finishes — each stage spawns a fresh
-> `run_n2_curve.py`, so editing profiles mid-run would have later stages executing different
-> code than earlier ones. See `INFRA_STATE.md` §3.
+> `.wslconfig` allocates 26 GB with 8 GB swap. The canonical native-ext4 run measured
+> 20.40 GB RSS at M=1000. A rough M² capacity projection puts M=1500 near 45.9 GB; it is not
+> comfortably affordable. See `INFRA_STATE.md` §3.
 
-The `overnight` profiles drop the reverse schedule because `dmrg.py:903` spends a full
-`maximum_sweeps` at *each* reverse bond dimension, which alone blows an overnight budget. The
-forward stages still give three (M, DW, E) points to extrapolate from, against the two we
-have today.
+The `overnight` profile drops the reverse schedule because `dmrg.py:903` spends a full
+`maximum_sweeps` at *each* reverse bond dimension, which alone blows an overnight budget.
+Forward-stage fits are retained as diagnostics only; the 12→24 sweep comparison showed that
+the two-high-M fit is too sensitive to report as a reference energy.
 
 `--bonds` takes a comma-separated subset, so 1.1 / 1.5 / 3.0 can be driven independently
 without touching the other six points.
@@ -584,21 +636,32 @@ enough to produce a lower variational energy per determinant and per HQC.
 
 ---
 
-## 8b. Execution plan — REVISED 2026-07-24, post-gaopt
+## 8b. Execution plan — REVISED 2026-07-24, post-24-sweep result
 
-Track 1 is essentially done; §0.2 shows further M is not affordable here. Priorities reorder.
+Track 1 optimization is finished. The 24-sweep experiment improved M=1000 by only
+0.002682 mHa and did not pass the strict gate. The retained MPS and stable natural orbitals,
+not more sweeps, are now the valuable classical assets.
 
-### P1 — Make the classical number submittable (~8 h, unattended)
+### P1 — Classical baseline complete; preserve the MPS
 
-Rerun gaopt M=1000 at R=3.0 with `MAX_SWEEPS=24` so the stages pass the strict convergence
-gate. Two gains: the submission stops carrying `converged: false`, and more sweeps push the
-energy slightly lower (it was still descending at the cap). Memory is unchanged at ~23 GB.
+Canonical baseline:
 
-```bash
-wsl -e bash -lc 'cd /mnt/c/Users/monitsharma/Downloads/quantinuum-challenge && MAX_SWEEPS=24 bash run_n2_gaopt_depth.sh --detach'
+```text
+N2, R=3.0 Å, 14e/28o, gaopt, seed 1234, M=1000
+latest saved-state E = -108.961272389335 Ha
+DW = 4.026073e-06
+24-sweep cap; strict convergence not reached
+0.043689 mHa below HI-VQE; 0.223811 mHa above HCI
 ```
 
-Do **not** chase M ≥ 1500 on this box (§0.2).
+Do **not** run M≥1500 or another fresh M=1000 optimization on this box. Do not delete the
+WSL scratch tree yet: the MPS can be reopened to sample CSFs and compute additional reduced
+density-matrix diagnostics without repeating the optimization.
+
+Before using that path, add an `--analysis-only` guard that refuses to create a random MPS
+when the checkpoint, scratch path, FCIDUMP hash or configuration hash does not match. The
+normal resume path currently falls back to a fresh random MPS if loading fails, which is too
+risky for an analysis-only weekend job.
 
 ### P2 — Ansatz — ⚠ READ `PROGRESS.md` FIRST, THIS IS A SOLVED-AND-REOPENED PROBLEM
 
@@ -636,34 +699,70 @@ not. At 56 qubits the Ms=0 space is 1.4 × 10¹², and the plan budgets 4,000 sh
 2. Candidates, per the corrected takeaway: a **shallow/truncated LUCJ** (keep the CCSD-seeded
    chemistry, cut depth/reps for cost) or a cheap ansatz with **optimised**, not random,
    parameters.
-3. Use the natural orbitals as the **basis**, not as a pruning rule — sampling in the natural
-   orbital basis makes the wavefunction maximally compact, so each shot is likelier to land on
-   a heavy determinant. Keep any correlation weighting on top of a spanning hop graph.
-4. Resolve on the reduced models (12–28q) against the classical reference *before* spending
-   Helios-1 budget, and extend `verify_scaling.py` toward 56q if at all affordable — the
-   28q → 56q extrapolation is currently unmeasured.
-5. Then: re-cost on Helios-1SC → depth comparison at matched shots (§7.5 gate 3) →
+3. Test the natural orbitals as the **basis**, not as a pruning rule. They diagonalise the
+   1-RDM and often make a correlated determinant expansion more compact, but do not guarantee
+   globally optimal determinant compression. Keep any correlation weighting on top of a
+   spanning hop graph and verify the benefit on the reduced models.
+4. Build an **N₂-specific** natural-orbital ladder: CAS(6e,6o)=12q from orbitals 4–9;
+   CAS(10e,8o)=16q from 2–9; CAS(12e,12o)=24q from 1–12; and CAS(14e,14o)=28q from 0–13.
+   The current `verify_scaling.py` is hard-coded to 4Fe-4S and is not this experiment.
+5. Compare all candidates at 2,000 shots and three seeds; promote the best two to 4,000 shots
+   and five seeds; promote only the winner to 10,000 shots and five seeds. Record median,
+   worst-seed and shot-scaling error, valid-particle-number fraction, unique determinants,
+   two-qubit gates and projected HQC/shot.
+6. Resolve on these reduced models against exact reduced-space FCI references *before*
+   spending Helios-1 budget. The 28q → 56q extrapolation is currently unmeasured.
+7. Then: re-cost on Helios-1SC → depth comparison at matched shots (§7.5 gate 3) →
    post-processing dry run (gate 4) → Helios-1E pilot (gate 5).
 
 ### P3 — Recover the missing orbital-correlation data
 
-The orbital-entropy and orbital-interaction analyses failed with a pybind11 cast error. Either
-fix that call or run `chemistry/screening/dmrg_mutual_info.py` against the R=3.0 FCIDUMP. The
-mutual-information matrix refines *which pairs* among orbitals 2–9 to entangle first.
+The orbital-entropy and orbital-interaction analyses failed with a pybind11 cast error.
+Reopen the retained MPS in guarded analysis-only mode, sample about 100,000 CSFs and compute
+the 2-RDM once. Export density-density covariance under that exact name; it is a useful
+pair-ranking proxy but is not exact orbital mutual information. The existing bipartite
+entropy validates the chain cut structure, not pairwise circuit edges.
+
+### P4 — What to run on the PC this weekend
+
+The weekend remains useful, but **not for another large DMRG run and not for paid quantum
+hardware**. Sequence the work by gates:
+
+1. **Code/validation gate (no long compute).** Implement and test guarded `--analysis-only`,
+   the gaopt-permutation-plus-natural-orbital integral transformation, frozen-core bookkeeping,
+   and the N₂ reduced-model driver. Do not launch the old 4Fe-4S `verify_scaling.py`.
+2. **Retained-MPS analysis (WSL, expected short relative to DMRG).** Load the exact M=1000
+   scratch state, produce 100,000 CSF samples and the pair-correlation proxy, and copy only
+   compact NPZ/NPY/JSON/log artifacts back to Git. If the guarded load fails, stop; never
+   restart DMRG automatically.
+3. **Main weekend compute (WSL/local emulation).** Run the 12q→16q→24q→28q N₂ tournament
+   above. Run sizes sequentially so a bad candidate is rejected before it consumes the larger
+   simulation. This is classical simulation of candidate quantum samplers and SQD recovery;
+   it spends no Helios hardware credits.
+4. **Free compiler/cost gate only after a winner exists.** Compile the exact winning
+   56-qubit circuit on Helios-1SC, record its HUGR/circuit hash, native gate count and cost
+   estimates. Syntax success establishes executability and price, not chemical accuracy.
+5. **No Helios-1E or Helios hardware this weekend unless gates 1–4 pass.** The emulator pilot
+   comes next, in small batches, followed by hardware only if particle-number recovery,
+   determinant diversity, energy-versus-shots and the HQC budget all meet their stop criteria.
+
+If the guarded analysis and N₂ reduced driver are not ready, let the PC idle. Filling the
+weekend with M=1500, a nine-point M=1000 curve or the random brick wall would consume time
+without retiring the current quantum-sampling risk.
 
 ### What the classical work actually buys the quantum run
 
 Five concrete dependencies, so the DMRG effort is not mistaken for a detour:
 
 1. **A trusted reference number.** An SQD energy is uninterpretable without one. Our
-   −108.9612697 (variational) and −108.9615137 (extrapolated) bracket the answer, so any
-   hardware result can be scored in mHa rather than asserted.
-2. **The natural-orbital basis — the single biggest lever on shot efficiency.** SQD samples
-   determinants, and determinants are defined *relative to an orbital basis*. In the HF basis
-   at R = 3.0 Å the wavefunction is spread over an enormous number of determinants; in the
-   natural-orbital basis it is maximally compact. Same circuit, same shots, more weight per
-   shot. Given that fixed-shot degradation is the documented scaling risk, this is the cheapest
-   available mitigation.
+   canonical saved-state bound is −108.961272389335 Ha. The two-point extrapolation is
+   diagnostic only; score hardware against the measured bound and the independent HCI
+   reference rather than presenting the extrapolation as truth.
+2. **A natural-orbital-basis hypothesis to test.** SQD samples determinants, and determinants
+   are defined *relative to an orbital basis*. Natural orbitals diagonalise the 1-RDM and often
+   concentrate determinant weight, making them a promising low-cost mitigation for fixed-shot
+   degradation. They do not mathematically guarantee the most compact determinant expansion;
+   the reduced-model tournament must compare them with the original basis.
 3. **A structural target and a free diagnostic.** Occupations say eight orbitals (2–9) carry
    the correlation and eighteen sit below 1.1%. So the sampled determinants *must* show
    excitations in the 2–9 window; if hardware shots do not populate it, the circuit is wrong.
@@ -674,10 +773,11 @@ Five concrete dependencies, so the DMRG effort is not mistaken for a detour:
 5. **CCSD amplitudes to seed LUCJ.** The reliability in the scaling table comes from the
    CCSD seeding; that seeding is classical work.
 
-### P4 — Curve consistency (optional, cheap-ish)
+### P5 — Curve consistency (optional, deferred)
 
 A nine-point curve at gaopt/M=1000 would be a differentiator over single-point tracker
-entries, but at ~4 h per geometry that is ~36 h. Defer until Track 2 is moving.
+entries, but it does not unblock the sampler and would consume most of the weekend. Defer
+until Track 2 is moving.
 
 ---
 
@@ -691,39 +791,31 @@ Three tracks, sequenced because classical output feeds the quantum ansatz. Track
 The bar to top the quantum submissions is HI-VQE −108.9612287. The current HCI submission
 at −108.9614962 remains the bar to top the tracker overall.
 
-**1.2 gaopt at M=1000, R=3.0 — the headline shot** (~4 h, ~23 GB, fits). The selector bug is
-fixed, but rather than re-run the whole 12 h bundle, `run_n2_gaopt_depth.sh` runs just the one
-missing cell, reusing the proven detached-launch mechanics (a raw `nohup … &` does *not*
-survive `wsl -e`; see `INFRA_STATE.md` §2):
+**1.2 (done) gaopt at M=1000, R=3.0 — the headline shot.** The 12- and 24-sweep runs both
+crossed HI-VQE. The canonical result and native-WSL launch are in §0.1.
 
 ```bash
 wsl -e bash -lc 'cd /mnt/c/Users/monitsharma/Downloads/quantinuum-challenge && bash run_n2_gaopt_depth.sh --preflight'
 wsl -e bash -lc 'cd /mnt/c/Users/monitsharma/Downloads/quantinuum-challenge && bash run_n2_gaopt_depth.sh --detach'
 ```
 
-Primary success test: does gaopt M=1000 reach E < −108.9612287 (HI-VQE) variationally? If
-yes, it tops the current quantum entry. Reaching E < −108.9614962 is the separate overall
-tracker target. The script prints the per-M table, strict-convergence state and both gaps on
-completion. A nonzero exit commonly means the top-M state completed but missed the strict
-stable-sweep gate; inspect `latest_variational_energy` rather than treating it as a crashed run.
+The success test passed: −108.961272389335 < −108.9612287 Ha. The nonzero runner exit records
+the missed strict stable-sweep gate, not a crash.
 
-**1.3 Certified extrapolation** (after 1.2, especially if close but not below). M=1500 at
-R=3.0 needs a reduced block2 stack to stay under 25 GB — add an `overnight_lowmem` profile
-(M up to 1500, stack ≤ 6 GB) before running. Merely adding a fourth forward point does not
-make the current diagnostic fit citable. The reference needs converged high-M/zero-noise
-points, the guarded reverse-schedule fit in `dmrg.py`, and a reported stability uncertainty.
+**1.3 (cancelled on this machine) Certified extrapolation.** The changed two-point fit between
+the 12- and 24-sweep runs demonstrates instability, while M=1500 exceeds the memory cap.
+Do not create an `overnight_lowmem` profile merely to force it; a citable extrapolation would
+require genuinely converged high-M/reverse-schedule points on larger hardware.
 
-**1.4 Natural orbitals + entanglement from the gaopt run.** `--compute-observables` already
-emits the 1-RDM, occupations and natural-orbital coefficient matrix after the completed top-M
-stage. If the strict convergence gate is missed, these files are retained with an explicit
-warning that they describe the latest variational MPS, not a converged state. Also run
-`chemistry/screening/dmrg_mutual_info.py` on R=3.0 to get the orbital correlation matrix.
+**1.4 (done) Natural orbitals + entanglement from the gaopt run.** The 1-RDM, occupations and
+natural-orbital matrix are numerically validated and stable across 12→24 sweeps (§0.1).
+Pair-correlation extraction and MPS determinant sampling remain analysis-only follow-ups.
 
-### Track 2 — Quantum: earn the depth-2 choice (gated on Track 1)
+### Track 2 — Quantum: earn the ansatz choice (Track 1 inputs now ready)
 
-Gate 2 of §7.5 is the real blocker: **the random-angle circuit will not beat HI-VQE.** It is
-also genuinely blocked on Track 1 — the chemistry-informed circuit needs the gaopt ordering
-and the 1-RDM/natural-orbital coefficients produced in 1.4. Do not spend Helios-1 credits before:
+Gate 2 of §7.5 is the real blocker: **the random-angle circuit will not beat HI-VQE.**
+The gaopt ordering and 1-RDM/natural-orbital coefficients now exist. Do not spend Helios-1
+credits before:
 
 - derive hop connectivity from gaopt and, if using a rotated basis, decompose the
   natural-orbital coefficient matrix into Givens rotations (needs 1.4);
@@ -740,7 +832,7 @@ basis. Natural occupations alone are not Givens angles, and a rotated circuit mu
 scored against unrotated FCIDUMP integrals.
 
 The Helios-1SC preflight (§7.2) is done and passing; nothing more is needed there until the
-angles are chemistry-informed.
+reduced-model tournament selects chemistry-informed parameters.
 
 ### Track 3 — Learning sequence (parallel, no compute)
 
@@ -749,6 +841,8 @@ concrete illustration of why the 1-D DMRG ordering matters at R=3.0 and not at R
 
 ### Dependency summary
 
-    1.2 gaopt M=1000  ──▶ 1.4 natural orbitals ──▶ Track 2 gate 2 (angles) ──▶ Helios-1 run
-         │
-         └─▶ 1.3 M=1500 extrapolation (citable reference)
+    retained M=1000 MPS ──▶ CSF / pair-correlation baselines ───────┐
+                                                                    ├─▶ reduced N₂ tournament
+    stable natural orbitals ──▶ consistent Hamiltonian rotation ───┘
+                                      │
+                                      └─▶ Helios-1SC cost gate ─▶ emulator pilot ─▶ hardware
