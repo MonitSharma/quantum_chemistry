@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-07-27T07:31:19.594037+00:00",
+  "scope": "Independent geometry-specific 16q/24q references and a matched local 16q sampling pilot. No Nexus or emulator job is part of this artifact.",
+  "inputs_manifest": "/home/monitsharma/n2-campaign/three_geometry_inputs/THREE_GEOMETRY_INPUTS.json",
+  "inputs_manifest_sha256": "9bfd843872642494598f4c4b53b98b5fcaefcda4e95b6e776a41c8888ab0c65c",
+  "references": [
+    {
+      "geometry_angstrom": 1.1,
+      "basis_variant": "canonical_frontier",
+      "size": "16q",
+      "source": "/home/monitsharma/n2-campaign/three_geometry_inputs/R1.1/canonical_frontier/n2_16q.npz",
+      "output": "/home/monitsharma/n2-campaign/three_geometry_systems/R1.1/canonical_frontier/n2_16q.npz",
+      "report": "/home/monitsharma/n2-campaign/three_geometry_systems/R1.1/canonical_frontier/n2_16q.json",
+      "checks": {
+        "source_hash_matches": true,
+        "output_hash_matches": true,
+        "geometry_matches": true,
+        "basis_matches": true,
+        "geometry_specific_basis": true,
+        "fci_present": true
+      },
+      "e_hf": -108.95379624089036,
+      "e_ccsd": -109.03215449832607,
+      "e_fci": -109.03345006222443,
+      "ccsd_converged": true,
+      "ccsd_energy_certified": true,
+      "ccsd_status": "converged_reference",
+      "source_fcidump_sha256": "e7496ffef9b7d890cd1b496ff339125f8c0a9ef4743621ca1b63189cc1f0caf1",
+      "output_sha256": "e89b5cf9b20e02759d76d8909891ec38d7ce5eac6b1f9922b848a65aeb3adf2b"
+    },
+    {
+      "geometry_angstrom": 1.1,
+      "basis_variant": "canonical_frontier",
+      "size": "24q",
+      "source": "/home/monitsharma/n2-campaign/three_geometry_inputs/R1.1/canonical_frontier/n2_24q.npz",
+      "output": "/home/monitsharma/n2-campaign/three_geometry_systems/R1.1/canonical_frontier/n2_24q.npz",
+      "report": "/home/monitsharma/n2-campaign/three_geometry_systems/R1.1/canonical_frontier/n2_24q.json",
+      "checks": {
+        "source_hash_matches": true,
+        "output_hash_matches": true,
+        "geometry_matches": true,
+        "basis_matches": true,
+        "geometry_specific_basis": true,
+        "fci_present": true
+      },
+      "e_hf": -108.95379624089077,
+      "e_ccsd": -109.05743782473297,
+      "e_fci": -109.05960920314828,
+      "ccsd_converged": true,
+      "ccsd_energy_certified": true,
+      "ccsd_status": "converged_reference",
+      "source_fcidump_sha256": "e7496ffef9b7d890cd1b496ff339125f8c0a9ef4743621ca1b63189cc1f0caf1",
+      "output_sha256": "915235514ea7570681f2dc52b57404a344e5e7d523b68803b921b7b72ee140f6"
+    },
+    {
+      "geometry_angstrom": 1.5,
+      "basis_variant": "canonical_frontier",
+      "size": "16q",
+      "source": "/home/monitsharma/n2-campaign/three_geometry_inputs/R1.5/canonical_frontier/n2_16q.npz",
+      "output": "/home/monitsharma/n2-campaign/three_geometry_systems/R1.5/canonical_frontier/n2_16q.npz",
+      "report": "/home/monitsharma/n2-campaign/three_geometry_systems/R1.5/canonical_frontier/n2_16q.json",
+      "checks": {
+        "source_hash_matches": true,
+        "output_hash_matches": true,
+        "geometry_matches": true,
+        "basis_matches": true,
+        "geometry_specific_basis": true,
+        "fci_present": true
+      },
+      "e_hf": -108.67751384146655,
+      "e_ccsd": -108.88599753833037,
+      "e_fci": -108.89648974942946,
+      "ccsd_converged": true,
+      "ccsd_energy_certified": true,
+      "ccsd_status": "converged_reference",
+      "source_fcidump_sha256": "947a5413ab8b223e680bfbe5fe139411b5a1d83324921cd1939fe188beec3516",
+      "output_sha256": "329627a9ba41e9279cc61a546c49ced866c6258e00cbf6143295fb6982a16b32"
+    },
+    {
+      "geometry_angstrom": 1.5,
+      "basis_variant": "canonical_frontier",
+      "size": "24q",
+      "source": "/home/monitsharma/n2-campaign/three_geometry_inputs/R1.5/canonical_frontier/n2_24q.npz",
+      "output": "/home/monitsharma/n2-campaign/three_geometry_systems/R1.5/canonical_frontier/n2_24q.npz",
+      "report": "/home/monitsharma/n2-campaign/three_geometry_systems/R1.5/canonical_frontier/n2_24q.json",
+      "checks": {
+        "source_hash_matches": true,
+        "output_hash_matches": true,
+        "geometry_matches": true,
+        "basis_matches": true,
+        "geometry_specific_basis": true,
+        "fci_present": true
+      },
+      "e_hf": -108.67751384146555,
+      "e_ccsd": -108.91871905411855,
+      "e_fci": -108.93298771395789,
+      "ccsd_converged": true,
+      "ccsd_energy_certified": true,
+      "ccsd_status": "converged_reference",
+      "source_fcidump_sha256": "947a5413ab8b223e680bfbe5fe139411b5a1d83324921cd1939fe188beec3516",
+      "output_sha256": "2b48ebd9335a3da20b4e31b9e145e8a8351e27aacec2906682a776ae83b7226e"
+    },
+    {
+      "geometry_angstrom": 3.0,
+      "basis_variant": "canonical_frontier",
+      "size": "16q",
+      "source": "/home/monitsharma/n2-campaign/three_geometry_inputs/R3.0/canonical_frontier/n2_16q.npz",
+      "output": "/home/monitsharma/n2-campaign/three_geometry_systems/R3.0/canonical_frontier/n2_16q.npz",
+      "report": "/home/monitsharma/n2-campaign/three_geometry_systems/R3.0/canonical_frontier/n2_16q.json",
+      "checks": {
+        "source_hash_matches": true,
+        "output_hash_matches": true,
+        "geometry_matches": true,
+        "basis_matches": true,
+        "geometry_specific_basis": true,
+        "fci_present": true
+      },
+      "e_hf": -108.2223730430487,
+      "e_ccsd": -108.55319397500698,
+      "e_fci": -108.74939286762898,
+      "ccsd_converged": true,
+      "ccsd_energy_certified": true,
+      "ccsd_status": "converged_reference",
+      "source_fcidump_sha256": "5c80d819ebedf73bfdc3c2a9c9507378aad82a15dd9b27096812194fee47e4fb",
+      "output_sha256": "cad5943c576e766b0d417f3ad63162ff43bd5d1dbfeb61552e88eb7c60273d18"
+    },
+    {
+      "geometry_angstrom": 3.0,
+      "basis_variant": "canonical_frontier",
+      "size": "24q",
+      "source": "/home/monitsharma/n2-campaign/three_geometry_inputs/R3.0/canonical_frontier/n2_24q.npz",
+      "output": "/home/monitsharma/n2-campaign/three_geometry_systems/R3.0/canonical_frontier/n2_24q.npz",
+      "report": "/home/monitsharma/n2-campaign/three_geometry_systems/R3.0/canonical_frontier/n2_24q.json",
+      "checks": {
+        "source_hash_matches": true,
+        "output_hash_matches": true,
+        "geometry_matches": true,
+        "basis_matches": true,
+        "geometry_specific_basis": true,
+        "fci_present": true
+      },
+      "e_hf": -107.99407877460641,
+      "e_ccsd": -108.62966818424636,
+      "e_fci": -108.76866474379732,
+      "ccsd_converged": false,
+      "ccsd_energy_certified": false,
+      "ccsd_status": "unconverged_diagnostic_only",
+      "source_fcidump_sha256": "5c80d819ebedf73bfdc3c2a9c9507378aad82a15dd9b27096812194fee47e4fb",
+      "output_sha256": "79600e743e66860e571aff1cc84a4d9d164317f3362bd60b67a9147e0727f171"
+    },
+    {
+      "geometry_angstrom": 3.0,
+      "basis_variant": "dmrg_natural_frontier",
+      "size": "16q",
+      "source": "/home/monitsharma/n2-campaign/three_geometry_inputs/R3.0/dmrg_natural_frontier/n2_16q.npz",
+      "output": "/home/monitsharma/n2-campaign/three_geometry_systems/R3.0/dmrg_natural_frontier/n2_16q.npz",
+      "report": "/home/monitsharma/n2-campaign/three_geometry_systems/R3.0/dmrg_natural_frontier/n2_16q.json",
+      "checks": {
+        "source_hash_matches": true,
+        "output_hash_matches": true,
+        "geometry_matches": true,
+        "basis_matches": true,
+        "geometry_specific_basis": true,
+        "fci_present": true
+      },
+      "e_hf": -108.20687528331243,
+      "e_ccsd": -108.43882935918954,
+      "e_fci": -108.78213769350391,
+      "ccsd_converged": true,
+      "ccsd_energy_certified": true,
+      "ccsd_status": "converged_reference",
+      "source_fcidump_sha256": "5c80d819ebedf73bfdc3c2a9c9507378aad82a15dd9b27096812194fee47e4fb",
+      "output_sha256": "252950ad1309e7166e7ebf04101d5e04cea0685dc914757ba3c7f74dde8bcf6f"
+    },
+    {
+      "geometry_angstrom": 3.0,
+      "basis_variant": "dmrg_natural_frontier",
+      "size": "24q",
+      "source": "/home/monitsharma/n2-campaign/three_geometry_inputs/R3.0/dmrg_natural_frontier/n2_24q.npz",
+      "output": "/home/monitsharma/n2-campaign/three_geometry_systems/R3.0/dmrg_natural_frontier/n2_24q.npz",
+      "report": "/home/monitsharma/n2-campaign/three_geometry_systems/R3.0/dmrg_natural_frontier/n2_24q.json",
+      "checks": {
+        "source_hash_matches": true,
+        "output_hash_matches": true,
+        "geometry_matches": true,
+        "basis_matches": true,
+        "geometry_specific_basis": true,
+        "fci_present": true
+      },
+      "e_hf": -108.2089420157291,
+      "e_ccsd": -108.5839128263066,
+      "e_fci": -108.79950338359362,
+      "ccsd_converged": true,
+      "ccsd_energy_certified": true,
+      "ccsd_status": "converged_reference",
+      "source_fcidump_sha256": "5c80d819ebedf73bfdc3c2a9c9507378aad82a15dd9b27096812194fee47e4fb",
+      "output_sha256": "5bcea933efa3e9467533ea7362a1d441fa7c4c775b31d9c283088ffaf7477fc4"
+    }
+  ],
+  "pilot": {
+    "results": "/home/monitsharma/n2-campaign/three_geometry_pilot_16q_v1/THREE_GEOMETRY_PILOT_RESULTS.json",
+    "results_sha256": "39c79fdf061fbd2d43b03e5ac865f871f2825967a50332582c07b19d3473ebe6",
+    "summary": "/home/monitsharma/n2-campaign/three_geometry_pilot_16q_v1/THREE_GEOMETRY_PILOT_SUMMARY.md",
+    "summary_sha256": "457a1a7eaa26ff807c73c7b508c75175bcc816176c623066ce33b21ef93c4429",
+    "frozen_policy": {
+      "architecture": "exact 16q Helios-winner spanning graph",
+      "n_reps": 2,
+      "recovery_initialization": "hf",
+      "recovery_iterations": 1,
+      "recovery_cap": 0,
+      "recovery_seed": 0
+    },
+    "shot_counts": [
+      500,
+      2000
+    ],
+    "sampling_seeds": [
+      1,
+      2,
+      3
+    ]
+  },
+  "scientific_caveats": [
+    "R=3.0 canonical 24q CCSD did not converge after 500 cycles. Its FCI energy is certified, but the CCSD energy is diagnostic only and its amplitudes may be used only as an explicitly uncertified seed.",
+    "The R=3.0 natural-orbital basis derives from a completed retained DMRG MPS that did not satisfy the strict DMRG convergence gate.",
+    "The local bit-flip proxy plus S-CORE can produce a lower error than the noiseless raw sample because stochastic recovery expands the determinant proposal set. This does not mean physical noise improves the prepared quantum state.",
+    "The DMRG-natural R=3.0 active space differs from the canonical frontier active space and is a basis/active-space diagnostic, not another seed for the same Hamiltonian."
+  ]
+}

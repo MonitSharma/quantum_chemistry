@@ -1,0 +1,7246 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-07-27T07:29:28.047692+00:00",
+  "scientific_scope": "Matched local pilot only; the bit-flip stream is a proxy and is not reported as Helios-1E emulator data.",
+  "frozen_policy": {
+    "architecture": "exact 16q Helios-winner spanning graph",
+    "n_reps": 2,
+    "recovery_initialization": "hf",
+    "recovery_iterations": 1,
+    "recovery_cap": 0,
+    "recovery_seed": 0
+  },
+  "shot_counts": [
+    500,
+    2000
+  ],
+  "sampling_seeds": [
+    1,
+    2,
+    3
+  ],
+  "systems": [
+    {
+      "geometry_angstrom": 1.1,
+      "basis_variant": "canonical_frontier",
+      "system_path": "/home/monitsharma/n2-campaign/three_geometry_systems/R1.1/canonical_frontier/n2_16q.npz",
+      "system_sha256": "e89b5cf9b20e02759d76d8909891ec38d7ce5eac6b1f9922b848a65aeb3adf2b",
+      "reference_report_path": "/home/monitsharma/n2-campaign/three_geometry_systems/R1.1/canonical_frontier/n2_16q.json",
+      "reference_report_sha256": "b499771044937d6dd67c45a613212da4b876de031b0348ac33fc9c76c8836bbe",
+      "reference": {
+        "schema_version": 1,
+        "created_utc": "2026-07-27T07:24:27.513892+00:00",
+        "source": "/home/monitsharma/n2-campaign/three_geometry_inputs/R1.1/canonical_frontier/n2_16q.npz",
+        "source_sha256": "c0df43abfb9abff73fe03ea67674d51a5e62eb80b6820e54adbd812c79e672e5",
+        "source_report": "/home/monitsharma/n2-campaign/three_geometry_inputs/R1.1/canonical_frontier/n2_16q.json",
+        "source_report_sha256": "cbdbdb3926f9b99ddb4f96a2d18ea7b499e2fb5df23a28477d7f0be4a93bff49",
+        "source_provenance": {
+          "active_indices_in_basis": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "artifact_path": "/home/monitsharma/n2-campaign/three_geometry_inputs/R1.1/canonical_frontier/n2_16q.npz",
+          "artifact_sha256": "c0df43abfb9abff73fe03ea67674d51a5e62eb80b6820e54adbd812c79e672e5",
+          "basis": "original tracker FCIDUMP orbitals",
+          "basis_is_geometry_specific": true,
+          "basis_selection": "contiguous frontier window after occupation-ordered frozen core",
+          "basis_variant": "canonical_frontier",
+          "bond_length_angstrom": 1.1,
+          "contains_ccsd_seed": false,
+          "contains_fci_reference": false,
+          "core_indices_in_basis": [
+            0,
+            1,
+            2
+          ],
+          "ecore_effective": -89.95600159128709,
+          "nelec": [
+            4,
+            4
+          ],
+          "norb": 8,
+          "qubits": 16,
+          "source_fcidump": "/mnt/c/Users/monitsharma/Downloads/SMU-Quantum-Repos/qat-peaked-p11-p12/quantum-advantage-tracker.github.io-main/data/variational-problems/hamiltonians/n2_ccpvdz/n2_1-10_14e_28o.fcidump",
+          "source_fcidump_sha256": "e7496ffef9b7d890cd1b496ff339125f8c0a9ef4743621ca1b63189cc1f0caf1"
+        },
+        "output": "/home/monitsharma/n2-campaign/three_geometry_systems/R1.1/canonical_frontier/n2_16q.npz",
+        "output_sha256": "e89b5cf9b20e02759d76d8909891ec38d7ce5eac6b1f9922b848a65aeb3adf2b",
+        "norb": 8,
+        "nelec": [
+          4,
+          4
+        ],
+        "basis": "active-RHF rotation of the source basis-labelled Hamiltonian",
+        "e_hf": -108.95379624089036,
+        "e_ccsd": -109.03215449832607,
+        "e_fci": -109.03345006222443,
+        "ccsd_converged": true,
+        "ccsd_energy_certified": true,
+        "ccsd_status": "converged_reference",
+        "ccsd_max_cycle": 200,
+        "ccsd_amplitudes_usable_as_uncertified_seed": true,
+        "contains_fci_reference": true,
+        "contains_ccsd_seed": true,
+        "rhf_converged": true
+      },
+      "circuit": {
+        "architecture": "frozen_16q_spanning_helios_winner_graph",
+        "n_reps": 2,
+        "same_spin_pairs": [
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "opposite_spin_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "two_qubit_gates": 672,
+        "sha256": "c636a601374254c3fb7efaf6e5b2d4e4dee05b94043401ecc5156f3862c1011f"
+      }
+    },
+    {
+      "geometry_angstrom": 1.5,
+      "basis_variant": "canonical_frontier",
+      "system_path": "/home/monitsharma/n2-campaign/three_geometry_systems/R1.5/canonical_frontier/n2_16q.npz",
+      "system_sha256": "329627a9ba41e9279cc61a546c49ced866c6258e00cbf6143295fb6982a16b32",
+      "reference_report_path": "/home/monitsharma/n2-campaign/three_geometry_systems/R1.5/canonical_frontier/n2_16q.json",
+      "reference_report_sha256": "5ffa4161ff565406f7247783eafa8261ff1e4f033c736005c2a83a430427f172",
+      "reference": {
+        "schema_version": 1,
+        "created_utc": "2026-07-27T07:24:27.610103+00:00",
+        "source": "/home/monitsharma/n2-campaign/three_geometry_inputs/R1.5/canonical_frontier/n2_16q.npz",
+        "source_sha256": "5924be6b270b4ec3aa98aff26e76908fe939bf0266f6c9864a3f27e8c2852943",
+        "source_report": "/home/monitsharma/n2-campaign/three_geometry_inputs/R1.5/canonical_frontier/n2_16q.json",
+        "source_report_sha256": "96300d83a0fbb21af2bc8f91c258b0a5dadc6a80b9a3afba4e70b823a47f4fb3",
+        "source_provenance": {
+          "active_indices_in_basis": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "artifact_path": "/home/monitsharma/n2-campaign/three_geometry_inputs/R1.5/canonical_frontier/n2_16q.npz",
+          "artifact_sha256": "5924be6b270b4ec3aa98aff26e76908fe939bf0266f6c9864a3f27e8c2852943",
+          "basis": "original tracker FCIDUMP orbitals",
+          "basis_is_geometry_specific": true,
+          "basis_selection": "contiguous frontier window after occupation-ordered frozen core",
+          "basis_variant": "canonical_frontier",
+          "bond_length_angstrom": 1.5,
+          "contains_ccsd_seed": false,
+          "contains_fci_reference": false,
+          "core_indices_in_basis": [
+            0,
+            1,
+            2
+          ],
+          "ecore_effective": -91.17664276334449,
+          "nelec": [
+            4,
+            4
+          ],
+          "norb": 8,
+          "qubits": 16,
+          "source_fcidump": "/mnt/c/Users/monitsharma/Downloads/SMU-Quantum-Repos/qat-peaked-p11-p12/quantum-advantage-tracker.github.io-main/data/variational-problems/hamiltonians/n2_ccpvdz/n2_1-50_14e_28o.fcidump",
+          "source_fcidump_sha256": "947a5413ab8b223e680bfbe5fe139411b5a1d83324921cd1939fe188beec3516"
+        },
+        "output": "/home/monitsharma/n2-campaign/three_geometry_systems/R1.5/canonical_frontier/n2_16q.npz",
+        "output_sha256": "329627a9ba41e9279cc61a546c49ced866c6258e00cbf6143295fb6982a16b32",
+        "norb": 8,
+        "nelec": [
+          4,
+          4
+        ],
+        "basis": "active-RHF rotation of the source basis-labelled Hamiltonian",
+        "e_hf": -108.67751384146655,
+        "e_ccsd": -108.88599753833037,
+        "e_fci": -108.89648974942946,
+        "ccsd_converged": true,
+        "ccsd_energy_certified": true,
+        "ccsd_status": "converged_reference",
+        "ccsd_max_cycle": 200,
+        "ccsd_amplitudes_usable_as_uncertified_seed": true,
+        "contains_fci_reference": true,
+        "contains_ccsd_seed": true,
+        "rhf_converged": true
+      },
+      "circuit": {
+        "architecture": "frozen_16q_spanning_helios_winner_graph",
+        "n_reps": 2,
+        "same_spin_pairs": [
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "opposite_spin_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "two_qubit_gates": 704,
+        "sha256": "f6af21ce0c08fb02a16bc8f33d7b1062975b9e589faa4503437c10fb76289dbe"
+      }
+    },
+    {
+      "geometry_angstrom": 3.0,
+      "basis_variant": "canonical_frontier",
+      "system_path": "/home/monitsharma/n2-campaign/three_geometry_systems/R3.0/canonical_frontier/n2_16q.npz",
+      "system_sha256": "cad5943c576e766b0d417f3ad63162ff43bd5d1dbfeb61552e88eb7c60273d18",
+      "reference_report_path": "/home/monitsharma/n2-campaign/three_geometry_systems/R3.0/canonical_frontier/n2_16q.json",
+      "reference_report_sha256": "a9157efdce8a57a6c27a006d068391c1daa70d1a9611ae52a7ef04c87d0c8e82",
+      "reference": {
+        "schema_version": 1,
+        "created_utc": "2026-07-27T07:24:28.413343+00:00",
+        "source": "/home/monitsharma/n2-campaign/three_geometry_inputs/R3.0/canonical_frontier/n2_16q.npz",
+        "source_sha256": "c06c2ad8a9ab60f43c29858d4dccf5c2909274c41bfbe79f7fbdfb5a1fbf47f4",
+        "source_report": "/home/monitsharma/n2-campaign/three_geometry_inputs/R3.0/canonical_frontier/n2_16q.json",
+        "source_report_sha256": "f5459fb264bc634dc83fca1f1ed0648c9118d765a6361a38e889d20808b4dd41",
+        "source_provenance": {
+          "active_indices_in_basis": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "artifact_path": "/home/monitsharma/n2-campaign/three_geometry_inputs/R3.0/canonical_frontier/n2_16q.npz",
+          "artifact_sha256": "c06c2ad8a9ab60f43c29858d4dccf5c2909274c41bfbe79f7fbdfb5a1fbf47f4",
+          "basis": "original tracker FCIDUMP orbitals",
+          "basis_is_geometry_specific": true,
+          "basis_selection": "contiguous frontier window after occupation-ordered frozen core",
+          "basis_variant": "canonical_frontier",
+          "bond_length_angstrom": 3.0,
+          "contains_ccsd_seed": false,
+          "contains_fci_reference": false,
+          "core_indices_in_basis": [
+            0,
+            1,
+            2
+          ],
+          "ecore_effective": -93.28415341704309,
+          "nelec": [
+            4,
+            4
+          ],
+          "norb": 8,
+          "qubits": 16,
+          "source_fcidump": "/mnt/c/Users/monitsharma/Downloads/SMU-Quantum-Repos/qat-peaked-p11-p12/quantum-advantage-tracker.github.io-main/data/variational-problems/hamiltonians/n2_ccpvdz/n2_3-00_14e_28o.fcidump",
+          "source_fcidump_sha256": "5c80d819ebedf73bfdc3c2a9c9507378aad82a15dd9b27096812194fee47e4fb"
+        },
+        "output": "/home/monitsharma/n2-campaign/three_geometry_systems/R3.0/canonical_frontier/n2_16q.npz",
+        "output_sha256": "cad5943c576e766b0d417f3ad63162ff43bd5d1dbfeb61552e88eb7c60273d18",
+        "norb": 8,
+        "nelec": [
+          4,
+          4
+        ],
+        "basis": "active-RHF rotation of the source basis-labelled Hamiltonian",
+        "e_hf": -108.2223730430487,
+        "e_ccsd": -108.55319397500698,
+        "e_fci": -108.74939286762898,
+        "ccsd_converged": true,
+        "ccsd_energy_certified": true,
+        "ccsd_status": "converged_reference",
+        "ccsd_max_cycle": 500,
+        "ccsd_amplitudes_usable_as_uncertified_seed": true,
+        "contains_fci_reference": true,
+        "contains_ccsd_seed": true,
+        "rhf_converged": true
+      },
+      "circuit": {
+        "architecture": "frozen_16q_spanning_helios_winner_graph",
+        "n_reps": 2,
+        "same_spin_pairs": [
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "opposite_spin_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "two_qubit_gates": 676,
+        "sha256": "a00e2ca65de763f081fd12d6e14fba06746e5441b6a3c050200d3f298f92223b"
+      }
+    },
+    {
+      "geometry_angstrom": 3.0,
+      "basis_variant": "dmrg_natural_frontier",
+      "system_path": "/home/monitsharma/n2-campaign/three_geometry_systems/R3.0/dmrg_natural_frontier/n2_16q.npz",
+      "system_sha256": "252950ad1309e7166e7ebf04101d5e04cea0685dc914757ba3c7f74dde8bcf6f",
+      "reference_report_path": "/home/monitsharma/n2-campaign/three_geometry_systems/R3.0/dmrg_natural_frontier/n2_16q.json",
+      "reference_report_sha256": "3d091698b7dd06e82b15a5d18600b89d5fa7804eeca84e75b1e5caa83adc5d6a",
+      "reference": {
+        "schema_version": 1,
+        "created_utc": "2026-07-27T07:24:28.933457+00:00",
+        "source": "/home/monitsharma/n2-campaign/three_geometry_inputs/R3.0/dmrg_natural_frontier/n2_16q.npz",
+        "source_sha256": "2e57757fe0e1956bc7a1c07cb251e6cd7606521a5ecc186e6b7223272dbfd912",
+        "source_report": "/home/monitsharma/n2-campaign/three_geometry_inputs/R3.0/dmrg_natural_frontier/n2_16q.json",
+        "source_report_sha256": "b6814247c2a63dc68c483723c6bfaa0d50f63d7aaf4f01b52a4e1e0073178a9b",
+        "source_provenance": {
+          "active_indices_in_basis": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "artifact_path": "/home/monitsharma/n2-campaign/three_geometry_inputs/R3.0/dmrg_natural_frontier/n2_16q.npz",
+          "artifact_sha256": "2e57757fe0e1956bc7a1c07cb251e6cd7606521a5ecc186e6b7223272dbfd912",
+          "basis": "natural orbitals from the R=3.0 retained DMRG MPS",
+          "basis_is_geometry_specific": true,
+          "basis_selection": "frontier window in descending natural-occupation order",
+          "basis_variant": "dmrg_natural_frontier",
+          "bond_length_angstrom": 3.0,
+          "contains_ccsd_seed": false,
+          "contains_fci_reference": false,
+          "core_indices_in_basis": [
+            0,
+            1,
+            2
+          ],
+          "diagnostic_warning": "Natural orbitals derive from a completed top-M MPS that did not pass the strict convergence gate.",
+          "dmrg_converged": false,
+          "dmrg_ordering_indices": [
+            18,
+            23,
+            19,
+            24,
+            20,
+            25,
+            21,
+            26,
+            27,
+            22,
+            5,
+            7,
+            6,
+            8,
+            2,
+            3,
+            9,
+            4,
+            11,
+            13,
+            12,
+            14,
+            10,
+            17,
+            16,
+            15,
+            0,
+            1
+          ],
+          "ecore_effective": -93.22894692581141,
+          "natural_occupations": [
+            1.9999320018325328,
+            1.999931492023207,
+            1.9722131272870393,
+            1.9705769336019738,
+            1.1299596314932672,
+            1.0196619899605937,
+            1.0195092059396702,
+            0.9689108253003397,
+            0.9687607901336088,
+            0.8589414001333832,
+            0.010234198602923428,
+            0.008548600046874338,
+            0.006326303057800206,
+            0.0056862280842965105,
+            0.005683287946665756,
+            0.0051544538012610035,
+            0.0051538274617950325,
+            0.004445742123431932,
+            0.004089508065841919,
+            0.004089150872191306,
+            0.004087506952701298,
+            0.004086708403575607,
+            0.004084162118430911,
+            0.0040840603494408205,
+            0.004076820078565437,
+            0.004056893910036873,
+            0.004056198863064216,
+            0.0036589515554803524
+          ],
+          "natural_occupations_path": "/mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/results/n2_3p0_gaopt_s24_20260724T093411Z/R3p0000/gaopt_seed1234/result_analysis/natural_occupations.json",
+          "natural_occupations_sha256": "ac8a2d79cab5a2c46c9400bbba870ea3f4be5e8d0b11625abc5b2c0e12a87497",
+          "natural_orbitals_path": "/mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/results/n2_3p0_gaopt_s24_20260724T093411Z/R3p0000/gaopt_seed1234/result_analysis/natural_orbital_coefficients.npy",
+          "natural_orbitals_sha256": "186688cb6bc47ce470091bb11d759584f525ce3882c79cb152be1db741d393e4",
+          "nelec": [
+            4,
+            4
+          ],
+          "norb": 8,
+          "qubits": 16,
+          "source_fcidump": "/mnt/c/Users/monitsharma/Downloads/SMU-Quantum-Repos/qat-peaked-p11-p12/quantum-advantage-tracker.github.io-main/data/variational-problems/hamiltonians/n2_ccpvdz/n2_3-00_14e_28o.fcidump",
+          "source_fcidump_sha256": "5c80d819ebedf73bfdc3c2a9c9507378aad82a15dd9b27096812194fee47e4fb",
+          "source_result_config_hash": "de9834ee2df174a7b0c34a9a17ebafccefbc9dcb098591643462cdd1071607f6",
+          "source_result_json": "/mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/results/n2_3p0_gaopt_s24_20260724T093411Z/R3p0000/gaopt_seed1234/result.json"
+        },
+        "output": "/home/monitsharma/n2-campaign/three_geometry_systems/R3.0/dmrg_natural_frontier/n2_16q.npz",
+        "output_sha256": "252950ad1309e7166e7ebf04101d5e04cea0685dc914757ba3c7f74dde8bcf6f",
+        "norb": 8,
+        "nelec": [
+          4,
+          4
+        ],
+        "basis": "active-RHF rotation of the source basis-labelled Hamiltonian",
+        "e_hf": -108.20687528331243,
+        "e_ccsd": -108.43882935918954,
+        "e_fci": -108.78213769350391,
+        "ccsd_converged": true,
+        "ccsd_energy_certified": true,
+        "ccsd_status": "converged_reference",
+        "ccsd_max_cycle": 500,
+        "ccsd_amplitudes_usable_as_uncertified_seed": true,
+        "contains_fci_reference": true,
+        "contains_ccsd_seed": true,
+        "rhf_converged": true
+      },
+      "circuit": {
+        "architecture": "frozen_16q_spanning_helios_winner_graph",
+        "n_reps": 2,
+        "same_spin_pairs": [
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "opposite_spin_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "two_qubit_gates": 704,
+        "sha256": "c38394ab4bc47470fdf742b8e9bd1922aedb2ddc761fe33d4d366d7b2613f7cc"
+      }
+    }
+  ],
+  "rows": [
+    {
+      "geometry_angstrom": 1.1,
+      "basis_variant": "canonical_frontier",
+      "sampling_seed": 1,
+      "noise_model": "ideal_local",
+      "noise_probability": 0.0,
+      "shots": 500,
+      "sample_path": "/home/monitsharma/n2-campaign/three_geometry_pilot_16q_v1/samples/3109ebcdb22a14a6.npz",
+      "diagnostics": {
+        "raw_unique_bitstrings": 14,
+        "raw_effective_support": 1.6752565547641873,
+        "raw_top1_mass_pct": 91.0,
+        "raw_top10_mass_pct": 99.0,
+        "valid_shots": 500,
+        "valid_shots_pct": 100.0,
+        "valid_unique_joint_configurations": 14,
+        "valid_unique_alpha": 6,
+        "valid_unique_beta": 5,
+        "postselection_product_dimension": 30
+      },
+      "postselection": {
+        "energy_Ha": -109.01591260300668,
+        "error_mHa": 17.537459217749074
+      },
+      "score": {
+        "energy_Ha": -109.01591260300668,
+        "error_mHa": 17.537459217749074,
+        "history_Ha": [
+          -109.01591260300668
+        ],
+        "recovered_joint_configurations": 14,
+        "recovered_unique_alpha": 6,
+        "recovered_unique_beta": 5,
+        "recovered_product_dimension": 30,
+        "recovered_effective_support": 1.6752565547641867
+      },
+      "circuit": {
+        "architecture": "frozen_16q_spanning_helios_winner_graph",
+        "n_reps": 2,
+        "same_spin_pairs": [
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "opposite_spin_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "two_qubit_gates": 672,
+        "sha256": "c636a601374254c3fb7efaf6e5b2d4e4dee05b94043401ecc5156f3862c1011f"
+      }
+    },
+    {
+      "geometry_angstrom": 1.1,
+      "basis_variant": "canonical_frontier",
+      "sampling_seed": 1,
+      "noise_model": "ideal_local",
+      "noise_probability": 0.0,
+      "shots": 2000,
+      "sample_path": "/home/monitsharma/n2-campaign/three_geometry_pilot_16q_v1/samples/3109ebcdb22a14a6.npz",
+      "diagnostics": {
+        "raw_unique_bitstrings": 22,
+        "raw_effective_support": 1.6102878289454148,
+        "raw_top1_mass_pct": 91.9,
+        "raw_top10_mass_pct": 99.15,
+        "valid_shots": 2000,
+        "valid_shots_pct": 100.0,
+        "valid_unique_joint_configurations": 22,
+        "valid_unique_alpha": 7,
+        "valid_unique_beta": 6,
+        "postselection_product_dimension": 42
+      },
+      "postselection": {
+        "energy_Ha": -109.01811108080365,
+        "error_mHa": 15.338981420782716
+      },
+      "score": {
+        "energy_Ha": -109.01811108080365,
+        "error_mHa": 15.338981420782716,
+        "history_Ha": [
+          -109.01811108080365
+        ],
+        "recovered_joint_configurations": 22,
+        "recovered_unique_alpha": 7,
+        "recovered_unique_beta": 6,
+        "recovered_product_dimension": 42,
+        "recovered_effective_support": 1.6102878289454443
+      },
+      "circuit": {
+        "architecture": "frozen_16q_spanning_helios_winner_graph",
+        "n_reps": 2,
+        "same_spin_pairs": [
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "opposite_spin_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "two_qubit_gates": 672,
+        "sha256": "c636a601374254c3fb7efaf6e5b2d4e4dee05b94043401ecc5156f3862c1011f"
+      }
+    },
+    {
+      "geometry_angstrom": 1.1,
+      "basis_variant": "canonical_frontier",
+      "sampling_seed": 1,
+      "noise_model": "bitflip_proxy",
+      "noise_probability": 0.03,
+      "shots": 500,
+      "sample_path": "/home/monitsharma/n2-campaign/three_geometry_pilot_16q_v1/samples/3109ebcdb22a14a6.npz",
+      "diagnostics": {
+        "raw_unique_bitstrings": 81,
+        "raw_effective_support": 12.43735451161973,
+        "raw_top1_mass_pct": 52.8,
+        "raw_top10_mass_pct": 72.6,
+        "valid_shots": 307,
+        "valid_shots_pct": 61.4,
+        "valid_unique_joint_configurations": 24,
+        "valid_unique_alpha": 9,
+        "valid_unique_beta": 10,
+        "postselection_product_dimension": 90
+      },
+      "postselection": {
+        "energy_Ha": -109.01618418283864,
+        "error_mHa": 17.265879385789162
+      },
+      "score": {
+        "energy_Ha": -109.01986053652814,
+        "error_mHa": 13.589525696289684,
+        "history_Ha": [
+          -109.01986053652814
+        ],
+        "recovered_joint_configurations": 35,
+        "recovered_unique_alpha": 12,
+        "recovered_unique_beta": 13,
+        "recovered_product_dimension": 156,
+        "recovered_effective_support": 2.204932257566889
+      },
+      "circuit": {
+        "architecture": "frozen_16q_spanning_helios_winner_graph",
+        "n_reps": 2,
+        "same_spin_pairs": [
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "opposite_spin_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "two_qubit_gates": 672,
+        "sha256": "c636a601374254c3fb7efaf6e5b2d4e4dee05b94043401ecc5156f3862c1011f"
+      }
+    },
+    {
+      "geometry_angstrom": 1.1,
+      "basis_variant": "canonical_frontier",
+      "sampling_seed": 1,
+      "noise_model": "bitflip_proxy",
+      "noise_probability": 0.03,
+      "shots": 2000,
+      "sample_path": "/home/monitsharma/n2-campaign/three_geometry_pilot_16q_v1/samples/3109ebcdb22a14a6.npz",
+      "diagnostics": {
+        "raw_unique_bitstrings": 182,
+        "raw_effective_support": 11.561180330338866,
+        "raw_top1_mass_pct": 56.9,
+        "raw_top10_mass_pct": 73.7,
+        "valid_shots": 1279,
+        "valid_shots_pct": 63.95,
+        "valid_unique_joint_configurations": 45,
+        "valid_unique_alpha": 16,
+        "valid_unique_beta": 16,
+        "postselection_product_dimension": 256
+      },
+      "postselection": {
+        "energy_Ha": -109.02414569749513,
+        "error_mHa": 9.30436472930296
+      },
+      "score": {
+        "energy_Ha": -109.02577137279917,
+        "error_mHa": 7.678689425262064,
+        "history_Ha": [
+          -109.02577137279917
+        ],
+        "recovered_joint_configurations": 58,
+        "recovered_unique_alpha": 18,
+        "recovered_unique_beta": 19,
+        "recovered_product_dimension": 342,
+        "recovered_effective_support": 2.0563577004834834
+      },
+      "circuit": {
+        "architecture": "frozen_16q_spanning_helios_winner_graph",
+        "n_reps": 2,
+        "same_spin_pairs": [
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "opposite_spin_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "two_qubit_gates": 672,
+        "sha256": "c636a601374254c3fb7efaf6e5b2d4e4dee05b94043401ecc5156f3862c1011f"
+      }
+    },
+    {
+      "geometry_angstrom": 1.1,
+      "basis_variant": "canonical_frontier",
+      "sampling_seed": 2,
+      "noise_model": "ideal_local",
+      "noise_probability": 0.0,
+      "shots": 500,
+      "sample_path": "/home/monitsharma/n2-campaign/three_geometry_pilot_16q_v1/samples/4662b31215c3b5e8.npz",
+      "diagnostics": {
+        "raw_unique_bitstrings": 14,
+        "raw_effective_support": 1.638814178589168,
+        "raw_top1_mass_pct": 91.2,
+        "raw_top10_mass_pct": 99.2,
+        "valid_shots": 500,
+        "valid_shots_pct": 100.0,
+        "valid_unique_joint_configurations": 14,
+        "valid_unique_alpha": 6,
+        "valid_unique_beta": 6,
+        "postselection_product_dimension": 36
+      },
+      "postselection": {
+        "energy_Ha": -109.01797129801182,
+        "error_mHa": 15.478764212616625
+      },
+      "score": {
+        "energy_Ha": -109.01797129801182,
+        "error_mHa": 15.478764212616625,
+        "history_Ha": [
+          -109.01797129801182
+        ],
+        "recovered_joint_configurations": 14,
+        "recovered_unique_alpha": 6,
+        "recovered_unique_beta": 6,
+        "recovered_product_dimension": 36,
+        "recovered_effective_support": 1.6388141785891672
+      },
+      "circuit": {
+        "architecture": "frozen_16q_spanning_helios_winner_graph",
+        "n_reps": 2,
+        "same_spin_pairs": [
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "opposite_spin_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "two_qubit_gates": 672,
+        "sha256": "c636a601374254c3fb7efaf6e5b2d4e4dee05b94043401ecc5156f3862c1011f"
+      }
+    },
+    {
+      "geometry_angstrom": 1.1,
+      "basis_variant": "canonical_frontier",
+      "sampling_seed": 2,
+      "noise_model": "ideal_local",
+      "noise_probability": 0.0,
+      "shots": 2000,
+      "sample_path": "/home/monitsharma/n2-campaign/three_geometry_pilot_16q_v1/samples/4662b31215c3b5e8.npz",
+      "diagnostics": {
+        "raw_unique_bitstrings": 19,
+        "raw_effective_support": 1.5993916892837086,
+        "raw_top1_mass_pct": 92.0,
+        "raw_top10_mass_pct": 99.3,
+        "valid_shots": 2000,
+        "valid_shots_pct": 100.0,
+        "valid_unique_joint_configurations": 19,
+        "valid_unique_alpha": 6,
+        "valid_unique_beta": 6,
+        "postselection_product_dimension": 36
+      },
+      "postselection": {
+        "energy_Ha": -109.01797129801182,
+        "error_mHa": 15.478764212616625
+      },
+      "score": {
+        "energy_Ha": -109.01797129801182,
+        "error_mHa": 15.478764212616625,
+        "history_Ha": [
+          -109.01797129801182
+        ],
+        "recovered_joint_configurations": 19,
+        "recovered_unique_alpha": 6,
+        "recovered_unique_beta": 6,
+        "recovered_product_dimension": 36,
+        "recovered_effective_support": 1.599391689283737
+      },
+      "circuit": {
+        "architecture": "frozen_16q_spanning_helios_winner_graph",
+        "n_reps": 2,
+        "same_spin_pairs": [
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "opposite_spin_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "two_qubit_gates": 672,
+        "sha256": "c636a601374254c3fb7efaf6e5b2d4e4dee05b94043401ecc5156f3862c1011f"
+      }
+    },
+    {
+      "geometry_angstrom": 1.1,
+      "basis_variant": "canonical_frontier",
+      "sampling_seed": 2,
+      "noise_model": "bitflip_proxy",
+      "noise_probability": 0.03,
+      "shots": 500,
+      "sample_path": "/home/monitsharma/n2-campaign/three_geometry_pilot_16q_v1/samples/4662b31215c3b5e8.npz",
+      "diagnostics": {
+        "raw_unique_bitstrings": 76,
+        "raw_effective_support": 10.319208573521822,
+        "raw_top1_mass_pct": 57.0,
+        "raw_top10_mass_pct": 74.6,
+        "valid_shots": 323,
+        "valid_shots_pct": 64.6,
+        "valid_unique_joint_configurations": 22,
+        "valid_unique_alpha": 9,
+        "valid_unique_beta": 10,
+        "postselection_product_dimension": 90
+      },
+      "postselection": {
+        "energy_Ha": -109.01393416841522,
+        "error_mHa": 19.51589380921348
+      },
+      "score": {
+        "energy_Ha": -109.01996765205567,
+        "error_mHa": 13.482410168762726,
+        "history_Ha": [
+          -109.01996765205567
+        ],
+        "recovered_joint_configurations": 28,
+        "recovered_unique_alpha": 12,
+        "recovered_unique_beta": 12,
+        "recovered_product_dimension": 144,
+        "recovered_effective_support": 2.0035730822928866
+      },
+      "circuit": {
+        "architecture": "frozen_16q_spanning_helios_winner_graph",
+        "n_reps": 2,
+        "same_spin_pairs": [
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "opposite_spin_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "two_qubit_gates": 672,
+        "sha256": "c636a601374254c3fb7efaf6e5b2d4e4dee05b94043401ecc5156f3862c1011f"
+      }
+    },
+    {
+      "geometry_angstrom": 1.1,
+      "basis_variant": "canonical_frontier",
+      "sampling_seed": 2,
+      "noise_model": "bitflip_proxy",
+      "noise_probability": 0.03,
+      "shots": 2000,
+      "sample_path": "/home/monitsharma/n2-campaign/three_geometry_pilot_16q_v1/samples/4662b31215c3b5e8.npz",
+      "diagnostics": {
+        "raw_unique_bitstrings": 172,
+        "raw_effective_support": 11.346222917502262,
+        "raw_top1_mass_pct": 56.7,
+        "raw_top10_mass_pct": 74.4,
+        "valid_shots": 1272,
+        "valid_shots_pct": 63.6,
+        "valid_unique_joint_configurations": 38,
+        "valid_unique_alpha": 15,
+        "valid_unique_beta": 15,
+        "postselection_product_dimension": 225
+      },
+      "postselection": {
+        "energy_Ha": -109.02217727234526,
+        "error_mHa": 11.272789879171796
+      },
+      "score": {
+        "energy_Ha": -109.02912193234098,
+        "error_mHa": 4.328129883447218,
+        "history_Ha": [
+          -109.02912193234098
+        ],
+        "recovered_joint_configurations": 54,
+        "recovered_unique_alpha": 17,
+        "recovered_unique_beta": 18,
+        "recovered_product_dimension": 306,
+        "recovered_effective_support": 1.9774705931435352
+      },
+      "circuit": {
+        "architecture": "frozen_16q_spanning_helios_winner_graph",
+        "n_reps": 2,
+        "same_spin_pairs": [
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "opposite_spin_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "two_qubit_gates": 672,
+        "sha256": "c636a601374254c3fb7efaf6e5b2d4e4dee05b94043401ecc5156f3862c1011f"
+      }
+    },
+    {
+      "geometry_angstrom": 1.1,
+      "basis_variant": "canonical_frontier",
+      "sampling_seed": 3,
+      "noise_model": "ideal_local",
+      "noise_probability": 0.0,
+      "shots": 500,
+      "sample_path": "/home/monitsharma/n2-campaign/three_geometry_pilot_16q_v1/samples/2f5bac9e55fe80c5.npz",
+      "diagnostics": {
+        "raw_unique_bitstrings": 12,
+        "raw_effective_support": 1.709383624095876,
+        "raw_top1_mass_pct": 90.0,
+        "raw_top10_mass_pct": 99.6,
+        "valid_shots": 500,
+        "valid_shots_pct": 100.0,
+        "valid_unique_joint_configurations": 12,
+        "valid_unique_alpha": 6,
+        "valid_unique_beta": 5,
+        "postselection_product_dimension": 30
+      },
+      "postselection": {
+        "energy_Ha": -109.01591260300668,
+        "error_mHa": 17.537459217749074
+      },
+      "score": {
+        "energy_Ha": -109.01591260300668,
+        "error_mHa": 17.537459217749074,
+        "history_Ha": [
+          -109.01591260300668
+        ],
+        "recovered_joint_configurations": 12,
+        "recovered_unique_alpha": 6,
+        "recovered_unique_beta": 5,
+        "recovered_product_dimension": 30,
+        "recovered_effective_support": 1.7093836240958755
+      },
+      "circuit": {
+        "architecture": "frozen_16q_spanning_helios_winner_graph",
+        "n_reps": 2,
+        "same_spin_pairs": [
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "opposite_spin_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "two_qubit_gates": 672,
+        "sha256": "c636a601374254c3fb7efaf6e5b2d4e4dee05b94043401ecc5156f3862c1011f"
+      }
+    },
+    {
+      "geometry_angstrom": 1.1,
+      "basis_variant": "canonical_frontier",
+      "sampling_seed": 3,
+      "noise_model": "ideal_local",
+      "noise_probability": 0.0,
+      "shots": 2000,
+      "sample_path": "/home/monitsharma/n2-campaign/three_geometry_pilot_16q_v1/samples/2f5bac9e55fe80c5.npz",
+      "diagnostics": {
+        "raw_unique_bitstrings": 23,
+        "raw_effective_support": 1.623001150086115,
+        "raw_top1_mass_pct": 91.8,
+        "raw_top10_mass_pct": 99.1,
+        "valid_shots": 2000,
+        "valid_shots_pct": 100.0,
+        "valid_unique_joint_configurations": 23,
+        "valid_unique_alpha": 6,
+        "valid_unique_beta": 6,
+        "postselection_product_dimension": 36
+      },
+      "postselection": {
+        "energy_Ha": -109.01797129801182,
+        "error_mHa": 15.478764212616625
+      },
+      "score": {
+        "energy_Ha": -109.01797129801182,
+        "error_mHa": 15.478764212616625,
+        "history_Ha": [
+          -109.01797129801182
+        ],
+        "recovered_joint_configurations": 23,
+        "recovered_unique_alpha": 6,
+        "recovered_unique_beta": 6,
+        "recovered_product_dimension": 36,
+        "recovered_effective_support": 1.6230011500861454
+      },
+      "circuit": {
+        "architecture": "frozen_16q_spanning_helios_winner_graph",
+        "n_reps": 2,
+        "same_spin_pairs": [
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "opposite_spin_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "two_qubit_gates": 672,
+        "sha256": "c636a601374254c3fb7efaf6e5b2d4e4dee05b94043401ecc5156f3862c1011f"
+      }
+    },
+    {
+      "geometry_angstrom": 1.1,
+      "basis_variant": "canonical_frontier",
+      "sampling_seed": 3,
+      "noise_model": "bitflip_proxy",
+      "noise_probability": 0.03,
+      "shots": 500,
+      "sample_path": "/home/monitsharma/n2-campaign/three_geometry_pilot_16q_v1/samples/2f5bac9e55fe80c5.npz",
+      "diagnostics": {
+        "raw_unique_bitstrings": 77,
+        "raw_effective_support": 11.346252365697715,
+        "raw_top1_mass_pct": 54.0,
+        "raw_top10_mass_pct": 74.8,
+        "valid_shots": 303,
+        "valid_shots_pct": 60.6,
+        "valid_unique_joint_configurations": 17,
+        "valid_unique_alpha": 10,
+        "valid_unique_beta": 6,
+        "postselection_product_dimension": 60
+      },
+      "postselection": {
+        "energy_Ha": -109.0159818228061,
+        "error_mHa": 17.468239418334974
+      },
+      "score": {
+        "energy_Ha": -109.0197904370178,
+        "error_mHa": 13.659625206628334,
+        "history_Ha": [
+          -109.0197904370178
+        ],
+        "recovered_joint_configurations": 28,
+        "recovered_unique_alpha": 13,
+        "recovered_unique_beta": 10,
+        "recovered_product_dimension": 130,
+        "recovered_effective_support": 2.0881589587176483
+      },
+      "circuit": {
+        "architecture": "frozen_16q_spanning_helios_winner_graph",
+        "n_reps": 2,
+        "same_spin_pairs": [
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "opposite_spin_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "two_qubit_gates": 672,
+        "sha256": "c636a601374254c3fb7efaf6e5b2d4e4dee05b94043401ecc5156f3862c1011f"
+      }
+    },
+    {
+      "geometry_angstrom": 1.1,
+      "basis_variant": "canonical_frontier",
+      "sampling_seed": 3,
+      "noise_model": "bitflip_proxy",
+      "noise_probability": 0.03,
+      "shots": 2000,
+      "sample_path": "/home/monitsharma/n2-campaign/three_geometry_pilot_16q_v1/samples/2f5bac9e55fe80c5.npz",
+      "diagnostics": {
+        "raw_unique_bitstrings": 189,
+        "raw_effective_support": 12.07372678148687,
+        "raw_top1_mass_pct": 56.15,
+        "raw_top10_mass_pct": 74.25,
+        "valid_shots": 1260,
+        "valid_shots_pct": 63.0,
+        "valid_unique_joint_configurations": 44,
+        "valid_unique_alpha": 15,
+        "valid_unique_beta": 15,
+        "postselection_product_dimension": 225
+      },
+      "postselection": {
+        "energy_Ha": -109.02502213919733,
+        "error_mHa": 8.427923027099382
+      },
+      "score": {
+        "energy_Ha": -109.02853967332365,
+        "error_mHa": 4.910388900782436,
+        "history_Ha": [
+          -109.02853967332365
+        ],
+        "recovered_joint_configurations": 64,
+        "recovered_unique_alpha": 20,
+        "recovered_unique_beta": 17,
+        "recovered_product_dimension": 340,
+        "recovered_effective_support": 2.033573347376915
+      },
+      "circuit": {
+        "architecture": "frozen_16q_spanning_helios_winner_graph",
+        "n_reps": 2,
+        "same_spin_pairs": [
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "opposite_spin_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "two_qubit_gates": 672,
+        "sha256": "c636a601374254c3fb7efaf6e5b2d4e4dee05b94043401ecc5156f3862c1011f"
+      }
+    },
+    {
+      "geometry_angstrom": 1.5,
+      "basis_variant": "canonical_frontier",
+      "sampling_seed": 1,
+      "noise_model": "ideal_local",
+      "noise_probability": 0.0,
+      "shots": 500,
+      "sample_path": "/home/monitsharma/n2-campaign/three_geometry_pilot_16q_v1/samples/5de4a83e4abfeb78.npz",
+      "diagnostics": {
+        "raw_unique_bitstrings": 164,
+        "raw_effective_support": 90.42934468239655,
+        "raw_top1_mass_pct": 10.8,
+        "raw_top10_mass_pct": 33.8,
+        "valid_shots": 500,
+        "valid_shots_pct": 100.0,
+        "valid_unique_joint_configurations": 164,
+        "valid_unique_alpha": 35,
+        "valid_unique_beta": 35,
+        "postselection_product_dimension": 1225
+      },
+      "postselection": {
+        "energy_Ha": -108.88961026186007,
+        "error_mHa": 6.879487569392495
+      },
+      "score": {
+        "energy_Ha": -108.88961026186007,
+        "error_mHa": 6.879487569392495,
+        "history_Ha": [
+          -108.88961026186007
+        ],
+        "recovered_joint_configurations": 164,
+        "recovered_unique_alpha": 35,
+        "recovered_unique_beta": 35,
+        "recovered_product_dimension": 1225,
+        "recovered_effective_support": 90.42934468239655
+      },
+      "circuit": {
+        "architecture": "frozen_16q_spanning_helios_winner_graph",
+        "n_reps": 2,
+        "same_spin_pairs": [
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "opposite_spin_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "two_qubit_gates": 704,
+        "sha256": "f6af21ce0c08fb02a16bc8f33d7b1062975b9e589faa4503437c10fb76289dbe"
+      }
+    },
+    {
+      "geometry_angstrom": 1.5,
+      "basis_variant": "canonical_frontier",
+      "sampling_seed": 1,
+      "noise_model": "ideal_local",
+      "noise_probability": 0.0,
+      "shots": 2000,
+      "sample_path": "/home/monitsharma/n2-campaign/three_geometry_pilot_16q_v1/samples/5de4a83e4abfeb78.npz",
+      "diagnostics": {
+        "raw_unique_bitstrings": 313,
+        "raw_effective_support": 116.0922137226495,
+        "raw_top1_mass_pct": 7.7,
+        "raw_top10_mass_pct": 32.9,
+        "valid_shots": 2000,
+        "valid_shots_pct": 100.0,
+        "valid_unique_joint_configurations": 313,
+        "valid_unique_alpha": 43,
+        "valid_unique_beta": 40,
+        "postselection_product_dimension": 1720
+      },
+      "postselection": {
+        "energy_Ha": -108.89150698270325,
+        "error_mHa": 4.982766726215004
+      },
+      "score": {
+        "energy_Ha": -108.89150698270325,
+        "error_mHa": 4.982766726215004,
+        "history_Ha": [
+          -108.89150698270325
+        ],
+        "recovered_joint_configurations": 313,
+        "recovered_unique_alpha": 43,
+        "recovered_unique_beta": 40,
+        "recovered_product_dimension": 1720,
+        "recovered_effective_support": 116.0922137226495
+      },
+      "circuit": {
+        "architecture": "frozen_16q_spanning_helios_winner_graph",
+        "n_reps": 2,
+        "same_spin_pairs": [
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "opposite_spin_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "two_qubit_gates": 704,
+        "sha256": "f6af21ce0c08fb02a16bc8f33d7b1062975b9e589faa4503437c10fb76289dbe"
+      }
+    },
+    {
+      "geometry_angstrom": 1.5,
+      "basis_variant": "canonical_frontier",
+      "sampling_seed": 1,
+      "noise_model": "bitflip_proxy",
+      "noise_probability": 0.03,
+      "shots": 500,
+      "sample_path": "/home/monitsharma/n2-campaign/three_geometry_pilot_16q_v1/samples/5de4a83e4abfeb78.npz",
+      "diagnostics": {
+        "raw_unique_bitstrings": 304,
+        "raw_effective_support": 214.0544686432789,
+        "raw_top1_mass_pct": 6.8,
+        "raw_top10_mass_pct": 19.2,
+        "valid_shots": 305,
+        "valid_shots_pct": 61.0,
+        "valid_unique_joint_configurations": 133,
+        "valid_unique_alpha": 31,
+        "valid_unique_beta": 33,
+        "postselection_product_dimension": 1023
+      },
+      "postselection": {
+        "energy_Ha": -108.8876017859624,
+        "error_mHa": 8.887963467060445
+      },
+      "score": {
+        "energy_Ha": -108.89156958312333,
+        "error_mHa": 4.920166306135343,
+        "history_Ha": [
+          -108.89156958312333
+        ],
+        "recovered_joint_configurations": 207,
+        "recovered_unique_alpha": 39,
+        "recovered_unique_beta": 45,
+        "recovered_product_dimension": 1755,
+        "recovered_effective_support": 112.47516343344158
+      },
+      "circuit": {
+        "architecture": "frozen_16q_spanning_helios_winner_graph",
+        "n_reps": 2,
+        "same_spin_pairs": [
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "opposite_spin_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "two_qubit_gates": 704,
+        "sha256": "f6af21ce0c08fb02a16bc8f33d7b1062975b9e589faa4503437c10fb76289dbe"
+      }
+    },
+    {
+      "geometry_angstrom": 1.5,
+      "basis_variant": "canonical_frontier",
+      "sampling_seed": 1,
+      "noise_model": "bitflip_proxy",
+      "noise_probability": 0.03,
+      "shots": 2000,
+      "sample_path": "/home/monitsharma/n2-campaign/three_geometry_pilot_16q_v1/samples/5de4a83e4abfeb78.npz",
+      "diagnostics": {
+        "raw_unique_bitstrings": 798,
+        "raw_effective_support": 369.51026010520036,
+        "raw_top1_mass_pct": 4.85,
+        "raw_top10_mass_pct": 20.45,
+        "valid_shots": 1279,
+        "valid_shots_pct": 63.95,
+        "valid_unique_joint_configurations": 281,
+        "valid_unique_alpha": 47,
+        "valid_unique_beta": 45,
+        "postselection_product_dimension": 2115
+      },
+      "postselection": {
+        "energy_Ha": -108.89408839718642,
+        "error_mHa": 2.401352243040833
+      },
+      "score": {
+        "energy_Ha": -108.89598432103267,
+        "error_mHa": 0.5054283967922402,
+        "history_Ha": [
+          -108.89598432103267
+        ],
+        "recovered_joint_configurations": 447,
+        "recovered_unique_alpha": 55,
+        "recovered_unique_beta": 55,
+        "recovered_product_dimension": 3025,
+        "recovered_effective_support": 160.3277475538259
+      },
+      "circuit": {
+        "architecture": "frozen_16q_spanning_helios_winner_graph",
+        "n_reps": 2,
+        "same_spin_pairs": [
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "opposite_spin_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "two_qubit_gates": 704,
+        "sha256": "f6af21ce0c08fb02a16bc8f33d7b1062975b9e589faa4503437c10fb76289dbe"
+      }
+    },
+    {
+      "geometry_angstrom": 1.5,
+      "basis_variant": "canonical_frontier",
+      "sampling_seed": 2,
+      "noise_model": "ideal_local",
+      "noise_probability": 0.0,
+      "shots": 500,
+      "sample_path": "/home/monitsharma/n2-campaign/three_geometry_pilot_16q_v1/samples/731fb85ee4f6f38d.npz",
+      "diagnostics": {
+        "raw_unique_bitstrings": 156,
+        "raw_effective_support": 87.58849359606282,
+        "raw_top1_mass_pct": 8.0,
+        "raw_top10_mass_pct": 36.0,
+        "valid_shots": 500,
+        "valid_shots_pct": 100.0,
+        "valid_unique_joint_configurations": 156,
+        "valid_unique_alpha": 33,
+        "valid_unique_beta": 28,
+        "postselection_product_dimension": 924
+      },
+      "postselection": {
+        "energy_Ha": -108.88799188248902,
+        "error_mHa": 8.497866940444965
+      },
+      "score": {
+        "energy_Ha": -108.88799188248902,
+        "error_mHa": 8.497866940444965,
+        "history_Ha": [
+          -108.88799188248902
+        ],
+        "recovered_joint_configurations": 156,
+        "recovered_unique_alpha": 33,
+        "recovered_unique_beta": 28,
+        "recovered_product_dimension": 924,
+        "recovered_effective_support": 87.58849359606282
+      },
+      "circuit": {
+        "architecture": "frozen_16q_spanning_helios_winner_graph",
+        "n_reps": 2,
+        "same_spin_pairs": [
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "opposite_spin_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "two_qubit_gates": 704,
+        "sha256": "f6af21ce0c08fb02a16bc8f33d7b1062975b9e589faa4503437c10fb76289dbe"
+      }
+    },
+    {
+      "geometry_angstrom": 1.5,
+      "basis_variant": "canonical_frontier",
+      "sampling_seed": 2,
+      "noise_model": "ideal_local",
+      "noise_probability": 0.0,
+      "shots": 2000,
+      "sample_path": "/home/monitsharma/n2-campaign/three_geometry_pilot_16q_v1/samples/731fb85ee4f6f38d.npz",
+      "diagnostics": {
+        "raw_unique_bitstrings": 344,
+        "raw_effective_support": 124.26705703489667,
+        "raw_top1_mass_pct": 7.85,
+        "raw_top10_mass_pct": 34.0,
+        "valid_shots": 2000,
+        "valid_shots_pct": 100.0,
+        "valid_unique_joint_configurations": 344,
+        "valid_unique_alpha": 42,
+        "valid_unique_beta": 48,
+        "postselection_product_dimension": 2016
+      },
+      "postselection": {
+        "energy_Ha": -108.89176953001314,
+        "error_mHa": 4.720219416327609
+      },
+      "score": {
+        "energy_Ha": -108.89176953001314,
+        "error_mHa": 4.720219416327609,
+        "history_Ha": [
+          -108.89176953001314
+        ],
+        "recovered_joint_configurations": 344,
+        "recovered_unique_alpha": 42,
+        "recovered_unique_beta": 48,
+        "recovered_product_dimension": 2016,
+        "recovered_effective_support": 124.26705703489678
+      },
+      "circuit": {
+        "architecture": "frozen_16q_spanning_helios_winner_graph",
+        "n_reps": 2,
+        "same_spin_pairs": [
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "opposite_spin_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "two_qubit_gates": 704,
+        "sha256": "f6af21ce0c08fb02a16bc8f33d7b1062975b9e589faa4503437c10fb76289dbe"
+      }
+    },
+    {
+      "geometry_angstrom": 1.5,
+      "basis_variant": "canonical_frontier",
+      "sampling_seed": 2,
+      "noise_model": "bitflip_proxy",
+      "noise_probability": 0.03,
+      "shots": 500,
+      "sample_path": "/home/monitsharma/n2-campaign/three_geometry_pilot_16q_v1/samples/731fb85ee4f6f38d.npz",
+      "diagnostics": {
+        "raw_unique_bitstrings": 289,
+        "raw_effective_support": 191.59146776178267,
+        "raw_top1_mass_pct": 5.4,
+        "raw_top10_mass_pct": 23.8,
+        "valid_shots": 324,
+        "valid_shots_pct": 64.8,
+        "valid_unique_joint_configurations": 130,
+        "valid_unique_alpha": 36,
+        "valid_unique_beta": 28,
+        "postselection_product_dimension": 1008
+      },
+      "postselection": {
+        "energy_Ha": -108.8860383106177,
+        "error_mHa": 10.451438811756475
+      },
+      "score": {
+        "energy_Ha": -108.89195453201725,
+        "error_mHa": 4.535217412211523,
+        "history_Ha": [
+          -108.89195453201725
+        ],
+        "recovered_joint_configurations": 195,
+        "recovered_unique_alpha": 46,
+        "recovered_unique_beta": 36,
+        "recovered_product_dimension": 1656,
+        "recovered_effective_support": 104.52736187802067
+      },
+      "circuit": {
+        "architecture": "frozen_16q_spanning_helios_winner_graph",
+        "n_reps": 2,
+        "same_spin_pairs": [
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "opposite_spin_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "two_qubit_gates": 704,
+        "sha256": "f6af21ce0c08fb02a16bc8f33d7b1062975b9e589faa4503437c10fb76289dbe"
+      }
+    },
+    {
+      "geometry_angstrom": 1.5,
+      "basis_variant": "canonical_frontier",
+      "sampling_seed": 2,
+      "noise_model": "bitflip_proxy",
+      "noise_probability": 0.03,
+      "shots": 2000,
+      "sample_path": "/home/monitsharma/n2-campaign/three_geometry_pilot_16q_v1/samples/731fb85ee4f6f38d.npz",
+      "diagnostics": {
+        "raw_unique_bitstrings": 831,
+        "raw_effective_support": 385.52588584128046,
+        "raw_top1_mass_pct": 4.8,
+        "raw_top10_mass_pct": 21.0,
+        "valid_shots": 1269,
+        "valid_shots_pct": 63.45,
+        "valid_unique_joint_configurations": 298,
+        "valid_unique_alpha": 48,
+        "valid_unique_beta": 45,
+        "postselection_product_dimension": 2160
+      },
+      "postselection": {
+        "energy_Ha": -108.89279313598308,
+        "error_mHa": 3.696613446379615
+      },
+      "score": {
+        "energy_Ha": -108.89619169850282,
+        "error_mHa": 0.29805092664503263,
+        "history_Ha": [
+          -108.89619169850282
+        ],
+        "recovered_joint_configurations": 466,
+        "recovered_unique_alpha": 51,
+        "recovered_unique_beta": 51,
+        "recovered_product_dimension": 2601,
+        "recovered_effective_support": 162.6633755073874
+      },
+      "circuit": {
+        "architecture": "frozen_16q_spanning_helios_winner_graph",
+        "n_reps": 2,
+        "same_spin_pairs": [
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "opposite_spin_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "two_qubit_gates": 704,
+        "sha256": "f6af21ce0c08fb02a16bc8f33d7b1062975b9e589faa4503437c10fb76289dbe"
+      }
+    },
+    {
+      "geometry_angstrom": 1.5,
+      "basis_variant": "canonical_frontier",
+      "sampling_seed": 3,
+      "noise_model": "ideal_local",
+      "noise_probability": 0.0,
+      "shots": 500,
+      "sample_path": "/home/monitsharma/n2-campaign/three_geometry_pilot_16q_v1/samples/19253ee2eda73ad8.npz",
+      "diagnostics": {
+        "raw_unique_bitstrings": 166,
+        "raw_effective_support": 96.73241954318792,
+        "raw_top1_mass_pct": 6.8,
+        "raw_top10_mass_pct": 32.2,
+        "valid_shots": 500,
+        "valid_shots_pct": 100.0,
+        "valid_unique_joint_configurations": 166,
+        "valid_unique_alpha": 32,
+        "valid_unique_beta": 30,
+        "postselection_product_dimension": 960
+      },
+      "postselection": {
+        "energy_Ha": -108.88862606944852,
+        "error_mHa": 7.863679980943061
+      },
+      "score": {
+        "energy_Ha": -108.88862606944852,
+        "error_mHa": 7.863679980943061,
+        "history_Ha": [
+          -108.88862606944852
+        ],
+        "recovered_joint_configurations": 166,
+        "recovered_unique_alpha": 32,
+        "recovered_unique_beta": 30,
+        "recovered_product_dimension": 960,
+        "recovered_effective_support": 96.73241954318792
+      },
+      "circuit": {
+        "architecture": "frozen_16q_spanning_helios_winner_graph",
+        "n_reps": 2,
+        "same_spin_pairs": [
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "opposite_spin_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "two_qubit_gates": 704,
+        "sha256": "f6af21ce0c08fb02a16bc8f33d7b1062975b9e589faa4503437c10fb76289dbe"
+      }
+    },
+    {
+      "geometry_angstrom": 1.5,
+      "basis_variant": "canonical_frontier",
+      "sampling_seed": 3,
+      "noise_model": "ideal_local",
+      "noise_probability": 0.0,
+      "shots": 2000,
+      "sample_path": "/home/monitsharma/n2-campaign/three_geometry_pilot_16q_v1/samples/19253ee2eda73ad8.npz",
+      "diagnostics": {
+        "raw_unique_bitstrings": 328,
+        "raw_effective_support": 119.19453865873588,
+        "raw_top1_mass_pct": 7.35,
+        "raw_top10_mass_pct": 34.35,
+        "valid_shots": 2000,
+        "valid_shots_pct": 100.0,
+        "valid_unique_joint_configurations": 328,
+        "valid_unique_alpha": 42,
+        "valid_unique_beta": 43,
+        "postselection_product_dimension": 1806
+      },
+      "postselection": {
+        "energy_Ha": -108.89329792167152,
+        "error_mHa": 3.1918277579450205
+      },
+      "score": {
+        "energy_Ha": -108.89329792167152,
+        "error_mHa": 3.1918277579450205,
+        "history_Ha": [
+          -108.89329792167152
+        ],
+        "recovered_joint_configurations": 328,
+        "recovered_unique_alpha": 42,
+        "recovered_unique_beta": 43,
+        "recovered_product_dimension": 1806,
+        "recovered_effective_support": 119.194538658736
+      },
+      "circuit": {
+        "architecture": "frozen_16q_spanning_helios_winner_graph",
+        "n_reps": 2,
+        "same_spin_pairs": [
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "opposite_spin_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "two_qubit_gates": 704,
+        "sha256": "f6af21ce0c08fb02a16bc8f33d7b1062975b9e589faa4503437c10fb76289dbe"
+      }
+    },
+    {
+      "geometry_angstrom": 1.5,
+      "basis_variant": "canonical_frontier",
+      "sampling_seed": 3,
+      "noise_model": "bitflip_proxy",
+      "noise_probability": 0.03,
+      "shots": 500,
+      "sample_path": "/home/monitsharma/n2-campaign/three_geometry_pilot_16q_v1/samples/19253ee2eda73ad8.npz",
+      "diagnostics": {
+        "raw_unique_bitstrings": 320,
+        "raw_effective_support": 233.97682454136077,
+        "raw_top1_mass_pct": 3.6,
+        "raw_top10_mass_pct": 18.8,
+        "valid_shots": 298,
+        "valid_shots_pct": 59.6,
+        "valid_unique_joint_configurations": 132,
+        "valid_unique_alpha": 30,
+        "valid_unique_beta": 27,
+        "postselection_product_dimension": 810
+      },
+      "postselection": {
+        "energy_Ha": -108.8884925246302,
+        "error_mHa": 7.997224799268565
+      },
+      "score": {
+        "energy_Ha": -108.89407297970654,
+        "error_mHa": 2.41676972292737,
+        "history_Ha": [
+          -108.89407297970654
+        ],
+        "recovered_joint_configurations": 206,
+        "recovered_unique_alpha": 44,
+        "recovered_unique_beta": 38,
+        "recovered_product_dimension": 1672,
+        "recovered_effective_support": 119.8124201316061
+      },
+      "circuit": {
+        "architecture": "frozen_16q_spanning_helios_winner_graph",
+        "n_reps": 2,
+        "same_spin_pairs": [
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "opposite_spin_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "two_qubit_gates": 704,
+        "sha256": "f6af21ce0c08fb02a16bc8f33d7b1062975b9e589faa4503437c10fb76289dbe"
+      }
+    },
+    {
+      "geometry_angstrom": 1.5,
+      "basis_variant": "canonical_frontier",
+      "sampling_seed": 3,
+      "noise_model": "bitflip_proxy",
+      "noise_probability": 0.03,
+      "shots": 2000,
+      "sample_path": "/home/monitsharma/n2-campaign/three_geometry_pilot_16q_v1/samples/19253ee2eda73ad8.npz",
+      "diagnostics": {
+        "raw_unique_bitstrings": 828,
+        "raw_effective_support": 384.56147979899197,
+        "raw_top1_mass_pct": 4.45,
+        "raw_top10_mass_pct": 21.15,
+        "valid_shots": 1255,
+        "valid_shots_pct": 62.75,
+        "valid_unique_joint_configurations": 288,
+        "valid_unique_alpha": 43,
+        "valid_unique_beta": 43,
+        "postselection_product_dimension": 1849
+      },
+      "postselection": {
+        "energy_Ha": -108.89244848857474,
+        "error_mHa": 4.041260854720008
+      },
+      "score": {
+        "energy_Ha": -108.8961226066869,
+        "error_mHa": 0.36714274256155477,
+        "history_Ha": [
+          -108.8961226066869
+        ],
+        "recovered_joint_configurations": 428,
+        "recovered_unique_alpha": 52,
+        "recovered_unique_beta": 50,
+        "recovered_product_dimension": 2600,
+        "recovered_effective_support": 155.06112132196338
+      },
+      "circuit": {
+        "architecture": "frozen_16q_spanning_helios_winner_graph",
+        "n_reps": 2,
+        "same_spin_pairs": [
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "opposite_spin_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "two_qubit_gates": 704,
+        "sha256": "f6af21ce0c08fb02a16bc8f33d7b1062975b9e589faa4503437c10fb76289dbe"
+      }
+    },
+    {
+      "geometry_angstrom": 3.0,
+      "basis_variant": "canonical_frontier",
+      "sampling_seed": 1,
+      "noise_model": "ideal_local",
+      "noise_probability": 0.0,
+      "shots": 500,
+      "sample_path": "/home/monitsharma/n2-campaign/three_geometry_pilot_16q_v1/samples/f9d5e7db7cf93e70.npz",
+      "diagnostics": {
+        "raw_unique_bitstrings": 83,
+        "raw_effective_support": 48.178567606260195,
+        "raw_top1_mass_pct": 8.0,
+        "raw_top10_mass_pct": 41.6,
+        "valid_shots": 500,
+        "valid_shots_pct": 100.0,
+        "valid_unique_joint_configurations": 83,
+        "valid_unique_alpha": 24,
+        "valid_unique_beta": 23,
+        "postselection_product_dimension": 552
+      },
+      "postselection": {
+        "energy_Ha": -108.69559748941803,
+        "error_mHa": 53.79537821094971
+      },
+      "score": {
+        "energy_Ha": -108.69559748941803,
+        "error_mHa": 53.79537821094971,
+        "history_Ha": [
+          -108.69559748941803
+        ],
+        "recovered_joint_configurations": 83,
+        "recovered_unique_alpha": 24,
+        "recovered_unique_beta": 23,
+        "recovered_product_dimension": 552,
+        "recovered_effective_support": 48.17856760626015
+      },
+      "circuit": {
+        "architecture": "frozen_16q_spanning_helios_winner_graph",
+        "n_reps": 2,
+        "same_spin_pairs": [
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "opposite_spin_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "two_qubit_gates": 676,
+        "sha256": "a00e2ca65de763f081fd12d6e14fba06746e5441b6a3c050200d3f298f92223b"
+      }
+    },
+    {
+      "geometry_angstrom": 3.0,
+      "basis_variant": "canonical_frontier",
+      "sampling_seed": 1,
+      "noise_model": "ideal_local",
+      "noise_probability": 0.0,
+      "shots": 2000,
+      "sample_path": "/home/monitsharma/n2-campaign/three_geometry_pilot_16q_v1/samples/f9d5e7db7cf93e70.npz",
+      "diagnostics": {
+        "raw_unique_bitstrings": 181,
+        "raw_effective_support": 57.58776531879202,
+        "raw_top1_mass_pct": 6.95,
+        "raw_top10_mass_pct": 40.35,
+        "valid_shots": 2000,
+        "valid_shots_pct": 100.0,
+        "valid_unique_joint_configurations": 181,
+        "valid_unique_alpha": 40,
+        "valid_unique_beta": 44,
+        "postselection_product_dimension": 1760
+      },
+      "postselection": {
+        "energy_Ha": -108.70640719131741,
+        "error_mHa": 42.985676311573684
+      },
+      "score": {
+        "energy_Ha": -108.70640719131741,
+        "error_mHa": 42.985676311573684,
+        "history_Ha": [
+          -108.70640719131741
+        ],
+        "recovered_joint_configurations": 181,
+        "recovered_unique_alpha": 40,
+        "recovered_unique_beta": 44,
+        "recovered_product_dimension": 1760,
+        "recovered_effective_support": 57.58776531879202
+      },
+      "circuit": {
+        "architecture": "frozen_16q_spanning_helios_winner_graph",
+        "n_reps": 2,
+        "same_spin_pairs": [
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "opposite_spin_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "two_qubit_gates": 676,
+        "sha256": "a00e2ca65de763f081fd12d6e14fba06746e5441b6a3c050200d3f298f92223b"
+      }
+    },
+    {
+      "geometry_angstrom": 3.0,
+      "basis_variant": "canonical_frontier",
+      "sampling_seed": 1,
+      "noise_model": "bitflip_proxy",
+      "noise_probability": 0.03,
+      "shots": 500,
+      "sample_path": "/home/monitsharma/n2-campaign/three_geometry_pilot_16q_v1/samples/f9d5e7db7cf93e70.npz",
+      "diagnostics": {
+        "raw_unique_bitstrings": 251,
+        "raw_effective_support": 155.3258071623447,
+        "raw_top1_mass_pct": 4.0,
+        "raw_top10_mass_pct": 25.2,
+        "valid_shots": 307,
+        "valid_shots_pct": 61.4,
+        "valid_unique_joint_configurations": 83,
+        "valid_unique_alpha": 27,
+        "valid_unique_beta": 25,
+        "postselection_product_dimension": 675
+      },
+      "postselection": {
+        "energy_Ha": -108.70443302594572,
+        "error_mHa": 44.95984168326572
+      },
+      "score": {
+        "energy_Ha": -108.73909918746185,
+        "error_mHa": 10.293680167137609,
+        "history_Ha": [
+          -108.73909918746185
+        ],
+        "recovered_joint_configurations": 185,
+        "recovered_unique_alpha": 45,
+        "recovered_unique_beta": 41,
+        "recovered_product_dimension": 1845,
+        "recovered_effective_support": 104.9758604156957
+      },
+      "circuit": {
+        "architecture": "frozen_16q_spanning_helios_winner_graph",
+        "n_reps": 2,
+        "same_spin_pairs": [
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "opposite_spin_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "two_qubit_gates": 676,
+        "sha256": "a00e2ca65de763f081fd12d6e14fba06746e5441b6a3c050200d3f298f92223b"
+      }
+    },
+    {
+      "geometry_angstrom": 3.0,
+      "basis_variant": "canonical_frontier",
+      "sampling_seed": 1,
+      "noise_model": "bitflip_proxy",
+      "noise_probability": 0.03,
+      "shots": 2000,
+      "sample_path": "/home/monitsharma/n2-campaign/three_geometry_pilot_16q_v1/samples/f9d5e7db7cf93e70.npz",
+      "diagnostics": {
+        "raw_unique_bitstrings": 655,
+        "raw_effective_support": 235.09100043095916,
+        "raw_top1_mass_pct": 4.3,
+        "raw_top10_mass_pct": 25.5,
+        "valid_shots": 1277,
+        "valid_shots_pct": 63.85,
+        "valid_unique_joint_configurations": 170,
+        "valid_unique_alpha": 44,
+        "valid_unique_beta": 40,
+        "postselection_product_dimension": 1760
+      },
+      "postselection": {
+        "energy_Ha": -108.71574912793349,
+        "error_mHa": 33.64373969549206
+      },
+      "score": {
+        "energy_Ha": -108.74902061986259,
+        "error_mHa": 0.3722477663927748,
+        "history_Ha": [
+          -108.74902061986259
+        ],
+        "recovered_joint_configurations": 427,
+        "recovered_unique_alpha": 58,
+        "recovered_unique_beta": 63,
+        "recovered_product_dimension": 3654,
+        "recovered_effective_support": 138.04814646386072
+      },
+      "circuit": {
+        "architecture": "frozen_16q_spanning_helios_winner_graph",
+        "n_reps": 2,
+        "same_spin_pairs": [
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "opposite_spin_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "two_qubit_gates": 676,
+        "sha256": "a00e2ca65de763f081fd12d6e14fba06746e5441b6a3c050200d3f298f92223b"
+      }
+    },
+    {
+      "geometry_angstrom": 3.0,
+      "basis_variant": "canonical_frontier",
+      "sampling_seed": 2,
+      "noise_model": "ideal_local",
+      "noise_probability": 0.0,
+      "shots": 500,
+      "sample_path": "/home/monitsharma/n2-campaign/three_geometry_pilot_16q_v1/samples/cc3277cb1ca6a177.npz",
+      "diagnostics": {
+        "raw_unique_bitstrings": 92,
+        "raw_effective_support": 51.39855176440999,
+        "raw_top1_mass_pct": 6.6,
+        "raw_top10_mass_pct": 41.8,
+        "valid_shots": 500,
+        "valid_shots_pct": 100.0,
+        "valid_unique_joint_configurations": 92,
+        "valid_unique_alpha": 28,
+        "valid_unique_beta": 23,
+        "postselection_product_dimension": 644
+      },
+      "postselection": {
+        "energy_Ha": -108.69565095260748,
+        "error_mHa": 53.74191502150438
+      },
+      "score": {
+        "energy_Ha": -108.69565095260748,
+        "error_mHa": 53.74191502150438,
+        "history_Ha": [
+          -108.69565095260748
+        ],
+        "recovered_joint_configurations": 92,
+        "recovered_unique_alpha": 28,
+        "recovered_unique_beta": 23,
+        "recovered_product_dimension": 644,
+        "recovered_effective_support": 51.398551764409945
+      },
+      "circuit": {
+        "architecture": "frozen_16q_spanning_helios_winner_graph",
+        "n_reps": 2,
+        "same_spin_pairs": [
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "opposite_spin_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "two_qubit_gates": 676,
+        "sha256": "a00e2ca65de763f081fd12d6e14fba06746e5441b6a3c050200d3f298f92223b"
+      }
+    },
+    {
+      "geometry_angstrom": 3.0,
+      "basis_variant": "canonical_frontier",
+      "sampling_seed": 2,
+      "noise_model": "ideal_local",
+      "noise_probability": 0.0,
+      "shots": 2000,
+      "sample_path": "/home/monitsharma/n2-campaign/three_geometry_pilot_16q_v1/samples/cc3277cb1ca6a177.npz",
+      "diagnostics": {
+        "raw_unique_bitstrings": 186,
+        "raw_effective_support": 57.257669578586444,
+        "raw_top1_mass_pct": 6.05,
+        "raw_top10_mass_pct": 41.1,
+        "valid_shots": 2000,
+        "valid_shots_pct": 100.0,
+        "valid_unique_joint_configurations": 186,
+        "valid_unique_alpha": 40,
+        "valid_unique_beta": 43,
+        "postselection_product_dimension": 1720
+      },
+      "postselection": {
+        "energy_Ha": -108.70042678697277,
+        "error_mHa": 48.96608065621422
+      },
+      "score": {
+        "energy_Ha": -108.70042678697277,
+        "error_mHa": 48.96608065621422,
+        "history_Ha": [
+          -108.70042678697277
+        ],
+        "recovered_joint_configurations": 186,
+        "recovered_unique_alpha": 40,
+        "recovered_unique_beta": 43,
+        "recovered_product_dimension": 1720,
+        "recovered_effective_support": 57.25766957858639
+      },
+      "circuit": {
+        "architecture": "frozen_16q_spanning_helios_winner_graph",
+        "n_reps": 2,
+        "same_spin_pairs": [
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "opposite_spin_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "two_qubit_gates": 676,
+        "sha256": "a00e2ca65de763f081fd12d6e14fba06746e5441b6a3c050200d3f298f92223b"
+      }
+    },
+    {
+      "geometry_angstrom": 3.0,
+      "basis_variant": "canonical_frontier",
+      "sampling_seed": 2,
+      "noise_model": "bitflip_proxy",
+      "noise_probability": 0.03,
+      "shots": 500,
+      "sample_path": "/home/monitsharma/n2-campaign/three_geometry_pilot_16q_v1/samples/cc3277cb1ca6a177.npz",
+      "diagnostics": {
+        "raw_unique_bitstrings": 235,
+        "raw_effective_support": 144.05693539531006,
+        "raw_top1_mass_pct": 4.2,
+        "raw_top10_mass_pct": 26.6,
+        "valid_shots": 324,
+        "valid_shots_pct": 64.8,
+        "valid_unique_joint_configurations": 87,
+        "valid_unique_alpha": 24,
+        "valid_unique_beta": 22,
+        "postselection_product_dimension": 528
+      },
+      "postselection": {
+        "energy_Ha": -108.69551868864745,
+        "error_mHa": 53.87417898153046
+      },
+      "score": {
+        "energy_Ha": -108.73965224070365,
+        "error_mHa": 9.740626925335505,
+        "history_Ha": [
+          -108.73965224070365
+        ],
+        "recovered_joint_configurations": 179,
+        "recovered_unique_alpha": 41,
+        "recovered_unique_beta": 43,
+        "recovered_product_dimension": 1763,
+        "recovered_effective_support": 102.26294940708814
+      },
+      "circuit": {
+        "architecture": "frozen_16q_spanning_helios_winner_graph",
+        "n_reps": 2,
+        "same_spin_pairs": [
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "opposite_spin_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "two_qubit_gates": 676,
+        "sha256": "a00e2ca65de763f081fd12d6e14fba06746e5441b6a3c050200d3f298f92223b"
+      }
+    },
+    {
+      "geometry_angstrom": 3.0,
+      "basis_variant": "canonical_frontier",
+      "sampling_seed": 2,
+      "noise_model": "bitflip_proxy",
+      "noise_probability": 0.03,
+      "shots": 2000,
+      "sample_path": "/home/monitsharma/n2-campaign/three_geometry_pilot_16q_v1/samples/cc3277cb1ca6a177.npz",
+      "diagnostics": {
+        "raw_unique_bitstrings": 622,
+        "raw_effective_support": 231.80834475949376,
+        "raw_top1_mass_pct": 3.5,
+        "raw_top10_mass_pct": 25.05,
+        "valid_shots": 1270,
+        "valid_shots_pct": 63.5,
+        "valid_unique_joint_configurations": 168,
+        "valid_unique_alpha": 40,
+        "valid_unique_beta": 41,
+        "postselection_product_dimension": 1640
+      },
+      "postselection": {
+        "energy_Ha": -108.71798703516201,
+        "error_mHa": 31.405832466973038
+      },
+      "score": {
+        "energy_Ha": -108.74881234537725,
+        "error_mHa": 0.5805222517381026,
+        "history_Ha": [
+          -108.74881234537725
+        ],
+        "recovered_joint_configurations": 406,
+        "recovered_unique_alpha": 57,
+        "recovered_unique_beta": 59,
+        "recovered_product_dimension": 3363,
+        "recovered_effective_support": 136.12560771182913
+      },
+      "circuit": {
+        "architecture": "frozen_16q_spanning_helios_winner_graph",
+        "n_reps": 2,
+        "same_spin_pairs": [
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "opposite_spin_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "two_qubit_gates": 676,
+        "sha256": "a00e2ca65de763f081fd12d6e14fba06746e5441b6a3c050200d3f298f92223b"
+      }
+    },
+    {
+      "geometry_angstrom": 3.0,
+      "basis_variant": "canonical_frontier",
+      "sampling_seed": 3,
+      "noise_model": "ideal_local",
+      "noise_probability": 0.0,
+      "shots": 500,
+      "sample_path": "/home/monitsharma/n2-campaign/three_geometry_pilot_16q_v1/samples/be78a87d7e39a438.npz",
+      "diagnostics": {
+        "raw_unique_bitstrings": 88,
+        "raw_effective_support": 48.097263139200415,
+        "raw_top1_mass_pct": 6.6,
+        "raw_top10_mass_pct": 44.0,
+        "valid_shots": 500,
+        "valid_shots_pct": 100.0,
+        "valid_unique_joint_configurations": 88,
+        "valid_unique_alpha": 24,
+        "valid_unique_beta": 30,
+        "postselection_product_dimension": 720
+      },
+      "postselection": {
+        "energy_Ha": -108.69865057195082,
+        "error_mHa": 50.74229567816246
+      },
+      "score": {
+        "energy_Ha": -108.69865057195082,
+        "error_mHa": 50.74229567816246,
+        "history_Ha": [
+          -108.69865057195082
+        ],
+        "recovered_joint_configurations": 88,
+        "recovered_unique_alpha": 24,
+        "recovered_unique_beta": 30,
+        "recovered_product_dimension": 720,
+        "recovered_effective_support": 48.09726313920035
+      },
+      "circuit": {
+        "architecture": "frozen_16q_spanning_helios_winner_graph",
+        "n_reps": 2,
+        "same_spin_pairs": [
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "opposite_spin_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "two_qubit_gates": 676,
+        "sha256": "a00e2ca65de763f081fd12d6e14fba06746e5441b6a3c050200d3f298f92223b"
+      }
+    },
+    {
+      "geometry_angstrom": 3.0,
+      "basis_variant": "canonical_frontier",
+      "sampling_seed": 3,
+      "noise_model": "ideal_local",
+      "noise_probability": 0.0,
+      "shots": 2000,
+      "sample_path": "/home/monitsharma/n2-campaign/three_geometry_pilot_16q_v1/samples/be78a87d7e39a438.npz",
+      "diagnostics": {
+        "raw_unique_bitstrings": 183,
+        "raw_effective_support": 56.23590460427564,
+        "raw_top1_mass_pct": 6.85,
+        "raw_top10_mass_pct": 40.85,
+        "valid_shots": 2000,
+        "valid_shots_pct": 100.0,
+        "valid_unique_joint_configurations": 183,
+        "valid_unique_alpha": 44,
+        "valid_unique_beta": 42,
+        "postselection_product_dimension": 1848
+      },
+      "postselection": {
+        "energy_Ha": -108.69934606805055,
+        "error_mHa": 50.04679957843905
+      },
+      "score": {
+        "energy_Ha": -108.69934606805055,
+        "error_mHa": 50.04679957843905,
+        "history_Ha": [
+          -108.69934606805055
+        ],
+        "recovered_joint_configurations": 183,
+        "recovered_unique_alpha": 44,
+        "recovered_unique_beta": 42,
+        "recovered_product_dimension": 1848,
+        "recovered_effective_support": 56.23590460427569
+      },
+      "circuit": {
+        "architecture": "frozen_16q_spanning_helios_winner_graph",
+        "n_reps": 2,
+        "same_spin_pairs": [
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "opposite_spin_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "two_qubit_gates": 676,
+        "sha256": "a00e2ca65de763f081fd12d6e14fba06746e5441b6a3c050200d3f298f92223b"
+      }
+    },
+    {
+      "geometry_angstrom": 3.0,
+      "basis_variant": "canonical_frontier",
+      "sampling_seed": 3,
+      "noise_model": "bitflip_proxy",
+      "noise_probability": 0.03,
+      "shots": 500,
+      "sample_path": "/home/monitsharma/n2-campaign/three_geometry_pilot_16q_v1/samples/be78a87d7e39a438.npz",
+      "diagnostics": {
+        "raw_unique_bitstrings": 258,
+        "raw_effective_support": 156.69704340755268,
+        "raw_top1_mass_pct": 4.2,
+        "raw_top10_mass_pct": 26.0,
+        "valid_shots": 303,
+        "valid_shots_pct": 60.6,
+        "valid_unique_joint_configurations": 79,
+        "valid_unique_alpha": 23,
+        "valid_unique_beta": 26,
+        "postselection_product_dimension": 598
+      },
+      "postselection": {
+        "energy_Ha": -108.70099019981862,
+        "error_mHa": 48.40266781036462
+      },
+      "score": {
+        "energy_Ha": -108.7475681364714,
+        "error_mHa": 1.8247311575834146,
+        "history_Ha": [
+          -108.7475681364714
+        ],
+        "recovered_joint_configurations": 190,
+        "recovered_unique_alpha": 38,
+        "recovered_unique_beta": 45,
+        "recovered_product_dimension": 1710,
+        "recovered_effective_support": 108.22433748212396
+      },
+      "circuit": {
+        "architecture": "frozen_16q_spanning_helios_winner_graph",
+        "n_reps": 2,
+        "same_spin_pairs": [
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "opposite_spin_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "two_qubit_gates": 676,
+        "sha256": "a00e2ca65de763f081fd12d6e14fba06746e5441b6a3c050200d3f298f92223b"
+      }
+    },
+    {
+      "geometry_angstrom": 3.0,
+      "basis_variant": "canonical_frontier",
+      "sampling_seed": 3,
+      "noise_model": "bitflip_proxy",
+      "noise_probability": 0.03,
+      "shots": 2000,
+      "sample_path": "/home/monitsharma/n2-campaign/three_geometry_pilot_16q_v1/samples/be78a87d7e39a438.npz",
+      "diagnostics": {
+        "raw_unique_bitstrings": 657,
+        "raw_effective_support": 234.46123321868686,
+        "raw_top1_mass_pct": 4.6,
+        "raw_top10_mass_pct": 25.5,
+        "valid_shots": 1261,
+        "valid_shots_pct": 63.05,
+        "valid_unique_joint_configurations": 168,
+        "valid_unique_alpha": 46,
+        "valid_unique_beta": 47,
+        "postselection_product_dimension": 2162
+      },
+      "postselection": {
+        "energy_Ha": -108.71873872886941,
+        "error_mHa": 30.654138759572902
+      },
+      "score": {
+        "energy_Ha": -108.74881410073684,
+        "error_mHa": 0.5787668921470868,
+        "history_Ha": [
+          -108.74881410073684
+        ],
+        "recovered_joint_configurations": 414,
+        "recovered_unique_alpha": 57,
+        "recovered_unique_beta": 60,
+        "recovered_product_dimension": 3420,
+        "recovered_effective_support": 138.59233708690556
+      },
+      "circuit": {
+        "architecture": "frozen_16q_spanning_helios_winner_graph",
+        "n_reps": 2,
+        "same_spin_pairs": [
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "opposite_spin_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "two_qubit_gates": 676,
+        "sha256": "a00e2ca65de763f081fd12d6e14fba06746e5441b6a3c050200d3f298f92223b"
+      }
+    },
+    {
+      "geometry_angstrom": 3.0,
+      "basis_variant": "dmrg_natural_frontier",
+      "sampling_seed": 1,
+      "noise_model": "ideal_local",
+      "noise_probability": 0.0,
+      "shots": 500,
+      "sample_path": "/home/monitsharma/n2-campaign/three_geometry_pilot_16q_v1/samples/8025fb0790b39800.npz",
+      "diagnostics": {
+        "raw_unique_bitstrings": 179,
+        "raw_effective_support": 89.2366275612251,
+        "raw_top1_mass_pct": 12.6,
+        "raw_top10_mass_pct": 37.2,
+        "valid_shots": 500,
+        "valid_shots_pct": 100.0,
+        "valid_unique_joint_configurations": 179,
+        "valid_unique_alpha": 32,
+        "valid_unique_beta": 37,
+        "postselection_product_dimension": 1184
+      },
+      "postselection": {
+        "energy_Ha": -108.72379208360044,
+        "error_mHa": 58.34560990346915
+      },
+      "score": {
+        "energy_Ha": -108.72379208360044,
+        "error_mHa": 58.34560990346915,
+        "history_Ha": [
+          -108.72379208360044
+        ],
+        "recovered_joint_configurations": 179,
+        "recovered_unique_alpha": 32,
+        "recovered_unique_beta": 37,
+        "recovered_product_dimension": 1184,
+        "recovered_effective_support": 89.23662756122518
+      },
+      "circuit": {
+        "architecture": "frozen_16q_spanning_helios_winner_graph",
+        "n_reps": 2,
+        "same_spin_pairs": [
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "opposite_spin_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "two_qubit_gates": 704,
+        "sha256": "c38394ab4bc47470fdf742b8e9bd1922aedb2ddc761fe33d4d366d7b2613f7cc"
+      }
+    },
+    {
+      "geometry_angstrom": 3.0,
+      "basis_variant": "dmrg_natural_frontier",
+      "sampling_seed": 1,
+      "noise_model": "ideal_local",
+      "noise_probability": 0.0,
+      "shots": 2000,
+      "sample_path": "/home/monitsharma/n2-campaign/three_geometry_pilot_16q_v1/samples/8025fb0790b39800.npz",
+      "diagnostics": {
+        "raw_unique_bitstrings": 379,
+        "raw_effective_support": 128.9774410473889,
+        "raw_top1_mass_pct": 11.55,
+        "raw_top10_mass_pct": 34.7,
+        "valid_shots": 2000,
+        "valid_shots_pct": 100.0,
+        "valid_unique_joint_configurations": 379,
+        "valid_unique_alpha": 46,
+        "valid_unique_beta": 55,
+        "postselection_product_dimension": 2530
+      },
+      "postselection": {
+        "energy_Ha": -108.73417440232514,
+        "error_mHa": 47.963291178774625
+      },
+      "score": {
+        "energy_Ha": -108.73417440232514,
+        "error_mHa": 47.963291178774625,
+        "history_Ha": [
+          -108.73417440232514
+        ],
+        "recovered_joint_configurations": 379,
+        "recovered_unique_alpha": 46,
+        "recovered_unique_beta": 55,
+        "recovered_product_dimension": 2530,
+        "recovered_effective_support": 128.9774410473889
+      },
+      "circuit": {
+        "architecture": "frozen_16q_spanning_helios_winner_graph",
+        "n_reps": 2,
+        "same_spin_pairs": [
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "opposite_spin_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "two_qubit_gates": 704,
+        "sha256": "c38394ab4bc47470fdf742b8e9bd1922aedb2ddc761fe33d4d366d7b2613f7cc"
+      }
+    },
+    {
+      "geometry_angstrom": 3.0,
+      "basis_variant": "dmrg_natural_frontier",
+      "sampling_seed": 1,
+      "noise_model": "bitflip_proxy",
+      "noise_probability": 0.03,
+      "shots": 500,
+      "sample_path": "/home/monitsharma/n2-campaign/three_geometry_pilot_16q_v1/samples/8025fb0790b39800.npz",
+      "diagnostics": {
+        "raw_unique_bitstrings": 311,
+        "raw_effective_support": 205.58681492856078,
+        "raw_top1_mass_pct": 7.8,
+        "raw_top10_mass_pct": 22.0,
+        "valid_shots": 305,
+        "valid_shots_pct": 61.0,
+        "valid_unique_joint_configurations": 135,
+        "valid_unique_alpha": 31,
+        "valid_unique_beta": 35,
+        "postselection_product_dimension": 1085
+      },
+      "postselection": {
+        "energy_Ha": -108.72595308351796,
+        "error_mHa": 56.184609985947986
+      },
+      "score": {
+        "energy_Ha": -108.76788880922425,
+        "error_mHa": 14.24888427966664,
+        "history_Ha": [
+          -108.76788880922425
+        ],
+        "recovered_joint_configurations": 222,
+        "recovered_unique_alpha": 43,
+        "recovered_unique_beta": 46,
+        "recovered_product_dimension": 1978,
+        "recovered_effective_support": 119.71293697428871
+      },
+      "circuit": {
+        "architecture": "frozen_16q_spanning_helios_winner_graph",
+        "n_reps": 2,
+        "same_spin_pairs": [
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "opposite_spin_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "two_qubit_gates": 704,
+        "sha256": "c38394ab4bc47470fdf742b8e9bd1922aedb2ddc761fe33d4d366d7b2613f7cc"
+      }
+    },
+    {
+      "geometry_angstrom": 3.0,
+      "basis_variant": "dmrg_natural_frontier",
+      "sampling_seed": 1,
+      "noise_model": "bitflip_proxy",
+      "noise_probability": 0.03,
+      "shots": 2000,
+      "sample_path": "/home/monitsharma/n2-campaign/three_geometry_pilot_16q_v1/samples/8025fb0790b39800.npz",
+      "diagnostics": {
+        "raw_unique_bitstrings": 852,
+        "raw_effective_support": 383.65936969363355,
+        "raw_top1_mass_pct": 7.6,
+        "raw_top10_mass_pct": 21.9,
+        "valid_shots": 1275,
+        "valid_shots_pct": 63.75,
+        "valid_unique_joint_configurations": 305,
+        "valid_unique_alpha": 47,
+        "valid_unique_beta": 46,
+        "postselection_product_dimension": 2162
+      },
+      "postselection": {
+        "energy_Ha": -108.73613206807912,
+        "error_mHa": 46.00562542479736
+      },
+      "score": {
+        "energy_Ha": -108.78021262726249,
+        "error_mHa": 1.9250662414265207,
+        "history_Ha": [
+          -108.78021262726249
+        ],
+        "recovered_joint_configurations": 529,
+        "recovered_unique_alpha": 58,
+        "recovered_unique_beta": 58,
+        "recovered_product_dimension": 3364,
+        "recovered_effective_support": 197.95858949521545
+      },
+      "circuit": {
+        "architecture": "frozen_16q_spanning_helios_winner_graph",
+        "n_reps": 2,
+        "same_spin_pairs": [
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "opposite_spin_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "two_qubit_gates": 704,
+        "sha256": "c38394ab4bc47470fdf742b8e9bd1922aedb2ddc761fe33d4d366d7b2613f7cc"
+      }
+    },
+    {
+      "geometry_angstrom": 3.0,
+      "basis_variant": "dmrg_natural_frontier",
+      "sampling_seed": 2,
+      "noise_model": "ideal_local",
+      "noise_probability": 0.0,
+      "shots": 500,
+      "sample_path": "/home/monitsharma/n2-campaign/three_geometry_pilot_16q_v1/samples/793592e870b157d2.npz",
+      "diagnostics": {
+        "raw_unique_bitstrings": 172,
+        "raw_effective_support": 83.78829016782527,
+        "raw_top1_mass_pct": 13.8,
+        "raw_top10_mass_pct": 38.6,
+        "valid_shots": 500,
+        "valid_shots_pct": 100.0,
+        "valid_unique_joint_configurations": 172,
+        "valid_unique_alpha": 34,
+        "valid_unique_beta": 33,
+        "postselection_product_dimension": 1122
+      },
+      "postselection": {
+        "energy_Ha": -108.72367494405363,
+        "error_mHa": 58.4627494502854
+      },
+      "score": {
+        "energy_Ha": -108.72367494405363,
+        "error_mHa": 58.4627494502854,
+        "history_Ha": [
+          -108.72367494405363
+        ],
+        "recovered_joint_configurations": 172,
+        "recovered_unique_alpha": 34,
+        "recovered_unique_beta": 33,
+        "recovered_product_dimension": 1122,
+        "recovered_effective_support": 83.78829016782534
+      },
+      "circuit": {
+        "architecture": "frozen_16q_spanning_helios_winner_graph",
+        "n_reps": 2,
+        "same_spin_pairs": [
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "opposite_spin_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "two_qubit_gates": 704,
+        "sha256": "c38394ab4bc47470fdf742b8e9bd1922aedb2ddc761fe33d4d366d7b2613f7cc"
+      }
+    },
+    {
+      "geometry_angstrom": 3.0,
+      "basis_variant": "dmrg_natural_frontier",
+      "sampling_seed": 2,
+      "noise_model": "ideal_local",
+      "noise_probability": 0.0,
+      "shots": 2000,
+      "sample_path": "/home/monitsharma/n2-campaign/three_geometry_pilot_16q_v1/samples/793592e870b157d2.npz",
+      "diagnostics": {
+        "raw_unique_bitstrings": 367,
+        "raw_effective_support": 123.14916055384523,
+        "raw_top1_mass_pct": 12.0,
+        "raw_top10_mass_pct": 35.65,
+        "valid_shots": 2000,
+        "valid_shots_pct": 100.0,
+        "valid_unique_joint_configurations": 367,
+        "valid_unique_alpha": 45,
+        "valid_unique_beta": 48,
+        "postselection_product_dimension": 2160
+      },
+      "postselection": {
+        "energy_Ha": -108.73595643268148,
+        "error_mHa": 46.18126082243634
+      },
+      "score": {
+        "energy_Ha": -108.73595643268148,
+        "error_mHa": 46.18126082243634,
+        "history_Ha": [
+          -108.73595643268148
+        ],
+        "recovered_joint_configurations": 367,
+        "recovered_unique_alpha": 45,
+        "recovered_unique_beta": 48,
+        "recovered_product_dimension": 2160,
+        "recovered_effective_support": 123.14916055384523
+      },
+      "circuit": {
+        "architecture": "frozen_16q_spanning_helios_winner_graph",
+        "n_reps": 2,
+        "same_spin_pairs": [
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "opposite_spin_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "two_qubit_gates": 704,
+        "sha256": "c38394ab4bc47470fdf742b8e9bd1922aedb2ddc761fe33d4d366d7b2613f7cc"
+      }
+    },
+    {
+      "geometry_angstrom": 3.0,
+      "basis_variant": "dmrg_natural_frontier",
+      "sampling_seed": 2,
+      "noise_model": "bitflip_proxy",
+      "noise_probability": 0.03,
+      "shots": 500,
+      "sample_path": "/home/monitsharma/n2-campaign/three_geometry_pilot_16q_v1/samples/793592e870b157d2.npz",
+      "diagnostics": {
+        "raw_unique_bitstrings": 292,
+        "raw_effective_support": 177.91639914287205,
+        "raw_top1_mass_pct": 8.8,
+        "raw_top10_mass_pct": 27.2,
+        "valid_shots": 322,
+        "valid_shots_pct": 64.4,
+        "valid_unique_joint_configurations": 129,
+        "valid_unique_alpha": 32,
+        "valid_unique_beta": 31,
+        "postselection_product_dimension": 992
+      },
+      "postselection": {
+        "energy_Ha": -108.72598663879981,
+        "error_mHa": 56.15105470410242
+      },
+      "score": {
+        "energy_Ha": -108.7697714531634,
+        "error_mHa": 12.366240340512036,
+        "history_Ha": [
+          -108.7697714531634
+        ],
+        "recovered_joint_configurations": 224,
+        "recovered_unique_alpha": 44,
+        "recovered_unique_beta": 41,
+        "recovered_product_dimension": 1804,
+        "recovered_effective_support": 119.63848609929795
+      },
+      "circuit": {
+        "architecture": "frozen_16q_spanning_helios_winner_graph",
+        "n_reps": 2,
+        "same_spin_pairs": [
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "opposite_spin_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "two_qubit_gates": 704,
+        "sha256": "c38394ab4bc47470fdf742b8e9bd1922aedb2ddc761fe33d4d366d7b2613f7cc"
+      }
+    },
+    {
+      "geometry_angstrom": 3.0,
+      "basis_variant": "dmrg_natural_frontier",
+      "sampling_seed": 2,
+      "noise_model": "bitflip_proxy",
+      "noise_probability": 0.03,
+      "shots": 2000,
+      "sample_path": "/home/monitsharma/n2-campaign/three_geometry_pilot_16q_v1/samples/793592e870b157d2.npz",
+      "diagnostics": {
+        "raw_unique_bitstrings": 851,
+        "raw_effective_support": 382.29390266921087,
+        "raw_top1_mass_pct": 7.3,
+        "raw_top10_mass_pct": 22.6,
+        "valid_shots": 1273,
+        "valid_shots_pct": 63.65,
+        "valid_unique_joint_configurations": 321,
+        "valid_unique_alpha": 49,
+        "valid_unique_beta": 46,
+        "postselection_product_dimension": 2254
+      },
+      "postselection": {
+        "energy_Ha": -108.75986872574491,
+        "error_mHa": 22.268967759004
+      },
+      "score": {
+        "energy_Ha": -108.77998273237748,
+        "error_mHa": 2.1549611264362056,
+        "history_Ha": [
+          -108.77998273237748
+        ],
+        "recovered_joint_configurations": 548,
+        "recovered_unique_alpha": 58,
+        "recovered_unique_beta": 54,
+        "recovered_product_dimension": 3132,
+        "recovered_effective_support": 203.0352855230954
+      },
+      "circuit": {
+        "architecture": "frozen_16q_spanning_helios_winner_graph",
+        "n_reps": 2,
+        "same_spin_pairs": [
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "opposite_spin_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "two_qubit_gates": 704,
+        "sha256": "c38394ab4bc47470fdf742b8e9bd1922aedb2ddc761fe33d4d366d7b2613f7cc"
+      }
+    },
+    {
+      "geometry_angstrom": 3.0,
+      "basis_variant": "dmrg_natural_frontier",
+      "sampling_seed": 3,
+      "noise_model": "ideal_local",
+      "noise_probability": 0.0,
+      "shots": 500,
+      "sample_path": "/home/monitsharma/n2-campaign/three_geometry_pilot_16q_v1/samples/6082c2fd2d340ed5.npz",
+      "diagnostics": {
+        "raw_unique_bitstrings": 181,
+        "raw_effective_support": 91.66527839189632,
+        "raw_top1_mass_pct": 12.8,
+        "raw_top10_mass_pct": 35.8,
+        "valid_shots": 500,
+        "valid_shots_pct": 100.0,
+        "valid_unique_joint_configurations": 181,
+        "valid_unique_alpha": 32,
+        "valid_unique_beta": 39,
+        "postselection_product_dimension": 1248
+      },
+      "postselection": {
+        "energy_Ha": -108.72715876616044,
+        "error_mHa": 54.97892734346976
+      },
+      "score": {
+        "energy_Ha": -108.72715876616044,
+        "error_mHa": 54.97892734346976,
+        "history_Ha": [
+          -108.72715876616044
+        ],
+        "recovered_joint_configurations": 181,
+        "recovered_unique_alpha": 32,
+        "recovered_unique_beta": 39,
+        "recovered_product_dimension": 1248,
+        "recovered_effective_support": 91.66527839189624
+      },
+      "circuit": {
+        "architecture": "frozen_16q_spanning_helios_winner_graph",
+        "n_reps": 2,
+        "same_spin_pairs": [
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "opposite_spin_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "two_qubit_gates": 704,
+        "sha256": "c38394ab4bc47470fdf742b8e9bd1922aedb2ddc761fe33d4d366d7b2613f7cc"
+      }
+    },
+    {
+      "geometry_angstrom": 3.0,
+      "basis_variant": "dmrg_natural_frontier",
+      "sampling_seed": 3,
+      "noise_model": "ideal_local",
+      "noise_probability": 0.0,
+      "shots": 2000,
+      "sample_path": "/home/monitsharma/n2-campaign/three_geometry_pilot_16q_v1/samples/6082c2fd2d340ed5.npz",
+      "diagnostics": {
+        "raw_unique_bitstrings": 383,
+        "raw_effective_support": 129.64791006410192,
+        "raw_top1_mass_pct": 11.55,
+        "raw_top10_mass_pct": 35.45,
+        "valid_shots": 2000,
+        "valid_shots_pct": 100.0,
+        "valid_unique_joint_configurations": 383,
+        "valid_unique_alpha": 48,
+        "valid_unique_beta": 51,
+        "postselection_product_dimension": 2448
+      },
+      "postselection": {
+        "energy_Ha": -108.73622121100887,
+        "error_mHa": 45.916482495044875
+      },
+      "score": {
+        "energy_Ha": -108.73622121100887,
+        "error_mHa": 45.916482495044875,
+        "history_Ha": [
+          -108.73622121100887
+        ],
+        "recovered_joint_configurations": 383,
+        "recovered_unique_alpha": 48,
+        "recovered_unique_beta": 51,
+        "recovered_product_dimension": 2448,
+        "recovered_effective_support": 129.64791006410215
+      },
+      "circuit": {
+        "architecture": "frozen_16q_spanning_helios_winner_graph",
+        "n_reps": 2,
+        "same_spin_pairs": [
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "opposite_spin_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "two_qubit_gates": 704,
+        "sha256": "c38394ab4bc47470fdf742b8e9bd1922aedb2ddc761fe33d4d366d7b2613f7cc"
+      }
+    },
+    {
+      "geometry_angstrom": 3.0,
+      "basis_variant": "dmrg_natural_frontier",
+      "sampling_seed": 3,
+      "noise_model": "bitflip_proxy",
+      "noise_probability": 0.03,
+      "shots": 500,
+      "sample_path": "/home/monitsharma/n2-campaign/three_geometry_pilot_16q_v1/samples/6082c2fd2d340ed5.npz",
+      "diagnostics": {
+        "raw_unique_bitstrings": 310,
+        "raw_effective_support": 207.28813167850342,
+        "raw_top1_mass_pct": 7.8,
+        "raw_top10_mass_pct": 22.0,
+        "valid_shots": 301,
+        "valid_shots_pct": 60.2,
+        "valid_unique_joint_configurations": 138,
+        "valid_unique_alpha": 32,
+        "valid_unique_beta": 36,
+        "postselection_product_dimension": 1152
+      },
+      "postselection": {
+        "energy_Ha": -108.73188871051893,
+        "error_mHa": 50.24898298498215
+      },
+      "score": {
+        "energy_Ha": -108.7786449379868,
+        "error_mHa": 3.4927555171151425,
+        "history_Ha": [
+          -108.7786449379868
+        ],
+        "recovered_joint_configurations": 243,
+        "recovered_unique_alpha": 41,
+        "recovered_unique_beta": 48,
+        "recovered_product_dimension": 1968,
+        "recovered_effective_support": 140.43873081031927
+      },
+      "circuit": {
+        "architecture": "frozen_16q_spanning_helios_winner_graph",
+        "n_reps": 2,
+        "same_spin_pairs": [
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "opposite_spin_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "two_qubit_gates": 704,
+        "sha256": "c38394ab4bc47470fdf742b8e9bd1922aedb2ddc761fe33d4d366d7b2613f7cc"
+      }
+    },
+    {
+      "geometry_angstrom": 3.0,
+      "basis_variant": "dmrg_natural_frontier",
+      "sampling_seed": 3,
+      "noise_model": "bitflip_proxy",
+      "noise_probability": 0.03,
+      "shots": 2000,
+      "sample_path": "/home/monitsharma/n2-campaign/three_geometry_pilot_16q_v1/samples/6082c2fd2d340ed5.npz",
+      "diagnostics": {
+        "raw_unique_bitstrings": 871,
+        "raw_effective_support": 400.42770357890635,
+        "raw_top1_mass_pct": 7.3,
+        "raw_top10_mass_pct": 21.8,
+        "valid_shots": 1265,
+        "valid_shots_pct": 63.25,
+        "valid_unique_joint_configurations": 333,
+        "valid_unique_alpha": 47,
+        "valid_unique_beta": 49,
+        "postselection_product_dimension": 2303
+      },
+      "postselection": {
+        "energy_Ha": -108.74727504559107,
+        "error_mHa": 34.862647912845546
+      },
+      "score": {
+        "energy_Ha": -108.78020648263724,
+        "error_mHa": 1.9312108666724725,
+        "history_Ha": [
+          -108.78020648263724
+        ],
+        "recovered_joint_configurations": 553,
+        "recovered_unique_alpha": 54,
+        "recovered_unique_beta": 58,
+        "recovered_product_dimension": 3132,
+        "recovered_effective_support": 208.059706711943
+      },
+      "circuit": {
+        "architecture": "frozen_16q_spanning_helios_winner_graph",
+        "n_reps": 2,
+        "same_spin_pairs": [
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "opposite_spin_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "two_qubit_gates": 704,
+        "sha256": "c38394ab4bc47470fdf742b8e9bd1922aedb2ddc761fe33d4d366d7b2613f7cc"
+      }
+    }
+  ]
+}

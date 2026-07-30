@@ -34,11 +34,13 @@ def brickwork_pairs(norb, depth):
 def _hop_lines(a, b, theta):
     # Givens(theta) on (a,b) = cx(a,b); CRY(2*theta, ctrl=b, tgt=a); cx(a,b)
     # CRY(2t,b,a) = ry(t,a); cx(b,a); ry(-t,a); cx(b,a)
+    # Qiskit theta is in radians; Guppy angle values are half-turns.
+    halfturns = theta / np.pi
     return [
         f"    cx(q{a}, q{b})",
-        f"    ry(q{a}, angle({theta:.6f}))",
+        f"    ry(q{a}, angle({halfturns:.15g}))",
         f"    cx(q{b}, q{a})",
-        f"    ry(q{a}, angle({-theta:.6f}))",
+        f"    ry(q{a}, angle({-halfturns:.15g}))",
         f"    cx(q{b}, q{a})",
         f"    cx(q{a}, q{b})",
     ]

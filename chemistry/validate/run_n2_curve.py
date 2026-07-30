@@ -75,7 +75,14 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--profile",
-        choices=("smoke", "laptop", "high_accuracy", "overnight", "overnight_deep"),
+        choices=(
+            "smoke",
+            "laptop",
+            "high_accuracy",
+            "overnight",
+            "overnight_deep",
+            "hpc_forward",
+        ),
         default="laptop",
     )
     parser.add_argument(
@@ -99,6 +106,15 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--early-davidson-tol", type=float, default=1e-6)
     parser.add_argument("--compute-observables", action="store_true")
     parser.add_argument("--sample-csfs", type=int, default=0)
+    parser.add_argument(
+        "--max-rss-before-next-bond-gib",
+        type=float,
+        default=None,
+        help=(
+            "Checkpoint and return a partial result before the next bond "
+            "dimension when measured peak RSS reaches this GiB limit"
+        ),
+    )
     parser.add_argument("--no-resume", action="store_true")
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--iprint", type=int, default=1)
@@ -137,6 +153,11 @@ def profile_settings(name: str) -> CurveProfile:
     if name == "overnight_deep":
         # Single geometry only: M=1500 costs ~2x the M=1000 stage.
         return CurveProfile((250, 500, 1000, 1500), (), 12.0)
+    if name == "hpc_forward":
+        # Clean forward-only continuation package for a >=128 GiB HPC node.
+        # It deliberately omits the costly reverse schedule; convergence of
+        # the measured variational states is the primary gate.
+        return CurveProfile((250, 500, 1000, 1500, 2000), (), 32.0)
     raise ValueError(name)
 
 
@@ -313,6 +334,9 @@ def main() -> int:
                         final_davidson_threshold=args.davidson_tol,
                         early_davidson_threshold=args.early_davidson_tol,
                         stack_mem_gb=profile.stack_memory_gb,
+                        max_peak_rss_gib_before_next_stage=(
+                            args.max_rss_before_next_bond_gib
+                        ),
                         resume=not args.no_resume,
                         skip_if_complete=not args.force,
                         compute_observables=args.compute_observables,

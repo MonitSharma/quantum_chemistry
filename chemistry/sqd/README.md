@@ -1,5 +1,13 @@
 # SQD pipeline (sample-based quantum diagonalization)
 
+> **Current N₂ status (2026-07-27):** the production path is
+> `run_n2_spanning_helios.py`, with frozen 24q/28q costing in
+> `cost_n2_finalists_helios.py` and fail-closed larger-emulator preparation in
+> `run_n2_finalist_mps_smoke.py`. Corrected 500-shot ideal/noisy Helios-1E jobs
+> completed at 53.815/9.348 mHa under the frozen recovery policy. The older
+> CAS(6,6) placeholder example below remains a plumbing example, not the
+> campaign headline. See `../../docs/GRAND_PROJECT_ROADMAP.md`.
+
 The quantum method for the chemistry submission. Same code path for local
 validation and Helios — only the backend changes.
 

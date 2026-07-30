@@ -32,6 +32,7 @@ def lucj_qiskit_circuit(op, norb, nelec, opt_level=1):
 
 
 def _guppy_lines_from_qiskit(tqc):
+    """Translate Qiskit radians to Guppy's half-turn ``angle`` values."""
     nq = tqc.num_qubits
     L = ["from guppylang import guppy",
          "from guppylang.std.quantum import qubit, cx, rz, ry, rx, x, h, measure",
@@ -45,7 +46,9 @@ def _guppy_lines_from_qiskit(tqc):
         qs = [tqc.find_bit(q).index for q in inst.qubits]
         p = inst.operation.params
         if name in ("rz", "ry", "rx"):
-            L.append(f"    {name}(q{qs[0]}, angle({float(p[0]):.10f}))")
+            # Qiskit stores radians; guppylang.std.angles.angle(1) is pi radians.
+            halfturns = float(p[0]) / np.pi
+            L.append(f"    {name}(q{qs[0]}, angle({halfturns:.15g}))")
         elif name in ("x", "h"):
             L.append(f"    {name}(q{qs[0]})")
         elif name == "cx":

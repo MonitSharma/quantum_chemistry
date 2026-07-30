@@ -13,6 +13,7 @@ from __future__ import annotations
 import numpy as np
 from pyscf import fci
 from pyscf.fci import selected_ci, cistring
+from qiskit_addon_sqd.fermion import solve_fermion
 
 
 def bitstrings_to_ci_strs(samples, norb, order="alpha_then_beta"):
@@ -72,6 +73,27 @@ def sqd_energy(h1e, eri, norb, nelec, strsa, strsb, ecore=0.0, return_civec=Fals
     if return_civec:
         return e, civec, (len(ua), len(ub))
     return e
+
+
+def qiskit_sqd_energy(h1e, eri, norb, nelec, strsa, strsb, ecore=0.0):
+    """Diagonalize the Cartesian alpha/beta SQD subspace with Qiskit's solver.
+
+    The input arrays may contain paired samples, but SQD forms the product of
+    their unique alpha and beta strings.  This is the same convention used by
+    ``qiskit-addon-sqd`` recovery and must be reflected in resource accounting.
+    """
+    strsa = np.asarray(strsa, dtype=np.int64)
+    strsb = np.asarray(strsb, dtype=np.int64)
+    if len(strsa) == 0 or len(strsb) == 0:
+        raise ValueError("alpha and beta determinant sets must be nonempty")
+    energy, _, _, _ = solve_fermion(
+        (np.unique(strsa), np.unique(strsb)),
+        h1e,
+        eri,
+        open_shell=True,
+        spin_sq=0.0,
+    )
+    return float(energy + ecore)
 
 
 def hf_determinant(norb, nelec):

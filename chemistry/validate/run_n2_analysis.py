@@ -69,6 +69,11 @@ def parse_args() -> argparse.Namespace:
         help="Skip exact tracker-FCIDUMP reduced Hamiltonians",
     )
     parser.add_argument(
+        "--downfold-only",
+        action="store_true",
+        help="Build requested reduced systems after provenance checks; do not reopen the MPS",
+    )
+    parser.add_argument(
         "--downfold-sizes",
         nargs="+",
         choices=("12q", "16q", "24q", "28q"),
@@ -341,6 +346,23 @@ def main() -> None:
     print(f"Validated FCIDUMP : {fcidump}")
     print(f"Validated scratch : {scratch}")
     print(f"Configuration hash: {meta['config_hash']}")
+    if args.downfold_only:
+        if args.skip_downfold:
+            raise ValueError("--downfold-only and --skip-downfold are incompatible")
+        reduced = save_reduced_systems(fcidump, out_dir, args.downfold_sizes)
+        atomic_write_json(
+            out_dir / "DOWNFOLD_SUMMARY.json",
+            {
+                "source_result_json": str(result_json),
+                "config_hash": meta["config_hash"],
+                "fcidump_path": str(fcidump),
+                "fcidump_sha256": meta["fcidump_sha256"],
+                "downfolded_spaces": reduced,
+            },
+        )
+        print(f"Reduced-system generation complete: {out_dir}")
+        return
+
     print("Loading retained MPS (no optimization sweeps will be run)...")
     driver, ket = reopen_mps(meta, fcidump, scratch)
 

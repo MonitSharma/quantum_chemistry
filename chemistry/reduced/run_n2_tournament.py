@@ -6,6 +6,7 @@ No molecule is regenerated and no candidate name is an alias.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 from collections import defaultdict
@@ -42,10 +43,22 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--noise", type=float, default=0.03)
     parser.add_argument("--n-reps", type=int, default=2)
     parser.add_argument(
-        "--truncated-frac",
-        type=float,
-        default=0.15,
-        help="Strongest pair fraction retained by Truncated-LUCJ",
+        "--truncated-reps",
+        type=int,
+        default=1,
+        help="Double-factorization terms retained by Truncated-LUCJ (default: 1)",
+    )
+    parser.add_argument(
+        "--spanning-reps",
+        type=int,
+        default=2,
+        help="Optimized spanning-graph repetitions (default: 2)",
+    )
+    parser.add_argument(
+        "--spanning-maxiter",
+        type=int,
+        default=100,
+        help="Maximum factorization optimization iterations (default: 100)",
     )
     parser.add_argument(
         "--sizes",
@@ -88,19 +101,20 @@ def candidate_operator(system: dict, variant: str, args: argparse.Namespace):
         pairs = screen_pairs(t1, t2, norb, variant=variant)
         reps = args.n_reps
     elif variant == "Truncated-LUCJ":
-        if not 0.0 < args.truncated_frac <= 1.0:
-            raise ValueError("--truncated-frac must be in (0, 1]")
-        pairs = screen_pairs(
-            t1,
-            t2,
-            norb,
-            variant="D1",
-            frac=args.truncated_frac,
+        if args.truncated_reps < 1:
+            raise ValueError("--truncated-reps must be positive")
+        # A genuine truncated LUCJ: retain only the requested leading terms of
+        # the unrestricted double factorization instead of aliasing S.
+        pairs = (
+            [(i, j) for i in range(norb) for j in range(i, norb)],
+            [(i, j) for i in range(norb) for j in range(i, norb)],
         )
-        reps = 1
+        reps = args.truncated_reps
     elif variant == "Spanning-Ansatz":
+        if args.spanning_reps < 1:
+            raise ValueError("--spanning-reps must be positive")
         pairs = spanning_pairs(t1, t2, norb)
-        reps = 1
+        reps = args.spanning_reps
     else:
         raise ValueError(f"Unknown ansatz variant: {variant}")
     operator, pairs = build_lucj(
@@ -109,31 +123,67 @@ def candidate_operator(system: dict, variant: str, args: argparse.Namespace):
         norb,
         n_reps=reps,
         interaction_pairs=pairs,
+        optimize=(variant == "Spanning-Ansatz"),
+        optimize_options=(
+            {"maxiter": args.spanning_maxiter}
+            if variant == "Spanning-Ansatz"
+            else None
+        ),
     )
     return operator, pairs, reps
 
 
-def evaluate_candidate(
+def circuit_fingerprint(circuit) -> str:
+    """Stable hash of operation names, qubit indices, and numeric parameters."""
+    rows = []
+    for instruction in circuit.data:
+        rows.append(
+            (
+                instruction.operation.name,
+                [circuit.find_bit(qubit).index for qubit in instruction.qubits],
+                [float(value) for value in instruction.operation.params],
+            )
+        )
+    encoded = json.dumps(rows, separators=(",", ":")).encode()
+    return hashlib.sha256(encoded).hexdigest()
+
+
+def prepare_candidate(
     system: dict,
     label: str,
     variant: str,
-    shots: int,
-    noise: float,
-    seed: int,
     args: argparse.Namespace,
 ) -> dict:
     operator, pairs, reps = candidate_operator(system, variant, args)
     circuit = lucj_qiskit_circuit(operator, system["norb"], system["nelec"])
-    two_qubit_gates = sum(
-        1
-        for instruction in circuit.data
-        if instruction.operation.num_qubits == 2
-    )
-    raw = sample(circuit, n_shots=shots, seed=seed)
-    noisy = inject_bitflip(raw, noise, seed=seed)
-    e_post, valid_post = postselect_energy(noisy, system)
+    return {
+        "size": label,
+        "variant": variant,
+        "operator": operator,
+        "pairs": pairs,
+        "n_reps": reps,
+        "circuit": circuit,
+        "circuit_sha256": circuit_fingerprint(circuit),
+        "two_qubit_gates": sum(
+            1
+            for instruction in circuit.data
+            if instruction.operation.num_qubits == 2
+        ),
+    }
+
+
+def evaluate_candidate(
+    system: dict,
+    prepared: dict,
+    noisy,
+    shots: int,
+    noise: float,
+    seed: int,
+) -> dict:
+    subset = noisy[:shots]
+    e_post, valid_post = postselect_energy(subset, system)
     e_score, _, subspace_size = score_recovery(
-        noisy,
+        subset,
         system["h1e"],
         system["eri"],
         system["norb"],
@@ -144,15 +194,16 @@ def evaluate_candidate(
     post_error = (e_post - system["e_fci"]) * 1000.0
     score_error = (e_score - system["e_fci"]) * 1000.0
     return {
-        "size": label,
-        "variant": variant,
+        "size": prepared["size"],
+        "variant": prepared["variant"],
         "seed": seed,
         "shots": shots,
         "noise": noise,
-        "n_reps": reps,
-        "same_spin_pairs": len(pairs[0]),
-        "opposite_spin_pairs": len(pairs[1]),
-        "two_qubit_gates": two_qubit_gates,
+        "n_reps": prepared["n_reps"],
+        "same_spin_pairs": len(prepared["pairs"][0]),
+        "opposite_spin_pairs": len(prepared["pairs"][1]),
+        "two_qubit_gates": prepared["two_qubit_gates"],
+        "circuit_sha256": prepared["circuit_sha256"],
         "valid_post_pct": valid_post,
         "subspace_size": int(subspace_size),
         "err_post_mHa": post_error,
@@ -219,17 +270,31 @@ def main() -> None:
             f"{label}: CAS({sum(system['nelec'])}e,{system['norb']}o), "
             f"FCI={system['e_fci']:.9f} Ha"
         )
+        prepared_candidates = {}
         for variant in args.variants:
-            for shots in args.shots:
-                for seed in args.seeds:
+            prepared = prepare_candidate(system, label, variant, args)
+            prepared_candidates[variant] = prepared
+            print(
+                f"  prepared {variant:<18} circuit="
+                f"{prepared['circuit_sha256'][:12]} "
+                f"2q={prepared['two_qubit_gates']}"
+            )
+
+        max_shots = max(args.shots)
+        for variant, prepared in prepared_candidates.items():
+            for seed in args.seeds:
+                # Generate one deterministic shot stream per candidate/seed and
+                # use nested prefixes for the shot-scaling comparison.
+                raw = sample(prepared["circuit"], n_shots=max_shots, seed=seed)
+                noisy = inject_bitflip(raw, args.noise, seed=seed)
+                for shots in args.shots:
                     row = evaluate_candidate(
                         system,
-                        label,
-                        variant,
+                        prepared,
+                        noisy,
                         shots,
                         args.noise,
                         seed,
-                        args,
                     )
                     rows.append(row)
                     print(

@@ -1,0 +1,68 @@
+{
+  "hugr_id": "00454aab-2acf-42bc-a80f-8fc20b95cb18",
+  "circuit_info": {
+    "qubits": 56,
+    "two_qubit_gates": 7704,
+    "one_qubit_gates": 20920,
+    "total_gates": 28624,
+    "n_reps": 2
+  },
+  "cost_results": [
+    {
+      "shots": 100,
+      "predicted_hqc": 2141.0,
+      "confidence": 95.0,
+      "hqc_per_shot": 21.41,
+      "status": "ok"
+    },
+    {
+      "shots": 200,
+      "predicted_hqc": 4277.0,
+      "confidence": 95.0,
+      "hqc_per_shot": 21.385,
+      "status": "ok"
+    },
+    {
+      "shots": 300,
+      "predicted_hqc": 6413.0,
+      "confidence": 95.0,
+      "hqc_per_shot": 21.3767,
+      "status": "ok"
+    },
+    {
+      "shots": 500,
+      "predicted_hqc": 10684.0,
+      "confidence": 95.0,
+      "hqc_per_shot": 21.368,
+      "status": "ok"
+    },
+    {
+      "shots": 700,
+      "predicted_hqc": 14956.0,
+      "confidence": 95.0,
+      "hqc_per_shot": 21.3657,
+      "status": "ok"
+    },
+    {
+      "shots": 1000,
+      "predicted_hqc": 21363.0,
+      "confidence": 95.0,
+      "hqc_per_shot": 21.363,
+      "status": "ok"
+    },
+    {
+      "shots": 1500,
+      "predicted_hqc": 32041.0,
+      "confidence": 95.0,
+      "hqc_per_shot": 21.3607,
+      "status": "ok"
+    },
+    {
+      "shots": 2000,
+      "predicted_hqc": 42720.0,
+      "confidence": 95.0,
+      "hqc_per_shot": 21.36,
+      "status": "ok"
+    }
+  ]
+}

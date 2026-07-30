@@ -1,0 +1,22 @@
+{
+  "finished_unix": 1785143170.486743,
+  "n_failures": 1,
+  "profile": "smoke",
+  "runs": [
+    {
+      "benchmark": "2fe2s",
+      "converged": false,
+      "extrapolated_energy": null,
+      "final_variational_energy": null,
+      "instance": "2fe_2s_30e_20o",
+      "ordering": "fiedler",
+      "peak_rss_bytes": 2875936768,
+      "result_path": "/home/monitsharma/fe2s2_dmrg_smoke_goal_20260727/2fe_2s_30e_20o/smoke_fiedler_seed1234/result.json",
+      "seed": 1234,
+      "status": "partial",
+      "wall_time_s": 638.067
+    }
+  ],
+  "schema_version": 2,
+  "started_unix": 1785142532.2563748
+}

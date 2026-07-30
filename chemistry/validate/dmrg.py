@@ -566,8 +566,9 @@ def _result_config_payload(
     energy_tolerance: float,
     final_davidson_threshold: float,
     early_davidson_threshold: float,
+    max_peak_rss_gib_before_next_stage: Optional[float],
 ) -> dict[str, Any]:
-    return {
+    payload = {
         "fcidump_sha256": fcidump_sha256,
         "symmetry": symm.upper(),
         "point_group": point_group.lower(),
@@ -583,6 +584,31 @@ def _result_config_payload(
         "final_davidson_threshold": float(final_davidson_threshold),
         "early_davidson_threshold": float(early_davidson_threshold),
     }
+    # Preserve the historical configuration hash when the new gate is unused,
+    # so existing non-HPC checkpoints remain resumable.
+    if max_peak_rss_gib_before_next_stage is not None:
+        payload["max_peak_rss_gib_before_next_stage"] = float(
+            max_peak_rss_gib_before_next_stage
+        )
+    return payload
+
+
+def _rss_promotion_stop_message(
+    *,
+    measured_peak_bytes: int,
+    limit_gib: float,
+    next_bond_dimension: int,
+) -> Optional[str]:
+    """Return the checkpoint-stop reason when an inter-stage RSS gate trips."""
+    limit_bytes = int(float(limit_gib) * (1024**3))
+    if int(measured_peak_bytes) < limit_bytes:
+        return None
+    return (
+        "Stopped before forward bond dimension "
+        f"M={int(next_bond_dimension)}: measured peak RSS "
+        f"{int(measured_peak_bytes) / (1024**3):.3f} GiB reached the "
+        f"{float(limit_gib):.3f} GiB promotion limit"
+    )
 
 
 def run_dmrg(
@@ -606,6 +632,7 @@ def run_dmrg(
     final_davidson_threshold: float = 1e-9,
     early_davidson_threshold: float = 1e-6,
     stack_mem_gb: float = 8.0,
+    max_peak_rss_gib_before_next_stage: Optional[float] = None,
     resume: bool = True,
     skip_if_complete: bool = True,
     compute_observables: bool = False,
@@ -623,6 +650,9 @@ def run_dmrg(
       block2 itself does not expose a separate minimum-sweep argument.
     * Resume works only when the checkpoint, scratch directory, Hamiltonian,
       and complete configuration hash match.
+    * When ``max_peak_rss_gib_before_next_stage`` is set, the runner
+      checkpoints and returns a partial result instead of beginning another
+      bond-dimension stage after the measured peak reaches that limit.
     """
     # pyrefly: ignore [missing-import]
     from pyblock2.driver.core import DMRGDriver, SymmetryTypes
@@ -644,6 +674,11 @@ def run_dmrg(
         raise ValueError("The reverse schedule cannot exceed the largest forward bond dimension")
     if minimum_sweeps < 2 or maximum_sweeps < minimum_sweeps:
         raise ValueError("Require 2 <= minimum_sweeps <= maximum_sweeps")
+    if (
+        max_peak_rss_gib_before_next_stage is not None
+        and max_peak_rss_gib_before_next_stage <= 0
+    ):
+        raise ValueError("max_peak_rss_gib_before_next_stage must be positive")
 
     if n_threads is None:
         n_threads = int(os.environ.get("OMP_NUM_THREADS", os.cpu_count() or 4))
@@ -665,6 +700,7 @@ def run_dmrg(
         energy_tolerance=energy_tolerance,
         final_davidson_threshold=final_davidson_threshold,
         early_davidson_threshold=early_davidson_threshold,
+        max_peak_rss_gib_before_next_stage=max_peak_rss_gib_before_next_stage,
     )
     config_hash = stable_hash(config_payload)
 
@@ -831,6 +867,32 @@ def run_dmrg(
         for stage_index, bond_dimension in enumerate(forward_dims):
             if bond_dimension in completed:
                 continue
+            if stage_index > 0 and max_peak_rss_gib_before_next_stage is not None:
+                monitor.sample()
+                measured_peak = max(
+                    int(result.peak_rss_bytes or 0),
+                    int(monitor.peak_rss_bytes),
+                )
+                message = _rss_promotion_stop_message(
+                    measured_peak_bytes=measured_peak,
+                    limit_gib=max_peak_rss_gib_before_next_stage,
+                    next_bond_dimension=bond_dimension,
+                )
+                if message is not None:
+                    if message not in result.warnings:
+                        result.warnings.append(message)
+                    result.wall_time_s = round(time.perf_counter() - start_time, 3)
+                    result.peak_rss_bytes = measured_peak
+                    result.peak_scratch_bytes = max(
+                        int(result.peak_scratch_bytes or 0),
+                        int(monitor.peak_scratch_bytes),
+                    )
+                    result.cpu_time_s = max(
+                        float(result.cpu_time_s or 0.0),
+                        float(monitor.cpu_time_s),
+                    )
+                    result.save(checkpoint)
+                    break
             stage_noise = 1e-4 if stage_index == 0 else 1e-5
             noises, thresholds = _make_schedules(
                 maximum_sweeps,

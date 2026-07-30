@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "system": "/mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/results/fe2s2_classical/fe2s2_40q_rhf_basis.npz",
+  "test_kind": "local molecule-specific S-CORE particle/open-shell smoke",
+  "pass": true,
+  "cases": [
+    {
+      "nelec": [
+        15,
+        15
+      ],
+      "target_spin_squared": 0.0,
+      "raw_shots": 12,
+      "raw_valid_shots": 4,
+      "raw_valid_percent": 33.33333333333333,
+      "recovered_valid_shots": 12,
+      "recovered_valid_percent": 100.0,
+      "recovered_unique_configurations": 13,
+      "spin_complete_configurations": 71,
+      "recovered_energy_without_ecore_Eh": -116.28398119322225,
+      "solver_reported_spin_squared": 3.752037921352333e-05,
+      "spin_tolerance": 0.005,
+      "target_spin_pass": true
+    },
+    {
+      "nelec": [
+        16,
+        14
+      ],
+      "target_spin_squared": 2.0,
+      "raw_shots": 12,
+      "raw_valid_shots": 6,
+      "raw_valid_percent": 50.0,
+      "recovered_valid_shots": 12,
+      "recovered_valid_percent": 100.0,
+      "recovered_unique_configurations": 13,
+      "spin_complete_configurations": 82,
+      "recovered_energy_without_ecore_Eh": -116.2208089502276,
+      "solver_reported_spin_squared": 2.0000614536840042,
+      "spin_tolerance": 0.005,
+      "target_spin_pass": true
+    }
+  ]
+}

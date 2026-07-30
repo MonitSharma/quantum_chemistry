@@ -1,0 +1,608 @@
+{
+  "created_utc": "2026-07-29T07:21:09.361556+00:00",
+  "schema_version": 1,
+  "stages": {
+    "cost_2000": {
+      "completed_utc": "2026-07-29T07:39:25.225388+00:00",
+      "confidence": 95.0,
+      "cost_margin": 1.05,
+      "costing_system_name": "Helios-1",
+      "hard_job_limit_hqc": 300.0,
+      "passed": true,
+      "predicted_hqc": 235.0,
+      "proposed_max_cost_hqc": 246.75,
+      "shots": 2000,
+      "syntax_checker": "Helios-1SC",
+      "upload_ref": {
+        "annotations": {
+          "created": "2026-07-29 07:39:20.606406+00:00",
+          "modified": "2026-07-29 07:39:20.620321+00:00",
+          "name": "n2-56q-spanning-7a2ff1fc8727",
+          "properties": {}
+        },
+        "id": "4269e860-d83b-4f0b-985f-ec34492dba5a",
+        "project": {
+          "annotations": {
+            "created": "2026-07-27 06:12:14.389115+00:00",
+            "modified": "2026-07-27 06:12:14.389115+00:00",
+            "name": "mettleq-n2-spanning-helios",
+            "properties": {}
+          },
+          "archived": false,
+          "contents_modified": "2026-07-29 07:39:16.246066+00:00",
+          "id": "caba2328-dd17-436b-8bf1-7bfa5e796423",
+          "type": "ProjectRef"
+        },
+        "type": "HUGRRef"
+      }
+    },
+    "ideal_2000": {
+      "attempt": 2,
+      "backend_config": {
+        "attempt_batching": false,
+        "emulator_config": {
+          "error_model": {
+            "type": "NoErrorModel"
+          },
+          "runtime": {
+            "type": "HeliosRuntime"
+          },
+          "simulator": {
+            "backend": "auto",
+            "precision": 32,
+            "type": "MatrixProductStateSimulator"
+          }
+        },
+        "system_name": "Helios-1E",
+        "type": "HeliosConfig"
+      },
+      "emitter_package_sha256": "7c5d2e698e9bbb7142b0b8b38235f63371ce3339594c8dac669602e345f65636",
+      "emitter_source_sha256": "7a2ff1fc8727bc106ecc46316118afd11bdd6cc8f7c31a2ec7448fa2cc6709b4",
+      "emitter_validation": {
+        "skipped": true
+      },
+      "job_ref": {
+        "annotations": {
+          "created": "2026-07-29 07:36:38.509712+00:00",
+          "description": "Frozen N2 CAS(8e,8o) spanning-ansatz validation. circuit_sha256=bad07434a60e3feefcffb4e6476a2ed64ea436da5d6b8400c72aaa282da8a04e; replication_id=primary",
+          "modified": "2026-07-29 07:36:38.509712+00:00",
+          "name": "n2-56q-spanning-cost-20260729-153638",
+          "properties": {}
+        },
+        "backend_config_store": {
+          "attempt_batching": false,
+          "emulator_config": {
+            "error_model": {
+              "type": "NoErrorModel"
+            },
+            "runtime": {
+              "type": "HeliosRuntime"
+            },
+            "simulator": {
+              "backend": "auto",
+              "precision": 32,
+              "type": "MatrixProductStateSimulator"
+            }
+          },
+          "system_name": "Helios-1E",
+          "type": "HeliosConfig"
+        },
+        "id": "05b7ce94-3904-402a-a3b9-2af08bbcd4c5",
+        "job_type": "execute",
+        "last_message": "",
+        "last_status": "SUBMITTED",
+        "last_status_detail": [
+          "SUBMITTED",
+          "Job has been submitted to Nexus.",
+          null,
+          null,
+          null,
+          "2026-07-29T07:36:38.516161Z",
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "project": {
+          "annotations": {
+            "created": "2026-07-27 06:12:14.389115+00:00",
+            "modified": "2026-07-27 06:12:14.389115+00:00",
+            "name": "mettleq-n2-spanning-helios",
+            "properties": {}
+          },
+          "archived": false,
+          "contents_modified": "2026-07-29 07:31:56.257810+00:00",
+          "id": "caba2328-dd17-436b-8bf1-7bfa5e796423",
+          "type": "ProjectRef"
+        },
+        "type": "ExecuteJobRef"
+      },
+      "max_cost_hqc": 246.75,
+      "mode": "ideal",
+      "n_qubits": 56,
+      "replication_id": "primary",
+      "requested_seed": 137,
+      "seed_applied": false,
+      "seed_note": "Helios-1E rejects simulator/error-model seeds because they are ignored.",
+      "shots": 2000,
+      "status": "submitted",
+      "submitted_utc": "2026-07-29T07:36:38.270040+00:00",
+      "target": "Helios-1E",
+      "target_region": "Nexus account default"
+    },
+    "ideal_2000_attempt_1": {
+      "attempt": 1,
+      "backend_config": {
+        "attempt_batching": false,
+        "emulator_config": {
+          "error_model": {
+            "type": "NoErrorModel"
+          },
+          "runtime": {
+            "type": "HeliosRuntime"
+          },
+          "simulator": {
+            "type": "StatevectorSimulator"
+          }
+        },
+        "system_name": "Helios-1E",
+        "type": "HeliosConfig"
+      },
+      "emitter_package_sha256": "7c5d2e698e9bbb7142b0b8b38235f63371ce3339594c8dac669602e345f65636",
+      "emitter_source_sha256": "7a2ff1fc8727bc106ecc46316118afd11bdd6cc8f7c31a2ec7448fa2cc6709b4",
+      "emitter_validation": {
+        "skipped": true
+      },
+      "exception_type": "ResourceCreateFailed",
+      "failed_utc": "2026-07-29T07:31:57.027561+00:00",
+      "max_cost_hqc": 246.75,
+      "message": "Failed to create resource with status code: 400, message: {\"message\":\"Helios-1E statevector simulations must have a max n qubits between 0 and 32. for all submitted programs.\"}",
+      "mode": "ideal",
+      "n_qubits": 56,
+      "remote_action_completed": false,
+      "replication_id": "primary",
+      "requested_seed": 137,
+      "seed_applied": false,
+      "seed_note": "Helios-1E rejects simulator/error-model seeds because they are ignored.",
+      "shots": 2000,
+      "status": "submission-failed",
+      "submitted_utc": "2026-07-29T07:31:56.798793+00:00",
+      "target": "Helios-1E",
+      "target_region": "Nexus account default"
+    },
+    "prepare": {
+      "completed_utc": "2026-07-29T07:39:03.897542+00:00",
+      "emitter_validation": {
+        "skipped": true
+      },
+      "environment": {
+        "executable": "/mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/.venv-qtm/bin/python",
+        "packages": {
+          "ffsim": "0.0.83",
+          "guppylang": "0.21.16",
+          "guppylang-internals": "0.36.1",
+          "hugr": "0.16.0",
+          "numpy": "2.4.6",
+          "qiskit": "2.5.0",
+          "qnexus": "0.46.0",
+          "quantinuum-schemas": "7.7.1"
+        },
+        "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+        "python": "3.11.13 (main, Jun  4 2025, 08:57:29) [GCC 11.4.0]"
+      },
+      "frozen_operator": {
+        "circuit_sha256": "770bff2f225d3a87d45ce6f3db605cf09a61f2139f023940dd4ca96611e4f9d0",
+        "n_reps": 2,
+        "opposite_spin_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            9,
+            9
+          ],
+          [
+            10,
+            10
+          ],
+          [
+            11,
+            11
+          ],
+          [
+            12,
+            12
+          ],
+          [
+            13,
+            13
+          ],
+          [
+            14,
+            14
+          ],
+          [
+            15,
+            15
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            17,
+            17
+          ],
+          [
+            18,
+            18
+          ],
+          [
+            19,
+            19
+          ],
+          [
+            20,
+            20
+          ],
+          [
+            21,
+            21
+          ],
+          [
+            22,
+            22
+          ],
+          [
+            23,
+            23
+          ],
+          [
+            24,
+            24
+          ],
+          [
+            25,
+            25
+          ],
+          [
+            26,
+            26
+          ],
+          [
+            27,
+            27
+          ],
+          [
+            26,
+            27
+          ],
+          [
+            25,
+            27
+          ],
+          [
+            24,
+            27
+          ],
+          [
+            23,
+            27
+          ],
+          [
+            22,
+            27
+          ],
+          [
+            21,
+            27
+          ],
+          [
+            20,
+            27
+          ],
+          [
+            19,
+            27
+          ],
+          [
+            18,
+            27
+          ],
+          [
+            17,
+            27
+          ],
+          [
+            16,
+            27
+          ],
+          [
+            15,
+            27
+          ],
+          [
+            14,
+            27
+          ],
+          [
+            13,
+            27
+          ],
+          [
+            12,
+            27
+          ],
+          [
+            11,
+            27
+          ],
+          [
+            10,
+            27
+          ],
+          [
+            9,
+            27
+          ],
+          [
+            8,
+            27
+          ],
+          [
+            7,
+            27
+          ],
+          [
+            6,
+            27
+          ],
+          [
+            5,
+            27
+          ],
+          [
+            4,
+            27
+          ],
+          [
+            3,
+            27
+          ],
+          [
+            2,
+            27
+          ],
+          [
+            1,
+            27
+          ],
+          [
+            0,
+            27
+          ]
+        ],
+        "path": "/mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/analysis_56q/helios_56q_spanning/n2_56q_spanning_frozen.npz",
+        "same_spin_pairs": [
+          [
+            26,
+            27
+          ],
+          [
+            25,
+            27
+          ],
+          [
+            24,
+            27
+          ],
+          [
+            23,
+            27
+          ],
+          [
+            22,
+            27
+          ],
+          [
+            21,
+            27
+          ],
+          [
+            20,
+            27
+          ],
+          [
+            19,
+            27
+          ],
+          [
+            18,
+            27
+          ],
+          [
+            17,
+            27
+          ],
+          [
+            16,
+            27
+          ],
+          [
+            15,
+            27
+          ],
+          [
+            14,
+            27
+          ],
+          [
+            13,
+            27
+          ],
+          [
+            12,
+            27
+          ],
+          [
+            11,
+            27
+          ],
+          [
+            10,
+            27
+          ],
+          [
+            9,
+            27
+          ],
+          [
+            8,
+            27
+          ],
+          [
+            7,
+            27
+          ],
+          [
+            6,
+            27
+          ],
+          [
+            5,
+            27
+          ],
+          [
+            4,
+            27
+          ],
+          [
+            3,
+            27
+          ],
+          [
+            2,
+            27
+          ],
+          [
+            1,
+            27
+          ],
+          [
+            0,
+            27
+          ]
+        ],
+        "sha256": "92be35543ca237bb6b8e68cb7ac4accfdd36262358511caa78203b60ad016e21",
+        "source": "loaded"
+      },
+      "hamiltonian": {
+        "basis": "active-RHF orbitals from the exact tracker FCIDUMP",
+        "e_fci": 0.0,
+        "ecore": 0.0,
+        "nelec": [
+          7,
+          7
+        ],
+        "norb": 28,
+        "path": "/mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/analysis_56q/n2_56q.npz",
+        "sha256": "902b01fcb598db89d992f165175d3aef127182724b14870c469e7b9b939e687f"
+      },
+      "hugr": {
+        "angle_encoding": "guppy_halfturns = qiskit_radians / pi",
+        "n_qubits": 56,
+        "package_hash_serialization": "to_bytes",
+        "package_sha256": "7c5d2e698e9bbb7142b0b8b38235f63371ce3339594c8dac669602e345f65636",
+        "source_path": "/mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/analysis_56q/helios_56q_spanning/n2_56q_spanning_frozen_guppy.py",
+        "source_sha256": "7a2ff1fc8727bc106ecc46316118afd11bdd6cc8f7c31a2ec7448fa2cc6709b4"
+      },
+      "qiskit_circuit": {
+        "n_qubits": 56,
+        "sha256": "770bff2f225d3a87d45ce6f3db605cf09a61f2139f023940dd4ca96611e4f9d0",
+        "two_qubit_gates_prefusion": 0
+      },
+      "tournament": {
+        "spanning_ansatz_winner": {
+          "circuit": {
+            "sha256": "bypass",
+            "two_qubit_gates": 0
+          }
+        }
+      }
+    },
+    "upload": {
+      "completed_utc": "2026-07-29T07:39:20.885291+00:00",
+      "hugr_ref": {
+        "annotations": {
+          "created": "2026-07-29 07:39:20.606406+00:00",
+          "modified": "2026-07-29 07:39:20.620321+00:00",
+          "name": "n2-56q-spanning-7a2ff1fc8727",
+          "properties": {}
+        },
+        "id": "4269e860-d83b-4f0b-985f-ec34492dba5a",
+        "project": {
+          "annotations": {
+            "created": "2026-07-27 06:12:14.389115+00:00",
+            "modified": "2026-07-27 06:12:14.389115+00:00",
+            "name": "mettleq-n2-spanning-helios",
+            "properties": {}
+          },
+          "archived": false,
+          "contents_modified": "2026-07-29 07:39:16.246066+00:00",
+          "id": "caba2328-dd17-436b-8bf1-7bfa5e796423",
+          "type": "ProjectRef"
+        },
+        "type": "HUGRRef"
+      },
+      "package_sha256": "7c5d2e698e9bbb7142b0b8b38235f63371ce3339594c8dac669602e345f65636",
+      "project": {
+        "annotations": {
+          "created": "2026-07-27 06:12:14.389115+00:00",
+          "modified": "2026-07-27 06:12:14.389115+00:00",
+          "name": "mettleq-n2-spanning-helios",
+          "properties": {}
+        },
+        "archived": false,
+        "contents_modified": "2026-07-29 07:39:16.246066+00:00",
+        "id": "caba2328-dd17-436b-8bf1-7bfa5e796423",
+        "type": "ProjectRef"
+      },
+      "source_sha256": "7a2ff1fc8727bc106ecc46316118afd11bdd6cc8f7c31a2ec7448fa2cc6709b4"
+    }
+  },
+  "updated_utc": "2026-07-29T07:39:25.233005+00:00"
+}

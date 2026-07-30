@@ -1,0 +1,199 @@
+{
+  "protocol_version": 1,
+  "controller_decision": {
+    "unit": "For one pre-execution chemistry context and one declared resource kind, rank the available circuit, shot-count, and frozen recovery actions; select exactly one action before observing outcomes.",
+    "context_features": [
+      "geometry_angstrom",
+      "basis_variant",
+      "active_space",
+      "qubits",
+      "n_spatial_orbitals",
+      "noise_model",
+      "noise_probability",
+      "backend",
+      "emulator_mode"
+    ],
+    "action_features": [
+      "candidate_family",
+      "variant",
+      "repetitions",
+      "two_qubit_gates",
+      "shots",
+      "recovery_initialization",
+      "recovery_iterations",
+      "recovery_cap"
+    ],
+    "feature_allowlist": [
+      "geometry_angstrom",
+      "basis_variant",
+      "active_space",
+      "qubits",
+      "n_spatial_orbitals",
+      "noise_model",
+      "noise_probability",
+      "backend",
+      "emulator_mode",
+      "candidate_family",
+      "variant",
+      "repetitions",
+      "two_qubit_gates",
+      "shots",
+      "recovery_initialization",
+      "recovery_iterations",
+      "recovery_cap"
+    ],
+    "forbidden_at_decision_time": [
+      "label_energy_Ha",
+      "label_error_mHa",
+      "label_postselection_error_mHa",
+      "label_valid_sector_pct",
+      "label_unique_joint",
+      "label_cartesian_dimension",
+      "label_recovered_joint",
+      "label_runtime_seconds",
+      "label_cost_hqc",
+      "reference_energy_Ha",
+      "status",
+      "job_id",
+      "outcome_available",
+      "sample_sha256",
+      "sampling_seed",
+      "recovery_seed"
+    ],
+    "candidate_set_rule": "Candidates must share chemistry_group_key, reference stratum, evidence domain, and resource kind. Never compare exact-FCI and external-HCI labels or actual-HQC and proxy resources in one set."
+  },
+  "reference_policy": {
+    "primary_error_model": [
+      "geometry-specific reduced-space FCI",
+      "reduced-space FCI"
+    ],
+    "secondary_report_only": [
+      "independent tracker HCI comparison reference"
+    ],
+    "unknown_reference_kind": "exclude",
+    "rule": "External-HCI-labelled retained-MPS rows are never pooled with reduced-space exact-FCI rows. They may only receive a separately labelled descriptive evaluation."
+  },
+  "objective": {
+    "primary_label": "label_error_mHa",
+    "objective_vector": [
+      {
+        "name": "energy_error",
+        "column": "label_error_mHa",
+        "direction": "minimize",
+        "weight": 0.65
+      },
+      {
+        "name": "invalid_sector_fraction",
+        "column": "label_valid_sector_pct",
+        "transform": "1 - clip(value, 0, 100) / 100",
+        "direction": "minimize",
+        "weight": 0.2
+      },
+      {
+        "name": "resource",
+        "columns_in_priority_order": [
+          "label_cost_hqc",
+          "feature_gate_shot_proxy",
+          "shots"
+        ],
+        "direction": "minimize",
+        "weight": 0.15
+      }
+    ],
+    "score": "Within each candidate set, convert every available objective to a [0,1] midrank loss (0 best), compute 0.65*error + 0.20*invalid-sector + 0.15*resource, and renormalize weights over observed objectives.",
+    "missing_label_policy": {
+      "missing_error": "exclude from primary scoring and error metrics",
+      "missing_support": "omit support term and renormalize",
+      "missing_hqc": "use gate-shot proxy when present, otherwise shots; tag the resource kind and never pool it with actual HQC",
+      "minimum_score_terms": [
+        "energy_error",
+        "resource"
+      ],
+      "no_imputation_from_validation_or_test": true
+    }
+  },
+  "splits_and_uncertainty": {
+    "frozen_geometry_split": {
+      "train": "R=3.0 angstrom",
+      "validation": "R=1.1 angstrom",
+      "test": "R=1.5 angstrom"
+    },
+    "indivisible_groups": [
+      "chemistry_group_key",
+      "sample_group_key",
+      "split_group_key"
+    ],
+    "nested_prefix_rule": "All shot prefixes and recovery views of one sample stream remain in one split and count as one uncertainty cluster.",
+    "uncertainty": {
+      "method": "cluster bootstrap",
+      "cluster": "split_group_key",
+      "resamples": 2000,
+      "seed": 20260727,
+      "interval": "percentile 95%"
+    }
+  },
+  "metrics": {
+    "prediction": [
+      "split-group-balanced MAE in mHa",
+      "median absolute error in mHa",
+      "90th-percentile absolute error in mHa"
+    ],
+    "decision": [
+      "top-1 composite-score regret",
+      "Pareto-front selection rate",
+      "chemical-accuracy hit rate at 1.6 mHa where applicable",
+      "resource-cap violation rate"
+    ],
+    "reporting": "Report every metric by split, reference stratum, evidence domain, active space, and resource kind; no pooled headline across domains."
+  },
+  "non_learned_baselines": [
+    {
+      "name": "fewest_shots",
+      "rule": "choose the candidate with the fewest declared shots",
+      "tie_break": "fewest two-qubit gates, then record_id"
+    },
+    {
+      "name": "lowest_gate_shot_proxy",
+      "rule": "choose the smallest two_qubit_gates * shots",
+      "tie_break": "fewest shots, then record_id"
+    },
+    {
+      "name": "frozen_incumbent",
+      "rule": "prefer spanning_ansatz/reps2 with HF initialization, one recovery iteration, and no determinant cap when available",
+      "tie_break": "fewest shots, then record_id"
+    },
+    {
+      "name": "deterministic_hash_choice",
+      "rule": "choose the candidate with the smallest SHA-256 of protocol_hash + decision_set_key + record_id",
+      "purpose": "outcome-blind chance-like baseline"
+    }
+  ],
+  "prospective_protocol": {
+    "freeze_point": "Dataset hash, this protocol hash, preprocessing, features, action space, objectives, baselines, and seeds are frozen before fitting.",
+    "development": "Fit on train groups only; validation may choose one predeclared model/configuration once; test remains sealed.",
+    "final_test": "Evaluate the selected controller exactly once on R=1.5 test groups.",
+    "transfer_test": "Then evaluate without retraining on a newly acquired geometry or independent emulator sample stream whose hashes were unavailable at freeze time.",
+    "no_retuning": "Do not change features, weights, recovery policy, thresholds, candidate filtering, or seeds after validation/test outcomes."
+  },
+  "training_gate": {
+    "required_dataset_gates": [
+      "helios_ideal_completed",
+      "helios_noisy_completed",
+      "helios_noisy_replication_or_shot_curve",
+      "three_geometry_outcomes_loaded",
+      "minimum_usable_rows"
+    ],
+    "required_harness_gates": [
+      "schema_matches",
+      "no_feature_leakage",
+      "group_splits_disjoint",
+      "reference_policy_resolved",
+      "primary_split_coverage",
+      "source_snapshots_verified"
+    ],
+    "policy": "Training and controller selection are forbidden unless every required dataset and harness gate is true."
+  },
+  "protocol_sha256": "1109a43058fff6690486f4480ed68d63f81a9edc3d45ef55d080fdfcfc0c28e2",
+  "harness_path": "/mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/chemistry/reduced/evaluate_n2_controller.py",
+  "harness_sha256": "0fe6a8dc5ffb87df8cfbc6266232247a9ceecf17625b52a6a045764d5b70a7b0"
+}

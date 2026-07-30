@@ -89,13 +89,73 @@ def screen_pairs(t1, t2, norb, variant="D1", frac=None, mi=None):
     return aa, ab
 
 
+def spanning_pairs(t1, t2, norb, mi=None):
+    """Return a maximum-weight spanning interaction graph.
+
+    The same-spin pairs form a maximum spanning tree, so every orbital is
+    connected using only ``norb - 1`` edges.  Opposite-spin interactions retain
+    the on-site pairs plus those same tree edges.  This is a real sparse,
+    system-spanning architecture rather than an alias for D1.
+    """
+    matrix = (
+        np.abs(np.asarray(mi))
+        if mi is not None
+        else _coupling_importance(t1, t2, norb)
+    )
+    edges = sorted(
+        (
+            (float(matrix[i, j]), i, j)
+            for i in range(norb)
+            for j in range(i + 1, norb)
+        ),
+        reverse=True,
+    )
+    parent = list(range(norb))
+
+    def find(node):
+        while parent[node] != node:
+            parent[node] = parent[parent[node]]
+            node = parent[node]
+        return node
+
+    tree = []
+    for _, left, right in edges:
+        root_left, root_right = find(left), find(right)
+        if root_left == root_right:
+            continue
+        parent[root_right] = root_left
+        tree.append((left, right))
+        if len(tree) == norb - 1:
+            break
+    if norb > 1 and len(tree) != norb - 1:
+        raise RuntimeError("Could not construct a spanning interaction graph")
+    return tree, [(i, i) for i in range(norb)] + tree
+
+
 # ---------- 3. build the LUCJ operator ----------
 
-def build_lucj(t1, t2, norb, n_reps=1, variant="D1", interaction_pairs=None, mi=None):
+def build_lucj(
+    t1,
+    t2,
+    norb,
+    n_reps=1,
+    variant="D1",
+    interaction_pairs=None,
+    mi=None,
+    *,
+    optimize=False,
+    optimize_options=None,
+):
     if interaction_pairs is None:
         interaction_pairs = screen_pairs(t1, t2, norb, variant=variant, mi=mi)
     op = ffsim.UCJOpSpinBalanced.from_t_amplitudes(
-        t2, t1=t1, n_reps=n_reps, interaction_pairs=interaction_pairs)
+        t2,
+        t1=t1,
+        n_reps=n_reps,
+        interaction_pairs=interaction_pairs,
+        optimize=optimize,
+        options=optimize_options,
+    )
     return op, interaction_pairs
 
 

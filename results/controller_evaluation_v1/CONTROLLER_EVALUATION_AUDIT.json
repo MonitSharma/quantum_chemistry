@@ -1,0 +1,140 @@
+{
+  "audit_schema_version": 1,
+  "created_utc": "2026-07-27T09:00:13.847327+00:00",
+  "dataset": {
+    "path": "/home/monitsharma/n2-ai-dataset/controller_ready_v2/N2_CONTROLLER_DATASET.json",
+    "sha256": "b7e011f0ab81f2bec66bd88612f5a6551dad04f50cedaadc20a5d60b80494f3e",
+    "schema_version": 2,
+    "record_count": 700,
+    "usable_row_count": 384,
+    "controller_training_ready_recorded": false,
+    "controller_trained_recorded": false,
+    "controller_selected_recorded": false
+  },
+  "protocol": {
+    "sha256": "1109a43058fff6690486f4480ed68d63f81a9edc3d45ef55d080fdfcfc0c28e2",
+    "version": 1
+  },
+  "counts": {
+    "reference_strata": {
+      "primary_exact_fci": 378,
+      "secondary_external_hci": 6
+    },
+    "reference_kinds": {
+      "geometry-specific reduced-space FCI": 48,
+      "independent tracker HCI comparison reference": 6,
+      "reduced-space FCI": 330
+    },
+    "primary_rows_by_split": {
+      "test": 12,
+      "train": 354,
+      "validation": 12
+    },
+    "primary_split_groups": {
+      "train": 23,
+      "validation": 3,
+      "test": 3
+    },
+    "usable_rows_by_evidence_domain": {
+      "helios_ideal": 1,
+      "helios_noisy": 1,
+      "local_bitflip_proxy": 240,
+      "local_ideal_proxy": 48,
+      "retained_mps_classical": 6,
+      "selected_subspace_classical": 88
+    },
+    "usable_rows_by_resource_kind": {
+      "gate_shot_proxy": 290,
+      "shots_only": 94
+    }
+  },
+  "leakage_audit": {
+    "feature_violations": [],
+    "group_split_violations": {
+      "chemistry_group_key": [],
+      "sample_group_key": [],
+      "split_group_key": []
+    }
+  },
+  "reference_audit": {
+    "primary_exact_fci_rows": 378,
+    "secondary_report_only_rows": 6,
+    "unknown_usable_record_ids": []
+  },
+  "snapshot_audit": {
+    "checked": [
+      {
+        "name": "tournament",
+        "path": "/home/monitsharma/n2-ai-dataset/controller_ready_v2/source_snapshots/tournament_7704f1c72051c231.json",
+        "expected_sha256": "7704f1c72051c231f01b139c9a0045159fd080c31224f6de30e86717cf0fcfb2",
+        "actual_sha256": "7704f1c72051c231f01b139c9a0045159fd080c31224f6de30e86717cf0fcfb2"
+      },
+      {
+        "name": "matched_reps",
+        "path": "/home/monitsharma/n2-ai-dataset/controller_ready_v2/source_snapshots/matched_reps_b38397cd746d5784.json",
+        "expected_sha256": "b38397cd746d57845aeac2d4c9a5e83f3b57a35520ba5035d0454a65578e55fc",
+        "actual_sha256": "b38397cd746d57845aeac2d4c9a5e83f3b57a35520ba5035d0454a65578e55fc"
+      },
+      {
+        "name": "recovery_policy",
+        "path": "/home/monitsharma/n2-ai-dataset/controller_ready_v2/source_snapshots/recovery_policy_a1a5bb5aeb0e189a.json",
+        "expected_sha256": "a1a5bb5aeb0e189a8e0b97833af56db81945daadee65dfe9386fa97e08ca36f5",
+        "actual_sha256": "a1a5bb5aeb0e189a8e0b97833af56db81945daadee65dfe9386fa97e08ca36f5"
+      },
+      {
+        "name": "helios_manifest",
+        "path": "/home/monitsharma/n2-ai-dataset/controller_ready_v2/source_snapshots/helios_manifest_4354e6fe159cf16b.json",
+        "expected_sha256": "4354e6fe159cf16b451fd445784aa59ebd27dcf4df6800f2d34eb21de9c1be3b",
+        "actual_sha256": "4354e6fe159cf16b451fd445784aa59ebd27dcf4df6800f2d34eb21de9c1be3b"
+      },
+      {
+        "name": "mps_baseline",
+        "path": "/home/monitsharma/n2-ai-dataset/controller_ready_v2/source_snapshots/mps_baseline_f265ae1fa69b22e1.json",
+        "expected_sha256": "f265ae1fa69b22e1175f03ff76e01fad0de39ccde5c99f2f94645057922e6baa",
+        "actual_sha256": "f265ae1fa69b22e1175f03ff76e01fad0de39ccde5c99f2f94645057922e6baa"
+      },
+      {
+        "name": "geometry_manifest",
+        "path": "/home/monitsharma/n2-ai-dataset/controller_ready_v2/source_snapshots/geometry_manifest_9bfd843872642494.json",
+        "expected_sha256": "9bfd843872642494598f4c4b53b98b5fcaefcda4e95b6e776a41c8888ab0c65c",
+        "actual_sha256": "9bfd843872642494598f4c4b53b98b5fcaefcda4e95b6e776a41c8888ab0c65c"
+      },
+      {
+        "name": "geometry_pilot",
+        "path": "/home/monitsharma/n2-ai-dataset/controller_ready_v2/source_snapshots/geometry_pilot_39c79fdf061fbd2d.json",
+        "expected_sha256": "39c79fdf061fbd2d43b03e5ac865f871f2825967a50332582c07b19d3473ebe6",
+        "actual_sha256": "39c79fdf061fbd2d43b03e5ac865f871f2825967a50332582c07b19d3473ebe6"
+      },
+      {
+        "name": "classical_baselines",
+        "path": "/home/monitsharma/n2-ai-dataset/controller_ready_v2/source_snapshots/classical_baselines_2a2f8b3ab84ede21.json",
+        "expected_sha256": "2a2f8b3ab84ede21e9b8a698d5b23cbb1dbe9d3444331bb92d5576d5cd590e6a",
+        "actual_sha256": "2a2f8b3ab84ede21e9b8a698d5b23cbb1dbe9d3444331bb92d5576d5cd590e6a"
+      }
+    ],
+    "failures": []
+  },
+  "dataset_gates": {
+    "helios_ideal_completed": true,
+    "helios_noisy_completed": true,
+    "helios_noisy_replication_or_shot_curve": false,
+    "three_geometry_outcomes_loaded": true,
+    "minimum_usable_rows": true
+  },
+  "harness_gates": {
+    "schema_matches": true,
+    "no_feature_leakage": true,
+    "group_splits_disjoint": true,
+    "reference_policy_resolved": true,
+    "primary_split_coverage": true,
+    "source_snapshots_verified": true
+  },
+  "controller_training_eligible": false,
+  "controller_training_performed": false,
+  "controller_selection_performed": false,
+  "blocking_reasons": [
+    "dataset gate false: helios_noisy_replication_or_shot_curve"
+  ],
+  "status": "TRAINING_INTENTIONALLY_BLOCKED",
+  "harness_sha256": "0fe6a8dc5ffb87df8cfbc6266232247a9ceecf17625b52a6a045764d5b70a7b0"
+}

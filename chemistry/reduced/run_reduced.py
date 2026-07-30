@@ -25,7 +25,7 @@ from lucj_to_guppy import lucj_qiskit_circuit
 from sqd_core import (bitstrings_to_ci_strs, filter_by_particle_number,
                       sqd_energy, hf_determinant)
 from sqd_recovery import score_recovery
-from pytket.extensions.qiskit import AerBackend, qiskit_to_tk
+
 
 
 def build_reduced_system(atom, basis, ncas, nelecas):
@@ -46,9 +46,36 @@ def build_reduced_system(atom, basis, ncas, nelecas):
 
 
 def sample(tqc, n_shots, seed=1):
-    mc = tqc.copy(); mc.measure_all()
-    b = AerBackend(); comp = b.get_compiled_circuit(qiskit_to_tk(mc))
-    return np.asarray(b.get_result(b.process_circuit(comp, n_shots=n_shots, seed=seed)).get_shots())
+    import qiskit
+    import cudaq
+    import numpy as np
+    from cudaq_bridge import qiskit_to_cudaq
+    
+    tqc_copy = tqc.copy()
+    tqc_copy.measure_all()
+    
+    # Transpile to basic gates supported by CUDA-Q
+    tqc_transpiled = qiskit.transpile(tqc_copy, basis_gates=['rx', 'ry', 'rz', 'cx', 'h', 'x', 'y', 'z', 's', 'sdg', 't', 'tdg'])
+    
+    # Build kernel
+    kernel = qiskit_to_cudaq(tqc_transpiled)
+    cudaq.set_target("nvidia")
+    
+    # Execute sample
+    result = cudaq.sample(kernel, shots_count=n_shots)
+    
+    # Reconstruct shots array from histogram
+    arr = []
+    for bitstring, count in result.items():
+        bits = [int(b) for b in reversed(bitstring)]
+        for _ in range(count):
+            arr.append(bits)
+            
+    # Shuffle the array to simulate chronological measurement
+    np.random.seed(seed)
+    np.random.shuffle(arr)
+    
+    return np.asarray(arr, dtype=np.int8)
 
 
 def inject_bitflip(shots, p, seed=0):

@@ -1,0 +1,13 @@
+{
+  "pid": 2511,
+  "started_unix": 1785142705.5036342,
+  "finished_unix": 1785143171.0967202,
+  "samples": 465,
+  "interval_seconds": 1.0,
+  "peak_rss_bytes_from_monitor_start": 3834044416,
+  "peak_vms_bytes_from_monitor_start": 10446721024,
+  "peak_scratch_bytes_from_monitor_start": 635336827,
+  "last_rss_bytes": 2878107648,
+  "last_vms_bytes": 9391403008,
+  "scope_note": "Independent monitor started during the M=500 stage because the driver's in-process psutil counter did not include block2 native allocations."
+}

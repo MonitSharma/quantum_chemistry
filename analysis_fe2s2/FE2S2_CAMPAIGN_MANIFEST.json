@@ -1,0 +1,458 @@
+{
+  "charge": -2,
+  "classical_baselines": {
+    "CCSD": {
+      "converged": false,
+      "correlation_energy_Eh": -0.19989322141900906,
+      "energy_Eh": -116.40570933988958,
+      "status": "baseline only; do not promote if unconverged"
+    },
+    "DMRG": {
+      "required_continuation": "smoke M=250,500 then staged M=500,1000,2000,4000 with SU(2) and convergence gates",
+      "status": "not run: pyblock2 is absent from the active WSL environment"
+    },
+    "RHF": {
+      "converged": true,
+      "energy_Eh": -116.20581611847058
+    },
+    "matched_subspace_metric": "Cartesian unique-alpha x unique-beta dimension",
+    "rows": [
+      {
+        "actual_cartesian_dimension": 16,
+        "energy_Eh": -116.22721208769732,
+        "error_vs_tracker_HCI_mHa": 378.21291230267207,
+        "method": "mean-field-diagonal-selected-CI",
+        "n_unique_alpha": 4,
+        "n_unique_beta": 4,
+        "seed": null,
+        "target_cartesian_dimension": 16
+      },
+      {
+        "actual_cartesian_dimension": 16,
+        "energy_Eh": -114.46895684760838,
+        "error_vs_tracker_HCI_mHa": 2136.4681523916147,
+        "method": "uniform-random-valid",
+        "n_unique_alpha": 4,
+        "n_unique_beta": 4,
+        "seed": 1,
+        "target_cartesian_dimension": 16
+      },
+      {
+        "actual_cartesian_dimension": 16,
+        "energy_Eh": -114.59404035678979,
+        "error_vs_tracker_HCI_mHa": 2011.3846432102064,
+        "method": "uniform-random-valid",
+        "n_unique_alpha": 4,
+        "n_unique_beta": 4,
+        "seed": 2,
+        "target_cartesian_dimension": 16
+      },
+      {
+        "actual_cartesian_dimension": 16,
+        "energy_Eh": -114.76624530839305,
+        "error_vs_tracker_HCI_mHa": 1839.1796916069438,
+        "method": "uniform-random-valid",
+        "n_unique_alpha": 4,
+        "n_unique_beta": 4,
+        "seed": 3,
+        "target_cartesian_dimension": 16
+      },
+      {
+        "actual_cartesian_dimension": 64,
+        "energy_Eh": -116.22996997216286,
+        "error_vs_tracker_HCI_mHa": 375.455027837134,
+        "method": "mean-field-diagonal-selected-CI",
+        "n_unique_alpha": 8,
+        "n_unique_beta": 8,
+        "seed": null,
+        "target_cartesian_dimension": 64
+      },
+      {
+        "actual_cartesian_dimension": 64,
+        "energy_Eh": -114.66702253021587,
+        "error_vs_tracker_HCI_mHa": 1938.4024697841228,
+        "method": "uniform-random-valid",
+        "n_unique_alpha": 8,
+        "n_unique_beta": 8,
+        "seed": 1,
+        "target_cartesian_dimension": 64
+      },
+      {
+        "actual_cartesian_dimension": 64,
+        "energy_Eh": -115.1015467113101,
+        "error_vs_tracker_HCI_mHa": 1503.87828868989,
+        "method": "uniform-random-valid",
+        "n_unique_alpha": 8,
+        "n_unique_beta": 8,
+        "seed": 2,
+        "target_cartesian_dimension": 64
+      },
+      {
+        "actual_cartesian_dimension": 64,
+        "energy_Eh": -114.23412616932204,
+        "error_vs_tracker_HCI_mHa": 2371.298830677958,
+        "method": "uniform-random-valid",
+        "n_unique_alpha": 8,
+        "n_unique_beta": 8,
+        "seed": 3,
+        "target_cartesian_dimension": 64
+      },
+      {
+        "actual_cartesian_dimension": 256,
+        "energy_Eh": -116.23065254813426,
+        "error_vs_tracker_HCI_mHa": 374.7724518657378,
+        "method": "mean-field-diagonal-selected-CI",
+        "n_unique_alpha": 16,
+        "n_unique_beta": 16,
+        "seed": null,
+        "target_cartesian_dimension": 256
+      },
+      {
+        "actual_cartesian_dimension": 256,
+        "energy_Eh": -115.1758507687554,
+        "error_vs_tracker_HCI_mHa": 1429.574231244601,
+        "method": "uniform-random-valid",
+        "n_unique_alpha": 16,
+        "n_unique_beta": 16,
+        "seed": 1,
+        "target_cartesian_dimension": 256
+      },
+      {
+        "actual_cartesian_dimension": 256,
+        "energy_Eh": -115.10059497513743,
+        "error_vs_tracker_HCI_mHa": 1504.8300248625708,
+        "method": "uniform-random-valid",
+        "n_unique_alpha": 16,
+        "n_unique_beta": 16,
+        "seed": 2,
+        "target_cartesian_dimension": 256
+      },
+      {
+        "actual_cartesian_dimension": 256,
+        "energy_Eh": -114.82678296132814,
+        "error_vs_tracker_HCI_mHa": 1778.6420386718619,
+        "method": "uniform-random-valid",
+        "n_unique_alpha": 16,
+        "n_unique_beta": 16,
+        "seed": 3,
+        "target_cartesian_dimension": 256
+      }
+    ]
+  },
+  "cost_and_execution_gate": {
+    "SC_cost_status": "pending; this program intentionally made no Nexus call",
+    "SC_system": "Helios-1SC",
+    "emulator_production_authorized": false,
+    "proposed_cost_points_shots": [
+      1,
+      10,
+      50,
+      100
+    ],
+    "real_hardware_authorized": false,
+    "real_hardware_total_cap_HQC": 1000.0,
+    "stop_if": [
+      "Helios-1SC syntax fails",
+      "predicted hardware campaign exceeds 1000 HQC",
+      "returned ideal shots fail 30-electron (15,15) sector validation",
+      "CCSD/DMRG/recovery provenance changes after freeze"
+    ]
+  },
+  "created_utc": "2026-07-29T10:54:27.246329+00:00",
+  "environment": {
+    "numpy": "2.4.6",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "python": "3.11.13 (main, Jun  4 2025, 08:57:29) [GCC 11.4.0]"
+  },
+  "fcidump": {
+    "canonical_hash_match": true,
+    "ecore_Eh": 0.0,
+    "path": "/mnt/c/Users/monitsharma/Downloads/SMU-Quantum-Repos/qat-peaked-p11-p12/quantum-advantage-tracker.github.io-main/data/variational-problems/hamiltonians/2fe_2s/2fe_2s_30e_20o.fcidump",
+    "sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7"
+  },
+  "frozen_candidate": {
+    "amplitude_npz": "/mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/analysis_fe2s2/fe2s2_ccsd_seed.npz",
+    "amplitude_npz_sha256": "8c20396028768f42a78f3b984e1554a56c64855a02cdec491a2408a9109a75dc",
+    "circuit_sha256": "7010ee521f6990d59ec36faa0585ba5b278ea44f1d895acbb4ad3d9988d0569f",
+    "guppy_source": "/mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/analysis_fe2s2/fe2s2_spanning_r1_guppy.py",
+    "guppy_source_sha256": "7c0d44789842de74ad7a5860b9eddcb75fae1ce90a367c7591f6630bbf0357e1",
+    "label": "fe2s2-spanning-r1-ccsd-seeded",
+    "molecule_specific_angles": true,
+    "n2_angles_reused": false,
+    "n_qubits": 40,
+    "n_reps": 1,
+    "operator_npz": "/mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/analysis_fe2s2/fe2s2_spanning_r1_operator.npz",
+    "operator_npz_sha256": "01e8e949dbb819aafa3b28d60da357e308895c848935bb285d2eb0a3aaeca88f",
+    "opposite_spin_pairs": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        7,
+        7
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        9,
+        9
+      ],
+      [
+        10,
+        10
+      ],
+      [
+        11,
+        11
+      ],
+      [
+        12,
+        12
+      ],
+      [
+        13,
+        13
+      ],
+      [
+        14,
+        14
+      ],
+      [
+        15,
+        15
+      ],
+      [
+        16,
+        16
+      ],
+      [
+        17,
+        17
+      ],
+      [
+        18,
+        18
+      ],
+      [
+        19,
+        19
+      ],
+      [
+        0,
+        19
+      ],
+      [
+        0,
+        18
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        17
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        16
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        15
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        0,
+        14
+      ],
+      [
+        0,
+        13
+      ],
+      [
+        0,
+        12
+      ],
+      [
+        0,
+        11
+      ],
+      [
+        0,
+        10
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        0,
+        7
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        0,
+        9
+      ]
+    ],
+    "qpy": "/mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/analysis_fe2s2/fe2s2_spanning_r1.qpy",
+    "qpy_sha256": "85e0fe49d3d24d0aec001fb6fffcae5825c12713f964d3ecd9fed97b564df246",
+    "same_spin_pairs": [
+      [
+        0,
+        19
+      ],
+      [
+        0,
+        18
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        17
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        16
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        15
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        0,
+        14
+      ],
+      [
+        0,
+        13
+      ],
+      [
+        0,
+        12
+      ],
+      [
+        0,
+        11
+      ],
+      [
+        0,
+        10
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        0,
+        7
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        0,
+        9
+      ]
+    ],
+    "status": "frozen Helios-1SC cost candidate; CCSD seed is unconverged",
+    "system_npz": "/mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/analysis_fe2s2/fe2s2_40q_rhf_basis.npz",
+    "system_npz_sha256": "39c838309423ca7ce0eb0793023aedcb3ad4eaddf692b043c86a2f4e65228973",
+    "two_qubit_gates_prefusion": 2292
+  },
+  "instance": "synthetic [Fe2S2(SCH3)4]2- CAS(30e,20o)",
+  "orbital_provenance": {
+    "circuit_and_recovery_basis": "RHF canonical rotation within the same 20-orbital active space",
+    "method": "localized DFT / BP86 / TZP-DKH / sf-X2C",
+    "mo_coefficient_sha256": "d2534f9da113084539b987bd0618762dcc0b357c1973033ee5e4b3a68330d894",
+    "source_fcidump_basis": "tracker localized active orbitals",
+    "tracker_description_present": false,
+    "tracker_readme": null,
+    "tracker_submissions": null
+  },
+  "references": {
+    "fresh_local_FCI_candidate_Eh": -116.60560149015248,
+    "fresh_local_FCI_status": "unconverged with <S^2>=0.009266; not an exact reference",
+    "legacy_local_energy_Eh": -116.6054788854,
+    "legacy_local_reference_status": "provenance-poor; do not use as exact truth",
+    "reference_kind": "external selected-CI benchmark; not exact FCI",
+    "tracker_HCI_energy_Eh": -116.605425,
+    "tracker_submissions": []
+  },
+  "schema_version": 1,
+  "target_sector": {
+    "ms2": 0,
+    "n_alpha": 15,
+    "n_beta": 15,
+    "n_electrons": 30,
+    "n_orbitals": 20,
+    "target_spin": "singlet S=0",
+    "target_spin_squared": 0.0
+  }
+}

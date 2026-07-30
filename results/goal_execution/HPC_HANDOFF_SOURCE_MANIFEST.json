@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-07-27T09:00:10.993Z",
+  "handoff_kind": "content-addressed dirty-worktree overlay; no user changes committed",
+  "base_git_commit": "26b9b0ef3684a4a8e3e9e32b001464da84e0f3b1",
+  "validated_environment": {
+    "python": "3.11.13",
+    "block2": "0.5.3",
+    "numpy": "2.4.6",
+    "psutil": "7.2.2",
+    "local_interpreter": "/home/monitsharma/.venv-block2/bin/python"
+  },
+  "instructions": [
+    "Start from the exact base commit, then overlay the listed files.",
+    "Overlay every listed file from this workspace without normalizing line endings.",
+    "Verify each SHA-256 before launching; any mismatch invalidates this handoff identity.",
+    "Archive this manifest and pip freeze with every HPC result."
+  ],
+  "files": [
+    {
+      "path": "chemistry/validate/dmrg.py",
+      "sha256": "7e9964e8d0795f3065ff7841c86e8bbe5854f971e702ee99961f9d6ed4b7a1ec"
+    },
+    {
+      "path": "chemistry/validate/run_n2_curve.py",
+      "sha256": "6b74fd5b4f33c12ad1d9e84c93ab7641e503a5c3b2ce5c3b8fe45cf5dc807f38"
+    },
+    {
+      "path": "chemistry/validate/summarize_n2.py",
+      "sha256": "6b931afbed52e1164ec321d4b8012b408cd17850a532a1ca46bc4f8de25632f5"
+    },
+    {
+      "path": "chemistry/validate/test_n2_hpc_profile.py",
+      "sha256": "3e59004f704b951bd632954f0cf5413f0cd0cef36750f8ca7a32d325535adbd2"
+    },
+    {
+      "path": "chemistry/validate/run_dmrg_benchmarks.py",
+      "sha256": "ad86fce71787064dd36a5ea1f20c3e232808f326f82e58de7dc2e2b1e86532e4"
+    },
+    {
+      "path": "chemistry/validate/build_4fe4s_launch_packet.py",
+      "sha256": "dc61b59f3decc72ddf105d8991eaca7c91480b9b58dca6361969ff30ddfa2f3d"
+    }
+  ]
+}

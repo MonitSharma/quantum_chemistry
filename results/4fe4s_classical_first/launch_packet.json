@@ -1,0 +1,369 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-07-29T04:15:05.646129+00:00",
+  "hqc_spent_by_builder": 0,
+  "identity": {
+    "instance": "4fe_4s_54e_36o",
+    "norb": 36,
+    "nelec": 54,
+    "ms2": 0,
+    "n_qubits_without_ancillas": 72,
+    "target_total_spin_s": 0,
+    "fcidump_sha256": "4ef1d5750ddd9896bb418c5cec7ce89df4fe6da92c8ff772d4c5e19d06cd0e53",
+    "basis_provenance": "localized Fe 3d and S 3p active orbitals from BP86/TZP-DKH with sf-X2C, per tracker Hamiltonian README"
+  },
+  "input_artifacts": {
+    "fcidump": {
+      "path": "/mnt/c/Users/monitsharma/Downloads/SMU-Quantum-Repos/qat-peaked-p11-p12/quantum-advantage-tracker.github.io-main/data/variational-problems/hamiltonians/4fe_4s/4fe_4s_54e_36o.fcidump",
+      "sha256": "4ef1d5750ddd9896bb418c5cec7ce89df4fe6da92c8ff772d4c5e19d06cd0e53"
+    },
+    "tracker_readme": {
+      "path": "/mnt/c/Users/monitsharma/Downloads/SMU-Quantum-Repos/qat-peaked-p11-p12/quantum-advantage-tracker.github.io-main/data/variational-problems/hamiltonians/4fe_4s/README.md",
+      "sha256": "ada5027233bc793cc82623b09a86c7e6a580715b468c2fc7b310dd044b15ad47"
+    },
+    "tracker_submissions": {
+      "path": "/mnt/c/Users/monitsharma/Downloads/SMU-Quantum-Repos/qat-peaked-p11-p12/quantum-advantage-tracker.github.io-main/data/variational-problems/submissions.json",
+      "sha256": "03dd63e141d9d01c7c58af1e28132b19a6b1c0d953faac4bea80870f444feb2c"
+    },
+    "fresh_dmrg": {
+      "path": "/mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/results/production_fresh/4fe4s/4fe_4s_54e_36o/laptop_fiedler_seed1234/result.json",
+      "sha256": "f16321fee7f5e8b8f00a694045a825db95591075caf4da6728b73615013f4089"
+    },
+    "legacy_dmrg": {
+      "path": "/mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/results/4fe4s_dmrg_results.json",
+      "sha256": "cc200df245a9bf2b76a1fe4743cd6af1c7af447421044a2b9e4030cd1505a75e"
+    },
+    "candidates": {
+      "path": "/mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/results/4fe4s_classical_first/candidate_results.json",
+      "sha256": "aa2e77dd1581d095557472a92c291c53a13ebf935b87d7994bb25bbf01e5dce0"
+    },
+    "costs": {
+      "path": "/mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/results/lucj_helios_cost.json",
+      "sha256": "021148c386f33c4559f3912ae254c5657505b3d7a704760163c7e2373c8e8f88"
+    }
+  },
+  "full_system_classical_evidence": [
+    {
+      "method": "RHF",
+      "energy_ha": -326.54741547585223,
+      "source_kind": "tracker full 54e/36o",
+      "converged": null,
+      "delta_vs_best_trimci_mha": 627.5845241477782
+    },
+    {
+      "method": "CISD",
+      "energy_ha": -326.7421234190204,
+      "source_kind": "tracker full 54e/36o",
+      "converged": null,
+      "delta_vs_best_trimci_mha": 432.87658097960957
+    },
+    {
+      "method": "local DMRG legacy M=500",
+      "energy_ha": -326.8330034080638,
+      "source_kind": "local claimed full 54e/36o; raw FCIDUMP hash absent",
+      "provenance_verified": false,
+      "converged": false,
+      "delta_vs_best_trimci_mha": 341.99659193620846
+    },
+    {
+      "method": "local DMRG fresh M=500",
+      "energy_ha": -326.86192763231753,
+      "source_kind": "local full 54e/36o",
+      "provenance_verified": true,
+      "converged": false,
+      "delta_vs_best_trimci_mha": 313.07236768248004
+    },
+    {
+      "method": "SQD tracker",
+      "energy_ha": -326.913,
+      "source_kind": "external full 54e/36o",
+      "converged": null,
+      "delta_vs_best_trimci_mha": 262.00000000000045
+    },
+    {
+      "method": "TrimCI_202511_6e7",
+      "energy_ha": -327.175,
+      "source_kind": "external full 54e/36o",
+      "converged": null,
+      "delta_vs_best_trimci_mha": 0.0
+    }
+  ],
+  "dmrg_assessment": {
+    "fresh_status": "historical_interrupted_not_resumable",
+    "fresh_raw_status": "running",
+    "fresh_scratch": "/mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/results/production_fresh/4fe4s/4fe_4s_54e_36o/laptop_fiedler_seed1234/scratch",
+    "fresh_scratch_exists": false,
+    "fresh_resumable": false,
+    "fresh_converged": false,
+    "fresh_completed_bond_dimensions": [
+      250,
+      500
+    ],
+    "fresh_stages": [
+      {
+        "bond_dimension": 250,
+        "energy_ha": -326.81195738255946,
+        "discarded_weight": 0.0008995408661865524,
+        "sweeps": 20,
+        "converged": false,
+        "phase": "forward"
+      },
+      {
+        "bond_dimension": 500,
+        "energy_ha": -326.86192763231753,
+        "discarded_weight": 0.0011310361626557246,
+        "sweeps": 20,
+        "converged": false,
+        "phase": "forward"
+      }
+    ],
+    "best_fresh_energy_ha": -326.86192763231753,
+    "legacy_best_energy_ha": -326.8330034080638,
+    "legacy_fcidump_hash_present": false,
+    "m500_replication_spread_mha": 28.924224253728426,
+    "conclusion": "not converged; no extrapolation is defensible from two incomplete bond dimensions and inconsistent M=500 replicas"
+  },
+  "hci_assessment": {
+    "full_system_hci_artifact_present": false,
+    "conclusion": "no full 54e/36o HCI/SHCI evidence was found; do not relabel TrimCI as HCI"
+  },
+  "reduced_proxy": {
+    "definition": "frozen 23 doubly occupied orbitals, CAS(8e,8o), then active-RHF orbital rotation",
+    "ncore": 23,
+    "norb": 8,
+    "nelec": [
+      4,
+      4
+    ],
+    "n_qubits": 16,
+    "ecore_ha": -320.30827404358405,
+    "hf_energy_ha": -326.5474154727441,
+    "ccsd_energy_ha": -326.58274227233335,
+    "fci_energy_ha": -326.5829228112775,
+    "warning": "energies and rankings in this proxy are not full 54e/36o accuracy evidence"
+  },
+  "candidate_summary": [
+    {
+      "label": "s-chain-r1",
+      "full_two_qubit_gates_prefusion": 7048,
+      "reduced_two_qubit_gates_prefusion": 380,
+      "reduced_proxy": {
+        "50": {
+          "n_seeds": 3,
+          "mean_valid_pct": 65.33333333333333,
+          "mean_observed_joint_determinants": 3.3333333333333335,
+          "mean_recovered_determinants": 3.6666666666666665,
+          "mean_score_error_mha": 28.112298015704102,
+          "worst_score_error_mha": 35.507338529896515
+        },
+        "100": {
+          "n_seeds": 3,
+          "mean_valid_pct": 64.66666666666667,
+          "mean_observed_joint_determinants": 2.6666666666666665,
+          "mean_recovered_determinants": 4.666666666666667,
+          "mean_score_error_mha": 28.082466330261013,
+          "worst_score_error_mha": 35.50733853336396
+        },
+        "500": {
+          "n_seeds": 3,
+          "mean_valid_pct": 63.93333333333334,
+          "mean_observed_joint_determinants": 11.0,
+          "mean_recovered_determinants": 14.333333333333334,
+          "mean_score_error_mha": 12.969112893074453,
+          "worst_score_error_mha": 13.261836226035939
+        },
+        "2000": {
+          "n_seeds": 3,
+          "mean_valid_pct": 63.75,
+          "mean_observed_joint_determinants": 23.666666666666668,
+          "mean_recovered_determinants": 29.333333333333332,
+          "mean_score_error_mha": 5.176086963407063,
+          "worst_score_error_mha": 12.673594199839044
+        }
+      }
+    },
+    {
+      "label": "spanning-tree-1-r1",
+      "full_two_qubit_gates_prefusion": 7072,
+      "reduced_two_qubit_gates_prefusion": 408,
+      "reduced_proxy": {
+        "50": {
+          "n_seeds": 3,
+          "mean_valid_pct": 65.33333333333333,
+          "mean_observed_joint_determinants": 3.6666666666666665,
+          "mean_recovered_determinants": 5.0,
+          "mean_score_error_mha": 13.290080927257955,
+          "worst_score_error_mha": 13.325845045358164
+        },
+        "100": {
+          "n_seeds": 3,
+          "mean_valid_pct": 64.66666666666667,
+          "mean_observed_joint_determinants": 3.3333333333333335,
+          "mean_recovered_determinants": 6.666666666666667,
+          "mean_score_error_mha": 13.269077674749497,
+          "worst_score_error_mha": 13.321724969671322
+        },
+        "500": {
+          "n_seeds": 3,
+          "mean_valid_pct": 63.93333333333334,
+          "mean_observed_joint_determinants": 11.333333333333334,
+          "mean_recovered_determinants": 17.0,
+          "mean_score_error_mha": 9.502498388125483,
+          "worst_score_error_mha": 13.20321847873629
+        },
+        "2000": {
+          "n_seeds": 3,
+          "mean_valid_pct": 63.75,
+          "mean_observed_joint_determinants": 23.666666666666668,
+          "mean_recovered_determinants": 34.333333333333336,
+          "mean_score_error_mha": 1.6699449679056972,
+          "worst_score_error_mha": 2.4415081573465613
+        }
+      }
+    },
+    {
+      "label": "spanning-tree-2-r1",
+      "full_two_qubit_gates_prefusion": 7088,
+      "reduced_two_qubit_gates_prefusion": 408,
+      "reduced_proxy": {
+        "50": {
+          "n_seeds": 3,
+          "mean_valid_pct": 65.33333333333333,
+          "mean_observed_joint_determinants": 3.6666666666666665,
+          "mean_recovered_determinants": 5.0,
+          "mean_score_error_mha": 13.290080927257955,
+          "worst_score_error_mha": 13.325845045358164
+        },
+        "100": {
+          "n_seeds": 3,
+          "mean_valid_pct": 64.66666666666667,
+          "mean_observed_joint_determinants": 3.3333333333333335,
+          "mean_recovered_determinants": 6.666666666666667,
+          "mean_score_error_mha": 13.269077674749497,
+          "worst_score_error_mha": 13.321724969671322
+        },
+        "500": {
+          "n_seeds": 3,
+          "mean_valid_pct": 63.93333333333334,
+          "mean_observed_joint_determinants": 11.333333333333334,
+          "mean_recovered_determinants": 17.0,
+          "mean_score_error_mha": 9.499671881712857,
+          "worst_score_error_mha": 13.194738959498409
+        },
+        "2000": {
+          "n_seeds": 3,
+          "mean_valid_pct": 63.75,
+          "mean_observed_joint_determinants": 23.666666666666668,
+          "mean_recovered_determinants": 34.666666666666664,
+          "mean_score_error_mha": 1.6351322090410274,
+          "worst_score_error_mha": 2.3370698807525514
+        }
+      }
+    },
+    {
+      "label": "spanning-tree-3-r1",
+      "full_two_qubit_gates_prefusion": 7064,
+      "reduced_two_qubit_gates_prefusion": 408,
+      "reduced_proxy": {
+        "50": {
+          "n_seeds": 3,
+          "mean_valid_pct": 65.33333333333333,
+          "mean_observed_joint_determinants": 3.6666666666666665,
+          "mean_recovered_determinants": 5.0,
+          "mean_score_error_mha": 13.290080927257955,
+          "worst_score_error_mha": 13.325845045358164
+        },
+        "100": {
+          "n_seeds": 3,
+          "mean_valid_pct": 64.66666666666667,
+          "mean_observed_joint_determinants": 3.3333333333333335,
+          "mean_recovered_determinants": 6.666666666666667,
+          "mean_score_error_mha": 13.269077674749497,
+          "worst_score_error_mha": 13.321724969671322
+        },
+        "500": {
+          "n_seeds": 3,
+          "mean_valid_pct": 63.93333333333334,
+          "mean_observed_joint_determinants": 11.333333333333334,
+          "mean_recovered_determinants": 17.0,
+          "mean_score_error_mha": 9.460716625066349,
+          "worst_score_error_mha": 13.077873189558886
+        },
+        "2000": {
+          "n_seeds": 3,
+          "mean_valid_pct": 63.75,
+          "mean_observed_joint_determinants": 23.0,
+          "mean_recovered_determinants": 33.333333333333336,
+          "mean_score_error_mha": 1.7672239249388138,
+          "worst_score_error_mha": 2.253033391639292
+        }
+      }
+    }
+  ],
+  "helios_sc_cost": {
+    "source": "existing Helios-1SC result",
+    "candidate_architecture": "S-r1 / s-chain-r1",
+    "variant": "S",
+    "n_reps": 1,
+    "n_qubits": 72,
+    "screened_pairs_aa": 35,
+    "screened_pairs_ab": 36,
+    "screened_pairs_total": 71,
+    "n2q_prefusion": 7048,
+    "cost_1_shot_hqc": 25.0,
+    "cost_100_shots_hqc": 1981.0,
+    "confidence_1_shot": 95.0,
+    "confidence_100_shots": 95.0,
+    "fixed_overhead_hqc": 5.242424242424242,
+    "marginal_hqc_per_shot": 19.757575757575758,
+    "shots_per_2400_hqc": 121,
+    "shots_per_5000_hqc": 252,
+    "shots_per_7000_hqc": 354,
+    "frozen_finalist_requires_recost": true
+  },
+  "support_assessment": {
+    "full_system_support_measured": false,
+    "reduced_50_shot_proxy_available": true,
+    "transfer_claim_allowed": false,
+    "stop_condition": "do not launch 72q if the frozen 1000-HQC shot count lacks a predeclared, evidence-backed determinant-support target"
+  },
+  "proposed_hardware_pilot": {
+    "authorized": false,
+    "candidate": "s-chain-r1",
+    "scientific_purpose": "shot-limited full-system support pilot only; not an energy/convergence claim",
+    "shots": 50,
+    "predicted_hqc_from_existing_sc_model": 993.1212121212121,
+    "hard_max_cost_hqc": 1000,
+    "required_before_submission": [
+      "explicit new user approval",
+      "2Fe-2S 40q de-risk gate passes",
+      "freeze molecule-specific parameters and HUGR hash",
+      "fresh Helios-1SC cost of that exact HUGR",
+      "predeclare spin-aware recovery and stop rules",
+      "demonstrate projected full-system support is scientifically useful"
+    ]
+  },
+  "emulator_packet": {
+    "authorized_by_this_builder": false,
+    "candidate": "s-chain-r1",
+    "purpose": "MPS support smoke only, after an exact SC cost and bond-dimension semantics are frozen",
+    "stop_conditions": [
+      "particle sector or shot count invalid",
+      "MPS truncation/bond dimension semantics unclear",
+      "cost exceeds goal cap",
+      "support target not met"
+    ]
+  },
+  "exact_local_commands": {
+    "candidate_comparison": ".venv-qtm/bin/python chemistry/reduced/evaluate_4fe4s_candidates.py --fcidump /ABSOLUTE/PATH/4fe_4s_54e_36o.fcidump",
+    "packet_rebuild": ".venv-qtm/bin/python chemistry/validate/build_4fe4s_launch_packet.py --fcidump /ABSOLUTE/PATH/4fe_4s_54e_36o.fcidump --tracker-submissions /ABSOLUTE/PATH/submissions.json",
+    "sc_recost_structure_only": ".venv-qtm/bin/python chemistry/sqd/cost_full_lucj.py --variants S-r1 --out results/4fe4s_classical_first/s_chain_sc_recost.json",
+    "fresh_restart_dmrg": "/home/monitsharma/.venv-block2/bin/python chemistry/validate/run_dmrg_benchmarks.py --hamiltonian-root /mnt/c/Users/monitsharma/Downloads/SMU-Quantum-Repos/qat-peaked-p11-p12/quantum-advantage-tracker.github.io-main/data/variational-problems/hamiltonians/4fe_4s --results-dir /home/monitsharma/4fe4s-dmrg/fresh-smoke-v1 --only 4fe4s --profile smoke --threads 8 --orderings fiedler --seeds 1234"
+  },
+  "readiness": {
+    "classical_packet_complete": true,
+    "72q_emulator_ready": false,
+    "72q_hardware_ready": false,
+    "blocking_reason": "full-system support is unmeasured and the <=1000 HQC SC projection affords only about 50 shots"
+  }
+}

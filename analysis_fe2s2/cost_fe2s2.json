@@ -1,0 +1,53 @@
+{
+  "candidate": {
+    "circuit_sha256": "7010ee521f6990d59ec36faa0585ba5b278ea44f1d895acbb4ad3d9988d0569f",
+    "hugr_package_sha256": "976692f309e7d091a1dea716fe2540d7acc11bc7f341ba40bb469b599bdcb73b",
+    "label": "fe2s2-spanning-r1-ccsd-seeded",
+    "n_qubits": 40,
+    "two_qubit_gates_prefusion": 2292
+  },
+  "costs": [
+    {
+      "confidence_percent": 95.0,
+      "predicted_hqc": 12.0,
+      "predicted_with_margin_hqc": 12.600000000000001,
+      "shots": 1
+    },
+    {
+      "confidence_percent": 95.0,
+      "predicted_hqc": 69.0,
+      "predicted_with_margin_hqc": 72.45,
+      "shots": 10
+    },
+    {
+      "confidence_percent": 95.0,
+      "predicted_hqc": 325.0,
+      "predicted_with_margin_hqc": 341.25,
+      "shots": 50
+    },
+    {
+      "confidence_percent": 95.0,
+      "predicted_hqc": 644.0,
+      "predicted_with_margin_hqc": 676.2,
+      "shots": 100
+    }
+  ],
+  "created_utc": "2026-07-29T10:56:11.310571+00:00",
+  "hardware_launch_envelope": {
+    "approval_required": "Explicit user approval of the exact circuit hash, scientific purpose, predicted cost and hard cap is required before execution.",
+    "authorized": false,
+    "cost_margin": 1.05,
+    "hard_total_cap_hqc": 1000.0,
+    "recommended_max_shots": 100
+  },
+  "linear_fit": {
+    "fixed_overhead_hqc": 5.616161616161616,
+    "marginal_hqc_per_shot": 6.383838383838384
+  },
+  "manifest": {
+    "path": "/mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/analysis_fe2s2/FE2S2_CAMPAIGN_MANIFEST.json",
+    "sha256": "25187de5f48facd12efc79d247fc326e6d528d7d7255c172b23ae3f526495ea9"
+  },
+  "mode": "Helios-1SC syntax/cost only; no execute function exists",
+  "schema_version": 1
+}
