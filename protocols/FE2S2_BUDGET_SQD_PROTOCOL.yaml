@@ -1,0 +1,41 @@
+# 2Fe-2S Budget-SQD Discovery Protocol
+# Frozen rules for determinant discovery on Quantinuum Helios
+
+target_molecule: "2Fe-2S"
+active_space:
+  electrons: 30
+  orbitals: 20
+  # Note: The Hamiltonian hash should be strictly matched to ensure reproducibility across classically generated proposals
+  # hamiltonian_hash: "<hash>"
+
+# 1. Classical Preprocessing Rules
+classical_baselines:
+  - "RHF/ROHF"
+  - "Low-M DMRG (M=64 to 256)"
+  - "CCSD Amplitudes (diagnostic)"
+  - "HCI / ASCI"
+  - "Uniform Random"
+
+# 2. Circuit Pool Generation Rules
+circuit_generation:
+  ensemble_size: 8-12
+  constraints:
+    - "must preserve particle number (Z-symmetry)"
+    - "must maintain connected interaction graph"
+    - "must compile directly to Helios native ZZPhase"
+    - "remove near-zero rotations"
+    - "squash consecutive single-qubit rotations"
+
+# 3. Hardware Resource Constraints
+resource_budget:
+  max_shots_per_circuit: 25   # For discovery stage
+  max_native_2q_gates: 400    # Hard limit for 1000-shot/1000 HQC budgets
+  target_hqc_per_run: 1000
+
+# 4. S-CORE Recovery & Selection Metrics
+recovery_policy:
+  initialization: "hf"
+  n_iter: 1
+  determinant_cap: 1000      # To prevent uncontrolled growth
+  selection_metric: "novelty_rate = new_valid_determinants / shots"
+  efficiency_metric: "new_valid_determinants / HQC"

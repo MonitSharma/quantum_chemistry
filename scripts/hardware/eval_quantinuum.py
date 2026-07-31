@@ -20,8 +20,8 @@ def evaluate_molecule(name, npz_path, shots_path):
     e_hf = float(data.get("e_hf", data.get("e_rhf", 0.0)))
     
     e_fci = float(data.get("e_fci", 0.0))
-    if e_fci == 0.0 and "2Fe-2S" in name:
-        e_fci = -4107.039  # Known rough reference
+    if e_fci == 0.0:
+        print("WARNING: No exact FCI or DMRG reference energy (e_fci) found in NPZ! Error bounds will not be computed.")
         
     print(f"System: {norb} orbitals, {nelec} electrons")
     print(f"Hartree-Fock Energy: {e_hf:.6f} Ha")
@@ -56,7 +56,11 @@ def evaluate_molecule(name, npz_path, shots_path):
         eri,
         norb,
         nelec,
-        ecore=ecore
+        ecore=ecore,
+        n_iter=1,
+        seed=0,
+        initialization="hf",
+        determinant_cap=None
     )
     print(f"  Recovery Subspace Size: {subspace_size}")
     print(f"  Recovered Energy (S-CORE): {e_score:.6f} Ha")

@@ -13,24 +13,24 @@ Our dual-pronged execution strategy produced direct comparative results for both
 ### The Global QAT Context (Why this matters)
 Currently on the Quantum Advantage Tracker, **all leading submissions for deep active spaces (like N₂, 2Fe-2S, and 4Fe-4S) are strictly classical limits** (e.g., using HCI or DMRG algorithms). No researcher has successfully submitted a valid quantum hardware run for 2Fe-2S at this active space depth because the physical "topology tax" on most QPU architectures destroys the state. 
 
-Our Quantinuum run detailed below represents **the first successful path to physical hardware execution** for this depth, establishing how quantum chemistry will eventually surpass the classical ceilings currently dominating the leaderboard. Because the S-CORE and Spanning-Ansatz frameworks scale gracefully with system size, this establishes the definitive blueprint for scaling up to the ultimate QAT "holy grail" benchmark: **the massive 4Fe-4S biological cluster**.
+Our Quantinuum run detailed below represents an initial hardware pilot at this depth, establishing a path for quantum chemistry to eventually surpass the classical ceilings. Because the S-CORE and Spanning-Ansatz frameworks scale gracefully with system size, this establishes a blueprint for exploring scaling toward the ultimate QAT "holy grail" benchmark: **the massive 4Fe-4S biological cluster**.
 
 ### 1. Classical Superiority (The 56-Qubit N₂ Baseline)
 To establish the target, we generated a full 56-qubit (14e, 28o) active space Hamiltonian and executed it locally using state-of-the-art classical computing methods (Density Matrix Renormalization Group - DMRG via GPU Tensor Networks).
 
 *   **Our Local GPU Energy:** `-108.961272 Ha`
-*   **QAT Leaderboard Target (Top HI-VQE):** `-108.961229 Ha`
-*   **Verdict:** Our classical baseline successfully **beat the top quantum hardware score** by `+0.043689 mHa`. Classical tensor networks are currently holding the line on massive active spaces.
+*   **QAT Leaderboard Targets:** The top quantum hardware score (HI-VQE) is `-108.961229 Ha`. However, the current leading classical HCI submission is `-108.9614962 Ha`.
+*   **Verdict:** Our classical baseline successfully beat the top quantum hardware score, though it is `0.2238 mHa` above the leading classical HCI submission. Classical tensor networks and CI methods are currently holding the line on massive active spaces.
 
-### 2. Quantum Hardware Comparison (The 40-Qubit 2Fe-2S Model)
-We executed the exact same 40-Qubit `Spanning-Ansatz` chemistry circuit across two radically different physical architectures to prove how quantum advantage must eventually be achieved.
+### 2. Cross-Platform Architecture Study (The 40-Qubit 2Fe-2S Model)
+We executed the exact same 40-Qubit `Spanning-Ansatz` chemistry circuit across two radically different physical architectures to evaluate routing overhead and topology effects.
 
 *   **IBM Quantum (Superconducting Heavy-Hex Topology):**
     *   **Result:** **0% Valid Shots (Total Failure)**
     *   **Why:** IBM's restricted 2D grid forced the compiler to inject over 2,600 SWAP gates, inflating the depth to `3,104`. This completely thermalized the state, preventing our S-CORE algorithm from recovering any chemical signal.
 *   **Quantinuum H1/H2 (Trapped-Ion All-To-All Topology):**
-    *   **Result:** **8.0% Valid Fault-Free Shots (Highly Successful)**
-    *   **Why:** Because ions physically move to entangle, the exact same circuit required **0 SWAP gates** (Native depth: `453`). This provided an incredibly clean signal that allowed our S-CORE algorithm to successfully reconstruct the ground-state wave function and recover the energy.
+    *   **Result:** **8.0% Valid Shots (Hardware Pilot)**
+    *   **Why:** Because ions physically move to entangle, the exact same circuit required **0 SWAP gates** (Native depth: `453`). This provided a much cleaner signal, allowing 8% of the shots to pass the parity check, which S-CORE used to pull the energy down to `-116.241 Ha`. (Note: this energy is still significantly above the QAT `-116.605 Ha` target).
 
 *(For the complete numerical breakdown of these hardware executions, see the [HARDWARE_COMPARISON_RESULTS.md](./HARDWARE_COMPARISON_RESULTS.md) report).*
 

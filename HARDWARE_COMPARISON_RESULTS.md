@@ -80,10 +80,10 @@ Quantinuum's trapped-ion architecture supports **native all-to-all topological c
 ### Quantinuum 2Fe-2S (40 Qubits) - 100 Shots
 - **Best-of-Postselection Error:** 8.0% Valid Shots *(8 out of 100 survived parity!)*
 - **Final S-CORE Energy:** -116.241279 Ha
-- **Conclusion:** On IBM, **0 out of 4,000 shots (0%)** survived the parity post-selection filter due to the immense 3,104 SWAP depth thermalizing the state. On Quantinuum, an incredible **8.0%** of the raw hardware shots were entirely free of hardware faults. This provided the S-CORE amplitude algorithm an extremely clean signal to latch onto, effectively reconstructing the ground-state wave function.
+- **Conclusion:** On IBM, **0 out of 4,000 shots (0%)** survived the parity post-selection filter due to the immense 3,104 SWAP depth thermalizing the state. On Quantinuum, **8.0%** of the raw hardware shots survived parity and particle-number checks. While not necessarily fault-free, this provided the S-CORE amplitude algorithm a signal to latch onto, pulling the energy down to -116.241 Ha (though still ~364 mHa above the DMRG benchmark).
 
 ## Final Conclusion
-This firmly concludes that for deep quantum chemistry algorithms, the pure native all-to-all connectivity of trapped-ion QCCD architectures (like Quantinuum) is strictly mandatory until superconducting coherence limits and routing topology are drastically improved.
+This provides strong evidence that routing overhead matters significantly for deep quantum chemistry algorithms. While it does not prove that all-to-all connectivity *alone* caused the difference (as error rates, compilers, and calibrations also differ), it highlights the severe penalty of mapping complex chemistry onto restricted 2D topologies.
 ## Benchmark Summaries
 
 ### 1. Classical Benchmark: 56-Qubit N₂ Dissociation
@@ -94,8 +94,8 @@ This firmly concludes that for deep quantum chemistry algorithms, the pure nativ
 | **Active Space** | 14 electrons, 28 orbitals (56 qubits) | Full intractable space |
 | **Method** | Local GPU DMRG (M=1000) | State-of-the-art classical tensor network |
 | **Our Classical Energy** | `-108.961272 Ha` | Evaluated locally on GPU |
-| **QAT Leaderboard Target** | `-108.961229 Ha` | Current top HI-VQE hardware score |
-| **Margin of Victory** | **+ 0.043689 mHa** | **Our classical baseline beat the top quantum score.** |
+| **QAT Leaderboard Targets** | HI-VQE: `-108.961229 Ha`, **HCI (Current Lead): `-108.9614962 Ha`** | Classical HCI currently holds the overall lead. |
+| **Comparison** | **Beat HI-VQE by `0.0437 mHa`**, *Trail HCI by `0.2238 mHa`* | **Our classical baseline is highly competitive but trailing HCI.** |
 
 ---
 
@@ -109,6 +109,6 @@ This firmly concludes that for deep quantum chemistry algorithms, the pure nativ
 | **Hardware SWAP Overhead** | +2,651 SWAP Gates (Massive Penalty) | **0 SWAP Gates** (Native support) |
 | **Final Executed Depth** | 3,104 Gates | **~453 Gates** |
 | **Total Hardware Shots** | 4,000 | 100 |
-| **Valid Fault-Free Shots** | **0.0%** (State completely thermalized) | **8.0%** (8 shots survived flawlessly) |
+| **Valid Post-Selected Shots** | **0.0%** (State completely thermalized) | **8.0%** (8 shots survived parity check) |
 | **S-CORE Error (16q N₂)** | N/A (Untestable) | **9.348 mHa** (Via physical emulator) |
-| **Verdict** | ❌ **Total Failure** (Topology Tax too high) | ✅ **Highly Successful** (Clean, recoverable signal) |
+| **Verdict** | ❌ **Total Failure** (Topology overhead too high) | ✅ **Hardware Pilot** (Retained symmetry-valid support) |

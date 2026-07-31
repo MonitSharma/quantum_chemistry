@@ -31,15 +31,21 @@ def hf_bool_row(norb, nelec):
 
 
 def score_recovery(shots, h1e, eri, norb, nelec, ecore=0.0, spin_sq=0.0,
-                   n_iter=5, seed=0):
+                   n_iter=5, seed=0, initialization="hf", determinant_cap=None):
     """Run S-CORE from raw (noisy) shots; return the recovered SQD energy + history."""
     na, nb = nelec
     X = shots_to_bool_matrix(shots, norb)
     _, counts = np.unique(X, axis=0, return_counts=True)  # (kept for reference)
     probs = np.ones(len(X)) / len(X)
-    # initial occupancy guess = Hartree-Fock (lowest na alpha, nb beta occupied)
-    occ_a = np.zeros(norb); occ_a[:na] = 1.0
-    occ_b = np.zeros(norb); occ_b[:nb] = 1.0
+    if initialization == "hf":
+        # initial occupancy guess = Hartree-Fock (lowest na alpha, nb beta occupied)
+        occ_a = np.zeros(norb); occ_a[:na] = 1.0
+        occ_b = np.zeros(norb); occ_b[:nb] = 1.0
+    else:
+        # fallback to uniform if non-HF is specified for some reason
+        occ_a = np.ones(norb) * (na / norb)
+        occ_b = np.ones(norb) * (nb / norb)
+        
     occs = (occ_a, occ_b)
     e_hist = []
     subspace = None
@@ -47,6 +53,11 @@ def score_recovery(shots, h1e, eri, norb, nelec, ecore=0.0, spin_sq=0.0,
         # (1) recover ALL raw shots to valid particle number using current occupancies
         rec, _ = recover_configurations(X, probs, occs, na, nb, rand_seed=seed)
         subspace = np.unique(rec, axis=0)
+        
+        if determinant_cap is not None and len(subspace) > determinant_cap:
+            # Simple truncation if cap is exceeded (for controlled SQD)
+            subspace = subspace[:determinant_cap]
+            
         # (2) diagonalize in the recovered (all-valid) subspace, update occupancies
         e, sci, occs, spin = solve_fermion(subspace, h1e, eri,
                                            open_shell=True, spin_sq=spin_sq)
