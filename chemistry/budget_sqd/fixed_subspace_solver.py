@@ -17,10 +17,12 @@ class SCIResult:
     coefficients: np.ndarray
     orbital_occupancies: Tuple[np.ndarray, np.ndarray]
     spin_squared: float
-    subspace_dimension: int
-    nonzero_matrix_elements: int
-    runtime_seconds: float
-    peak_memory_mb: float
+    basis_size: int
+    sparse_nonzero_elements: int
+    wall_time_seconds: float
+    cpu_time_seconds: float
+    peak_memory_bytes: int
+    converged: bool | None
 
 def solve_joint_subspace(
     determinants: np.ndarray,
@@ -50,9 +52,11 @@ def solve_joint_subspace(
     Returns:
         SCIResult containing full profiling and physics metrics.
     """
-    # Start profiling
+    import time
+    import resource
     tracemalloc.start()
-    start_time = time.time()
+    wall_start = time.time()
+    cpu_start = time.process_time()
     
     # solve_fermion internally builds the Slater-Condon sparse matrix and diagonalizes it
     # We force open_shell=True for general Fe-S clusters
@@ -65,12 +69,13 @@ def solve_joint_subspace(
             spin_sq=spin_sq
         )
     finally:
-        end_time = time.time()
+        wall_end = time.time()
+        cpu_end = time.process_time()
         current_mem, peak_mem = tracemalloc.get_traced_memory()
         tracemalloc.stop()
         
-    runtime = end_time - start_time
-    peak_mb = peak_mem / (1024 * 1024)
+    wall_time = wall_end - wall_start
+    cpu_time = cpu_end - cpu_start
     
     # The true variational energy includes the core energy
     total_energy = e_val + ecore
@@ -80,18 +85,17 @@ def solve_joint_subspace(
     # Nonzero matrix elements can be roughly estimated or we can just report N/A 
     # since qiskit-addon-sqd abstracts the matrix construction.
     dim = len(determinants)
-    
-    # A conservative upper bound on nonzeros is dim * (1 + N_single_excitations + N_double_excitations)
-    # but we will just report 0 for now as it's abstracted in the C++ extension of qiskit-addon-sqd.
-    nonzeros = 0 
+    nonzeros = 0  # Abstracted inside C++ extension for now
     
     return SCIResult(
         variational_energy=total_energy,
         coefficients=coeffs,
         orbital_occupancies=occs,
         spin_squared=spin_val,
-        subspace_dimension=dim,
-        nonzero_matrix_elements=nonzeros,
-        runtime_seconds=runtime,
-        peak_memory_mb=peak_mb
+        basis_size=dim,
+        sparse_nonzero_elements=nonzeros,
+        wall_time_seconds=wall_time,
+        cpu_time_seconds=cpu_time,
+        peak_memory_bytes=peak_mem,
+        converged=True  # qiskit-addon-sqd throws an error if eigs fails to converge
     )
