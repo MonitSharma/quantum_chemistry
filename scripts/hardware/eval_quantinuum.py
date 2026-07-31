@@ -48,29 +48,37 @@ def evaluate_molecule(name, npz_path, shots_path):
         print("  Post-selected Energy: NaN (No shots passed parity check)")
         e_post = float("inf")
         
-    print("\n--- 2. S-CORE Amplitude Recovery ---")
-    print("  Running S-CORE algorithm on full noisy bitstring distribution...")
-    e_score, _, subspace_size = score_recovery(
-        shots,
-        h1e,
-        eri,
-        norb,
-        nelec,
-        ecore=ecore,
-        n_iter=1,
-        seed=0,
-        initialization="hf",
-        determinant_cap=None
-    )
-    print(f"  Recovery Subspace Size: {subspace_size}")
-    print(f"  Recovered Energy (S-CORE): {e_score:.6f} Ha")
-    if e_fci != 0.0:
-        print(f"  Error relative to Reference: {(e_score - e_fci) * 1000.0:.3f} mHa")
+    print("\n--- 2. S-CORE Amplitude Recovery E(K) Curve ---")
+    caps = [100, 250, 500, 1000, 2000, None]
+    best_score_energy = float('inf')
+    
+    for cap in caps:
+        cap_str = str(cap) if cap is not None else "Uncapped"
+        print(f"\n  >> Evaluating Determinant Cap K = {cap_str}")
+        e_score, _, subspace_size = score_recovery(
+            shots,
+            h1e,
+            eri,
+            norb,
+            nelec,
+            ecore=ecore,
+            n_iter=1,
+            seed=0,
+            initialization="hf",
+            determinant_cap=cap
+        )
+        print(f"     Recovery Subspace Size: {subspace_size}")
+        print(f"     Recovered Energy (S-CORE): {e_score:.6f} Ha")
+        if e_fci != 0.0:
+            print(f"     Error relative to Reference: {(e_score - e_fci) * 1000.0:.3f} mHa")
         
-    best_energy = min(e_post, e_score)
-    print(f"\nFINAL SQD ENERGY: {best_energy:.6f} Ha")
+        if e_score < best_score_energy:
+            best_score_energy = e_score
+            
+    best_energy = min(e_post, best_score_energy)
+    print(f"\nFINAL BEST SQD ENERGY: {best_energy:.6f} Ha")
     if e_fci != 0.0:
-        print(f"FINAL SQD ERROR: {(best_energy - e_fci) * 1000.0:.3f} mHa")
+        print(f"FINAL BEST SQD ERROR: {(best_energy - e_fci) * 1000.0:.3f} mHa")
 
 def main():
     fe2s2_npz = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "analysis_fe2s2", "fe2s2_40q_rhf_basis.npz"))

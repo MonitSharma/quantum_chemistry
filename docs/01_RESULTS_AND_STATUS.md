@@ -1,3 +1,5 @@
+> Historical document. Superseded by STATUS.md.
+
 # Grand-project roadmap: N2 to 2Fe-2S to 4Fe-4S on Helios
 
 **Status date:** 2026-07-27  

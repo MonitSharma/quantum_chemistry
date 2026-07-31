@@ -23,4 +23,11 @@ _generated_guppy_ansatz.py
 analysis/
 analysis_56q/
 analysis_fe2s2/
+analysis_fe4s4/
+
+# Security and secrets
+.env
+*credentials*
+replacements.txt
+*secret*
 quantinuum_*.npy

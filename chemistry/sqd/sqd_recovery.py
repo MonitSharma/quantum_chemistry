@@ -52,11 +52,12 @@ def score_recovery(shots, h1e, eri, norb, nelec, ecore=0.0, spin_sq=0.0,
     for _ in range(n_iter):
         # (1) recover ALL raw shots to valid particle number using current occupancies
         rec, _ = recover_configurations(X, probs, occs, na, nb, rand_seed=seed)
-        subspace = np.unique(rec, axis=0)
+        subspace, counts = np.unique(rec, axis=0, return_counts=True)
         
         if determinant_cap is not None and len(subspace) > determinant_cap:
-            # Simple truncation if cap is exceeded (for controlled SQD)
-            subspace = subspace[:determinant_cap]
+            # Truncate to top-K most frequently sampled configurations
+            sort_idx = np.argsort(-counts)
+            subspace = subspace[sort_idx][:determinant_cap]
             
         # (2) diagonalize in the recovered (all-valid) subspace, update occupancies
         e, sci, occs, spin = solve_fermion(subspace, h1e, eri,

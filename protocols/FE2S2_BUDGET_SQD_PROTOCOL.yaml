@@ -1,41 +1,33 @@
-# 2Fe-2S Budget-SQD Discovery Protocol
-# Frozen rules for determinant discovery on Quantinuum Helios
+schema_version: 1
 
-target_molecule: "2Fe-2S"
-active_space:
-  electrons: 30
-  orbitals: 20
-  # Note: The Hamiltonian hash should be strictly matched to ensure reproducibility across classically generated proposals
-  # hamiltonian_hash: "<hash>"
+system:
+  name: 2fe_2s_30e_20o
+  electrons_alpha: 15
+  electrons_beta: 15
+  spatial_orbitals: 20
+  target_spin_squared: 0.0
+  fcidump_sha256: "PENDING_GENERATION"
+  orbital_basis_sha256: "PENDING_GENERATION"
+  orbital_ordering_sha256: "PENDING_GENERATION"
 
-# 1. Classical Preprocessing Rules
-classical_baselines:
-  - "RHF/ROHF"
-  - "Low-M DMRG (M=64 to 256)"
-  - "CCSD Amplitudes (diagnostic)"
-  - "HCI / ASCI"
-  - "Uniform Random"
+solver:
+  representation: joint_determinants
+  determinant_caps: [100, 250, 500, 1000, 2000]
+  eigensolver_tolerance: 1.0e-8
+  max_iterations: 1
+  recovery_seed: 0
+  carryover_threshold: 1.0e-4
 
-# 2. Circuit Pool Generation Rules
-circuit_generation:
-  ensemble_size: 8-12
-  constraints:
-    - "must preserve particle number (Z-symmetry)"
-    - "must maintain connected interaction graph"
-    - "must compile directly to Helios native ZZPhase"
-    - "remove near-zero rotations"
-    - "squash consecutive single-qubit rotations"
+circuit_pool:
+  number_of_candidates: 8
+  development_seeds: [11, 17, 23]
+  validation_seed: 41
+  maximum_native_two_qubit_gates: 400
 
-# 3. Hardware Resource Constraints
-resource_budget:
-  max_shots_per_circuit: 25   # For discovery stage
-  max_native_2q_gates: 400    # Hard limit for 1000-shot/1000 HQC budgets
-  target_hqc_per_run: 1000
-
-# 4. S-CORE Recovery & Selection Metrics
-recovery_policy:
-  initialization: "hf"
-  n_iter: 1
-  determinant_cap: 1000      # To prevent uncontrolled growth
-  selection_metric: "novelty_rate = new_valid_determinants / shots"
-  efficiency_metric: "new_valid_determinants / HQC"
+hardware:
+  target: Helios-1
+  syntax_checker: Helios-1SC
+  maximum_campaign_hqc: 5000
+  discovery_shots_per_circuit: 10
+  validation_shots_per_finalist: 100
+  replication_shots_per_finalist: 100
