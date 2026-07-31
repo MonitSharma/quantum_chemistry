@@ -51,7 +51,7 @@ def main():
     print("Authenticating with IBM Cloud Qiskit Runtime...")
     service = QiskitRuntimeService(
         channel="ibm_cloud",
-        token="REDACTED_IBM_CLOUD_KEY",
+        token=os.getenv("QISKIT_IBM_TOKEN"),
         instance="crn:v1:bluemix:public:quantum-computing:us-east:a/f4cf81910e9d4122ab951c68d02cdecc:0d27a1c1-971d-4120-9179-7e62a70f15c6::"
     )
     
