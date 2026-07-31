@@ -566,11 +566,7 @@ def generate_denominator_proxy_proposals(
             
     search_list = list(search_space)
     
-    from .asci_kernel import compute_asci_importance, compute_diagonal_numba
-    try:
-        from numba import NUMBA_AVAILABLE
-    except ImportError:
-        NUMBA_AVAILABLE = False
+    from .asci_kernel import compute_asci_importance, compute_diagonal_numba, NUMBA_AVAILABLE
         
     e_var = compute_diagonal_numba(hf_det.alpha, hf_det.beta, norb, h1e, eri, ecore)
     
@@ -626,7 +622,8 @@ def generate_asci_proposals(
     True ASCI implementation.
     Iteratively expands core, computes A_a = sum(H_ai * c_i) / (E_a - E_var), and diagonalizes exact subspace.
     """
-    from .slater_condon import build_hamiltonian_matrix, NUMBA_AVAILABLE
+    from .slater_condon import build_hamiltonian_matrix
+    from .asci_kernel import NUMBA_AVAILABLE, compute_diagonal_numba
     from scipy.linalg import eigh
     
     n_alpha, n_beta = nelec
@@ -637,58 +634,61 @@ def generate_asci_proposals(
     coeffs = np.array([1.0])
     e_var = build_hamiltonian_matrix([hf_det], norb, h1e, eri, ecore)[0, 0]
     
-    # Helpers to find connected singles/doubles for the entire core
-    def get_subs(occ, vir, n_sub):
-        holes = list(itertools.combinations(occ, n_sub))
-        parts = list(itertools.combinations(vir, n_sub))
-        for h in holes:
-            for p in parts:
-                yield list(set(occ) - set(h) | set(p))
+    # Helpers to find connected singles/doubles for a determinant
+    def generate_connected_with_coupling(occ_a, occ_b, vir_a, vir_b):
+        def get_subs(occ, vir, n_sub):
+            holes = list(itertools.combinations(occ, n_sub))
+            parts = list(itertools.combinations(vir, n_sub))
+            for h in holes:
+                for p in parts:
+                    yield list(set(occ) - set(h) | set(p))
+                    
+        for a in get_subs(occ_a, vir_a, 1): yield Determinant.from_occ_list(a, occ_b)
+        for b in get_subs(occ_b, vir_b, 1): yield Determinant.from_occ_list(occ_a, b)
+        for a in get_subs(occ_a, vir_a, 2): yield Determinant.from_occ_list(a, occ_b)
+        for b in get_subs(occ_b, vir_b, 2): yield Determinant.from_occ_list(occ_a, b)
+        for a in get_subs(occ_a, vir_a, 1):
+            for b in get_subs(occ_b, vir_b, 1):
+                yield Determinant.from_occ_list(a, b)
                 
     for it in range(n_iterations):
-        search_space = set()
-        for cdet in core:
-            a_occ, b_occ = cdet.to_occ_list(norb)
+        numerators: dict[Determinant, float] = {}
+        
+        for det_i, coeff_i in zip(core, coeffs):
+            a_occ, b_occ = det_i.to_occ_list(norb)
             a_vir = [i for i in range(norb) if i not in a_occ]
             b_vir = [i for i in range(norb) if i not in b_occ]
             
-            for a in get_subs(a_occ, a_vir, 1): search_space.add(Determinant.from_occ_list(a, b_occ))
-            for b in get_subs(b_occ, b_vir, 1): search_space.add(Determinant.from_occ_list(a_occ, b))
-            for a in get_subs(a_occ, a_vir, 2): search_space.add(Determinant.from_occ_list(a, b_occ))
-            for b in get_subs(b_occ, b_vir, 2): search_space.add(Determinant.from_occ_list(a_occ, b))
-            for a in get_subs(a_occ, a_vir, 1):
-                for b in get_subs(b_occ, b_vir, 1):
-                    search_space.add(Determinant.from_occ_list(a, b))
-        
-        search_space.difference_update(set(core))
-        search_list = list(search_space)
-        
-        # Calculate A_a for each candidate in search_list
-        # A_a = sum(H_{a,i} * c_i) / (E - H_{a,a})
-        # Note: We use E_var as E
-        
-        # Build block matrix between search space and core to get H_{ai}
-        # To save memory, we can compute H_{a,a} and H_{a,i} per candidate
-        
-        # We will use slater_condon.build_hamiltonian_matrix on [candidate] + core
-        scores = []
-        for cand in search_list:
-            H_cand = build_hamiltonian_matrix([cand] + core, norb, h1e, eri, ecore)
-            H_aa = H_cand[0, 0]
-            H_ai = H_cand[0, 1:]
+            # For each connected determinant, we compute the single matrix element H_ai
+            for candidate in generate_connected_with_coupling(a_occ, b_occ, a_vir, b_vir):
+                # The slater_condon kernel builds the 2x2 matrix and extracts the coupling
+                # For optimal performance, we just build the 2x2 for [det_i, candidate]
+                H = build_hamiltonian_matrix([det_i, candidate], norb, h1e, eri, ecore)
+                coupling = H[0, 1]
+                numerators[candidate] = numerators.get(candidate, 0.0) + coupling * coeff_i
+                
+        # Remove core elements from candidate consideration
+        for cdet in core:
+            numerators.pop(cdet, None)
             
-            num = np.dot(H_ai, coeffs)
-            den = e_var - H_aa
+        scores = []
+        for candidate, numerator in numerators.items():
+            diagonal = compute_diagonal_numba(candidate.alpha, candidate.beta, norb, h1e, eri, ecore)
+            den = e_var - diagonal
             if abs(den) < 1e-4:
                 den = np.sign(den) * 1e-4 if den != 0 else 1e-4
-            scores.append(abs(num / den))
+            score = abs(numerator / den)
+            scores.append((score, candidate))
             
-        scored_items = list(zip(scores, search_list))
-        scored_items.sort(key=lambda x: x[0], reverse=True)
+        # Tie-break deterministic sorting
+        scores.sort(key=lambda x: (-x[0], x[1].alpha, x[1].beta))
         
-        top_candidates = [item[1] for item in scored_items[:search_size]]
+        top_candidates = [item[1] for item in scores[:search_size]]
         
-        new_core = list(set(core + top_candidates))
+        # Deterministic core merging
+        combined = set(core).union(top_candidates)
+        new_core = list(combined)
+        new_core.sort(key=lambda d: (d.alpha, d.beta))
         
         # Diagonalize exact new core
         H_new = build_hamiltonian_matrix(new_core, norb, h1e, eri, ecore)
@@ -697,32 +697,51 @@ def generate_asci_proposals(
         e_var = evals[0]
         full_coeffs = evecs[:, 0]
         
-        # Select next core
-        sorted_indices = np.argsort(-np.abs(full_coeffs))
-        next_core_indices = sorted_indices[:core_size]
+        # Select next core deterministically
+        coeff_pairs = [(abs(full_coeffs[i]), new_core[i]) for i in range(len(new_core))]
+        coeff_pairs.sort(key=lambda x: (-x[0], x[1].alpha, x[1].beta))
         
-        core = [new_core[i] for i in next_core_indices]
-        coeffs = full_coeffs[next_core_indices]
-        # Renormalize coeffs
+        next_core_pairs = coeff_pairs[:core_size]
+        
+        # Maintain core and coefficients
+        core = [p[1] for p in next_core_pairs]
+        # Map original coefficients to next_core (but maintaining sign)
+        # However, the sign is only needed for the coupling above, which we can get by matching indices
+        coeffs_map = {new_core[i]: full_coeffs[i] for i in range(len(new_core))}
+        coeffs = np.array([coeffs_map[d] for d in core])
         coeffs /= np.linalg.norm(coeffs)
 
-    # Finally, after iterations, core contains the top determinants
-    # We pad with top candidates if we need more than core_size
     items = []
+    hf_included = False
+    
+    # We guarantee HF inclusion dynamically
+    # Wait, the core elements themselves are our returned items. 
+    # If we need more than core_size, we take from candidate numerators from last iter.
+    
+    # Put core in items
     for idx, d in enumerate(core):
+        if d == hf_det:
+            hf_included = True
         items.append(ProposalItem(d, score=abs(coeffs[idx]), rank=idx, score_type="asci_coefficient"))
         
     if len(items) < k_max:
-        # Fill rest with highest A_a from last iteration
+        # Pad with top ASCI candidates from the last iteration
         added = set(core)
-        for score, d in scored_items:
+        for score, d in scores:
             if len(items) >= k_max: break
             if d not in added:
+                if d == hf_det:
+                    hf_included = True
                 items.append(ProposalItem(d, score=float(score), rank=len(items), score_type="asci_importance"))
                 added.add(d)
 
-    # Truncate
     items = items[:k_max]
+    
+    # Explicitly enforce HF inclusion
+    if not hf_included and k_max > 0:
+        items[-1] = ProposalItem(hf_det, score=1.0, rank=k_max-1, score_type="asci_coefficient")
+        items.sort(key=lambda x: -x.score)
+        hf_included = True
     
     return ProposalSet(
         method="asci",

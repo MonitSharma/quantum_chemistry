@@ -44,16 +44,14 @@ class CanonicalSystem:
                 else:
                     nelec = tuple(nelec_raw)
             else:
-                # Default to half-filling for smoke testing if not explicitly provided
-                # In real files it should be provided
-                nelec = (norb // 2, norb // 2)
+                raise ValueError("Canonical system is missing nelec")
                 
             metadata = {}
             for k in data.files:
                 if k not in ["h1e", "eri", "ecore", "norb", "nelec"]:
                     metadata[k] = data[k]
                     
-        return cls(
+        system = cls(
             path=path,
             norb=norb,
             nelec=nelec, # type: ignore
@@ -63,6 +61,19 @@ class CanonicalSystem:
             sha256=sha256,
             metadata=metadata
         )
+        
+        if protocol:
+            protocol_path = Path(protocol)
+            if protocol_path.exists():
+                with protocol_path.open("r") as f:
+                    proto_data = yaml.safe_load(f)
+                sys_proto = proto_data.get("system", {})
+                if "file_sha256" in sys_proto:
+                    system.verify_hashes(sys_proto["file_sha256"])
+                if "nelec" in sys_proto:
+                    system.verify_particle_numbers(tuple(sys_proto["nelec"]))
+                    
+        return system
 
     def verify_hashes(self, expected_hash: str):
         if self.sha256 != expected_hash:

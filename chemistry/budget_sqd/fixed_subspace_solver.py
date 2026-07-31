@@ -32,7 +32,8 @@ class CartesianSCIResult:
     
     eigensolver_tolerance: float
     residual_norm: float | None
-    converged: bool | None
+    convergence_verified: bool
+    effective_tolerance: float | None
 
 def get_process_rss_bytes() -> int:
     """Returns the current process RSS in bytes."""
@@ -69,9 +70,11 @@ def solve_cartesian_sqd_subspace(
             open_shell=True, 
             spin_sq=spin_sq
             # Note: solve_fermion currently might not accept tolerance in this version,
-            # but we pass it if supported or leave default.
             # We don't pass `tolerance` because the current qiskit_addon_sqd API might not expose it directly in solve_fermion.
         )
+        
+        convergence_verified = False
+        effective_tolerance = None
     finally:
         wall_end = time.time()
         cpu_end = time.process_time()
@@ -101,7 +104,8 @@ def solve_cartesian_sqd_subspace(
         peak_rss_bytes=peak_rss,
         eigensolver_tolerance=tolerance,
         residual_norm=None,
-        converged=True
+        convergence_verified=convergence_verified,
+        effective_tolerance=effective_tolerance
     )
 
 @dataclass
@@ -114,7 +118,7 @@ class ExactJointSCIResult:
     cpu_time_seconds: float
     peak_rss_bytes: int
     
-    eigensolver_tolerance: float
+    residual_acceptance_tolerance: float
     residual_norm: float | None
     converged: bool | None
 
@@ -140,7 +144,23 @@ def solve_exact_joint_subspace(
     import scipy.sparse as sp
     
     norb = h1e.shape[0]
+    
+    if not determinants:
+        raise ValueError("Empty determinant basis")
+        
+    if len(set(determinants)) != len(determinants):
+        raise ValueError("Duplicate determinants")
+        
+    for d in determinants:
+        if not d.is_valid(*nelec):
+            raise ValueError(f"Incorrect particle-number sector for {d}")
+        if (d.alpha | d.beta) >> norb:
+            raise ValueError(f"Occupation outside active space for {d}")
+
     H_matrix = build_hamiltonian_matrix(determinants, norb, h1e, eri, ecore)
+    
+    if not np.allclose(H_matrix, H_matrix.T, atol=1e-12):
+        raise ValueError("Projected Hamiltonian is not Hermitian")
     
     K = len(determinants)
     converged = True
@@ -151,12 +171,17 @@ def solve_exact_joint_subspace(
         coeffs = np.array([1.0])
         residual_norm = 0.0
     else:
-        # If K is large, use sparse. For now we use dense eigh since K <= 2000.
-        # eigh is highly optimized and for N=2000 takes ~1 second.
         try:
-            evals, evecs = eigh(H_matrix)
-            e_val = evals[0]
-            coeffs = evecs[:, 0]
+            if K <= 500:
+                evals, evecs = eigh(H_matrix, subset_by_index=[0, 0], driver="evr")
+                e_val = evals[0]
+                coeffs = evecs[:, 0]
+            else:
+                H_sparse = sp.csr_matrix(H_matrix)
+                evals, evecs = eigsh(H_sparse, k=1, which="SA", tol=tolerance)
+                e_val = evals[0]
+                coeffs = evecs[:, 0]
+                
             # Verify residual
             residual = H_matrix @ coeffs - e_val * coeffs
             residual_norm = np.linalg.norm(residual)
@@ -178,7 +203,7 @@ def solve_exact_joint_subspace(
         wall_time_seconds=wall_end - wall_start,
         cpu_time_seconds=cpu_end - cpu_start,
         peak_rss_bytes=max(rss_start, rss_end),
-        eigensolver_tolerance=tolerance,
+        residual_acceptance_tolerance=tolerance,
         residual_norm=residual_norm,
         converged=converged
     )

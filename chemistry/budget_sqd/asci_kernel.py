@@ -8,7 +8,7 @@ except ImportError:
     def njit(func):
         return func
 
-# Numba-jitted kernel (or pure python if numba missing) for computing diagonal elements
+# We will export NUMBA_AVAILABLE based on whether signatures exist later
 
 @njit
 def compute_diagonal_numba(alpha: int, beta: int, norb: int, h1e: np.ndarray, eri: np.ndarray, ecore: float) -> float:
@@ -55,3 +55,9 @@ def compute_asci_importance(
         scores[idx] = val
         
     return scores
+
+numba_enabled = hasattr(compute_diagonal_numba, "signatures")
+compiled_signatures = [
+    str(sig) for sig in compute_diagonal_numba.signatures
+] if numba_enabled else []
+NUMBA_AVAILABLE = numba_enabled
