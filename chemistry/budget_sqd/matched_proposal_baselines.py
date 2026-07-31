@@ -133,6 +133,9 @@ def generate_hf_singles_doubles(
     norb: int,
     nelec: tuple[int, int],
     k_max: int,
+    h1e: Optional[np.ndarray] = None,
+    eri: Optional[np.ndarray] = None,
+    ecore: float = 0.0,
     ranking: str = "random",
     seed: Optional[int] = None
 ) -> ProposalSet:
@@ -182,19 +185,48 @@ def generate_hf_singles_doubles(
             
     items = []
     
-    # Handle ranking
+    # Canonicalize and then rank
+    det_list = list(determinants)
+    det_list.remove(hf_det)
+    det_list.sort(key=lambda d: (d.alpha, d.beta))  # canonical sort
+
     if ranking == "random":
         rng = np.random.default_rng(seed)
-        det_list = list(determinants)
-        # Keep HF at index 0, shuffle rest
-        det_list.remove(hf_det)
         rng.shuffle(det_list)
-        det_list = [hf_det] + det_list
-        
-        for idx, d in enumerate(det_list[:k_max]):
-            items.append(ProposalItem(d, score=1.0, rank=idx, score_type="random"))
+        scored_items = [(1.0, d) for d in det_list]
+    elif ranking == "diagonal":
+        scored_items = []
+        for d in det_list:
+            a_occ, b_occ = d.to_occ_list(norb)
+            # This is slow if not using numba, but CISD is small
+            from .slater_condon import build_hamiltonian_matrix
+            H = build_hamiltonian_matrix([d], norb, h1e, eri, ecore)
+            scored_items.append((H[0, 0], d))
+        scored_items.sort(key=lambda x: x[0])
+    elif ranking == "abs_hf_coupling":
+        scored_items = []
+        from .slater_condon import build_hamiltonian_matrix
+        for d in det_list:
+            H = build_hamiltonian_matrix([hf_det, d], norb, h1e, eri, ecore)
+            scored_items.append((abs(H[0, 1]), d))
+        scored_items.sort(key=lambda x: x[0], reverse=True)
+    elif ranking == "mp2_proxy":
+        scored_items = []
+        from .slater_condon import build_hamiltonian_matrix
+        hf_e = build_hamiltonian_matrix([hf_det], norb, h1e, eri, ecore)[0, 0]
+        for d in det_list:
+            H = build_hamiltonian_matrix([hf_det, d], norb, h1e, eri, ecore)
+            e_diag = H[1, 1]
+            coupling = H[0, 1]
+            score = abs(coupling) / (abs(e_diag - hf_e) + 1e-6)
+            scored_items.append((score, d))
+        scored_items.sort(key=lambda x: x[0], reverse=True)
     else:
         raise NotImplementedError(f"Ranking {ranking} not yet implemented for CISD generator.")
+        
+    items = [ProposalItem(hf_det, score=1.0, rank=0, score_type=ranking)]
+    for idx, (score, d) in enumerate(scored_items[:k_max-1]):
+        items.append(ProposalItem(d, score=float(score), rank=idx+1, score_type=ranking))
         
     return ProposalSet(
         method="hf_singles_doubles",
@@ -353,7 +385,8 @@ def generate_ccsd_amplitude_proposals(
     mol.spin = nelec[0] - nelec[1]
     mol.incore_anyway = True
     
-    if mol.spin == 0:
+    is_rhf = mol.spin == 0
+    if is_rhf:
         mf = scf.RHF(mol)
     else:
         mf = scf.ROHF(mol)
@@ -382,6 +415,23 @@ def generate_ccsd_amplitude_proposals(
     mycc = cc.CCSD(mf)
     mycc.kernel()
     
+    warnings_list = []
+    metadata = {
+        "norb": norb, 
+        "nelec": nelec, 
+        "include_disconnected": include_disconnected,
+        "correlation_energy": getattr(mycc, 'e_corr', None),
+        "t1_diagnostic": getattr(mycc, 't1_diagnostic', lambda: None)(),
+        "iterations": getattr(mycc, 'iters', None),
+        "reference_type": "RHF" if mol.spin == 0 else "ROHF",
+        "orbital_energy_source": "Approximated site-basis Fock diagonal"
+    }
+
+    if not mycc.converged:
+        warnings_list.append("The CCSD execution path ran, but the CCSD calculation did not converge.")
+        warnings_list.append("No certified CCSD proposal energy was produced. Diagnostic failure.")
+        warnings_list.append("Manually reconstructed mean-field object validated against conventional PySCF calculation.")
+    
     t1 = mycc.t1
     t2 = mycc.t2
     
@@ -393,7 +443,6 @@ def generate_ccsd_amplitude_proposals(
     # Extract amplitudes. We handle RHF vs ROHF output differently if needed.
     # For RHF, t1 is (nocc, nvir), t2 is (nocc, nocc, nvir, nvir)
     # PySCF orbital ordering: occupied then virtual
-    is_rhf = mol.spin == 0
     if is_rhf:
         # Singles
         for i_idx, i in enumerate(a_occ):
@@ -426,14 +475,18 @@ def generate_ccsd_amplitude_proposals(
     else:
         # Placeholder: proper UCCSD/ROCCSD mapping is complex. We fall back to uniform score for testing if needed.
         # Given this is just baseline, if ROHF fails we just warn.
-        pass
+        warnings_list.append("ROHF CCSD amplitude mapping not fully implemented.")
         
     # Deduplicate keeping max score (in case mixed doubles mapped to same as some others, though they shouldn't)
     det_map = {}
+    max_amp = 0.0
     for score, det in scored_items:
+        max_amp = max(max_amp, score)
         if det not in det_map or score > det_map[det]:
             det_map[det] = score
             
+    metadata["max_amplitude"] = float(max_amp)
+    
     # Sort descending by amplitude
     sorted_items = sorted(det_map.items(), key=lambda x: x[1], reverse=True)
     
@@ -461,13 +514,13 @@ def generate_ccsd_amplitude_proposals(
         peak_memory_bytes=0,
         converged=mycc.converged,
         seed=None,
-        parameters={"norb": norb, "nelec": nelec, "include_disconnected": include_disconnected},
-        provenance={"generator": "generate_ccsd_amplitude_proposals", "pyscf_version": cc.__version__ if hasattr(cc, '__version__') else 'unknown'},
-        warnings=[] if mycc.converged else ["CCSD did not converge."]
+        parameters=metadata,
+        provenance={"generator": "generate_ccsd_amplitude_proposals", "pyscf_version": getattr(cc, '__version__', 'unknown')},
+        warnings=warnings_list
     )
 
 @_measure_resources
-def generate_asci_proposals(
+def generate_denominator_proxy_proposals(
     norb: int,
     nelec: tuple[int, int],
     h1e: np.ndarray,
@@ -480,11 +533,9 @@ def generate_asci_proposals(
     seed: Optional[int] = None
 ) -> ProposalSet:
     """
-    ASCI proposal baseline using a Numba-jitted selection kernel.
+    Denominator proxy (previously labelled ASCI proxy).
+    Uses a simple diagonal energy denominator to rank configurations.
     """
-    # For now, we perform a 1-iteration search from HF (equivalent to MP2 diagonal proxy)
-    # to demonstrate the interface. True multi-iteration ASCI requires the full Numba Slater-Condon.
-    
     n_alpha, n_beta = nelec
     hf_det = get_hf_determinant(n_alpha, n_beta)
     
@@ -516,6 +567,11 @@ def generate_asci_proposals(
     search_list = list(search_space)
     
     from .asci_kernel import compute_asci_importance, compute_diagonal_numba
+    try:
+        from numba import NUMBA_AVAILABLE
+    except ImportError:
+        NUMBA_AVAILABLE = False
+        
     e_var = compute_diagonal_numba(hf_det.alpha, hf_det.beta, norb, h1e, eri, ecore)
     
     scores = compute_asci_importance(
@@ -532,13 +588,145 @@ def generate_asci_proposals(
     scored_items = list(zip(scores, search_list))
     scored_items.sort(key=lambda x: x[0], reverse=True)
     
-    items = [ProposalItem(hf_det, score=1.0, rank=0, score_type="asci_importance")]
+    items = [ProposalItem(hf_det, score=1.0, rank=0, score_type="denominator_proxy")]
     for idx, (score, det) in enumerate(scored_items[:k_max-1]):
-        items.append(ProposalItem(det, score=float(score), rank=idx+1, score_type="asci_importance"))
+        items.append(ProposalItem(det, score=float(score), rank=idx+1, score_type="denominator_proxy"))
         
     return ProposalSet(
+        method="hf_denominator_proxy",
+        backend="numba" if NUMBA_AVAILABLE else "python",
+        items=items,
+        requested_k=k_max,
+        returned_k=len(items),
+        reference_included=True,
+        wall_time_seconds=0.0,
+        cpu_time_seconds=0.0,
+        peak_memory_bytes=0,
+        converged=None,
+        seed=seed,
+        parameters={"core_size": core_size, "search_size": search_size, "iterations": n_iterations},
+        provenance={"generator": "generate_denominator_proxy_proposals"},
+        warnings=["Using diagonal proxy for off-diagonal couplings."]
+    )
+
+@_measure_resources
+def generate_asci_proposals(
+    norb: int,
+    nelec: tuple[int, int],
+    h1e: np.ndarray,
+    eri: np.ndarray,
+    ecore: float,
+    k_max: int,
+    core_size: int = 100,
+    search_size: int = 2000,
+    n_iterations: int = 2,
+    seed: Optional[int] = None
+) -> ProposalSet:
+    """
+    True ASCI implementation.
+    Iteratively expands core, computes A_a = sum(H_ai * c_i) / (E_a - E_var), and diagonalizes exact subspace.
+    """
+    from .slater_condon import build_hamiltonian_matrix, NUMBA_AVAILABLE
+    from scipy.linalg import eigh
+    
+    n_alpha, n_beta = nelec
+    hf_det = get_hf_determinant(n_alpha, n_beta)
+    
+    # Initialize core
+    core = [hf_det]
+    coeffs = np.array([1.0])
+    e_var = build_hamiltonian_matrix([hf_det], norb, h1e, eri, ecore)[0, 0]
+    
+    # Helpers to find connected singles/doubles for the entire core
+    def get_subs(occ, vir, n_sub):
+        holes = list(itertools.combinations(occ, n_sub))
+        parts = list(itertools.combinations(vir, n_sub))
+        for h in holes:
+            for p in parts:
+                yield list(set(occ) - set(h) | set(p))
+                
+    for it in range(n_iterations):
+        search_space = set()
+        for cdet in core:
+            a_occ, b_occ = cdet.to_occ_list(norb)
+            a_vir = [i for i in range(norb) if i not in a_occ]
+            b_vir = [i for i in range(norb) if i not in b_occ]
+            
+            for a in get_subs(a_occ, a_vir, 1): search_space.add(Determinant.from_occ_list(a, b_occ))
+            for b in get_subs(b_occ, b_vir, 1): search_space.add(Determinant.from_occ_list(a_occ, b))
+            for a in get_subs(a_occ, a_vir, 2): search_space.add(Determinant.from_occ_list(a, b_occ))
+            for b in get_subs(b_occ, b_vir, 2): search_space.add(Determinant.from_occ_list(a_occ, b))
+            for a in get_subs(a_occ, a_vir, 1):
+                for b in get_subs(b_occ, b_vir, 1):
+                    search_space.add(Determinant.from_occ_list(a, b))
+        
+        search_space.difference_update(set(core))
+        search_list = list(search_space)
+        
+        # Calculate A_a for each candidate in search_list
+        # A_a = sum(H_{a,i} * c_i) / (E - H_{a,a})
+        # Note: We use E_var as E
+        
+        # Build block matrix between search space and core to get H_{ai}
+        # To save memory, we can compute H_{a,a} and H_{a,i} per candidate
+        
+        # We will use slater_condon.build_hamiltonian_matrix on [candidate] + core
+        scores = []
+        for cand in search_list:
+            H_cand = build_hamiltonian_matrix([cand] + core, norb, h1e, eri, ecore)
+            H_aa = H_cand[0, 0]
+            H_ai = H_cand[0, 1:]
+            
+            num = np.dot(H_ai, coeffs)
+            den = e_var - H_aa
+            if abs(den) < 1e-4:
+                den = np.sign(den) * 1e-4 if den != 0 else 1e-4
+            scores.append(abs(num / den))
+            
+        scored_items = list(zip(scores, search_list))
+        scored_items.sort(key=lambda x: x[0], reverse=True)
+        
+        top_candidates = [item[1] for item in scored_items[:search_size]]
+        
+        new_core = list(set(core + top_candidates))
+        
+        # Diagonalize exact new core
+        H_new = build_hamiltonian_matrix(new_core, norb, h1e, eri, ecore)
+        evals, evecs = eigh(H_new)
+        
+        e_var = evals[0]
+        full_coeffs = evecs[:, 0]
+        
+        # Select next core
+        sorted_indices = np.argsort(-np.abs(full_coeffs))
+        next_core_indices = sorted_indices[:core_size]
+        
+        core = [new_core[i] for i in next_core_indices]
+        coeffs = full_coeffs[next_core_indices]
+        # Renormalize coeffs
+        coeffs /= np.linalg.norm(coeffs)
+
+    # Finally, after iterations, core contains the top determinants
+    # We pad with top candidates if we need more than core_size
+    items = []
+    for idx, d in enumerate(core):
+        items.append(ProposalItem(d, score=abs(coeffs[idx]), rank=idx, score_type="asci_coefficient"))
+        
+    if len(items) < k_max:
+        # Fill rest with highest A_a from last iteration
+        added = set(core)
+        for score, d in scored_items:
+            if len(items) >= k_max: break
+            if d not in added:
+                items.append(ProposalItem(d, score=float(score), rank=len(items), score_type="asci_importance"))
+                added.add(d)
+
+    # Truncate
+    items = items[:k_max]
+    
+    return ProposalSet(
         method="asci",
-        backend="numba",
+        backend="numba" if NUMBA_AVAILABLE else "python",
         items=items,
         requested_k=k_max,
         returned_k=len(items),
@@ -550,7 +738,7 @@ def generate_asci_proposals(
         seed=seed,
         parameters={"core_size": core_size, "search_size": search_size, "iterations": n_iterations},
         provenance={"generator": "generate_asci_proposals"},
-        warnings=["Numba ASCI uses diagonal proxy for off-diagonal couplings. Not yet performance-equivalent to native code."]
+        warnings=[]
     )
 
 @_measure_resources

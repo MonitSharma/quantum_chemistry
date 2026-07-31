@@ -1,0 +1,238 @@
+import numpy as np
+from typing import Sequence
+from .determinants import Determinant
+import warnings
+
+try:
+    from numba import njit, prange
+    NUMBA_AVAILABLE = True
+except ImportError:
+    NUMBA_AVAILABLE = False
+    def njit(*args, **kwargs):
+        def wrapper(func):
+            return func
+        if len(args) == 1 and callable(args[0]):
+            return args[0]
+        return wrapper
+    prange = range
+
+@njit
+def popcount(x: int) -> int:
+    count = 0
+    while x:
+        x &= x - 1
+        count += 1
+    return count
+
+@njit
+def parity(string: int, idx1: int, idx2: int) -> int:
+    """Returns the parity of permutations needed to bring fermions at idx1 and idx2 together."""
+    if idx1 > idx2:
+        idx1, idx2 = idx2, idx1
+    # Count bits strictly between idx1 and idx2
+    mask = ((1 << idx2) - 1) ^ ((1 << (idx1 + 1)) - 1)
+    if idx1 == idx2:
+        return 1
+    return 1 if (popcount(string & mask) % 2 == 0) else -1
+
+@njit
+def parity_single(string: int, idx: int) -> int:
+    mask = (1 << idx) - 1
+    return 1 if (popcount(string & mask) % 2 == 0) else -1
+
+@njit
+def get_bit_positions(x: int, out: np.ndarray) -> int:
+    count = 0
+    idx = 0
+    while x:
+        if x & 1:
+            out[count] = idx
+            count += 1
+        x >>= 1
+        idx += 1
+    return count
+
+@njit(parallel=True)
+def _build_H_matrix_numba(
+    alpha_ints: np.ndarray,
+    beta_ints: np.ndarray,
+    norb: int,
+    h1e: np.ndarray,
+    eri: np.ndarray,
+    ecore: float
+) -> np.ndarray:
+    K = len(alpha_ints)
+    H = np.zeros((K, K), dtype=np.float64)
+    
+    # We preallocate temporary arrays for each thread if possible, but numba parallel 
+    # doesn't easily allow per-thread allocation without explicit thread indices.
+    # We will just do local array allocations in the loop, which Numba optimizes well.
+
+    for i in prange(K):
+        a_i = alpha_ints[i]
+        b_i = beta_ints[i]
+        
+        # Diagonal element
+        occ_a = np.zeros(norb, dtype=np.int32)
+        occ_b = np.zeros(norb, dtype=np.int32)
+        na = get_bit_positions(a_i, occ_a)
+        nb = get_bit_positions(b_i, occ_b)
+        
+        e_diag = ecore
+        for p_idx in range(na):
+            p = occ_a[p_idx]
+            e_diag += h1e[p, p]
+            for q_idx in range(p_idx + 1, na):
+                q = occ_a[q_idx]
+                e_diag += eri[p, p, q, q] - eri[p, q, p, q]
+        
+        for p_idx in range(nb):
+            p = occ_b[p_idx]
+            e_diag += h1e[p, p]
+            for q_idx in range(p_idx + 1, nb):
+                q = occ_b[q_idx]
+                e_diag += eri[p, p, q, q] - eri[p, q, p, q]
+                
+        for p_idx in range(na):
+            p = occ_a[p_idx]
+            for q_idx in range(nb):
+                q = occ_b[q_idx]
+                e_diag += eri[p, p, q, q]
+                
+        H[i, i] = e_diag
+        
+        # Off-diagonal elements
+        for j in range(i + 1, K):
+            a_j = alpha_ints[j]
+            b_j = beta_ints[j]
+            
+            diff_a = a_i ^ a_j
+            diff_b = b_i ^ b_j
+            
+            n_diff_a = popcount(diff_a)
+            n_diff_b = popcount(diff_b)
+            
+            if n_diff_a + n_diff_b == 2:
+                # Single excitation
+                val = 0.0
+                if n_diff_a == 2:
+                    # Alpha single
+                    a_holes = np.zeros(norb, dtype=np.int32)
+                    get_bit_positions(diff_a, a_holes)
+                    p, q = a_holes[0], a_holes[1]
+                    # Ensure p is the one in a_i and q is in a_j
+                    if (a_j & (1 << p)):
+                        p, q = q, p
+                    
+                    phase = parity(a_i, p, q)
+                    val = h1e[p, q]
+                    for r_idx in range(na):
+                        r = occ_a[r_idx]
+                        if r != p:
+                            val += eri[p, q, r, r] - eri[p, r, r, q]
+                    for r_idx in range(nb):
+                        r = occ_b[r_idx]
+                        val += eri[p, q, r, r]
+                    H[i, j] = val * phase
+                    H[j, i] = val * phase
+                    
+                elif n_diff_b == 2:
+                    # Beta single
+                    b_holes = np.zeros(norb, dtype=np.int32)
+                    get_bit_positions(diff_b, b_holes)
+                    p, q = b_holes[0], b_holes[1]
+                    if (b_j & (1 << p)):
+                        p, q = q, p
+                        
+                    phase = parity(b_i, p, q)
+                    val = h1e[p, q]
+                    for r_idx in range(nb):
+                        r = occ_b[r_idx]
+                        if r != p:
+                            val += eri[p, q, r, r] - eri[p, r, r, q]
+                    for r_idx in range(na):
+                        r = occ_a[r_idx]
+                        val += eri[p, q, r, r]
+                    H[i, j] = val * phase
+                    H[j, i] = val * phase
+                    
+            elif n_diff_a + n_diff_b == 4:
+                # Double excitation
+                val = 0.0
+                if n_diff_a == 4:
+                    # Alpha double
+                    a_holes = np.zeros(norb, dtype=np.int32)
+                    get_bit_positions(diff_a, a_holes)
+                    # Find which are in i and j
+                    i_pos = []
+                    j_pos = []
+                    for h_idx in range(4):
+                        h = a_holes[h_idx]
+                        if (a_i & (1 << h)):
+                            i_pos.append(h)
+                        else:
+                            j_pos.append(h)
+                    p, r = i_pos[0], i_pos[1]
+                    q, s = j_pos[0], j_pos[1]
+                    
+                    phase = parity(a_i, p, r) * parity(a_j, q, s)
+                    val = eri[p, q, r, s] - eri[p, s, r, q]
+                    H[i, j] = val * phase
+                    H[j, i] = val * phase
+                    
+                elif n_diff_b == 4:
+                    # Beta double
+                    b_holes = np.zeros(norb, dtype=np.int32)
+                    get_bit_positions(diff_b, b_holes)
+                    i_pos = []
+                    j_pos = []
+                    for h_idx in range(4):
+                        h = b_holes[h_idx]
+                        if (b_i & (1 << h)):
+                            i_pos.append(h)
+                        else:
+                            j_pos.append(h)
+                    p, r = i_pos[0], i_pos[1]
+                    q, s = j_pos[0], j_pos[1]
+                    
+                    phase = parity(b_i, p, r) * parity(b_j, q, s)
+                    val = eri[p, q, r, s] - eri[p, s, r, q]
+                    H[i, j] = val * phase
+                    H[j, i] = val * phase
+                    
+                elif n_diff_a == 2 and n_diff_b == 2:
+                    # Mixed double
+                    a_holes = np.zeros(norb, dtype=np.int32)
+                    get_bit_positions(diff_a, a_holes)
+                    p, q = a_holes[0], a_holes[1]
+                    if (a_j & (1 << p)):
+                        p, q = q, p
+                        
+                    b_holes = np.zeros(norb, dtype=np.int32)
+                    get_bit_positions(diff_b, b_holes)
+                    r, s = b_holes[0], b_holes[1]
+                    if (b_j & (1 << r)):
+                        r, s = s, r
+                        
+                    phase = parity(a_i, p, q) * parity(b_i, r, s)
+                    val = eri[p, q, r, s]
+                    H[i, j] = val * phase
+                    H[j, i] = val * phase
+
+    return H
+
+def build_hamiltonian_matrix(
+    determinants: Sequence[Determinant],
+    norb: int,
+    h1e: np.ndarray,
+    eri: np.ndarray,
+    ecore: float
+) -> np.ndarray:
+    """
+    Builds the dense Hamiltonian matrix for the exact joint basis using Slater-Condon rules.
+    """
+    K = len(determinants)
+    alpha_ints = np.array([d.alpha for d in determinants], dtype=np.int64)
+    beta_ints = np.array([d.beta for d in determinants], dtype=np.int64)
+    
+    return _build_H_matrix_numba(alpha_ints, beta_ints, norb, h1e, eri, ecore)

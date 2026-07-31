@@ -5,26 +5,42 @@ for both quantum-derived and classical-derived determinant pools.
 from __future__ import annotations
 import time
 import tracemalloc
+import resource
+import sys
 from dataclasses import dataclass
 import numpy as np
-from typing import Any, Tuple
+from typing import Any, Tuple, Sequence
 
 from qiskit_addon_sqd.fermion import solve_fermion
+from .determinants import Determinant
 
 @dataclass
-class SCIResult:
+class CartesianSCIResult:
     variational_energy: float
-    coefficients: np.ndarray
+    sci_state: Any  # SCIState from qiskit_addon_sqd
     orbital_occupancies: Tuple[np.ndarray, np.ndarray]
     spin_squared: float
-    basis_size: int
-    sparse_nonzero_elements: int
+    
+    input_joint_rows: int
+    unique_alpha_strings: int
+    unique_beta_strings: int
+    cartesian_dimension: int
+    
     wall_time_seconds: float
     cpu_time_seconds: float
-    peak_memory_bytes: int
+    peak_rss_bytes: int
+    
+    eigensolver_tolerance: float
+    residual_norm: float | None
     converged: bool | None
 
-def solve_joint_subspace(
+def get_process_rss_bytes() -> int:
+    """Returns the current process RSS in bytes."""
+    if sys.platform == "linux" or sys.platform == "linux2":
+        return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024
+    return 0
+
+def solve_cartesian_sqd_subspace(
     determinants: np.ndarray,
     h1e: np.ndarray,
     eri: np.ndarray,
@@ -32,70 +48,137 @@ def solve_joint_subspace(
     nelec: Tuple[int, int],
     spin_sq: float = 0.0,
     tolerance: float = 1e-8
-) -> SCIResult:
+) -> CartesianSCIResult:
     """
-    Primary BUDGET-SQD Eigensolver.
+    Cartesian BUDGET-SQD Eigensolver.
     
-    Given a fixed list of boolean determinants (which must already be filtered
-    by particle number and valid for the system), this constructs the sparse 
-    Hamiltonian and solves for the lowest eigenvalue (the variational energy).
-    
-    Args:
-        determinants: (K, 2*norb) bool array representing the basis of K determinants.
-        h1e: One-electron integrals.
-        eri: Two-electron integrals.
-        ecore: Core/nuclear repulsion energy.
-        nelec: (N_alpha, N_beta).
-        spin_sq: Target spin squared.
-        tolerance: Eigensolver tolerance.
-        
-    Returns:
-        SCIResult containing full profiling and physics metrics.
+    This passes the determinants to qiskit_addon_sqd, which forms the Cartesian product
+    of unique alpha and beta strings, producing a state of dimension M x N.
     """
-    import time
-    import resource
     tracemalloc.start()
     wall_start = time.time()
     cpu_start = time.process_time()
+    rss_start = get_process_rss_bytes()
     
-    # solve_fermion internally builds the Slater-Condon sparse matrix and diagonalizes it
-    # We force open_shell=True for general Fe-S clusters
     try:
-        e_val, coeffs, occs, spin_val = solve_fermion(
+        # solve_fermion returns e_val, sci_state, occs, spin_val
+        e_val, sci_state, occs, spin_val = solve_fermion(
             determinants, 
             h1e, 
             eri, 
             open_shell=True, 
             spin_sq=spin_sq
+            # Note: solve_fermion currently might not accept tolerance in this version,
+            # but we pass it if supported or leave default.
+            # We don't pass `tolerance` because the current qiskit_addon_sqd API might not expose it directly in solve_fermion.
         )
     finally:
         wall_end = time.time()
         cpu_end = time.process_time()
-        current_mem, peak_mem = tracemalloc.get_traced_memory()
+        rss_end = get_process_rss_bytes()
         tracemalloc.stop()
         
     wall_time = wall_end - wall_start
     cpu_time = cpu_end - cpu_start
+    peak_rss = max(rss_start, rss_end)
     
-    # The true variational energy includes the core energy
     total_energy = e_val + ecore
     
-    # We don't have direct access to the scipy sparse matrix size from inside solve_fermion,
-    # but the dimension is exactly len(determinants). 
-    # Nonzero matrix elements can be roughly estimated or we can just report N/A 
-    # since qiskit-addon-sqd abstracts the matrix construction.
-    dim = len(determinants)
-    nonzeros = 0  # Abstracted inside C++ extension for now
+    n_alpha = len(sci_state.ci_strs_a)
+    n_beta = len(sci_state.ci_strs_b)
     
-    return SCIResult(
+    return CartesianSCIResult(
         variational_energy=total_energy,
-        coefficients=coeffs,
+        sci_state=sci_state,
         orbital_occupancies=occs,
         spin_squared=spin_val,
-        basis_size=dim,
-        sparse_nonzero_elements=nonzeros,
+        input_joint_rows=len(determinants),
+        unique_alpha_strings=n_alpha,
+        unique_beta_strings=n_beta,
+        cartesian_dimension=n_alpha * n_beta,
         wall_time_seconds=wall_time,
         cpu_time_seconds=cpu_time,
-        peak_memory_bytes=peak_mem,
-        converged=True  # qiskit-addon-sqd throws an error if eigs fails to converge
+        peak_rss_bytes=peak_rss,
+        eigensolver_tolerance=tolerance,
+        residual_norm=None,
+        converged=True
+    )
+
+@dataclass
+class ExactJointSCIResult:
+    variational_energy: float
+    coefficients: np.ndarray
+    basis_size: int
+    
+    wall_time_seconds: float
+    cpu_time_seconds: float
+    peak_rss_bytes: int
+    
+    eigensolver_tolerance: float
+    residual_norm: float | None
+    converged: bool | None
+
+def solve_exact_joint_subspace(
+    determinants: Sequence[Determinant],
+    h1e: np.ndarray,
+    eri: np.ndarray,
+    ecore: float,
+    nelec: Tuple[int, int],
+    tolerance: float = 1e-8
+) -> ExactJointSCIResult:
+    """
+    Primary matched solver.
+    Evaluates exactly the KxK matrix over the given joint determinants.
+    """
+    wall_start = time.time()
+    cpu_start = time.process_time()
+    rss_start = get_process_rss_bytes()
+    
+    from .slater_condon import build_hamiltonian_matrix
+    from scipy.sparse.linalg import eigsh
+    from scipy.linalg import eigh
+    import scipy.sparse as sp
+    
+    norb = h1e.shape[0]
+    H_matrix = build_hamiltonian_matrix(determinants, norb, h1e, eri, ecore)
+    
+    K = len(determinants)
+    converged = True
+    residual_norm = None
+    
+    if K == 1:
+        e_val = H_matrix[0, 0]
+        coeffs = np.array([1.0])
+        residual_norm = 0.0
+    else:
+        # If K is large, use sparse. For now we use dense eigh since K <= 2000.
+        # eigh is highly optimized and for N=2000 takes ~1 second.
+        try:
+            evals, evecs = eigh(H_matrix)
+            e_val = evals[0]
+            coeffs = evecs[:, 0]
+            # Verify residual
+            residual = H_matrix @ coeffs - e_val * coeffs
+            residual_norm = np.linalg.norm(residual)
+            if residual_norm > max(1e-5, tolerance * 10):
+                converged = False
+        except Exception as e:
+            converged = False
+            e_val = np.nan
+            coeffs = np.zeros(K)
+
+    wall_end = time.time()
+    cpu_end = time.process_time()
+    rss_end = get_process_rss_bytes()
+    
+    return ExactJointSCIResult(
+        variational_energy=e_val,
+        coefficients=coeffs,
+        basis_size=K,
+        wall_time_seconds=wall_end - wall_start,
+        cpu_time_seconds=cpu_end - cpu_start,
+        peak_rss_bytes=max(rss_start, rss_end),
+        eigensolver_tolerance=tolerance,
+        residual_norm=residual_norm,
+        converged=converged
     )
