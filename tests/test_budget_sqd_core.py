@@ -114,6 +114,7 @@ def test_result_package_validation_artifact():
         result = json.load(handle)
     assert result["status"] == "pass"
     assert result["checked"]["curve_rows"] == 322
+    assert result["checked"]["circuit_candidates"] == 8
 
 def test_canonical_orbital_provenance_hashes():
     import json

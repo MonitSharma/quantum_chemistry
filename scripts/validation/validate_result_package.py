@@ -48,6 +48,18 @@ def main() -> int:
         errors.append(f"unexpected classical curve shape: rows={len(rows)}, K={sorted(ks)}")
     if any(row["status"] != "ok" for row in rows):
         errors.append("classical curve contains non-certified rows")
+    if len(load("classical_ek_curves.json")) != len(rows):
+        errors.append("CSV/JSON classical curve row counts differ")
+
+    oracle = load("slater_condon_validation.json")
+    if oracle.get("status") != "passed" or float(oracle.get("tolerance", 1.0)) > 1e-10:
+        errors.append("Slater–Condon oracle validation is not certified")
+    augmentation = load("augmentation_protocol.json")
+    if augmentation.get("hardware_submission") is not False or augmentation.get("recovery", {}).get("s_core_iterations_primary") != 1:
+        errors.append("augmentation/S-CORE protocol is not frozen safely")
+    campaign = load("hardware_campaign_plan.json")
+    if campaign.get("circuits") != 8 or campaign.get("submitted_jobs") != 0 or campaign.get("approval_file_present") is not False:
+        errors.append("hardware campaign plan safety invariant failed")
 
     pool = load("circuit_pool_manifest.json")
     if pool["number_of_candidates"] != 8 or len(pool["candidates"]) != 8:
@@ -61,6 +73,12 @@ def main() -> int:
     status = load("completion_status.json")
     if status["measured"]["hardware_jobs_submitted"] != 0:
         errors.append("completion status reports submitted hardware jobs")
+    audit = load("completion_audit.json")
+    audit_by_id = {item["id"]: item for item in audit.get("requirements", [])}
+    if audit_by_id.get("exact_joint_solver", {}).get("status") != "complete":
+        errors.append("completion audit does not certify exact-joint solver")
+    if audit_by_id.get("hardware_safety", {}).get("status") != "complete_with_submission_blocked":
+        errors.append("completion audit hardware boundary is not explicit")
     cuda = load("cuda_environment.json")
     if cuda.get("cuda_visible") is not True or cuda.get("smoke") != "pass" or cuda.get("pip_check") != "pass":
         errors.append("WSL CUDA/dependency evidence is not passing")
