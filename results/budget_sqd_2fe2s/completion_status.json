@@ -5,6 +5,7 @@
     "PySCF full projected-matrix oracle regression",
     "exact-joint solver",
     "classical E(K) campaign with common proposal provenance and statistical/overlap reporting",
+    "unconverged CCSD diagnostic preservation",
     "eight executable number-preserving circuits",
     "CUDA-Q NVIDIA-target local GPU sampling",
     "non-submitting Helios preflight",
@@ -39,6 +40,44 @@
       "targets": [
         "tensornet-mps"
       ]
+    },
+    "ccsd_diagnostic": {
+      "schema_version": 1,
+      "system": "2fe_2s_30e_20o",
+      "requested_K": 2000,
+      "returned_K": 2000,
+      "converged": false,
+      "reference_included": true,
+      "determinant_hash": "d930c48e4b149eecc563016013f54f3e89c8584266dc61722d498cc30cbb697f",
+      "software_versions": {
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "pyscf": "2.14.0",
+        "block2": null,
+        "qiskit-addon-sqd": "0.12.1"
+      },
+      "parameters": {
+        "norb": 20,
+        "nelec": [
+          15,
+          15
+        ],
+        "include_disconnected": false,
+        "correlation_energy": -0.19999501231897543,
+        "t1_diagnostic": null,
+        "iterations": null,
+        "reference_type": "RHF",
+        "orbital_energy_source": "Approximated site-basis Fock diagonal",
+        "max_amplitude": 1.0
+      },
+      "warnings": [
+        "The CCSD execution path ran, but the CCSD calculation did not converge.",
+        "No certified CCSD proposal energy was produced. Diagnostic failure.",
+        "Manually reconstructed mean-field object validated against conventional PySCF calculation."
+      ],
+      "wall_time_seconds": 13.773155927658081,
+      "cpu_time_seconds": 186.309704633,
+      "peak_memory_bytes": 36200491
     },
     "dmrg_smoke": {
       "schema_version": 2,
@@ -250,6 +289,7 @@
     "Helios-1SC backend metadata unavailable in current pytket credentials/environment",
     "physical approval artifact absent",
     "Dice/SHCI backend not installed",
+    "canonical CCSD diagnostic did not converge; it is not promoted into certified E(K) curves",
     "production DMRG convergence and certified full DMRG top-K/sampling curves not completed",
     "direct block2 MPS sampling API is not exposed by the installed driver; current sampling adapter is weighted resampling of the measured CSF coefficient table",
     "validated mutual-information source absent"

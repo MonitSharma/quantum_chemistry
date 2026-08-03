@@ -83,6 +83,15 @@ def test_classical_statistics_and_overlap_artifacts():
     assert all(len(row) == len(methods) for row in matrix)
     assert all(abs(matrix[i][i] - 1.0) < 1e-12 for i in range(len(methods)))
 
+def test_ccsd_diagnostic_is_not_promoted():
+    import json
+    with open("results/budget_sqd_2fe2s/ccsd_diagnostic.json", encoding="utf-8") as handle:
+        diagnostic = json.load(handle)
+    assert diagnostic["requested_K"] == 2000
+    assert diagnostic["returned_K"] == 2000
+    assert diagnostic["converged"] is False
+    assert any("did not converge" in warning for warning in diagnostic["warnings"])
+
 def test_hardware_safety_requires_explicit_approval(tmp_path):
     with pytest.raises(RuntimeError, match="approval"):
         check_submission_safety(submit=True,target="Helios-1",protocol_hash="p",system_hash="s",circuit_hash="c",predicted_hqc=1,campaign_hqc=1,max_job_hqc=1000,pending_manifest=tmp_path/"pending.json",approval_file=tmp_path/"missing")

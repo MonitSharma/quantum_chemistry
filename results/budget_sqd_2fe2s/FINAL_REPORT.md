@@ -18,7 +18,7 @@ The reported reference is external selected-CI/HCI, not exact FCI. The primary c
 
 ## Blockers
 
-The target-specific Helios-1SC compiler could not retrieve backend metadata in the current WSL credentials/environment, so preflight is `BLOCKED_BACKEND_UNAVAILABLE` rather than a fabricated compile pass. Dice/SHCI is unavailable, direct block2 MPS sampling is not exposed by the installed driver (the available sampling adapter is weighted resampling of the measured CSF coefficient table), production DMRG convergence and certified full DMRG top-K/sampling curves are incomplete, mutual-information source data are absent, and physical approval is absent.
+The target-specific Helios-1SC compiler could not retrieve backend metadata in the current WSL credentials/environment, so preflight is `BLOCKED_BACKEND_UNAVAILABLE` rather than a fabricated compile pass. Dice/SHCI is unavailable, the canonical CCSD diagnostic did not converge and is retained only as an unconverged diagnostic, direct block2 MPS sampling is not exposed by the installed driver (the available sampling adapter is weighted resampling of the measured CSF coefficient table), production DMRG convergence and certified full DMRG top-K/sampling curves are incomplete, mutual-information source data are absent, and physical approval is absent.
 
 ## Hardware boundary
 
