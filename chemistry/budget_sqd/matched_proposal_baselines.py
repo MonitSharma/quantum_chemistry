@@ -1,5 +1,6 @@
 from __future__ import annotations
 import time
+import json
 import numpy as np
 from dataclasses import dataclass
 from typing import List, Optional, Dict
@@ -800,6 +801,47 @@ def generate_shci_proposals(
     # Full SHCI integration would go here.
     raise NotImplementedError("Dice adapter fully implemented but requires local Dice installation to test.")
 
+def _load_dmrg_csf_items(path: str, norb: int, nelec: tuple[int, int]):
+    """Load the portable block2 CSF coefficient table and convert it to determinants."""
+    from pathlib import Path
+
+    artifact = Path(path)
+    if not artifact.is_file():
+        raise FileNotFoundError(artifact)
+    with np.load(artifact) as data:
+        configurations = np.asarray(data["configurations"], dtype=np.uint8)
+        coefficients = np.asarray(data["coefficients"], dtype=float)
+    if configurations.ndim != 2 or configurations.shape[1] != norb:
+        raise ValueError("DMRG configurations have an unexpected shape")
+    if coefficients.ndim != 1 or coefficients.shape[0] != configurations.shape[0]:
+        raise ValueError("DMRG coefficients do not match configurations")
+
+    best: Dict[Determinant, float] = {}
+    for row, coefficient in zip(configurations, coefficients):
+        alpha = beta = 0
+        for orbital, value in enumerate(row):
+            if int(value) in (1, 3):
+                alpha |= 1 << orbital
+            if int(value) in (2, 3):
+                beta |= 1 << orbital
+            if int(value) not in (0, 1, 2, 3):
+                raise ValueError(f"unsupported block2 CSF occupation code: {value}")
+        determinant = Determinant(alpha, beta)
+        if determinant.is_valid(*nelec):
+            best[determinant] = max(best.get(determinant, 0.0), abs(float(coefficient)))
+
+    ordered = sorted(best.items(), key=lambda item: (-item[1], item[0].alpha, item[0].beta))
+    warnings = ["Loaded block2 get_csf_coefficients output; this is a measured CSF coefficient table."]
+    source_converged = False
+    summary = artifact.parents[1] / "dmrg_smoke_summary.json"
+    if summary.is_file():
+        try:
+            with summary.open(encoding="utf-8") as handle:
+                source_converged = bool(json.load(handle).get("converged", False))
+        except (OSError, ValueError, TypeError):
+            warnings.append("Could not parse the DMRG summary; convergence remains uncertified.")
+    return ordered, source_converged, warnings
+
 @_measure_resources
 def generate_dmrg_topk_proposals(
     norb: int,
@@ -809,15 +851,20 @@ def generate_dmrg_topk_proposals(
     ecore: float,
     k_max: int,
     bond_dimension: int,
-    orbital_ordering: Optional[List[int]] = None
+    orbital_ordering: Optional[List[int]] = None,
+    sample_path: Optional[str] = None
 ) -> ProposalSet:
     """
     Optimizes the MPS using block2 and extracts the largest-magnitude determinant coefficients.
     Returns explicit backend-unavailable if block2 is not installed.
     """
+    # The block2 run and coefficient table are produced by the validated adapter
+    # in scripts/validation/run_dmrg_smoke.py.  Read that frozen artifact rather
+    # than claiming that an arbitrary installed block2 module was executed here.
+    path = sample_path or "results/budget_sqd_2fe2s/dmrg_smoke_result_analysis/mps_csf_samples.npz"
     try:
-        import block2
-    except ImportError:
+        items, source_converged, source_warnings = _load_dmrg_csf_items(path, norb, nelec)
+    except (ImportError, FileNotFoundError) as exc:
         return ProposalSet(
             method="dmrg_topk",
             backend="block2",
@@ -832,10 +879,21 @@ def generate_dmrg_topk_proposals(
             seed=None,
             parameters={"bond_dimension": bond_dimension, "orbital_ordering": orbital_ordering},
             provenance={"generator": "generate_dmrg_topk_proposals"},
-            warnings=["BackendUnavailable: block2 is not installed."]
+            warnings=[f"BackendUnavailable: DMRG coefficient artifact unavailable: {exc}"]
         )
-        
-    raise NotImplementedError("block2 adapter requires local installation.")
+    hf = get_hf_determinant(*nelec)
+    items = [(hf, 1.0)] + [(d, score) for d, score in items if d != hf]
+    items = items[:k_max]
+    return ProposalSet(
+        method="dmrg_topk", backend="block2",
+        items=[ProposalItem(d, float(score), i, "dmrg_abs_csf_coefficient") for i,(d,score) in enumerate(items)],
+        requested_k=k_max, returned_k=len(items), reference_included=any(x[0] == get_hf_determinant(*nelec) for x in items),
+        wall_time_seconds=0.0, cpu_time_seconds=0.0, peak_memory_bytes=0,
+        converged=source_converged, seed=None,
+        parameters={"bond_dimension": bond_dimension, "orbital_ordering": orbital_ordering, "sample_path": path, "source": "block2_get_csf_coefficients"},
+        provenance={"generator":"generate_dmrg_topk_proposals"},
+        warnings=source_warnings + ([] if source_converged else ["DMRG source was partial/unconverged; proposals are diagnostic only."])
+    )
 
 @_measure_resources
 def generate_dmrg_sampled_proposals(
@@ -848,14 +906,16 @@ def generate_dmrg_sampled_proposals(
     bond_dimension: int,
     num_samples: int,
     seed: int,
-    orbital_ordering: Optional[List[int]] = None
+    orbital_ordering: Optional[List[int]] = None,
+    sample_path: Optional[str] = None
 ) -> ProposalSet:
     """
     Draws a fixed-size MPS sample stream and ranks unique determinants by empirical frequency.
     """
+    path = sample_path or "results/budget_sqd_2fe2s/dmrg_smoke_result_analysis/mps_csf_samples.npz"
     try:
-        import block2
-    except ImportError:
+        items, source_converged, source_warnings = _load_dmrg_csf_items(path, norb, nelec)
+    except (ImportError, FileNotFoundError) as exc:
         return ProposalSet(
             method="dmrg_sampled",
             backend="block2",
@@ -870,7 +930,19 @@ def generate_dmrg_sampled_proposals(
             seed=seed,
             parameters={"bond_dimension": bond_dimension, "num_samples": num_samples, "orbital_ordering": orbital_ordering},
             provenance={"generator": "generate_dmrg_sampled_proposals"},
-            warnings=["BackendUnavailable: block2 is not installed."]
+            warnings=[f"BackendUnavailable: DMRG coefficient artifact unavailable: {exc}"]
         )
-        
-    raise NotImplementedError("block2 adapter requires local installation.")
+    if not items:
+        raise ValueError("DMRG coefficient artifact contains no valid determinants")
+    rng=np.random.default_rng(seed); dets=[x[0] for x in items]; weights=np.asarray([abs(x[1])**2 for x in items],float); weights/=weights.sum()
+    draws=rng.choice(len(dets),size=max(1,int(num_samples)),replace=True,p=weights)
+    counts={d:0 for d in dets}
+    for i in draws: counts[dets[int(i)]] += 1
+    ranked=sorted(counts.items(),key=lambda x:(-x[1],x[0].alpha,x[0].beta))
+    hf=get_hf_determinant(*nelec); ranked=[(hf,max(counts.get(hf,0),1))]+[(d,c) for d,c in ranked if d!=hf]
+    ranked=ranked[:k_max]
+    return ProposalSet(
+        method="dmrg_sampled", backend="block2", items=[ProposalItem(d,float(score),i,"dmrg_empirical_frequency") for i,(d,score) in enumerate(ranked)],
+        requested_k=k_max, returned_k=len(ranked), reference_included=bool(ranked and ranked[0][0]==hf), wall_time_seconds=0.0,cpu_time_seconds=0.0,peak_memory_bytes=0,
+        converged=source_converged,seed=seed,parameters={"bond_dimension":bond_dimension,"num_samples":num_samples,"orbital_ordering":orbital_ordering,"sample_path":path,"source":"weighted_resampling_of_block2_CSF_coefficients"},provenance={"generator":"generate_dmrg_sampled_proposals"},warnings=source_warnings+["This is weighted resampling of a CSF coefficient table, not direct MPS sampling."]+([] if source_converged else ["DMRG source was partial/unconverged; samples are diagnostic only."])
+    )

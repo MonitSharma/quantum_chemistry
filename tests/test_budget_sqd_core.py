@@ -8,6 +8,7 @@ from chemistry.budget_sqd.augmentation_benchmark import augment
 from chemistry.budget_sqd.local_sampling import sample_candidate
 from chemistry.budget_sqd.sample_schema import analyze_samples, validate_sample_stream
 from chemistry.budget_sqd.hardware_safety import check_submission_safety
+from chemistry.budget_sqd.matched_proposal_baselines import generate_dmrg_topk_proposals, generate_dmrg_sampled_proposals
 
 def test_conventions_and_hash_are_stable():
     d=Determinant.from_occ_list([0,3],[1,2]); assert Determinant.from_bool_array(d.to_bool_array(5))==d; assert Determinant.from_sqd_convention(d.to_sqd_convention(5))==d
@@ -44,6 +45,15 @@ def test_local_sampling_is_sector_preserving_and_reproducible():
 def test_augmentation_exact_cardinality():
     a=[get_hf_determinant(2,2)]; c=[Determinant.from_occ_list([0,2],[0,1]),Determinant.from_occ_list([0,1],[0,2])]
     assert len(augment(a,c,2))==2
+
+def test_block2_csf_artifact_proposal_adapters():
+    kwargs = dict(norb=20, nelec=(15, 15), h1e=np.zeros((20, 20)), eri=np.zeros((20, 20, 20, 20)), ecore=0.0, k_max=20, bond_dimension=32)
+    topk = generate_dmrg_topk_proposals(**kwargs)
+    sampled = generate_dmrg_sampled_proposals(**kwargs, num_samples=200, seed=7)
+    hf = get_hf_determinant(15, 15)
+    assert topk.returned_k == 20 and topk.reference_included and topk.items[0].determinant == hf
+    assert sampled.returned_k == 20 and sampled.reference_included and sampled.items[0].determinant == hf
+    assert not topk.converged and any("measured CSF" in w for w in topk.warnings)
 
 def test_hardware_safety_requires_explicit_approval(tmp_path):
     with pytest.raises(RuntimeError, match="approval"):

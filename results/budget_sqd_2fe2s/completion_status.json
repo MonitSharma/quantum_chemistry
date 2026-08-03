@@ -11,7 +11,7 @@
     "one- and multi-iteration S-CORE ablation",
     "exact-joint augmentation benchmark",
     "hardware safety gate",
-    "block2 DMRG smoke adapter"
+    "block2 DMRG smoke adapter and CSF coefficient extraction"
   ],
   "measured": {
     "classical_curve_rows": 322,
@@ -32,7 +32,7 @@
     },
     "dmrg_smoke": {
       "schema_version": 2,
-      "run_id": "2fe2s_local_smoke-1785738670-246f774adb",
+      "run_id": "2fe2s_local_smoke-1785738965-246f774adb",
       "instance": "2fe2s_local_smoke",
       "status": "partial",
       "converged": false,
@@ -89,9 +89,9 @@
         {
           "phase": "forward",
           "requested_bond_dimension": 16,
-          "energy": -115.94835137438363,
-          "discarded_weight": 0.003374102627344644,
-          "wall_time_s": 1.553,
+          "energy": -115.94835137470174,
+          "discarded_weight": 0.0033741026308980976,
+          "wall_time_s": 1.453,
           "n_sweeps_completed": 4,
           "converged": false,
           "sweep_history": [
@@ -100,9 +100,9 @@
               "stage_bond_dimension": 16,
               "sweep_index": 1,
               "actual_bond_dimension": 16,
-              "energy": -115.50911394354706,
+              "energy": -115.50911394352624,
               "delta_energy": null,
-              "discarded_weight": 0.0002783639560412404,
+              "discarded_weight": 0.0002783639561140338,
               "requested_noise": 0.0001,
               "requested_davidson_threshold": 0.0001
             },
@@ -111,9 +111,9 @@
               "stage_bond_dimension": 16,
               "sweep_index": 2,
               "actual_bond_dimension": 16,
-              "energy": -115.63052720240105,
-              "delta_energy": -0.12141325885399112,
-              "discarded_weight": 0.00016356418542821577,
+              "energy": -115.63052720236682,
+              "delta_energy": -0.12141325884057608,
+              "discarded_weight": 0.00016356418567450002,
               "requested_noise": 0.0,
               "requested_davidson_threshold": 1e-05
             },
@@ -122,9 +122,9 @@
               "stage_bond_dimension": 16,
               "sweep_index": 3,
               "actual_bond_dimension": 16,
-              "energy": -115.85305066353484,
-              "delta_energy": -0.22252346113378962,
-              "discarded_weight": 0.0010860609841025339,
+              "energy": -115.85305066359773,
+              "delta_energy": -0.2225234612309066,
+              "discarded_weight": 0.001086060983340161,
               "requested_noise": 0.0,
               "requested_davidson_threshold": 1e-05
             },
@@ -133,9 +133,9 @@
               "stage_bond_dimension": 16,
               "sweep_index": 4,
               "actual_bond_dimension": 16,
-              "energy": -115.94835137438363,
-              "delta_energy": -0.09530071084878955,
-              "discarded_weight": 0.003374102627344644,
+              "energy": -115.94835137470174,
+              "delta_energy": -0.0953007111040165,
+              "discarded_weight": 0.0033741026308980976,
               "requested_noise": 0.0,
               "requested_davidson_threshold": 1e-05
             }
@@ -144,9 +144,9 @@
         {
           "phase": "forward",
           "requested_bond_dimension": 32,
-          "energy": -116.09466152762991,
-          "discarded_weight": 0.002426911103292328,
-          "wall_time_s": 1.641,
+          "energy": -116.0946612152867,
+          "discarded_weight": 0.0024268956728601817,
+          "wall_time_s": 1.397,
           "n_sweeps_completed": 4,
           "converged": false,
           "sweep_history": [
@@ -155,9 +155,9 @@
               "stage_bond_dimension": 32,
               "sweep_index": 1,
               "actual_bond_dimension": 32,
-              "energy": -116.02155167777518,
+              "energy": -116.02155167763608,
               "delta_energy": null,
-              "discarded_weight": 0.00020347726407602274,
+              "discarded_weight": 0.00020347726399897047,
               "requested_noise": 1e-05,
               "requested_davidson_threshold": 0.0001
             },
@@ -166,9 +166,9 @@
               "stage_bond_dimension": 32,
               "sweep_index": 2,
               "actual_bond_dimension": 32,
-              "energy": -116.06776380551112,
-              "delta_energy": -0.04621212773594152,
-              "discarded_weight": 0.0005586003025082707,
+              "energy": -116.06776124721854,
+              "delta_energy": -0.0462095695824587,
+              "discarded_weight": 0.0005583128594589322,
               "requested_noise": 0.0,
               "requested_davidson_threshold": 1e-05
             },
@@ -177,9 +177,9 @@
               "stage_bond_dimension": 32,
               "sweep_index": 3,
               "actual_bond_dimension": 32,
-              "energy": -116.08753767372811,
-              "delta_energy": -0.01977386821698701,
-              "discarded_weight": 0.0019900133909916593,
+              "energy": -116.0875323307927,
+              "delta_energy": -0.019771083574156023,
+              "discarded_weight": 0.0019898667471812204,
               "requested_noise": 0.0,
               "requested_davidson_threshold": 1e-05
             },
@@ -188,9 +188,9 @@
               "stage_bond_dimension": 32,
               "sweep_index": 4,
               "actual_bond_dimension": 32,
-              "energy": -116.09466152762991,
-              "delta_energy": -0.00712385390180259,
-              "discarded_weight": 0.002426911103292328,
+              "energy": -116.0946612152867,
+              "delta_energy": -0.007128884494008503,
+              "discarded_weight": 0.0024268956728601817,
               "requested_noise": 0.0,
               "requested_davidson_threshold": 1e-05
             }
@@ -198,13 +198,13 @@
         }
       ],
       "reverse_stages": [],
-      "latest_variational_energy": -116.09466152762991,
+      "latest_variational_energy": -116.0946612152867,
       "final_variational_energy": null,
       "extrapolation": null,
-      "wall_time_s": 4.068,
-      "cpu_time_s": 15.57,
-      "peak_rss_bytes": 240869376,
-      "peak_scratch_bytes": 112143,
+      "wall_time_s": 3.898,
+      "cpu_time_s": 14.71,
+      "peak_rss_bytes": 247140352,
+      "peak_scratch_bytes": 112271,
       "hardware": {
         "hostname": "quantumSMU",
         "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
@@ -213,7 +213,7 @@
         "python": "3.11.13 (main, Jun  4 2025, 08:57:29) [GCC 11.4.0]",
         "logical_cpus": 24,
         "physical_cpus": 12,
-        "ram_bytes": 27310862336
+        "ram_bytes": 27310878720
       },
       "software": {
         "numpy": "2.4.6",
@@ -227,16 +227,20 @@
         "OPENBLAS_NUM_THREADS": null,
         "VECLIB_MAXIMUM_THREADS": null
       },
-      "analysis_files": {},
-      "warnings": [],
-      "execution_mode": "measured WSL block2 smoke; not a converged production reference"
+      "analysis_files": {
+        "mps_csf_samples": "results/budget_sqd_2fe2s/dmrg_smoke_result_analysis/mps_csf_samples.npz"
+      },
+      "warnings": [
+        "Analysis computed from the latest completed top-M MPS, which did not pass the strict convergence gate"
+      ],
+      "execution_mode": "measured WSL block2 smoke and CSF sampling; not a converged production reference"
     }
   },
   "blocked": [
     "Helios-1SC backend metadata unavailable in current pytket credentials/environment",
     "physical approval artifact absent",
     "Dice/SHCI backend not installed",
-    "production DMRG convergence at larger bond dimensions not completed",
+    "production DMRG convergence and certified full DMRG top-K/sampling curves not completed",
     "validated mutual-information source absent"
   ],
   "ready_for_emulator_submission": false,

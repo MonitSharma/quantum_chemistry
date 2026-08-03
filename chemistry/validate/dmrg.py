@@ -1091,13 +1091,21 @@ def run_dmrg(
 
             if sample_csf_count > 0:
                 try:
-                    configurations, coefficients = driver.sample_csf_coefficients(
-                        best_ket,
-                        n_sample=int(sample_csf_count),
-                        rand_seed=int(seed),
-                        max_print=0,
-                        iprint=0,
+                    # Current block2 exposes deterministic coefficient extraction
+                    # as get_csf_coefficients (not sample_csf_coefficients).  Use a
+                    # frozen cutoff to avoid an exponential all-CI enumeration,
+                    # then rank by |coefficient| and truncate deterministically.
+                    if not hasattr(driver, "get_csf_coefficients"):
+                        raise RuntimeError("installed block2 driver lacks get_csf_coefficients")
+                    configurations, coefficients = driver.get_csf_coefficients(
+                        best_ket, cutoff=1e-3, max_print=int(sample_csf_count),
+                        fci_conv=True, iprint=0,
                     )
+                    configurations = np.asarray(configurations, dtype=np.uint8)
+                    coefficients = np.asarray(coefficients)
+                    order = np.argsort(-np.abs(coefficients), kind="stable")[:int(sample_csf_count)]
+                    configurations = configurations[order]
+                    coefficients = coefficients[order]
                     sample_path = analysis_dir / "mps_csf_samples.npz"
                     np.savez_compressed(
                         sample_path,

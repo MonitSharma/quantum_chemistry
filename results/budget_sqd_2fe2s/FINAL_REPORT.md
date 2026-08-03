@@ -1,12 +1,12 @@
-# BUDGET-SQD [2Fe-2S] final report
+# BUDGET-SQD [2Fe–2S] final report
 
 ## Implemented and repaired
 
-The exact-joint determinant representation, full PySCF projected-matrix oracle, portable resource accounting, classical proposal campaign, eight executable number-preserving circuits, local ideal/noisy sample ingestion, one- and multi-iteration S-CORE ablation, non-submitting Helios preflight, exact-joint augmentation benchmark, block2 DMRG smoke adapter, and hardware safety gates are implemented. Legacy hardware artifacts were preserved.
+The exact-joint determinant representation, full PySCF projected-matrix oracle, portable resource accounting, classical proposal campaign, eight executable number-preserving circuits, local ideal/noisy sample ingestion, one- and multi-iteration S-CORE ablation, non-submitting Helios preflight, exact-joint augmentation benchmark, block2 DMRG smoke and CSF coefficient extraction adapter, and hardware safety gates are implemented. Legacy hardware artifacts were preserved.
 
 ## Validation and numerical work
 
-The WSL `.venv-qtm` environment was used with the RTX 3070 visible through WSL. Core tests pass; the campaign generated all requested K values and 20 independent stochastic seeds. Each row records determinant hash, runtimes, peak memory, residual, and convergence status. Rows marked `not_converged` are not certified. The local sampling campaign ran 80 noisy synthetic-control shots and produced particle-valid rates, unique support, and duplicate statistics for all eight circuits. A separate WSL `.venv-block2` run completed a measured SU(2) DMRG smoke at bond dimensions 16 and 32, but it is partial and not a converged reference.
+The WSL `.venv-qtm` environment was used with the RTX 3070 visible through WSL. Core tests pass; the campaign generated all requested K values and 20 independent stochastic seeds. Each row records determinant hash, runtimes, peak memory, residual, and convergence status. Rows marked `not_converged` are not certified. The local sampling campaign ran 80 noisy synthetic-control shots and produced particle-valid rates, unique support, and duplicate statistics for all eight circuits. A separate WSL `.venv-block2` run completed a measured SU(2) DMRG smoke at bond dimensions 16 and 32, producing a portable CSF coefficient table; it is partial and not a converged reference.
 
 ## Quantum/S-CORE local evidence
 
@@ -18,7 +18,7 @@ The reported reference is external selected-CI/HCI, not exact FCI. The primary c
 
 ## Blockers
 
-The target-specific Helios-1SC compiler could not retrieve backend metadata in the current WSL credentials/environment, so preflight is `BLOCKED_BACKEND_UNAVAILABLE` rather than a fabricated compile pass. Dice/SHCI is unavailable, production DMRG convergence at larger bond dimensions is incomplete, mutual-information source data are absent, and physical approval is absent.
+The target-specific Helios-1SC compiler could not retrieve backend metadata in the current WSL credentials/environment, so preflight is `BLOCKED_BACKEND_UNAVAILABLE` rather than a fabricated compile pass. Dice/SHCI is unavailable, production DMRG convergence and certified full DMRG top-K/sampling curves are incomplete, mutual-information source data are absent, and physical approval is absent.
 
 ## Hardware boundary
 
