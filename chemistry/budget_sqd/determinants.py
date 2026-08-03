@@ -2,7 +2,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 import hashlib
 import numpy as np
-from typing import List, Set, Iterable, Tuple
+from typing import List, Set, Iterable, Tuple, Sequence
 
 @dataclass(frozen=True)
 class Determinant:
@@ -17,6 +17,15 @@ class Determinant:
         """Validates that the determinant has the correct particle number."""
         return self.alpha.bit_count() == n_alpha and self.beta.bit_count() == n_beta
 
+    def validate(self, norb: int, nelec: Tuple[int, int]) -> None:
+        """Raise a useful error if this joint determinant is not in the sector."""
+        if self.alpha < 0 or self.beta < 0:
+            raise ValueError("occupation bitstrings must be non-negative")
+        if self.alpha.bit_length() > norb or self.beta.bit_length() > norb:
+            raise ValueError(f"occupation outside active space ({norb} orbitals)")
+        if not self.is_valid(*nelec):
+            raise ValueError(f"determinant is not in particle sector {nelec}: {self}")
+
     def excitation_rank(self, other: Determinant) -> int:
         """
         Computes the excitation rank relative to another determinant.
@@ -29,6 +38,8 @@ class Determinant:
 
     def to_bool_array(self, norb: int) -> np.ndarray:
         """Converts to a 1D boolean array of length 2*norb: [alpha_0..N, beta_0..N]"""
+        if self.alpha.bit_length() > norb or self.beta.bit_length() > norb:
+            raise ValueError("determinant does not fit in requested active space")
         # Convert integers to binary strings, reverse them (so index 0 is orbital 0), pad to norb
         a_str = bin(self.alpha)[2:].zfill(norb)[::-1]
         b_str = bin(self.beta)[2:].zfill(norb)[::-1]
@@ -41,6 +52,9 @@ class Determinant:
     @staticmethod
     def from_bool_array(arr: np.ndarray) -> Determinant:
         """Converts from a 1D boolean array of length 2*norb: [alpha, beta]"""
+        arr = np.asarray(arr, dtype=bool)
+        if arr.ndim != 1 or len(arr) == 0 or len(arr) % 2:
+            raise ValueError("Boolean determinant array must be a non-empty 1D even-length array")
         norb = len(arr) // 2
         a_bool = arr[:norb]
         b_bool = arr[norb:]
@@ -55,6 +69,8 @@ class Determinant:
         Converts to the qiskit-addon-sqd convention.
         qiskit-addon-sqd expects a boolean row of [beta_{norb-1..0} | alpha_{norb-1..0}]
         """
+        if self.alpha.bit_length() > norb or self.beta.bit_length() > norb:
+            raise ValueError("determinant does not fit in requested active space")
         a_str = bin(self.alpha)[2:].zfill(norb) # already big-endian (norb-1 .. 0)
         b_str = bin(self.beta)[2:].zfill(norb)
         
@@ -65,6 +81,9 @@ class Determinant:
     @staticmethod
     def from_sqd_convention(arr: np.ndarray) -> Determinant:
         """Converts from the qiskit-addon-sqd convention."""
+        arr = np.asarray(arr, dtype=bool)
+        if arr.ndim != 1 or len(arr) == 0 or len(arr) % 2:
+            raise ValueError("SQD determinant array must be a non-empty 1D even-length array")
         norb = len(arr) // 2
         # SQD format: [beta_{norb-1..0} | alpha_{norb-1..0}]
         b_bool = arr[:norb]
@@ -99,10 +118,12 @@ def deduplicate(determinants: Iterable[Determinant]) -> List[Determinant]:
 def hash_determinant_set(determinants: Iterable[Determinant]) -> str:
     """Generates a stable SHA-256 hash for a set of determinants."""
     canon = canonical_sort(set(determinants))
-    hasher = hashlib.sha256()
+    hasher = hashlib.sha256(b"budget-sqd/joint-determinants/v1\0")
     for d in canon:
-        hasher.update(d.alpha.to_bytes(8, 'little'))
-        hasher.update(d.beta.to_bytes(8, 'little'))
+        for value in (d.alpha, d.beta):
+            raw = value.to_bytes(max(1, (value.bit_length() + 7) // 8), 'little')
+            hasher.update(len(raw).to_bytes(4, 'little'))
+            hasher.update(raw)
     return hasher.hexdigest()
 
 def get_hf_determinant(n_alpha: int, n_beta: int) -> Determinant:

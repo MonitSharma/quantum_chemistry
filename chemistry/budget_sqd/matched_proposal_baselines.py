@@ -105,9 +105,8 @@ def generate_uniform_proposals(
             failures += 1
             
     if len(items) < k_max:
-        warnings = [f"Requested {k_max} but only found {len(items)} unique states before aborting."]
-    else:
-        warnings = []
+        raise ValueError(f"Requested {k_max} unique joint determinants but only generated {len(items)}")
+    warnings = []
         
     return ProposalSet(
         method="uniform",
@@ -202,14 +201,14 @@ def generate_hf_singles_doubles(
             from .slater_condon import build_hamiltonian_matrix
             H = build_hamiltonian_matrix([d], norb, h1e, eri, ecore)
             scored_items.append((H[0, 0], d))
-        scored_items.sort(key=lambda x: x[0])
+        scored_items.sort(key=lambda x: (x[0], x[1].alpha, x[1].beta))
     elif ranking == "abs_hf_coupling":
         scored_items = []
         from .slater_condon import build_hamiltonian_matrix
         for d in det_list:
             H = build_hamiltonian_matrix([hf_det, d], norb, h1e, eri, ecore)
             scored_items.append((abs(H[0, 1]), d))
-        scored_items.sort(key=lambda x: x[0], reverse=True)
+        scored_items.sort(key=lambda x: (-x[0], x[1].alpha, x[1].beta))
     elif ranking == "mp2_proxy":
         scored_items = []
         from .slater_condon import build_hamiltonian_matrix
@@ -220,7 +219,7 @@ def generate_hf_singles_doubles(
             coupling = H[0, 1]
             score = abs(coupling) / (abs(e_diag - hf_e) + 1e-6)
             scored_items.append((score, d))
-        scored_items.sort(key=lambda x: x[0], reverse=True)
+        scored_items.sort(key=lambda x: (-x[0], x[1].alpha, x[1].beta))
     else:
         raise NotImplementedError(f"Ranking {ranking} not yet implemented for CISD generator.")
         
@@ -488,7 +487,7 @@ def generate_ccsd_amplitude_proposals(
     metadata["max_amplitude"] = float(max_amp)
     
     # Sort descending by amplitude
-    sorted_items = sorted(det_map.items(), key=lambda x: x[1], reverse=True)
+    sorted_items = sorted(det_map.items(), key=lambda x: (-x[1], x[0].alpha, x[0].beta))
     
     items = []
     hf_included = False

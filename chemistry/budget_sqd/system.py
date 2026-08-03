@@ -94,5 +94,15 @@ class CanonicalSystem:
             raise ValueError(f"Particle number mismatch! Expected {expected_nelec}, got {self.nelec}")
 
     def verify_reference_energy(self, expected_energy: float, tolerance: float = 1e-6):
-        # We compute HF energy and check if it matches expected if we had a reference
-        pass
+        from .determinants import get_hf_determinant
+        from .slater_condon import build_hamiltonian_matrix
+        hf = get_hf_determinant(*self.nelec)
+        actual = float(build_hamiltonian_matrix([hf], self.norb, self.h1e, self.eri, self.ecore)[0, 0])
+        if not np.isclose(actual, expected_energy, atol=tolerance, rtol=0):
+            raise ValueError(f"reference energy mismatch: expected {expected_energy}, got {actual}")
+        return actual
+
+    def array_hashes(self) -> dict:
+        """Hashes the scientific arrays independently using canonical C-order bytes."""
+        return {name: hashlib.sha256(np.ascontiguousarray(getattr(self, name)).tobytes()).hexdigest()
+                for name in ("h1e", "eri")}

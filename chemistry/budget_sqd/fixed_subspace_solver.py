@@ -5,13 +5,11 @@ for both quantum-derived and classical-derived determinant pools.
 from __future__ import annotations
 import time
 import tracemalloc
-import resource
 import sys
 from dataclasses import dataclass
 import numpy as np
 from typing import Any, Tuple, Sequence
 
-from qiskit_addon_sqd.fermion import solve_fermion
 from .determinants import Determinant
 
 @dataclass
@@ -37,9 +35,16 @@ class CartesianSCIResult:
 
 def get_process_rss_bytes() -> int:
     """Returns the current process RSS in bytes."""
-    if sys.platform == "linux" or sys.platform == "linux2":
-        return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024
-    return 0
+    try:
+        import psutil
+        return int(psutil.Process().memory_info().rss)
+    except ImportError:
+        try:
+            import resource
+            scale = 1024 if sys.platform != "darwin" else 1
+            return int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * scale)
+        except ImportError:
+            return 0
 
 def solve_cartesian_sqd_subspace(
     determinants: np.ndarray,
@@ -61,6 +66,10 @@ def solve_cartesian_sqd_subspace(
     cpu_start = time.process_time()
     rss_start = get_process_rss_bytes()
     
+    try:
+        from qiskit_addon_sqd.fermion import solve_fermion
+    except ImportError as exc:
+        raise RuntimeError("qiskit-addon-sqd is required for the secondary Cartesian solver") from exc
     try:
         # solve_fermion returns e_val, sci_state, occs, spin_val
         e_val, sci_state, occs, spin_val = solve_fermion(
@@ -152,10 +161,7 @@ def solve_exact_joint_subspace(
         raise ValueError("Duplicate determinants")
         
     for d in determinants:
-        if not d.is_valid(*nelec):
-            raise ValueError(f"Incorrect particle-number sector for {d}")
-        if (d.alpha | d.beta) >> norb:
-            raise ValueError(f"Occupation outside active space for {d}")
+        d.validate(norb, nelec)
 
     H_matrix = build_hamiltonian_matrix(determinants, norb, h1e, eri, ecore)
     
@@ -185,7 +191,7 @@ def solve_exact_joint_subspace(
             # Verify residual
             residual = H_matrix @ coeffs - e_val * coeffs
             residual_norm = np.linalg.norm(residual)
-            if residual_norm > max(1e-5, tolerance * 10):
+            if residual_norm > max(1e-10, tolerance * 10):
                 converged = False
         except Exception as e:
             converged = False
