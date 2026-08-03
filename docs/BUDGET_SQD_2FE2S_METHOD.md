@@ -33,8 +33,9 @@ legacy local FCI-like value is retained as a provenance-limited diagnostic.
 
 Uniform, HF singles/doubles, diagonal connected, denominator proxy, and ASCI are
 evaluated with the same exact-joint dense/sparse projected Hamiltonian. CCSD is
-diagnostic unless converged; Dice/SHCI and block2 DMRG return structured unavailable
-records when their backends are absent. Every proposal has a stable ordered list,
+diagnostic unless converged; Dice/SHCI returns structured unavailable status, while
+block2 is available in the separate WSL `.venv-block2` environment and has a measured
+partial smoke result. Every proposal has a stable ordered list,
 score definition, seed, convergence status, and determinant-set hash.
 
 ## Quantum pool, sampling, and recovery

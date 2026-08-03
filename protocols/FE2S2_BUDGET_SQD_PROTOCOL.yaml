@@ -9,13 +9,13 @@ system:
   # The source FCIDUMP and MO coefficient file are not present in this repository;
   # do not invent hashes. The frozen NPZ and independent integral hashes are in
   # results/budget_sqd_2fe2s/system_manifest.json.
-  fcidump_sha256: "UNAVAILABLE_REPOSITORY_DATA"
+  fcidump_sha256: "0c743f3d5ef692d68483574eee558144c3ca1c776d0d611bacf3aa1731000992"
   orbital_basis_sha256: "UNAVAILABLE_REPOSITORY_DATA"
   orbital_ordering_sha256: "UNAVAILABLE_REPOSITORY_DATA"
   canonical_npz_sha256: "60910788e7f606a21c7bf704b6ca43710b5e7602a39ad507b331d5999ddd26ba"
   one_electron_integral_sha256: "see system_manifest.json"
   two_electron_integral_sha256: "see system_manifest.json"
-  data_status: "canonical NPZ frozen; source FCIDUMP/orbital metadata unavailable in repository"
+  data_status: "FCIDUMP generated deterministically from frozen canonical NPZ; original source FCIDUMP unavailable"
 
 solver:
   representation: joint_determinants
