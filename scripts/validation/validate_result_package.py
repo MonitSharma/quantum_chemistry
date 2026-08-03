@@ -70,6 +70,9 @@ def main() -> int:
     preflight = load("helios_preflight.json")
     if preflight["submitted_jobs"] != 0 or preflight["gate"] not in {"PASS", "BLOCKED_BACKEND_UNAVAILABLE"}:
         errors.append("Helios preflight submission/gate invariant failed")
+    nexus = preflight.get("nexus_device_discovery", {})
+    if nexus.get("status") != "available" or nexus.get("helios_1sc_present") is not True or nexus.get("compile_attempted") is not False:
+        errors.append("Nexus Helios discovery boundary is not recorded safely")
     status = load("completion_status.json")
     if status["measured"]["hardware_jobs_submitted"] != 0:
         errors.append("completion status reports submitted hardware jobs")
