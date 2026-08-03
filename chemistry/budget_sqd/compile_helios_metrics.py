@@ -11,13 +11,15 @@ def _version(name: str) -> str:
 def preflight(max_native_2q: int = 400, max_campaign_hqc: float = 5000.0) -> dict:
     rows = []
     compile_attempts = []
+    backend_init_error = None
     try:
         from pytket.extensions.quantinuum import QuantinuumBackend
         from pytket.circuit import OpType
         backend = QuantinuumBackend("Helios-1SC")
     except Exception as exc:
         backend = None
-        compile_attempts.append({"stage": "backend_init", "status": "unavailable", "error": f"{type(exc).__name__}: {exc}"})
+        backend_init_error = f"{type(exc).__name__}: {exc}"
+        compile_attempts.append({"stage": "backend_init", "status": "unavailable", "error": backend_init_error})
     # HQC estimate is conservative for a syntax/preflight package: entangling gate count * shots.
     for c in build_circuit_pool():
         source = build_pytket_circuit(c)
@@ -29,6 +31,9 @@ def preflight(max_native_2q: int = 400, max_campaign_hqc: float = 5000.0) -> dic
             except Exception as exc:
                 compile_status = "unavailable"
                 compile_error = f"{type(exc).__name__}: {exc}"
+        else:
+            compile_status = "unavailable"
+            compile_error = backend_init_error
         native_2q = int(compiled.n_gates_of_type(OpType.ZZPhase) + compiled.n_gates_of_type(OpType.TK2)) if compiled is not None else c.two_qubit_gates_before_compilation
         native_1q = int(compiled.n_gates - native_2q - compiled.n_gates_of_type(OpType.Measure)) if compiled is not None else 2 * native_2q
         depth = int(compiled.depth()) if compiled is not None else c.depth_before_compilation

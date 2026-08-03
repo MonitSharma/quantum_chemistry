@@ -34,6 +34,8 @@ def test_pool_and_preflight():
     assert all(a < 20 and b < 20 or a >= 20 and b >= 20 for c in pool for a,b in c.graph_edges)
     assert [c.source_hash for c in pool] == [c.source_hash for c in build_circuit_pool()]
     p=preflight(); assert p["submitted_jobs"]==0 and p["gate"] in {"PASS", "BLOCKED_BACKEND_UNAVAILABLE"}
+    if p["gate"] == "BLOCKED_BACKEND_UNAVAILABLE":
+        assert all(row["status"] == "unavailable" for row in p["candidates"])
 
 def test_local_sampling_is_sector_preserving_and_reproducible():
     c=build_circuit_pool()[0]; s=sample_candidate(c, 20, seed=7); a=analyze_samples(s)
