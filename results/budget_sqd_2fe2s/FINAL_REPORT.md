@@ -28,9 +28,13 @@ No paid emulator or physical job was submitted. Any submission remains disabled.
 
 ```bash
 source .venv-qtm/bin/activate
-python -m pytest -q tests/test_budget_sqd_core.py tests/test_oracle_pyscf.py
+python -m pytest -q
+python -m pytest -q -m integration tests/test_oracle_pyscf.py tests/test_fcidump_roundtrip.py
 python scripts/validation/run_local_sampling_campaign.py
 python scripts/validation/generate_proposal_supports.py
+python scripts/validation/check_wsl_cuda.py
+python scripts/validation/check_wsl_cudaq.py
+python scripts/validation/run_cudaq_local_sampling.py --shots 10
 PYTHONPATH=. /home/monitsharma/.venv-block2/bin/python scripts/validation/run_dmrg_smoke.py
 python -m chemistry.budget_sqd.compile_helios_metrics
 ```

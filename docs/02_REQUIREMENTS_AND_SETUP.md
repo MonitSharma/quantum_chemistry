@@ -29,10 +29,8 @@ python3.11 -m venv .venv-qtm
 # 2. Activate the environment
 source .venv-qtm/bin/activate
 
-# 3. Install core dependencies
-pip install -r requirements-qtm.txt
-
-# 3b. Install the tested WSL2 CUDA add-ons (Linux/WSL only)
+# 3. Install the tested core stack and WSL2 CUDA add-ons (Linux/WSL only)
+#    requirements-gpu-wsl.txt includes requirements-qtm.txt.
 pip install -r requirements-gpu-wsl.txt
 
 # 4. Verify CUDA passthrough and the scientific stack

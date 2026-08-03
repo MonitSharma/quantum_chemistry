@@ -61,10 +61,14 @@ From WSL, use the repository's scientific environment:
 
 ```bash
 source .venv-qtm/bin/activate
-python -m pytest -q tests/budget_sqd
+python -m pytest -q
+python -m pytest -q -m integration tests/test_oracle_pyscf.py tests/test_fcidump_roundtrip.py
 python -m chemistry.budget_sqd.build_circuit_pool
 python -m chemistry.budget_sqd.compile_helios_metrics
 python scripts/validation/run_budget_sqd_2fe2s.py --system results/fe2s2_classical/fe2s2_40q_rhf_basis.npz
+python scripts/validation/check_wsl_cuda.py
+python scripts/validation/check_wsl_cudaq.py
+python scripts/validation/run_cudaq_local_sampling.py --shots 10
 ```
 
 CUDA availability is detected and recorded by the campaign; the exact-joint solver
