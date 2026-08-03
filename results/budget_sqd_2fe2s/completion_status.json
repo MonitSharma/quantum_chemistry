@@ -2,25 +2,40 @@
   "schema_version": 1,
   "implemented": [
     "determinant conventions",
-    "PySCF oracle regression",
+    "PySCF full projected-matrix oracle regression",
     "exact-joint solver",
     "classical E(K) campaign",
-    "eight-circuit manifest",
+    "eight executable number-preserving circuits",
     "non-submitting Helios preflight",
-    "augmentation protocol"
+    "local ideal/noisy sample ingestion",
+    "one- and multi-iteration S-CORE ablation",
+    "exact-joint augmentation benchmark",
+    "hardware safety gate"
   ],
   "measured": {
     "classical_curve_rows": 322,
     "successful_exact_joint_rows": 288,
     "seed_count": 20,
-    "hardware_jobs_submitted": 0
+    "hardware_jobs_submitted": 0,
+    "local_sampling_shots": 80,
+    "local_sampling_noise_control": 0.05,
+    "cuda": {
+      "python": "/mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/.venv-qtm/bin/python",
+      "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+      "cuda_visible": true,
+      "device_count": 1,
+      "smoke": "pass",
+      "cupy_version": "13.6.0",
+      "sum_squares": 357389824.0,
+      "device_name": "NVIDIA GeForce RTX 3070"
+    }
   },
   "blocked": [
+    "Helios-1SC backend metadata unavailable in current pytket credentials/environment",
     "physical approval artifact absent",
     "Dice/SHCI backend not installed",
     "block2 DMRG backend not installed",
-    "validated mutual-information source absent",
-    "raw quantum sample stream not yet available"
+    "validated mutual-information source absent"
   ],
   "ready_for_emulator_submission": false,
   "ready_for_physical_helios_submission": false

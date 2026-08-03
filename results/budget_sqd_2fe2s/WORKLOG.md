@@ -8,6 +8,10 @@
 - [x] Complete WSL/CUDA-backed numerical validation and classical E(K) campaign (20 seeds; CUDA device recorded, CPU exact-joint solver used).
 - [x] Complete protocol/system manifests and plots.
 - [x] Complete optional-backend status, CI tests, documentation, and final report.
+- [x] Strengthen PySCF oracle to full projected-matrix comparison and add randomized closed/open-shell tests.
+- [x] Add executable paired-spin circuit construction, local fixed-sector sampler, sample schema, S-CORE ablation, and K=100 augmentation results.
+- [x] Add WSL CUDA smoke evidence and explicit dry-run hardware safety gate.
+- [x] Configure default pytest to exclude legacy optional/expensive tests while preserving explicit integration commands.
 - [ ] Commit logical stages; do not push and do not submit jobs.
 
 Execution note: the Windows interpreter lacks the scientific stack. The repository's

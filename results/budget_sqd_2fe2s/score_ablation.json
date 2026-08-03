@@ -1,0 +1,25 @@
+{
+  "status": "ok",
+  "iterations": 1,
+  "raw_unique": 71,
+  "particle_postselected_unique": 5,
+  "particle_postselected_energy_Eh": -116.20581654791562,
+  "one_iteration": {
+    "energy_Eh": -116.22453430123699,
+    "energy_history_Eh": [
+      -116.22453430123699
+    ],
+    "recovered_cartesian_dimension": 14
+  },
+  "wall_time_s": 0.1816536649999989,
+  "multi_iteration_ablation": {
+    "iterations": 3,
+    "energy_Eh": -116.22453430123699,
+    "energy_history_Eh": [
+      -116.22453430123699,
+      -116.22453430123699,
+      -116.22453430123699
+    ],
+    "recovered_cartesian_dimension": 14
+  }
+}

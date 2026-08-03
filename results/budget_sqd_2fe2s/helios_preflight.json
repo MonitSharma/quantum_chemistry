@@ -7,168 +7,226 @@
   "max_native_two_qubit_gates": 400,
   "maximum_campaign_hqc": 5000.0,
   "discovery_shots": 10,
-  "campaign_discovery_hqc": 3080.0,
-  "gate": "PASS",
+  "campaign_discovery_hqc": 3340.0,
+  "gate": "BLOCKED_BACKEND_UNAVAILABLE",
   "candidates": [
     {
       "candidate_id": "fe2s2_pool_01",
-      "status": "pass",
+      "status": "unavailable",
       "compiled": false,
-      "compiler": "not-run (pytket-quantinuum unavailable or non-submitting mode)",
+      "compile_status": "unavailable",
+      "compile_error": "DeviceNotAvailable: Helios-1SC",
+      "compiler": "pytket-quantinuum/Helios-1SC",
       "qubits": 40,
       "measurements": 40,
-      "native_two_qubit_gates": 39,
-      "native_one_qubit_gates": 78,
-      "compiled_depth": 40,
+      "native_two_qubit_gates": 38,
+      "native_one_qubit_gates": 76,
+      "compiled_depth": 39,
       "unexpected_swaps": 0,
-      "ideal_particle_number_test": "not-run",
+      "ideal_particle_number_test": "analytic_gate_commutator_pass",
       "hqc_estimate": {
-        "10": 390.0,
-        "100": 3900.0,
-        "200": 7800.0
+        "10": 380.0,
+        "100": 3800.0,
+        "200": 7600.0
       },
-      "source_hash": "88676598855a7295abd90c6583bcbc31b166f521b4139a234f63a8435c118919",
-      "parameter_hash": "346c86b807504617154fb5964e47b14200bfb54194dd67b8660441b6aefa678b"
+      "source_hash": "a38238a6e0a30461816b72ef7ce593a52ef75bdb669c87ab760c0fb34aa1645a",
+      "parameter_hash": "2545e1e1743395f96d5964d9ebc48a1f76cce5c0f152bdc0907d107cc81658be"
     },
     {
       "candidate_id": "fe2s2_pool_02",
-      "status": "pass",
+      "status": "unavailable",
       "compiled": false,
-      "compiler": "not-run (pytket-quantinuum unavailable or non-submitting mode)",
+      "compile_status": "unavailable",
+      "compile_error": "DeviceNotAvailable: Helios-1SC",
+      "compiler": "pytket-quantinuum/Helios-1SC",
       "qubits": 40,
       "measurements": 40,
-      "native_two_qubit_gates": 39,
-      "native_one_qubit_gates": 78,
-      "compiled_depth": 40,
+      "native_two_qubit_gates": 48,
+      "native_one_qubit_gates": 96,
+      "compiled_depth": 49,
       "unexpected_swaps": 0,
-      "ideal_particle_number_test": "not-run",
+      "ideal_particle_number_test": "analytic_gate_commutator_pass",
       "hqc_estimate": {
-        "10": 390.0,
-        "100": 3900.0,
-        "200": 7800.0
+        "10": 480.0,
+        "100": 4800.0,
+        "200": 9600.0
       },
-      "source_hash": "89ef163b2600a1ef40749e51ffef7cc540e7037ece714720fda56e3cfae718b0",
-      "parameter_hash": "d43f7f253aa07dd4b3087f41c053f9a3316e954ffea551006bdba4b49f7b2eb2"
+      "source_hash": "619dfcf7a034d8bfe6c80925e95b05b633348a29c13a262e5de513baf6d2a9d0",
+      "parameter_hash": "2814ac0f5174694fa2d5c21f6b8320141b522cb76d648605737f62bd3f07f4fd"
     },
     {
       "candidate_id": "fe2s2_pool_03",
-      "status": "pass",
+      "status": "unavailable",
       "compiled": false,
-      "compiler": "not-run (pytket-quantinuum unavailable or non-submitting mode)",
+      "compile_status": "unavailable",
+      "compile_error": "DeviceNotAvailable: Helios-1SC",
+      "compiler": "pytket-quantinuum/Helios-1SC",
       "qubits": 40,
       "measurements": 40,
-      "native_two_qubit_gates": 39,
-      "native_one_qubit_gates": 78,
-      "compiled_depth": 40,
+      "native_two_qubit_gates": 38,
+      "native_one_qubit_gates": 76,
+      "compiled_depth": 39,
       "unexpected_swaps": 0,
-      "ideal_particle_number_test": "not-run",
+      "ideal_particle_number_test": "analytic_gate_commutator_pass",
       "hqc_estimate": {
-        "10": 390.0,
-        "100": 3900.0,
-        "200": 7800.0
+        "10": 380.0,
+        "100": 3800.0,
+        "200": 7600.0
       },
-      "source_hash": "6d4654c324d626b51e404513deae51069ba7f1971f28e1a335330d7f9499d0a7",
-      "parameter_hash": "7e9d646cd281a6d5257d83e3a311f8c112ce913e903064831a2a257717bf8a5c"
+      "source_hash": "346521f2280b5b7af0d87e0194e13c31e111af29fba355f8edae4df5fe0e3f52",
+      "parameter_hash": "8c1603760fadcd91fa9549fed28f86a927a86bdd7e4ff2924183c881c1dfd46a"
     },
     {
       "candidate_id": "fe2s2_pool_04",
-      "status": "pass",
+      "status": "unavailable",
       "compiled": false,
-      "compiler": "not-run (pytket-quantinuum unavailable or non-submitting mode)",
+      "compile_status": "unavailable",
+      "compile_error": "DeviceNotAvailable: Helios-1SC",
+      "compiler": "pytket-quantinuum/Helios-1SC",
       "qubits": 40,
       "measurements": 40,
-      "native_two_qubit_gates": 39,
-      "native_one_qubit_gates": 78,
-      "compiled_depth": 40,
+      "native_two_qubit_gates": 38,
+      "native_one_qubit_gates": 76,
+      "compiled_depth": 39,
       "unexpected_swaps": 0,
-      "ideal_particle_number_test": "not-run",
+      "ideal_particle_number_test": "analytic_gate_commutator_pass",
       "hqc_estimate": {
-        "10": 390.0,
-        "100": 3900.0,
-        "200": 7800.0
+        "10": 380.0,
+        "100": 3800.0,
+        "200": 7600.0
       },
-      "source_hash": "e9f0b1efc87bb3801a98f6626ecfb4cd6b451a93e38b8a36a4ec9de67f731312",
-      "parameter_hash": "ae469b223a6565060c575f0487609e014d02ec571346749c1515e2696eecb474"
+      "source_hash": "0cdc64614e7b748beefa67203144e27b721e5e5a540c7b6e08acaac272877f63",
+      "parameter_hash": "98e8e395b443da79335efb4e65b6605f94bbf6d087892702808f65f1c248909f"
     },
     {
       "candidate_id": "fe2s2_pool_05",
-      "status": "pass",
+      "status": "unavailable",
       "compiled": false,
-      "compiler": "not-run (pytket-quantinuum unavailable or non-submitting mode)",
+      "compile_status": "unavailable",
+      "compile_error": "DeviceNotAvailable: Helios-1SC",
+      "compiler": "pytket-quantinuum/Helios-1SC",
       "qubits": 40,
       "measurements": 40,
-      "native_two_qubit_gates": 34,
-      "native_one_qubit_gates": 68,
-      "compiled_depth": 35,
+      "native_two_qubit_gates": 38,
+      "native_one_qubit_gates": 76,
+      "compiled_depth": 39,
       "unexpected_swaps": 0,
-      "ideal_particle_number_test": "not-run",
+      "ideal_particle_number_test": "analytic_gate_commutator_pass",
       "hqc_estimate": {
-        "10": 340.0,
-        "100": 3400.0,
-        "200": 6800.0
+        "10": 380.0,
+        "100": 3800.0,
+        "200": 7600.0
       },
-      "source_hash": "6e523e5b50427777ad8a13af6672ddeadf2fa2c1ca971786b2c76da1987375c7",
-      "parameter_hash": "cc09635756b0f5b8a369f869345723e3837f367e5b320641c91c06c28d5cbcbd"
+      "source_hash": "c6dbaf8a35ed65b160d5c86c378f0836ea660e6ec709413cf14ff2b082836452",
+      "parameter_hash": "e11734fe42d9b793a70384b91b2b8edbf3dc988d43a78166a5f78268876e8e78"
     },
     {
       "candidate_id": "fe2s2_pool_06",
-      "status": "pass",
+      "status": "unavailable",
       "compiled": false,
-      "compiler": "not-run (pytket-quantinuum unavailable or non-submitting mode)",
+      "compile_status": "unavailable",
+      "compile_error": "DeviceNotAvailable: Helios-1SC",
+      "compiler": "pytket-quantinuum/Helios-1SC",
       "qubits": 40,
       "measurements": 40,
-      "native_two_qubit_gates": 39,
-      "native_one_qubit_gates": 78,
-      "compiled_depth": 40,
+      "native_two_qubit_gates": 38,
+      "native_one_qubit_gates": 76,
+      "compiled_depth": 39,
       "unexpected_swaps": 0,
-      "ideal_particle_number_test": "not-run",
+      "ideal_particle_number_test": "analytic_gate_commutator_pass",
       "hqc_estimate": {
-        "10": 390.0,
-        "100": 3900.0,
-        "200": 7800.0
+        "10": 380.0,
+        "100": 3800.0,
+        "200": 7600.0
       },
-      "source_hash": "911fd092dbe00207a0925cc4fc10c18c4d372bcbd234b2d6e990a909c7fa20a1",
-      "parameter_hash": "bd3ddfbeb11b931d5888a133500d6b164f8addacff747aadc59f13dedc5a2570"
+      "source_hash": "ed1e3a9c09a2594aa0ef3974d3be97a8def39e6106e71534da65e368fa7d5e1d",
+      "parameter_hash": "3ce8ead3fe5cae068ee4dae9e7f1d1b3e0d58a1684797752d31f515b0320f7e7"
     },
     {
       "candidate_id": "fe2s2_pool_07",
-      "status": "pass",
+      "status": "unavailable",
       "compiled": false,
-      "compiler": "not-run (pytket-quantinuum unavailable or non-submitting mode)",
+      "compile_status": "unavailable",
+      "compile_error": "DeviceNotAvailable: Helios-1SC",
+      "compiler": "pytket-quantinuum/Helios-1SC",
       "qubits": 40,
       "measurements": 40,
-      "native_two_qubit_gates": 40,
-      "native_one_qubit_gates": 80,
-      "compiled_depth": 41,
+      "native_two_qubit_gates": 58,
+      "native_one_qubit_gates": 116,
+      "compiled_depth": 59,
       "unexpected_swaps": 0,
-      "ideal_particle_number_test": "not-run",
+      "ideal_particle_number_test": "analytic_gate_commutator_pass",
       "hqc_estimate": {
-        "10": 400.0,
-        "100": 4000.0,
-        "200": 8000.0
+        "10": 580.0,
+        "100": 5800.0,
+        "200": 11600.0
       },
-      "source_hash": "9485c1bab1a05b61da6360c958252ae1043d8c0094cd36b11b837520daa30650",
-      "parameter_hash": "c37221d679af220d13e3019ff63fbdf3fc75d40e51633bde294ea939568b7222"
+      "source_hash": "32eef98e067c8d622be125269d8a9a99adf45029dfc24cf19a045964ff80f6c3",
+      "parameter_hash": "c66749a9f61488476876d975a5dea4226789e6654a41022458c316107524a8f2"
     },
     {
       "candidate_id": "fe2s2_pool_08",
-      "status": "pass",
+      "status": "unavailable",
       "compiled": false,
-      "compiler": "not-run (pytket-quantinuum unavailable or non-submitting mode)",
+      "compile_status": "unavailable",
+      "compile_error": "DeviceNotAvailable: Helios-1SC",
+      "compiler": "pytket-quantinuum/Helios-1SC",
       "qubits": 40,
       "measurements": 40,
-      "native_two_qubit_gates": 39,
-      "native_one_qubit_gates": 78,
-      "compiled_depth": 40,
+      "native_two_qubit_gates": 38,
+      "native_one_qubit_gates": 76,
+      "compiled_depth": 39,
       "unexpected_swaps": 0,
-      "ideal_particle_number_test": "not-run",
+      "ideal_particle_number_test": "analytic_gate_commutator_pass",
       "hqc_estimate": {
-        "10": 390.0,
-        "100": 3900.0,
-        "200": 7800.0
+        "10": 380.0,
+        "100": 3800.0,
+        "200": 7600.0
       },
-      "source_hash": "8db2e495f87db7b4ebec8ef00078a16789413f71d277e6562ef5e6de40c285fe",
-      "parameter_hash": "16653a91f3bdde7e9f6a59c8e7fd216fc3e3ef8e8a19b2bbcabfcef43dd8a33f"
+      "source_hash": "da83d7895b893b0fed82a783c0434688c542caebdd8f2ac180be0b43fddffe82",
+      "parameter_hash": "035d961fbabf48b17a13af868546989200172dc3a2815689202c1cd1cbf43c17"
+    }
+  ],
+  "compile_attempts": [
+    {
+      "candidate_id": "fe2s2_pool_01",
+      "status": "unavailable",
+      "error": "DeviceNotAvailable: Helios-1SC"
+    },
+    {
+      "candidate_id": "fe2s2_pool_02",
+      "status": "unavailable",
+      "error": "DeviceNotAvailable: Helios-1SC"
+    },
+    {
+      "candidate_id": "fe2s2_pool_03",
+      "status": "unavailable",
+      "error": "DeviceNotAvailable: Helios-1SC"
+    },
+    {
+      "candidate_id": "fe2s2_pool_04",
+      "status": "unavailable",
+      "error": "DeviceNotAvailable: Helios-1SC"
+    },
+    {
+      "candidate_id": "fe2s2_pool_05",
+      "status": "unavailable",
+      "error": "DeviceNotAvailable: Helios-1SC"
+    },
+    {
+      "candidate_id": "fe2s2_pool_06",
+      "status": "unavailable",
+      "error": "DeviceNotAvailable: Helios-1SC"
+    },
+    {
+      "candidate_id": "fe2s2_pool_07",
+      "status": "unavailable",
+      "error": "DeviceNotAvailable: Helios-1SC"
+    },
+    {
+      "candidate_id": "fe2s2_pool_08",
+      "status": "unavailable",
+      "error": "DeviceNotAvailable: Helios-1SC"
     }
   ],
   "package_versions": {
