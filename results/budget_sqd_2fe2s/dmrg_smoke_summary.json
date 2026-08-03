@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "run_id": "2fe2s_local_smoke-1785738965-246f774adb",
+  "run_id": "2fe2s_local_smoke-1785746636-246f774adb",
   "instance": "2fe2s_local_smoke",
   "status": "partial",
   "converged": false,
@@ -57,9 +57,9 @@
     {
       "phase": "forward",
       "requested_bond_dimension": 16,
-      "energy": -115.94835137470174,
-      "discarded_weight": 0.0033741026308980976,
-      "wall_time_s": 1.453,
+      "energy": -115.94835137322367,
+      "discarded_weight": 0.0033741026159190336,
+      "wall_time_s": 1.556,
       "n_sweeps_completed": 4,
       "converged": false,
       "sweep_history": [
@@ -68,9 +68,9 @@
           "stage_bond_dimension": 16,
           "sweep_index": 1,
           "actual_bond_dimension": 16,
-          "energy": -115.50911394352624,
+          "energy": -115.50911394361474,
           "delta_energy": null,
-          "discarded_weight": 0.0002783639561140338,
+          "discarded_weight": 0.0002783639558858996,
           "requested_noise": 0.0001,
           "requested_davidson_threshold": 0.0001
         },
@@ -79,9 +79,9 @@
           "stage_bond_dimension": 16,
           "sweep_index": 2,
           "actual_bond_dimension": 16,
-          "energy": -115.63052720236682,
-          "delta_energy": -0.12141325884057608,
-          "discarded_weight": 0.00016356418567450002,
+          "energy": -115.63052720251954,
+          "delta_energy": -0.12141325890480914,
+          "discarded_weight": 0.00016356418453845079,
           "requested_noise": 0.0,
           "requested_davidson_threshold": 1e-05
         },
@@ -90,9 +90,9 @@
           "stage_bond_dimension": 16,
           "sweep_index": 3,
           "actual_bond_dimension": 16,
-          "energy": -115.85305066359773,
-          "delta_energy": -0.2225234612309066,
-          "discarded_weight": 0.001086060983340161,
+          "energy": -115.85305066332,
+          "delta_energy": -0.22252346080045982,
+          "discarded_weight": 0.0010860609868267113,
           "requested_noise": 0.0,
           "requested_davidson_threshold": 1e-05
         },
@@ -101,9 +101,9 @@
           "stage_bond_dimension": 16,
           "sweep_index": 4,
           "actual_bond_dimension": 16,
-          "energy": -115.94835137470174,
-          "delta_energy": -0.0953007111040165,
-          "discarded_weight": 0.0033741026308980976,
+          "energy": -115.94835137322367,
+          "delta_energy": -0.09530070990366823,
+          "discarded_weight": 0.0033741026159190336,
           "requested_noise": 0.0,
           "requested_davidson_threshold": 1e-05
         }
@@ -112,9 +112,9 @@
     {
       "phase": "forward",
       "requested_bond_dimension": 32,
-      "energy": -116.0946612152867,
-      "discarded_weight": 0.0024268956728601817,
-      "wall_time_s": 1.397,
+      "energy": -116.09466218286997,
+      "discarded_weight": 0.00242693846411785,
+      "wall_time_s": 1.515,
       "n_sweeps_completed": 4,
       "converged": false,
       "sweep_history": [
@@ -123,9 +123,9 @@
           "stage_bond_dimension": 32,
           "sweep_index": 1,
           "actual_bond_dimension": 32,
-          "energy": -116.02155167763608,
+          "energy": -116.02155167827284,
           "delta_energy": null,
-          "discarded_weight": 0.00020347726399897047,
+          "discarded_weight": 0.00020347726441569255,
           "requested_noise": 1e-05,
           "requested_davidson_threshold": 0.0001
         },
@@ -134,9 +134,9 @@
           "stage_bond_dimension": 32,
           "sweep_index": 2,
           "actual_bond_dimension": 32,
-          "energy": -116.06776124721854,
-          "delta_energy": -0.0462095695824587,
-          "discarded_weight": 0.0005583128594589322,
+          "energy": -116.06776380558574,
+          "delta_energy": -0.04621212731289859,
+          "discarded_weight": 0.0005586003017776439,
           "requested_noise": 0.0,
           "requested_davidson_threshold": 1e-05
         },
@@ -145,9 +145,9 @@
           "stage_bond_dimension": 32,
           "sweep_index": 3,
           "actual_bond_dimension": 32,
-          "energy": -116.0875323307927,
-          "delta_energy": -0.019771083574156023,
-          "discarded_weight": 0.0019898667471812204,
+          "energy": -116.08753767365569,
+          "delta_energy": -0.019773868069947298,
+          "discarded_weight": 0.0019900133211819193,
           "requested_noise": 0.0,
           "requested_davidson_threshold": 1e-05
         },
@@ -156,9 +156,9 @@
           "stage_bond_dimension": 32,
           "sweep_index": 4,
           "actual_bond_dimension": 32,
-          "energy": -116.0946612152867,
-          "delta_energy": -0.007128884494008503,
-          "discarded_weight": 0.0024268956728601817,
+          "energy": -116.09466218286997,
+          "delta_energy": -0.0071245092142788735,
+          "discarded_weight": 0.00242693846411785,
           "requested_noise": 0.0,
           "requested_davidson_threshold": 1e-05
         }
@@ -166,13 +166,13 @@
     }
   ],
   "reverse_stages": [],
-  "latest_variational_energy": -116.0946612152867,
+  "latest_variational_energy": -116.09466218286997,
   "final_variational_energy": null,
   "extrapolation": null,
-  "wall_time_s": 3.898,
-  "cpu_time_s": 14.71,
-  "peak_rss_bytes": 247140352,
-  "peak_scratch_bytes": 112271,
+  "wall_time_s": 4.234,
+  "cpu_time_s": 15.65,
+  "peak_rss_bytes": 243924992,
+  "peak_scratch_bytes": 112183,
   "hardware": {
     "hostname": "quantumSMU",
     "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
@@ -181,7 +181,7 @@
     "python": "3.11.13 (main, Jun  4 2025, 08:57:29) [GCC 11.4.0]",
     "logical_cpus": 24,
     "physical_cpus": 12,
-    "ram_bytes": 27310878720
+    "ram_bytes": 27310858240
   },
   "software": {
     "numpy": "2.4.6",
