@@ -24,6 +24,7 @@
 - [x] Run the canonical CCSD proposal diagnostic at K=2000; preserve its unconverged status and exclude it from certified curves.
 - [x] Commit logical stages; do not push and do not submit jobs.
 - [x] Re-run WSL default/integration suites, correct executable reproduction commands, and freeze full scientific/CUDA package provenance in the system manifest.
+- [x] Align the pinned Qiskit version with the verified WSL package tuple (`qiskit==2.5.1`).
 - [x] Remove the conflicting optional qiskit-aer-gpu/cuQuantum stack from `.venv-qtm`; `pip check`, CuPy, CUDA-Q, and the default WSL suite are clean afterward.
 - [x] Make circuit connectivity explicit as a connected spatial-orbital projection while retaining separate alpha/beta number conservation.
 - [x] Add bounded DMRG CLI controls and run bounded 12- and 24-sweep M=16/32 attempts; preserve the improved but still `partial` strict status.
