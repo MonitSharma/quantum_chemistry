@@ -17,6 +17,7 @@ N_QUBITS = 40
 class CircuitCandidate:
     candidate_id: str
     graph_edges: list[list[int]]
+    spatial_graph_edges: list[list[int]]
     graph_weights: list[float]
     parameters: list[float]
     seed: int
@@ -30,6 +31,29 @@ class CircuitCandidate:
 
 def _hash_json(obj: Any) -> str:
     return hashlib.sha256(json.dumps(obj, sort_keys=True, separators=(",", ":"), default=lambda x: x.item() if hasattr(x, "item") else str(x)).encode()).hexdigest()
+
+def _spatial_projection(edges: list[list[int]]) -> list[list[int]]:
+    """Project paired spin-block qubit edges onto the 20-orbital interaction graph."""
+    projected = set()
+    for a, b in edges:
+        if (a < 20) != (b < 20):
+            raise ValueError("circuit pool contains a cross-spin edge")
+        a, b = int(a % 20), int(b % 20)
+        projected.add(tuple(sorted((a, b))))
+    return [list(edge) for edge in sorted(projected)]
+
+def _is_connected_spatial(edges: list[list[int]], n_orbitals: int = 20) -> bool:
+    if n_orbitals <= 0:
+        return False
+    adjacency = {i: set() for i in range(n_orbitals)}
+    for a, b in edges:
+        adjacency[a].add(b); adjacency[b].add(a)
+    seen, frontier = {0}, [0]
+    while frontier:
+        node = frontier.pop()
+        for neighbour in adjacency[node] - seen:
+            seen.add(neighbour); frontier.append(neighbour)
+    return len(seen) == n_orbitals
 
 def _edges(kind: int, seed: int) -> tuple[list[list[int]], list[float]]:
     """Return paired alpha/beta qubit edges for a connected 20-orbital graph."""
@@ -119,9 +143,12 @@ def build_circuit_pool(n_qubits: int = N_QUBITS, seed: int = 41) -> list[Circuit
     out = []
     for i in range(8):
         edges, weights = _edges(i, seed + 13 * i)
+        spatial_edges = _spatial_projection(edges)
+        if not _is_connected_spatial(spatial_edges):
+            raise ValueError(f"candidate {i + 1} spatial graph is disconnected")
         params = [float(0.08 * np.sin((i + 1) * (j + 1))) for j in range(len(edges))]
-        spec = {"n_qubits": 40, "initial_state": "alpha[0:15],beta[0:15]", "edges": edges, "angles": params}
-        out.append(CircuitCandidate(f"fe2s2_pool_{i+1:02d}", edges, weights, params, seed + 13 * i,
+        spec = {"n_qubits": 40, "initial_state": "alpha[0:15],beta[0:15]", "edges": edges, "spatial_edges": spatial_edges, "angles": params}
+        out.append(CircuitCandidate(f"fe2s2_pool_{i+1:02d}", edges, spatial_edges, weights, params, seed + 13 * i,
             "alpha[0:20] | beta[0:20], orbital rotations via number-preserving Givens", len(edges) + 1,
             len(edges), _hash_json(spec), _hash_json(params), rationales[i]))
     return out

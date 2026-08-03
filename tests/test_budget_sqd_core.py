@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 from chemistry.budget_sqd.determinants import Determinant, get_hf_determinant, hash_determinant_set
 from chemistry.budget_sqd.fixed_subspace_solver import solve_exact_joint_subspace
-from chemistry.budget_sqd.build_circuit_pool import build_circuit_pool
+from chemistry.budget_sqd.build_circuit_pool import build_circuit_pool, _is_connected_spatial
 from chemistry.budget_sqd.compile_helios_metrics import preflight
 from chemistry.budget_sqd.augmentation_benchmark import augment
 from chemistry.budget_sqd.local_sampling import sample_candidate
@@ -29,6 +29,8 @@ def test_exact_joint_rejects_duplicates_and_monotonicity():
 
 def test_pool_and_preflight():
     pool=build_circuit_pool(); assert len(pool)==8 and all(len(c.graph_edges)==c.two_qubit_gates_before_compilation for c in pool)
+    assert all(_is_connected_spatial(c.spatial_graph_edges) for c in pool)
+    assert all(len(c.spatial_graph_edges) >= 19 for c in pool)
     assert all(a < 20 and b < 20 or a >= 20 and b >= 20 for c in pool for a,b in c.graph_edges)
     assert [c.source_hash for c in pool] == [c.source_hash for c in build_circuit_pool()]
     p=preflight(); assert p["submitted_jobs"]==0 and p["gate"] in {"PASS", "BLOCKED_BACKEND_UNAVAILABLE"}

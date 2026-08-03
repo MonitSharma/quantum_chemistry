@@ -42,7 +42,10 @@ score definition, seed, convergence status, and determinant-set hash.
 
 Eight deterministic shallow, number-preserving candidate graphs are emitted in
 `circuit_pool_manifest.json`. Mutual-information candidates are explicitly labelled
-substitutes when no validated mutual-information source is available. Helios metrics
+substitutes when no validated mutual-information source is available. Each manifest
+also records the connected 20-spatial-orbital projection of the paired alpha/beta
+qubit edges; the two spin blocks remain separate so both particle sectors are
+preserved. Helios metrics
 are a non-submitting preflight only. Raw samples, postselected samples, and one
 frozen S-CORE iteration are separate analysis stages; recovery cannot be selected by
 the lowest validation energy.

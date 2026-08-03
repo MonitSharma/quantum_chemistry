@@ -161,6 +161,84 @@
           39
         ]
       ],
+      "spatial_graph_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          18,
+          19
+        ]
+      ],
       "graph_weights": [
         0.5,
         0.5,
@@ -245,7 +323,7 @@
       "preparation_convention": "alpha[0:20] | beta[0:20], orbital rotations via number-preserving Givens",
       "depth_before_compilation": 39,
       "two_qubit_gates_before_compilation": 38,
-      "source_hash": "a38238a6e0a30461816b72ef7ce593a52ef75bdb669c87ab760c0fb34aa1645a",
+      "source_hash": "2f0780bbf84a845372237142dfb1330b2299b934fd4aab705ed4f81da826339d",
       "parameter_hash": "2545e1e1743395f96d5964d9ebc48a1f76cce5c0f152bdc0907d107cc81658be",
       "scientific_rationale": "mutual-information MST substitute: chemistry-block weights",
       "backend_status": "manifest_only"
@@ -446,6 +524,104 @@
           23
         ]
       ],
+      "spatial_graph_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          19
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          16
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          15
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          12
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          18,
+          19
+        ]
+      ],
       "graph_weights": [
         0.5,
         0.5,
@@ -550,7 +726,7 @@
       "preparation_convention": "alpha[0:20] | beta[0:20], orbital rotations via number-preserving Givens",
       "depth_before_compilation": 49,
       "two_qubit_gates_before_compilation": 48,
-      "source_hash": "619dfcf7a034d8bfe6c80925e95b05b633348a29c13a262e5de513baf6d2a9d0",
+      "source_hash": "d99556e69c7444c10b2d3df2f0020d3298fa81cf68c1c68c4ef76ec9ebcf0da3",
       "parameter_hash": "2814ac0f5174694fa2d5c21f6b8320141b522cb76d648605737f62bd3f07f4fd",
       "scientific_rationale": "mutual-information maximum-tree substitute: chemistry-block weights",
       "backend_status": "manifest_only"
@@ -711,6 +887,84 @@
           20
         ]
       ],
+      "spatial_graph_edges": [
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          13
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          5,
+          13
+        ],
+        [
+          5,
+          19
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          6,
+          18
+        ],
+        [
+          7,
+          11
+        ],
+        [
+          7,
+          15
+        ],
+        [
+          13,
+          17
+        ],
+        [
+          14,
+          16
+        ],
+        [
+          14,
+          18
+        ]
+      ],
       "graph_weights": [
         0.1,
         0.1,
@@ -795,7 +1049,7 @@
       "preparation_convention": "alpha[0:20] | beta[0:20], orbital rotations via number-preserving Givens",
       "depth_before_compilation": 39,
       "two_qubit_gates_before_compilation": 38,
-      "source_hash": "346521f2280b5b7af0d87e0194e13c31e111af29fba355f8edae4df5fe0e3f52",
+      "source_hash": "98ef93c7efd2bf16c118b2157c074d675928086c102a6db050857403d65486ab",
       "parameter_hash": "8c1603760fadcd91fa9549fed28f86a927a86bdd7e4ff2924183c881c1dfd46a",
       "scientific_rationale": "CCSD-amplitude-weighted tree substitute: seeded graph weights",
       "backend_status": "manifest_only"
@@ -956,6 +1210,84 @@
           39
         ]
       ],
+      "spatial_graph_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          18,
+          19
+        ]
+      ],
       "graph_weights": [
         0.5,
         0.5,
@@ -1040,7 +1372,7 @@
       "preparation_convention": "alpha[0:20] | beta[0:20], orbital rotations via number-preserving Givens",
       "depth_before_compilation": 39,
       "two_qubit_gates_before_compilation": 38,
-      "source_hash": "0cdc64614e7b748beefa67203144e27b721e5e5a540c7b6e08acaac272877f63",
+      "source_hash": "13763b65080b49f13c49656a28ff6e3f6fa1e38fb81823a04ca14bb32e81d7ad",
       "parameter_hash": "98e8e395b443da79335efb4e65b6605f94bbf6d087892702808f65f1c248909f",
       "scientific_rationale": "Fiedler-ordered chain",
       "backend_status": "manifest_only"
@@ -1201,6 +1533,84 @@
           35
         ]
       ],
+      "spatial_graph_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          18,
+          19
+        ]
+      ],
       "graph_weights": [
         0.5,
         0.5,
@@ -1285,7 +1695,7 @@
       "preparation_convention": "alpha[0:20] | beta[0:20], orbital rotations via number-preserving Givens",
       "depth_before_compilation": 39,
       "two_qubit_gates_before_compilation": 38,
-      "source_hash": "c6dbaf8a35ed65b160d5c86c378f0836ea660e6ec709413cf14ff2b082836452",
+      "source_hash": "dba9a7d9b8e50484522a67d6f74245e16fbacbb7faf7f5fce4af284b8161987d",
       "parameter_hash": "e11734fe42d9b793a70384b91b2b8edbf3dc988d43a78166a5f78268876e8e78",
       "scientific_rationale": "four shallow trees joined by three bridges",
       "backend_status": "manifest_only"
@@ -1446,6 +1856,84 @@
           30
         ]
       ],
+      "spatial_graph_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          18,
+          19
+        ]
+      ],
       "graph_weights": [
         0.5,
         0.5,
@@ -1530,7 +2018,7 @@
       "preparation_convention": "alpha[0:20] | beta[0:20], orbital rotations via number-preserving Givens",
       "depth_before_compilation": 39,
       "two_qubit_gates_before_compilation": 38,
-      "source_hash": "ed1e3a9c09a2594aa0ef3974d3be97a8def39e6106e71534da65e368fa7d5e1d",
+      "source_hash": "b76071a847170fc2a71e6e1c0b836501bc2378cb6f8df5c8d1ee1f7a4c1f6692",
       "parameter_hash": "3ce8ead3fe5cae068ee4dae9e7f1d1b3e0d58a1684797752d31f515b0320f7e7",
       "scientific_rationale": "Fe-d/S-p chemistry-block graph",
       "backend_status": "manifest_only"
@@ -1771,6 +2259,124 @@
           39
         ]
       ],
+      "spatial_graph_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          13
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          14
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          15
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          16
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          17
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          8,
+          18
+        ],
+        [
+          9,
+          19
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          18,
+          19
+        ]
+      ],
       "graph_weights": [
         0.5,
         0.5,
@@ -1895,7 +2501,7 @@
       "preparation_convention": "alpha[0:20] | beta[0:20], orbital rotations via number-preserving Givens",
       "depth_before_compilation": 59,
       "two_qubit_gates_before_compilation": 58,
-      "source_hash": "32eef98e067c8d622be125269d8a9a99adf45029dfc24cf19a045964ff80f6c3",
+      "source_hash": "29317c6c885fc98eaf47f8f6b3de99b41e6e6cb82829dbf26ea662dee35f479d",
       "parameter_hash": "c66749a9f61488476876d975a5dea4226789e6654a41022458c316107524a8f2",
       "scientific_rationale": "seeded random spanning tree",
       "backend_status": "manifest_only"
@@ -2056,6 +2662,84 @@
           32
         ]
       ],
+      "spatial_graph_edges": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          16
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          4,
+          15
+        ],
+        [
+          4,
+          19
+        ],
+        [
+          5,
+          11
+        ],
+        [
+          6,
+          17
+        ],
+        [
+          7,
+          11
+        ],
+        [
+          7,
+          17
+        ],
+        [
+          7,
+          19
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          10,
+          14
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          14,
+          16
+        ],
+        [
+          16,
+          18
+        ],
+        [
+          18,
+          19
+        ]
+      ],
       "graph_weights": [
         0.5,
         0.5,
@@ -2140,7 +2824,7 @@
       "preparation_convention": "alpha[0:20] | beta[0:20], orbital rotations via number-preserving Givens",
       "depth_before_compilation": 39,
       "two_qubit_gates_before_compilation": 38,
-      "source_hash": "da83d7895b893b0fed82a783c0434688c542caebdd8f2ac180be0b43fddffe82",
+      "source_hash": "4c274ba7017777fff6d8ff7baf9a3b7d1e84d8b4384b946fe7f5e285efb3b750",
       "parameter_hash": "035d961fbabf48b17a13af868546989200172dc3a2815689202c1cd1cbf43c17",
       "scientific_rationale": "pairing-informed truncated LUCJ-inspired graph",
       "backend_status": "manifest_only"
