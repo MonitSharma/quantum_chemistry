@@ -43,7 +43,7 @@ def _source_for_candidate(candidate) -> str:
     """
     lines = [
         "from guppylang import guppy",
-        "from guppylang.std.quantum import qubit, cx, rz, ry, s, sdg, v, vdg, x, measure",
+        "from guppylang.std.quantum import qubit, cx, rz, ry, rx, s, sdg, x, measure",
         "from guppylang.std.angles import angle",
         "from guppylang.std.builtins import result", "", "@guppy", "def main() -> None:",
     ]
@@ -56,7 +56,9 @@ def _source_for_candidate(candidate) -> str:
         # Qiskit XXPlusYYGate._define(theta=2*theta,beta=0).
         lines.extend([
             f"    rz(q{b}, angle(-0.5))",
-            f"    v(q{b})",
+            # SX is RX(pi/2) up to a global phase; the matching SXdg below
+            # cancels that phase exactly within each two-qubit block.
+            f"    rx(q{b}, angle(0.5))",
             f"    rz(q{b}, angle(0.5))",
             f"    s(q{a})",
             f"    cx(q{b}, q{a})",
@@ -65,7 +67,7 @@ def _source_for_candidate(candidate) -> str:
             f"    cx(q{b}, q{a})",
             f"    sdg(q{a})",
             f"    rz(q{b}, angle(-0.5))",
-            f"    vdg(q{b})",
+            f"    rx(q{b}, angle(-0.5))",
             f"    rz(q{b}, angle(0.5))",
         ])
     for q in range(40):
@@ -105,9 +107,9 @@ def _verify_exact_gate(candidate) -> dict:
         ref = QuantumCircuit(2)
         ref.append(XXPlusYYGate(2 * float(theta), 0), [0, 1])
         got = QuantumCircuit(2)
-        got.rz(-math.pi / 2, 1); got.sx(1); got.rz(math.pi / 2, 1); got.s(0)
+        got.rz(-math.pi / 2, 1); got.rx(math.pi / 2, 1); got.rz(math.pi / 2, 1); got.s(0)
         got.cx(1, 0); got.ry(-float(theta), 1); got.ry(-float(theta), 0); got.cx(1, 0)
-        got.sdg(0); got.rz(-math.pi / 2, 1); got.sxdg(1); got.rz(math.pi / 2, 1)
+        got.sdg(0); got.rz(-math.pi / 2, 1); got.rx(-math.pi / 2, 1); got.rz(math.pi / 2, 1)
         errors.append(float(np.linalg.norm(Operator(ref).data - Operator(got).data)))
     maximum = max(errors, default=0.0)
     return {"status": "pass" if maximum <= 1e-12 else "fail", "max_frobenius_error": maximum,

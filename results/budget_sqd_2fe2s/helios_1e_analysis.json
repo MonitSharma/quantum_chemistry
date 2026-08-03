@@ -1,0 +1,326 @@
+{
+  "schema_version": 1,
+  "target": "Helios-1E",
+  "anchor_method": "ASCI",
+  "anchor_size": 99,
+  "rows": [
+    {
+      "label": "smoke",
+      "candidate_id": "generation_1_hf_mst",
+      "shots": 10,
+      "job_ref": "2a51e521-9729-45c8-a88e-0ee5af57523f",
+      "particle_valid_rate": 0.8,
+      "unique_valid": 1,
+      "duplicate_rate": 0.875,
+      "empirical_entropy_bits": -0.0,
+      "novel_to_asci_anchor": 0,
+      "novel_to_asci_continuation": 1,
+      "valid_support_hash": "d674eb4abd1d871e552e939c811ed1da1b2fcdc747a3022077b457815eb9e546",
+      "raw_sha256": "f2d2d1ad8ba3529db9857d337a8b0bf50e5d028a6b994da54b54ab482c751003",
+      "valid_determinants": [
+        {
+          "alpha": 32767,
+          "beta": 32767
+        }
+      ],
+      "supported_r": 0,
+      "strict_no_fallback_gain_Eh": 0.0,
+      "solver_residual": 3.315610012097406e-14
+    },
+    {
+      "label": "discovery",
+      "candidate_id": "generation_1_hf_mst",
+      "shots": 25,
+      "job_ref": "bce9bdfb-4b64-4057-8167-674752c30844",
+      "particle_valid_rate": 0.8,
+      "unique_valid": 4,
+      "duplicate_rate": 0.8,
+      "empirical_entropy_bits": 0.8475846798245739,
+      "novel_to_asci_anchor": 3,
+      "novel_to_asci_continuation": 4,
+      "valid_support_hash": "6614c609e8be27ef03ef0488f8176f11dc8979ef79d0931e996d6feaac85b590",
+      "raw_sha256": "be94ce9728cbf5f2712a8535e1023cf7f07be7669455aca642b5288b9d173a8e",
+      "valid_determinants": [
+        {
+          "alpha": 32767,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 98295
+        },
+        {
+          "alpha": 130911,
+          "beta": 32767
+        },
+        {
+          "alpha": 557054,
+          "beta": 32767
+        }
+      ],
+      "supported_r": 3,
+      "strict_no_fallback_gain_Eh": 3.4104306777749116e-05,
+      "solver_residual": 6.718243966844104e-14
+    },
+    {
+      "label": "discovery",
+      "candidate_id": "generation_2_hybrid_angle_3",
+      "shots": 25,
+      "job_ref": "edbf065c-f51d-49c8-baed-95cf539f6da7",
+      "particle_valid_rate": 0.92,
+      "unique_valid": 8,
+      "duplicate_rate": 0.6521739130434783,
+      "empirical_entropy_bits": 1.8886333067471097,
+      "novel_to_asci_anchor": 7,
+      "novel_to_asci_continuation": 8,
+      "valid_support_hash": "ba2674e35b9ed62a92ce6100e4c309d29915df8275b2535157468796b3ddb77f",
+      "raw_sha256": "35fd6ffefd9735286802b7d8e32efc744fdf428ba79e906cbda36ac8ebb7563c",
+      "valid_determinants": [
+        {
+          "alpha": 32767,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 49151
+        },
+        {
+          "alpha": 32767,
+          "beta": 65533
+        },
+        {
+          "alpha": 32767,
+          "beta": 163583
+        },
+        {
+          "alpha": 32767,
+          "beta": 556031
+        },
+        {
+          "alpha": 63487,
+          "beta": 32767
+        },
+        {
+          "alpha": 63487,
+          "beta": 290815
+        },
+        {
+          "alpha": 556031,
+          "beta": 98287
+        }
+      ],
+      "supported_r": 7,
+      "strict_no_fallback_gain_Eh": 0.010417770270365168,
+      "solver_residual": 2.9149644981306074e-14
+    },
+    {
+      "label": "finalist_validation",
+      "candidate_id": "generation_1_hf_mst",
+      "shots": 100,
+      "job_ref": "82804549-000f-477a-a006-1ccd8a13017e",
+      "particle_valid_rate": 0.9,
+      "unique_valid": 20,
+      "duplicate_rate": 0.7777777777777778,
+      "empirical_entropy_bits": 2.121591733189028,
+      "novel_to_asci_anchor": 19,
+      "novel_to_asci_continuation": 20,
+      "valid_support_hash": "fce924bc6261663ce4e65278b750ead01edc9beec2212b66c3f7b34a90f497f5",
+      "raw_sha256": "1e419afab1cf34714c7095dbfce4d0ad352e40fcf896ee7144f76feec89361cd",
+      "valid_determinants": [
+        {
+          "alpha": 32767,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 49151
+        },
+        {
+          "alpha": 32767,
+          "beta": 63487
+        },
+        {
+          "alpha": 32767,
+          "beta": 65533
+        },
+        {
+          "alpha": 32767,
+          "beta": 98175
+        },
+        {
+          "alpha": 32767,
+          "beta": 159743
+        },
+        {
+          "alpha": 32767,
+          "beta": 294907
+        },
+        {
+          "alpha": 32767,
+          "beta": 555007
+        },
+        {
+          "alpha": 32767,
+          "beta": 557039
+        },
+        {
+          "alpha": 32767,
+          "beta": 557054
+        },
+        {
+          "alpha": 49151,
+          "beta": 32767
+        },
+        {
+          "alpha": 63487,
+          "beta": 32767
+        },
+        {
+          "alpha": 98287,
+          "beta": 32767
+        },
+        {
+          "alpha": 159743,
+          "beta": 32767
+        },
+        {
+          "alpha": 294399,
+          "beta": 32767
+        },
+        {
+          "alpha": 294907,
+          "beta": 32767
+        },
+        {
+          "alpha": 317439,
+          "beta": 32767
+        },
+        {
+          "alpha": 556031,
+          "beta": 32767
+        },
+        {
+          "alpha": 556543,
+          "beta": 32767
+        },
+        {
+          "alpha": 557039,
+          "beta": 32767
+        }
+      ],
+      "supported_r": 10,
+      "strict_no_fallback_gain_Eh": 0.009749399720448082,
+      "solver_residual": 8.031975789765472e-14
+    },
+    {
+      "label": "replication",
+      "candidate_id": "generation_1_hf_mst",
+      "shots": 100,
+      "job_ref": "b64ccada-0c9c-4ada-b21a-0bf6b5346b83",
+      "particle_valid_rate": 0.91,
+      "unique_valid": 17,
+      "duplicate_rate": 0.8131868131868132,
+      "empirical_entropy_bits": 1.8491380383855351,
+      "novel_to_asci_anchor": 16,
+      "novel_to_asci_continuation": 17,
+      "valid_support_hash": "79e05e8ccbd0c51ab17237cdbfdfe50f68b1e187ea464d4c9cb209cbbec7a485",
+      "raw_sha256": "6fadf86b8f47e460f2b93e3efd89ab34c09d0826b259112330bc0254519ad71e",
+      "valid_determinants": [
+        {
+          "alpha": 32767,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 65503
+        },
+        {
+          "alpha": 32767,
+          "beta": 98175
+        },
+        {
+          "alpha": 32767,
+          "beta": 98287
+        },
+        {
+          "alpha": 32767,
+          "beta": 159743
+        },
+        {
+          "alpha": 32767,
+          "beta": 163327
+        },
+        {
+          "alpha": 32767,
+          "beta": 163775
+        },
+        {
+          "alpha": 32767,
+          "beta": 556031
+        },
+        {
+          "alpha": 32767,
+          "beta": 557054
+        },
+        {
+          "alpha": 32767,
+          "beta": 621951
+        },
+        {
+          "alpha": 32767,
+          "beta": 622063
+        },
+        {
+          "alpha": 49151,
+          "beta": 622574
+        },
+        {
+          "alpha": 65503,
+          "beta": 32767
+        },
+        {
+          "alpha": 159743,
+          "beta": 32767
+        },
+        {
+          "alpha": 286719,
+          "beta": 32767
+        },
+        {
+          "alpha": 555007,
+          "beta": 32767
+        },
+        {
+          "alpha": 557039,
+          "beta": 32767
+        }
+      ],
+      "supported_r": 10,
+      "strict_no_fallback_gain_Eh": 0.0053919492494145516,
+      "solver_residual": 2.702869771278576e-14
+    }
+  ],
+  "prospective_finalist_scores": [
+    {
+      "candidate_id": "generation_1_hf_mst",
+      "prospective_score": 0.276,
+      "weights": {
+        "support": 0.5,
+        "novelty": 0.3,
+        "validity": 0.2
+      },
+      "qualifies_for_validation": true
+    },
+    {
+      "candidate_id": "generation_2_hybrid_angle_3",
+      "prospective_score": 0.42800000000000005,
+      "weights": {
+        "support": 0.5,
+        "novelty": 0.3,
+        "validity": 0.2
+      },
+      "qualifies_for_validation": true
+    }
+  ],
+  "replication": "not_run"
+}

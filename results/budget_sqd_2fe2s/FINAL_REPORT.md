@@ -26,7 +26,23 @@ Dice/SHCI is unavailable, the canonical CCSD diagnostic did not converge and is 
 
 ## Hardware boundary
 
-No paid emulator or physical job was submitted. Any submission remains disabled.
+Helios-1E emulator jobs were submitted only after the local promotion gate and exact-cost checks; their predicted campaign cost and provider-reported actual costs are recorded in `emulator_budget_ledger.json`. No physical Helios job was submitted, and no hardware approval artifact was created.
+
+## Continuation-plan scientific results
+
+The benchmark was corrected so primary augmentation never pads quantum support. Supported rows are evaluated exactly; insufficient support is recorded as `support_shortfall`. The prior padded experiment is retained separately as `augmentation_diagnostic_with_fallback.json`.
+
+Matched same-method and common-ASCI classical continuation families were generated over K={100,250,500,1000} and r={1,2,5,10}. The comparison uses the same exact-joint solver and common anchor definitions; classical support shortfalls remain explicit.
+
+Three chemistry-informed circuit generations were tested locally. The source data are ASCI rank-weighted transitions, exact HF single-excitation matrix elements, normalized Hamiltonian aggregates, and an explicitly labelled MO-locality proxy. Validated mutual information, converged CCSD, and orbital Fe/S labels were unavailable and were not invented. Two candidates passed the complete local promotion gate after fixing a local Givens state-update bug; the gate used held-out validation seeds and strict no-fallback gains.
+
+## Helios-1E evidence
+
+Both promoted candidates completed 10-shot smoke/25-shot discovery execution on Helios-1E using the documented 40-qubit MPS configuration. The top candidate, `generation_1_hf_mst`, completed 100-shot finalist validation and an independent 100-shot replication with identical HUGR and parameters. Its raw strict no-fallback gain was positive in both jobs and exceeded the strongest certified common-ASCI continuation at supported r=5. The second candidate’s 100-shot validation failed with provider parser error code 1000 and provider-confirmed zero HQC; the failure is preserved and was not retried blindly. Including two zero-charge configuration probes, total predicted campaign cost is 158 HQC, below the 250-HQC hard cap.
+
+These are promising, bounded emulator observations—not a claim of quantum advantage. Emulator validity was 90–91% for the replicated candidate, and further emulator validation would be needed before any stronger scientific conclusion.
+
+See `goal_initial_audit.json`, `strong_classical_augmentation.json`, `circuit_generations.json`, `local_support_growth.json`, `local_screening_results.json`, `helios_1e_analysis.json`, `emulator_budget_ledger.json`, `final_comparison_table.csv`, `ITERATION_LOG.md`, and `NEXT_DECISION.md` for provenance and individual-job results.
 
 ## Next commands
 

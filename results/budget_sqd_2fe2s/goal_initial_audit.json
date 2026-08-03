@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-08-03T11:01:26Z",
+  "scope": "BUDGET-SQD continuation-plan audit before strict augmentation and local circuit redesign",
+  "branch": "codex/budget-sqd-2fe2s-completion",
+  "baseline_commands": {
+    "wsl_unit_tests": {"status": "passed", "summary": "24 passed, 19 deselected"},
+    "wsl_integration_tests": {"status": "passed", "summary": "19 passed, 24 deselected"},
+    "result_package_validation": {"status": "passed", "summary": "16 required artifacts; 322 curve rows; 8 candidates; 0 hardware jobs"}
+  },
+  "system": {
+    "status": "complete",
+    "evidence": ["system_manifest.json", "system_manifest.md", "canonical_2fe2s.fcidump"],
+    "sector": {"n_qubits": 40, "n_electrons": 30, "n_spatial_orbitals": 20, "n_alpha": 15, "n_beta": 15},
+    "provenance": "hashes and alpha-then-beta ordering are frozen"
+  },
+  "components": {
+    "strict_no_fallback_augmentation": {"status": "scientifically_invalid", "evidence": "augmentation_benchmark.py and augmentation_results.json use fallback candidates in primary rows", "required_repair": "support_shortfall rows with no padding"},
+    "classical_continuations": {"status": "partially implemented", "evidence": "proposal generators exist but the augmentation artifact is primarily uniform and lacks continuation-grid outputs", "required_repair": "ordered same-method and common-anchor continuation families"},
+    "circuit_chemistry_sources": {"status": "partially implemented", "evidence": "circuit_pool_manifest.json has substitute weights and generic sinusoidal angles; MI/CCSD sources are unavailable", "required_repair": "ASCI/Hamiltonian/validated chemistry-block source hashes and honest labels"},
+    "local_support_growth": {"status": "partially implemented", "evidence": "cudaq_local_sampling.json and local_sampling_results.json contain small fixed-shot campaigns", "required_repair": "10,25,50,100,250,500,1000-shot growth and independent validation seeds"},
+    "local_promotion_gate": {"status": "not_implemented", "evidence": "no artifact enforces all stated support, novelty, gain, and validation gates", "required_repair": "strict machine-readable screening gate"},
+    "helios_1sc_costing": {"status": "complete", "evidence": ["helios_syntax_checker_costs.json", "helios_preflight.json"], "note": "zero-HQC syntax-checker costing is complete; it is not emulator execution"},
+    "helios_1e_execution": {"status": "blocked_by_promotion_gate", "evidence": "no candidate has yet passed the new local promotion criteria", "required_repair": "do not submit until local evidence passes"},
+    "dmrg": {"status": "partially implemented", "evidence": "dmrg_smoke_summary.json", "note": "partial and unconverged; not a blocker for ASCI/Hamiltonian controls"},
+    "ccsd": {"status": "scientifically invalid_for_certified_baseline", "evidence": "ccsd_diagnostic.json", "note": "unconverged diagnostic only"},
+    "shci_dice": {"status": "unavailable_because_missing_dependency", "evidence": "structured SHCI adapter status"},
+    "hardware_submission": {"status": "blocked_by_hardware_authorization", "evidence": "no approval artifact and plan forbids physical execution"}
+  },
+  "decision": "Proceed with strict augmentation, strong classical continuations, chemistry-informed local circuit generations, and support screening before any Helios-1E request."
+}

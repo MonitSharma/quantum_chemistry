@@ -25,7 +25,9 @@ def _apply_givens(state: dict[int, complex], q0: int, q1: int, theta: float) -> 
         pair = bits & (mask0 | mask1)
         if pair not in (mask0, mask1) or bits in seen:
             continue
-        other = bits ^ mask0 ^ mask1
+        # Clear only bits that are actually present.  XOR would toggle an
+        # unoccupied virtual orbital and silently remove the transition pair.
+        other = bits & ~(mask0 | mask1)
         b10, b01 = other | mask0, other | mask1
         a10, a01 = state.get(b10, 0j), state.get(b01, 0j)
         out[b10] = c * a10 - s * a01

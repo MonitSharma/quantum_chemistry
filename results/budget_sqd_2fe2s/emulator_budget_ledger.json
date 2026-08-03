@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "campaign": "BUDGET-SQD local-promotion Helios-1E",
+  "original_emulator_balance_hqc": null,
+  "original_balance_status": "not_exposed_by_qnexus_0.46.0_public_api",
+  "authorized_soft_cap_hqc": 150.0,
+  "authorized_hard_cap_hqc": 250.0,
+  "target": "Helios-1E",
+  "project": {
+    "name": "budget-sqd-2fe2s-helios-1e-campaign",
+    "id": "870a45f1-8284-4fb6-affb-0197c574837c"
+  },
+  "events": [
+    {
+      "status": "completed",
+      "label": "smoke",
+      "candidate_id": "generation_1_hf_mst",
+      "shots": 10,
+      "predicted_hqc": 9.0,
+      "max_cost_hqc": 11,
+      "job_ref": "2a51e521-9729-45c8-a88e-0ee5af57523f",
+      "program_hash": "dd65dd5fcbe54dc0ea8f219ac87ea7327367587a8b0fb10fd53ea41f7011b06b",
+      "timestamp_utc": "2026-08-03T11:45:42.090725+00:00",
+      "provider_status": "COMPLETED",
+      "actual_hqc": 7.98
+    },
+    {
+      "status": "completed",
+      "label": "discovery",
+      "candidate_id": "generation_1_hf_mst",
+      "shots": 25,
+      "predicted_hqc": 13.0,
+      "max_cost_hqc": 15,
+      "job_ref": "bce9bdfb-4b64-4057-8167-674752c30844",
+      "program_hash": "dd65dd5fcbe54dc0ea8f219ac87ea7327367587a8b0fb10fd53ea41f7011b06b",
+      "timestamp_utc": "2026-08-03T11:46:02.604498+00:00",
+      "provider_status": "COMPLETED",
+      "actual_hqc": 12.47
+    },
+    {
+      "status": "completed",
+      "label": "discovery",
+      "candidate_id": "generation_2_hybrid_angle_3",
+      "shots": 25,
+      "predicted_hqc": 13.0,
+      "max_cost_hqc": 15,
+      "job_ref": "edbf065c-f51d-49c8-baed-95cf539f6da7",
+      "program_hash": "82bac7c068d31a52332068d697351f93ca0d3b735944e48493cd9790dfe0df4b",
+      "timestamp_utc": "2026-08-03T11:46:31.976211+00:00",
+      "provider_status": "COMPLETED",
+      "actual_hqc": 12.47
+    },
+    {
+      "status": "completed",
+      "label": "finalist_validation",
+      "candidate_id": "generation_1_hf_mst",
+      "shots": 100,
+      "predicted_hqc": 35.0,
+      "max_cost_hqc": 41,
+      "job_ref": "82804549-000f-477a-a006-1ccd8a13017e",
+      "timestamp_utc": "2026-08-03T11:54:25.862375+00:00",
+      "provider_status": "COMPLETED",
+      "actual_hqc": 34.88
+    },
+    {
+      "status": "error",
+      "label": "finalist_validation",
+      "candidate_id": "generation_2_hybrid_angle_3",
+      "shots": 100,
+      "predicted_hqc": 35.0,
+      "max_cost_hqc": 41,
+      "job_ref": "ab70c7a4-e9df-4cf6-95c3-88374ee310aa",
+      "timestamp_utc": "2026-08-03T12:00:30.078836+00:00",
+      "error": "JobError: Job errored with detail: Selene error: Parsing error: Unexpected end of stream (code: 1000)",
+      "provider_error_detail": "Selene error: Parsing error: Unexpected end of stream (code: 1000)",
+      "actual_hqc": 0.0,
+      "provider_confirmed_zero_charge": true
+    },
+    {
+      "status": "completed",
+      "label": "replication",
+      "candidate_id": "generation_1_hf_mst",
+      "shots": 100,
+      "predicted_hqc": 35.0,
+      "max_cost_hqc": 41,
+      "job_ref": "b64ccada-0c9c-4ada-b21a-0bf6b5346b83",
+      "timestamp_utc": "2026-08-03T12:03:27.494365+00:00",
+      "provider_status": "COMPLETED",
+      "actual_hqc": 34.88
+    }
+  ],
+  "candidates": {
+    "generation_1_hf_mst": {
+      "candidate_id": "generation_1_hf_mst",
+      "generation": "generation_1",
+      "source_sha256": "00d913f83ca5be2c607152a34106828342cc5dfc961fb634ada75832bd30d7f3",
+      "parameter_hash": "bfee6787f72991c66d95a54d8eface544df01762cf48d7109322f3af2c0f8b7c",
+      "hugr_sha256": "dd65dd5fcbe54dc0ea8f219ac87ea7327367587a8b0fb10fd53ea41f7011b06b",
+      "hugr_serialization": "to_bytes",
+      "hugr_ref": {
+        "id": "a965d454-b9ae-4e07-9e67-4bbe63e696e1",
+        "repr": "HUGRRef(id=UUID('a965d454-b9ae-4e07-9e67-4bbe63e696e1'), annotations=Annotations(name='generation_1_hf_mst-helios-1e', description=None, properties=OrderedDict(), created=datetime.datetime(2026, 8, 3, 11, 45, 14, 309380, tzinfo=TzInfo(0)), modified=datetime.datetime(2026, 8, 3, 11, 45, 14, 324458, tzinfo=TzInfo(0))), project=ProjectRef(id=UUID('870a45f1-8284-4fb6-affb-0197c574837c'), annotations=Annotations(name='budget-sqd-2fe2s-helios-1e-campaign', description=None, properties=OrderedDict(), created=datetime.datetime(2026, 8, 3, 11, 26, 17, 127074, tzinfo=TzInfo(0)), modified=datetime.datetime(2026, 8, 3, 11, 26, 17, 127074, tzinfo=TzInfo(0))), contents_modified=datetime.datetime(2026, 8, 3, 11, 43, 28, 751314, tzinfo=TzInfo(0)), archived=False, type='ProjectRef'), type='HUGRRef')"
+      },
+      "costs": {
+        "10": {
+          "status": "ok",
+          "shots": 10,
+          "predicted_hqc": 9.0,
+          "confidence": 95.0,
+          "costing_system": "Helios-1",
+          "timestamp_utc": "2026-08-03T11:45:14.605853+00:00"
+        },
+        "25": {
+          "status": "ok",
+          "shots": 25,
+          "predicted_hqc": 13.0,
+          "confidence": 95.0,
+          "costing_system": "Helios-1",
+          "timestamp_utc": "2026-08-03T11:45:19.288458+00:00"
+        },
+        "100": {
+          "status": "ok",
+          "shots": 100,
+          "predicted_hqc": 35.0,
+          "confidence": 95.0,
+          "costing_system": "Helios-1",
+          "timestamp_utc": "2026-08-03T11:45:23.329541+00:00"
+        }
+      }
+    },
+    "generation_2_hybrid_angle_3": {
+      "candidate_id": "generation_2_hybrid_angle_3",
+      "generation": "generation_2",
+      "source_sha256": "d70a85245e339c672ff3c9635d9e8eaf9d4a05709bbbb615c6515a3b4fb0b5c9",
+      "parameter_hash": "7af5dc6a9db5abf7e42cd394d99d78b37e22080086057e749751f27c8b92f642",
+      "hugr_sha256": "82bac7c068d31a52332068d697351f93ca0d3b735944e48493cd9790dfe0df4b",
+      "hugr_serialization": "to_bytes",
+      "hugr_ref": {
+        "id": "4ca4e99e-b4e9-4b9e-b953-724e2a106649",
+        "repr": "HUGRRef(id=UUID('4ca4e99e-b4e9-4b9e-b953-724e2a106649'), annotations=Annotations(name='generation_2_hybrid_angle_3-helios-1e', description=None, properties=OrderedDict(), created=datetime.datetime(2026, 8, 3, 11, 45, 28, 811974, tzinfo=TzInfo(0)), modified=datetime.datetime(2026, 8, 3, 11, 45, 28, 828191, tzinfo=TzInfo(0))), project=ProjectRef(id=UUID('870a45f1-8284-4fb6-affb-0197c574837c'), annotations=Annotations(name='budget-sqd-2fe2s-helios-1e-campaign', description=None, properties=OrderedDict(), created=datetime.datetime(2026, 8, 3, 11, 26, 17, 127074, tzinfo=TzInfo(0)), modified=datetime.datetime(2026, 8, 3, 11, 26, 17, 127074, tzinfo=TzInfo(0))), contents_modified=datetime.datetime(2026, 8, 3, 11, 43, 28, 751314, tzinfo=TzInfo(0)), archived=False, type='ProjectRef'), type='HUGRRef')"
+      },
+      "costs": {
+        "10": {
+          "status": "ok",
+          "shots": 10,
+          "predicted_hqc": 9.0,
+          "confidence": 95.0,
+          "costing_system": "Helios-1",
+          "timestamp_utc": "2026-08-03T11:45:29.063023+00:00"
+        },
+        "25": {
+          "status": "ok",
+          "shots": 25,
+          "predicted_hqc": 13.0,
+          "confidence": 95.0,
+          "costing_system": "Helios-1",
+          "timestamp_utc": "2026-08-03T11:45:33.083386+00:00"
+        },
+        "100": {
+          "status": "ok",
+          "shots": 100,
+          "predicted_hqc": 35.0,
+          "confidence": 95.0,
+          "costing_system": "Helios-1",
+          "timestamp_utc": "2026-08-03T11:45:37.120695+00:00"
+        }
+      }
+    }
+  },
+  "submitted_jobs": 8,
+  "execution_enabled": true,
+  "cumulative_predicted_hqc": 158.0,
+  "timestamp_utc": "2026-08-03T11:44:55.316773+00:00",
+  "status": "completed_replication",
+  "preflight_failed_jobs": [
+    {"job_ref": "c20aa32e-eb9d-4da1-a1e1-72142bee6106", "label": "smoke_statevector_rejected", "status": "error", "provider_error": "Selene error: Parsing error: Unexpected end of stream (code: 1000)", "actual_hqc": 0.0, "provider_confirmed_zero_charge": true},
+    {"job_ref": "cde57c20-2d10-4226-91ce-08e1f86df101", "label": "smoke_mps_missing_nqubits_rejected", "status": "error", "provider_error": "Selene error: Parsing error: Unexpected end of stream (code: 1000)", "actual_hqc": 0.0, "provider_confirmed_zero_charge": true}
+  ],
+  "completed_jobs": [
+    {
+      "label": "smoke",
+      "candidate_id": "generation_1_hf_mst",
+      "shots": 10,
+      "job_ref": "2a51e521-9729-45c8-a88e-0ee5af57523f",
+      "predicted_hqc": 9.0,
+      "observed_shots": 10,
+      "particle_valid_rate": 0.8,
+      "unique_valid": 1,
+      "raw_path": "results/budget_sqd_2fe2s/helios_1e_raw_samples/generation_1_hf_mst_smoke_10_shots.npz",
+      "raw_sha256": "f2d2d1ad8ba3529db9857d337a8b0bf50e5d028a6b994da54b54ab482c751003"
+    },
+    {
+      "label": "discovery",
+      "candidate_id": "generation_1_hf_mst",
+      "shots": 25,
+      "job_ref": "bce9bdfb-4b64-4057-8167-674752c30844",
+      "predicted_hqc": 13.0,
+      "observed_shots": 25,
+      "particle_valid_rate": 0.8,
+      "unique_valid": 4,
+      "raw_path": "results/budget_sqd_2fe2s/helios_1e_raw_samples/generation_1_hf_mst_discovery_25_shots.npz",
+      "raw_sha256": "be94ce9728cbf5f2712a8535e1023cf7f07be7669455aca642b5288b9d173a8e"
+    },
+    {
+      "label": "discovery",
+      "candidate_id": "generation_2_hybrid_angle_3",
+      "shots": 25,
+      "job_ref": "edbf065c-f51d-49c8-baed-95cf539f6da7",
+      "predicted_hqc": 13.0,
+      "observed_shots": 25,
+      "particle_valid_rate": 0.92,
+      "unique_valid": 8,
+      "raw_path": "results/budget_sqd_2fe2s/helios_1e_raw_samples/generation_2_hybrid_angle_3_discovery_25_shots.npz",
+      "raw_sha256": "35fd6ffefd9735286802b7d8e32efc744fdf428ba79e906cbda36ac8ebb7563c"
+    },
+    {
+      "label": "replication",
+      "candidate_id": "generation_1_hf_mst",
+      "shots": 100,
+      "job_ref": "b64ccada-0c9c-4ada-b21a-0bf6b5346b83",
+      "observed_shots": 100,
+      "particle_valid_rate": 0.91,
+      "unique_valid": 17,
+      "raw_path": "results/budget_sqd_2fe2s/helios_1e_raw_samples/generation_1_hf_mst_replication_100_shots.npz",
+      "raw_sha256": "6fadf86b8f47e460f2b93e3efd89ab34c09d0826b259112330bc0254519ad71e"
+    }
+  ]
+}

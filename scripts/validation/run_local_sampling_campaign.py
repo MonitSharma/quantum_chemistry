@@ -11,7 +11,7 @@ from chemistry.budget_sqd.build_circuit_pool import build_circuit_pool
 from chemistry.budget_sqd.local_sampling import sample_pool
 from chemistry.budget_sqd.sample_schema import analyze_samples
 from chemistry.budget_sqd.determinants import Determinant
-from chemistry.budget_sqd.augmentation_benchmark import augment, evaluate_augmentation
+from chemistry.budget_sqd.augmentation_benchmark import augment, evaluate_augmentation, evaluate_strict_augmentation, select_novel
 from chemistry.budget_sqd.matched_proposal_baselines import generate_diagonal_connected_proposals, generate_uniform_proposals
 from chemistry.budget_sqd.fixed_subspace_solver import solve_exact_joint_subspace
 
@@ -66,12 +66,18 @@ def main():
     # Recovery is an ablation; the qiskit-addon output is not currently exposed as
     # ordered determinants, so raw and recovered energy are kept separate.
     out=[]
+    strict_out=[]
     for r in (1,2,5,10,20,50):
         anchor=anchor_full[:100-r]
-        qadd=augment(anchor,q_raw,r,fallback=classical)
-        cadd=augment(anchor,classical,r,fallback=q_raw)
+        qadd=augment(anchor,q_raw,r,fallback=classical,mode="diagnostic_with_fallback")
+        cadd=augment(anchor,classical,r,fallback=q_raw,mode="diagnostic_with_fallback")
         row=evaluate_augmentation(anchor,qadd,cadd,r,system.h1e,system.eri,system.ecore,system.nelec)
-        row.update({"target_K":100,"quantum_source":"noisy_raw_valid_with_uniform_fallback","classical_source":"uniform_seed_9001","fallback_used":len(qadd)>len([d for d in q_raw if d not in set(anchor)][:r])}); out.append(row)
-    (OUT/"augmentation_results.json").write_text(json.dumps({"schema_version":1,"K":100,"rows":out,"submitted_jobs":0},indent=2)+"\n")
+        row.update({"target_K":100,"quantum_source":"noisy_raw_valid_with_uniform_fallback","classical_source":"uniform_seed_9001","fallback_used":True}); out.append(row)
+        strict_q=evaluate_strict_augmentation(anchor,q_raw,r,system.h1e,system.eri,system.ecore,system.nelec,proposal_source="noisy_raw_valid",anchor_method="diagonal_connected")
+        strict_q.update({"target_K":100,"quantum_stream":"noisy","postselection":"particle_sector","s_core_status":"not_applied"})
+        strict_out.append(strict_q)
+    (OUT/"augmentation_diagnostic_with_fallback.json").write_text(json.dumps({"schema_version":1,"mode":"diagnostic_with_fallback","K":100,"rows":out,"submitted_jobs":0},indent=2)+"\n")
+    (OUT/"strict_no_fallback_augmentation.json").write_text(json.dumps({"schema_version":1,"mode":"strict_primary","K":100,"rows":strict_out,"submitted_jobs":0},indent=2)+"\n")
+    (OUT/"strict_no_fallback_augmentation.md").write_text("# Strict no-fallback augmentation\n\nRows with insufficient novel quantum support are reported as `support_shortfall`; no determinant padding is used. The prior fallback campaign is retained separately as `augmentation_diagnostic_with_fallback.json`.\n")
 
 if __name__=="__main__": main()

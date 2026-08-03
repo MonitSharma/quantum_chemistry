@@ -4,8 +4,9 @@ from chemistry.budget_sqd.determinants import Determinant, get_hf_determinant, h
 from chemistry.budget_sqd.fixed_subspace_solver import solve_exact_joint_subspace
 from chemistry.budget_sqd.build_circuit_pool import build_circuit_pool, _is_connected_spatial
 from chemistry.budget_sqd.compile_helios_metrics import preflight
-from chemistry.budget_sqd.augmentation_benchmark import augment
+from chemistry.budget_sqd.augmentation_benchmark import augment, select_novel, evaluate_strict_augmentation
 from chemistry.budget_sqd.local_sampling import sample_candidate
+from chemistry.budget_sqd.local_sampling import _apply_givens
 from chemistry.budget_sqd.sample_schema import analyze_samples, validate_sample_stream
 from chemistry.budget_sqd.hardware_safety import check_submission_safety
 from chemistry.budget_sqd.matched_proposal_baselines import generate_dmrg_topk_proposals, generate_dmrg_sampled_proposals
@@ -59,9 +60,24 @@ def test_local_sampling_is_sector_preserving_and_reproducible():
     with pytest.raises(ValueError, match="hash"):
         validate_sample_stream(s)
 
+def test_local_givens_mixes_occupied_virtual_pair():
+    state = _apply_givens({1: 1.0 + 0.0j}, 0, 1, 0.4)
+    assert len(state) == 2 and abs(state[2]) > 1e-12
+
 def test_augmentation_exact_cardinality():
     a=[get_hf_determinant(2,2)]; c=[Determinant.from_occ_list([0,2],[0,1]),Determinant.from_occ_list([0,1],[0,2])]
     assert len(augment(a,c,2))==2
+
+def test_primary_augmentation_reports_support_shortfall_without_fallback():
+    a=[get_hf_determinant(2,2)]
+    candidate=Determinant.from_occ_list([0,2],[0,1])
+    selection=select_novel(a,[candidate],2,proposal_source="test",mode="strict")
+    assert selection.status == "support_shortfall"
+    assert selection.available_novel == 1 and selection.returned_r == 1
+    with pytest.raises(ValueError, match="shortfall"):
+        augment(a,[candidate],2)
+    diagnostic=select_novel(a,[candidate],2,proposal_source="test",mode="diagnostic_with_fallback",fallback=[Determinant.from_occ_list([0,1],[0,2])])
+    assert diagnostic.status == "diagnostic_with_fallback" and diagnostic.fallback_used
 
 def test_block2_csf_artifact_proposal_adapters():
     kwargs = dict(norb=20, nelec=(15, 15), h1e=np.zeros((20, 20)), eri=np.zeros((20, 20, 20, 20)), ecore=0.0, k_max=20, bond_dimension=32)
@@ -148,3 +164,15 @@ def test_hardware_safety_requires_explicit_approval(tmp_path):
         check_submission_safety(submit=True,target="Helios-1",protocol_hash="p",system_hash="s",circuit_hash="c",predicted_hqc=1,campaign_hqc=1,max_job_hqc=1000,pending_manifest=tmp_path/"pending.json",approval_file=tmp_path/"missing")
     dry=check_submission_safety(submit=False,target=None,protocol_hash="",system_hash="",circuit_hash="",predicted_hqc=1,campaign_hqc=1,max_job_hqc=1000,pending_manifest=tmp_path/"pending.json",approval_file=tmp_path/"missing")
     assert dry["submit"] is False
+
+def test_local_promotion_and_emulator_boundaries_are_explicit():
+    import json
+    with open("results/budget_sqd_2fe2s/local_screening_results.json", encoding="utf-8") as handle:
+        screening=json.load(handle)
+    assert len([row for row in screening["promotion_gates"] if row["passed"]]) >= 2
+    with open("results/budget_sqd_2fe2s/emulator_budget_ledger.json", encoding="utf-8") as handle:
+        ledger=json.load(handle)
+    assert ledger["target"] == "Helios-1E" and ledger["cumulative_predicted_hqc"] <= 250
+    with open("results/budget_sqd_2fe2s/emulator_replication.json", encoding="utf-8") as handle:
+        replication=json.load(handle)
+    assert replication["identical_hugr"] is True and replication["retuning"] is False

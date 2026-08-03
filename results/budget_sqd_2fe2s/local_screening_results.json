@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "promotion_gates": [
+    {
+      "candidate_id": "generation_1_asci_mst",
+      "checks": {
+        "ideal_particle_validity": true,
+        "unique_at_250_at_least_10": false,
+        "anchor_novel_at_least_5": true,
+        "asci_novel_at_least_2": true,
+        "positive_no_fallback_gain_above_1e-6": true,
+        "positive_validation_seeds_at_least_3": true,
+        "exact_gate_equivalence": true,
+        "particle_sector_preservation": true,
+        "reproducible_source_hash": true
+      },
+      "passed": false,
+      "positive_validation_seeds": 5,
+      "best_local_gain_Eh": 0.00598758911935704
+    },
+    {
+      "candidate_id": "generation_1_hamiltonian_mst",
+      "checks": {
+        "ideal_particle_validity": true,
+        "unique_at_250_at_least_10": false,
+        "anchor_novel_at_least_5": false,
+        "asci_novel_at_least_2": true,
+        "positive_no_fallback_gain_above_1e-6": true,
+        "positive_validation_seeds_at_least_3": true,
+        "exact_gate_equivalence": true,
+        "particle_sector_preservation": true,
+        "reproducible_source_hash": true
+      },
+      "passed": false,
+      "positive_validation_seeds": 5,
+      "best_local_gain_Eh": 0.01631282831205283
+    },
+    {
+      "candidate_id": "generation_1_hf_mst",
+      "checks": {
+        "ideal_particle_validity": true,
+        "unique_at_250_at_least_10": true,
+        "anchor_novel_at_least_5": true,
+        "asci_novel_at_least_2": true,
+        "positive_no_fallback_gain_above_1e-6": true,
+        "positive_validation_seeds_at_least_3": true,
+        "exact_gate_equivalence": true,
+        "particle_sector_preservation": true,
+        "reproducible_source_hash": true
+      },
+      "passed": true,
+      "positive_validation_seeds": 5,
+      "best_local_gain_Eh": 0.009746142430770988
+    },
+    {
+      "candidate_id": "generation_1_hybrid_mst",
+      "checks": {
+        "ideal_particle_validity": true,
+        "unique_at_250_at_least_10": false,
+        "anchor_novel_at_least_5": true,
+        "asci_novel_at_least_2": true,
+        "positive_no_fallback_gain_above_1e-6": true,
+        "positive_validation_seeds_at_least_3": true,
+        "exact_gate_equivalence": true,
+        "particle_sector_preservation": true,
+        "reproducible_source_hash": true
+      },
+      "passed": false,
+      "positive_validation_seeds": 5,
+      "best_local_gain_Eh": 0.013618634128775398
+    },
+    {
+      "candidate_id": "generation_2_hybrid_angle_1",
+      "checks": {
+        "ideal_particle_validity": true,
+        "unique_at_250_at_least_10": false,
+        "anchor_novel_at_least_5": false,
+        "asci_novel_at_least_2": true,
+        "positive_no_fallback_gain_above_1e-6": true,
+        "positive_validation_seeds_at_least_3": true,
+        "exact_gate_equivalence": true,
+        "particle_sector_preservation": true,
+        "reproducible_source_hash": true
+      },
+      "passed": false,
+      "positive_validation_seeds": 5,
+      "best_local_gain_Eh": 0.005671182090210891
+    },
+    {
+      "candidate_id": "generation_2_hybrid_angle_2",
+      "checks": {
+        "ideal_particle_validity": true,
+        "unique_at_250_at_least_10": false,
+        "anchor_novel_at_least_5": false,
+        "asci_novel_at_least_2": true,
+        "positive_no_fallback_gain_above_1e-6": true,
+        "positive_validation_seeds_at_least_3": true,
+        "exact_gate_equivalence": true,
+        "particle_sector_preservation": true,
+        "reproducible_source_hash": true
+      },
+      "passed": false,
+      "positive_validation_seeds": 5,
+      "best_local_gain_Eh": 0.019450868892491258
+    },
+    {
+      "candidate_id": "generation_2_hybrid_angle_3",
+      "checks": {
+        "ideal_particle_validity": true,
+        "unique_at_250_at_least_10": true,
+        "anchor_novel_at_least_5": true,
+        "asci_novel_at_least_2": true,
+        "positive_no_fallback_gain_above_1e-6": true,
+        "positive_validation_seeds_at_least_3": true,
+        "exact_gate_equivalence": true,
+        "particle_sector_preservation": true,
+        "reproducible_source_hash": true
+      },
+      "passed": true,
+      "positive_validation_seeds": 5,
+      "best_local_gain_Eh": 0.019288932168066708
+    },
+    {
+      "candidate_id": "generation_3_hybrid_sparse_plus3",
+      "checks": {
+        "ideal_particle_validity": true,
+        "unique_at_250_at_least_10": false,
+        "anchor_novel_at_least_5": false,
+        "asci_novel_at_least_2": true,
+        "positive_no_fallback_gain_above_1e-6": true,
+        "positive_validation_seeds_at_least_3": true,
+        "exact_gate_equivalence": true,
+        "particle_sector_preservation": true,
+        "reproducible_source_hash": true
+      },
+      "passed": false,
+      "positive_validation_seeds": 5,
+      "best_local_gain_Eh": 0.019450868892491258
+    }
+  ],
+  "submitted_jobs": 0
+}

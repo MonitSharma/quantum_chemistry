@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "target": "Helios-1E",
+  "selected_candidate": "generation_1_hf_mst",
+  "identical_hugr": true,
+  "retuning": false,
+  "completed": {
+    "label": "replication",
+    "candidate_id": "generation_1_hf_mst",
+    "shots": 100,
+    "job_ref": "b64ccada-0c9c-4ada-b21a-0bf6b5346b83",
+    "observed_shots": 100,
+    "particle_valid_rate": 0.91,
+    "unique_valid": 17,
+    "raw_path": "results/budget_sqd_2fe2s/helios_1e_raw_samples/generation_1_hf_mst_replication_100_shots.npz",
+    "raw_sha256": "6fadf86b8f47e460f2b93e3efd89ab34c09d0826b259112330bc0254519ad71e"
+  }
+}

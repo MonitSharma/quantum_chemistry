@@ -21,7 +21,18 @@ def main() -> int:
         "circuit_pool_manifest.json", "helios_preflight.json",
         "helios_preflight.md", "helios_syntax_checker_costs.json", "augmentation_protocol.json",
         "hardware_campaign_plan.json", "completion_status.json",
-        "FINAL_REPORT.md", "WORKLOG.md",
+        "FINAL_REPORT.md", "WORKLOG.md", "goal_initial_audit.json",
+        "strong_classical_continuations.json", "strong_classical_continuations.csv",
+        "strong_classical_augmentation.json", "strong_classical_augmentation.md",
+        "circuit_generations.json", "chemistry_graph_sources.json",
+        "angle_optimization_results.json", "local_support_growth.json",
+        "local_support_growth.csv", "local_screening_results.json",
+        "local_screening_summary.md", "strict_no_fallback_augmentation.json",
+        "strict_no_fallback_augmentation.md", "ITERATION_LOG.md",
+        "emulator_budget_ledger.json", "helios_1e_jobs.json",
+        "helios_1e_analysis.json", "helios_1e_analysis.md",
+        "emulator_replication.json", "final_comparison_table.csv",
+        "final_comparison_table.md", "NEXT_DECISION.md",
     ]
     missing = [name for name in required if not (OUT / name).is_file()]
     errors.extend(f"missing artifact: {name}" for name in missing)
@@ -100,6 +111,21 @@ def main() -> int:
         errors.append("CUDA-Q local sampling evidence is incomplete or submitting")
     if any(record.get("analysis", {}).get("particle_valid_rate") != 1.0 for record in sampling["records"]):
         errors.append("CUDA-Q sample stream is not fully particle-valid")
+    strict = load("strict_no_fallback_augmentation.json")
+    if strict.get("mode") != "strict_primary" or any(row.get("fallback_used") is not False for row in strict.get("rows", [])):
+        errors.append("strict augmentation artifact permits fallback")
+    screening = load("local_screening_results.json")
+    if len(screening.get("promotion_gates", [])) < 2 or not any(row.get("passed") for row in screening.get("promotion_gates", [])):
+        errors.append("local promotion gates are incomplete")
+    ledger = load("emulator_budget_ledger.json")
+    if ledger.get("target") != "Helios-1E" or float(ledger.get("cumulative_predicted_hqc", 1e9)) > 250.0:
+        errors.append("emulator budget ledger target/cap invariant failed")
+    jobs = load("helios_1e_jobs.json")
+    if jobs.get("target") != "Helios-1E" or any("Helios-1" == job.get("target") for job in jobs.get("completed_jobs", [])):
+        errors.append("emulator jobs contain a physical target")
+    replication = load("emulator_replication.json")
+    if replication.get("target") != "Helios-1E" or replication.get("identical_hugr") is not True or replication.get("retuning") is not False:
+        errors.append("independent replication provenance is incomplete")
     if (OUT / "pending_hardware_submission.json").exists() or Path("approvals/ALLOW_FE2S2_BUDGET_SQD_HARDWARE.txt").exists():
         errors.append("hardware approval or pending submission artifact exists")
 

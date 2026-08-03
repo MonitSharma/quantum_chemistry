@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "grid_K": [
+    100,
+    250,
+    500,
+    1000
+  ],
+  "grid_r": [
+    1,
+    2,
+    5,
+    10
+  ],
+  "methods": {
+    "uniform": {
+      "requested_k": 1000,
+      "returned_k": 1000,
+      "determinant_hash": "6a505d550aeaa91008d42284345e568e9f0dc58a36bcd163c04443b638534ff4",
+      "proposal_converged": true,
+      "wall_time_seconds": 0.17743395300010434,
+      "generator_wall_time_seconds": 0.11191010475158691,
+      "warnings": [],
+      "parameters": {
+        "norb": 20,
+        "nelec": [
+          15,
+          15
+        ]
+      },
+      "software_versions": {
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "pyscf": "2.14.0",
+        "block2": null,
+        "qiskit-addon-sqd": "0.12.1"
+      }
+    },
+    "hf_coupling": {
+      "requested_k": 1000,
+      "returned_k": 1000,
+      "determinant_hash": "0fd11abae813cb22cc311fd2f960e23b7ed728a39a3e1a07e9398306c4f13103",
+      "proposal_converged": true,
+      "wall_time_seconds": 28.50191200800009,
+      "generator_wall_time_seconds": 28.473922967910767,
+      "warnings": [],
+      "parameters": {
+        "norb": 20,
+        "nelec": [
+          15,
+          15
+        ],
+        "ranking": "abs_hf_coupling"
+      },
+      "software_versions": {
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "pyscf": "2.14.0",
+        "block2": null,
+        "qiskit-addon-sqd": "0.12.1"
+      }
+    },
+    "mp2_proxy": {
+      "requested_k": 1000,
+      "returned_k": 1000,
+      "determinant_hash": "bf74a29347baf49cf830ddb58d1368570c346edc2e2c556e00c4534cee5630f2",
+      "proposal_converged": true,
+      "wall_time_seconds": 28.70181970200008,
+      "generator_wall_time_seconds": 28.598209142684937,
+      "warnings": [],
+      "parameters": {
+        "norb": 20,
+        "nelec": [
+          15,
+          15
+        ],
+        "ranking": "mp2_proxy"
+      },
+      "software_versions": {
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "pyscf": "2.14.0",
+        "block2": null,
+        "qiskit-addon-sqd": "0.12.1"
+      }
+    },
+    "denominator_proxy": {
+      "requested_k": 1000,
+      "returned_k": 1000,
+      "determinant_hash": "e5cb398b0c53d408f9a478d9c3b1579615f30de9509869bd0b920ebe98b69d24",
+      "proposal_converged": null,
+      "wall_time_seconds": 13.201525144000016,
+      "generator_wall_time_seconds": 13.174609661102295,
+      "warnings": [
+        "Using diagonal proxy for off-diagonal couplings."
+      ],
+      "parameters": {
+        "core_size": 100,
+        "search_size": 2000,
+        "iterations": 1
+      },
+      "software_versions": {
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "pyscf": "2.14.0",
+        "block2": null,
+        "qiskit-addon-sqd": "0.12.1"
+      }
+    },
+    "diagonal_connected": {
+      "requested_k": 1000,
+      "returned_k": 1000,
+      "determinant_hash": "e5cb398b0c53d408f9a478d9c3b1579615f30de9509869bd0b920ebe98b69d24",
+      "proposal_converged": true,
+      "wall_time_seconds": 10.447852850999993,
+      "generator_wall_time_seconds": 10.416304349899292,
+      "warnings": [],
+      "parameters": {
+        "norb": 20,
+        "nelec": [
+          15,
+          15
+        ],
+        "candidate_pool": "CISD"
+      },
+      "software_versions": {
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "pyscf": "2.14.0",
+        "block2": null,
+        "qiskit-addon-sqd": "0.12.1"
+      }
+    },
+    "hf_singles_doubles_diagonal": {
+      "requested_k": 1000,
+      "returned_k": 1000,
+      "determinant_hash": "e5cb398b0c53d408f9a478d9c3b1579615f30de9509869bd0b920ebe98b69d24",
+      "proposal_converged": true,
+      "wall_time_seconds": 13.282730719000028,
+      "generator_wall_time_seconds": 13.25450587272644,
+      "warnings": [],
+      "parameters": {
+        "norb": 20,
+        "nelec": [
+          15,
+          15
+        ],
+        "ranking": "diagonal"
+      },
+      "software_versions": {
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "pyscf": "2.14.0",
+        "block2": null,
+        "qiskit-addon-sqd": "0.12.1"
+      }
+    },
+    "asci": {
+      "requested_k": 1000,
+      "returned_k": 1000,
+      "determinant_hash": "b5fda58727e63135567bae926624c60a11812367ebce81a79e6e3d9fd6f03f81",
+      "proposal_converged": null,
+      "wall_time_seconds": 101.83398289800004,
+      "generator_wall_time_seconds": 101.7917754650116,
+      "warnings": [
+        "Fixed-iteration ASCI diagnostic; no convergence criterion was evaluated."
+      ],
+      "parameters": {
+        "core_size": 100,
+        "search_size": 2500,
+        "iterations": 1
+      },
+      "software_versions": {
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "pyscf": "2.14.0",
+        "block2": null,
+        "qiskit-addon-sqd": "0.12.1"
+      }
+    }
+  },
+  "continuation_definition": "next ordered novel determinants after anchor",
+  "submitted_jobs": 0
+}

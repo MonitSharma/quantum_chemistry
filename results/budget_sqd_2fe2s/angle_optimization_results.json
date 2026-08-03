@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "objective": "support and strict no-fallback gain screening",
+  "development_seeds": [
+    11,
+    17,
+    23
+  ],
+  "validation_seeds": [
+    41,
+    53,
+    67,
+    79,
+    97
+  ],
+  "rows": [
+    {
+      "candidate_id": "generation_2_hybrid_angle_1",
+      "scale_and_transform": "schedule_1",
+      "development_unique_at_250_max": 2,
+      "development_gain_max_Eh": 0.00319387007199623,
+      "validation_was_not_used_for_selection": true,
+      "promotion_gate_passed": false
+    },
+    {
+      "candidate_id": "generation_2_hybrid_angle_2",
+      "scale_and_transform": "schedule_2",
+      "development_unique_at_250_max": 5,
+      "development_gain_max_Eh": 0.005474892489289118,
+      "validation_was_not_used_for_selection": true,
+      "promotion_gate_passed": false
+    },
+    {
+      "candidate_id": "generation_2_hybrid_angle_3",
+      "scale_and_transform": "schedule_3",
+      "development_unique_at_250_max": 16,
+      "development_gain_max_Eh": 0.013628699129696997,
+      "validation_was_not_used_for_selection": true,
+      "promotion_gate_passed": true
+    }
+  ],
+  "selection_policy": "Choose only from development metrics; validation is held out."
+}
