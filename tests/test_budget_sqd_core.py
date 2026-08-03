@@ -33,10 +33,22 @@ def test_pool_and_preflight():
     assert all(len(c.spatial_graph_edges) >= 19 for c in pool)
     assert all(a < 20 and b < 20 or a >= 20 and b >= 20 for c in pool for a,b in c.graph_edges)
     assert [c.source_hash for c in pool] == [c.source_hash for c in build_circuit_pool()]
-    p=preflight(); assert p["submitted_jobs"]==0 and p["gate"] in {"PASS", "BLOCKED_BACKEND_UNAVAILABLE"}
-    if p["gate"] == "BLOCKED_BACKEND_UNAVAILABLE":
-        assert all(row["status"] == "unavailable" for row in p["candidates"])
-        assert "nexus_device_discovery" in p
+    p=preflight(); assert p["submitted_jobs"]==0 and p["gate"] == "PASS"
+    assert len(p["candidates"]) == 8
+    assert all(row["status"] == "compiled" for row in p["candidates"])
+    assert all(set(row["shots"]) == {"10", "100", "200"} for row in p["candidates"])
+
+def test_nexus_cost_artifact_is_exact_and_fail_closed():
+    import json
+    with open("results/budget_sqd_2fe2s/helios_syntax_checker_costs.json", encoding="utf-8") as handle:
+        payload = json.load(handle)
+    assert payload["gate"] == "PASS" and payload["submitted_jobs"] == 0
+    assert payload["executed_targets"] == [] and len(payload["candidates"]) == 8
+    for row in payload["candidates"]:
+        assert row["exact_xxplusyy_check"]["status"] == "pass"
+        assert row["particle_number_sector_check"]["status"] == "pass"
+        assert row["particle_number_sector_check"]["preserved_sectors"] == ["N_alpha", "N_beta"]
+        assert all(row["shots"][str(shots)]["status"] == "ok" for shots in (10, 100, 200))
 
 def test_local_sampling_is_sector_preserving_and_reproducible():
     c=build_circuit_pool()[0]; s=sample_candidate(c, 20, seed=7); a=analyze_samples(s)
@@ -106,7 +118,7 @@ def test_completion_audit_has_explicit_boundaries():
         audit = json.load(handle)
     requirements = {item["id"]: item for item in audit["requirements"]}
     assert requirements["exact_joint_solver"]["status"] == "complete"
-    assert requirements["helios_compile_cost"]["status"] == "blocked_backend_unavailable"
+    assert requirements["helios_compile_cost"]["status"] == "complete"
     assert requirements["hardware_safety"]["status"] == "complete_with_submission_blocked"
 
 def test_result_package_validation_artifact():

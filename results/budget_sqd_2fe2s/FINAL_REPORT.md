@@ -2,7 +2,7 @@
 
 ## Implemented and repaired
 
-The exact-joint determinant representation, full PySCF projected-matrix oracle, portable resource accounting, classical proposal campaign with common provenance, eight executable number-preserving circuits, local ideal/noisy sample ingestion, one- and multi-iteration S-CORE ablation, non-submitting Helios preflight, exact-joint augmentation benchmark, block2 DMRG smoke and CSF coefficient extraction adapter, and hardware safety gates are implemented. Legacy hardware artifacts were preserved.
+The exact-joint determinant representation, full PySCF projected-matrix oracle, portable resource accounting, classical proposal campaign with common provenance, eight executable number-preserving circuits, local ideal/noisy sample ingestion, one- and multi-iteration S-CORE ablation, Nexus-native Guppy/HUGR Helios costing, exact-joint augmentation benchmark, block2 DMRG smoke and CSF coefficient extraction adapter, and hardware safety gates are implemented. Legacy hardware artifacts were preserved.
 
 ## Validation and numerical work
 
@@ -16,9 +16,13 @@ The local sparse fixed-sector simulator produced ideal and bit-flip-corrupted st
 
 The reported reference is external selected-CI/HCI, not exact FCI. The primary comparison is over the supplied joint determinant list; Cartesian dimensions remain secondary diagnostics. No quantum advantage, chemical accuracy, complete reconstruction, or causal topology claim is supported by this local campaign alone.
 
-## Blockers
+## Helios-1SC costing
 
-The WSL pytket Helios-1SC compile route returned `DeviceNotAvailable`; read-only QNexus discovery lists `Helios-1SC`, but its compile endpoint reports compilation jobs unsupported for this backend, so preflight remains `BLOCKED_BACKEND_UNAVAILABLE` rather than a fabricated compile pass. Dice/SHCI is unavailable, the canonical CCSD diagnostic did not converge and is retained only as an unconverged diagnostic, direct block2 MPS sampling is not exposed by the installed driver (the available sampling adapter is weighted resampling of the measured CSF coefficient table), production DMRG convergence and certified full DMRG top-K/sampling curves are incomplete, mutual-information source data are absent, and physical approval is absent.
+The supported Nexus-native route is complete: each frozen candidate is emitted as an exactly equivalent Guppy program, compiled locally to HUGR, uploaded through `qnx.hugr.upload`, and costed with `qnx.hugr.cost_confidence(system_name="Helios-1")` at 10, 100, and 200 shots. The exact two-qubit decomposition agrees with Qiskit `XXPlusYYGate` to below 1.2e-15 Frobenius error and uses two CNOTs per hop instead of the former four-CNOT approximation. Exact estimates, confidence values, HUGR references, hashes, project, versions, and timestamp are in `helios_syntax_checker_costs.json`. No paid job or execution was submitted.
+
+## Remaining scientific limitations
+
+Dice/SHCI is unavailable, the canonical CCSD diagnostic did not converge and is retained only as an unconverged diagnostic, direct block2 MPS sampling is not exposed by the installed driver (the available sampling adapter is weighted resampling of the measured CSF coefficient table), production DMRG convergence and certified full DMRG top-K/sampling curves are incomplete, mutual-information source data are absent, and physical approval is absent.
 
 ## Hardware boundary
 

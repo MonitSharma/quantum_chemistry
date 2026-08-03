@@ -1,234 +1,14 @@
 {
-  "schema_version": 1,
-  "mode": "dry_run_preflight",
+  "schema_version": 2,
+  "timestamp_utc": "2026-08-03T10:07:20.232690+00:00",
+  "mode": "nexus_native_zero_hqc_costing",
   "submitted_jobs": 0,
-  "target": "Helios-1SC",
-  "syntax_checker": "Helios-1SC",
-  "max_native_two_qubit_gates": 400,
-  "maximum_campaign_hqc": 5000.0,
-  "discovery_shots": 10,
-  "campaign_discovery_hqc": 3340.0,
-  "gate": "BLOCKED_BACKEND_UNAVAILABLE",
-  "candidates": [
-    {
-      "candidate_id": "fe2s2_pool_01",
-      "status": "unavailable",
-      "compiled": false,
-      "compile_status": "unavailable",
-      "compile_error": "DeviceNotAvailable: Helios-1SC",
-      "compiler": "pytket-quantinuum/Helios-1SC",
-      "qubits": 40,
-      "measurements": 40,
-      "native_two_qubit_gates": 38,
-      "native_one_qubit_gates": 76,
-      "compiled_depth": 39,
-      "unexpected_swaps": 0,
-      "ideal_particle_number_test": "analytic_gate_commutator_pass",
-      "hqc_estimate": {
-        "10": 380.0,
-        "100": 3800.0,
-        "200": 7600.0
-      },
-      "source_hash": "2f0780bbf84a845372237142dfb1330b2299b934fd4aab705ed4f81da826339d",
-      "parameter_hash": "2545e1e1743395f96d5964d9ebc48a1f76cce5c0f152bdc0907d107cc81658be"
-    },
-    {
-      "candidate_id": "fe2s2_pool_02",
-      "status": "unavailable",
-      "compiled": false,
-      "compile_status": "unavailable",
-      "compile_error": "DeviceNotAvailable: Helios-1SC",
-      "compiler": "pytket-quantinuum/Helios-1SC",
-      "qubits": 40,
-      "measurements": 40,
-      "native_two_qubit_gates": 48,
-      "native_one_qubit_gates": 96,
-      "compiled_depth": 49,
-      "unexpected_swaps": 0,
-      "ideal_particle_number_test": "analytic_gate_commutator_pass",
-      "hqc_estimate": {
-        "10": 480.0,
-        "100": 4800.0,
-        "200": 9600.0
-      },
-      "source_hash": "d99556e69c7444c10b2d3df2f0020d3298fa81cf68c1c68c4ef76ec9ebcf0da3",
-      "parameter_hash": "2814ac0f5174694fa2d5c21f6b8320141b522cb76d648605737f62bd3f07f4fd"
-    },
-    {
-      "candidate_id": "fe2s2_pool_03",
-      "status": "unavailable",
-      "compiled": false,
-      "compile_status": "unavailable",
-      "compile_error": "DeviceNotAvailable: Helios-1SC",
-      "compiler": "pytket-quantinuum/Helios-1SC",
-      "qubits": 40,
-      "measurements": 40,
-      "native_two_qubit_gates": 38,
-      "native_one_qubit_gates": 76,
-      "compiled_depth": 39,
-      "unexpected_swaps": 0,
-      "ideal_particle_number_test": "analytic_gate_commutator_pass",
-      "hqc_estimate": {
-        "10": 380.0,
-        "100": 3800.0,
-        "200": 7600.0
-      },
-      "source_hash": "98ef93c7efd2bf16c118b2157c074d675928086c102a6db050857403d65486ab",
-      "parameter_hash": "8c1603760fadcd91fa9549fed28f86a927a86bdd7e4ff2924183c881c1dfd46a"
-    },
-    {
-      "candidate_id": "fe2s2_pool_04",
-      "status": "unavailable",
-      "compiled": false,
-      "compile_status": "unavailable",
-      "compile_error": "DeviceNotAvailable: Helios-1SC",
-      "compiler": "pytket-quantinuum/Helios-1SC",
-      "qubits": 40,
-      "measurements": 40,
-      "native_two_qubit_gates": 38,
-      "native_one_qubit_gates": 76,
-      "compiled_depth": 39,
-      "unexpected_swaps": 0,
-      "ideal_particle_number_test": "analytic_gate_commutator_pass",
-      "hqc_estimate": {
-        "10": 380.0,
-        "100": 3800.0,
-        "200": 7600.0
-      },
-      "source_hash": "13763b65080b49f13c49656a28ff6e3f6fa1e38fb81823a04ca14bb32e81d7ad",
-      "parameter_hash": "98e8e395b443da79335efb4e65b6605f94bbf6d087892702808f65f1c248909f"
-    },
-    {
-      "candidate_id": "fe2s2_pool_05",
-      "status": "unavailable",
-      "compiled": false,
-      "compile_status": "unavailable",
-      "compile_error": "DeviceNotAvailable: Helios-1SC",
-      "compiler": "pytket-quantinuum/Helios-1SC",
-      "qubits": 40,
-      "measurements": 40,
-      "native_two_qubit_gates": 38,
-      "native_one_qubit_gates": 76,
-      "compiled_depth": 39,
-      "unexpected_swaps": 0,
-      "ideal_particle_number_test": "analytic_gate_commutator_pass",
-      "hqc_estimate": {
-        "10": 380.0,
-        "100": 3800.0,
-        "200": 7600.0
-      },
-      "source_hash": "dba9a7d9b8e50484522a67d6f74245e16fbacbb7faf7f5fce4af284b8161987d",
-      "parameter_hash": "e11734fe42d9b793a70384b91b2b8edbf3dc988d43a78166a5f78268876e8e78"
-    },
-    {
-      "candidate_id": "fe2s2_pool_06",
-      "status": "unavailable",
-      "compiled": false,
-      "compile_status": "unavailable",
-      "compile_error": "DeviceNotAvailable: Helios-1SC",
-      "compiler": "pytket-quantinuum/Helios-1SC",
-      "qubits": 40,
-      "measurements": 40,
-      "native_two_qubit_gates": 38,
-      "native_one_qubit_gates": 76,
-      "compiled_depth": 39,
-      "unexpected_swaps": 0,
-      "ideal_particle_number_test": "analytic_gate_commutator_pass",
-      "hqc_estimate": {
-        "10": 380.0,
-        "100": 3800.0,
-        "200": 7600.0
-      },
-      "source_hash": "b76071a847170fc2a71e6e1c0b836501bc2378cb6f8df5c8d1ee1f7a4c1f6692",
-      "parameter_hash": "3ce8ead3fe5cae068ee4dae9e7f1d1b3e0d58a1684797752d31f515b0320f7e7"
-    },
-    {
-      "candidate_id": "fe2s2_pool_07",
-      "status": "unavailable",
-      "compiled": false,
-      "compile_status": "unavailable",
-      "compile_error": "DeviceNotAvailable: Helios-1SC",
-      "compiler": "pytket-quantinuum/Helios-1SC",
-      "qubits": 40,
-      "measurements": 40,
-      "native_two_qubit_gates": 58,
-      "native_one_qubit_gates": 116,
-      "compiled_depth": 59,
-      "unexpected_swaps": 0,
-      "ideal_particle_number_test": "analytic_gate_commutator_pass",
-      "hqc_estimate": {
-        "10": 580.0,
-        "100": 5800.0,
-        "200": 11600.0
-      },
-      "source_hash": "29317c6c885fc98eaf47f8f6b3de99b41e6e6cb82829dbf26ea662dee35f479d",
-      "parameter_hash": "c66749a9f61488476876d975a5dea4226789e6654a41022458c316107524a8f2"
-    },
-    {
-      "candidate_id": "fe2s2_pool_08",
-      "status": "unavailable",
-      "compiled": false,
-      "compile_status": "unavailable",
-      "compile_error": "DeviceNotAvailable: Helios-1SC",
-      "compiler": "pytket-quantinuum/Helios-1SC",
-      "qubits": 40,
-      "measurements": 40,
-      "native_two_qubit_gates": 38,
-      "native_one_qubit_gates": 76,
-      "compiled_depth": 39,
-      "unexpected_swaps": 0,
-      "ideal_particle_number_test": "analytic_gate_commutator_pass",
-      "hqc_estimate": {
-        "10": 380.0,
-        "100": 3800.0,
-        "200": 7600.0
-      },
-      "source_hash": "4c274ba7017777fff6d8ff7baf9a3b7d1e84d8b4384b946fe7f5e285efb3b750",
-      "parameter_hash": "035d961fbabf48b17a13af868546989200172dc3a2815689202c1cd1cbf43c17"
-    }
-  ],
-  "compile_attempts": [
-    {
-      "candidate_id": "fe2s2_pool_01",
-      "status": "unavailable",
-      "error": "DeviceNotAvailable: Helios-1SC"
-    },
-    {
-      "candidate_id": "fe2s2_pool_02",
-      "status": "unavailable",
-      "error": "DeviceNotAvailable: Helios-1SC"
-    },
-    {
-      "candidate_id": "fe2s2_pool_03",
-      "status": "unavailable",
-      "error": "DeviceNotAvailable: Helios-1SC"
-    },
-    {
-      "candidate_id": "fe2s2_pool_04",
-      "status": "unavailable",
-      "error": "DeviceNotAvailable: Helios-1SC"
-    },
-    {
-      "candidate_id": "fe2s2_pool_05",
-      "status": "unavailable",
-      "error": "DeviceNotAvailable: Helios-1SC"
-    },
-    {
-      "candidate_id": "fe2s2_pool_06",
-      "status": "unavailable",
-      "error": "DeviceNotAvailable: Helios-1SC"
-    },
-    {
-      "candidate_id": "fe2s2_pool_07",
-      "status": "unavailable",
-      "error": "DeviceNotAvailable: Helios-1SC"
-    },
-    {
-      "candidate_id": "fe2s2_pool_08",
-      "status": "unavailable",
-      "error": "DeviceNotAvailable: Helios-1SC"
-    }
-  ],
+  "executed_targets": [],
+  "project": {
+    "name": "budget-sqd-2fe2s-helios-costing",
+    "id": "3ed455fb-0b5e-4ac5-ad63-2bdbd4adf3bd",
+    "repr": "ProjectRef(id=UUID('3ed455fb-0b5e-4ac5-ad63-2bdbd4adf3bd'), annotations=Annotations(name='budget-sqd-2fe2s-helios-costing', description=None, properties=OrderedDict(), created=datetime.datetime(2026, 8, 3, 9, 55, 54, 982917, tzinfo=TzInfo(0)), modified=datetime.datetime(2026, 8, 3, 9, 55, 54, 982917, tzinfo=TzInfo(0))), contents_modified=datetime.datetime(2026, 8, 3, 9, 59, 7, 809365, tzinfo=TzInfo(0)), archived=False, type='ProjectRef')"
+  },
   "nexus_device_discovery": {
     "status": "available",
     "device_names": [
@@ -252,11 +32,472 @@
     ],
     "helios_1sc_present": true,
     "compile_attempted": false,
-    "note": "Nexus device discovery is read-only; compile jobs were not submitted by default."
+    "note": "Helios-1SC is visible through Nexus-native device discovery."
   },
   "package_versions": {
-    "pytket": "2.18.1",
-    "pytket-quantinuum": "0.59.1",
+    "qnexus": "0.46.0",
+    "guppylang": "0.21.16",
+    "hugr": "0.16.0",
+    "quantinuum-schemas": "7.7.1",
     "qiskit": "2.5.1"
-  }
+  },
+  "candidates": [
+    {
+      "candidate_id": "fe2s2_pool_01",
+      "system_name": "Helios-1",
+      "syntax_checker": "Helios-1SC",
+      "source_sha256": "72a25acd27278767077ef148390c454a90da334f3c2a1af07383ce6ba16b74fe",
+      "source_path": "guppy_programs/fe2s2_pool_01.py",
+      "parameter_hash": "2545e1e1743395f96d5964d9ebc48a1f76cce5c0f152bdc0907d107cc81658be",
+      "exact_xxplusyy_check": {
+        "status": "pass",
+        "max_frobenius_error": 7.459875719009613e-16,
+        "tolerance": 1e-12,
+        "gates_per_hop": {
+          "reference": 1,
+          "emitted_two_qubit": 2,
+          "old_emitted_two_qubit": 4
+        }
+      },
+      "particle_number_sector_check": {
+        "status": "pass",
+        "max_local_number_commutator": 0.0,
+        "cross_spin_edges": [],
+        "initial_sector": {
+          "n_alpha": 15,
+          "n_beta": 15
+        },
+        "preserved_sectors": [
+          "N_alpha",
+          "N_beta"
+        ]
+      },
+      "native_two_qubit_strategy": "exact two-CNOT XXPlusYY decomposition; Helios ZZPhase lowering",
+      "shots": {
+        "10": {
+          "status": "ok",
+          "predicted_hqc": 9.0,
+          "confidence": 95.0
+        },
+        "100": {
+          "status": "ok",
+          "predicted_hqc": 35.0,
+          "confidence": 95.0
+        },
+        "200": {
+          "status": "ok",
+          "predicted_hqc": 65.0,
+          "confidence": 95.0
+        }
+      },
+      "status": "compiled",
+      "hugr_sha256": "3bc32815fc933558e272747ceed0ed5321289e74b9d2d9013b5008ed9f5595fb",
+      "hugr_serialization": "to_bytes",
+      "guppy_package_type": "Package",
+      "hugr_ref": {
+        "id": "66b2e54f-5b3e-4966-adc5-d55ef701b915",
+        "repr": "HUGRRef(id=UUID('66b2e54f-5b3e-4966-adc5-d55ef701b915'), annotations=Annotations(name='fe2s2_pool_01', description=None, properties=OrderedDict(), created=datetime.datetime(2026, 8, 3, 10, 4, 6, 499438, tzinfo=TzInfo(0)), modified=datetime.datetime(2026, 8, 3, 10, 4, 6, 519108, tzinfo=TzInfo(0))), project=ProjectRef(id=UUID('3ed455fb-0b5e-4ac5-ad63-2bdbd4adf3bd'), annotations=Annotations(name='budget-sqd-2fe2s-helios-costing', description=None, properties=OrderedDict(), created=datetime.datetime(2026, 8, 3, 9, 55, 54, 982917, tzinfo=TzInfo(0)), modified=datetime.datetime(2026, 8, 3, 9, 55, 54, 982917, tzinfo=TzInfo(0))), contents_modified=datetime.datetime(2026, 8, 3, 9, 59, 7, 809365, tzinfo=TzInfo(0)), archived=False, type='ProjectRef'), type='HUGRRef')"
+      }
+    },
+    {
+      "candidate_id": "fe2s2_pool_02",
+      "system_name": "Helios-1",
+      "syntax_checker": "Helios-1SC",
+      "source_sha256": "bafb730611eba0bb857a0f8d29d01334d7b6eccf97ef9458b79b454569a089ec",
+      "source_path": "guppy_programs/fe2s2_pool_02.py",
+      "parameter_hash": "2814ac0f5174694fa2d5c21f6b8320141b522cb76d648605737f62bd3f07f4fd",
+      "exact_xxplusyy_check": {
+        "status": "pass",
+        "max_frobenius_error": 7.574606045829116e-16,
+        "tolerance": 1e-12,
+        "gates_per_hop": {
+          "reference": 1,
+          "emitted_two_qubit": 2,
+          "old_emitted_two_qubit": 4
+        }
+      },
+      "particle_number_sector_check": {
+        "status": "pass",
+        "max_local_number_commutator": 0.0,
+        "cross_spin_edges": [],
+        "initial_sector": {
+          "n_alpha": 15,
+          "n_beta": 15
+        },
+        "preserved_sectors": [
+          "N_alpha",
+          "N_beta"
+        ]
+      },
+      "native_two_qubit_strategy": "exact two-CNOT XXPlusYY decomposition; Helios ZZPhase lowering",
+      "shots": {
+        "10": {
+          "status": "ok",
+          "predicted_hqc": 9.0,
+          "confidence": 95.0
+        },
+        "100": {
+          "status": "ok",
+          "predicted_hqc": 41.0,
+          "confidence": 95.0
+        },
+        "200": {
+          "status": "ok",
+          "predicted_hqc": 77.0,
+          "confidence": 95.0
+        }
+      },
+      "status": "compiled",
+      "hugr_sha256": "f76f423dcbd73f9da56d0a4f787b0e07f4967ccae5ffdba8039aa78d8e341199",
+      "hugr_serialization": "to_bytes",
+      "guppy_package_type": "Package",
+      "hugr_ref": {
+        "id": "e59645cb-1cd8-4ce7-933c-aa737d5db256",
+        "repr": "HUGRRef(id=UUID('e59645cb-1cd8-4ce7-933c-aa737d5db256'), annotations=Annotations(name='fe2s2_pool_02', description=None, properties=OrderedDict(), created=datetime.datetime(2026, 8, 3, 10, 4, 24, 472484, tzinfo=TzInfo(0)), modified=datetime.datetime(2026, 8, 3, 10, 4, 24, 486226, tzinfo=TzInfo(0))), project=ProjectRef(id=UUID('3ed455fb-0b5e-4ac5-ad63-2bdbd4adf3bd'), annotations=Annotations(name='budget-sqd-2fe2s-helios-costing', description=None, properties=OrderedDict(), created=datetime.datetime(2026, 8, 3, 9, 55, 54, 982917, tzinfo=TzInfo(0)), modified=datetime.datetime(2026, 8, 3, 9, 55, 54, 982917, tzinfo=TzInfo(0))), contents_modified=datetime.datetime(2026, 8, 3, 9, 59, 7, 809365, tzinfo=TzInfo(0)), archived=False, type='ProjectRef'), type='HUGRRef')"
+      }
+    },
+    {
+      "candidate_id": "fe2s2_pool_03",
+      "system_name": "Helios-1",
+      "syntax_checker": "Helios-1SC",
+      "source_sha256": "0a6d3f320d547db67fe14ac043fa1e614b061c7dcf7ccafe130a63d42e2f3abb",
+      "source_path": "guppy_programs/fe2s2_pool_03.py",
+      "parameter_hash": "8c1603760fadcd91fa9549fed28f86a927a86bdd7e4ff2924183c881c1dfd46a",
+      "exact_xxplusyy_check": {
+        "status": "pass",
+        "max_frobenius_error": 6.348424331968792e-16,
+        "tolerance": 1e-12,
+        "gates_per_hop": {
+          "reference": 1,
+          "emitted_two_qubit": 2,
+          "old_emitted_two_qubit": 4
+        }
+      },
+      "particle_number_sector_check": {
+        "status": "pass",
+        "max_local_number_commutator": 0.0,
+        "cross_spin_edges": [],
+        "initial_sector": {
+          "n_alpha": 15,
+          "n_beta": 15
+        },
+        "preserved_sectors": [
+          "N_alpha",
+          "N_beta"
+        ]
+      },
+      "native_two_qubit_strategy": "exact two-CNOT XXPlusYY decomposition; Helios ZZPhase lowering",
+      "shots": {
+        "10": {
+          "status": "ok",
+          "predicted_hqc": 9.0,
+          "confidence": 95.0
+        },
+        "100": {
+          "status": "ok",
+          "predicted_hqc": 35.0,
+          "confidence": 95.0
+        },
+        "200": {
+          "status": "ok",
+          "predicted_hqc": 65.0,
+          "confidence": 95.0
+        }
+      },
+      "status": "compiled",
+      "hugr_sha256": "526cf0a4a6ec0f32407d18fdb2dc94bfadfb35efc66f39cb2b6a2a65d76e853a",
+      "hugr_serialization": "to_bytes",
+      "guppy_package_type": "Package",
+      "hugr_ref": {
+        "id": "2deaab79-5720-43dc-a776-798ffbc598c8",
+        "repr": "HUGRRef(id=UUID('2deaab79-5720-43dc-a776-798ffbc598c8'), annotations=Annotations(name='fe2s2_pool_03', description=None, properties=OrderedDict(), created=datetime.datetime(2026, 8, 3, 10, 4, 38, 425682, tzinfo=TzInfo(0)), modified=datetime.datetime(2026, 8, 3, 10, 4, 38, 441508, tzinfo=TzInfo(0))), project=ProjectRef(id=UUID('3ed455fb-0b5e-4ac5-ad63-2bdbd4adf3bd'), annotations=Annotations(name='budget-sqd-2fe2s-helios-costing', description=None, properties=OrderedDict(), created=datetime.datetime(2026, 8, 3, 9, 55, 54, 982917, tzinfo=TzInfo(0)), modified=datetime.datetime(2026, 8, 3, 9, 55, 54, 982917, tzinfo=TzInfo(0))), contents_modified=datetime.datetime(2026, 8, 3, 9, 59, 7, 809365, tzinfo=TzInfo(0)), archived=False, type='ProjectRef'), type='HUGRRef')"
+      }
+    },
+    {
+      "candidate_id": "fe2s2_pool_04",
+      "system_name": "Helios-1",
+      "syntax_checker": "Helios-1SC",
+      "source_sha256": "a60e88e1e98b661f50b875b70ab63559b21283d211b23d18b3c6dace8b70803b",
+      "source_path": "guppy_programs/fe2s2_pool_04.py",
+      "parameter_hash": "98e8e395b443da79335efb4e65b6605f94bbf6d087892702808f65f1c248909f",
+      "exact_xxplusyy_check": {
+        "status": "pass",
+        "max_frobenius_error": 6.183443669249225e-16,
+        "tolerance": 1e-12,
+        "gates_per_hop": {
+          "reference": 1,
+          "emitted_two_qubit": 2,
+          "old_emitted_two_qubit": 4
+        }
+      },
+      "particle_number_sector_check": {
+        "status": "pass",
+        "max_local_number_commutator": 0.0,
+        "cross_spin_edges": [],
+        "initial_sector": {
+          "n_alpha": 15,
+          "n_beta": 15
+        },
+        "preserved_sectors": [
+          "N_alpha",
+          "N_beta"
+        ]
+      },
+      "native_two_qubit_strategy": "exact two-CNOT XXPlusYY decomposition; Helios ZZPhase lowering",
+      "shots": {
+        "10": {
+          "status": "ok",
+          "predicted_hqc": 9.0,
+          "confidence": 95.0
+        },
+        "100": {
+          "status": "ok",
+          "predicted_hqc": 35.0,
+          "confidence": 95.0
+        },
+        "200": {
+          "status": "ok",
+          "predicted_hqc": 65.0,
+          "confidence": 95.0
+        }
+      },
+      "status": "compiled",
+      "hugr_sha256": "108185546f39e44548019ec94f0497a2d6b0363057eb624bb03b2a20378d88aa",
+      "hugr_serialization": "to_bytes",
+      "guppy_package_type": "Package",
+      "hugr_ref": {
+        "id": "2f1efcfd-915b-4bba-b8f5-436e52752fd2",
+        "repr": "HUGRRef(id=UUID('2f1efcfd-915b-4bba-b8f5-436e52752fd2'), annotations=Annotations(name='fe2s2_pool_04', description=None, properties=OrderedDict(), created=datetime.datetime(2026, 8, 3, 10, 4, 52, 604006, tzinfo=TzInfo(0)), modified=datetime.datetime(2026, 8, 3, 10, 4, 52, 620466, tzinfo=TzInfo(0))), project=ProjectRef(id=UUID('3ed455fb-0b5e-4ac5-ad63-2bdbd4adf3bd'), annotations=Annotations(name='budget-sqd-2fe2s-helios-costing', description=None, properties=OrderedDict(), created=datetime.datetime(2026, 8, 3, 9, 55, 54, 982917, tzinfo=TzInfo(0)), modified=datetime.datetime(2026, 8, 3, 9, 55, 54, 982917, tzinfo=TzInfo(0))), contents_modified=datetime.datetime(2026, 8, 3, 9, 59, 7, 809365, tzinfo=TzInfo(0)), archived=False, type='ProjectRef'), type='HUGRRef')"
+      }
+    },
+    {
+      "candidate_id": "fe2s2_pool_05",
+      "system_name": "Helios-1",
+      "syntax_checker": "Helios-1SC",
+      "source_sha256": "facf9bf0d84ca86e449c3e974fe3e963e0216d28de78802c62556e969fdc8f0b",
+      "source_path": "guppy_programs/fe2s2_pool_05.py",
+      "parameter_hash": "e11734fe42d9b793a70384b91b2b8edbf3dc988d43a78166a5f78268876e8e78",
+      "exact_xxplusyy_check": {
+        "status": "pass",
+        "max_frobenius_error": 7.461489118625988e-16,
+        "tolerance": 1e-12,
+        "gates_per_hop": {
+          "reference": 1,
+          "emitted_two_qubit": 2,
+          "old_emitted_two_qubit": 4
+        }
+      },
+      "particle_number_sector_check": {
+        "status": "pass",
+        "max_local_number_commutator": 0.0,
+        "cross_spin_edges": [],
+        "initial_sector": {
+          "n_alpha": 15,
+          "n_beta": 15
+        },
+        "preserved_sectors": [
+          "N_alpha",
+          "N_beta"
+        ]
+      },
+      "native_two_qubit_strategy": "exact two-CNOT XXPlusYY decomposition; Helios ZZPhase lowering",
+      "shots": {
+        "10": {
+          "status": "ok",
+          "predicted_hqc": 9.0,
+          "confidence": 95.0
+        },
+        "100": {
+          "status": "ok",
+          "predicted_hqc": 35.0,
+          "confidence": 95.0
+        },
+        "200": {
+          "status": "ok",
+          "predicted_hqc": 65.0,
+          "confidence": 95.0
+        }
+      },
+      "status": "compiled",
+      "hugr_sha256": "0e831523feec53fe4db067ba0af0be04dbaed4a33c97c6d7a052008ea7c17e29",
+      "hugr_serialization": "to_bytes",
+      "guppy_package_type": "Package",
+      "hugr_ref": {
+        "id": "84c79ef9-5687-44c0-834a-b6c83c83717c",
+        "repr": "HUGRRef(id=UUID('84c79ef9-5687-44c0-834a-b6c83c83717c'), annotations=Annotations(name='fe2s2_pool_05', description=None, properties=OrderedDict(), created=datetime.datetime(2026, 8, 3, 10, 6, 28, 274278, tzinfo=TzInfo(0)), modified=datetime.datetime(2026, 8, 3, 10, 6, 28, 288950, tzinfo=TzInfo(0))), project=ProjectRef(id=UUID('3ed455fb-0b5e-4ac5-ad63-2bdbd4adf3bd'), annotations=Annotations(name='budget-sqd-2fe2s-helios-costing', description=None, properties=OrderedDict(), created=datetime.datetime(2026, 8, 3, 9, 55, 54, 982917, tzinfo=TzInfo(0)), modified=datetime.datetime(2026, 8, 3, 9, 55, 54, 982917, tzinfo=TzInfo(0))), contents_modified=datetime.datetime(2026, 8, 3, 9, 59, 7, 809365, tzinfo=TzInfo(0)), archived=False, type='ProjectRef'), type='HUGRRef')"
+      }
+    },
+    {
+      "candidate_id": "fe2s2_pool_06",
+      "system_name": "Helios-1",
+      "syntax_checker": "Helios-1SC",
+      "source_sha256": "528d37c15e4dd64444e5f12b76b65f461fbde9175c58258635a49f03e7c6e0c7",
+      "source_path": "guppy_programs/fe2s2_pool_06.py",
+      "parameter_hash": "3ce8ead3fe5cae068ee4dae9e7f1d1b3e0d58a1684797752d31f515b0320f7e7",
+      "exact_xxplusyy_check": {
+        "status": "pass",
+        "max_frobenius_error": 6.574853710006539e-16,
+        "tolerance": 1e-12,
+        "gates_per_hop": {
+          "reference": 1,
+          "emitted_two_qubit": 2,
+          "old_emitted_two_qubit": 4
+        }
+      },
+      "particle_number_sector_check": {
+        "status": "pass",
+        "max_local_number_commutator": 0.0,
+        "cross_spin_edges": [],
+        "initial_sector": {
+          "n_alpha": 15,
+          "n_beta": 15
+        },
+        "preserved_sectors": [
+          "N_alpha",
+          "N_beta"
+        ]
+      },
+      "native_two_qubit_strategy": "exact two-CNOT XXPlusYY decomposition; Helios ZZPhase lowering",
+      "shots": {
+        "10": {
+          "status": "ok",
+          "predicted_hqc": 9.0,
+          "confidence": 95.0
+        },
+        "100": {
+          "status": "ok",
+          "predicted_hqc": 35.0,
+          "confidence": 95.0
+        },
+        "200": {
+          "status": "ok",
+          "predicted_hqc": 65.0,
+          "confidence": 95.0
+        }
+      },
+      "status": "compiled",
+      "hugr_sha256": "417cea06f6b25f8e029d70559853c024d87a134286319e09b90d6358496065ca",
+      "hugr_serialization": "to_bytes",
+      "guppy_package_type": "Package",
+      "hugr_ref": {
+        "id": "59fe8bc8-8cf6-4d8d-8c9d-929d659d2cbc",
+        "repr": "HUGRRef(id=UUID('59fe8bc8-8cf6-4d8d-8c9d-929d659d2cbc'), annotations=Annotations(name='fe2s2_pool_06', description=None, properties=OrderedDict(), created=datetime.datetime(2026, 8, 3, 10, 6, 41, 44750, tzinfo=TzInfo(0)), modified=datetime.datetime(2026, 8, 3, 10, 6, 41, 59865, tzinfo=TzInfo(0))), project=ProjectRef(id=UUID('3ed455fb-0b5e-4ac5-ad63-2bdbd4adf3bd'), annotations=Annotations(name='budget-sqd-2fe2s-helios-costing', description=None, properties=OrderedDict(), created=datetime.datetime(2026, 8, 3, 9, 55, 54, 982917, tzinfo=TzInfo(0)), modified=datetime.datetime(2026, 8, 3, 9, 55, 54, 982917, tzinfo=TzInfo(0))), contents_modified=datetime.datetime(2026, 8, 3, 9, 59, 7, 809365, tzinfo=TzInfo(0)), archived=False, type='ProjectRef'), type='HUGRRef')"
+      }
+    },
+    {
+      "candidate_id": "fe2s2_pool_07",
+      "system_name": "Helios-1",
+      "syntax_checker": "Helios-1SC",
+      "source_sha256": "a51da02347b6207f3d3c9e852093483a3a665d8675befb6fa5a45f71e53881fb",
+      "source_path": "guppy_programs/fe2s2_pool_07.py",
+      "parameter_hash": "c66749a9f61488476876d975a5dea4226789e6654a41022458c316107524a8f2",
+      "exact_xxplusyy_check": {
+        "status": "pass",
+        "max_frobenius_error": 6.572564845827366e-16,
+        "tolerance": 1e-12,
+        "gates_per_hop": {
+          "reference": 1,
+          "emitted_two_qubit": 2,
+          "old_emitted_two_qubit": 4
+        }
+      },
+      "particle_number_sector_check": {
+        "status": "pass",
+        "max_local_number_commutator": 0.0,
+        "cross_spin_edges": [],
+        "initial_sector": {
+          "n_alpha": 15,
+          "n_beta": 15
+        },
+        "preserved_sectors": [
+          "N_alpha",
+          "N_beta"
+        ]
+      },
+      "native_two_qubit_strategy": "exact two-CNOT XXPlusYY decomposition; Helios ZZPhase lowering",
+      "shots": {
+        "10": {
+          "status": "ok",
+          "predicted_hqc": 10.0,
+          "confidence": 95.0
+        },
+        "100": {
+          "status": "ok",
+          "predicted_hqc": 47.0,
+          "confidence": 95.0
+        },
+        "200": {
+          "status": "ok",
+          "predicted_hqc": 88.0,
+          "confidence": 95.0
+        }
+      },
+      "status": "compiled",
+      "hugr_sha256": "9abb5040e1be9dc07cdb4ff5704ae88544cfaec87d3546c93e74a3f186a9858f",
+      "hugr_serialization": "to_bytes",
+      "guppy_package_type": "Package",
+      "hugr_ref": {
+        "id": "101d3f08-0d81-4de4-a10e-cc9e5233d4bf",
+        "repr": "HUGRRef(id=UUID('101d3f08-0d81-4de4-a10e-cc9e5233d4bf'), annotations=Annotations(name='fe2s2_pool_07', description=None, properties=OrderedDict(), created=datetime.datetime(2026, 8, 3, 10, 6, 54, 488015, tzinfo=TzInfo(0)), modified=datetime.datetime(2026, 8, 3, 10, 6, 54, 502700, tzinfo=TzInfo(0))), project=ProjectRef(id=UUID('3ed455fb-0b5e-4ac5-ad63-2bdbd4adf3bd'), annotations=Annotations(name='budget-sqd-2fe2s-helios-costing', description=None, properties=OrderedDict(), created=datetime.datetime(2026, 8, 3, 9, 55, 54, 982917, tzinfo=TzInfo(0)), modified=datetime.datetime(2026, 8, 3, 9, 55, 54, 982917, tzinfo=TzInfo(0))), contents_modified=datetime.datetime(2026, 8, 3, 9, 59, 7, 809365, tzinfo=TzInfo(0)), archived=False, type='ProjectRef'), type='HUGRRef')"
+      }
+    },
+    {
+      "candidate_id": "fe2s2_pool_08",
+      "system_name": "Helios-1",
+      "syntax_checker": "Helios-1SC",
+      "source_sha256": "d0c3e2fecedf8656f248b7352e9681a5dc4a901c4082d2ca34cd41a7b37a9f39",
+      "source_path": "guppy_programs/fe2s2_pool_08.py",
+      "parameter_hash": "035d961fbabf48b17a13af868546989200172dc3a2815689202c1cd1cbf43c17",
+      "exact_xxplusyy_check": {
+        "status": "pass",
+        "max_frobenius_error": 6.574853710006539e-16,
+        "tolerance": 1e-12,
+        "gates_per_hop": {
+          "reference": 1,
+          "emitted_two_qubit": 2,
+          "old_emitted_two_qubit": 4
+        }
+      },
+      "particle_number_sector_check": {
+        "status": "pass",
+        "max_local_number_commutator": 0.0,
+        "cross_spin_edges": [],
+        "initial_sector": {
+          "n_alpha": 15,
+          "n_beta": 15
+        },
+        "preserved_sectors": [
+          "N_alpha",
+          "N_beta"
+        ]
+      },
+      "native_two_qubit_strategy": "exact two-CNOT XXPlusYY decomposition; Helios ZZPhase lowering",
+      "shots": {
+        "10": {
+          "status": "ok",
+          "predicted_hqc": 9.0,
+          "confidence": 95.0
+        },
+        "100": {
+          "status": "ok",
+          "predicted_hqc": 35.0,
+          "confidence": 95.0
+        },
+        "200": {
+          "status": "ok",
+          "predicted_hqc": 65.0,
+          "confidence": 95.0
+        }
+      },
+      "status": "compiled",
+      "hugr_sha256": "6bd82e5f5c19fdc11a106992bf0270a464da12304ae0fb5e8a8283cdfbb03730",
+      "hugr_serialization": "to_bytes",
+      "guppy_package_type": "Package",
+      "hugr_ref": {
+        "id": "395cf4c5-412f-48c9-95f7-f5c67641dd58",
+        "repr": "HUGRRef(id=UUID('395cf4c5-412f-48c9-95f7-f5c67641dd58'), annotations=Annotations(name='fe2s2_pool_08', description=None, properties=OrderedDict(), created=datetime.datetime(2026, 8, 3, 10, 7, 9, 332988, tzinfo=TzInfo(0)), modified=datetime.datetime(2026, 8, 3, 10, 7, 9, 347135, tzinfo=TzInfo(0))), project=ProjectRef(id=UUID('3ed455fb-0b5e-4ac5-ad63-2bdbd4adf3bd'), annotations=Annotations(name='budget-sqd-2fe2s-helios-costing', description=None, properties=OrderedDict(), created=datetime.datetime(2026, 8, 3, 9, 55, 54, 982917, tzinfo=TzInfo(0)), modified=datetime.datetime(2026, 8, 3, 9, 55, 54, 982917, tzinfo=TzInfo(0))), contents_modified=datetime.datetime(2026, 8, 3, 9, 59, 7, 809365, tzinfo=TzInfo(0)), archived=False, type='ProjectRef'), type='HUGRRef')"
+      }
+    }
+  ],
+  "gate": "PASS"
 }

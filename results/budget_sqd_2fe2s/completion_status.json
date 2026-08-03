@@ -8,7 +8,7 @@
     "unconverged CCSD diagnostic preservation",
     "eight executable number-preserving circuits",
     "CUDA-Q NVIDIA-target local GPU sampling",
-    "non-submitting Helios preflight",
+    "Nexus-native Guppy/HUGR Helios syntax-checker costing",
     "local ideal/noisy sample ingestion",
     "one- and multi-iteration S-CORE ablation",
     "exact-joint augmentation benchmark",
@@ -728,7 +728,6 @@
     }
   },
   "blocked": [
-    "pytket Helios-1SC compile route returned DeviceNotAvailable; QNexus lists Helios-1SC but its compile endpoint reports compilation jobs unsupported for this backend",
     "physical approval artifact absent",
     "Dice/SHCI backend not installed",
     "canonical CCSD diagnostic did not converge; it is not promoted into certified E(K) curves",

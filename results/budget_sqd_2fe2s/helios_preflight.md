@@ -1,3 +1,3 @@
 # Helios preflight
 
-This is a non-submitting dry run. No paid jobs were submitted. The WSL pytket-quantinuum compile route returned `DeviceNotAvailable`; read-only QNexus discovery does list `Helios-1SC`, but its compile endpoint reports that compilation jobs are unsupported for this backend. Candidates therefore remain `BLOCKED_BACKEND_UNAVAILABLE`, not falsely marked compiled. Analytic number-preservation checks pass. Candidate hashes, gate counts, HQC estimates, and Nexus discovery evidence are in `helios_preflight.json`.
+Nexus-native Guppy→HUGR syntax-checker costing only. No paid job or execution was submitted. See `helios_syntax_checker_costs.json` for exact estimates and confidence values; failed calls are reported as unavailable.

@@ -19,7 +19,7 @@ def main() -> int:
         "slater_condon_validation.json", "classical_ek_curves.csv",
         "classical_ek_curves.json", "classical_ek_summary.md",
         "circuit_pool_manifest.json", "helios_preflight.json",
-        "helios_preflight.md", "augmentation_protocol.json",
+        "helios_preflight.md", "helios_syntax_checker_costs.json", "augmentation_protocol.json",
         "hardware_campaign_plan.json", "completion_status.json",
         "FINAL_REPORT.md", "WORKLOG.md",
     ]
@@ -68,11 +68,21 @@ def main() -> int:
         errors.append("circuit spatial graph is not connected by edge-count invariant")
 
     preflight = load("helios_preflight.json")
-    if preflight["submitted_jobs"] != 0 or preflight["gate"] not in {"PASS", "BLOCKED_BACKEND_UNAVAILABLE"}:
+    if preflight["submitted_jobs"] != 0 or preflight["gate"] != "PASS":
         errors.append("Helios preflight submission/gate invariant failed")
     nexus = preflight.get("nexus_device_discovery", {})
     if nexus.get("status") != "available" or nexus.get("helios_1sc_present") is not True or nexus.get("compile_attempted") is not False:
         errors.append("Nexus Helios discovery boundary is not recorded safely")
+    costs = load("helios_syntax_checker_costs.json")
+    if costs.get("gate") != "PASS" or costs.get("submitted_jobs") != 0 or costs.get("executed_targets") != []:
+        errors.append("Nexus-native costing did not pass or reports execution")
+    if len(costs.get("candidates", [])) != 8 or any(
+        row.get("status") != "compiled" or set(row.get("shots", {})) != {"10", "100", "200"}
+        or any(value.get("status") != "ok" for value in row.get("shots", {}).values())
+        or row.get("exact_xxplusyy_check", {}).get("status") != "pass"
+        for row in costs.get("candidates", [])
+    ):
+        errors.append("Helios syntax-checker candidate costing is incomplete")
     status = load("completion_status.json")
     if status["measured"]["hardware_jobs_submitted"] != 0:
         errors.append("completion status reports submitted hardware jobs")

@@ -67,11 +67,13 @@
     },
     {
       "id": "helios_compile_cost",
-      "status": "blocked_backend_unavailable",
+      "status": "complete",
       "evidence": [
+        "results/budget_sqd_2fe2s/helios_syntax_checker_costs.json",
         "results/budget_sqd_2fe2s/helios_preflight.json",
         "results/budget_sqd_2fe2s/helios_preflight.md"
-      ]
+      ],
+      "note": "All eight frozen candidates compile locally from Guppy to HUGR; exact XXPlusYY matrix checks pass; Nexus cost_confidence returned estimates and 95% confidence for 10, 100, and 200 shots. No execution job was submitted."
     },
     {
       "id": "cudaq_local_sampling",
