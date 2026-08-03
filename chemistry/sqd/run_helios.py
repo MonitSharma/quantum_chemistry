@@ -65,7 +65,9 @@ def result_to_shots(res, nq):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--device", default="Helios-1E")
+    ap.add_argument("--device", default=None, help="Explicit Helios target; required for any provider action")
+    ap.add_argument("--submit", action="store_true", help="Enable provider execution; requires explicit human approval")
+    ap.add_argument("--approval-file", default="approvals/ALLOW_FE2S2_BUDGET_SQD_HARDWARE.txt")
     ap.add_argument("--shots", type=int, default=4000)
     ap.add_argument("--depth", type=int, default=2)
     ap.add_argument("--list", action="store_true")
@@ -77,6 +79,15 @@ def main():
 
     if args.list:
         list_devices(); return
+
+    if args.device is None:
+        print("Dry run: pass an explicit --device. No Nexus upload or execution performed.")
+        return
+    if not args.submit:
+        print(f"Dry run for target {args.device}: no Nexus upload or execution performed. Use --submit only after review.")
+        return
+    if not os.path.isfile(args.approval_file):
+        raise SystemExit(f"Missing explicit human approval artifact: {args.approval_file}")
 
     project = qnx.projects.get_or_create(name=PROJECT)
     config = qnx.QuantinuumConfig(device_name=args.device)

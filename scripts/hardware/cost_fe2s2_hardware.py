@@ -1,65 +1,21 @@
-import json
-import hashlib
-import importlib.util
+"""Legacy 2Fe-2S cost entry point with an explicit non-submitting default.
+
+The old version executed a Nexus job at import time.  This replacement only emits
+the local BUDGET-SQD preflight unless a separately approved submission workflow is
+requested; the current task intentionally refuses that final provider call.
+"""
+from __future__ import annotations
+import argparse, json, sys
 from pathlib import Path
-import qnexus as qnx
+ROOT=Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path: sys.path.insert(0,str(ROOT))
+from chemistry.budget_sqd.compile_helios_metrics import preflight
+from chemistry.budget_sqd.hardware_safety import check_submission_safety, sha256_file
 
-PROJECT_NAME = "mettleq-fe2s2-cost"
-project = qnx.projects.get_or_create(name=PROJECT_NAME)
-qnx.context.set_active_project(project)
-
-manifest_path = Path("analysis_fe2s2/FE2S2_CAMPAIGN_MANIFEST.json")
-manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-candidate = manifest["frozen_candidate"]
-
-source_path = Path(candidate["guppy_source"])
-spec = importlib.util.spec_from_file_location("_fe2s2_frozen_guppy", source_path)
-module = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(module)
-package = module.main.compile()
-
-upload_ref = qnx.hugr.upload(
-    package,
-    name=f"fe2s2-40q-spanning-r1-cost-check-{candidate['circuit_sha256'][:12]}",
-    project=project,
-)
-
-print(f"Uploaded HUGR: {upload_ref}")
-
-backend_config = qnx.models.HeliosConfig(
-    system_name="Helios-1SC",
-)
-
-shots = 100
-print(f"Starting job on Helios-1SC (syntax checker) for {shots} shots...")
-
-job_ref = qnx.start_execute_job(
-    programs=[upload_ref],
-    n_shots=[shots],
-    n_qubits=[40],
-    backend_config=backend_config,
-    name="fe2s2-40q-cost-check",
-    project=project,
-)
-
-print(f"Job submitted to SC: {job_ref}")
-print("Waiting for completion...")
-qnx.jobs.wait_for(job_ref)
-
-status = qnx.jobs.status(job_ref)
-print(f"Job completed with status: {status.status}")
-print(f"Message: {status.message}")
-print(f"Error detail: {status.error_detail}")
-print(f"Cost: {status.cost}")
-
-try:
-    results = qnx.jobs.results(job_ref)
-    if results:
-        cost_data = results[0].download_result()
-        with open("analysis_fe2s2/exact_100shot_cost.json", "w") as f:
-            json.dump(cost_data, f, indent=2)
-        print("Cost output summary:", str(cost_data)[:200])
-    else:
-        print("No results returned.")
-except Exception as e:
-    print(f"Failed to get results: {e}")
+def main():
+    p=argparse.ArgumentParser(); p.add_argument("--target",default=None); p.add_argument("--shots",type=int,default=100); p.add_argument("--submit",action="store_true"); p.add_argument("--approval-file",default="approvals/ALLOW_FE2S2_BUDGET_SQD_HARDWARE.txt"); p.add_argument("--pending",default="results/budget_sqd_2fe2s/pending_hardware_submission.json")
+    a=p.parse_args(); pf=preflight(); hqc=sum(x["hqc_estimate"][str(a.shots)] for x in pf["candidates"])
+    gate=check_submission_safety(submit=a.submit,target=a.target,protocol_hash=sha256_file("protocols/FE2S2_BUDGET_SQD_PROTOCOL.yaml"),system_hash=sha256_file("results/fe2s2_classical/fe2s2_40q_rhf_basis.npz"),circuit_hash=sha256_file("results/budget_sqd_2fe2s/circuit_pool_manifest.json"),predicted_hqc=hqc,campaign_hqc=hqc,max_job_hqc=1000,pending_manifest=a.pending,approval_file=a.approval_file)
+    print(json.dumps({"mode":"submit" if a.submit else "dry_run","submitted":False,"shots":a.shots,"predicted_hqc":hqc,"preflight_gate":pf["gate"],"safety":gate},indent=2))
+    if a.submit: raise SystemExit("Provider submission is disabled in this task; no paid job was submitted.")
+if __name__=="__main__": main()
