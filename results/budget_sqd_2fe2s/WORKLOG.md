@@ -24,6 +24,7 @@
 - [x] Run the canonical CCSD proposal diagnostic at K=2000; preserve its unconverged status and exclude it from certified curves.
 - [x] Commit logical stages; do not push and do not submit jobs.
 - [x] Re-run WSL default/integration suites, correct executable reproduction commands, and freeze full scientific/CUDA package provenance in the system manifest.
+- [x] Remove the conflicting optional qiskit-aer-gpu/cuQuantum stack from `.venv-qtm`; `pip check`, CuPy, CUDA-Q, and the default WSL suite are clean afterward.
 
 Execution note: the Windows interpreter lacks the scientific stack. The repository's
 WSL environment `.venv-qtm` has NumPy/SciPy/PySCF/qiskit-addon-sqd/CUDA-Q/CuPy and

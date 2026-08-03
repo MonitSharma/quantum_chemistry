@@ -57,6 +57,11 @@ PYTHONUNBUFFERED=1 python scripts/validation/run_cudaq_local_sampling.py --shots
 This writes `results/budget_sqd_2fe2s/cudaq_local_sampling.json` and remains a
 local, non-submitting experiment.
 
+Keep this environment dedicated to CUDA-Q 0.15.0. Do not add the optional
+`qiskit-aer-gpu` package to the same environment: it selects a different
+cuQuantum component set. The BUDGET-SQD path uses direct CUDA-Q and CuPy, and
+`python -m pip check` should report no broken requirements after installation.
+
 ## 3. CUDA-Q Installation (For Local GPU Simulation)
 
 If you plan to run the 28q, 40q, or 56q simulations locally on your GPU, you must install CUDA-Q.
