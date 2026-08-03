@@ -18,6 +18,7 @@
 - [x] Refresh the 20-seed classical E(K) campaign with proposal provenance fields.
 - [x] Run the explicit canonical [2Fe-2S] generator integration suite in WSL.
 - [x] Verify CUDA-Q 0.15 on the NVIDIA target and run 80 local GPU shots across the frozen eight-circuit pool.
+- [x] Add full classical distribution/status statistics, marginal-gain and confidence-interval plots, and regenerated joint-support overlap matrices.
 - [ ] Commit logical stages; do not push and do not submit jobs.
 
 Execution note: the Windows interpreter lacks the scientific stack. The repository's

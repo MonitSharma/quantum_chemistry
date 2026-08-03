@@ -66,6 +66,19 @@ def test_cudaq_gpu_sample_artifact_schema():
         assert validate_sample_stream(record["sample_stream"])
         assert record["analysis"]["particle_valid_rate"] == 1.0
 
+def test_classical_statistics_and_overlap_artifacts():
+    import json
+    with open("results/budget_sqd_2fe2s/classical_ek_statistics.json", encoding="utf-8") as handle:
+        statistics = json.load(handle)
+    with open("results/budget_sqd_2fe2s/determinant_overlap.json", encoding="utf-8") as handle:
+        overlap = json.load(handle)
+    assert statistics and "100" in overlap
+    methods = overlap["100"]["methods"]
+    matrix = overlap["100"]["jaccard"]
+    assert len(methods) >= 6 and len(matrix) == len(methods)
+    assert all(len(row) == len(methods) for row in matrix)
+    assert all(abs(matrix[i][i] - 1.0) < 1e-12 for i in range(len(methods)))
+
 def test_hardware_safety_requires_explicit_approval(tmp_path):
     with pytest.raises(RuntimeError, match="approval"):
         check_submission_safety(submit=True,target="Helios-1",protocol_hash="p",system_hash="s",circuit_hash="c",predicted_hqc=1,campaign_hqc=1,max_job_hqc=1000,pending_manifest=tmp_path/"pending.json",approval_file=tmp_path/"missing")
