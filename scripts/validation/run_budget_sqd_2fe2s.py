@@ -54,12 +54,15 @@ def system_manifest(system: CanonicalSystem, npz: Path) -> dict:
     orbital_basis_sha256 = hashlib.sha256(mo_coeff.tobytes()).hexdigest()
     ordering = list(range(system.norb))
     orbital_ordering_sha256 = hashlib.sha256(json.dumps(ordering, separators=(",", ":")).encode()).hexdigest()
+    tracker_hci = float(np.asarray(system.metadata.get("e_tracker_hci")).reshape(()))
+    if not np.isclose(tracker_hci, -116.605425, atol=1e-12, rtol=0.0):
+        raise ValueError(f"canonical e_tracker_hci changed: expected -116.605425, got {tracker_hci}")
     return {"schema_version": 1, "system_id": "2fe_2s_30e_20o", "n_qubits": 40,
       "spatial_orbitals": system.norb, "n_electrons": sum(system.nelec),
       "n_alpha": system.nelec[0], "n_beta": system.nelec[1], "target_spin_squared": 0.0,
       "files": files,
       "integral_hashes": system.array_hashes(), "ecore_Eh": system.ecore,
-      "reference": {"source": "canonical NPZ field e_tracker_hci", "type": "external selected-CI comparison", "energy_Eh": -116.605425,
+      "reference": {"source": "canonical NPZ field e_tracker_hci", "type": "external selected-CI comparison", "energy_Eh": tracker_hci,
         "label": "tracker HCI; not exact FCI", "convergence_status": "external comparison value; independently unconstrained in this repository",
         "local_fci_like": -116.6054788854, "local_fci_like_status": "provenance-limited diagnostic; not promoted to exact FCI"},
       "orbital_basis": {"source": "repository frozen RHF active-space NPZ: mo_coeff", "mo_coeff_sha256": orbital_basis_sha256, "ordering": "alpha block then beta block; orbital bit 0 is least significant", "ordering_indices": ordering, "ordering_sha256": orbital_ordering_sha256},

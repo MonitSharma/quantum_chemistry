@@ -118,6 +118,7 @@ def test_canonical_orbital_provenance_hashes():
     assert manifest["software"]["packages"]["pyscf"] != "unavailable"
     assert manifest["software"]["packages"]["cudaq"] != "unavailable"
     assert manifest["reference"]["source"] == "canonical NPZ field e_tracker_hci"
+    assert manifest["reference"]["energy_Eh"] == -116.605425
     assert "not exact FCI" in manifest["reference"]["label"]
     assert "independently unconstrained" in manifest["reference"]["convergence_status"]
 
