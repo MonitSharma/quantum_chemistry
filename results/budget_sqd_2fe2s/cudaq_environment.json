@@ -7,6 +7,14 @@
   "smoke": "pass",
   "shots": 32,
   "cudaq_version": "CUDA-Q Version 0.15.0 (https://github.com/NVIDIA/cuda-quantum 2beb73fe61723f5d21435d5d61651f66a1291820)",
+  "package_versions": {
+    "cudaq": "0.15.0",
+    "cuda-quantum-cu12": "0.15.0",
+    "cupy-cuda12x": "13.6.0",
+    "qiskit": "2.5.1",
+    "pytket": "2.18.1",
+    "pytket-quantinuum": "0.59.1"
+  },
   "cudaq_gate_names": [],
   "cudaq_submodules": [
     "BosonOperator",

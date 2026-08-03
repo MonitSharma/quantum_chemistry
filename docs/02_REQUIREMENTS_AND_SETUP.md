@@ -32,6 +32,9 @@ source .venv-qtm/bin/activate
 # 3. Install core dependencies
 pip install -r requirements-qtm.txt
 
+# 3b. Install the tested WSL2 CUDA add-ons (Linux/WSL only)
+pip install -r requirements-gpu-wsl.txt
+
 # 4. Verify CUDA passthrough and the scientific stack
 python scripts/validation/check_wsl_cuda.py
 python scripts/validation/check_wsl_cudaq.py
@@ -61,8 +64,8 @@ local, non-submitting experiment.
 If you plan to run the 28q, 40q, or 56q simulations locally on your GPU, you must install CUDA-Q.
 
 ```bash
-# Install CUDA-Q explicitly inside the virtual environment
-pip install cudaq==0.15.0
+# The GPU add-on lock already installs CUDA-Q and CuPy.
+pip install -r requirements-gpu-wsl.txt
 ```
 
 *Warning:* CUDA-Q 0.15.0 removed the `cudaq.from_qasm()` string loader. Our codebase bypasses this by using a direct AST bridge (`chemistry/sqd/cudaq_bridge.py`), so no downgrade is required!

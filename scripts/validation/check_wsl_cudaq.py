@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import platform
 import sys
+from importlib.metadata import version
 from pathlib import Path
 
 
@@ -33,6 +34,12 @@ def main() -> int:
 
     result["cudaq_import"] = True
     result["cudaq_version"] = getattr(cudaq, "__version__", "unknown")
+    result["package_versions"] = {}
+    for distribution in ("cudaq", "cuda-quantum-cu12", "cupy-cuda12x", "qiskit", "pytket", "pytket-quantinuum"):
+        try:
+            result["package_versions"][distribution] = version(distribution)
+        except Exception:
+            result["package_versions"][distribution] = None
     result["cudaq_gate_names"] = [
         name for name in dir(cudaq)
         if name.lower() in {"h", "x", "y", "z", "rx", "ry", "rz", "cx", "mz", "measure"}

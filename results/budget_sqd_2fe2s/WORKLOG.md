@@ -20,6 +20,7 @@
 - [x] Verify CUDA-Q 0.15 on the NVIDIA target and run 80 local GPU shots across the frozen eight-circuit pool.
 - [x] Add full classical distribution/status statistics, marginal-gain and confidence-interval plots, and regenerated joint-support overlap matrices.
 - [x] Tighten the large-K sparse eigensolver and refresh the full 20-seed campaign: 322/322 exact-joint rows now pass residual certification with requested/effective tolerances recorded.
+- [x] Add a reproducible WSL GPU add-on lock for CUDA-Q/CUDA 12/CuPy and record package provenance in the CUDA-Q smoke artifact.
 - [ ] Commit logical stages; do not push and do not submit jobs.
 
 Execution note: the Windows interpreter lacks the scientific stack. The repository's

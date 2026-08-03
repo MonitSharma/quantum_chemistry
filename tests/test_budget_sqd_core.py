@@ -58,6 +58,10 @@ def test_block2_csf_artifact_proposal_adapters():
 
 def test_cudaq_gpu_sample_artifact_schema():
     import json
+    with open("results/budget_sqd_2fe2s/cudaq_environment.json", encoding="utf-8") as handle:
+        environment = json.load(handle)
+    assert environment["smoke"] == "pass" and environment["target"] == "nvidia"
+    assert environment["package_versions"]["cudaq"] == "0.15.0"
     with open("results/budget_sqd_2fe2s/cudaq_local_sampling.json", encoding="utf-8") as handle:
         payload = json.load(handle)
     assert payload["submission"] is False and len(payload["records"]) == 8

@@ -1,0 +1,7 @@
+# GPU add-ons for the tested WSL2 CUDA environment.
+# Install after requirements-qtm.txt inside a Linux/WSL virtual environment.
+# The base lock intentionally remains backend-neutral for CPU-only CI.
+-r requirements-qtm.txt
+
+cudaq==0.15.0
+cupy-cuda12x==13.6.0
