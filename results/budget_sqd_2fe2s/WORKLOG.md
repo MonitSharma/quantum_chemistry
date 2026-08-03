@@ -22,7 +22,7 @@
 - [x] Tighten the large-K sparse eigensolver and refresh the full 20-seed campaign: 322/322 exact-joint rows now pass residual certification with requested/effective tolerances recorded.
 - [x] Add a reproducible WSL GPU add-on lock for CUDA-Q/CUDA 12/CuPy and record package provenance in the CUDA-Q smoke artifact.
 - [x] Run the canonical CCSD proposal diagnostic at K=2000; preserve its unconverged status and exclude it from certified curves.
-- [ ] Commit logical stages; do not push and do not submit jobs.
+- [x] Commit logical stages; do not push and do not submit jobs.
 
 Execution note: the Windows interpreter lacks the scientific stack. The repository's
 WSL environment `.venv-qtm` has NumPy/SciPy/PySCF/qiskit-addon-sqd/CUDA-Q/CuPy and

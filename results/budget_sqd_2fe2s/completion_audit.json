@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "objective": "BUDGET-SQD 40-qubit [2Fe-2S] local completion audit",
+  "requirements": [
+    {
+      "id": "canonical_system",
+      "status": "partial",
+      "evidence": [
+        "system_manifest.json",
+        "system_manifest.md",
+        "protocols/FE2S2_BUDGET_SQD_PROTOCOL.yaml"
+      ],
+      "note": "30e/20o/(15,15), 40 qubits, integral hashes and generated FCIDUMP are frozen; source orbital-basis and ordering hashes are unavailable rather than fabricated."
+    },
+    {
+      "id": "determinant_conventions",
+      "status": "complete",
+      "evidence": [
+        "chemistry/budget_sqd/determinants.py",
+        "tests/test_budget_sqd_core.py"
+      ]
+    },
+    {
+      "id": "slater_condon_oracle",
+      "status": "complete",
+      "evidence": [
+        "results/budget_sqd_2fe2s/slater_condon_validation.json",
+        "tests/test_oracle_pyscf.py",
+        "tests/test_slater_condon_random.py"
+      ]
+    },
+    {
+      "id": "exact_joint_solver",
+      "status": "complete",
+      "evidence": [
+        "chemistry/budget_sqd/fixed_subspace_solver.py",
+        "results/budget_sqd_2fe2s/classical_ek_curves.csv"
+      ],
+      "note": "All 322 campaign rows are residual-certified."
+    },
+    {
+      "id": "classical_baselines",
+      "status": "partial",
+      "evidence": [
+        "results/budget_sqd_2fe2s/classical_ek_curves.csv",
+        "results/budget_sqd_2fe2s/ccsd_diagnostic.json"
+      ],
+      "note": "Uniform, HF S/D, diagonal, coupling, MP2 proxy, denominator proxy and ASCI are certified; CCSD is unconverged and SHCI/DMRG production backends are unavailable."
+    },
+    {
+      "id": "classical_statistics",
+      "status": "complete",
+      "evidence": [
+        "results/budget_sqd_2fe2s/classical_ek_statistics.json",
+        "results/budget_sqd_2fe2s/classical_marginal_gains.json",
+        "results/budget_sqd_2fe2s/determinant_overlap.json",
+        "results/budget_sqd_2fe2s/figures"
+      ]
+    },
+    {
+      "id": "eight_circuit_pool",
+      "status": "complete",
+      "evidence": [
+        "chemistry/budget_sqd/build_circuit_pool.py",
+        "results/budget_sqd_2fe2s/circuit_pool_manifest.json"
+      ]
+    },
+    {
+      "id": "helios_compile_cost",
+      "status": "blocked_backend_unavailable",
+      "evidence": [
+        "results/budget_sqd_2fe2s/helios_preflight.json",
+        "results/budget_sqd_2fe2s/helios_preflight.md"
+      ]
+    },
+    {
+      "id": "cudaq_local_sampling",
+      "status": "complete",
+      "evidence": [
+        "results/budget_sqd_2fe2s/cudaq_environment.json",
+        "results/budget_sqd_2fe2s/cudaq_local_sampling.json"
+      ]
+    },
+    {
+      "id": "score_recovery",
+      "status": "complete",
+      "evidence": [
+        "results/budget_sqd_2fe2s/score_ablation.json",
+        "chemistry/budget_sqd/sample_schema.py"
+      ]
+    },
+    {
+      "id": "augmentation",
+      "status": "complete",
+      "evidence": [
+        "chemistry/budget_sqd/augmentation_benchmark.py",
+        "results/budget_sqd_2fe2s/augmentation_results.json",
+        "results/budget_sqd_2fe2s/augmentation_protocol.json"
+      ]
+    },
+    {
+      "id": "dmrg",
+      "status": "partial",
+      "evidence": [
+        "results/budget_sqd_2fe2s/dmrg_smoke_summary.json",
+        "results/budget_sqd_2fe2s/dmrg_smoke_result_analysis/mps_csf_samples.npz"
+      ],
+      "note": "Measured partial block2 smoke and CSF coefficient extraction are available; production convergence and direct MPS sampling are incomplete."
+    },
+    {
+      "id": "tests_and_docs",
+      "status": "complete",
+      "evidence": [
+        "pytest.ini",
+        "tests",
+        "docs/BUDGET_SQD_2FE2S_METHOD.md",
+        "results/budget_sqd_2fe2s/FINAL_REPORT.md"
+      ]
+    },
+    {
+      "id": "hardware_safety",
+      "status": "complete_with_submission_blocked",
+      "evidence": [
+        "chemistry/budget_sqd/hardware_safety.py",
+        "scripts/hardware/run_budget_sqd_helios.py",
+        "results/budget_sqd_2fe2s/completion_status.json"
+      ],
+      "note": "Zero jobs submitted; physical approval file was not created."
+    }
+  ]
+}

@@ -92,6 +92,15 @@ def test_ccsd_diagnostic_is_not_promoted():
     assert diagnostic["converged"] is False
     assert any("did not converge" in warning for warning in diagnostic["warnings"])
 
+def test_completion_audit_has_explicit_boundaries():
+    import json
+    with open("results/budget_sqd_2fe2s/completion_audit.json", encoding="utf-8") as handle:
+        audit = json.load(handle)
+    requirements = {item["id"]: item for item in audit["requirements"]}
+    assert requirements["exact_joint_solver"]["status"] == "complete"
+    assert requirements["helios_compile_cost"]["status"] == "blocked_backend_unavailable"
+    assert requirements["hardware_safety"]["status"] == "complete_with_submission_blocked"
+
 def test_hardware_safety_requires_explicit_approval(tmp_path):
     with pytest.raises(RuntimeError, match="approval"):
         check_submission_safety(submit=True,target="Helios-1",protocol_hash="p",system_hash="s",circuit_hash="c",predicted_hqc=1,campaign_hqc=1,max_job_hqc=1000,pending_manifest=tmp_path/"pending.json",approval_file=tmp_path/"missing")
