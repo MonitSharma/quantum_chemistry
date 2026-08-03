@@ -60,6 +60,16 @@
   "software": {
     "python": "3.11.13",
     "numpy": "2.4.6",
-    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35"
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "packages": {
+      "scipy": "1.17.1",
+      "pyscf": "2.14.0",
+      "qiskit": "2.5.1",
+      "qiskit-addon-sqd": "0.12.1",
+      "pytket": "2.18.1",
+      "pytket-quantinuum": "0.59.1",
+      "cudaq": "0.15.0",
+      "cupy-cuda12x": "13.6.0"
+    }
   }
 }

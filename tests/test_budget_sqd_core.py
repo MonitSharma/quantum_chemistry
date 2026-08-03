@@ -108,6 +108,8 @@ def test_canonical_orbital_provenance_hashes():
     orbital = manifest["orbital_basis"]
     assert orbital["mo_coeff_sha256"] == "9a92207b335b65a46729fac3bee0fb363a5489e1251fb59cdabd52bd87c3c019"
     assert orbital["ordering_sha256"] == "bc5e474c66113c1b6bd0c58f01f4f4142bf3ed7cd6f2032a34f27831d723085f"
+    assert manifest["software"]["packages"]["pyscf"] != "unavailable"
+    assert manifest["software"]["packages"]["cudaq"] != "unavailable"
 
 def test_hardware_safety_requires_explicit_approval(tmp_path):
     with pytest.raises(RuntimeError, match="approval"):

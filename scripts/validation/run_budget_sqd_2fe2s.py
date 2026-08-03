@@ -5,7 +5,7 @@ Quantinuum.  The default campaign is intentionally CPU projected-Hamiltonian wor
 CUDA availability is recorded so a future tensor-network backend can be compared.
 """
 from __future__ import annotations
-import argparse, csv, hashlib, json, platform, subprocess, time
+import argparse, csv, hashlib, importlib.metadata, json, platform, subprocess, time
 from pathlib import Path
 import sys
 import numpy as np
@@ -34,6 +34,16 @@ def sha256_file(path: Path) -> str:
         for b in iter(lambda: f.read(1 << 20), b""): h.update(b)
     return h.hexdigest()
 
+def installed_versions(names: tuple[str, ...]) -> dict[str, str]:
+    """Return portable package provenance without making optional imports mandatory."""
+    versions = {}
+    for name in names:
+        try:
+            versions[name] = importlib.metadata.version(name)
+        except importlib.metadata.PackageNotFoundError:
+            versions[name] = "unavailable"
+    return versions
+
 def system_manifest(system: CanonicalSystem, npz: Path) -> dict:
     fcidump=Path("results/budget_sqd_2fe2s/canonical_2fe2s.fcidump")
     files={"canonical_npz": str(npz.as_posix()), "canonical_npz_sha256": sha256_file(npz)}
@@ -54,7 +64,8 @@ def system_manifest(system: CanonicalSystem, npz: Path) -> dict:
         "local_fci_like_status": "provenance-limited diagnostic; not promoted to exact FCI"},
       "orbital_basis": {"source": "repository frozen RHF active-space NPZ: mo_coeff", "mo_coeff_sha256": orbital_basis_sha256, "ordering": "alpha block then beta block; orbital bit 0 is least significant", "ordering_indices": ordering, "ordering_sha256": orbital_ordering_sha256},
       "reproducible_commands": ["source .venv-qtm/bin/activate", "python scripts/validation/run_budget_sqd_2fe2s.py --system results/fe2s2_classical/fe2s2_40q_rhf_basis.npz"],
-      "software": {"python": platform.python_version(), "numpy": np.__version__, "platform": platform.platform()}}
+      "software": {"python": platform.python_version(), "numpy": np.__version__, "platform": platform.platform(),
+        "packages": installed_versions(("scipy", "pyscf", "qiskit", "qiskit-addon-sqd", "pytket", "pytket-quantinuum", "cudaq", "cupy-cuda12x"))}}
 
 def run_curves(system: CanonicalSystem, seeds: int) -> list[dict]:
     common = dict(norb=system.norb, nelec=system.nelec, h1e=system.h1e, eri=system.eri, ecore=system.ecore)
