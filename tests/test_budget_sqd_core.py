@@ -56,6 +56,16 @@ def test_block2_csf_artifact_proposal_adapters():
     assert not topk.converged and any("measured CSF" in w for w in topk.warnings)
     assert len(topk.determinant_hash) == 64 and "numpy" in topk.software_versions
 
+def test_cudaq_gpu_sample_artifact_schema():
+    import json
+    with open("results/budget_sqd_2fe2s/cudaq_local_sampling.json", encoding="utf-8") as handle:
+        payload = json.load(handle)
+    assert payload["submission"] is False and len(payload["records"]) == 8
+    for record in payload["records"]:
+        assert record["backend_type"] == "local_gpu" and record["shots"] == 10
+        assert validate_sample_stream(record["sample_stream"])
+        assert record["analysis"]["particle_valid_rate"] == 1.0
+
 def test_hardware_safety_requires_explicit_approval(tmp_path):
     with pytest.raises(RuntimeError, match="approval"):
         check_submission_safety(submit=True,target="Helios-1",protocol_hash="p",system_hash="s",circuit_hash="c",predicted_hqc=1,campaign_hqc=1,max_job_hqc=1000,pending_manifest=tmp_path/"pending.json",approval_file=tmp_path/"missing")

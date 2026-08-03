@@ -6,6 +6,7 @@
     "exact-joint solver",
     "classical E(K) campaign with common proposal provenance",
     "eight executable number-preserving circuits",
+    "CUDA-Q NVIDIA-target local GPU sampling",
     "non-submitting Helios preflight",
     "local ideal/noisy sample ingestion",
     "one- and multi-iteration S-CORE ablation",
@@ -29,6 +30,15 @@
       "cupy_version": "13.6.0",
       "sum_squares": 357389824.0,
       "device_name": "NVIDIA GeForce RTX 3070"
+    },
+    "cudaq_local_sampling": {
+      "campaign": "local_cudaq_gpu_discovery",
+      "candidate_count": 8,
+      "shots": 80,
+      "all_particle_valid": true,
+      "targets": [
+        "tensornet-mps"
+      ]
     },
     "dmrg_smoke": {
       "schema_version": 2,

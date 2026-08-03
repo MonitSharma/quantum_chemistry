@@ -34,6 +34,7 @@ pip install -r requirements-qtm.txt
 
 # 4. Verify CUDA passthrough and the scientific stack
 python scripts/validation/check_wsl_cuda.py
+python scripts/validation/check_wsl_cudaq.py
 python -m pytest -q
 ```
 
@@ -44,6 +45,16 @@ pytket-quantinuum. Qiskit-Aer 0.17.2 is not compatible with the installed Qiskit
 2.5 provider API; BUDGET-SQD therefore uses direct pytket circuits and its own
 fixed-sector local sampler instead of silently claiming Aer results. Run the
 integration tests separately with `python -m pytest -m integration`.
+
+The CUDA-Q check selects the `nvidia` target for a tiny GPU kernel. The frozen
+BUDGET-SQD discovery pool can be sampled locally with CUDA-Q/cuTensorNet using:
+
+```bash
+PYTHONUNBUFFERED=1 python scripts/validation/run_cudaq_local_sampling.py --shots 10
+```
+
+This writes `results/budget_sqd_2fe2s/cudaq_local_sampling.json` and remains a
+local, non-submitting experiment.
 
 ## 3. CUDA-Q Installation (For Local GPU Simulation)
 
