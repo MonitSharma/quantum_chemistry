@@ -108,6 +108,13 @@ def test_completion_audit_has_explicit_boundaries():
     assert requirements["helios_compile_cost"]["status"] == "blocked_backend_unavailable"
     assert requirements["hardware_safety"]["status"] == "complete_with_submission_blocked"
 
+def test_result_package_validation_artifact():
+    import json
+    with open("results/budget_sqd_2fe2s/result_package_validation.json", encoding="utf-8") as handle:
+        result = json.load(handle)
+    assert result["status"] == "pass"
+    assert result["checked"]["curve_rows"] == 322
+
 def test_canonical_orbital_provenance_hashes():
     import json
     with open("results/budget_sqd_2fe2s/system_manifest.json", encoding="utf-8") as handle:

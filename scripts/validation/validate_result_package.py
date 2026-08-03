@@ -1,0 +1,84 @@
+"""Validate the committed BUDGET-SQD result package without cloud access."""
+from __future__ import annotations
+
+import csv
+import json
+from pathlib import Path
+
+OUT = Path("results/budget_sqd_2fe2s")
+
+
+def load(name: str):
+    return json.loads((OUT / name).read_text(encoding="utf-8"))
+
+
+def main() -> int:
+    errors: list[str] = []
+    required = [
+        "audit_initial.json", "system_manifest.json", "system_manifest.md",
+        "slater_condon_validation.json", "classical_ek_curves.csv",
+        "classical_ek_curves.json", "classical_ek_summary.md",
+        "circuit_pool_manifest.json", "helios_preflight.json",
+        "helios_preflight.md", "augmentation_protocol.json",
+        "hardware_campaign_plan.json", "completion_status.json",
+        "FINAL_REPORT.md", "WORKLOG.md",
+    ]
+    missing = [name for name in required if not (OUT / name).is_file()]
+    errors.extend(f"missing artifact: {name}" for name in missing)
+    if errors:
+        result = {"schema_version": 1, "status": "fail", "errors": errors}
+        (OUT / "result_package_validation.json").write_text(json.dumps(result, indent=2) + "\n")
+        print(json.dumps(result, indent=2))
+        return 1
+
+    manifest = load("system_manifest.json")
+    if (manifest["n_qubits"], manifest["n_electrons"], manifest["n_alpha"], manifest["n_beta"]) != (40, 30, 15, 15):
+        errors.append("canonical sector/qubit metadata mismatch")
+    if len(manifest["files"]["canonical_npz_sha256"]) != 64 or len(manifest["files"]["generated_fcidump_sha256"]) != 64:
+        errors.append("canonical file hash is not SHA-256")
+    if manifest["reference"]["source"] != "canonical NPZ field e_tracker_hci":
+        errors.append("reference source is not frozen to e_tracker_hci")
+    if any(Path(value).is_absolute() for value in manifest["files"].values()):
+        errors.append("manifest contains an absolute path")
+
+    with (OUT / "classical_ek_curves.csv").open(newline="", encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
+    ks = {int(row["K"]) for row in rows}
+    if len(rows) != 322 or ks != {25, 50, 100, 250, 500, 1000, 2000}:
+        errors.append(f"unexpected classical curve shape: rows={len(rows)}, K={sorted(ks)}")
+    if any(row["status"] != "ok" for row in rows):
+        errors.append("classical curve contains non-certified rows")
+
+    pool = load("circuit_pool_manifest.json")
+    if pool["number_of_candidates"] != 8 or len(pool["candidates"]) != 8:
+        errors.append("circuit pool does not contain exactly eight candidates")
+    if any(len(candidate.get("spatial_graph_edges", [])) < 19 for candidate in pool["candidates"]):
+        errors.append("circuit spatial graph is not connected by edge-count invariant")
+
+    preflight = load("helios_preflight.json")
+    if preflight["submitted_jobs"] != 0 or preflight["gate"] not in {"PASS", "BLOCKED_BACKEND_UNAVAILABLE"}:
+        errors.append("Helios preflight submission/gate invariant failed")
+    status = load("completion_status.json")
+    if status["measured"]["hardware_jobs_submitted"] != 0:
+        errors.append("completion status reports submitted hardware jobs")
+    cuda = load("cuda_environment.json")
+    if cuda.get("cuda_visible") is not True or cuda.get("smoke") != "pass" or cuda.get("pip_check") != "pass":
+        errors.append("WSL CUDA/dependency evidence is not passing")
+    sampling = load("cudaq_local_sampling.json")
+    if sampling.get("submission") is not False or len(sampling.get("records", [])) != 8:
+        errors.append("CUDA-Q local sampling evidence is incomplete or submitting")
+    if any(record.get("analysis", {}).get("particle_valid_rate") != 1.0 for record in sampling["records"]):
+        errors.append("CUDA-Q sample stream is not fully particle-valid")
+    if (OUT / "pending_hardware_submission.json").exists() or Path("approvals/ALLOW_FE2S2_BUDGET_SQD_HARDWARE.txt").exists():
+        errors.append("hardware approval or pending submission artifact exists")
+
+    result = {"schema_version": 1, "status": "pass" if not errors else "fail", "errors": errors,
+              "checked": {"required_artifacts": len(required), "curve_rows": len(rows),
+                          "circuit_candidates": len(pool["candidates"]), "hardware_jobs_submitted": status["measured"]["hardware_jobs_submitted"]}}
+    (OUT / "result_package_validation.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(result, indent=2))
+    return 0 if not errors else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
