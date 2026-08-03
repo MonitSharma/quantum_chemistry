@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "timestamp": "2026-08-03",
+  "branch": "codex/budget-sqd-2fe2s-completion",
+  "baseline_test_command": "python -m pytest -q",
+  "baseline_test_status": "blocked_at_collection",
+  "components": {
+    "canonical_system_data": {"status": "partially implemented", "evidence": "NPZ exists at results/fe2s2_classical/fe2s2_40q_rhf_basis.npz; FCIDUMP is external/not in repository"},
+    "determinant_conventions": {"status": "partially implemented", "evidence": "integer, bool, SQD conversions exist; exhaustive property suite absent"},
+    "slater_condon": {"status": "partially implemented", "evidence": "custom dense builder exists; trusted oracle blocked in Windows baseline"},
+    "exact_joint_solver": {"status": "partially implemented", "evidence": "KxK dense/sparse solver exists; optional Cartesian import was unconditional and resource accounting was POSIX-only"},
+    "cartesian_solver": {"status": "partially implemented", "evidence": "secondary qiskit-addon-sqd adapter exists; dependency unavailable in Windows"},
+    "uniform_baseline": {"status": "partially implemented", "evidence": "seeded sampling exists but failed to raise on shortfall"},
+    "hf_singles_doubles": {"status": "partially implemented", "evidence": "four rankings exist; deterministic tie policy and common provenance incomplete"},
+    "diagonal_connected": {"status": "partially implemented"},
+    "denominator_proxy": {"status": "partially implemented"},
+    "asci": {"status": "scientifically invalid", "evidence": "importance kernel is denominator-only rather than accumulated numerator"},
+    "ccsd": {"status": "partially implemented", "evidence": "PySCF adapter exists but preserves unconverged diagnostics"},
+    "shci_dice": {"status": "blocked by missing dependency", "evidence": "structured unavailable path exists"},
+    "dmrg_block2": {"status": "blocked by missing dependency", "evidence": "structured unavailable path exists"},
+    "circuit_pool": {"status": "placeholder", "evidence": "module contained only a docstring; replaced with deterministic manifest generator"},
+    "helios_preflight": {"status": "placeholder", "evidence": "module contained only a docstring; replaced with non-submitting preflight"},
+    "sampling_ingestion": {"status": "placeholder", "evidence": "no common schema/module found"},
+    "s_core": {"status": "partially implemented", "evidence": "legacy chemistry/sqd recovery exists; BUDGET-SQD frozen ablation absent"},
+    "augmentation": {"status": "partially implemented", "evidence": "new exact-joint cardinality and marginal-gain helper added"},
+    "protocol": {"status": "partially implemented", "evidence": "frozen protocol exists but lacks hashes, augmentation and finalist scoring fields"},
+    "tests": {"status": "blocked by missing dependency", "evidence": "24 collection errors in Windows interpreter"},
+    "documentation": {"status": "scientifically invalid", "evidence": "legacy README/HARDWARE report overclaim beyond current matched objective"},
+    "hardware_submission": {"status": "blocked by hardware authorization", "evidence": "no approval artifact; task explicitly forbids submission"}
+  },
+  "missing_dependencies_windows": ["pyyaml", "pyscf", "qiskit-addon-sqd", "ffsim", "cudaq", "scipy-compatible resource accounting"],
+  "wsl_environment": {"path": ".venv-qtm", "cuda_device_detected": "NVIDIA GeForce RTX 3070", "hardware_jobs_submitted": 0}
+}

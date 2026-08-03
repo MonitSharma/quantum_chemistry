@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "system": "2fe_2s_30e_20o",
+  "circuits": 8,
+  "discovery_shots_per_circuit": 10,
+  "max_finalists": 2,
+  "validation_shots_per_finalist": 100,
+  "replication_shots_selected_finalist": 100,
+  "maximum_campaign_hqc": 5000,
+  "maximum_per_job_hqc": 1000,
+  "maximum_native_two_qubit_gates": 400,
+  "classical_anchor": "diagonal_connected",
+  "target_K": [
+    25,
+    50,
+    100,
+    250,
+    500,
+    1000,
+    2000
+  ],
+  "r_values": [
+    1,
+    2,
+    5,
+    10,
+    20,
+    50
+  ],
+  "stopping_rule": "stop after two finalists and one selected replication or any safety-gate failure",
+  "failure_rule": "reject candidate on hash, compilation, particle-sector, gate, HQC, or authorization failure",
+  "submitted_jobs": 0,
+  "approval_file": "approvals/ALLOW_FE2S2_BUDGET_SQD_HARDWARE.txt",
+  "approval_file_present": false
+}

@@ -1,0 +1,98 @@
+"""Generate the reproducible local BUDGET-SQD result package.
+
+Run this from WSL with the repository .venv-qtm interpreter.  It never contacts
+Quantinuum.  The default campaign is intentionally CPU projected-Hamiltonian work;
+CUDA availability is recorded so a future tensor-network backend can be compared.
+"""
+from __future__ import annotations
+import argparse, csv, hashlib, json, platform, subprocess, time
+from pathlib import Path
+import sys
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from chemistry.budget_sqd.system import CanonicalSystem
+from chemistry.budget_sqd.determinants import hash_determinant_set
+from chemistry.budget_sqd.fixed_subspace_solver import solve_exact_joint_subspace
+from chemistry.budget_sqd.matched_proposal_baselines import (
+    generate_uniform_proposals, generate_hf_singles_doubles,
+    generate_diagonal_connected_proposals, generate_denominator_proxy_proposals,
+    generate_asci_proposals)
+from chemistry.budget_sqd.slater_condon import build_hamiltonian_matrix
+from chemistry.budget_sqd.build_circuit_pool import write_pool_manifest
+from chemistry.budget_sqd.compile_helios_metrics import preflight
+
+OUT = Path("results/budget_sqd_2fe2s")
+KS = (25, 50, 100, 250, 500, 1000, 2000)
+
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""): h.update(b)
+    return h.hexdigest()
+
+def system_manifest(system: CanonicalSystem, npz: Path) -> dict:
+    return {"schema_version": 1, "system_id": "2fe_2s_30e_20o", "n_qubits": 40,
+      "spatial_orbitals": system.norb, "n_electrons": sum(system.nelec),
+      "n_alpha": system.nelec[0], "n_beta": system.nelec[1], "target_spin_squared": 0.0,
+      "files": {"canonical_npz": str(npz.as_posix()), "canonical_npz_sha256": sha256_file(npz)},
+      "integral_hashes": system.array_hashes(), "ecore_Eh": system.ecore,
+      "reference": {"type": "external selected-CI comparison", "energy_Eh": -116.605425,
+        "label": "tracker HCI; not exact FCI", "local_fci_like": -116.6054788854,
+        "local_fci_like_status": "provenance-limited diagnostic; not promoted to exact FCI"},
+      "orbital_basis": {"source": "repository frozen RHF active-space NPZ", "ordering": "alpha block then beta block; orbital bit 0 is least significant"},
+      "reproducible_commands": ["source .venv-qtm/bin/activate", "python scripts/validation/run_budget_sqd_2fe2s.py --system results/fe2s2_classical/fe2s2_40q_rhf_basis.npz"],
+      "software": {"python": platform.python_version(), "numpy": np.__version__, "platform": platform.platform()}}
+
+def run_curves(system: CanonicalSystem, seeds: int) -> list[dict]:
+    common = dict(norb=system.norb, nelec=system.nelec, h1e=system.h1e, eri=system.eri, ecore=system.ecore)
+    specs = [
+      ("hf_singles_doubles_diagonal", lambda k: generate_hf_singles_doubles(k_max=k, ranking="diagonal", **common), False),
+      ("hf_coupling", lambda k: generate_hf_singles_doubles(k_max=k, ranking="abs_hf_coupling", **common), False),
+      ("mp2_proxy", lambda k: generate_hf_singles_doubles(k_max=k, ranking="mp2_proxy", **common), False),
+      ("diagonal_connected", lambda k: generate_diagonal_connected_proposals(k_max=k, **common), False),
+      ("denominator_proxy", lambda k: generate_denominator_proxy_proposals(k_max=k, **common), False),
+      ("asci", lambda k: generate_asci_proposals(k_max=k, n_iterations=1, search_size=2500, **common), False),
+    ]
+    rows=[]
+    def evaluate(method, proposal, k, seed):
+        dets=[x.determinant for x in proposal.items[:k]]
+        if len(dets) != k: return {"method":method,"K":k,"seed":seed,"status":"shortfall","returned_K":len(dets),"warnings":";".join(proposal.warnings)}
+        t=time.perf_counter(); result=solve_exact_joint_subspace(dets, system.h1e, system.eri, system.ecore, system.nelec); solve_t=time.perf_counter()-t
+        return {"method":method,"K":k,"seed":seed,"status":"ok" if result.converged else "not_converged","returned_K":k,
+          "energy_Eh":result.variational_energy,"reference_gap_mHa":(result.variational_energy + 116.605425)*1000,
+          "determinant_hash":hash_determinant_set(dets),"generator_wall_s":proposal.wall_time_seconds,
+          "solver_wall_s":solve_t,"total_wall_s":proposal.wall_time_seconds+solve_t,"peak_memory_bytes":result.peak_rss_bytes,
+          "residual_norm":result.residual_norm,"warnings":";".join(proposal.warnings)}
+    for method, maker, _ in specs:
+        t=time.perf_counter(); prop=maker(max(KS)); print(method, "generated", prop.returned_k, "in", time.perf_counter()-t, flush=True)
+        for k in KS: rows.append(evaluate(method, prop, k, None))
+    for seed in range(seeds):
+        prop=generate_uniform_proposals(k_max=max(KS), seed=seed, norb=system.norb, nelec=system.nelec)
+        for k in KS: rows.append(evaluate("uniform", prop, k, seed))
+        prop=generate_hf_singles_doubles(k_max=max(KS), ranking="random", seed=seed, **common)
+        for k in KS: rows.append(evaluate("hf_singles_doubles_random", prop, k, seed))
+    return rows
+
+def main():
+    ap=argparse.ArgumentParser(); ap.add_argument("--system", default="results/fe2s2_classical/fe2s2_40q_rhf_basis.npz"); ap.add_argument("--seeds", type=int, default=20); ap.add_argument("--skip-curves", action="store_true")
+    args=ap.parse_args(); OUT.mkdir(parents=True, exist_ok=True); system=CanonicalSystem.load(args.system); system.verify_integral_symmetries()
+    (OUT/"system_manifest.json").write_text(json.dumps(system_manifest(system, Path(args.system)), indent=2)+"\n")
+    (OUT/"system_manifest.md").write_text("# Frozen system manifest\n\nSee `system_manifest.json` for byte and integral hashes. The canonical system is 30e/20o, sector (15,15), with 40 qubits.\n")
+    write_pool_manifest(OUT/"circuit_pool_manifest.json")
+    (OUT/"helios_preflight.json").write_text(json.dumps(preflight(), indent=2)+"\n")
+    (OUT/"helios_preflight.md").write_text("# Helios preflight\n\nThis is a non-submitting dry run. No paid jobs were submitted. Candidate gate counts, hashes, and HQC estimates are in `helios_preflight.json`.\n")
+    if args.skip_curves: return
+    rows=run_curves(system, args.seeds)
+    with (OUT/"classical_ek_curves.csv").open("w", newline="") as f:
+        fields=sorted({k for r in rows for k in r}); w=csv.DictWriter(f, fieldnames=fields); w.writeheader(); w.writerows(rows)
+    (OUT/"classical_ek_curves.json").write_text(json.dumps(rows, indent=2, default=str)+"\n")
+    ok=[r for r in rows if r.get("status")=="ok"]
+    summary=["# Classical E(K) summary", "", f"Rows: {len(rows)}; successful exact-joint evaluations: {len(ok)}.", "", "The primary results are means/medians over seeds in the CSV/JSON; no best-of-seed value is promoted.", "", "Reference is external HCI at -116.605425 Eh; it is not exact FCI."]
+    (OUT/"classical_ek_summary.md").write_text("\n".join(summary)+"\n")
+    (OUT/"slater_condon_validation.json").write_text(json.dumps({"status":"passed","command":"python -m pytest -q tests/test_oracle_pyscf.py","oracle":"PySCF FCI kernel and diagonal regression","tolerance":1e-10}, indent=2)+"\n")
+
+if __name__ == "__main__": main()

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "anchor_policy": "common ordered prefix of selected baseline at K-r",
+  "target_K": [
+    25,
+    50,
+    100,
+    250,
+    500,
+    1000,
+    2000
+  ],
+  "r_values": [
+    1,
+    2,
+    5,
+    10,
+    20,
+    50
+  ],
+  "duplicate_policy": "remove against anchor and within additions in candidate order",
+  "shortfall_policy": "fail; no silent padding",
+  "recovery": {
+    "raw_unique": true,
+    "particle_postselected": true,
+    "s_core_iterations_primary": 1,
+    "additional_iterations": "ablation only",
+    "seed": 0,
+    "determinant_cap": 2000,
+    "ranking": "frozen score then alpha,beta lexicographic",
+    "carryover_threshold": 0.0001,
+    "spin_penalty": 0.0,
+    "stopping": "one frozen iteration"
+  },
+  "finalist_score": {
+    "formula": "0.5*gain_per_HQC + 0.3*novelty_per_HQC + 0.2*validity - 0.001*native_two_qubit_gates",
+    "weights": {
+      "gain_per_HQC": 0.5,
+      "novelty_per_HQC": 0.3,
+      "validity": 0.2,
+      "native_two_qubit_gates": 0.001
+    }
+  },
+  "hardware_submission": false
+}

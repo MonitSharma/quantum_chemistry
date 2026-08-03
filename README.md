@@ -1,14 +1,22 @@
-# Solving the Quantum Advantage Problem with S-CORE
+# BUDGET-SQD determinant discovery for [2Fe-2S]
 
-This repository contains our reproducible, AI-directed, hardware-native sampling and recovery system for strongly correlated molecules. The primary goal is to target and surpass the benchmarks on the **Quantum Advantage Problem** by simulating exceptionally complex chemical Hamiltonians:
+This repository contains historical S-CORE experiments and the current BUDGET-SQD
+determinant-discovery benchmark for strongly correlated molecules. The current
+scientific question is whether shallow, number-preserving circuits can add useful
+joint determinants under a fixed budget compared with matched classical proposals.
+The project does not claim quantum advantage or complete ground-state reconstruction.
 
 1. **N₂ Dissociation** (56-Qubit and 16-Qubit Models)
 2. **[2Fe-2S] Cluster** (40-Qubit Model)
 3. **[4Fe-4S] Biological Cluster** (72-Qubit Scale)
 
-To do this, we map active spaces to quantum circuits using our custom sparse `Spanning-Ansatz`, sample their ground states, and use our **S-CORE (Self-Consistent Configuration Recovery)** error recovery policy to reconstruct the correct determinant supports from the quantum noise.
+Historical workflows map active spaces to circuits and apply S-CORE. Those results
+are preserved as exploratory artifacts and are not interchangeable with the current
+matched exact-joint campaign.
 
-We explicitly focus on evaluating classical algorithms (such as ASCI, SHCI, and DMRG) against the budget-SQD (Budget Spanning Quantum Determinants) protocol on equivalent dimensionality scales ($K$-dimensional sub-spaces).
+The primary solver evaluates exactly the supplied joint determinant set. Cartesian
+alpha-times-beta spaces are secondary diagnostics. See
+`docs/BUDGET_SQD_2FE2S_METHOD.md` for the frozen protocol and claim boundaries.
 
 ---
 

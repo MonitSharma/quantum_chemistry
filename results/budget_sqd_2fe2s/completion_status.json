@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "implemented": [
+    "determinant conventions",
+    "PySCF oracle regression",
+    "exact-joint solver",
+    "classical E(K) campaign",
+    "eight-circuit manifest",
+    "non-submitting Helios preflight",
+    "augmentation protocol"
+  ],
+  "measured": {
+    "classical_curve_rows": 322,
+    "successful_exact_joint_rows": 288,
+    "seed_count": 20,
+    "hardware_jobs_submitted": 0
+  },
+  "blocked": [
+    "physical approval artifact absent",
+    "Dice/SHCI backend not installed",
+    "block2 DMRG backend not installed",
+    "validated mutual-information source absent",
+    "raw quantum sample stream not yet available"
+  ],
+  "ready_for_emulator_submission": false,
+  "ready_for_physical_helios_submission": false
+}

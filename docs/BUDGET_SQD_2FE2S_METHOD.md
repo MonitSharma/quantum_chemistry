@@ -1,0 +1,72 @@
+# BUDGET-SQD for the 40-qubit [2Fe–2S] active space
+
+## Scope and hypothesis
+
+The target is determinant discovery under a fixed budget, not reconstruction of a
+ground-state probability distribution. For a method (m), the primary observable is
+
+\[
+E_m(K)=\lambda_{min}(H|_{span(S_m(K))}),
+\]
+
+where (S_m(K)) is exactly K unique *joint* alpha/beta determinants. A Cartesian
+product of unique alpha and beta strings is a separate diagnostic and is never the
+primary comparison.
+
+The augmentation test uses a common anchor (A_{K-r}), removes duplicates in stable
+candidate order, adds exactly r novel determinants, and compares the marginal gain
+
+\[
+G(X_r)=E(A_{K-r})-E(A_{K-r}\cup X_r).
+\]
+
+## Frozen system
+
+The canonical instance is 30 electrons, 20 spatial orbitals, 40 qubits, and sector
+((N_\alpha,N_\beta)=(15,15)). The repository NPZ is
+`results/fe2s2_classical/fe2s2_40q_rhf_basis.npz`; its bytes and independent integral
+hashes are recorded in `results/budget_sqd_2fe2s/system_manifest.json`.
+The external HCI value is an external selected-CI comparison, not exact FCI. The
+legacy local FCI-like value is retained as a provenance-limited diagnostic.
+
+## Baselines and solver
+
+Uniform, HF singles/doubles, diagonal connected, denominator proxy, and ASCI are
+evaluated with the same exact-joint dense/sparse projected Hamiltonian. CCSD is
+diagnostic unless converged; Dice/SHCI and block2 DMRG return structured unavailable
+records when their backends are absent. Every proposal has a stable ordered list,
+score definition, seed, convergence status, and determinant-set hash.
+
+## Quantum pool, sampling, and recovery
+
+Eight deterministic shallow, number-preserving candidate graphs are emitted in
+`circuit_pool_manifest.json`. Mutual-information candidates are explicitly labelled
+substitutes when no validated mutual-information source is available. Helios metrics
+are a non-submitting preflight only. Raw samples, postselected samples, and one
+frozen S-CORE iteration are separate analysis stages; recovery cannot be selected by
+the lowest validation energy.
+
+## Resource accounting and hardware boundary
+
+The campaign plan freezes 10 discovery shots per circuit, at most two finalists, 100
+validation shots per finalist, and 100 replication shots for the selected finalist.
+Preflight estimates HQC and native entangling gates before any submission. A physical
+submission requires an explicit human-created approval artifact and is outside this
+task; no paid job is submitted by repository scripts.
+
+## Reproduction
+
+From WSL, use the repository's scientific environment:
+
+```bash
+source .venv-qtm/bin/activate
+python -m pytest -q tests/budget_sqd
+python -m chemistry.budget_sqd.build_circuit_pool
+python -m chemistry.budget_sqd.compile_helios_metrics
+python scripts/validation/run_budget_sqd_2fe2s.py --system results/fe2s2_classical/fe2s2_40q_rhf_basis.npz
+```
+
+CUDA availability is detected and recorded by the campaign; the exact-joint solver
+currently uses SciPy CPU diagonalization because the projected matrices are small
+relative to the 40-qubit Hilbert space. GPU tensor-network/DMRG results are only
+reported when a validated block2/CUDA pipeline is actually present.

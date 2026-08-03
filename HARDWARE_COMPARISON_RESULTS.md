@@ -1,4 +1,10 @@
-# 1:1 Hardware Compilation & Evaluation Metrics
+# Historical hardware compilation & evaluation metrics
+
+> This heterogeneous historical comparison is not a matched BUDGET-SQD result. It
+> does not establish hardware superiority, complete reconstruction, chemical
+> accuracy, or that connectivity alone caused the observed difference. Physical and
+> emulator evidence must remain separate; see the current frozen method in
+> `docs/BUDGET_SQD_2FE2S_METHOD.md`.
 
 This document outlines the final compilation metrics and S-CORE amplitude recovery execution for the large-scale quantum chemistry models (N₂ and 2Fe-2S). 
 
@@ -36,10 +42,12 @@ When transpiled for the restricted 2D Heavy-Hex architecture on IBM (`Optimizati
 
 *(Note: The 56-qubit N₂ circuit achieved a slightly lower multiplier than the 40-qubit 2Fe-2S because its entanglement graph mapped more naturally onto the specific physical defects of the `ibm_marrakesh` lattice at compilation time, though both still suffer from intense SWAP bloat).*
 
-## Conclusion on Hardware Suitability
+## Historical interpretation (not a current success claim)
 The sheer volume of SWAP gates required (resulting in circuit depths nearing 3,000) means that superconducting qubits will introduce immense coherent and stochastic errors to the bitstrings before measurement. 
 
-This completely justifies the necessity of our **S-CORE (Self-Consistent Configuration Recovery)** classical error mitigation algorithm. Traditional post-selection would throw away 99% of these corrupted shots. S-CORE uses the underlying molecular Hamiltonians to actively pull the corrupted bitstrings back toward the true highly-entangled ground state, making chemical accuracy recoverable even from deep superconducting noise!
+This historical observation motivates testing S-CORE as a separately frozen
+post-processing stage. It does not demonstrate chemical-accuracy recovery from deep
+noise.
 
 ## Artifacts Generated
 - `analysis/ibm_results/fe2s2_4000_shots.npy`: Raw 4000-shot output from IBM QPU for 2Fe-2S.
