@@ -32,33 +32,78 @@ def _hash_json(obj: Any) -> str:
     return hashlib.sha256(json.dumps(obj, sort_keys=True, separators=(",", ":"), default=lambda x: x.item() if hasattr(x, "item") else str(x)).encode()).hexdigest()
 
 def _edges(kind: int, seed: int) -> tuple[list[list[int]], list[float]]:
+    """Return paired alpha/beta qubit edges for a connected 20-orbital graph."""
     rng = np.random.default_rng(seed)
+    def spin_edges(spatial: list[list[int]]) -> tuple[list[list[int]], list[float]]:
+        edges = []
+        for a, b in spatial:
+            edges.extend([[int(a), int(b)], [int(20 + a), int(20 + b)]])
+        return edges, [float(1.0 / (1 + abs(a - b))) for a, b in spatial for _ in (0, 1)]
     if kind == 3:
         order = list(range(N_QUBITS))
-        return [[order[i], order[i + 1]] for i in range(N_QUBITS - 1)], [1.0] * (N_QUBITS - 1)
+        return spin_edges([[i, i + 1] for i in range(19)])
     if kind == 4:
-        edges = [[i, i + 1] for i in range(0, N_QUBITS - 1, 2)]
-        edges += [[i, i + 2] for i in range(1, N_QUBITS - 2, 3)]
-        edges.append([0, N_QUBITS - 1])
-        return edges, [1.0] * len(edges)
+        spatial = [[i, i + 1] for start in (0, 5, 10, 15) for i in range(start, start + 4)]
+        spatial += [[4, 5], [9, 10], [14, 15]]
+        return spin_edges(spatial)
     if kind == 5:
-        edges = [[i, i + 1] for i in range(9)] + [[10 + i, 10 + i + 1] for i in range(9)]
-        edges += [[20 + i, 20 + i + 1] for i in range(9)] + [[30 + i, 30 + i + 1] for i in range(9)]
-        edges += [[9, 10], [19, 20], [29, 30]]
-        return edges, [1.0] * len(edges)
+        spatial = [[i, i + 1] for i in range(9)] + [[10 + i, 10 + i + 1] for i in range(9)]
+        spatial += [[9, 10]]
+        return spin_edges(spatial)
     if kind == 6:
-        edges = [[i, (i + 1) % 10] for i in range(10)] + [[10 + i, 10 + (i + 1) % 10] for i in range(10)]
-        edges += [[i, 10 + i] for i in range(10)] + [[20 + i, 30 + i] for i in range(10)]
-        return edges, [1.0] * len(edges)
+        spatial = [[i, (i + 1) % 10] for i in range(10)] + [[10 + i, 10 + (i + 1) % 10] for i in range(9)]
+        spatial += [[i, 10 + i] for i in range(10)]
+        return spin_edges(spatial)
     # Star-like chemistry graph, or seeded random spanning tree.
     if kind == 0:
-        edges = [[i, i + 1] for i in range(19)] + [[i, i + 20] for i in range(20)]
+        spatial = [[i, i + 1] for i in range(19)]
     elif kind == 1:
-        edges = [[i, i + 1] for i in range(19)] + [[i, 20 + (19 - i)] for i in range(20)]
+        spatial = [[i, i + 1] for i in range(19)] + [[i, 19 - i] for i in range(0, 20, 4)]
     else:
-        perm = list(rng.permutation(N_QUBITS))
-        edges = [[perm[i], perm[rng.integers(0, i)]] for i in range(1, N_QUBITS)]
-    return edges, [float(1.0 / (1 + abs(a - b))) for a, b in edges]
+        perm = list(rng.permutation(20))
+        spatial = [[perm[i], perm[int(rng.integers(0, i))]] for i in range(1, 20)]
+    return spin_edges(spatial)
+
+def build_qiskit_circuit(candidate: CircuitCandidate, measure: bool = True):
+    """Build the executable Qiskit circuit using number-preserving Givens gates."""
+    try:
+        from qiskit import QuantumCircuit
+        from qiskit.circuit.library import XXPlusYYGate
+    except ImportError as exc:
+        raise RuntimeError("Qiskit is required to build the executable circuit") from exc
+    qc = QuantumCircuit(N_QUBITS, N_QUBITS if measure else 0)
+    # Qubit convention is alpha[0:20] followed by beta[0:20].
+    for q in list(range(15)) + list(range(20, 35)):
+        qc.x(q)
+    for (q0, q1), theta in zip(candidate.graph_edges, candidate.parameters):
+        qc.append(XXPlusYYGate(2.0 * float(theta), 0.0), [q0, q1])
+    if measure:
+        qc.measure(range(N_QUBITS), range(N_QUBITS))
+    return qc
+
+def build_pytket_circuit(candidate: CircuitCandidate, measure: bool = True):
+    """Build the same circuit directly in pytket, avoiding optional Qiskit-Aer bridges."""
+    try:
+        from pytket import Circuit
+    except ImportError as exc:
+        raise RuntimeError("pytket is required to build the Helios circuit") from exc
+    circuit = Circuit(N_QUBITS, N_QUBITS if measure else 0)
+    for q in list(range(15)) + list(range(20, 35)):
+        circuit.X(q)
+    for (q0, q1), theta in zip(candidate.graph_edges, candidate.parameters):
+        # pytket angles are half-turns; PhasedISWAP is particle-number preserving.
+        circuit.PhasedISWAP(float(theta / np.pi), 0.0, q0, q1)
+    if measure:
+        for q in range(N_QUBITS):
+            circuit.Measure(q, q)
+    return circuit
+
+def verify_number_preserving_gate(gate_tolerance: float = 1e-12) -> bool:
+    """Check [XX+YY, n0+n1]=0 and therefore Nalpha/Nbeta conservation for pool edges."""
+    from qiskit.circuit.library import XXPlusYYGate
+    gate = np.asarray(XXPlusYYGate(0.37, 0.0).to_matrix(), dtype=complex)
+    number = np.diag([0, 1, 1, 2]).astype(complex)
+    return bool(np.linalg.norm(gate @ number - number @ gate) <= gate_tolerance)
 
 def build_circuit_pool(n_qubits: int = N_QUBITS, seed: int = 41) -> list[CircuitCandidate]:
     if n_qubits != 40:

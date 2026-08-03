@@ -21,20 +21,10 @@ def build_pyscf_fci_matrix(mol, mf):
     na = fci.cistring.num_strings(norb, nelec[0])
     nb = fci.cistring.num_strings(norb, nelec[1])
     
-    # We construct the FCI matrix explicitly
-    dim = na * nb
-    H = np.zeros((dim, dim))
-    for i in range(dim):
-        vec = np.zeros(dim)
-        vec[i] = 1.0
-        # PySCF's direct-spin contract_2e API expects an absorbed/scaled
-        # interaction tensor; using it directly with chemist ERIs silently
-        # produces a non-Hamiltonian matrix in current PySCF releases.
-        hc = cisolver.contract_2e(eri, vec, norb, nelec)
-        hc += cisolver.contract_1e(h1e, vec, norb, nelec)
-        H[:, i] = hc.reshape(-1)
-        
-    return H, h1e, eri, ecore, na, nb
+    # pspace uses PySCF's compiled Slater–Condon implementation and returns the
+    # exact projected matrix when np is at least the full FCI dimension.
+    addr, H = fci.direct_spin1.pspace(h1e, eri, norb, nelec, np=na * nb)
+    return H, h1e, eri, ecore, na, nb, addr
 
 @pytest.mark.integration
 def test_pyscf_oracle():
@@ -48,13 +38,13 @@ def test_pyscf_oracle():
     norb = mf.mo_coeff.shape[1]
     nelec = mol.nelec
     
-    _, h1e, eri, ecore, na, nb = build_pyscf_fci_matrix(mol, mf)
+    H_pyscf, h1e, eri, ecore, na, nb, addr = build_pyscf_fci_matrix(mol, mf)
     
-    # Generate all valid alpha and beta strings
+    # Generate all valid alpha and beta strings in PySCF's address convention.
     strs_a = fci.cistring.gen_strings4orblist(range(norb), nelec[0])
     strs_b = fci.cistring.gen_strings4orblist(range(norb), nelec[1])
     
-    # Randomly select a subset of determinants to form a joint space
+    # Randomly select a subset of determinants to form a joint space.
     random.seed(42)
     sample_indices = random.sample(range(na * nb), min(50, na * nb))
     
@@ -66,19 +56,24 @@ def test_pyscf_oracle():
         str_b = strs_b[idx_b]
         determinants.append(Determinant(alpha=int(str_a), beta=int(str_b)))
         
-    # Build custom Hamiltonian matrix
+    # Build the same projected matrix using the custom implementation.
     H_custom = build_hamiltonian_matrix(determinants, norb, h1e, eri, ecore)
-    
-    # Use PySCF's trusted variational FCI kernel for the complete-space oracle.
+
+    # Map each sampled determinant back to the full PySCF address.  PySCF's
+    # pspace matrix is ordered by flattened (alpha-address, beta-address).
+    addr_to_pos = {int(a): i for i, a in enumerate(addr)}
+    sample_addresses = []
+    for d in determinants:
+        ia = list(map(int, strs_a)).index(d.alpha)
+        ib = list(map(int, strs_b)).index(d.beta)
+        sample_addresses.append(ia * nb + ib)
+    H_ref = H_pyscf[np.ix_([addr_to_pos[a] for a in sample_addresses],
+                            [addr_to_pos[a] for a in sample_addresses])]
+    H_ref = H_ref + np.eye(len(determinants)) * ecore
+    assert np.max(np.abs(H_custom - H_ref)) < 1e-10
+
     e_ref = fci.direct_spin1.kernel(h1e, eri, norb, nelec, ecore=ecore)[0]
-    e_custom = np.linalg.eigvalsh(H_custom)[0]
-    # A random 50-determinant projection is an upper bound, while the complete
-    # FCI value is the lower-bound oracle.  Compare the custom diagonal rules
-    # directly for every sampled determinant and the complete matrix separately
-    # in the small-system regression below.
-    for i, d in enumerate(determinants):
-        assert np.isclose(H_custom[i, i], build_hamiltonian_matrix([d], norb, h1e, eri, ecore)[0, 0], atol=1e-12)
-    assert e_custom >= e_ref - 1e-10
+    assert np.isclose(np.linalg.eigvalsh(H_pyscf + np.eye(H_pyscf.shape[0]) * ecore)[0], e_ref, atol=1e-10)
     print("PySCF Oracle test passed!")
     
 if __name__ == "__main__":

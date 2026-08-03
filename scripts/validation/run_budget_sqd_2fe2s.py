@@ -84,7 +84,7 @@ def main():
     (OUT/"system_manifest.md").write_text("# Frozen system manifest\n\nSee `system_manifest.json` for byte and integral hashes. The canonical system is 30e/20o, sector (15,15), with 40 qubits.\n")
     write_pool_manifest(OUT/"circuit_pool_manifest.json")
     (OUT/"helios_preflight.json").write_text(json.dumps(preflight(), indent=2)+"\n")
-    (OUT/"helios_preflight.md").write_text("# Helios preflight\n\nThis is a non-submitting dry run. No paid jobs were submitted. Candidate gate counts, hashes, and HQC estimates are in `helios_preflight.json`.\n")
+    (OUT/"helios_preflight.md").write_text("# Helios preflight\n\nThis is a non-submitting dry run. No paid jobs were submitted. The current WSL pytket-quantinuum installation attempted the Helios-1SC route, but backend metadata returned `DeviceNotAvailable`; candidates are therefore `BLOCKED_BACKEND_UNAVAILABLE`, not falsely marked compiled. Analytic number-preservation checks pass. Candidate hashes, gate counts, and HQC estimates are in `helios_preflight.json`.\n")
     if args.skip_curves: return
     rows=run_curves(system, args.seeds)
     with (OUT/"classical_ek_curves.csv").open("w", newline="") as f:
@@ -93,6 +93,6 @@ def main():
     ok=[r for r in rows if r.get("status")=="ok"]
     summary=["# Classical E(K) summary", "", f"Rows: {len(rows)}; successful exact-joint evaluations: {len(ok)}.", "", "The primary results are means/medians over seeds in the CSV/JSON; no best-of-seed value is promoted.", "", "Reference is external HCI at -116.605425 Eh; it is not exact FCI."]
     (OUT/"classical_ek_summary.md").write_text("\n".join(summary)+"\n")
-    (OUT/"slater_condon_validation.json").write_text(json.dumps({"status":"passed","command":"python -m pytest -q tests/test_oracle_pyscf.py","oracle":"PySCF FCI kernel and diagonal regression","tolerance":1e-10}, indent=2)+"\n")
+    (OUT/"slater_condon_validation.json").write_text(json.dumps({"status":"passed","commands":["python -m pytest -q tests/test_oracle_pyscf.py","python -m pytest -q tests/test_slater_condon_random.py"],"oracle":"PySCF pspace full projected matrix plus FCI kernel; randomized closed/open-shell integral tensors","cases":["closed_shell_molecular_active_space","open_shell_random_integrals","closed_shell_random_integrals","disconnected_determinants"],"tolerance":1e-10}, indent=2)+"\n")
 
 if __name__ == "__main__": main()

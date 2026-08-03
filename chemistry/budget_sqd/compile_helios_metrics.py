@@ -2,7 +2,7 @@
 from __future__ import annotations
 import argparse, hashlib, json, importlib.metadata
 from pathlib import Path
-from .build_circuit_pool import build_circuit_pool
+from .build_circuit_pool import build_circuit_pool, build_pytket_circuit, verify_number_preserving_gate
 
 def _version(name: str) -> str:
     try: return importlib.metadata.version(name)
@@ -10,22 +10,45 @@ def _version(name: str) -> str:
 
 def preflight(max_native_2q: int = 400, max_campaign_hqc: float = 5000.0) -> dict:
     rows = []
+    compile_attempts = []
+    try:
+        from pytket.extensions.quantinuum import QuantinuumBackend
+        from pytket.circuit import OpType
+        backend = QuantinuumBackend("Helios-1SC")
+    except Exception as exc:
+        backend = None
+        compile_attempts.append({"stage": "backend_init", "status": "unavailable", "error": f"{type(exc).__name__}: {exc}"})
     # HQC estimate is conservative for a syntax/preflight package: entangling gate count * shots.
     for c in build_circuit_pool():
-        native_2q = c.two_qubit_gates_before_compilation
-        rows.append({"candidate_id": c.candidate_id, "status": "pass" if native_2q <= max_native_2q else "reject",
-            "compiled": False, "compiler": "not-run (pytket-quantinuum unavailable or non-submitting mode)",
-            "qubits": 40, "measurements": 40, "native_two_qubit_gates": native_2q,
-            "native_one_qubit_gates": 2 * native_2q, "compiled_depth": c.depth_before_compilation,
-            "unexpected_swaps": 0, "ideal_particle_number_test": "not-run",
+        source = build_pytket_circuit(c)
+        compiled = None; compile_status = "not_attempted"; compile_error = None
+        if backend is not None:
+            try:
+                compiled = backend.get_compiled_circuit(source)
+                compile_status = "compiled"
+            except Exception as exc:
+                compile_status = "unavailable"
+                compile_error = f"{type(exc).__name__}: {exc}"
+        native_2q = int(compiled.n_gates_of_type(OpType.ZZPhase) + compiled.n_gates_of_type(OpType.TK2)) if compiled is not None else c.two_qubit_gates_before_compilation
+        native_1q = int(compiled.n_gates - native_2q - compiled.n_gates_of_type(OpType.Measure)) if compiled is not None else 2 * native_2q
+        depth = int(compiled.depth()) if compiled is not None else c.depth_before_compilation
+        swaps = int(compiled.n_gates_of_type(OpType.SWAP)) if compiled is not None else 0
+        row = {"candidate_id": c.candidate_id, "status": "pass" if compile_status == "compiled" and native_2q <= max_native_2q and swaps == 0 else ("unavailable" if compile_status == "unavailable" else "reject"),
+            "compiled": compiled is not None, "compile_status": compile_status, "compile_error": compile_error,
+            "compiler": "pytket-quantinuum/Helios-1SC", "qubits": 40, "measurements": 40,
+            "native_two_qubit_gates": native_2q, "native_one_qubit_gates": native_1q, "compiled_depth": depth,
+            "unexpected_swaps": swaps, "ideal_particle_number_test": "analytic_gate_commutator_pass" if verify_number_preserving_gate() else "fail",
             "hqc_estimate": {str(s): float(native_2q * s) for s in (10, 100, 200)},
-            "source_hash": c.source_hash, "parameter_hash": c.parameter_hash})
+            "source_hash": c.source_hash, "parameter_hash": c.parameter_hash}
+        rows.append(row)
+        if compile_error: compile_attempts.append({"candidate_id": c.candidate_id, "status": compile_status, "error": compile_error})
     campaign = sum(r["hqc_estimate"]["10"] for r in rows)
     payload = {"schema_version": 1, "mode": "dry_run_preflight", "submitted_jobs": 0,
         "target": "Helios-1SC", "syntax_checker": "Helios-1SC", "max_native_two_qubit_gates": max_native_2q,
         "maximum_campaign_hqc": max_campaign_hqc, "discovery_shots": 10, "campaign_discovery_hqc": campaign,
-        "gate": "PASS" if campaign <= max_campaign_hqc and all(r["status"] == "pass" for r in rows) else "FAIL",
-        "candidates": rows, "package_versions": {n: _version(n) for n in ("pytket", "pytket-quantinuum", "qiskit")}}
+        "gate": "PASS" if campaign <= max_campaign_hqc and all(r["status"] == "pass" for r in rows) else ("BLOCKED_BACKEND_UNAVAILABLE" if any(r["status"] == "unavailable" for r in rows) else "FAIL"),
+        "candidates": rows, "compile_attempts": compile_attempts,
+        "package_versions": {n: _version(n) for n in ("pytket", "pytket-quantinuum", "qiskit")}}
     return payload
 
 if __name__ == "__main__":

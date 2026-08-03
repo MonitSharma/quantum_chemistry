@@ -15,6 +15,8 @@ def n2_system():
     npz_path = "/home/monitsharma/n2-weekend/gaopt_m1000_s24_20260724T093411Z/R3p0000/gaopt_seed1234/retained_mps_analysis/n2_16q.npz"
     EXPECTED_HASH = "c69163f118534117291b20edb8330348bd44a6b6a95b71ce43e90b03e678adfc"
     
+    if not Path(npz_path).is_file():
+        pytest.skip("external N2 canonical NPZ is not present in this checkout")
     system = CanonicalSystem.load(npz_path)
     system.verify_hashes(EXPECTED_HASH)
     system.verify_particle_numbers((4, 4))

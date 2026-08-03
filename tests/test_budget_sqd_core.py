@@ -5,10 +5,21 @@ from chemistry.budget_sqd.fixed_subspace_solver import solve_exact_joint_subspac
 from chemistry.budget_sqd.build_circuit_pool import build_circuit_pool
 from chemistry.budget_sqd.compile_helios_metrics import preflight
 from chemistry.budget_sqd.augmentation_benchmark import augment
+from chemistry.budget_sqd.local_sampling import sample_candidate
+from chemistry.budget_sqd.sample_schema import analyze_samples, validate_sample_stream
+from chemistry.budget_sqd.hardware_safety import check_submission_safety
 
 def test_conventions_and_hash_are_stable():
     d=Determinant.from_occ_list([0,3],[1,2]); assert Determinant.from_bool_array(d.to_bool_array(5))==d; assert Determinant.from_sqd_convention(d.to_sqd_convention(5))==d
     assert hash_determinant_set([d])==hash_determinant_set([d]); assert d.excitation_rank(d)==0
+
+def test_randomized_convention_roundtrips():
+    rng=np.random.default_rng(123)
+    for _ in range(100):
+        a=int(rng.integers(0,1<<8)); b=int(rng.integers(0,1<<8)); d=Determinant(a,b)
+        assert Determinant.from_bool_array(d.to_bool_array(8))==d
+        assert Determinant.from_sqd_convention(d.to_sqd_convention(8))==d
+        ao,bo=d.to_occ_list(8); assert Determinant.from_occ_list(ao,bo)==d
 
 def test_exact_joint_rejects_duplicates_and_monotonicity():
     h=np.diag([-1.,-.5,.5,1.]); eri=np.zeros((4,4,4,4)); d0=get_hf_determinant(2,2); d1=Determinant.from_occ_list([0,2],[0,1])
@@ -17,8 +28,25 @@ def test_exact_joint_rejects_duplicates_and_monotonicity():
 
 def test_pool_and_preflight():
     pool=build_circuit_pool(); assert len(pool)==8 and all(len(c.graph_edges)==c.two_qubit_gates_before_compilation for c in pool)
-    p=preflight(); assert p["submitted_jobs"]==0 and p["gate"]=="PASS"
+    assert all(a < 20 and b < 20 or a >= 20 and b >= 20 for c in pool for a,b in c.graph_edges)
+    assert [c.source_hash for c in pool] == [c.source_hash for c in build_circuit_pool()]
+    p=preflight(); assert p["submitted_jobs"]==0 and p["gate"] in {"PASS", "BLOCKED_BACKEND_UNAVAILABLE"}
+
+def test_local_sampling_is_sector_preserving_and_reproducible():
+    c=build_circuit_pool()[0]; s=sample_candidate(c, 20, seed=7); a=analyze_samples(s)
+    assert a["particle_valid_rate"] == 1.0 and a["sample_count"] == 20
+    assert sample_candidate(c, 20, seed=7)["raw_data_hash"] == s["raw_data_hash"]
+    assert validate_sample_stream(s)
+    s["samples"][0][0] ^= 1
+    with pytest.raises(ValueError, match="hash"):
+        validate_sample_stream(s)
 
 def test_augmentation_exact_cardinality():
     a=[get_hf_determinant(2,2)]; c=[Determinant.from_occ_list([0,2],[0,1]),Determinant.from_occ_list([0,1],[0,2])]
     assert len(augment(a,c,2))==2
+
+def test_hardware_safety_requires_explicit_approval(tmp_path):
+    with pytest.raises(RuntimeError, match="approval"):
+        check_submission_safety(submit=True,target="Helios-1",protocol_hash="p",system_hash="s",circuit_hash="c",predicted_hqc=1,campaign_hqc=1,max_job_hqc=1000,pending_manifest=tmp_path/"pending.json",approval_file=tmp_path/"missing")
+    dry=check_submission_safety(submit=False,target=None,protocol_hash="",system_hash="",circuit_hash="",predicted_hqc=1,campaign_hqc=1,max_job_hqc=1000,pending_manifest=tmp_path/"pending.json",approval_file=tmp_path/"missing")
+    assert dry["submit"] is False

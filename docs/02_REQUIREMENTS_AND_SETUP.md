@@ -15,25 +15,35 @@ This project uses a hybrid execution model. Classical Hamiltonian generation and
 *   **Python:** 3.11+
 *   **CUDA Toolkit:** v12.x (if using local GPU simulation).
 
-## 2. Environment Setup
+## 2. Environment Setup (WSL2 path used for BUDGET-SQD)
 
 To isolate the dependencies (which is critical because Qiskit 2.x broke backward compatibility with several quantum libraries), we use a virtual environment.
 
 ```bash
-# 1. Create a virtual environment
-python3 -m venv .venv-qtm
+# From the WSL shell, change to the Windows checkout mounted under /mnt/c.
+cd /mnt/c/Users/monitsharma/Downloads/quantinuum-challenge
+
+# 1. Create a virtual environment (or reuse the checked-out .venv-qtm)
+python3.11 -m venv .venv-qtm
 
 # 2. Activate the environment
 source .venv-qtm/bin/activate
 
 # 3. Install core dependencies
 pip install -r requirements-qtm.txt
+
+# 4. Verify CUDA passthrough and the scientific stack
+python scripts/validation/check_wsl_cuda.py
+python -m pytest -q
 ```
 
 ### Critical Dependency Notes
-The file `requirements-qtm.txt` contains highly specific pins for a reason:
-*   `qiskit==1.1.1` or specific pinned versions of `pytket-qiskit`.
-*   **DO NOT** blindly upgrade to `qiskit 2.x`. It entirely removes `convert_to_target` and breaks the `ffsim` integration and legacy GPU plugins.
+The file `requirements-qtm.txt` contains a tested stack for this checkout. The
+current WSL environment has NumPy/SciPy/PySCF/qiskit-addon-sqd/CUDA-Q/CuPy and
+pytket-quantinuum. Qiskit-Aer 0.17.2 is not compatible with the installed Qiskit
+2.5 provider API; BUDGET-SQD therefore uses direct pytket circuits and its own
+fixed-sector local sampler instead of silently claiming Aer results. Run the
+integration tests separately with `python -m pytest -m integration`.
 
 ## 3. CUDA-Q Installation (For Local GPU Simulation)
 

@@ -13,8 +13,8 @@ from chemistry.budget_sqd.matched_proposal_baselines import (
 
 @pytest.fixture(scope="module")
 def fe2s2_system():
-    npz_path = os.path.join("analysis_fe2s2", "fe2s2_40q_rhf_basis.npz")
-    EXPECTED_HASH = "39c838309423ca7ce0eb0793023aedcb3ad4eaddf692b043c86a2f4e65228973"
+    npz_path = os.path.join("results", "fe2s2_classical", "fe2s2_40q_rhf_basis.npz")
+    EXPECTED_HASH = "60910788e7f606a21c7bf704b6ca43710b5e7602a39ad507b331d5999ddd26ba"
     
     system = CanonicalSystem.load(npz_path)
     system.verify_hashes(EXPECTED_HASH)
