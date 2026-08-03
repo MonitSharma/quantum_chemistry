@@ -25,7 +25,7 @@ def test_randomized_convention_roundtrips():
 def test_exact_joint_rejects_duplicates_and_monotonicity():
     h=np.diag([-1.,-.5,.5,1.]); eri=np.zeros((4,4,4,4)); d0=get_hf_determinant(2,2); d1=Determinant.from_occ_list([0,2],[0,1])
     with pytest.raises(ValueError): solve_exact_joint_subspace([d0,d0],h,eri,0.,(2,2))
-    e0=solve_exact_joint_subspace([d0],h,eri,0.,(2,2)).variational_energy; e1=solve_exact_joint_subspace([d0,d1],h,eri,0.,(2,2)).variational_energy; assert e1<=e0+1e-10
+    one=solve_exact_joint_subspace([d0],h,eri,0.,(2,2)); two=solve_exact_joint_subspace([d0,d1],h,eri,0.,(2,2)); e0=one.variational_energy; e1=two.variational_energy; assert e1<=e0+1e-10; assert one.effective_eigensolver_tolerance == one.residual_acceptance_tolerance
 
 def test_pool_and_preflight():
     pool=build_circuit_pool(); assert len(pool)==8 and all(len(c.graph_edges)==c.two_qubit_gates_before_compilation for c in pool)

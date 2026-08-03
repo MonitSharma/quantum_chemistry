@@ -69,7 +69,7 @@ def run_curves(system: CanonicalSystem, seeds: int) -> list[dict]:
           "energy_Eh":result.variational_energy,"reference_gap_mHa":(result.variational_energy + 116.605425)*1000,
           "determinant_hash":hash_determinant_set(dets),"proposal_determinant_hash":proposal.determinant_hash,"proposal_converged":proposal.converged,"software_versions":json.dumps(proposal.software_versions, sort_keys=True),"generator_wall_s":proposal.wall_time_seconds,
           "solver_wall_s":solve_t,"total_wall_s":proposal.wall_time_seconds+solve_t,"peak_memory_bytes":result.peak_rss_bytes,
-          "residual_norm":result.residual_norm,"warnings":";".join(proposal.warnings)}
+          "residual_norm":result.residual_norm,"requested_eigensolver_tolerance":result.residual_acceptance_tolerance,"effective_eigensolver_tolerance":result.effective_eigensolver_tolerance,"warnings":";".join(proposal.warnings)}
     for method, maker, _ in specs:
         t=time.perf_counter(); prop=maker(max(KS)); print(method, "generated", prop.returned_k, "in", time.perf_counter()-t, flush=True)
         for k in KS: rows.append(evaluate(method, prop, k, None))

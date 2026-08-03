@@ -128,6 +128,7 @@ class ExactJointSCIResult:
     peak_rss_bytes: int
     
     residual_acceptance_tolerance: float
+    effective_eigensolver_tolerance: float | None
     residual_norm: float | None
     converged: bool | None
 
@@ -171,6 +172,7 @@ def solve_exact_joint_subspace(
     K = len(determinants)
     converged = True
     residual_norm = None
+    effective_solver_tolerance = tolerance
     
     if K == 1:
         e_val = H_matrix[0, 0]
@@ -184,7 +186,16 @@ def solve_exact_joint_subspace(
                 coeffs = evecs[:, 0]
             else:
                 H_sparse = sp.csr_matrix(H_matrix)
-                evals, evecs = eigsh(H_sparse, k=1, which="SA", tol=tolerance)
+                # Tighten the actual Krylov solve for the certification path.
+                # eigsh's default ncv/maxiter can leave residuals materially
+                # above the requested acceptance threshold at K=1000/2000.
+                effective_solver_tolerance = min(float(tolerance), 1e-10)
+                ncv = min(K - 1, max(40, min(200, K // 2)))
+                maxiter = max(1000, 20 * K)
+                evals, evecs = eigsh(
+                    H_sparse, k=1, which="SA", tol=effective_solver_tolerance,
+                    ncv=ncv, maxiter=maxiter,
+                )
                 e_val = evals[0]
                 coeffs = evecs[:, 0]
                 
@@ -210,6 +221,7 @@ def solve_exact_joint_subspace(
         cpu_time_seconds=cpu_end - cpu_start,
         peak_rss_bytes=max(rss_start, rss_end),
         residual_acceptance_tolerance=tolerance,
+        effective_eigensolver_tolerance=effective_solver_tolerance,
         residual_norm=residual_norm,
         converged=converged
     )

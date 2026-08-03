@@ -8,53 +8,53 @@ Successful rows report means, medians, full energy distributions, and normal-app
 - `asci`, K=250: converged=1/1, mean=-116.316503145170 Eh, median=-116.316503145170 Eh, 95% CI half-width=n/a Eh
 - `asci`, K=500: converged=1/1, mean=-116.323089869944 Eh, median=-116.323089869944 Eh, 95% CI half-width=n/a Eh
 - `asci`, K=1000: converged=1/1, mean=-116.328942352818 Eh, median=-116.328942352818 Eh, 95% CI half-width=n/a Eh
-- `asci`, K=2000: converged=0/1, no certified energy
+- `asci`, K=2000: converged=1/1, mean=-116.332849184839 Eh, median=-116.332849184839 Eh, 95% CI half-width=n/a Eh
 - `denominator_proxy`, K=25: converged=1/1, mean=-116.227657198340 Eh, median=-116.227657198340 Eh, 95% CI half-width=n/a Eh
 - `denominator_proxy`, K=50: converged=1/1, mean=-116.227878014159 Eh, median=-116.227878014159 Eh, 95% CI half-width=n/a Eh
 - `denominator_proxy`, K=100: converged=1/1, mean=-116.235953571411 Eh, median=-116.235953571411 Eh, 95% CI half-width=n/a Eh
 - `denominator_proxy`, K=250: converged=1/1, mean=-116.246022841070 Eh, median=-116.246022841070 Eh, 95% CI half-width=n/a Eh
 - `denominator_proxy`, K=500: converged=1/1, mean=-116.249704655858 Eh, median=-116.249704655858 Eh, 95% CI half-width=n/a Eh
 - `denominator_proxy`, K=1000: converged=1/1, mean=-116.260313026382 Eh, median=-116.260313026382 Eh, 95% CI half-width=n/a Eh
-- `denominator_proxy`, K=2000: converged=0/1, no certified energy
+- `denominator_proxy`, K=2000: converged=1/1, mean=-116.294168854149 Eh, median=-116.294168854149 Eh, 95% CI half-width=n/a Eh
 - `diagonal_connected`, K=25: converged=1/1, mean=-116.227657198340 Eh, median=-116.227657198340 Eh, 95% CI half-width=n/a Eh
 - `diagonal_connected`, K=50: converged=1/1, mean=-116.227878014159 Eh, median=-116.227878014159 Eh, 95% CI half-width=n/a Eh
 - `diagonal_connected`, K=100: converged=1/1, mean=-116.235953571411 Eh, median=-116.235953571411 Eh, 95% CI half-width=n/a Eh
 - `diagonal_connected`, K=250: converged=1/1, mean=-116.246022841070 Eh, median=-116.246022841070 Eh, 95% CI half-width=n/a Eh
 - `diagonal_connected`, K=500: converged=1/1, mean=-116.249704655858 Eh, median=-116.249704655858 Eh, 95% CI half-width=n/a Eh
 - `diagonal_connected`, K=1000: converged=1/1, mean=-116.260313026382 Eh, median=-116.260313026382 Eh, 95% CI half-width=n/a Eh
-- `diagonal_connected`, K=2000: converged=0/1, no certified energy
+- `diagonal_connected`, K=2000: converged=1/1, mean=-116.294168854149 Eh, median=-116.294168854149 Eh, 95% CI half-width=n/a Eh
 - `hf_coupling`, K=25: converged=1/1, mean=-116.259281575895 Eh, median=-116.259281575895 Eh, 95% CI half-width=n/a Eh
 - `hf_coupling`, K=50: converged=1/1, mean=-116.276330215298 Eh, median=-116.276330215298 Eh, 95% CI half-width=n/a Eh
 - `hf_coupling`, K=100: converged=1/1, mean=-116.298369723575 Eh, median=-116.298369723575 Eh, 95% CI half-width=n/a Eh
 - `hf_coupling`, K=250: converged=1/1, mean=-116.316796758119 Eh, median=-116.316796758119 Eh, 95% CI half-width=n/a Eh
 - `hf_coupling`, K=500: converged=1/1, mean=-116.323874149182 Eh, median=-116.323874149182 Eh, 95% CI half-width=n/a Eh
-- `hf_coupling`, K=1000: converged=0/1, no certified energy
-- `hf_coupling`, K=2000: converged=0/1, no certified energy
+- `hf_coupling`, K=1000: converged=1/1, mean=-116.329185312343 Eh, median=-116.329185312343 Eh, 95% CI half-width=n/a Eh
+- `hf_coupling`, K=2000: converged=1/1, mean=-116.333043378751 Eh, median=-116.333043378751 Eh, 95% CI half-width=n/a Eh
 - `hf_singles_doubles_diagonal`, K=25: converged=1/1, mean=-116.227657198340 Eh, median=-116.227657198340 Eh, 95% CI half-width=n/a Eh
 - `hf_singles_doubles_diagonal`, K=50: converged=1/1, mean=-116.227878014159 Eh, median=-116.227878014159 Eh, 95% CI half-width=n/a Eh
 - `hf_singles_doubles_diagonal`, K=100: converged=1/1, mean=-116.235953571410 Eh, median=-116.235953571410 Eh, 95% CI half-width=n/a Eh
 - `hf_singles_doubles_diagonal`, K=250: converged=1/1, mean=-116.246022841070 Eh, median=-116.246022841070 Eh, 95% CI half-width=n/a Eh
 - `hf_singles_doubles_diagonal`, K=500: converged=1/1, mean=-116.249704655858 Eh, median=-116.249704655858 Eh, 95% CI half-width=n/a Eh
-- `hf_singles_doubles_diagonal`, K=1000: converged=0/1, no certified energy
-- `hf_singles_doubles_diagonal`, K=2000: converged=0/1, no certified energy
+- `hf_singles_doubles_diagonal`, K=1000: converged=1/1, mean=-116.260313026382 Eh, median=-116.260313026382 Eh, 95% CI half-width=n/a Eh
+- `hf_singles_doubles_diagonal`, K=2000: converged=1/1, mean=-116.294168854149 Eh, median=-116.294168854149 Eh, 95% CI half-width=n/a Eh
 - `hf_singles_doubles_random`, K=25: converged=20/20, mean=-116.206639497897 Eh, median=-116.206080706256 Eh, 95% CI half-width=0.0004997334578849606 Eh
 - `hf_singles_doubles_random`, K=50: converged=20/20, mean=-116.207250655861 Eh, median=-116.207269022457 Eh, 95% CI half-width=0.0005273756298123272 Eh
 - `hf_singles_doubles_random`, K=100: converged=20/20, mean=-116.208398699489 Eh, median=-116.207855507012 Eh, 95% CI half-width=0.0008456583086818704 Eh
 - `hf_singles_doubles_random`, K=250: converged=20/20, mean=-116.212796388400 Eh, median=-116.212484581668 Eh, 95% CI half-width=0.0014986319381890816 Eh
 - `hf_singles_doubles_random`, K=500: converged=20/20, mean=-116.218753068484 Eh, median=-116.218385357898 Eh, 95% CI half-width=0.001421792928082456 Eh
-- `hf_singles_doubles_random`, K=1000: converged=11/20, mean=-116.231037294096 Eh, median=-116.229122848006 Eh, 95% CI half-width=0.0038628235943425192 Eh
-- `hf_singles_doubles_random`, K=2000: converged=8/20, mean=-116.251776948871 Eh, median=-116.249106141472 Eh, 95% CI half-width=0.005872844359402417 Eh
+- `hf_singles_doubles_random`, K=1000: converged=20/20, mean=-116.230863220416 Eh, median=-116.229386253377 Eh, 95% CI half-width=0.0026022297020081796 Eh
+- `hf_singles_doubles_random`, K=2000: converged=20/20, mean=-116.252211138919 Eh, median=-116.252710420027 Eh, 95% CI half-width=0.0027212212979042393 Eh
 - `mp2_proxy`, K=25: converged=1/1, mean=-116.249465138811 Eh, median=-116.249465138811 Eh, 95% CI half-width=n/a Eh
 - `mp2_proxy`, K=50: converged=1/1, mean=-116.278412519754 Eh, median=-116.278412519754 Eh, 95% CI half-width=n/a Eh
 - `mp2_proxy`, K=100: converged=1/1, mean=-116.299523342645 Eh, median=-116.299523342645 Eh, 95% CI half-width=n/a Eh
 - `mp2_proxy`, K=250: converged=1/1, mean=-116.315012668949 Eh, median=-116.315012668949 Eh, 95% CI half-width=n/a Eh
 - `mp2_proxy`, K=500: converged=1/1, mean=-116.323089869944 Eh, median=-116.323089869944 Eh, 95% CI half-width=n/a Eh
 - `mp2_proxy`, K=1000: converged=1/1, mean=-116.328942352818 Eh, median=-116.328942352818 Eh, 95% CI half-width=n/a Eh
-- `mp2_proxy`, K=2000: converged=0/1, no certified energy
+- `mp2_proxy`, K=2000: converged=1/1, mean=-116.332849184839 Eh, median=-116.332849184839 Eh, 95% CI half-width=n/a Eh
 - `uniform`, K=25: converged=20/20, mean=-116.205816118471 Eh, median=-116.205816118471 Eh, 95% CI half-width=0.0 Eh
 - `uniform`, K=50: converged=20/20, mean=-116.205816118471 Eh, median=-116.205816118471 Eh, 95% CI half-width=0.0 Eh
 - `uniform`, K=100: converged=20/20, mean=-116.205816118471 Eh, median=-116.205816118471 Eh, 95% CI half-width=0.0 Eh
 - `uniform`, K=250: converged=20/20, mean=-116.205816690445 Eh, median=-116.205816118471 Eh, 95% CI half-width=1.1210701365200747e-06 Eh
 - `uniform`, K=500: converged=20/20, mean=-116.205816690445 Eh, median=-116.205816118471 Eh, 95% CI half-width=1.1210701365200747e-06 Eh
-- `uniform`, K=1000: converged=17/20, mean=-116.205816791382 Eh, median=-116.205816118471 Eh, 95% CI half-width=1.3189060479824797e-06 Eh
-- `uniform`, K=2000: converged=18/20, mean=-116.205816784397 Eh, median=-116.205816118471 Eh, 95% CI half-width=1.2435518949549613e-06 Eh
+- `uniform`, K=1000: converged=20/20, mean=-116.205816690445 Eh, median=-116.205816118471 Eh, 95% CI half-width=1.1210701445095673e-06 Eh
+- `uniform`, K=2000: converged=20/20, mean=-116.205816717805 Eh, median=-116.205816118471 Eh, 95% CI half-width=1.1195292488384875e-06 Eh

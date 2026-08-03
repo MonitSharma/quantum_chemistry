@@ -43,8 +43,16 @@
     "method": "asci",
     "K": 1000,
     "n": 1,
-    "mean_energy_Eh": -116.32894235281773,
-    "median_energy_Eh": -116.32894235281773,
+    "mean_energy_Eh": -116.32894235281785,
+    "median_energy_Eh": -116.32894235281785,
+    "stdev_energy_Eh": 0.0
+  },
+  {
+    "method": "asci",
+    "K": 2000,
+    "n": 1,
+    "mean_energy_Eh": -116.33284918483906,
+    "median_energy_Eh": -116.33284918483906,
     "stdev_energy_Eh": 0.0
   },
   {
@@ -91,8 +99,16 @@
     "method": "denominator_proxy",
     "K": 1000,
     "n": 1,
-    "mean_energy_Eh": -116.26031302638201,
-    "median_energy_Eh": -116.26031302638201,
+    "mean_energy_Eh": -116.26031302638182,
+    "median_energy_Eh": -116.26031302638182,
+    "stdev_energy_Eh": 0.0
+  },
+  {
+    "method": "denominator_proxy",
+    "K": 2000,
+    "n": 1,
+    "mean_energy_Eh": -116.29416885414899,
+    "median_energy_Eh": -116.29416885414899,
     "stdev_energy_Eh": 0.0
   },
   {
@@ -139,8 +155,16 @@
     "method": "diagonal_connected",
     "K": 1000,
     "n": 1,
-    "mean_energy_Eh": -116.26031302638184,
-    "median_energy_Eh": -116.26031302638184,
+    "mean_energy_Eh": -116.26031302638181,
+    "median_energy_Eh": -116.26031302638181,
+    "stdev_energy_Eh": 0.0
+  },
+  {
+    "method": "diagonal_connected",
+    "K": 2000,
+    "n": 1,
+    "mean_energy_Eh": -116.29416885414891,
+    "median_energy_Eh": -116.29416885414891,
     "stdev_energy_Eh": 0.0
   },
   {
@@ -184,6 +208,22 @@
     "stdev_energy_Eh": 0.0
   },
   {
+    "method": "hf_coupling",
+    "K": 1000,
+    "n": 1,
+    "mean_energy_Eh": -116.3291853123429,
+    "median_energy_Eh": -116.3291853123429,
+    "stdev_energy_Eh": 0.0
+  },
+  {
+    "method": "hf_coupling",
+    "K": 2000,
+    "n": 1,
+    "mean_energy_Eh": -116.33304337875055,
+    "median_energy_Eh": -116.33304337875055,
+    "stdev_energy_Eh": 0.0
+  },
+  {
     "method": "hf_singles_doubles_diagonal",
     "K": 25,
     "n": 1,
@@ -221,6 +261,22 @@
     "n": 1,
     "mean_energy_Eh": -116.24970465585794,
     "median_energy_Eh": -116.24970465585794,
+    "stdev_energy_Eh": 0.0
+  },
+  {
+    "method": "hf_singles_doubles_diagonal",
+    "K": 1000,
+    "n": 1,
+    "mean_energy_Eh": -116.26031302638191,
+    "median_energy_Eh": -116.26031302638191,
+    "stdev_energy_Eh": 0.0
+  },
+  {
+    "method": "hf_singles_doubles_diagonal",
+    "K": 2000,
+    "n": 1,
+    "mean_energy_Eh": -116.29416885414908,
+    "median_energy_Eh": -116.29416885414908,
     "stdev_energy_Eh": 0.0
   },
   {
@@ -266,18 +322,18 @@
   {
     "method": "hf_singles_doubles_random",
     "K": 1000,
-    "n": 11,
-    "mean_energy_Eh": -116.23103729409598,
-    "median_energy_Eh": -116.22912284800563,
-    "stdev_energy_Eh": 0.0065364982111051784
+    "n": 20,
+    "mean_energy_Eh": -116.23086322041608,
+    "median_energy_Eh": -116.22938625337689,
+    "stdev_energy_Eh": 0.005937512761999297
   },
   {
     "method": "hf_singles_doubles_random",
     "K": 2000,
-    "n": 8,
-    "mean_energy_Eh": -116.25177694887117,
-    "median_energy_Eh": -116.24910614147214,
-    "stdev_energy_Eh": 0.008474955247727785
+    "n": 20,
+    "mean_energy_Eh": -116.25221113891853,
+    "median_energy_Eh": -116.25271042002676,
+    "stdev_energy_Eh": 0.006209016126463352
   },
   {
     "method": "mp2_proxy",
@@ -323,8 +379,16 @@
     "method": "mp2_proxy",
     "K": 1000,
     "n": 1,
-    "mean_energy_Eh": -116.32894235281779,
-    "median_energy_Eh": -116.32894235281779,
+    "mean_energy_Eh": -116.32894235281788,
+    "median_energy_Eh": -116.32894235281788,
+    "stdev_energy_Eh": 0.0
+  },
+  {
+    "method": "mp2_proxy",
+    "K": 2000,
+    "n": 1,
+    "mean_energy_Eh": -116.3328491848393,
+    "median_energy_Eh": -116.3328491848393,
     "stdev_energy_Eh": 0.0
   },
   {
@@ -370,17 +434,17 @@
   {
     "method": "uniform",
     "K": 1000,
-    "n": 17,
-    "mean_energy_Eh": -116.20581679138176,
-    "median_energy_Eh": -116.20581611847054,
-    "stdev_energy_Eh": 2.774484156172305e-06
+    "n": 20,
+    "mean_energy_Eh": -116.20581669044509,
+    "median_energy_Eh": -116.20581611847052,
+    "stdev_energy_Eh": 2.5579480108866377e-06
   },
   {
     "method": "uniform",
     "K": 2000,
-    "n": 18,
-    "mean_energy_Eh": -116.20581678439736,
-    "median_energy_Eh": -116.20581611847052,
-    "stdev_energy_Eh": 2.6918080949388807e-06
+    "n": 20,
+    "mean_energy_Eh": -116.20581671780467,
+    "median_energy_Eh": -116.20581611847055,
+    "stdev_energy_Eh": 2.554432146124628e-06
   }
 ]
