@@ -42,8 +42,12 @@ We executed the exact same 40-Qubit `Spanning-Ansatz` chemistry circuit across t
     *   **Why:** Because ions physically move to entangle, the exact same circuit required **0 SWAP gates** (Native depth: `453`). This provided a much cleaner signal, allowing 8% of the shots to pass the parity check, which S-CORE used to pull the energy down to `-116.241 Ha`. (Note: this energy is still significantly above the targeted baseline of `-116.605 Ha`).
 
 ### 3. Matched Classical Proposals vs Budget-SQD
-We have built and validated a fully robust end-to-end framework to assess classical generative bounds (Uniform, HF Singles/Doubles, ASCI, CCSD) against equal-sized dimension spaces ($K$) outputted from the Budget-SQD runs. 
-In a strict subset analysis, our new `[Exact Joint]` evaluations proven on both [2Fe-2S] and N₂ strictly bind the evaluated configuration dimensionality, guaranteeing scientific fairness between pure classical generation and quantum post-selection algorithms.
+We have implemented and validated the current local framework for assessing
+classical proposal methods (Uniform, HF Singles/Doubles, ASCI and diagnostics
+for CCSD) against equal-sized exact-joint spaces ($K$) in the BUDGET-SQD
+campaign. The `[Exact Joint]` solver enforces the supplied joint determinant
+dimension; this supports a fair local comparison, but does not by itself prove
+quantum advantage or physical-hardware superiority.
 
 *(For the complete numerical breakdown of these hardware executions, see the [HARDWARE_COMPARISON_RESULTS.md](./HARDWARE_COMPARISON_RESULTS.md) report).*
 

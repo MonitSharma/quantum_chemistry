@@ -17,7 +17,7 @@ Pivot the project from full ground-state distribution reconstruction to an HQC-e
 - **Any 40-qubit Hardware Run:** Blocked until `fixed_subspace_solver.py` and `matched_proposal_baselines.py` are fully implemented and classical $E(K)$ curves are established.
 
 ## Next Authorized Hardware Experiment
-- **BUDGET-SQD Discovery Run (2Fe-2S, 40 Qubits):** An ensemble of exactly 8 shallow circuits, utilizing ~80 shots total. This will measure empirical novelty rate and marginal energy gain against classical baselines. (Status: Pending classical software completion).
+- **BUDGET-SQD Discovery Run (2Fe-2S, 40 Qubits):** An ensemble of exactly 8 shallow circuits, utilizing ~80 shots total. This will measure empirical novelty rate and marginal energy gain against classical baselines. (Status: local CUDA-Q evidence complete; target-specific Helios preflight is blocked by unavailable backend metadata, and physical submission remains approval-gated).
 
 ## Remaining Budgets
 - **Emulator HQC:** ~9,500 HQC
