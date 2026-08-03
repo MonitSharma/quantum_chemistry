@@ -19,9 +19,11 @@
   },
   "ecore_Eh": 0.0,
   "reference": {
+    "source": "canonical NPZ field e_tracker_hci",
     "type": "external selected-CI comparison",
     "energy_Eh": -116.605425,
     "label": "tracker HCI; not exact FCI",
+    "convergence_status": "external comparison value; independently unconstrained in this repository",
     "local_fci_like": -116.6054788854,
     "local_fci_like_status": "provenance-limited diagnostic; not promoted to exact FCI"
   },

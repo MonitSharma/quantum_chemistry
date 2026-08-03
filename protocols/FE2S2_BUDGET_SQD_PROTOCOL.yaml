@@ -16,6 +16,9 @@ system:
   one_electron_integral_sha256: "see system_manifest.json"
   two_electron_integral_sha256: "see system_manifest.json"
   data_status: "FCIDUMP generated deterministically from frozen canonical NPZ; original source FCIDUMP unavailable; NPZ mo_coeff and explicit identity ordering are hashed"
+  reference_energy_source: "canonical NPZ field e_tracker_hci"
+  reference_energy_type: "external selected-CI comparison; not exact FCI"
+  reference_energy_convergence_status: "external comparison value; independently unconstrained in this repository"
 
 solver:
   representation: joint_determinants

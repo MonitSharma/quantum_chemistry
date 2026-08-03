@@ -115,6 +115,9 @@ def test_canonical_orbital_provenance_hashes():
     assert orbital["ordering_sha256"] == "bc5e474c66113c1b6bd0c58f01f4f4142bf3ed7cd6f2032a34f27831d723085f"
     assert manifest["software"]["packages"]["pyscf"] != "unavailable"
     assert manifest["software"]["packages"]["cudaq"] != "unavailable"
+    assert manifest["reference"]["source"] == "canonical NPZ field e_tracker_hci"
+    assert "not exact FCI" in manifest["reference"]["label"]
+    assert "independently unconstrained" in manifest["reference"]["convergence_status"]
 
 def test_hardware_safety_requires_explicit_approval(tmp_path):
     with pytest.raises(RuntimeError, match="approval"):
