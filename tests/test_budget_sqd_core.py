@@ -60,6 +60,9 @@ def test_block2_csf_artifact_proposal_adapters():
 
 def test_cudaq_gpu_sample_artifact_schema():
     import json
+    with open("results/budget_sqd_2fe2s/cuda_environment.json", encoding="utf-8") as handle:
+        cuda_environment = json.load(handle)
+    assert cuda_environment["pip_check"] == "pass"
     with open("results/budget_sqd_2fe2s/cudaq_environment.json", encoding="utf-8") as handle:
         environment = json.load(handle)
     assert environment["smoke"] == "pass" and environment["target"] == "nvidia"

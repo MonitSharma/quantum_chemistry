@@ -1,10 +1,14 @@
 """Record WSL/CUDA visibility and run a small non-scientific GPU smoke test."""
 from __future__ import annotations
-import json, platform, sys
+import json, platform, subprocess, sys
 from pathlib import Path
 
 def main():
     out={"python":sys.executable,"platform":platform.platform(),"cuda_visible":False,"device_count":0,"smoke":"not_run"}
+    dependency_check = subprocess.run([sys.executable, "-m", "pip", "check"], capture_output=True, text=True)
+    out["pip_check"] = "pass" if dependency_check.returncode == 0 else "fail"
+    if dependency_check.returncode != 0:
+        out["pip_check_errors"] = dependency_check.stdout.strip() or dependency_check.stderr.strip()
     try:
         import cupy as cp
         out["cupy_version"]=cp.__version__; out["device_count"]=int(cp.cuda.runtime.getDeviceCount())
