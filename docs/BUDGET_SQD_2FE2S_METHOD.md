@@ -72,6 +72,7 @@ python scripts/validation/run_budget_sqd_2fe2s.py --system results/fe2s2_classic
 python scripts/validation/check_wsl_cuda.py
 python scripts/validation/check_wsl_cudaq.py
 python scripts/validation/run_cudaq_local_sampling.py --shots 10
+PYTHONPATH=. /home/monitsharma/.venv-block2/bin/python scripts/validation/run_dmrg_smoke.py --bond-dimensions 16,32 --maximum-sweeps 4
 ```
 
 CUDA availability is detected and recorded by the campaign; the exact-joint solver
