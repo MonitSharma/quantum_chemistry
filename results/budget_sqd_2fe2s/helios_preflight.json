@@ -229,6 +229,31 @@
       "error": "DeviceNotAvailable: Helios-1SC"
     }
   ],
+  "nexus_device_discovery": {
+    "status": "available",
+    "device_names": [
+      "H1-1LE",
+      "H1-Emulator",
+      "H2-1",
+      "H2-1E",
+      "H2-1LE",
+      "H2-1SC",
+      "H2-2",
+      "H2-2E",
+      "H2-2SC",
+      "H2-Emulator",
+      "Helios-1",
+      "Helios-1E",
+      "Helios-1SC",
+      "aer_simulator",
+      "aer_simulator_statevector",
+      "aer_simulator_unitary",
+      "sv1"
+    ],
+    "helios_1sc_present": true,
+    "compile_attempted": false,
+    "note": "Nexus device discovery is read-only; compile jobs were not submitted by default."
+  },
   "package_versions": {
     "pytket": "2.18.1",
     "pytket-quantinuum": "0.59.1",

@@ -8,6 +8,20 @@ def _version(name: str) -> str:
     try: return importlib.metadata.version(name)
     except importlib.metadata.PackageNotFoundError: return "unavailable"
 
+def _nexus_device_discovery() -> dict:
+    """Read-only Nexus device discovery; never uploads, compiles, or executes."""
+    try:
+        import qnexus as qnx
+        devices = list(qnx.devices.get_all())
+        names = sorted({getattr(device, "device_name", None) for device in devices if getattr(device, "device_name", None)})
+        return {"status": "available", "device_names": names,
+                "helios_1sc_present": "Helios-1SC" in names,
+                "compile_attempted": False,
+                "note": "Nexus device discovery is read-only; compile jobs were not submitted by default."}
+    except Exception as exc:
+        return {"status": "unavailable", "device_names": [], "helios_1sc_present": False,
+                "compile_attempted": False, "error": f"{type(exc).__name__}: {exc}"}
+
 def preflight(max_native_2q: int = 400, max_campaign_hqc: float = 5000.0) -> dict:
     rows = []
     compile_attempts = []
@@ -53,6 +67,7 @@ def preflight(max_native_2q: int = 400, max_campaign_hqc: float = 5000.0) -> dic
         "maximum_campaign_hqc": max_campaign_hqc, "discovery_shots": 10, "campaign_discovery_hqc": campaign,
         "gate": "PASS" if campaign <= max_campaign_hqc and all(r["status"] == "pass" for r in rows) else ("BLOCKED_BACKEND_UNAVAILABLE" if any(r["status"] == "unavailable" for r in rows) else "FAIL"),
         "candidates": rows, "compile_attempts": compile_attempts,
+        "nexus_device_discovery": _nexus_device_discovery(),
         "package_versions": {n: _version(n) for n in ("pytket", "pytket-quantinuum", "qiskit")}}
     return payload
 

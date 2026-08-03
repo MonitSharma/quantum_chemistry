@@ -36,6 +36,7 @@ def test_pool_and_preflight():
     p=preflight(); assert p["submitted_jobs"]==0 and p["gate"] in {"PASS", "BLOCKED_BACKEND_UNAVAILABLE"}
     if p["gate"] == "BLOCKED_BACKEND_UNAVAILABLE":
         assert all(row["status"] == "unavailable" for row in p["candidates"])
+        assert "nexus_device_discovery" in p
 
 def test_local_sampling_is_sector_preserving_and_reproducible():
     c=build_circuit_pool()[0]; s=sample_candidate(c, 20, seed=7); a=analyze_samples(s)

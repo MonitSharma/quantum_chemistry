@@ -13,7 +13,8 @@
     "one- and multi-iteration S-CORE ablation",
     "exact-joint augmentation benchmark",
     "hardware safety gate",
-    "block2 DMRG smoke adapter and CSF coefficient extraction"
+    "block2 DMRG smoke adapter and CSF coefficient extraction",
+    "read-only QNexus Helios device discovery"
   ],
   "measured": {
     "classical_curve_rows": 322,
@@ -727,7 +728,7 @@
     }
   },
   "blocked": [
-    "Helios-1SC backend metadata unavailable in current pytket credentials/environment",
+    "pytket Helios-1SC compile route returned DeviceNotAvailable; QNexus lists Helios-1SC but its compile endpoint reports compilation jobs unsupported for this backend",
     "physical approval artifact absent",
     "Dice/SHCI backend not installed",
     "canonical CCSD diagnostic did not converge; it is not promoted into certified E(K) curves",
