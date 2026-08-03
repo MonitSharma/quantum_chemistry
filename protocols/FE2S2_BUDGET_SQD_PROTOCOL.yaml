@@ -6,16 +6,16 @@ system:
   electrons_beta: 15
   spatial_orbitals: 20
   target_spin_squared: 0.0
-  # The source FCIDUMP and MO coefficient file are not present in this repository;
-  # do not invent hashes. The frozen NPZ and independent integral hashes are in
-  # results/budget_sqd_2fe2s/system_manifest.json.
+  # The original source FCIDUMP is not present. The frozen NPZ contains mo_coeff;
+  # its basis hash and explicit ordering hash are recorded below and in the
+  # result manifest.
   fcidump_sha256: "0c743f3d5ef692d68483574eee558144c3ca1c776d0d611bacf3aa1731000992"
-  orbital_basis_sha256: "UNAVAILABLE_REPOSITORY_DATA"
-  orbital_ordering_sha256: "UNAVAILABLE_REPOSITORY_DATA"
+  orbital_basis_sha256: "9a92207b335b65a46729fac3bee0fb363a5489e1251fb59cdabd52bd87c3c019"
+  orbital_ordering_sha256: "bc5e474c66113c1b6bd0c58f01f4f4142bf3ed7cd6f2032a34f27831d723085f"
   canonical_npz_sha256: "60910788e7f606a21c7bf704b6ca43710b5e7602a39ad507b331d5999ddd26ba"
   one_electron_integral_sha256: "see system_manifest.json"
   two_electron_integral_sha256: "see system_manifest.json"
-  data_status: "FCIDUMP generated deterministically from frozen canonical NPZ; original source FCIDUMP unavailable"
+  data_status: "FCIDUMP generated deterministically from frozen canonical NPZ; original source FCIDUMP unavailable; NPZ mo_coeff and explicit identity ordering are hashed"
 
 solver:
   representation: joint_determinants

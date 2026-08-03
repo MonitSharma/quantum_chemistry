@@ -101,6 +101,14 @@ def test_completion_audit_has_explicit_boundaries():
     assert requirements["helios_compile_cost"]["status"] == "blocked_backend_unavailable"
     assert requirements["hardware_safety"]["status"] == "complete_with_submission_blocked"
 
+def test_canonical_orbital_provenance_hashes():
+    import json
+    with open("results/budget_sqd_2fe2s/system_manifest.json", encoding="utf-8") as handle:
+        manifest = json.load(handle)
+    orbital = manifest["orbital_basis"]
+    assert orbital["mo_coeff_sha256"] == "9a92207b335b65a46729fac3bee0fb363a5489e1251fb59cdabd52bd87c3c019"
+    assert orbital["ordering_sha256"] == "bc5e474c66113c1b6bd0c58f01f4f4142bf3ed7cd6f2032a34f27831d723085f"
+
 def test_hardware_safety_requires_explicit_approval(tmp_path):
     with pytest.raises(RuntimeError, match="approval"):
         check_submission_safety(submit=True,target="Helios-1",protocol_hash="p",system_hash="s",circuit_hash="c",predicted_hqc=1,campaign_hqc=1,max_job_hqc=1000,pending_manifest=tmp_path/"pending.json",approval_file=tmp_path/"missing")

@@ -26,8 +26,32 @@
     "local_fci_like_status": "provenance-limited diagnostic; not promoted to exact FCI"
   },
   "orbital_basis": {
-    "source": "repository frozen RHF active-space NPZ",
-    "ordering": "alpha block then beta block; orbital bit 0 is least significant"
+    "source": "repository frozen RHF active-space NPZ: mo_coeff",
+    "mo_coeff_sha256": "9a92207b335b65a46729fac3bee0fb363a5489e1251fb59cdabd52bd87c3c019",
+    "ordering": "alpha block then beta block; orbital bit 0 is least significant",
+    "ordering_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "ordering_sha256": "bc5e474c66113c1b6bd0c58f01f4f4142bf3ed7cd6f2032a34f27831d723085f"
   },
   "reproducible_commands": [
     "source .venv-qtm/bin/activate",

@@ -4,13 +4,13 @@
   "requirements": [
     {
       "id": "canonical_system",
-      "status": "partial",
+      "status": "complete_with_source_limit",
       "evidence": [
         "system_manifest.json",
         "system_manifest.md",
         "protocols/FE2S2_BUDGET_SQD_PROTOCOL.yaml"
       ],
-      "note": "30e/20o/(15,15), 40 qubits, integral hashes and generated FCIDUMP are frozen; source orbital-basis and ordering hashes are unavailable rather than fabricated."
+      "note": "30e/20o/(15,15), 40 qubits, integral hashes, generated FCIDUMP, NPZ mo_coeff basis hash, and explicit identity ordering hash are frozen; the original external FCIDUMP source file is not present."
     },
     {
       "id": "determinant_conventions",

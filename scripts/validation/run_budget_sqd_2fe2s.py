@@ -38,6 +38,12 @@ def system_manifest(system: CanonicalSystem, npz: Path) -> dict:
     fcidump=Path("results/budget_sqd_2fe2s/canonical_2fe2s.fcidump")
     files={"canonical_npz": str(npz.as_posix()), "canonical_npz_sha256": sha256_file(npz)}
     if fcidump.is_file(): files.update({"generated_fcidump":str(fcidump.as_posix()),"generated_fcidump_sha256":sha256_file(fcidump)})
+    mo_coeff = np.ascontiguousarray(system.metadata.get("mo_coeff"))
+    if mo_coeff.ndim != 2 or mo_coeff.shape != (system.norb, system.norb):
+        raise ValueError("canonical NPZ must contain a square mo_coeff matrix")
+    orbital_basis_sha256 = hashlib.sha256(mo_coeff.tobytes()).hexdigest()
+    ordering = list(range(system.norb))
+    orbital_ordering_sha256 = hashlib.sha256(json.dumps(ordering, separators=(",", ":")).encode()).hexdigest()
     return {"schema_version": 1, "system_id": "2fe_2s_30e_20o", "n_qubits": 40,
       "spatial_orbitals": system.norb, "n_electrons": sum(system.nelec),
       "n_alpha": system.nelec[0], "n_beta": system.nelec[1], "target_spin_squared": 0.0,
@@ -46,7 +52,7 @@ def system_manifest(system: CanonicalSystem, npz: Path) -> dict:
       "reference": {"type": "external selected-CI comparison", "energy_Eh": -116.605425,
         "label": "tracker HCI; not exact FCI", "local_fci_like": -116.6054788854,
         "local_fci_like_status": "provenance-limited diagnostic; not promoted to exact FCI"},
-      "orbital_basis": {"source": "repository frozen RHF active-space NPZ", "ordering": "alpha block then beta block; orbital bit 0 is least significant"},
+      "orbital_basis": {"source": "repository frozen RHF active-space NPZ: mo_coeff", "mo_coeff_sha256": orbital_basis_sha256, "ordering": "alpha block then beta block; orbital bit 0 is least significant", "ordering_indices": ordering, "ordering_sha256": orbital_ordering_sha256},
       "reproducible_commands": ["source .venv-qtm/bin/activate", "python scripts/validation/run_budget_sqd_2fe2s.py --system results/fe2s2_classical/fe2s2_40q_rhf_basis.npz"],
       "software": {"python": platform.python_version(), "numpy": np.__version__, "platform": platform.platform()}}
 
@@ -84,7 +90,7 @@ def main():
     ap=argparse.ArgumentParser(); ap.add_argument("--system", default="results/fe2s2_classical/fe2s2_40q_rhf_basis.npz"); ap.add_argument("--seeds", type=int, default=20); ap.add_argument("--skip-curves", action="store_true")
     args=ap.parse_args(); OUT.mkdir(parents=True, exist_ok=True); system=CanonicalSystem.load(args.system); system.verify_integral_symmetries()
     (OUT/"system_manifest.json").write_text(json.dumps(system_manifest(system, Path(args.system)), indent=2)+"\n")
-    (OUT/"system_manifest.md").write_text("# Frozen system manifest\n\nSee `system_manifest.json` for byte and integral hashes. The canonical system is 30e/20o, sector (15,15), with 40 qubits. `canonical_2fe2s.fcidump` is generated deterministically from the frozen NPZ; the original external FCIDUMP source was not present in the checkout. Orbital-basis and ordering hashes remain unavailable rather than fabricated.\n")
+    (OUT/"system_manifest.md").write_text("# Frozen system manifest\n\nSee `system_manifest.json` for byte, integral, orbital-basis, and orbital-ordering hashes. The canonical system is 30e/20o, sector (15,15), with 40 qubits. `canonical_2fe2s.fcidump` is generated deterministically from the frozen NPZ; the original external FCIDUMP source was not present in the checkout. The orbital-basis hash is the canonical C-order byte hash of the NPZ `mo_coeff` matrix; the ordering hash is the canonical JSON hash of explicit identity indices `[0, ..., 19]`.\n")
     write_pool_manifest(OUT/"circuit_pool_manifest.json")
     (OUT/"helios_preflight.json").write_text(json.dumps(preflight(), indent=2)+"\n")
     (OUT/"helios_preflight.md").write_text("# Helios preflight\n\nThis is a non-submitting dry run. No paid jobs were submitted. The current WSL pytket-quantinuum installation attempted the Helios-1SC route, but backend metadata returned `DeviceNotAvailable`; candidates are therefore `BLOCKED_BACKEND_UNAVAILABLE`, not falsely marked compiled. Analytic number-preservation checks pass. Candidate hashes, gate counts, and HQC estimates are in `helios_preflight.json`.\n")
