@@ -12,6 +12,11 @@
 - [x] Add executable paired-spin circuit construction, local fixed-sector sampler, sample schema, S-CORE ablation, and K=100 augmentation results.
 - [x] Add WSL CUDA smoke evidence and explicit dry-run hardware safety gate.
 - [x] Configure default pytest to exclude legacy optional/expensive tests while preserving explicit integration commands.
+- [x] Re-audit the pasted acceptance specification against the current result package.
+- [x] Add common proposal determinant hashes/software versions and distinguish solver convergence from fixed-iteration ASCI diagnostics.
+- [x] Make the Helios documentation explicitly non-submitting and approval-gated.
+- [x] Refresh the 20-seed classical E(K) campaign with proposal provenance fields.
+- [x] Run the explicit canonical [2Fe-2S] generator integration suite in WSL.
 - [ ] Commit logical stages; do not push and do not submit jobs.
 
 Execution note: the Windows interpreter lacks the scientific stack. The repository's

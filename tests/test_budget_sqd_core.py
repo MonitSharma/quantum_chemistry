@@ -54,6 +54,7 @@ def test_block2_csf_artifact_proposal_adapters():
     assert topk.returned_k == 20 and topk.reference_included and topk.items[0].determinant == hf
     assert sampled.returned_k == 20 and sampled.reference_included and sampled.items[0].determinant == hf
     assert not topk.converged and any("measured CSF" in w for w in topk.warnings)
+    assert len(topk.determinant_hash) == 64 and "numpy" in topk.software_versions
 
 def test_hardware_safety_requires_explicit_approval(tmp_path):
     with pytest.raises(RuntimeError, match="approval"):

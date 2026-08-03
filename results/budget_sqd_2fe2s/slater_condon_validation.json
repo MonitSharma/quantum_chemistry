@@ -1,6 +1,15 @@
 {
   "status": "passed",
-  "command": "python -m pytest -q tests/test_oracle_pyscf.py",
-  "oracle": "PySCF FCI kernel and diagonal regression",
+  "commands": [
+    "python -m pytest -q tests/test_oracle_pyscf.py",
+    "python -m pytest -q tests/test_slater_condon_random.py"
+  ],
+  "oracle": "PySCF pspace full projected matrix plus FCI kernel; randomized closed/open-shell integral tensors",
+  "cases": [
+    "closed_shell_molecular_active_space",
+    "open_shell_random_integrals",
+    "closed_shell_random_integrals",
+    "disconnected_determinants"
+  ],
   "tolerance": 1e-10
 }

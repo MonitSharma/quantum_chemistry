@@ -40,6 +40,14 @@
     "stdev_energy_Eh": 0.0
   },
   {
+    "method": "asci",
+    "K": 1000,
+    "n": 1,
+    "mean_energy_Eh": -116.32894235281773,
+    "median_energy_Eh": -116.32894235281773,
+    "stdev_energy_Eh": 0.0
+  },
+  {
     "method": "denominator_proxy",
     "K": 25,
     "n": 1,
@@ -81,10 +89,10 @@
   },
   {
     "method": "denominator_proxy",
-    "K": 2000,
+    "K": 1000,
     "n": 1,
-    "mean_energy_Eh": -116.29416885414877,
-    "median_energy_Eh": -116.29416885414877,
+    "mean_energy_Eh": -116.26031302638201,
+    "median_energy_Eh": -116.26031302638201,
     "stdev_energy_Eh": 0.0
   },
   {
@@ -128,6 +136,14 @@
     "stdev_energy_Eh": 0.0
   },
   {
+    "method": "diagonal_connected",
+    "K": 1000,
+    "n": 1,
+    "mean_energy_Eh": -116.26031302638184,
+    "median_energy_Eh": -116.26031302638184,
+    "stdev_energy_Eh": 0.0
+  },
+  {
     "method": "hf_coupling",
     "K": 25,
     "n": 1,
@@ -165,14 +181,6 @@
     "n": 1,
     "mean_energy_Eh": -116.32387414918166,
     "median_energy_Eh": -116.32387414918166,
-    "stdev_energy_Eh": 0.0
-  },
-  {
-    "method": "hf_coupling",
-    "K": 1000,
-    "n": 1,
-    "mean_energy_Eh": -116.32918531234313,
-    "median_energy_Eh": -116.32918531234313,
     "stdev_energy_Eh": 0.0
   },
   {
@@ -258,18 +266,18 @@
   {
     "method": "hf_singles_doubles_random",
     "K": 1000,
-    "n": 10,
-    "mean_energy_Eh": -116.23195633872582,
-    "median_energy_Eh": -116.22977897035065,
-    "stdev_energy_Eh": 0.00716276536249753
+    "n": 11,
+    "mean_energy_Eh": -116.23103729409598,
+    "median_energy_Eh": -116.22912284800563,
+    "stdev_energy_Eh": 0.0065364982111051784
   },
   {
     "method": "hf_singles_doubles_random",
     "K": 2000,
     "n": 8,
-    "mean_energy_Eh": -116.25158847539558,
-    "median_energy_Eh": -116.25327611307215,
-    "stdev_energy_Eh": 0.005890585989485262
+    "mean_energy_Eh": -116.25177694887117,
+    "median_energy_Eh": -116.24910614147214,
+    "stdev_energy_Eh": 0.008474955247727785
   },
   {
     "method": "mp2_proxy",
@@ -315,8 +323,8 @@
     "method": "mp2_proxy",
     "K": 1000,
     "n": 1,
-    "mean_energy_Eh": -116.32894235281775,
-    "median_energy_Eh": -116.32894235281775,
+    "mean_energy_Eh": -116.32894235281779,
+    "median_energy_Eh": -116.32894235281779,
     "stdev_energy_Eh": 0.0
   },
   {
@@ -363,16 +371,16 @@
     "method": "uniform",
     "K": 1000,
     "n": 17,
-    "mean_energy_Eh": -116.20581679138178,
-    "median_energy_Eh": -116.20581611847052,
-    "stdev_energy_Eh": 2.7744841516485923e-06
+    "mean_energy_Eh": -116.20581679138176,
+    "median_energy_Eh": -116.20581611847054,
+    "stdev_energy_Eh": 2.774484156172305e-06
   },
   {
     "method": "uniform",
     "K": 2000,
-    "n": 20,
-    "mean_energy_Eh": -116.20581671780465,
+    "n": 18,
+    "mean_energy_Eh": -116.20581678439736,
     "median_energy_Eh": -116.20581611847052,
-    "stdev_energy_Eh": 2.5544321717685015e-06
+    "stdev_energy_Eh": 2.6918080949388807e-06
   }
 ]

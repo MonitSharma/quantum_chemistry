@@ -2,9 +2,9 @@ from __future__ import annotations
 import time
 import json
 import numpy as np
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import List, Optional, Dict
-from .determinants import Determinant, get_hf_determinant
+from .determinants import Determinant, get_hf_determinant, hash_determinant_set
 
 @dataclass(frozen=True)
 class ProposalItem:
@@ -32,6 +32,19 @@ class ProposalSet:
     parameters: dict
     provenance: dict
     warnings: List[str]
+    determinant_hash: str = ""
+    software_versions: Dict[str, Optional[str]] = field(default_factory=dict)
+
+
+def _software_versions() -> Dict[str, Optional[str]]:
+    from importlib.metadata import version
+    versions: Dict[str, Optional[str]] = {}
+    for package in ("numpy", "scipy", "pyscf", "block2", "qiskit-addon-sqd"):
+        try:
+            versions[package] = version(package)
+        except Exception:
+            versions[package] = None
+    return versions
 
 def _measure_resources(func):
     """Decorator to measure resources for generator functions."""
@@ -56,6 +69,8 @@ def _measure_resources(func):
             result.wall_time_seconds = w_end - w_start
             result.cpu_time_seconds = c_end - c_start
             result.peak_memory_bytes = peak_mem
+            result.determinant_hash = hash_determinant_set(item.determinant for item in result.items)
+            result.software_versions = _software_versions()
         return result
     return wrapper
 
@@ -386,6 +401,15 @@ def generate_ccsd_amplitude_proposals(
     mol.incore_anyway = True
     
     is_rhf = mol.spin == 0
+    if not is_rhf:
+        return ProposalSet(
+            method="ccsd_amplitude", backend="pyscf", items=[], requested_k=k_max,
+            returned_k=0, reference_included=False, wall_time_seconds=0.0,
+            cpu_time_seconds=0.0, peak_memory_bytes=0, converged=False, seed=None,
+            parameters={"norb": norb, "nelec": nelec, "reference_type": "ROHF"},
+            provenance={"generator": "generate_ccsd_amplitude_proposals"},
+            warnings=["ROHF/UCCSD amplitude-to-determinant mapping is not certified; no proposals returned."],
+        )
     if is_rhf:
         mf = scf.RHF(mol)
     else:
@@ -753,11 +777,11 @@ def generate_asci_proposals(
         wall_time_seconds=0.0,
         cpu_time_seconds=0.0,
         peak_memory_bytes=0,
-        converged=True,
+        converged=None,
         seed=seed,
         parameters={"core_size": core_size, "search_size": search_size, "iterations": n_iterations},
         provenance={"generator": "generate_asci_proposals"},
-        warnings=[]
+        warnings=["Fixed-iteration ASCI diagnostic; no convergence criterion was evaluated."]
     )
 
 @_measure_resources

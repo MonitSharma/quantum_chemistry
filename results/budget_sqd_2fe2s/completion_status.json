@@ -4,7 +4,7 @@
     "determinant conventions",
     "PySCF full projected-matrix oracle regression",
     "exact-joint solver",
-    "classical E(K) campaign",
+    "classical E(K) campaign with common proposal provenance",
     "eight executable number-preserving circuits",
     "non-submitting Helios preflight",
     "local ideal/noisy sample ingestion",
@@ -241,6 +241,7 @@
     "physical approval artifact absent",
     "Dice/SHCI backend not installed",
     "production DMRG convergence and certified full DMRG top-K/sampling curves not completed",
+    "direct block2 MPS sampling API is not exposed by the installed driver; current sampling adapter is weighted resampling of the measured CSF coefficient table",
     "validated mutual-information source absent"
   ],
   "ready_for_emulator_submission": false,

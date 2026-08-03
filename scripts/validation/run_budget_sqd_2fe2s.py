@@ -63,11 +63,11 @@ def run_curves(system: CanonicalSystem, seeds: int) -> list[dict]:
     rows=[]
     def evaluate(method, proposal, k, seed):
         dets=[x.determinant for x in proposal.items[:k]]
-        if len(dets) != k: return {"method":method,"K":k,"seed":seed,"status":"shortfall","returned_K":len(dets),"warnings":";".join(proposal.warnings)}
+        if len(dets) != k: return {"method":method,"K":k,"seed":seed,"status":"shortfall","returned_K":len(dets),"proposal_converged":proposal.converged,"proposal_determinant_hash":proposal.determinant_hash,"software_versions":json.dumps(proposal.software_versions, sort_keys=True),"warnings":";".join(proposal.warnings)}
         t=time.perf_counter(); result=solve_exact_joint_subspace(dets, system.h1e, system.eri, system.ecore, system.nelec); solve_t=time.perf_counter()-t
         return {"method":method,"K":k,"seed":seed,"status":"ok" if result.converged else "not_converged","returned_K":k,
           "energy_Eh":result.variational_energy,"reference_gap_mHa":(result.variational_energy + 116.605425)*1000,
-          "determinant_hash":hash_determinant_set(dets),"generator_wall_s":proposal.wall_time_seconds,
+          "determinant_hash":hash_determinant_set(dets),"proposal_determinant_hash":proposal.determinant_hash,"proposal_converged":proposal.converged,"software_versions":json.dumps(proposal.software_versions, sort_keys=True),"generator_wall_s":proposal.wall_time_seconds,
           "solver_wall_s":solve_t,"total_wall_s":proposal.wall_time_seconds+solve_t,"peak_memory_bytes":result.peak_rss_bytes,
           "residual_norm":result.residual_norm,"warnings":";".join(proposal.warnings)}
     for method, maker, _ in specs:
