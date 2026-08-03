@@ -11,7 +11,7 @@ This document outlines the final compilation metrics and S-CORE amplitude recove
 > [!NOTE]
 > **The Global QAT Context:** Currently on the Quantum Advantage Tracker (QAT), all leading submissions for complex molecules (like N₂, 2Fe-2S, and 4Fe-4S) are exclusively classical computational bounds (using HCI or DMRG algorithms). No valid quantum hardware runs exist for the 2Fe-2S active space because typical hardware topologies destroy the state via deep SWAP networks. 
 > 
-> The Quantinuum results documented here represent the first successful physical hardware execution at this depth, proving exactly what architectural traits (All-to-All QCCD) are required to eventually surpass the classical ceilings on the QAT and establishing a blueprint for scaling to the ultimate 4Fe-4S biological cluster benchmark.
+> The Quantinuum results documented here are a historical physical-hardware observation at this depth. They do not prove which architectural traits are sufficient to surpass classical references, nor do they establish a validated scaling blueprint for 4Fe-4S.
 
 ## Target Machine
 - **Provider:** IBM Quantum (via `qiskit_ibm_runtime`)

@@ -55,18 +55,18 @@ thesis claim.
 
 ### Reduced-space sampler and recovery
 
-- The multi-seed 16q/24q/28q tournament evaluated dense LUCJ variants (`D1`, `D2`, `S`) against the sparse `Spanning-Ansatz`.
-- **Spanning-Ansatz** conclusively won the tournament by delaying the sparse-sampling collapse:
-  - **16q (2000 shots):** Achieved chemical accuracy (`~1.6 mHa`).
+- The historical multi-seed 16q/24q/28q tournament evaluated dense LUCJ variants (`D1`, `D2`, `S`) against the sparse `Spanning-Ansatz`.
+- In that historical tournament, the **Spanning-Ansatz** had the best reported sampling behavior at the listed sizes:
+  - **16q (2000 shots):** Reached approximately the conventional chemical-accuracy scale (`~1.6 mHa`), but this is not below the threshold and is not a current BUDGET-SQD claim.
   - **24q (2000 shots):** Maintained stable representation (`17-21 mHa`) while dense LUCJ architectures collapsed entirely (`>150 mHa`).
-  - **28q (2000 shots):** All algorithms collapsed to `>250 mHa`, mathematically verifying that 2000 shots cannot capture this extreme determinant volume.
+  - **28q (2000 shots):** All algorithms collapsed to `>250 mHa`; this historical sample did not support the target accuracy and does not mathematically prove a universal shot bound.
 - The recovery-policy study used tuning seeds 1-2 and a locked validation seed 3. It freezes:
   - Hartree-Fock initialization;
   - one S-CORE iteration;
   - no determinant cap;
   - recovery seed 0.
 - Extra recovery iterations, measured initialization and 500/1,000 determinant caps degraded the held-out result.
-- Based on the 24q survival, the `Spanning-Ansatz` is mathematically verified as the superior architecture for the upcoming $4Fe-4S$ hardware execution.
+- Based on the 24q result alone, the `Spanning-Ansatz` is a historical candidate for later testing, not a mathematically verified superior architecture.
 
 ### GPU Acceleration and Scaling (CUDA-Q)
 
@@ -340,6 +340,7 @@ The strongest grand-project claim would then be:
 > accuracy-per-HQC tradeoff than matched classical proposals and transferring
 > from a calibrated N2 ladder to iron-sulfur chemistry.
 
-That claim is not yet proven. The project now has the implementation,
-provenance, reduced-space evidence and first real-emulator mechanism result
-needed to test it rigorously.
+That claim is not yet proven. The project now has implementation, provenance,
+reduced-space evidence, and historical mechanism observations that motivate a
+prospective matched test; they are not a current BUDGET-SQD emulator or hardware
+result.

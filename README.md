@@ -24,12 +24,12 @@ alpha-times-beta spaces are secondary diagnostics. See
 
 Our dual-pronged execution strategy produced direct comparative results for both classical limits and quantum hardware architectures:
 
-### 1. Classical Superiority (The 56-Qubit N₂ Baseline)
+### 1. Historical Classical Comparison (The 56-Qubit N₂ Baseline)
 To establish the target, we generated a full 56-qubit (14e, 28o) active space Hamiltonian and executed it locally using state-of-the-art classical computing methods (Density Matrix Renormalization Group - DMRG via GPU Tensor Networks).
 
 *   **Our Local GPU Energy:** `-108.961272 Ha`
 *   **Leaderboard Targets:** The top quantum hardware score (HI-VQE) is `-108.961229 Ha`. However, the current leading classical HCI submission is `-108.9614962 Ha`.
-*   **Verdict:** Our classical baseline successfully beat the top quantum hardware score, though it is `0.2238 mHa` above the leading classical HCI submission. Classical tensor networks and CI methods are currently holding the line on massive active spaces.
+*   **Historical comparison:** The measured local classical baseline was below the cited HI-VQE energy, but remained `0.2238 mHa` above the leading classical HCI submission. This is historical N₂ evidence, not a BUDGET-SQD quantum-advantage claim.
 
 ### 2. Cross-Platform Architecture Study (The 40-Qubit 2Fe-2S Model)
 We executed the exact same 40-Qubit `Spanning-Ansatz` chemistry circuit across two radically different physical architectures to evaluate routing overhead and topology effects.
