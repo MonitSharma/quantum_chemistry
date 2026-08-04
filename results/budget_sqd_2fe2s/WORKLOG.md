@@ -39,6 +39,7 @@
 - [x] Add explicit frozen BUDGET-SQD S-CORE policy and ablation wrapper; regenerate `score_ablation.json` with primary/ablation separation and selection guard.
 - [x] Tighten exact-joint solver tolerance certification to the declared residual tolerance and record nonzero-count/Python allocation metadata; all 322 existing rows satisfy the tightened criterion.
 - [x] Standardize proposal-set access to ordered determinants/scores and make SHCI/DMRG optional-backend outcomes explicitly structured (`backend_unavailable`, `adapter_unavailable`, or `diagnostic_partial`).
+- [x] Correct current documentation boundaries for historical hardware/emulator evidence, legacy budget figures, and the submission-disabled BUDGET-SQD task.
 
 Execution note: the Windows interpreter lacks the scientific stack. The repository's
 WSL environment `.venv-qtm` has NumPy/SciPy/PySCF/qiskit-addon-sqd/CUDA-Q/CuPy and

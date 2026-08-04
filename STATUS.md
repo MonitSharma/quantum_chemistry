@@ -14,11 +14,11 @@ Pivot the project from full ground-state distribution reconstruction to an HQC-e
 
 ## Blocked Experiments
 - **Full N₂ or 4Fe-4S Hardware Submission:** Suspended. We will not run 56-qubit or 72-qubit circuits until the BUDGET-SQD pipeline is proven on 2Fe-2S.
-- **Any 40-qubit Hardware Run:** Blocked until `fixed_subspace_solver.py` and `matched_proposal_baselines.py` are fully implemented and classical $E(K)$ curves are established.
+- **Any new 40-qubit BUDGET-SQD Hardware Run:** Blocked until the current exact-joint solver, matched proposal baselines, and classical $E(K)$ curves are reviewed for an authorized experiment. The historical exploratory pilot above is preserved separately and is not current BUDGET-SQD evidence.
 
 ## Next Authorized Hardware Experiment
 - **BUDGET-SQD Discovery Run (2Fe-2S, 40 Qubits):** An ensemble of exactly 8 shallow circuits, utilizing ~80 shots total. This will measure empirical novelty rate and marginal energy gain against classical baselines. (Status: local CUDA-Q evidence complete; target-specific Helios preflight is blocked by unavailable backend metadata, and physical submission remains approval-gated).
 
 ## Remaining Budgets
-- **Emulator HQC:** ~9,500 HQC
-- **Hardware HQC:** ~10,000 HQC
+- **Legacy budget figures:** Historical emulator/hardware budget estimates are retained for provenance and are not an authorization or current balance.
+- **Current BUDGET-SQD boundary:** no new paid emulator or physical-hardware jobs may be submitted by this task.

@@ -56,7 +56,9 @@ The campaign plan freezes 10 discovery shots per circuit, at most two finalists,
 validation shots per finalist, and 100 replication shots for the selected finalist.
 Preflight estimates HQC and native entangling gates before any submission. A physical
 submission requires an explicit human-created approval artifact and is outside this
-task; no paid job is submitted by repository scripts.
+task. Historical Helios-1E emulator records are preserved separately; the current
+repository scripts have execution disabled and submit no new paid emulator or
+physical job.
 
 ## Reproduction
 

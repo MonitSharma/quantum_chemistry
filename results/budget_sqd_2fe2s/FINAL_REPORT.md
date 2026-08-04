@@ -18,7 +18,7 @@ The reported reference is external selected-CI/HCI, not exact FCI. The primary c
 
 ## Helios-1SC costing
 
-The supported Nexus-native route is complete: each frozen candidate is emitted as an exactly equivalent Guppy program, compiled locally to HUGR, uploaded through `qnx.hugr.upload`, and costed with `qnx.hugr.cost_confidence(system_name="Helios-1")` at 10, 100, and 200 shots. The exact two-qubit decomposition agrees with Qiskit `XXPlusYYGate` to below 1.2e-15 Frobenius error and uses two CNOTs per hop instead of the former four-CNOT approximation. Exact estimates, confidence values, HUGR references, hashes, project, versions, and timestamp are in `helios_syntax_checker_costs.json`. No paid job or execution was submitted.
+The supported Nexus-native route is complete: each frozen candidate is emitted as an exactly equivalent Guppy program, compiled locally to HUGR, uploaded through `qnx.hugr.upload`, and costed with `qnx.hugr.cost_confidence(system_name="Helios-1")` at 10, 100, and 200 shots. The exact two-qubit decomposition agrees with Qiskit `XXPlusYYGate` to below 1.2e-15 Frobenius error and uses two CNOTs per hop instead of the former four-CNOT approximation. Exact estimates, confidence values, HUGR references, hashes, project, versions, and timestamp are in `helios_syntax_checker_costs.json`. No paid Helios-1SC execution was submitted in this costing step; historical Helios-1E jobs are reported separately below.
 
 ## Remaining scientific limitations
 
