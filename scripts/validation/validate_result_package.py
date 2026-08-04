@@ -68,6 +68,10 @@ def main() -> int:
                 if row.get("resource_metadata_source") != "frozen_proposal_hamiltonian_refresh":
                     errors.append("classical curve resource metadata source is not identified")
                     break
+            if row.get("structural_nonzero_count", "") not in ("", None):
+                if int(row["structural_nonzero_count"]) < 1 or row.get("resource_metadata_source") != "frozen_proposal_structural_connectivity_refresh":
+                    errors.append("classical curve has invalid structural solver metadata")
+                    break
             if float(row["residual_norm"]) > float(row["requested_eigensolver_tolerance"]):
                 errors.append("classical curve residual exceeds declared tolerance")
                 break

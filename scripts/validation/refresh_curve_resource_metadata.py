@@ -1,17 +1,16 @@
 """Refresh resource metadata for an existing certified E(K) curve package.
 
-This intentionally does not recompute or replace certified eigenvalues.  It
-reconstructs each frozen proposal list from its recorded method/seed, builds
-the corresponding projected Hamiltonian once, and records exact nonzero counts
-plus measured Python allocation for that metadata pass.  The original energy,
-residual, and determinant-hash fields remain untouched.
+This intentionally does not recompute or replace certified eigenvalues. It
+reconstructs each frozen proposal list from its recorded method/seed and records
+an explicitly labelled Slater–Condon structural connectivity count. The original
+energy, residual, determinant-hash, RSS, and solver metadata fields remain
+untouched; numerical matrix nnz and Python allocation are not fabricated.
 """
 from __future__ import annotations
 
 import csv
 import json
 import sys
-import tracemalloc
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -19,7 +18,6 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from chemistry.budget_sqd.system import CanonicalSystem
-from chemistry.budget_sqd.slater_condon import build_hamiltonian_matrix
 from chemistry.budget_sqd.matched_proposal_baselines import (
     generate_asci_proposals, generate_denominator_proxy_proposals,
     generate_diagonal_connected_proposals, generate_hf_singles_doubles,
@@ -28,6 +26,23 @@ from chemistry.budget_sqd.matched_proposal_baselines import (
 
 OUT = Path("results/budget_sqd_2fe2s")
 KS = (25, 50, 100, 250, 500, 1000, 2000)
+
+
+def structural_nonzero_count(dets):
+    """Count diagonal entries and Slater–Condon-connected matrix positions.
+
+    This is a structural count, not a numerical nonzero count: a particular
+    integral tensor can cancel a connected coupling.  It is therefore stored
+    under its explicit name and never presented as a computed matrix nnz.
+    """
+    count = len(dets)
+    for i, left in enumerate(dets):
+        for right in dets[i + 1:]:
+            da = (left.alpha ^ right.alpha).bit_count()
+            db = (left.beta ^ right.beta).bit_count()
+            if da + db in (2, 4):
+                count += 2
+    return count
 
 
 def main() -> int:
@@ -68,18 +83,13 @@ def main() -> int:
         for seed in seeds:
             prop = proposal(method, seed)
             dets = [item.determinant for item in prop.items[:max(KS)]]
-            tracemalloc.start()
-            matrix = build_hamiltonian_matrix(dets, system.norb, system.h1e, system.eri, system.ecore)
-            _, peak = tracemalloc.get_traced_memory()
-            tracemalloc.stop()
-            nonzeros = {k: int((matrix[:k, :k] != 0).sum()) for k in KS}
+            structural = {k: structural_nonzero_count(dets[:k]) for k in KS}
             for row in rows:
                 row_seed = None if row["seed"] in ("", "None") else int(row["seed"])
                 if row["method"] == method and row_seed == seed:
                     k = int(row["K"])
-                    row["nonzero_count"] = nonzeros[k]
-                    row["peak_python_allocated_bytes"] = int(peak)
-                    row["resource_metadata_source"] = "frozen_proposal_hamiltonian_refresh"
+                    row["structural_nonzero_count"] = structural[k]
+                    row["resource_metadata_source"] = "frozen_proposal_structural_connectivity_refresh"
 
     fields = sorted({key for row in rows for key in row})
     with (OUT / "classical_ek_curves.csv").open("w", newline="", encoding="utf-8") as handle:
@@ -87,7 +97,7 @@ def main() -> int:
         writer.writeheader(); writer.writerows(rows)
     (OUT / "classical_ek_curves.json").write_text(json.dumps(rows, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"status": "ok", "rows": len(rows), "methods": len(cache),
-                      "metadata_source": "frozen_proposal_hamiltonian_refresh"}))
+                      "metadata_source": "frozen_proposal_structural_connectivity_refresh"}))
     return 0
 
 

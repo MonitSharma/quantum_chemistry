@@ -40,7 +40,7 @@
 - [x] Tighten exact-joint solver tolerance certification to the declared residual tolerance and record nonzero-count/Python allocation metadata; all 322 existing rows satisfy the tightened criterion.
 - [x] Standardize proposal-set access to ordered determinants/scores and make SHCI/DMRG optional-backend outcomes explicitly structured (`backend_unavailable`, `adapter_unavailable`, or `diagnostic_partial`).
 - [x] Correct current documentation boundaries for historical hardware/emulator evidence, legacy budget figures, and the submission-disabled BUDGET-SQD task.
-- [x] Add propagation and refresh tooling for exact-joint nonzero-count/Python allocation metadata; existing rows retain their measured RSS and residual fields, while the optional K=2000 metadata refresh is documented as expensive and was not used to replace certified rows.
+- [x] Add propagation and refresh tooling for exact-joint resource metadata; the bounded refresh uses an explicitly labelled Slater–Condon structural connectivity count and never fabricates numerical matrix nnz or Python-allocation values.
 - [x] Bound large-K regeneration by aligning the sparse Krylov tolerance with the declared acceptance tolerance after the stricter hidden tolerance proved computationally excessive; interrupted regeneration attempts produced no replacement curve artifact.
 
 Execution note: the Windows interpreter lacks the scientific stack. The repository's

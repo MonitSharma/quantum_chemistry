@@ -165,6 +165,15 @@ def test_classical_statistics_and_overlap_artifacts():
     assert all(len(row) == len(methods) for row in matrix)
     assert all(abs(matrix[i][i] - 1.0) < 1e-12 for i in range(len(methods)))
 
+def test_curve_resource_metadata_is_structural_and_provenance_labelled():
+    import csv
+    with open("results/budget_sqd_2fe2s/classical_ek_curves.csv", newline="", encoding="utf-8") as handle:
+        rows=list(csv.DictReader(handle))
+    assert len(rows) == 322
+    assert all(int(row["structural_nonzero_count"]) >= int(row["K"]) for row in rows)
+    assert {row["resource_metadata_source"] for row in rows} == {"frozen_proposal_structural_connectivity_refresh"}
+    assert all("nonzero_count" not in row or row["nonzero_count"] == "" for row in rows)
+
 def test_ccsd_diagnostic_is_not_promoted():
     import json
     with open("results/budget_sqd_2fe2s/ccsd_diagnostic.json", encoding="utf-8") as handle:
