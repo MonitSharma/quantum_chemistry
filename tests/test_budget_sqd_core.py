@@ -242,7 +242,11 @@ def test_hardware_safety_requires_explicit_approval(tmp_path):
 
 def test_historical_helios_helpers_are_fail_closed():
     import subprocess, sys
-    for script in ("scripts/validation/run_helios_1e_finalists.py", "scripts/validation/run_helios_1e_replication.py"):
+    for script in (
+        "scripts/validation/run_helios_1e_campaign.py",
+        "scripts/validation/run_helios_1e_finalists.py",
+        "scripts/validation/run_helios_1e_replication.py",
+    ):
         result = subprocess.run([sys.executable, script, "--execute"], capture_output=True, text=True)
         assert result.returncode != 0
         assert "submission disabled" in (result.stdout + result.stderr)
