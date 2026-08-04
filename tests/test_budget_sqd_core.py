@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 from chemistry.budget_sqd.determinants import Determinant, get_hf_determinant, hash_determinant_set
 from chemistry.budget_sqd.fixed_subspace_solver import solve_exact_joint_subspace
-from chemistry.budget_sqd.build_circuit_pool import build_circuit_pool, _is_connected_spatial
+from chemistry.budget_sqd.build_circuit_pool import build_circuit_pool, _is_connected_spatial, build_qiskit_circuit, verify_number_preserving_gate
 from chemistry.budget_sqd.compile_helios_metrics import preflight
 from chemistry.budget_sqd.augmentation_benchmark import augment, select_novel, evaluate_strict_augmentation
 from chemistry.budget_sqd.local_sampling import sample_candidate
@@ -58,6 +58,13 @@ def test_pool_and_preflight():
     assert len(p["candidates"]) == 8
     assert all(row["status"] == "compiled" for row in p["candidates"])
     assert all(set(row["shots"]) == {"10", "100", "200"} for row in p["candidates"])
+
+def test_executable_pool_gate_and_hf_preparation_conservation():
+    assert verify_number_preserving_gate()
+    circuit=build_qiskit_circuit(build_circuit_pool()[0], measure=False)
+    assert circuit.num_qubits == 40 and circuit.num_clbits == 0
+    assert sum(1 for instruction in circuit.data if instruction.operation.name == "x") == 30
+    assert sum(1 for instruction in circuit.data if instruction.operation.name == "xx_plus_yy") == 38
 
 def test_nexus_cost_artifact_is_exact_and_fail_closed():
     import json
