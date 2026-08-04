@@ -37,6 +37,7 @@
 - [x] Harden hardware safety checks for SHA-256 identities, finite HQC inputs, and explicit campaign caps; no submission path was enabled.
 - [x] Complete common sample analysis metrics: spin-sector validity, excitation ranks, support growth, baseline overlap, and optional exact-joint energy/resource-normalized gains.
 - [x] Add explicit frozen BUDGET-SQD S-CORE policy and ablation wrapper; regenerate `score_ablation.json` with primary/ablation separation and selection guard.
+- [x] Tighten exact-joint solver tolerance certification to the declared residual tolerance and record nonzero-count/Python allocation metadata; all 322 existing rows satisfy the tightened criterion.
 
 Execution note: the Windows interpreter lacks the scientific stack. The repository's
 WSL environment `.venv-qtm` has NumPy/SciPy/PySCF/qiskit-addon-sqd/CUDA-Q/CuPy and

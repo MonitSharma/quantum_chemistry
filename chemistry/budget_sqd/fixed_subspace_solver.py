@@ -6,6 +6,7 @@ from __future__ import annotations
 import time
 import tracemalloc
 import sys
+import math
 from dataclasses import dataclass
 import numpy as np
 from typing import Any, Tuple, Sequence
@@ -131,6 +132,8 @@ class ExactJointSCIResult:
     effective_eigensolver_tolerance: float | None
     residual_norm: float | None
     converged: bool | None
+    nonzero_count: int | None = None
+    peak_python_allocated_bytes: int | None = None
 
 def solve_exact_joint_subspace(
     determinants: Sequence[Determinant],
@@ -144,9 +147,12 @@ def solve_exact_joint_subspace(
     Primary matched solver.
     Evaluates exactly the KxK matrix over the given joint determinants.
     """
+    if not math.isfinite(float(tolerance)) or float(tolerance) <= 0.0:
+        raise ValueError("tolerance must be a finite positive number")
     wall_start = time.time()
     cpu_start = time.process_time()
     rss_start = get_process_rss_bytes()
+    tracemalloc.start()
     
     from .slater_condon import build_hamiltonian_matrix
     from scipy.sparse.linalg import eigsh
@@ -155,31 +161,31 @@ def solve_exact_joint_subspace(
     
     norb = h1e.shape[0]
     
-    if not determinants:
-        raise ValueError("Empty determinant basis")
+    try:
+        if not determinants:
+            raise ValueError("Empty determinant basis")
         
-    if len(set(determinants)) != len(determinants):
-        raise ValueError("Duplicate determinants")
+        if len(set(determinants)) != len(determinants):
+            raise ValueError("Duplicate determinants")
         
-    for d in determinants:
-        d.validate(norb, nelec)
+        for d in determinants:
+            d.validate(norb, nelec)
 
-    H_matrix = build_hamiltonian_matrix(determinants, norb, h1e, eri, ecore)
+        H_matrix = build_hamiltonian_matrix(determinants, norb, h1e, eri, ecore)
     
-    if not np.allclose(H_matrix, H_matrix.T, atol=1e-12):
-        raise ValueError("Projected Hamiltonian is not Hermitian")
+        if not np.allclose(H_matrix, H_matrix.T, atol=1e-12):
+            raise ValueError("Projected Hamiltonian is not Hermitian")
     
-    K = len(determinants)
-    converged = True
-    residual_norm = None
-    effective_solver_tolerance = tolerance
+        K = len(determinants)
+        converged = True
+        residual_norm = None
+        effective_solver_tolerance = tolerance
     
-    if K == 1:
-        e_val = H_matrix[0, 0]
-        coeffs = np.array([1.0])
-        residual_norm = 0.0
-    else:
-        try:
+        if K == 1:
+            e_val = H_matrix[0, 0]
+            coeffs = np.array([1.0])
+            residual_norm = 0.0
+        else:
             if K <= 500:
                 evals, evecs = eigh(H_matrix, subset_by_index=[0, 0], driver="evr")
                 e_val = evals[0]
@@ -199,16 +205,17 @@ def solve_exact_joint_subspace(
                 e_val = evals[0]
                 coeffs = evecs[:, 0]
                 
-            # Verify residual
+            # Verify residual against the declared acceptance tolerance, not
+            # a looser undocumented multiple of it.
             residual = H_matrix @ coeffs - e_val * coeffs
             residual_norm = np.linalg.norm(residual)
-            if residual_norm > max(1e-10, tolerance * 10):
+            if residual_norm > tolerance:
                 converged = False
-        except Exception as e:
-            converged = False
-            e_val = np.nan
-            coeffs = np.zeros(K)
-
+            if not np.isfinite(e_val) or not np.all(np.isfinite(coeffs)):
+                raise RuntimeError("exact-joint eigensolver returned non-finite values")
+    finally:
+        _, peak_python_allocated = tracemalloc.get_traced_memory()
+        tracemalloc.stop()
     wall_end = time.time()
     cpu_end = time.process_time()
     rss_end = get_process_rss_bytes()
@@ -223,5 +230,7 @@ def solve_exact_joint_subspace(
         residual_acceptance_tolerance=tolerance,
         effective_eigensolver_tolerance=effective_solver_tolerance,
         residual_norm=residual_norm,
-        converged=converged
+        converged=converged,
+        nonzero_count=int(np.count_nonzero(H_matrix)),
+        peak_python_allocated_bytes=int(peak_python_allocated),
     )
