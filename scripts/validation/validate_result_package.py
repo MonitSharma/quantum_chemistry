@@ -202,6 +202,14 @@ def main() -> int:
         errors.append("independent replication provenance is incomplete")
     if (OUT / "pending_hardware_submission.json").exists() or Path("approvals/ALLOW_FE2S2_BUDGET_SQD_HARDWARE.txt").exists():
         errors.append("hardware approval or pending submission artifact exists")
+    for helper_name in (
+        "run_helios_1e_campaign.py",
+        "run_helios_1e_finalists.py",
+        "run_helios_1e_replication.py",
+    ):
+        helper_source = (Path("scripts/validation") / helper_name).read_text(encoding="utf-8")
+        if "start_execute_job" in helper_source:
+            errors.append(f"BUDGET Helios helper still contains a provider execution call: {helper_name}")
 
     result = {"schema_version": 1, "status": "pass" if not errors else "fail", "errors": errors,
               "checked": {"required_artifacts": len(required), "curve_rows": len(rows),
