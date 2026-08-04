@@ -1,89 +1,35 @@
 {
-  "schema_version": 1,
-  "rows": [
-    {
-      "candidate_id": "generation_1_hf_mst",
-      "principal_anchor_family": "common_asci_anchor",
-      "principal_K": 100,
-      "principal_r": 10,
-      "phase2": {
-        "candidate_id": "generation_1_hf_mst",
-        "phase": "phase2",
-        "anchor_family": "common_asci_anchor",
-        "K": 100,
-        "r": 10,
-        "independent_job_count": 2,
-        "successful_support_job_count": 2,
-        "support_shortfall_job_count": 0,
-        "mean_quantum_gain_Eh": 0.007795913082048855,
-        "median_quantum_gain_Eh": 0.007795913082048855,
-        "std_quantum_gain_Eh": 0.0027968964957685257,
-        "minimum_quantum_gain_Eh": 0.005818208603614039,
-        "maximum_quantum_gain_Eh": 0.009773617560483672,
-        "positive_gain_fraction": 1.0,
-        "mean_strongest_classical_gain_Eh": 0.0031133898932296233,
-        "mean_excess_gain_Eh": 0.004682523188819232,
-        "median_excess_gain_Eh": 0.004682523188819232,
-        "std_excess_gain_Eh": 0.0027968964957685257,
-        "fraction_beating_strongest_classical": 1.0,
-        "quantum_gain_bootstrap_95": {
-          "low": 0.005818208603614039,
-          "high": 0.009773617560483672,
-          "n_bootstrap": 10000
-        },
-        "excess_gain_bootstrap_95": {
-          "low": 0.0027048187103844157,
-          "high": 0.006660227667254048,
-          "n_bootstrap": 10000
-        },
-        "numerical_tolerance_Eh": 1e-10
-      },
-      "cross_budget_positive_K_count": 2,
-      "phase2_100_shot_successful_jobs": 2,
-      "phase2_100_shot_positive_jobs": 1,
-      "conclusion_scope": "candidate-specific; no physical claim"
+  "schema_version": 2,
+  "primary": {
+    "candidate_id": "generation_2_hybrid_angle_3",
+    "anchor_family": "common_asci_anchor",
+    "K": 100,
+    "r": 10,
+    "independent_successful_100_shot_jobs": 5,
+    "positive_gain_jobs": 5,
+    "mean_gain_Eh": 0.010531796622768753,
+    "mean_excess_gain_Eh": 0.0074184067295391285,
+    "excess_gain_bootstrap_95": {
+      "low": 0.003590424534615977,
+      "high": 0.010838724243893694,
+      "n": 20000
     },
-    {
-      "candidate_id": "generation_2_hybrid_angle_3",
-      "principal_anchor_family": "common_asci_anchor",
-      "principal_K": 100,
-      "principal_r": 10,
-      "phase2": {
-        "candidate_id": "generation_2_hybrid_angle_3",
-        "phase": "phase2",
-        "anchor_family": "common_asci_anchor",
-        "K": 100,
-        "r": 10,
-        "independent_job_count": 5,
-        "successful_support_job_count": 4,
-        "support_shortfall_job_count": 1,
-        "mean_quantum_gain_Eh": 0.009362869605098467,
-        "median_quantum_gain_Eh": 0.010179785230548077,
-        "std_quantum_gain_Eh": 0.004523991774881484,
-        "minimum_quantum_gain_Eh": 0.00312700517798703,
-        "maximum_quantum_gain_Eh": 0.013964902781310684,
-        "positive_gain_fraction": 1.0,
-        "mean_strongest_classical_gain_Eh": 0.0031133898932296233,
-        "mean_excess_gain_Eh": 0.006249479711868844,
-        "median_excess_gain_Eh": 0.007066395337318454,
-        "std_excess_gain_Eh": 0.004523991774881484,
-        "fraction_beating_strongest_classical": 1.0,
-        "quantum_gain_bootstrap_95": {
-          "low": 0.0048918580427752545,
-          "high": 0.01301696554197207,
-          "n_bootstrap": 10000
-        },
-        "excess_gain_bootstrap_95": {
-          "low": 0.0017784681495456311,
-          "high": 0.009903575648742446,
-          "n_bootstrap": 10000
-        },
-        "numerical_tolerance_Eh": 1e-10
-      },
-      "cross_budget_positive_K_count": 1,
-      "phase2_100_shot_successful_jobs": 4,
-      "phase2_100_shot_positive_jobs": 1,
-      "conclusion_scope": "candidate-specific; no physical claim"
-    }
-  ]
+    "all_labels": [
+      "phase2-g2-replication-001",
+      "phase2-g2-replication-002",
+      "phase2-g2-replication-003",
+      "phase2-g2-replication-004",
+      "phase3-g2-replication-005"
+    ],
+    "additional_job_successfully_obtained": true,
+    "K_100_mean_excess_Eh": 0.006249479711868844,
+    "K_100_positive": true,
+    "K_250_mean_excess_Eh": 0.010378925084637558,
+    "K_250_positive": true,
+    "K_500_mean_excess_Eh": 0.010789201302912943,
+    "K_500_positive": true,
+    "K_1000_mean_excess_Eh": 0.010792720289487079,
+    "K_1000_positive": true
+  },
+  "outcome_basis": "corrected fixed-budget analysis; no physical claim"
 }

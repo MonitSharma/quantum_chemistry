@@ -1,8 +1,9 @@
 {
-  "schema_version": 1,
-  "pilot_commit": "08f136ca5a38e0a07897fbffcd6cd8270dcd64c0",
-  "phase2_target": "Helios-1E",
+  "schema_version": 2,
+  "fixed_budget_protocol": "chemistry/budget_sqd/fixed_budget.py",
+  "phase3_authorization": "approvals/ALLOW_FE2S2_HELIOS_1E_PHASE3.json",
+  "phase3_ledger": "emulator_budget_ledger_phase3.json",
+  "raw_phase3_directory": "helios_1e_phase3_raw_samples",
   "physical_jobs_submitted": 0,
-  "raw_sample_directory": "helios_1e_phase2_raw_samples",
-  "ledger": "emulator_budget_ledger_phase2.json"
+  "outcome": "REPRODUCIBLE_CANDIDATE_SPECIFIC_SUPPORT_WITHOUT_CHEMISTRY_DESIGN_ATTRIBUTION"
 }

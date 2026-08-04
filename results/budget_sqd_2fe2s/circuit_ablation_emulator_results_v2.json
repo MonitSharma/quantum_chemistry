@@ -1,0 +1,393 @@
+{
+  "schema_version": 2,
+  "target": "Helios-1E",
+  "rows": [
+    {
+      "job_identity": "bdb2ab618544e7ab89466e47ec98e406b7fc5311f94d2b003f925d2cff7d43de",
+      "target": "Helios-1E",
+      "candidate_id": "phase3_ablation_uniform_angles",
+      "variant_id": "phase3_ablation_uniform_angles",
+      "purpose": "ablation_discovery",
+      "independent_label": "phase3-uniform-25-001",
+      "shots": 25,
+      "predicted_hqc": 13.0,
+      "actual_hqc": 12.47,
+      "status": "completed",
+      "source_sha256": "74cd859262b2db39311e352a51fa64c01b39dde36722452d223d025fea5b50ed",
+      "parameter_hash": "f6bda3ae60933a83fe5fa7462f99f0d31d20bfb94fe16d855cb0bb49beeb4de8",
+      "hugr_hash": "a6f15a632cc1d2fa8dff8ebca2ec95823d9c591b03bcb5408a014379d3aeea6e",
+      "provider_error": null,
+      "particle_valid_rate": 0.96,
+      "unique_valid_support": 5,
+      "support_status": "support_shortfall",
+      "anchor_size": 90,
+      "returned_r": 3,
+      "final_cardinality": 93,
+      "fallback_used": false,
+      "support_source_is_explicit": true,
+      "ordered_additions": [
+        {
+          "alpha": 98175,
+          "beta": 32767
+        },
+        {
+          "alpha": 556031,
+          "beta": 32767
+        },
+        {
+          "alpha": 61439,
+          "beta": 32767
+        }
+      ],
+      "addition_hash": "2ab78c90ec31c63d83fc8d74c18e6f2af46046d518f5fcbf374edf5c1b54a397"
+    },
+    {
+      "job_identity": "0faeb214416648e041df4030c0a45f34eb0dbd61f277dc97d95faf43fb49c6d5",
+      "target": "Helios-1E",
+      "candidate_id": "phase3_ablation_shuffled_angles",
+      "variant_id": "phase3_ablation_shuffled_angles",
+      "purpose": "ablation_discovery",
+      "independent_label": "phase3-shuffled-25-001",
+      "shots": 25,
+      "predicted_hqc": 13.0,
+      "actual_hqc": 12.47,
+      "status": "completed",
+      "source_sha256": "1170a3c0e05f9306cee9c5cc1e1b7f1fdf3a4bd864b5a8125d442eb4bdf7a6b5",
+      "parameter_hash": "fe6bb6f01f95912d98bf448727bdf309120553e4c495039c085f7c859abe3eba",
+      "hugr_hash": "fb09984fd282ae9ca0bda67eedb65637e916a0ac1f3e53d096b69f6b83043a41",
+      "provider_error": null,
+      "particle_valid_rate": 0.84,
+      "unique_valid_support": 8,
+      "support_status": "support_shortfall",
+      "anchor_size": 90,
+      "returned_r": 6,
+      "final_cardinality": 96,
+      "fallback_used": false,
+      "support_source_is_explicit": true,
+      "ordered_additions": [
+        {
+          "alpha": 32767,
+          "beta": 159743
+        },
+        {
+          "alpha": 163583,
+          "beta": 32767
+        },
+        {
+          "alpha": 63487,
+          "beta": 65503
+        },
+        {
+          "alpha": 557054,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 65471
+        },
+        {
+          "alpha": 294907,
+          "beta": 32767
+        }
+      ],
+      "addition_hash": "c383f8f6ea4476d80509f512772a5e567539e17e2980290fe769f1f44517d321"
+    },
+    {
+      "job_identity": "423a5f951a5ff78771d737907c9b0d235313e11031164296eda4f48b759314ba",
+      "target": "Helios-1E",
+      "candidate_id": "phase3_ablation_reversed_weight_angle_mapping",
+      "variant_id": "phase3_ablation_reversed_weight_angle_mapping",
+      "purpose": "ablation_discovery",
+      "independent_label": "phase3-reversed-25-001",
+      "shots": 25,
+      "predicted_hqc": 13.0,
+      "actual_hqc": 12.47,
+      "status": "completed",
+      "source_sha256": "6ac808d3139bd3fb4415debc6c4cc34f6d620c0cae26c98417df8f475ac1a9e6",
+      "parameter_hash": "706030f41f29f0edf6e39dd332328634d0a3c77f94fec4f9ec87f3d5d62ea8e8",
+      "hugr_hash": "d987af52123428c4d0b04a6f52143970a298ef508b6ccde896914700d9ac4092",
+      "provider_error": null,
+      "particle_valid_rate": 0.96,
+      "unique_valid_support": 6,
+      "support_status": "support_shortfall",
+      "anchor_size": 90,
+      "returned_r": 5,
+      "final_cardinality": 95,
+      "fallback_used": false,
+      "support_source_is_explicit": true,
+      "ordered_additions": [
+        {
+          "alpha": 163583,
+          "beta": 32767
+        },
+        {
+          "alpha": 290815,
+          "beta": 32767
+        },
+        {
+          "alpha": 557054,
+          "beta": 32767
+        },
+        {
+          "alpha": 65503,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 98287
+        }
+      ],
+      "addition_hash": "fa7927cb426425d8ecdd9ba1bf93076b454373b4d043ef26d1848af3b15e626f"
+    },
+    {
+      "job_identity": "f81c5a3a1321db73230b501228e3c296e9d124920301152777d95164919bdf89",
+      "target": "Helios-1E",
+      "candidate_id": "phase3_ablation_random_matched_spanning_tree",
+      "variant_id": "phase3_ablation_random_matched_spanning_tree",
+      "purpose": "ablation_discovery",
+      "independent_label": "phase3-random-tree-25-001",
+      "shots": 25,
+      "predicted_hqc": 13.0,
+      "actual_hqc": 12.47,
+      "status": "completed",
+      "source_sha256": "464eec07d4617bba7f0c66e36935093f45ff991e7c0460e0d2fb62fa03b8d3c4",
+      "parameter_hash": "7af5dc6a9db5abf7e42cd394d99d78b37e22080086057e749751f27c8b92f642",
+      "hugr_hash": "9bbf5fd1d5fb42ca9c90b7ca898c3a1bf7c78b660f37cd2515e6d9016bf98f2f",
+      "provider_error": null,
+      "particle_valid_rate": 0.96,
+      "unique_valid_support": 5,
+      "support_status": "support_shortfall",
+      "anchor_size": 90,
+      "returned_r": 4,
+      "final_cardinality": 94,
+      "fallback_used": false,
+      "support_source_is_explicit": true,
+      "ordered_additions": [
+        {
+          "alpha": 32767,
+          "beta": 64511
+        },
+        {
+          "alpha": 32767,
+          "beta": 98271
+        },
+        {
+          "alpha": 32767,
+          "beta": 65531
+        },
+        {
+          "alpha": 65531,
+          "beta": 32767
+        }
+      ],
+      "addition_hash": "a37c46cebcda9aba6d9e9cf27ee9d0160b6c599014234e3d94e077c3f1920706"
+    },
+    {
+      "job_identity": "ac9ae091da58198595736073f75ebaecc70941a1e52b2dadcf901282a248146c",
+      "target": "Helios-1E",
+      "candidate_id": "phase3_ablation_uniform_angles",
+      "variant_id": "phase3_ablation_uniform_angles",
+      "purpose": "ablation_replication_100",
+      "independent_label": "phase3-uniform-100-001",
+      "shots": 100,
+      "predicted_hqc": 35.0,
+      "actual_hqc": 0.0,
+      "status": "failed",
+      "source_sha256": "74cd859262b2db39311e352a51fa64c01b39dde36722452d223d025fea5b50ed",
+      "parameter_hash": "f6bda3ae60933a83fe5fa7462f99f0d31d20bfb94fe16d855cb0bb49beeb4de8",
+      "hugr_hash": "a6f15a632cc1d2fa8dff8ebca2ec95823d9c591b03bcb5408a014379d3aeea6e",
+      "provider_error": "Job errored with detail: Selene error: Parsing error: Unexpected end of stream (code: 1000)"
+    },
+    {
+      "job_identity": "177fec54e0f9ef3dfd00c15521e6b258f55283f485ed3298d0dd6cfa2b50412f",
+      "target": "Helios-1E",
+      "candidate_id": "phase3_ablation_uniform_angles",
+      "variant_id": "phase3_ablation_uniform_angles",
+      "purpose": "ablation_replication_100",
+      "independent_label": "phase3-uniform-100-002",
+      "shots": 100,
+      "predicted_hqc": 35.0,
+      "actual_hqc": 0.0,
+      "status": "failed",
+      "source_sha256": "74cd859262b2db39311e352a51fa64c01b39dde36722452d223d025fea5b50ed",
+      "parameter_hash": "f6bda3ae60933a83fe5fa7462f99f0d31d20bfb94fe16d855cb0bb49beeb4de8",
+      "hugr_hash": "a6f15a632cc1d2fa8dff8ebca2ec95823d9c591b03bcb5408a014379d3aeea6e",
+      "provider_error": "Job errored with detail: Selene error: Parsing error: Unexpected end of stream (code: 1000)"
+    },
+    {
+      "job_identity": "1a43098e9ed06ed179d66be5366197e7944a1ce9ad3cf56b9fc115864a1c5c67",
+      "target": "Helios-1E",
+      "candidate_id": "phase3_ablation_shuffled_angles",
+      "variant_id": "phase3_ablation_shuffled_angles",
+      "purpose": "ablation_replication_100",
+      "independent_label": "phase3-shuffled-100-001",
+      "shots": 100,
+      "predicted_hqc": 35.0,
+      "actual_hqc": 0.0,
+      "status": "failed",
+      "source_sha256": "1170a3c0e05f9306cee9c5cc1e1b7f1fdf3a4bd864b5a8125d442eb4bdf7a6b5",
+      "parameter_hash": "fe6bb6f01f95912d98bf448727bdf309120553e4c495039c085f7c859abe3eba",
+      "hugr_hash": "fb09984fd282ae9ca0bda67eedb65637e916a0ac1f3e53d096b69f6b83043a41",
+      "provider_error": "Job errored with detail: Selene error: Parsing error: Unexpected end of stream (code: 1000)"
+    },
+    {
+      "job_identity": "d412288d0875e9b937b57c39674624c28c4e2a158671181279531c04b3f406e7",
+      "target": "Helios-1E",
+      "candidate_id": "phase3_ablation_shuffled_angles",
+      "variant_id": "phase3_ablation_shuffled_angles",
+      "purpose": "ablation_replication_100",
+      "independent_label": "phase3-shuffled-100-002",
+      "shots": 100,
+      "predicted_hqc": 35.0,
+      "actual_hqc": 34.88,
+      "status": "completed",
+      "source_sha256": "1170a3c0e05f9306cee9c5cc1e1b7f1fdf3a4bd864b5a8125d442eb4bdf7a6b5",
+      "parameter_hash": "fe6bb6f01f95912d98bf448727bdf309120553e4c495039c085f7c859abe3eba",
+      "hugr_hash": "fb09984fd282ae9ca0bda67eedb65637e916a0ac1f3e53d096b69f6b83043a41",
+      "provider_error": null,
+      "particle_valid_rate": 0.94,
+      "unique_valid_support": 29,
+      "support_status": "ok",
+      "anchor_size": 90,
+      "returned_r": 10,
+      "final_cardinality": 100,
+      "fallback_used": false,
+      "support_source_is_explicit": true,
+      "ordered_additions": [
+        {
+          "alpha": 32767,
+          "beta": 159743
+        },
+        {
+          "alpha": 65503,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 65503
+        },
+        {
+          "alpha": 163583,
+          "beta": 32767
+        },
+        {
+          "alpha": 356335,
+          "beta": 32767
+        },
+        {
+          "alpha": 49151,
+          "beta": 163583
+        },
+        {
+          "alpha": 98287,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 49151
+        },
+        {
+          "alpha": 32767,
+          "beta": 327611
+        },
+        {
+          "alpha": 57343,
+          "beta": 98287
+        }
+      ],
+      "addition_hash": "d0618ce023fc59fb7466f563232d09ac4bfb9b7d5462562aba956ffee1514c53",
+      "fixed_budget_gain_Eh": 0.003139600766132844,
+      "strongest_classical_gain_Eh": 0.0031133898932296233,
+      "excess_gain_Eh": 2.621087290322066e-05,
+      "solver_residual": 5.744163995090717e-14
+    },
+    {
+      "job_identity": "bc1b9b6751285de380e138de6bc805d6765044db18053d1b8ffcf9b6abf6f082",
+      "target": "Helios-1E",
+      "candidate_id": "phase3_ablation_random_matched_spanning_tree",
+      "variant_id": "phase3_ablation_random_matched_spanning_tree",
+      "purpose": "ablation_replication_100",
+      "independent_label": "phase3-random-tree-100-001",
+      "shots": 100,
+      "predicted_hqc": 35.0,
+      "actual_hqc": 0.0,
+      "status": "failed",
+      "source_sha256": "464eec07d4617bba7f0c66e36935093f45ff991e7c0460e0d2fb62fa03b8d3c4",
+      "parameter_hash": "7af5dc6a9db5abf7e42cd394d99d78b37e22080086057e749751f27c8b92f642",
+      "hugr_hash": "9bbf5fd1d5fb42ca9c90b7ca898c3a1bf7c78b660f37cd2515e6d9016bf98f2f",
+      "provider_error": "Job errored with detail: Selene error: Parsing error: Unexpected end of stream (code: 1000)"
+    },
+    {
+      "job_identity": "50f2f1c6d7d2e1a0df9313231a592e4aec842b9141b5ca3707db07f4b68b295e",
+      "target": "Helios-1E",
+      "candidate_id": "phase3_ablation_random_matched_spanning_tree",
+      "variant_id": "phase3_ablation_random_matched_spanning_tree",
+      "purpose": "ablation_replication_100",
+      "independent_label": "phase3-random-tree-100-002",
+      "shots": 100,
+      "predicted_hqc": 35.0,
+      "actual_hqc": 34.88,
+      "status": "completed",
+      "source_sha256": "464eec07d4617bba7f0c66e36935093f45ff991e7c0460e0d2fb62fa03b8d3c4",
+      "parameter_hash": "7af5dc6a9db5abf7e42cd394d99d78b37e22080086057e749751f27c8b92f642",
+      "hugr_hash": "9bbf5fd1d5fb42ca9c90b7ca898c3a1bf7c78b660f37cd2515e6d9016bf98f2f",
+      "provider_error": null,
+      "particle_valid_rate": 0.91,
+      "unique_valid_support": 15,
+      "support_status": "ok",
+      "anchor_size": 90,
+      "returned_r": 10,
+      "final_cardinality": 100,
+      "fallback_used": false,
+      "support_source_is_explicit": true,
+      "ordered_additions": [
+        {
+          "alpha": 32767,
+          "beta": 162815
+        },
+        {
+          "alpha": 548863,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 294909
+        },
+        {
+          "alpha": 32767,
+          "beta": 98271
+        },
+        {
+          "alpha": 162815,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 64511
+        },
+        {
+          "alpha": 64511,
+          "beta": 32767
+        },
+        {
+          "alpha": 294909,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 65531
+        },
+        {
+          "alpha": 98271,
+          "beta": 32767
+        }
+      ],
+      "addition_hash": "82eddfb5cfe95b043c074b22970ae06d360e24d579a117601441c6b13720219f",
+      "fixed_budget_gain_Eh": 0.00019711666220700863,
+      "strongest_classical_gain_Eh": 0.0031133898932296233,
+      "excess_gain_Eh": -0.0029162732310226147,
+      "solver_residual": 1.9061925305184085e-14
+    }
+  ],
+  "provider_failures_are_not_negative_chemistry_results": true
+}

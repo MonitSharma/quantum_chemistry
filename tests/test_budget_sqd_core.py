@@ -288,7 +288,7 @@ def test_quantum_frequency_ordering_uses_first_seen_ties_not_lexical_order():
     second = Determinant(5, 5).to_bool_array(3)
     samples = np.asarray([second, first, second, first], dtype=bool)
     ordering, metadata = rank_quantum_samples(samples, nelec=(2, 2))
-    assert ordering == [second, first]
+    assert ordering == [Determinant(5, 5), Determinant(3, 3)]
     assert metadata["frequency_ordering"].startswith("frequency_descending")
 
 def test_fixed_budget_row_rejects_expanded_space_and_missing_comparator():
@@ -309,3 +309,22 @@ def test_local_promotion_and_emulator_boundaries_are_explicit():
     with open("results/budget_sqd_2fe2s/emulator_replication.json", encoding="utf-8") as handle:
         replication=json.load(handle)
     assert replication["identical_hugr"] is True and replication["retuning"] is False
+
+def test_phase3_authorization_and_package_gates():
+    from chemistry.budget_sqd.phase3_protocol import load_authorization, validate_cost
+    auth = load_authorization()
+    assert auth["target"] == "Helios-1E" and auth["physical_execution_allowed"] is False
+    with pytest.raises(RuntimeError, match="confidence"):
+        validate_cost(10.0, 94.9, 0.0)
+    with pytest.raises(RuntimeError, match="1250"):
+        validate_cost(10.0, 95.0, 1245.0)
+    import json
+    with open("results/budget_sqd_2fe2s/phase3_result_package_validation.json", encoding="utf-8") as handle:
+        assert json.load(handle)["status"] == "pass"
+
+def test_claim_ledger_and_outcome_are_qualified():
+    claim = open("results/budget_sqd_2fe2s/CLAIM_LEDGER.md", encoding="utf-8").read()
+    report = open("results/budget_sqd_2fe2s/FINAL_REPORT.md", encoding="utf-8").read()
+    assert "superseded_by_fixed_budget_reanalysis" in claim
+    assert "unsupported" in claim
+    assert "REPRODUCIBLE_CANDIDATE_SPECIFIC_SUPPORT_WITHOUT_CHEMISTRY_DESIGN_ATTRIBUTION" in report

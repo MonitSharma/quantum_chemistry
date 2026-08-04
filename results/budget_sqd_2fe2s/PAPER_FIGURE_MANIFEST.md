@@ -1,5 +1,28 @@
-# Figure manifest
+# Paper figure manifest
 
-- Per-job validity and unique-support panels
-- Shot-scaling points with failed attempts marked
-- ASCI convergence 1/2/4/8/16
+- `figures/01_classical_continuation_gain_vs_r.png`
+- `figures/02_corrected_quantum_gain_by_job.png`
+- `figures/03_excess_gain_strongest_classical.png`
+- `figures/04_gain_distribution_jobs.png`
+- `figures/05_result_vs_K_100.png`
+- `figures/05_result_vs_K_1000.png`
+- `figures/05_result_vs_K_250.png`
+- `figures/05_result_vs_K_500.png`
+- `figures/06_result_vs_r.png`
+- `figures/07_unique_support_vs_shots.png`
+- `figures/08_novel_support_vs_shots.png`
+- `figures/09_fixed_budget_gain_vs_shots.png`
+- `figures/10_gain_per_HQC.png`
+- `figures/11_support_overlap_heatmap.png`
+- `figures/12_chemistry_vs_ablations.png`
+- `figures/13_particle_validity_controls.png`
+- `figures/14_invalid_sector_distribution.png`
+- `figures/15_asci_convergence.png`
+- `figures/16_expanded_vs_fixed_budget.png`
+- `figures/17_provider_success_failure.png`
+- `figures/determinant_overlap_heatmap.png`
+- `figures/energy_error_vs_K.png`
+- `figures/energy_error_vs_peak_memory.png`
+- `figures/energy_error_vs_wall_time.png`
+- `figures/marginal_gain_vs_K.png`
+- `figures/stochastic_confidence_intervals.png`

@@ -1,2 +1,16 @@
-% Phase-two methods
-% Helios-1E only; immutable pilot ancestry; 95% cost confidence; no physical jobs.
+\section{Methods}
+\subsection{Active space and determinant representation}
+We study the canonical [2Fe--2S] instance with 30 electrons in 20 spatial orbitals, represented in the fixed $(N_\alpha,N_\beta)=(15,15)$ sector. A joint determinant is the pair of integer occupation bit strings $(\alpha,\beta)$. All projected Hamiltonians are built directly in this joint basis using the Slater--Condon matrix elements and the frozen canonical NPZ integrals.
+
+\subsection{Fixed-budget BUDGET-SQD}
+For a determinant set $\mathcal S$, the reported energy is $E(\mathcal S)=\lambda_{\min}[H|_{\mathrm{span}(\mathcal S)}]$. For every target budget $K\in\{100,250,500,1000\}$ and replacement size $r\in\{1,2,5,10\}$, the anchor contains exactly $K-r$ unique determinants. The proposal stream is scanned without padding; determinants already in the anchor are excluded and proposals are stably deduplicated. A primary row is valid only when the returned support is exactly $r$, the final set has exactly $K$ unique determinants, fallback is false, and the support source is explicit.
+
+\subsection{Quantum ordering and classical comparators}
+Valid sampled determinants are ordered by observed frequency descending, first-seen shot index ascending, alpha integer ascending, and beta integer ascending. No Hamiltonian score or final gain is used to rerank the primary quantum support. Uniform, HF-coupling, MP2-proxy, denominator, diagonal-connected, HF singles/doubles diagonal, and ASCI proposals are evaluated from common declared anchor families. ASCI convergence is assessed with $|E_t-E_{t-1}|<10^{-6}E_h$ and top-support Jaccard at least 0.99.
+
+\subsection{Circuit generation and emulator protocol}
+Chemistry-informed candidates use number-preserving Givens/XX+YY rotations on 40 qubits initialized from the Hartree--Fock determinant. Phase-three jobs were restricted to Helios-1E, with physical execution disabled, 95\% minimum cost confidence, a 100-HQC per-job cap, and a 1,250-HQC campaign cap. Every submitted job has source, parameter, HUGR, raw-result, and sample hashes.
+
+\subsection{Statistics and controls}
+Independent Nexus jobs, not shots or prefixes, are the replication unit. For each job we calculate particle validity, support, duplicate rate, entropy, projected gain, strongest-classical excess gain, bootstrap intervals, and leave-one-job-out sensitivity. Local ablations use 1,000 ideal shots and five validation seeds. The ablation set includes uniform, shuffled, reversed weight-angle, random-tree, random angle-multiset, near-zero, and graph-only controls. Validity controls include HF-only, one Givens layer, matched-depth near-zero, and matched-depth random-angle circuits. Sector deviations are retained as $(\Delta N_\alpha,\Delta N_\beta)$ records.
+

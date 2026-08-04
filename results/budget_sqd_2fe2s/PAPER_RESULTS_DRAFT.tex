@@ -1,2 +1,12 @@
-% Phase-two results
-% Report independent per-job support, validity, strict gains, and provider failures separately.
+\section{Results}
+\subsection{Corrected fixed-budget reanalysis}
+The preserved pilot and phase-two samples were reanalysed in 576 quantum rows across three anchor families and the full $(K,r)$ grid. 480 rows satisfy the fixed-budget invariants and 96 are explicit support shortfalls. The earlier fixed-$A_{99}$ gains remain archived as enlarged-space diagnostics and are superseded for primary comparison.
+
+Generation 2 has five successful independent 100-shot jobs after one phase-three replication. At $K=100,r=10$, all five have positive fixed-budget gains and the mean excess over the strongest matched classical continuation is approximately $0.0074184\,E_h$; the independent-job bootstrap interval is recorded in `candidate_fixed_budget_summary.json`. The phase-two-only result is positive at $K=100,250,500,1000$ for $r=10$.
+
+\subsection{Ablations and validity}
+All seven required ablations passed local structural/screening checks or were rejected by explicit promotion gates. Four were promoted to Helios-1E 25-shot discovery. Three validity controls completed 100-shot jobs; the random-angle control failed at the provider with a parsing error. Shuffled-angle and random-tree controls each produced one successful 100-shot replication, while several other attempts failed with the same provider parser error. Consequently, the result supports candidate-specific determinant discovery but does not establish chemistry-informed design attribution.
+
+\subsection{Scaling, support stability, and accounting}
+Shot-prefix scaling is reported as a within-job diagnostic and never as independent replication. Support overlap, weighted overlap, shared novel determinants, invalid-sector distributions, and gain-per-HQC are reported in the v2 machine-readable artifacts and figures. The phase-three ledger records 15 submitted Helios-1E jobs, 10 successful sample-producing jobs, five provider failures, predicted spend 396 HQC, actual charged spend 217.72 HQC, and zero physical jobs.
+

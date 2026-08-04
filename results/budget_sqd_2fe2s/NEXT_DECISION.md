@@ -1,3 +1,5 @@
 # Next decision
 
-Proceed only with further Helios-1E emulator work if a new explicit authorization is issued. Do not infer physical authorization from this package.
+`PROMISING_FIXED_BUDGET_RESULT_REQUIRES_METHOD_EXTENSION`
+
+The corrected emulator result is reproducible and candidate-specific, but chemistry-informed design attribution requires a more stable provider/parser path and complete matched ablation replication. Do not submit physical jobs.

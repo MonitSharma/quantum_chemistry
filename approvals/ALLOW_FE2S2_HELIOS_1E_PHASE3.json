@@ -1,0 +1,13 @@
+{
+  "target": "Helios-1E",
+  "physical_execution_allowed": false,
+  "purpose": "fixed-budget validation, ablations and controls",
+  "preferred_additional_spend_hqc": 750.0,
+  "hard_additional_spend_cap_hqc": 1250.0,
+  "per_job_hard_cap_hqc": 100.0,
+  "minimum_cost_confidence_percent": 95.0,
+  "phase2_completion_commit": "0dcce8c50e12628e46bb0722332c7a32a03a5e6c",
+  "fixed_budget_analysis_protocol_sha256": "c5e790bc2683f260437eb7f5e2babd426896dfbc8f6eedf08210ad53a2e53ef7",
+  "branch": "codex/budget-sqd-2fe2s-final-validation",
+  "timestamp": "2026-08-04T09:34:47Z"
+}
