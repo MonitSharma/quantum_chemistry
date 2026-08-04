@@ -138,12 +138,10 @@ def main() -> int:
             raise RuntimeError(f"exact cost/confidence unavailable for {candidate.candidate_id}; no execution permitted")
         ledger["candidates"][candidate.candidate_id] = record
         records.append((candidate, ref, record))
-    (OUT / "helios_1e_jobs.json").write_text(json.dumps({"schema_version": 1, "mode": "cost_only" if not args.execute else "execute", "target": TARGET, "project": ledger["project"], "candidates": [r[2] for r in records], "submitted_jobs": 0}, indent=2) + "\n", encoding="utf-8")
+    (OUT / "helios_1e_jobs.json").write_text(json.dumps({"schema_version": 1, "mode": "cost_only", "target": TARGET, "project": ledger["project"], "candidates": [r[2] for r in records], "submitted_jobs": 0}, indent=2) + "\n", encoding="utf-8")
     ledger["status"] = "costed_not_submitted"
     (OUT / "emulator_budget_ledger.json").write_text(json.dumps(ledger, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"status": ledger["status"], "candidates": len(records), "target": TARGET, "submitted_jobs": 0}))
-    return 0
-
     return 0
 
 
