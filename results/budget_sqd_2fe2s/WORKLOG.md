@@ -32,6 +32,7 @@
 - [x] Remove the conflicting optional qiskit-aer-gpu/cuQuantum stack from `.venv-qtm`; `pip check`, CuPy, CUDA-Q, and the default WSL suite are clean afterward.
 - [x] Make circuit connectivity explicit as a connected spatial-orbital projection while retaining separate alpha/beta number conservation.
 - [x] Add bounded DMRG CLI controls and run bounded 12- and 24-sweep M=16/32 attempts; preserve the improved but still `partial` strict status.
+- [x] Disable new Helios-1E/emulator execution paths; preserve historical job artifacts while enforcing the submission-free task boundary.
 
 Execution note: the Windows interpreter lacks the scientific stack. The repository's
 WSL environment `.venv-qtm` has NumPy/SciPy/PySCF/qiskit-addon-sqd/CUDA-Q/CuPy and

@@ -26,7 +26,7 @@ Dice/SHCI is unavailable, the canonical CCSD diagnostic did not converge and is 
 
 ## Hardware boundary
 
-Helios-1E emulator jobs were submitted only after the local promotion gate and exact-cost checks; their predicted campaign cost and provider-reported actual costs are recorded in `emulator_budget_ledger.json`. No physical Helios job was submitted, and no hardware approval artifact was created.
+Historical Helios-1E emulator jobs from the continuation record were submitted after the local promotion gate; their predicted campaign cost and provider-reported actual costs are preserved in `emulator_budget_ledger.json`. No physical Helios job was submitted, and no hardware approval artifact was created. The current repository boundary is stricter: `run_helios_1e_campaign.py` refuses `--execute`, so no new paid emulator or hardware job can be created by this task.
 
 ## Continuation-plan scientific results
 

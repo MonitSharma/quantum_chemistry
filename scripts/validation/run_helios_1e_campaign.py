@@ -1,8 +1,9 @@
-"""Strictly capped Helios-1E smoke/discovery/replication campaign.
+"""Non-submitting Helios-1E preflight for locally promoted candidates.
 
-Default mode only compiles/uploads/costs the locally promoted candidates.  The
-execution path is explicit, target-allowlisted, cost-gated, and records raw
-Qsys results before analysis.  It cannot target Helios-1 or Helios-1SC.
+This repository task is deliberately submission-free.  The historical
+Helios-1E records in the result package are preserved as provenance, but this
+script cannot create a new emulator or hardware job.  It may compile, upload,
+and cost programs for preflight only.
 """
 from __future__ import annotations
 
@@ -94,9 +95,14 @@ def _append_ledger(ledger: dict, event: dict) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--execute", action="store_true", help="submit the strictly capped Helios-1E campaign")
+    parser.add_argument("--execute", action="store_true", help="deprecated: execution is disabled by the repository safety boundary")
     parser.add_argument("--system", default="results/fe2s2_classical/fe2s2_40q_rhf_basis.npz")
     args = parser.parse_args()
+    if args.execute:
+        raise RuntimeError(
+            "submission disabled: this task permits Helios-1E compilation/costing only; "
+            "historical emulator records are preserved and no new job may be created"
+        )
     if TARGET != "Helios-1E": raise RuntimeError("target allowlist invariant failed")
     candidates = _promoted_candidates()
     if not candidates: raise RuntimeError("no locally promoted candidates; refusing emulator action")
@@ -109,7 +115,9 @@ def main() -> int:
               "original_balance_status": "not_exposed_by_qnexus_0.46.0_public_api",
               "authorized_soft_cap_hqc": 150.0, "authorized_hard_cap_hqc": HARD_CAP_HQC,
               "target": TARGET, "project": {"name": PROJECT_NAME, "id": str(getattr(project, "id", ""))},
-              "events": [], "candidates": {}, "submitted_jobs": 0, "execution_enabled": args.execute,
+              "events": [], "candidates": {}, "submitted_jobs": 0,
+              "execution_enabled": False,
+              "submission_boundary": "disabled_for_current_task",
               "cumulative_predicted_hqc": 0.0,
               "timestamp_utc": datetime.now(timezone.utc).isoformat()}
     records = []
@@ -131,52 +139,11 @@ def main() -> int:
         ledger["candidates"][candidate.candidate_id] = record
         records.append((candidate, ref, record))
     (OUT / "helios_1e_jobs.json").write_text(json.dumps({"schema_version": 1, "mode": "cost_only" if not args.execute else "execute", "target": TARGET, "project": ledger["project"], "candidates": [r[2] for r in records], "submitted_jobs": 0}, indent=2) + "\n", encoding="utf-8")
-    if not args.execute:
-        ledger["status"] = "costed_not_submitted"
-        (OUT / "emulator_budget_ledger.json").write_text(json.dumps(ledger, indent=2) + "\n", encoding="utf-8")
-        print(json.dumps({"status": ledger["status"], "candidates": len(records), "target": TARGET, "submitted_jobs": 0}))
-        return 0
-
-    backend_config = _helios_config(qnx)
-    raw_dir = OUT / "helios_1e_raw_samples"; raw_dir.mkdir(parents=True, exist_ok=True)
-    completed = []
-    # Smoke best local candidate, then discover both promoted candidates at 25.
-    ordered = sorted(records, key=lambda item: item[2]["candidate_id"])
-    smoke = ordered[0]
-    jobs = [("smoke", smoke, 10)] + [("discovery", item, 25) for item in ordered]
-    for label, (candidate, ref, record), shots in jobs:
-        cost = record["costs"][str(shots)]
-        predicted = float(cost["predicted_hqc"]); max_cost = max(6.0, math.ceil(predicted * 1.15))
-        if ledger["cumulative_predicted_hqc"] + predicted > HARD_CAP_HQC: raise RuntimeError("campaign cap exceeded before submission")
-        job = qnx.start_execute_job(programs=[ref], backend_config=backend_config, n_shots=[shots], n_qubits=[40], max_cost=[max_cost], project=project, name=f"budget-sqd-{label}-{candidate.candidate_id}-{shots}", description="BUDGET-SQD promoted local candidate; no physical execution")
-        job_id = str(getattr(job, "id", job))
-        event = {"status": "submitted", "label": label, "candidate_id": candidate.candidate_id, "shots": shots,
-                 "predicted_hqc": predicted, "max_cost_hqc": max_cost, "job_ref": job_id,
-                 "program_hash": record["hugr_sha256"], "timestamp_utc": datetime.now(timezone.utc).isoformat()}
-        _append_ledger(ledger, event); ledger["submitted_jobs"] += 1
-        (OUT / "emulator_budget_ledger.json").write_text(json.dumps(ledger, indent=2) + "\n", encoding="utf-8")
-        try:
-            qnx.jobs.wait_for(job); result_refs = qnx.jobs.results(job); result = result_refs[0].download_result()
-        except Exception as exc:
-            status = qnx.jobs.status(job)
-            event.update({"status": "error", "error": f"{type(exc).__name__}: {exc}",
-                          "provider_status": getattr(status, "status", None).value if getattr(status, "status", None) else None,
-                          "provider_error_detail": getattr(status, "error_detail", None),
-                          "actual_hqc": float(getattr(status, "cost", 0.0) or 0.0),
-                          "provider_confirmed_zero_charge": float(getattr(status, "cost", 0.0) or 0.0) == 0.0})
-            (OUT / "emulator_budget_ledger.json").write_text(json.dumps(ledger, indent=2, default=str) + "\n", encoding="utf-8")
-            (OUT / "helios_1e_jobs.json").write_text(json.dumps({"schema_version": 1, "mode": "execute", "target": TARGET, "project": ledger["project"], "candidates": [r[2] for r in records], "failed_event": event, "submitted_jobs": ledger["submitted_jobs"]}, indent=2, default=str) + "\n", encoding="utf-8")
-            raise
-        rows = _rows_from_qsys(result); raw_path = raw_dir / f"{candidate.candidate_id}_{label}_{shots}_shots.npz"; np.savez_compressed(raw_path, samples=rows)
-        dets = _qsys_determinants(rows); valid = [d for d in dets if d.is_valid(*system.nelec)]
-        completed.append({"label": label, "candidate_id": candidate.candidate_id, "shots": shots, "job_ref": job_id,
-                          "predicted_hqc": predicted, "observed_shots": len(rows), "particle_valid_rate": len(valid) / max(len(rows), 1),
-                          "unique_valid": len(set(valid)), "raw_path": str(raw_path), "raw_sha256": hashlib.sha256(raw_path.read_bytes()).hexdigest()})
-    ledger["status"] = "completed_smoke_and_discovery"
-    ledger["completed_jobs"] = completed
-    (OUT / "helios_1e_jobs.json").write_text(json.dumps({"schema_version": 1, "mode": "execute", "target": TARGET, "project": ledger["project"], "candidates": [r[2] for r in records], "completed_jobs": completed, "submitted_jobs": ledger["submitted_jobs"]}, indent=2) + "\n", encoding="utf-8")
+    ledger["status"] = "costed_not_submitted"
     (OUT / "emulator_budget_ledger.json").write_text(json.dumps(ledger, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps({"status": ledger["status"], "submitted_jobs": ledger["submitted_jobs"], "completed_jobs": len(completed), "target": TARGET}))
+    print(json.dumps({"status": ledger["status"], "candidates": len(records), "target": TARGET, "submitted_jobs": 0}))
+    return 0
+
     return 0
 
 

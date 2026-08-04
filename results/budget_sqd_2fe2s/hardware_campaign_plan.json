@@ -30,6 +30,8 @@
   "stopping_rule": "stop after two finalists and one selected replication or any safety-gate failure",
   "failure_rule": "reject candidate on hash, compilation, particle-sector, gate, HQC, or authorization failure",
   "submitted_jobs": 0,
+  "submission_enabled": false,
+  "submission_boundary": "disabled_for_current_task; historical emulator records are preserved separately",
   "approval_file": "approvals/ALLOW_FE2S2_BUDGET_SQD_HARDWARE.txt",
   "approval_file_present": false
 }

@@ -71,6 +71,8 @@ def main() -> int:
     campaign = load("hardware_campaign_plan.json")
     if campaign.get("circuits") != 8 or campaign.get("submitted_jobs") != 0 or campaign.get("approval_file_present") is not False:
         errors.append("hardware campaign plan safety invariant failed")
+    if campaign.get("submission_enabled") is not False:
+        errors.append("current campaign must have submission disabled")
 
     pool = load("circuit_pool_manifest.json")
     if pool["number_of_candidates"] != 8 or len(pool["candidates"]) != 8:
