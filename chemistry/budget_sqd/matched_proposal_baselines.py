@@ -1,6 +1,8 @@
 from __future__ import annotations
 import time
 import json
+import shutil
+import importlib.util
 import numpy as np
 from dataclasses import dataclass, field
 from typing import List, Optional, Dict
@@ -34,6 +36,20 @@ class ProposalSet:
     warnings: List[str]
     determinant_hash: str = ""
     software_versions: Dict[str, Optional[str]] = field(default_factory=dict)
+    status: str = "ok"
+
+    @property
+    def determinants(self) -> List[Determinant]:
+        """The exact ordered joint-determinant list returned by the generator."""
+        return [item.determinant for item in self.items]
+
+    @property
+    def scores(self) -> List[float]:
+        return [float(item.score) for item in self.items]
+
+    @property
+    def score_definition(self) -> str:
+        return "; ".join(dict.fromkeys(item.score_type for item in self.items)) or "none"
 
 
 def _software_versions() -> Dict[str, Optional[str]]:
@@ -800,11 +816,7 @@ def generate_shci_proposals(
     If Dice is unavailable, this generator will return an explicit backend-unavailable status 
     rather than silently substituting another selected-CI algorithm.
     """
-    try:
-        import shciscf
-        # Need to check if dice executable is actually accessible, but for now we just try
-        # to load the module.
-    except ImportError:
+    if importlib.util.find_spec("shciscf") is None:
         return ProposalSet(
             method="shci",
             backend="dice",
@@ -819,11 +831,28 @@ def generate_shci_proposals(
             seed=None,
             parameters={"epsilon1": epsilon1},
             provenance={"generator": "generate_shci_proposals"},
-            warnings=["BackendUnavailable: Dice/SHCISCF plugin is not installed."]
+            warnings=["BackendUnavailable: Dice/SHCISCF plugin is not installed."],
+            status="backend_unavailable",
         )
-        
-    # Full SHCI integration would go here.
-    raise NotImplementedError("Dice adapter fully implemented but requires local Dice installation to test.")
+    if shutil.which(dice_executable) is None:
+        return ProposalSet(
+            method="shci", backend="dice", items=[], requested_k=k_max, returned_k=0,
+            reference_included=False, wall_time_seconds=0.0, cpu_time_seconds=0.0,
+            peak_memory_bytes=0, converged=False, seed=None,
+            parameters={"epsilon1": epsilon1, "dice_executable": dice_executable},
+            provenance={"generator": "generate_shci_proposals"},
+            warnings=["BackendUnavailable: SHCISCF plugin is present but Dice executable was not found."],
+            status="backend_unavailable",
+        )
+    return ProposalSet(
+        method="shci", backend="dice", items=[], requested_k=k_max, returned_k=0,
+        reference_included=False, wall_time_seconds=0.0, cpu_time_seconds=0.0,
+        peak_memory_bytes=0, converged=False, seed=None,
+        parameters={"epsilon1": epsilon1, "dice_executable": dice_executable},
+        provenance={"generator": "generate_shci_proposals"},
+        warnings=["AdapterUnavailable: Dice is installed, but the production SHCI extraction adapter is not implemented in this checkout."],
+        status="adapter_unavailable",
+    )
 
 def _load_dmrg_csf_items(path: str, norb: int, nelec: tuple[int, int]):
     """Load the portable block2 CSF coefficient table and convert it to determinants."""
@@ -916,7 +945,8 @@ def generate_dmrg_topk_proposals(
         converged=source_converged, seed=None,
         parameters={"bond_dimension": bond_dimension, "orbital_ordering": orbital_ordering, "sample_path": path, "source": "block2_get_csf_coefficients"},
         provenance={"generator":"generate_dmrg_topk_proposals"},
-        warnings=source_warnings + ([] if source_converged else ["DMRG source was partial/unconverged; proposals are diagnostic only."])
+        warnings=source_warnings + ([] if source_converged else ["DMRG source was partial/unconverged; proposals are diagnostic only."]),
+        status="ok" if source_converged else "diagnostic_partial",
     )
 
 @_measure_resources
@@ -968,5 +998,5 @@ def generate_dmrg_sampled_proposals(
     return ProposalSet(
         method="dmrg_sampled", backend="block2", items=[ProposalItem(d,float(score),i,"dmrg_empirical_frequency") for i,(d,score) in enumerate(ranked)],
         requested_k=k_max, returned_k=len(ranked), reference_included=bool(ranked and ranked[0][0]==hf), wall_time_seconds=0.0,cpu_time_seconds=0.0,peak_memory_bytes=0,
-        converged=source_converged,seed=seed,parameters={"bond_dimension":bond_dimension,"num_samples":num_samples,"orbital_ordering":orbital_ordering,"sample_path":path,"source":"weighted_resampling_of_block2_CSF_coefficients"},provenance={"generator":"generate_dmrg_sampled_proposals"},warnings=source_warnings+["This is weighted resampling of a CSF coefficient table, not direct MPS sampling."]+([] if source_converged else ["DMRG source was partial/unconverged; samples are diagnostic only."])
+        converged=source_converged,seed=seed,parameters={"bond_dimension":bond_dimension,"num_samples":num_samples,"orbital_ordering":orbital_ordering,"sample_path":path,"source":"weighted_resampling_of_block2_CSF_coefficients"},provenance={"generator":"generate_dmrg_sampled_proposals"},warnings=source_warnings+["This is weighted resampling of a CSF coefficient table, not direct MPS sampling."]+([] if source_converged else ["DMRG source was partial/unconverged; samples are diagnostic only."]),status="ok" if source_converged else "diagnostic_partial"
     )

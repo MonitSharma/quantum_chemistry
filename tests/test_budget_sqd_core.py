@@ -127,6 +127,13 @@ def test_block2_csf_artifact_proposal_adapters():
     assert sampled.returned_k == 20 and sampled.reference_included and sampled.items[0].determinant == hf
     assert not topk.converged and any("measured CSF" in w for w in topk.warnings)
     assert len(topk.determinant_hash) == 64 and "numpy" in topk.software_versions
+    assert topk.determinants[0] == hf and topk.score_definition == "dmrg_abs_csf_coefficient"
+
+def test_shci_missing_backend_is_structured(monkeypatch):
+    from chemistry.budget_sqd import matched_proposal_baselines as baselines
+    monkeypatch.setattr(baselines.importlib.util, "find_spec", lambda name: None)
+    result=baselines.generate_shci_proposals(4,(2,2),np.zeros((4,4)),np.zeros((4,4,4,4)),0.0,5,1e-4)
+    assert result.status == "backend_unavailable" and result.returned_k == 0
 
 def test_cudaq_gpu_sample_artifact_schema():
     import json
