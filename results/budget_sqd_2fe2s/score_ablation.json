@@ -4,22 +4,60 @@
   "raw_unique": 71,
   "particle_postselected_unique": 5,
   "particle_postselected_energy_Eh": -116.20581654791562,
-  "one_iteration": {
-    "energy_Eh": -116.22453430123699,
-    "energy_history_Eh": [
-      -116.22453430123699
+  "policy": {
+    "initialization": "hf",
+    "primary_iterations": 1,
+    "ablation_iterations": [
+      3
     ],
-    "recovered_cartesian_dimension": 14
+    "seed": 0,
+    "determinant_cap": 2000,
+    "ranking": "recovered_frequency_descending",
+    "duplicate_policy": "stable_unique",
+    "carryover_threshold": 0.0001,
+    "spin_penalty": 0.0,
+    "stopping_condition": "one frozen primary iteration"
   },
-  "wall_time_s": 0.7218789639999983,
-  "multi_iteration_ablation": {
-    "iterations": 3,
+  "one_iteration": {
+    "stage": "s_core_primary",
+    "status": "ok",
+    "policy": {
+      "initialization": "hf",
+      "primary_iterations": 1,
+      "ablation_iterations": [
+        3
+      ],
+      "seed": 0,
+      "determinant_cap": 2000,
+      "ranking": "recovered_frequency_descending",
+      "duplicate_policy": "stable_unique",
+      "carryover_threshold": 0.0001,
+      "spin_penalty": 0.0,
+      "stopping_condition": "one frozen primary iteration"
+    },
+    "raw_sample_count": 80,
+    "primary_iterations": 1,
     "energy_Eh": -116.22453430123699,
     "energy_history_Eh": [
-      -116.22453430123699,
-      -116.22453430123699,
       -116.22453430123699
     ],
-    "recovered_cartesian_dimension": 14
-  }
+    "recovered_subspace_size": 14,
+    "solver_space_label": "recovered_qiskit_addon_sqd_space; separate from exact_joint_primary"
+  },
+  "multi_iteration_ablation": [
+    {
+      "stage": "s_core_ablation",
+      "iterations": 3,
+      "energy_Eh": -116.22453430123699,
+      "energy_history_Eh": [
+        -116.22453430123699,
+        -116.22453430123699,
+        -116.22453430123699
+      ],
+      "recovered_subspace_size": 14,
+      "primary_selection_eligible": false
+    }
+  ],
+  "selection_rule": "primary one-iteration result only; ablations cannot select policy",
+  "wall_time_s": 14.233720572
 }

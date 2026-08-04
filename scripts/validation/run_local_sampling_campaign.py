@@ -10,6 +10,7 @@ from chemistry.budget_sqd.system import CanonicalSystem
 from chemistry.budget_sqd.build_circuit_pool import build_circuit_pool
 from chemistry.budget_sqd.local_sampling import sample_pool
 from chemistry.budget_sqd.sample_schema import analyze_samples
+from chemistry.budget_sqd.s_core import FrozenSCorePolicy, run_s_core_ablation
 from chemistry.budget_sqd.determinants import Determinant
 from chemistry.budget_sqd.augmentation_benchmark import augment, evaluate_augmentation, evaluate_strict_augmentation, select_novel
 from chemistry.budget_sqd.matched_proposal_baselines import generate_diagonal_connected_proposals, generate_uniform_proposals
@@ -46,11 +47,9 @@ def main():
                 score["particle_postselected_energy_Eh"]=float(solve_exact_joint_subspace(valid_basis,system.h1e,system.eri,system.ecore,system.nelec).variational_energy)
             except Exception as exc: score["particle_postselected_energy_error"]=f"{type(exc).__name__}: {exc}"
     try:
-        from chemistry.sqd.sqd_recovery import score_recovery
-        t=time.perf_counter(); e,hist,dim=score_recovery(_raw_alpha_beta(s),system.h1e,system.eri,20,system.nelec,system.ecore,n_iter=1,seed=0,initialization="hf",determinant_cap=2000)
-        score.update({"status":"ok","one_iteration":{"energy_Eh":float(e),"energy_history_Eh":[float(x) for x in hist],"recovered_cartesian_dimension":int(dim)},"wall_time_s":time.perf_counter()-t})
-        e3,hist3,dim3=score_recovery(_raw_alpha_beta(s),system.h1e,system.eri,20,system.nelec,system.ecore,n_iter=3,seed=0,initialization="hf",determinant_cap=2000)
-        score["multi_iteration_ablation"]={"iterations":3,"energy_Eh":float(e3),"energy_history_Eh":[float(x) for x in hist3],"recovered_cartesian_dimension":int(dim3)}
+        t=time.perf_counter(); policy=FrozenSCorePolicy(); recovery=run_s_core_ablation(_raw_alpha_beta(s),system.h1e,system.eri,20,system.nelec,system.ecore,policy=policy)
+        primary=recovery["primary"]
+        score.update({"status":"ok","policy":policy.to_dict(),"one_iteration":primary,"multi_iteration_ablation":recovery["ablations"],"selection_rule":recovery["selection_rule"],"wall_time_s":time.perf_counter()-t})
     except Exception as exc:
         score["error"]=f"{type(exc).__name__}: {exc}"
     (OUT/"score_ablation.json").write_text(json.dumps(score,indent=2)+"\n")

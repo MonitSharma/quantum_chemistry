@@ -8,6 +8,7 @@ from chemistry.budget_sqd.augmentation_benchmark import augment, select_novel, e
 from chemistry.budget_sqd.local_sampling import sample_candidate
 from chemistry.budget_sqd.local_sampling import _apply_givens
 from chemistry.budget_sqd.sample_schema import analyze_samples, validate_sample_stream
+from chemistry.budget_sqd.s_core import FrozenSCorePolicy
 from chemistry.budget_sqd.hardware_safety import check_submission_safety
 from chemistry.budget_sqd.matched_proposal_baselines import generate_dmrg_topk_proposals, generate_dmrg_sampled_proposals
 
@@ -85,6 +86,15 @@ def test_sample_analysis_reports_support_overlap_and_rank_metrics():
     assert analysis["support_growth"][-1]["unique_valid"] == analysis["unique_valid_joint_determinants"]
     assert "hf" in analysis["overlap_vs_classical"]
     assert analysis["marginal_energy_gain"] is None
+
+def test_s_core_policy_is_frozen_and_ablations_cannot_select_primary():
+    policy=FrozenSCorePolicy()
+    assert policy.to_dict()["primary_iterations"] == 1
+    assert policy.to_dict()["ablation_iterations"] == [3]
+    with pytest.raises(ValueError, match="exactly one"):
+        FrozenSCorePolicy(primary_iterations=2).validate()
+    with pytest.raises(ValueError, match="greater than one"):
+        FrozenSCorePolicy(ablation_iterations=(1,)).validate()
 
 def test_local_givens_mixes_occupied_virtual_pair():
     state = _apply_givens({1: 1.0 + 0.0j}, 0, 1, 0.4)
