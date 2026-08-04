@@ -32,12 +32,20 @@ class Determinant:
         Since each differing bit means one annihilation and one creation, 
         the rank is the number of differing bits divided by 2.
         """
-        diff_alpha = (self.alpha ^ other.alpha).bit_count() // 2
-        diff_beta = (self.beta ^ other.beta).bit_count() // 2
+        if self.alpha.bit_count() != other.alpha.bit_count() or self.beta.bit_count() != other.beta.bit_count():
+            raise ValueError("excitation rank requires matching alpha and beta particle sectors")
+        diff_alpha_bits = (self.alpha ^ other.alpha).bit_count()
+        diff_beta_bits = (self.beta ^ other.beta).bit_count()
+        if diff_alpha_bits % 2 or diff_beta_bits % 2:
+            raise ValueError("occupation difference is not a valid particle-conserving excitation")
+        diff_alpha = diff_alpha_bits // 2
+        diff_beta = diff_beta_bits // 2
         return diff_alpha + diff_beta
 
     def to_bool_array(self, norb: int) -> np.ndarray:
         """Converts to a 1D boolean array of length 2*norb: [alpha_0..N, beta_0..N]"""
+        if norb <= 0 or self.alpha < 0 or self.beta < 0:
+            raise ValueError("norb must be positive and occupation bitstrings non-negative")
         if self.alpha.bit_length() > norb or self.beta.bit_length() > norb:
             raise ValueError("determinant does not fit in requested active space")
         # Convert integers to binary strings, reverse them (so index 0 is orbital 0), pad to norb
@@ -69,6 +77,8 @@ class Determinant:
         Converts to the qiskit-addon-sqd convention.
         qiskit-addon-sqd expects a boolean row of [beta_{norb-1..0} | alpha_{norb-1..0}]
         """
+        if norb <= 0 or self.alpha < 0 or self.beta < 0:
+            raise ValueError("norb must be positive and occupation bitstrings non-negative")
         if self.alpha.bit_length() > norb or self.beta.bit_length() > norb:
             raise ValueError("determinant does not fit in requested active space")
         a_str = bin(self.alpha)[2:].zfill(norb) # already big-endian (norb-1 .. 0)
@@ -103,6 +113,11 @@ class Determinant:
     @staticmethod
     def from_occ_list(a_occ: List[int], b_occ: List[int]) -> Determinant:
         """Creates a Determinant from lists of occupied spatial orbital indices."""
+        for label, occupations in (("alpha", a_occ), ("beta", b_occ)):
+            if len(set(occupations)) != len(occupations):
+                raise ValueError(f"duplicate {label} occupation index")
+            if any(not isinstance(i, (int, np.integer)) or isinstance(i, (bool, np.bool_)) or i < 0 for i in occupations):
+                raise ValueError(f"{label} occupations must be non-negative integer indices")
         alpha = sum(1 << i for i in a_occ)
         beta = sum(1 << i for i in b_occ)
         return Determinant(alpha=alpha, beta=beta)

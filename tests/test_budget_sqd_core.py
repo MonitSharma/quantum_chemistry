@@ -23,6 +23,21 @@ def test_randomized_convention_roundtrips():
         assert Determinant.from_sqd_convention(d.to_sqd_convention(8))==d
         ao,bo=d.to_occ_list(8); assert Determinant.from_occ_list(ao,bo)==d
 
+def test_convention_validation_and_particle_conserving_excitation_rank():
+    d0 = Determinant.from_occ_list([0, 2], [1, 3])
+    d1 = Determinant.from_occ_list([1, 2], [1, 3])
+    assert d0.excitation_rank(d1) == 1
+    assert d0.to_bool_array(4).tolist() == [True, False, True, False, False, True, False, True]
+    assert d0.to_sqd_convention(4).tolist() == [True, False, True, False, False, True, False, True]
+    with pytest.raises(ValueError, match="duplicate"):
+        Determinant.from_occ_list([0, 0], [1])
+    with pytest.raises(ValueError, match="non-negative"):
+        Determinant.from_occ_list([-1], [1])
+    with pytest.raises(ValueError, match="matching"):
+        d0.excitation_rank(Determinant.from_occ_list([0], [1, 3]))
+    with pytest.raises(ValueError, match="positive"):
+        d0.to_bool_array(0)
+
 def test_exact_joint_rejects_duplicates_and_monotonicity():
     h=np.diag([-1.,-.5,.5,1.]); eri=np.zeros((4,4,4,4)); d0=get_hf_determinant(2,2); d1=Determinant.from_occ_list([0,2],[0,1])
     with pytest.raises(ValueError): solve_exact_joint_subspace([d0,d0],h,eri,0.,(2,2))
