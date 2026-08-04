@@ -168,6 +168,8 @@ def main() -> int:
         "direct block2 MPS sampling is not exposed",
         "mutual-information source data are absent",
         "physical approval is absent",
+        "original external FCIDUMP source was not present",
+        "generated deterministically from the frozen NPZ",
         "not exact FCI",
         "No physical Helios job was submitted",
         "refuses `--execute`",

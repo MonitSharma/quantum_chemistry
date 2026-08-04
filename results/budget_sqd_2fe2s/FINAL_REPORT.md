@@ -22,7 +22,7 @@ The supported Nexus-native route is complete: each frozen candidate is emitted a
 
 ## Remaining scientific limitations
 
-Dice/SHCI is unavailable, the canonical CCSD diagnostic did not converge and is retained only as an unconverged diagnostic, direct block2 MPS sampling is not exposed by the installed driver (the available sampling adapter is weighted resampling of the measured CSF coefficient table), production DMRG convergence and certified full DMRG top-K/sampling curves are incomplete, mutual-information source data are absent, and physical approval is absent.
+The original external FCIDUMP source was not present; the packaged canonical FCIDUMP was generated deterministically from the frozen NPZ and is provenance-limited to that source. Dice/SHCI is unavailable, the canonical CCSD diagnostic did not converge and is retained only as an unconverged diagnostic, direct block2 MPS sampling is not exposed by the installed driver (the available sampling adapter is weighted resampling of the measured CSF coefficient table), production DMRG convergence and certified full DMRG top-K/sampling curves are incomplete, mutual-information source data are absent, and physical approval is absent.
 
 ## Hardware boundary
 
