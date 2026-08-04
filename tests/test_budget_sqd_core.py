@@ -61,10 +61,13 @@ def test_pool_and_preflight():
 
 def test_executable_pool_gate_and_hf_preparation_conservation():
     assert verify_number_preserving_gate()
-    circuit=build_qiskit_circuit(build_circuit_pool()[0], measure=False)
-    assert circuit.num_qubits == 40 and circuit.num_clbits == 0
-    assert sum(1 for instruction in circuit.data if instruction.operation.name == "x") == 30
-    assert sum(1 for instruction in circuit.data if instruction.operation.name == "xx_plus_yy") == 38
+    candidates = build_circuit_pool()
+    assert len(candidates) == 8
+    for candidate in candidates:
+        circuit = build_qiskit_circuit(candidate, measure=False)
+        assert circuit.num_qubits == 40 and circuit.num_clbits == 0
+        assert sum(1 for instruction in circuit.data if instruction.operation.name == "x") == 30
+        assert sum(1 for instruction in circuit.data if instruction.operation.name == "xx_plus_yy") == candidate.two_qubit_gates_before_compilation
 
 def test_nexus_cost_artifact_is_exact_and_fail_closed():
     import json

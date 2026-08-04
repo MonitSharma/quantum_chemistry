@@ -44,7 +44,7 @@
 - [x] Synchronize completion audit/status artifacts with the frozen S-CORE wrapper and structural curve metadata evidence.
 - [x] Add sampled peak-RSS provenance to the exact-joint solver and future E(K) rows; current validation remains green.
 - [x] Bound large-K regeneration by aligning the sparse Krylov tolerance with the declared acceptance tolerance after the stricter hidden tolerance proved computationally excessive; interrupted regeneration attempts produced no replacement curve artifact.
-- [x] Added an executable Qiskit circuit-pool regression covering 40-qubit sizing, 30-electron Hartree–Fock preparation, 38 number-preserving two-qubit gates, and the local conservation invariant; full tests and package validation pass.
+- [x] Added an executable Qiskit regression covering all eight frozen candidates: 40-qubit sizing, 30-electron Hartree–Fock preparation, candidate-specific number-preserving gate counts, and the local conservation invariant; full tests and package validation pass.
 
 Execution note: the Windows interpreter lacks the scientific stack. The repository's
 WSL environment `.venv-qtm` has NumPy/SciPy/PySCF/qiskit-addon-sqd/CUDA-Q/CuPy and
