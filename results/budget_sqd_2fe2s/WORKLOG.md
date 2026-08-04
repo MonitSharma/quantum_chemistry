@@ -56,6 +56,7 @@
 - [x] Added a static result-validator guard that rejects any future `start_execute_job` reintroduction into the three BUDGET-SQD Helios validation helpers.
 - [x] Extended validation to prove the recorded immutable pilot commit exists in Git history and is an ancestor of the current final-validation branch.
 - [x] Made the main Helios preflight artifact explicitly `cost_only` and removed its unreachable duplicate return; no execution mode is representable in the current runner.
+- [x] Extended validation to require both the frozen one-iteration S-CORE result and non-primary multi-iteration ablation, plus submitted-free ideal/noisy control streams.
 
 - [x] Ran the broader WSL integration-marked suite: 19 passed, 34 deselected in 157 seconds; recorded separately from the default 34-test suite.
 

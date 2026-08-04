@@ -106,6 +106,11 @@ def main() -> int:
     score = load("score_ablation.json")
     if score.get("policy", {}).get("primary_iterations") != 1 or score.get("policy", {}).get("ablation_iterations") != [3]:
         errors.append("S-CORE primary/ablation policy is not frozen")
+    if score.get("one_iteration", {}).get("stage") != "s_core_primary" or not score.get("multi_iteration_ablation"):
+        errors.append("S-CORE primary and multi-iteration ablation evidence is incomplete")
+    local_sampling = load("local_sampling_results.json")
+    if local_sampling.get("submitted_jobs") != 0 or not {row.get("mode") for row in local_sampling.get("streams", [])}.issuperset({"ideal", "noisy"}):
+        errors.append("local ideal/noisy S-CORE control streams are incomplete")
     campaign = load("hardware_campaign_plan.json")
     if campaign.get("circuits") != 8 or campaign.get("submitted_jobs") != 0 or campaign.get("approval_file_present") is not False:
         errors.append("hardware campaign plan safety invariant failed")
