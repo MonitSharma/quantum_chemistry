@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "status": "local_controls_available; emulator_ablation_not_run",
+  "controls": [
+    "strict_no_fallback",
+    "common_anchor",
+    "particle_number_filter"
+  ],
+  "emulator_target": "Helios-1E",
+  "physical_jobs_submitted": 0
+}

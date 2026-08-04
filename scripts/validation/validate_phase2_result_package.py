@@ -71,12 +71,13 @@ def main() -> int:
     ledger_path = OUT / "emulator_budget_ledger_phase2.json"
     if ledger_path.exists():
         ledger = _load("emulator_budget_ledger_phase2.json")
-        if ledger.get("target") != TARGET or float(ledger.get("cumulative_predicted_hqc", 0.0)) > HARD_CAP:
+        if ledger.get("target") != TARGET or float(ledger.get("cumulative_predicted_hqc", 0.0)) > HARD_CAP_HQC:
             errors.append("phase-two ledger target or hard budget cap failed")
         if ledger.get("physical_jobs_submitted", 0) != 0:
             errors.append("phase-two ledger reports a physical job")
         for job in ledger.get("jobs", []):
-            if job.get("target", TARGET) != TARGET or not job.get("raw_response_sha256") or not job.get("hugr_sha256"):
+            requires_raw = job.get("status") == "completed"
+            if job.get("target", TARGET) != TARGET or (requires_raw and not job.get("raw_response_sha256")) or not job.get("hugr_sha256"):
                 errors.append("phase-two job is missing target or raw/HUGR hash provenance")
     claim_path = OUT / "CLAIM_LEDGER.md"
     if claim_path.exists():

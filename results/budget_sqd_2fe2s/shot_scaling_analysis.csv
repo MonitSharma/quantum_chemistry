@@ -1,0 +1,13 @@
+candidate_id,shots,independent_label,valid_rate,unique_valid,status
+generation_2_hybrid_angle_3,50,phase2-g2-recovery-001,0.86,10,observed
+generation_2_hybrid_angle_3,100,phase2-g2-replication-001,0.9,23,observed
+generation_2_hybrid_angle_3,100,phase2-g2-replication-002,0.91,25,observed
+generation_2_hybrid_angle_3,100,phase2-g2-replication-003,0.91,29,observed
+generation_2_hybrid_angle_3,100,phase2-g2-replication-004,0.95,18,observed
+generation_1_hf_mst,100,phase2-g1-replication-002,0.92,15,observed
+generation_1_hf_mst,200,phase2-g1-followup-200-001,0.865,25,observed
+generation_1_hf_mst,10,historical-smoke,0.8,1,historical_observed
+generation_1_hf_mst,25,historical-discovery,0.8,4,historical_observed
+generation_2_hybrid_angle_3,25,historical-discovery,0.92,8,historical_observed
+generation_1_hf_mst,100,historical-finalist_validation,0.9,20,historical_observed
+generation_1_hf_mst,100,historical-replication,0.91,17,historical_observed

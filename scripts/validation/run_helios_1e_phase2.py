@@ -160,7 +160,35 @@ def main() -> int:
                            "predicted_hqc": prediction, "confidence_percent": confidence, "max_cost_hqc": max_cost,
                            "source_sha256": source_hash, "hugr_sha256": hugr_hash,
                            "nexus_reference": job_ref, "status": "submitted"})
-    qnx.jobs.wait_for(job)
+    try:
+        qnx.jobs.wait_for(job)
+    except Exception as exc:
+        # Preserve provider-side failures as first-class ledger evidence.  The
+        # submission event is already durable, so a retry cannot silently
+        # reuse this independent label or erase a possible charge.
+        error_text = str(exc)
+        actual = 0.0
+        try:
+            status = qnx.jobs.status(job)
+            actual = float(getattr(status, "cost", 0.0) or 0.0)
+        except Exception:
+            pass
+        ledger["cumulative_actual_hqc"] += actual
+        ledger["jobs"].append({
+            "job_identity": identity, "candidate_id": candidate.candidate_id,
+            "purpose": args.purpose, "shots": args.shots,
+            "independent_label": args.independent_label, "nexus_reference": job_ref,
+            "predicted_hqc": prediction, "confidence_percent": confidence,
+            "actual_hqc": actual, "source_sha256": source_hash,
+            "hugr_sha256": hugr_hash, "status": "failed",
+            "provider_error": error_text, "provider_confirmed_zero_charge": actual == 0.0,
+            "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+        })
+        _record_event(ledger, {"event": "failed", "job_identity": identity,
+                               "nexus_reference": job_ref, "actual_hqc": actual,
+                               "provider_error": error_text,
+                               "provider_confirmed_zero_charge": actual == 0.0})
+        raise
     result = qnx.jobs.results(job)[0].download_result()
     raw_payload = {"repr": repr(result), "results": [getattr(item, "entries", str(item)) for item in getattr(result, "results", [])]}
     raw_bytes = json.dumps(raw_payload, sort_keys=True, default=str).encode()

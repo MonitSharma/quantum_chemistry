@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "candidate_id": "generation_1_hf_mst",
+  "target": "Helios-1E",
+  "rows": [
+    {
+      "job_identity": "d865f1170a638d8671e64222e51d2bec0045015c36fa4fcd38fa103bb8c2ec75",
+      "candidate_id": "generation_1_hf_mst",
+      "purpose": "replication_100_shot",
+      "independent_label": "phase2-g1-replication-002",
+      "shots": 100,
+      "predicted_hqc": 35.0,
+      "actual_hqc": 34.88,
+      "confidence_percent": 95.0,
+      "particle_valid_rate": 0.92,
+      "valid_count": 92,
+      "unique_valid": 15,
+      "duplicate_rate": 0.8369565217391304,
+      "empirical_entropy_bits": 1.4338398195493416,
+      "novel_to_asci_anchor": 14,
+      "valid_support_hash": "ff50a194f2b1dffe58923e4aeb3e1a81b16fe93f8b0de3ad2cc47b0d7b7bb7f6",
+      "valid_determinants": [
+        {
+          "alpha": 32767,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 63487
+        },
+        {
+          "alpha": 32767,
+          "beta": 65533
+        },
+        {
+          "alpha": 32767,
+          "beta": 98295
+        },
+        {
+          "alpha": 32767,
+          "beta": 294907
+        },
+        {
+          "alpha": 32767,
+          "beta": 557039
+        },
+        {
+          "alpha": 32767,
+          "beta": 557054
+        },
+        {
+          "alpha": 32767,
+          "beta": 620535
+        },
+        {
+          "alpha": 65503,
+          "beta": 32767
+        },
+        {
+          "alpha": 65533,
+          "beta": 32767
+        },
+        {
+          "alpha": 98287,
+          "beta": 32767
+        },
+        {
+          "alpha": 98295,
+          "beta": 32767
+        },
+        {
+          "alpha": 159743,
+          "beta": 32767
+        },
+        {
+          "alpha": 163583,
+          "beta": 32767
+        },
+        {
+          "alpha": 556031,
+          "beta": 32767
+        }
+      ],
+      "supported_r": 10,
+      "strict_no_fallback_gain_Eh": 0.009620398870850977,
+      "solver_residual": 3.28687661601304e-14,
+      "raw_response_sha256": "6d1fb174089a880d2db351c29aef6e1663672e1981d0d3953301eeac0f3d56c4",
+      "sample_sha256": "9da234aef27c82c0a7e15b632b44c91c0a8e2e39ebf177dc52dc5a098f489887"
+    },
+    {
+      "job_identity": "457c83e4c93a796cc939b911ac5c74d90b33076ae3cd2d2a0c3af92618ba2ccd",
+      "candidate_id": "generation_1_hf_mst",
+      "purpose": "followup_200_shot",
+      "independent_label": "phase2-g1-followup-200-001",
+      "shots": 200,
+      "predicted_hqc": 65.0,
+      "actual_hqc": 64.76,
+      "confidence_percent": 95.0,
+      "particle_valid_rate": 0.865,
+      "valid_count": 173,
+      "unique_valid": 25,
+      "duplicate_rate": 0.8554913294797688,
+      "empirical_entropy_bits": 1.661824424907924,
+      "novel_to_asci_anchor": 24,
+      "valid_support_hash": "d2acdb6bb9979173f2c68c577ec79637882b678bf2ce6850bb3921473ae604d5",
+      "valid_determinants": [
+        {
+          "alpha": 32767,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 49151
+        },
+        {
+          "alpha": 32767,
+          "beta": 63487
+        },
+        {
+          "alpha": 32767,
+          "beta": 65533
+        },
+        {
+          "alpha": 32767,
+          "beta": 98287
+        },
+        {
+          "alpha": 32767,
+          "beta": 98295
+        },
+        {
+          "alpha": 32767,
+          "beta": 159743
+        },
+        {
+          "alpha": 32767,
+          "beta": 294907
+        },
+        {
+          "alpha": 32767,
+          "beta": 555007
+        },
+        {
+          "alpha": 32767,
+          "beta": 557039
+        },
+        {
+          "alpha": 32767,
+          "beta": 557054
+        },
+        {
+          "alpha": 32767,
+          "beta": 817147
+        },
+        {
+          "alpha": 63487,
+          "beta": 32767
+        },
+        {
+          "alpha": 65503,
+          "beta": 32767
+        },
+        {
+          "alpha": 98175,
+          "beta": 32767
+        },
+        {
+          "alpha": 98295,
+          "beta": 32767
+        },
+        {
+          "alpha": 98295,
+          "beta": 98287
+        },
+        {
+          "alpha": 163327,
+          "beta": 557054
+        },
+        {
+          "alpha": 163775,
+          "beta": 32767
+        },
+        {
+          "alpha": 286719,
+          "beta": 32767
+        },
+        {
+          "alpha": 294399,
+          "beta": 32767
+        },
+        {
+          "alpha": 294907,
+          "beta": 32767
+        },
+        {
+          "alpha": 555007,
+          "beta": 65533
+        },
+        {
+          "alpha": 556031,
+          "beta": 32767
+        },
+        {
+          "alpha": 556543,
+          "beta": 32767
+        }
+      ],
+      "supported_r": 10,
+      "strict_no_fallback_gain_Eh": 0.009747596348447018,
+      "solver_residual": 1.1189269252949784e-14,
+      "raw_response_sha256": "d26cd0fe04cfd5a48834b161d12e475d268aa4091bae77085313ef5801ef5db9",
+      "sample_sha256": "5b4be92f6b8fe3da4ab5162c4761bcc01949f9c179c0673e577c6bd1105f0990"
+    }
+  ],
+  "successful_rows": 2,
+  "failed_attempts": 3
+}

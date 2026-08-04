@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "rows": [
+    {
+      "independent_label": "phase2-g2-recovery-001",
+      "candidate_id": "generation_2_hybrid_angle_3",
+      "shots": 50,
+      "particle_valid_rate": 0.86,
+      "unique_valid": 10,
+      "strict_no_fallback_gain_Eh": 0.01061085657349281,
+      "predicted_hqc": 21.0,
+      "actual_hqc": 19.94
+    },
+    {
+      "independent_label": "phase2-g2-replication-001",
+      "candidate_id": "generation_2_hybrid_angle_3",
+      "shots": 100,
+      "particle_valid_rate": 0.9,
+      "unique_valid": 23,
+      "strict_no_fallback_gain_Eh": 0.00987525826815272,
+      "predicted_hqc": 35.0,
+      "actual_hqc": 34.88
+    },
+    {
+      "independent_label": "phase2-g2-replication-002",
+      "candidate_id": "generation_2_hybrid_angle_3",
+      "shots": 100,
+      "particle_valid_rate": 0.91,
+      "unique_valid": 25,
+      "strict_no_fallback_gain_Eh": 0.006305035626851918,
+      "predicted_hqc": 35.0,
+      "actual_hqc": 34.88
+    },
+    {
+      "independent_label": "phase2-g2-replication-003",
+      "candidate_id": "generation_2_hybrid_angle_3",
+      "shots": 100,
+      "particle_valid_rate": 0.91,
+      "unique_valid": 29,
+      "strict_no_fallback_gain_Eh": 0.01022184197728393,
+      "predicted_hqc": 35.0,
+      "actual_hqc": 34.88
+    },
+    {
+      "independent_label": "phase2-g2-replication-004",
+      "candidate_id": "generation_2_hybrid_angle_3",
+      "shots": 100,
+      "particle_valid_rate": 0.95,
+      "unique_valid": 18,
+      "strict_no_fallback_gain_Eh": 0.005552192296235603,
+      "predicted_hqc": 35.0,
+      "actual_hqc": 34.88
+    },
+    {
+      "independent_label": "phase2-g1-replication-002",
+      "candidate_id": "generation_1_hf_mst",
+      "shots": 100,
+      "particle_valid_rate": 0.92,
+      "unique_valid": 15,
+      "strict_no_fallback_gain_Eh": 0.009620398870850977,
+      "predicted_hqc": 35.0,
+      "actual_hqc": 34.88
+    },
+    {
+      "independent_label": "phase2-g1-followup-200-001",
+      "candidate_id": "generation_1_hf_mst",
+      "shots": 200,
+      "particle_valid_rate": 0.865,
+      "unique_valid": 25,
+      "strict_no_fallback_gain_Eh": 0.009747596348447018,
+      "predicted_hqc": 65.0,
+      "actual_hqc": 64.76
+    }
+  ],
+  "pooling": "not used for primary claims"
+}

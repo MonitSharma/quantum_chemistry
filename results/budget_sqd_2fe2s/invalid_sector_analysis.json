@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "rows": [
+    {
+      "independent_label": "phase2-g2-recovery-001",
+      "valid_rate": 0.86,
+      "invalid_rate": 0.14,
+      "validity_rule": "N_alpha=N_beta=15"
+    },
+    {
+      "independent_label": "phase2-g2-replication-001",
+      "valid_rate": 0.9,
+      "invalid_rate": 0.09999999999999998,
+      "validity_rule": "N_alpha=N_beta=15"
+    },
+    {
+      "independent_label": "phase2-g2-replication-002",
+      "valid_rate": 0.91,
+      "invalid_rate": 0.08999999999999997,
+      "validity_rule": "N_alpha=N_beta=15"
+    },
+    {
+      "independent_label": "phase2-g2-replication-003",
+      "valid_rate": 0.91,
+      "invalid_rate": 0.08999999999999997,
+      "validity_rule": "N_alpha=N_beta=15"
+    },
+    {
+      "independent_label": "phase2-g2-replication-004",
+      "valid_rate": 0.95,
+      "invalid_rate": 0.050000000000000044,
+      "validity_rule": "N_alpha=N_beta=15"
+    },
+    {
+      "independent_label": "phase2-g1-replication-002",
+      "valid_rate": 0.92,
+      "invalid_rate": 0.07999999999999996,
+      "validity_rule": "N_alpha=N_beta=15"
+    },
+    {
+      "independent_label": "phase2-g1-followup-200-001",
+      "valid_rate": 0.865,
+      "invalid_rate": 0.135,
+      "validity_rule": "N_alpha=N_beta=15"
+    }
+  ]
+}

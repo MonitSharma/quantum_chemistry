@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "rows": [
+    {
+      "independent_label": "phase2-g2-recovery-001",
+      "candidate_id": "generation_2_hybrid_angle_3",
+      "shots": 50,
+      "support_size": 10,
+      "valid_rate": 0.86
+    },
+    {
+      "independent_label": "phase2-g2-replication-001",
+      "candidate_id": "generation_2_hybrid_angle_3",
+      "shots": 100,
+      "support_size": 23,
+      "valid_rate": 0.9
+    },
+    {
+      "independent_label": "phase2-g2-replication-002",
+      "candidate_id": "generation_2_hybrid_angle_3",
+      "shots": 100,
+      "support_size": 25,
+      "valid_rate": 0.91
+    },
+    {
+      "independent_label": "phase2-g2-replication-003",
+      "candidate_id": "generation_2_hybrid_angle_3",
+      "shots": 100,
+      "support_size": 29,
+      "valid_rate": 0.91
+    },
+    {
+      "independent_label": "phase2-g2-replication-004",
+      "candidate_id": "generation_2_hybrid_angle_3",
+      "shots": 100,
+      "support_size": 18,
+      "valid_rate": 0.95
+    },
+    {
+      "independent_label": "phase2-g1-replication-002",
+      "candidate_id": "generation_1_hf_mst",
+      "shots": 100,
+      "support_size": 15,
+      "valid_rate": 0.92
+    },
+    {
+      "independent_label": "phase2-g1-followup-200-001",
+      "candidate_id": "generation_1_hf_mst",
+      "shots": 200,
+      "support_size": 25,
+      "valid_rate": 0.865
+    }
+  ],
+  "pooled_support_claim": false,
+  "method": "per-job support sizes only; no pooled-only claim"
+}

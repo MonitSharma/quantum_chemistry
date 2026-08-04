@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "source": "helios_1e_jobs.json + helios_1e_analysis.json",
+  "scope": "historical pilot jobs re-read without pooling with phase-two jobs",
+  "historical_completed_jobs": 5,
+  "historical_failed_jobs": 3,
+  "phase_two_jobs_excluded": true
+}
