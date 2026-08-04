@@ -7,6 +7,7 @@ import time
 import tracemalloc
 import sys
 import math
+import threading
 from dataclasses import dataclass
 import numpy as np
 from typing import Any, Tuple, Sequence
@@ -46,6 +47,43 @@ def get_process_rss_bytes() -> int:
             return int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * scale)
         except ImportError:
             return 0
+
+
+class _RssSampler:
+    """Sample process RSS during a solve so transient matrix peaks are visible."""
+
+    def __init__(self, interval_seconds: float = 0.005):
+        self.interval_seconds = interval_seconds
+        self.stop_event = threading.Event()
+        self.peak = 0
+        self.thread = None
+        self.process = None
+
+    def start(self) -> None:
+        try:
+            import psutil
+            self.process = psutil.Process()
+        except ImportError:
+            self.process = None
+        self.peak = get_process_rss_bytes()
+        if self.process is not None:
+            self.thread = threading.Thread(target=self._run, daemon=True)
+            self.thread.start()
+
+    def _run(self) -> None:
+        while not self.stop_event.is_set():
+            try:
+                self.peak = max(self.peak, int(self.process.memory_info().rss))
+            except Exception:
+                pass
+            self.stop_event.wait(self.interval_seconds)
+
+    def stop(self) -> int:
+        self.stop_event.set()
+        if self.thread is not None:
+            self.thread.join(timeout=max(0.1, self.interval_seconds * 4))
+        self.peak = max(self.peak, get_process_rss_bytes())
+        return int(self.peak)
 
 def solve_cartesian_sqd_subspace(
     determinants: np.ndarray,
@@ -134,6 +172,8 @@ class ExactJointSCIResult:
     converged: bool | None
     nonzero_count: int | None = None
     peak_python_allocated_bytes: int | None = None
+    peak_rss_sampling_interval_ms: float | None = None
+    peak_rss_sampling_method: str | None = None
 
 def solve_exact_joint_subspace(
     determinants: Sequence[Determinant],
@@ -153,6 +193,8 @@ def solve_exact_joint_subspace(
     cpu_start = time.process_time()
     rss_start = get_process_rss_bytes()
     tracemalloc.start()
+    rss_sampler = _RssSampler()
+    rss_sampler.start()
     
     from .slater_condon import build_hamiltonian_matrix
     from scipy.sparse.linalg import eigsh
@@ -217,9 +259,9 @@ def solve_exact_joint_subspace(
     finally:
         _, peak_python_allocated = tracemalloc.get_traced_memory()
         tracemalloc.stop()
+        peak_rss = rss_sampler.stop()
     wall_end = time.time()
     cpu_end = time.process_time()
-    rss_end = get_process_rss_bytes()
     
     return ExactJointSCIResult(
         variational_energy=e_val,
@@ -227,11 +269,13 @@ def solve_exact_joint_subspace(
         basis_size=K,
         wall_time_seconds=wall_end - wall_start,
         cpu_time_seconds=cpu_end - cpu_start,
-        peak_rss_bytes=max(rss_start, rss_end),
+        peak_rss_bytes=max(rss_start, peak_rss),
         residual_acceptance_tolerance=tolerance,
         effective_eigensolver_tolerance=effective_solver_tolerance,
         residual_norm=residual_norm,
         converged=converged,
         nonzero_count=int(np.count_nonzero(H_matrix)),
         peak_python_allocated_bytes=int(peak_python_allocated),
+        peak_rss_sampling_interval_ms=rss_sampler.interval_seconds * 1000.0,
+        peak_rss_sampling_method="psutil_background_sampler" if rss_sampler.process is not None else "start_end_snapshot",
     )

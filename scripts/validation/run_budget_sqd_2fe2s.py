@@ -90,6 +90,7 @@ def run_curves(system: CanonicalSystem, seeds: int) -> list[dict]:
           "determinant_hash":hash_determinant_set(dets),"proposal_determinant_hash":proposal.determinant_hash,"proposal_converged":proposal.converged,"software_versions":json.dumps(proposal.software_versions, sort_keys=True),"generator_wall_s":proposal.wall_time_seconds,
           "solver_wall_s":solve_t,"total_wall_s":proposal.wall_time_seconds+solve_t,"peak_memory_bytes":result.peak_rss_bytes,
           "peak_python_allocated_bytes":result.peak_python_allocated_bytes,"nonzero_count":result.nonzero_count,
+          "peak_rss_sampling_interval_ms":result.peak_rss_sampling_interval_ms,"peak_rss_sampling_method":result.peak_rss_sampling_method,
           "residual_norm":result.residual_norm,"requested_eigensolver_tolerance":result.residual_acceptance_tolerance,"effective_eigensolver_tolerance":result.effective_eigensolver_tolerance,"warnings":";".join(proposal.warnings)}
     for method, maker, _ in specs:
         t=time.perf_counter(); prop=maker(max(KS)); print(method, "generated", prop.returned_k, "in", time.perf_counter()-t, flush=True)

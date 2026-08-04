@@ -42,6 +42,7 @@
 - [x] Correct current documentation boundaries for historical hardware/emulator evidence, legacy budget figures, and the submission-disabled BUDGET-SQD task.
 - [x] Add propagation and refresh tooling for exact-joint resource metadata; the bounded refresh uses an explicitly labelled Slater–Condon structural connectivity count and never fabricates numerical matrix nnz or Python-allocation values.
 - [x] Synchronize completion audit/status artifacts with the frozen S-CORE wrapper and structural curve metadata evidence.
+- [x] Add sampled peak-RSS provenance to the exact-joint solver and future E(K) rows; current validation remains green.
 - [x] Bound large-K regeneration by aligning the sparse Krylov tolerance with the declared acceptance tolerance after the stricter hidden tolerance proved computationally excessive; interrupted regeneration attempts produced no replacement curve artifact.
 
 Execution note: the Windows interpreter lacks the scientific stack. The repository's

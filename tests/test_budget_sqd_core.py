@@ -44,6 +44,7 @@ def test_exact_joint_rejects_duplicates_and_monotonicity():
     with pytest.raises(ValueError): solve_exact_joint_subspace([d0,d0],h,eri,0.,(2,2))
     one=solve_exact_joint_subspace([d0],h,eri,0.,(2,2)); two=solve_exact_joint_subspace([d0,d1],h,eri,0.,(2,2)); e0=one.variational_energy; e1=two.variational_energy; assert e1<=e0+1e-10; assert one.effective_eigensolver_tolerance == one.residual_acceptance_tolerance
     assert one.residual_norm == 0.0 and one.nonzero_count >= 1 and one.peak_python_allocated_bytes >= 0
+    assert one.peak_rss_bytes >= 0 and one.peak_rss_sampling_interval_ms == 5.0
     with pytest.raises(ValueError, match="finite positive"):
         solve_exact_joint_subspace([d0],h,eri,0.,(2,2),tolerance=0.0)
 
