@@ -59,6 +59,7 @@
 - [x] Extended validation to require both the frozen one-iteration S-CORE result and non-primary multi-iteration ablation, plus submitted-free ideal/noisy control streams.
 
 - [x] Ran the broader WSL integration-marked suite: 19 passed, 34 deselected in 157 seconds; recorded separately from the default 34-test suite.
+- [x] Created the exact phase-two Helios-1E authorization artifact and shared fail-closed authorization, pilot-ancestry, cost-confidence, per-job, cumulative-budget, and independent-job identity gates.
 
 Execution note: the Windows interpreter lacks the scientific stack. The repository's
 WSL environment `.venv-qtm` has NumPy/SciPy/PySCF/qiskit-addon-sqd/CUDA-Q/CuPy and

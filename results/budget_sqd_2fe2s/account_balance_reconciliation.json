@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "reported_balance_before_pilot_hqc": 10585.12,
+  "current_reported_balance_hqc": 10458.31,
+  "observed_difference_hqc": 126.81,
+  "provider_reported_charged_pilot_costs_hqc": 0.0,
+  "provider_reported_zero_charge_failures_hqc": 0.0,
+  "unexplained_difference_hqc": 126.81,
+  "public_qnexus_api_exposes_total_account_balance": false,
+  "timestamp": "2026-08-04T15:25:35.0428654+08:00",
+  "note": "The reported balance difference is preserved independently of provider job-level costs; it is not silently forced to equal them. Timestamp records the supplied current-task date; replace with an observed provider timestamp when available."
+}

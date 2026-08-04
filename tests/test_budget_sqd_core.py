@@ -251,6 +251,18 @@ def test_historical_helios_helpers_are_fail_closed():
         assert result.returncode != 0
         assert "submission disabled" in (result.stdout + result.stderr)
 
+def test_phase2_authorization_and_budget_gates():
+    from chemistry.budget_sqd.phase2_protocol import load_authorization, validate_cost, job_identity
+    auth = load_authorization()
+    assert auth["target"] == "Helios-1E" and auth["physical_execution_allowed"] is False
+    assert len(job_identity("candidate", "replication", 100, "independent-01")) == 64
+    with pytest.raises(RuntimeError, match="confidence"):
+        validate_cost(10.0, 94.9, 0.0)
+    with pytest.raises(RuntimeError, match="per-job"):
+        validate_cost(150.01, 95.0, 0.0)
+    with pytest.raises(RuntimeError, match="2500"):
+        validate_cost(1.0, 95.0, 2500.0)
+
 def test_local_promotion_and_emulator_boundaries_are_explicit():
     import json
     with open("results/budget_sqd_2fe2s/local_screening_results.json", encoding="utf-8") as handle:

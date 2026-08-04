@@ -104,7 +104,9 @@ def _main() -> int:
                     anchor_method = method if family == "same_method_anchor" else "asci"
                     anchor_ordered = proposals[anchor_method]
                     anchor = anchor_ordered[: K - r]
-                    classical_selection = _select_from_ordered(anchor, ordered[K-r:K] if family == "same_method_anchor" else ordered, r, f"{method}_continuation")
+                    # Scan the complete ordered proposal list.  A K-r slice can
+                    # contain anchor duplicates and falsely report a shortfall.
+                    classical_selection = _select_from_ordered(anchor, ordered, r, f"{method}_continuation")
                     quantum_selection = _select_from_ordered(anchor, quantum, r, "cudaq_local_pooled_raw_valid")
                     row = {"family": family, "method": method, "anchor_method": anchor_method,
                            "K": K, "r": r, "anchor_size": len(anchor),

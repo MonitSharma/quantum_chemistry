@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "target": "Helios-1E",
+  "physical_execution_allowed": false,
+  "tests_passed": true,
+  "tests_output_tail": "...................................                                      [100%]\n35 passed, 19 deselected in 17.80s\n",
+  "pilot_validator_passed": true,
+  "pilot_validator_output_tail": "{\n  \"schema_version\": 1,\n  \"status\": \"pass\",\n  \"errors\": [],\n  \"checked\": {\n    \"required_artifacts\": 39,\n    \"curve_rows\": 322,\n    \"circuit_candidates\": 8,\n    \"hardware_jobs_submitted\": 0\n  }\n}\n",
+  "provider_jobs_submitted": 0
+}

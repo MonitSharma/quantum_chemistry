@@ -1,0 +1,85 @@
+{
+  "schema_version": 2,
+  "iterations": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "search_size": 500,
+  "criterion": "abs energy change < 1e-6 Eh and top-K Jaccard >= 0.99",
+  "rows": [
+    {
+      "iterations": 1,
+      "energy_Eh": -116.29952334264476,
+      "returned_support": 100,
+      "determinant_hash": "a9f2b53d8cac9170c4a261ef6a0b79b56c49fb0ef278799abf911e5bfde3d093",
+      "top_K": 100,
+      "top_K_jaccard_previous": null,
+      "energy_change_Eh": null,
+      "solver_residual": 2.738922676911946e-14,
+      "proposal_converged": null,
+      "convergence_criterion_met": false,
+      "label": "fixed_iteration_asci_diagnostic",
+      "runtime_seconds": 50.12791496299997
+    },
+    {
+      "iterations": 2,
+      "energy_Eh": -116.29947525535758,
+      "returned_support": 100,
+      "determinant_hash": "bc5e87df5d45ed894330fd4ab4633933b52746dc7421d932ec4175e002694000",
+      "top_K": 100,
+      "top_K_jaccard_previous": 0.9607843137254902,
+      "energy_change_Eh": 4.8087287183307126e-05,
+      "solver_residual": 1.6778698863462225e-14,
+      "proposal_converged": null,
+      "convergence_criterion_met": "False",
+      "label": "fixed_iteration_asci_diagnostic",
+      "runtime_seconds": 82.39907397700063
+    },
+    {
+      "iterations": 4,
+      "energy_Eh": -116.29947525535758,
+      "returned_support": 100,
+      "determinant_hash": "bc5e87df5d45ed894330fd4ab4633933b52746dc7421d932ec4175e002694000",
+      "top_K": 100,
+      "top_K_jaccard_previous": 1.0,
+      "energy_change_Eh": 0.0,
+      "solver_residual": 1.6778698863462225e-14,
+      "proposal_converged": null,
+      "convergence_criterion_met": true,
+      "label": "converged_asci",
+      "runtime_seconds": 168.5243566400004
+    },
+    {
+      "iterations": 8,
+      "energy_Eh": -116.29947525535758,
+      "returned_support": 100,
+      "determinant_hash": "bc5e87df5d45ed894330fd4ab4633933b52746dc7421d932ec4175e002694000",
+      "top_K": 100,
+      "top_K_jaccard_previous": 1.0,
+      "energy_change_Eh": 0.0,
+      "solver_residual": 1.6778698863462225e-14,
+      "proposal_converged": null,
+      "convergence_criterion_met": true,
+      "label": "converged_asci",
+      "runtime_seconds": 349.54627729500044
+    },
+    {
+      "iterations": 16,
+      "energy_Eh": -116.29947525535758,
+      "returned_support": 100,
+      "determinant_hash": "bc5e87df5d45ed894330fd4ab4633933b52746dc7421d932ec4175e002694000",
+      "top_K": 100,
+      "top_K_jaccard_previous": 1.0,
+      "energy_change_Eh": 0.0,
+      "solver_residual": 1.6778698863462225e-14,
+      "proposal_converged": null,
+      "convergence_criterion_met": true,
+      "label": "converged_asci",
+      "runtime_seconds": 693.405155679
+    }
+  ],
+  "submitted_jobs": 0
+}
