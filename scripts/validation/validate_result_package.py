@@ -57,6 +57,21 @@ def main() -> int:
     ks = {int(row["K"]) for row in rows}
     if len(rows) != 322 or ks != {25, 50, 100, 250, 500, 1000, 2000}:
         errors.append(f"unexpected classical curve shape: rows={len(rows)}, K={sorted(ks)}")
+    required_methods = {
+        "uniform", "hf_singles_doubles_random", "hf_singles_doubles_diagonal",
+        "hf_coupling", "mp2_proxy", "denominator_proxy", "diagonal_connected", "asci",
+    }
+    methods = {row.get("method") for row in rows}
+    if methods != required_methods:
+        errors.append(f"classical baseline method set mismatch: {sorted(methods)}")
+    for method in required_methods:
+        method_rows = [row for row in rows if row.get("method") == method]
+        if {int(row["K"]) for row in method_rows} != ks:
+            errors.append(f"classical baseline {method} does not cover every requested K")
+    for method in ("uniform", "hf_singles_doubles_random"):
+        seed_values = {row.get("seed") for row in rows if row.get("method") == method and row.get("seed") not in ("", None)}
+        if len(seed_values) != 20:
+            errors.append(f"stochastic baseline {method} does not have 20 independent seeds")
     if any(row["status"] != "ok" for row in rows):
         errors.append("classical curve contains non-certified rows")
     for row in rows:
@@ -87,6 +102,9 @@ def main() -> int:
     augmentation = load("augmentation_protocol.json")
     if augmentation.get("hardware_submission") is not False or augmentation.get("recovery", {}).get("s_core_iterations_primary") != 1:
         errors.append("augmentation/S-CORE protocol is not frozen safely")
+    score = load("score_ablation.json")
+    if score.get("policy", {}).get("primary_iterations") != 1 or score.get("policy", {}).get("ablation_iterations") != [3]:
+        errors.append("S-CORE primary/ablation policy is not frozen")
     campaign = load("hardware_campaign_plan.json")
     if campaign.get("circuits") != 8 or campaign.get("submitted_jobs") != 0 or campaign.get("approval_file_present") is not False:
         errors.append("hardware campaign plan safety invariant failed")
@@ -98,6 +116,13 @@ def main() -> int:
         errors.append("circuit pool does not contain exactly eight candidates")
     if any(len(candidate.get("spatial_graph_edges", [])) < 19 for candidate in pool["candidates"]):
         errors.append("circuit spatial graph is not connected by edge-count invariant")
+    for candidate in pool["candidates"]:
+        for field in ("source_hash", "parameter_hash"):
+            value = candidate.get(field, "")
+            if len(value) != 64 or any(character not in "0123456789abcdef" for character in value.lower()):
+                errors.append(f"circuit candidate has invalid {field}")
+        if not candidate.get("scientific_rationale") or not candidate.get("preparation_convention"):
+            errors.append("circuit candidate is missing rationale or preparation convention")
 
     preflight = load("helios_preflight.json")
     if preflight["submitted_jobs"] != 0 or preflight["gate"] != "PASS":
