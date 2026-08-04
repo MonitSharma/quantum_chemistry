@@ -38,6 +38,52 @@ block2 is available in the separate WSL `.venv-block2` environment and has a mea
 partial smoke result. Every proposal has a stable ordered list,
 score definition, seed, convergence status, and determinant-set hash.
 
+### Optional-backend recovery commands
+
+Dice/SHCI is recorded as unavailable and is never silently replaced. In a
+separate Linux environment, install the PySCF interface and build Dice using
+the upstream instructions:
+
+```bash
+python -m venv .venv-dice
+source .venv-dice/bin/activate
+python -m pip install --upgrade pip pyscf
+python -m pip install pyscf[all]
+wget https://sanshar.github.io/Dice/_downloads/dice_1_0.tar.gz
+tar -xzf dice_1_0.tar.gz
+cd dice_1_0
+# Set EIGEN, BOOST, USE_MPI, and USE_INTEL in Makefile, then:
+make Dice -j
+export DICE_HOME="$PWD"
+cd ../quantinuum-challenge
+export PYSCF_SHCISCF_DICE="$DICE_HOME/Dice"
+```
+
+Configure the PySCF `shciscf/settings.py` executable path as required by the
+installed interface, then inspect the structured baseline status:
+
+```bash
+PYTHONPATH=. python - <<'PY'
+from chemistry.budget_sqd.system import CanonicalSystem
+from chemistry.budget_sqd.matched_proposal_baselines import generate_shci_proposals
+s = CanonicalSystem.load("results/fe2s2_classical/fe2s2_40q_rhf_basis.npz")
+r = generate_shci_proposals(s.norb, s.nelec, s.h1e, s.eri, s.ecore, 100, 1e-4)
+print(r.status, r.returned_k, r.warnings)
+PY
+```
+
+The bounded block2 command is:
+
+```bash
+PYTHONPATH=. /home/monitsharma/.venv-block2/bin/python scripts/validation/run_dmrg_smoke.py --bond-dimensions 16,32 --maximum-sweeps 4
+```
+
+It produces a measured CSF coefficient table, not direct MPS sampling or a
+converged production DMRG reference. See the [Dice installation guide](https://sanshar.github.io/Dice/installation.html),
+[PySCF SHCI interface](https://pyscf.org/interface/shciscf.html), and
+[block2 installation guide](https://block2.readthedocs.io/en/latest/user/installation.html)
+for upstream dependency setup.
+
 ## Quantum pool, sampling, and recovery
 
 Eight deterministic shallow, number-preserving candidate graphs are emitted in

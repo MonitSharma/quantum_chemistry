@@ -47,6 +47,8 @@
 - [x] Bound large-K regeneration by aligning the sparse Krylov tolerance with the declared acceptance tolerance after the stricter hidden tolerance proved computationally excessive; interrupted regeneration attempts produced no replacement curve artifact.
 - [x] Added an executable Qiskit regression covering all eight frozen candidates: 40-qubit sizing, 30-electron Hartree–Fock preparation, candidate-specific number-preserving gate counts, and the local conservation invariant; full tests and package validation pass.
 
+- [x] Added exact optional-backend recovery commands and upstream references for Dice/SHCI installation, structured SHCI status inspection, and the bounded block2 DMRG smoke; unavailable/partial results remain explicitly non-certified.
+
 Execution note: the Windows interpreter lacks the scientific stack. The repository's
 WSL environment `.venv-qtm` has NumPy/SciPy/PySCF/qiskit-addon-sqd/CUDA-Q/CuPy and
 must be used for the benchmark commands.
