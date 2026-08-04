@@ -2,7 +2,7 @@
 
 ## Implemented and repaired
 
-The exact-joint determinant representation, full PySCF projected-matrix oracle, portable resource accounting, classical proposal campaign with common provenance, eight executable number-preserving circuits, local ideal/noisy sample ingestion, one- and multi-iteration S-CORE ablation, Nexus-native Guppy/HUGR Helios costing, exact-joint augmentation benchmark, block2 DMRG smoke and CSF coefficient extraction adapter, and hardware safety gates are implemented. Legacy hardware artifacts were preserved.
+The exact-joint determinant representation, full PySCF projected-matrix oracle, portable resource accounting, classical proposal campaign with common provenance, eight executable number-preserving circuits, local ideal/noisy sample ingestion, frozen BUDGET-SQD S-CORE policy/ablation wrapper, Nexus-native Guppy/HUGR Helios costing, exact-joint augmentation benchmark, block2 DMRG smoke and CSF coefficient extraction adapter, structural curve metadata refresh, and hardware safety gates are implemented. Legacy hardware artifacts were preserved.
 
 ## Validation and numerical work
 

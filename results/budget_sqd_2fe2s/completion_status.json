@@ -10,11 +10,12 @@
     "CUDA-Q NVIDIA-target local GPU sampling",
     "Nexus-native Guppy/HUGR Helios syntax-checker costing",
     "local ideal/noisy sample ingestion",
-    "one- and multi-iteration S-CORE ablation",
+    "frozen BUDGET-SQD S-CORE policy and ablation wrapper",
     "exact-joint augmentation benchmark",
     "hardware safety gate",
     "block2 DMRG smoke adapter and CSF coefficient extraction",
-    "read-only QNexus Helios device discovery"
+    "read-only QNexus Helios device discovery",
+    "structural curve resource metadata refresh"
   ],
   "measured": {
     "classical_curve_rows": 322,
