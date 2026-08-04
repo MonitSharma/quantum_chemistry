@@ -210,6 +210,10 @@ def test_result_package_validation_artifact():
     assert result["status"] == "pass"
     assert result["checked"]["curve_rows"] == 322
     assert result["checked"]["circuit_candidates"] == 8
+    with open("results/budget_sqd_2fe2s/completion_status.json", encoding="utf-8") as handle:
+        status = json.load(handle)
+    assert status["validation_branch"] == "codex/budget-sqd-2fe2s-final-validation"
+    assert status["immutable_pilot_commit"] == "08f136ca5a38e0a07897fbffcd6cd8270dcd64c0"
 
 def test_canonical_orbital_provenance_hashes():
     import json

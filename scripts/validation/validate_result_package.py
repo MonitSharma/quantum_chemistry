@@ -116,6 +116,10 @@ def main() -> int:
     ):
         errors.append("Helios syntax-checker candidate costing is incomplete")
     status = load("completion_status.json")
+    if status.get("validation_branch") != "codex/budget-sqd-2fe2s-final-validation":
+        errors.append("completion status does not identify the final-validation branch")
+    if status.get("immutable_pilot_commit") != "08f136ca5a38e0a07897fbffcd6cd8270dcd64c0":
+        errors.append("completion status does not preserve the immutable pilot commit")
     if status["measured"]["hardware_jobs_submitted"] != 0:
         errors.append("completion status reports submitted hardware jobs")
     audit = load("completion_audit.json")

@@ -2,6 +2,7 @@
 
 - [x] Initial repository/history/data inspection and baseline test capture (2026-08-03).
 - [x] Created dedicated branch `codex/budget-sqd-2fe2s-completion`.
+- [x] Created final-validation branch `codex/budget-sqd-2fe2s-final-validation`; completion status records the immutable pilot commit `08f136ca5a38e0a07897fbffcd6cd8270dcd64c0`.
 - [x] Added portable determinant validation and Windows/WSL resource accounting.
 - [x] Added eight-candidate circuit-pool manifest generator and non-submitting Helios preflight.
 - [x] Added exact-joint augmentation helper with frozen duplicate policy.
