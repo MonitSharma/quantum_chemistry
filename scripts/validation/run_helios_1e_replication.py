@@ -14,12 +14,17 @@ OUT = Path("results/budget_sqd_2fe2s"); TARGET = "Helios-1E"
 
 def main() -> int:
     parser = argparse.ArgumentParser(); parser.add_argument("--candidate-id", default="generation_1_hf_mst"); parser.add_argument("--execute", action="store_true")
-    args = parser.parse_args(); jobs_path = OUT / "helios_1e_jobs.json"; jobs = json.loads(jobs_path.read_text(encoding="utf-8")); record = next(x for x in jobs["candidates"] if x["candidate_id"] == args.candidate_id); ledger_path = OUT / "emulator_budget_ledger.json"; ledger = json.loads(ledger_path.read_text(encoding="utf-8"))
+    args = parser.parse_args()
+    if args.execute:
+        raise RuntimeError(
+            "submission disabled: replication is preserved as historical evidence; "
+            "no new emulator or hardware job may be created by this task"
+        )
+    jobs_path = OUT / "helios_1e_jobs.json"; jobs = json.loads(jobs_path.read_text(encoding="utf-8")); record = next(x for x in jobs["candidates"] if x["candidate_id"] == args.candidate_id); ledger_path = OUT / "emulator_budget_ledger.json"; ledger = json.loads(ledger_path.read_text(encoding="utf-8"))
     if ledger.get("cumulative_predicted_hqc", 0.0) + 35.0 > 250.0: raise RuntimeError("replication exceeds hard cap")
     import qnexus as qnx; project = qnx.projects.get_or_create(name=ledger["project"]["name"]); qnx.context.set_active_project(project); ref = qnx.hugr.get(id=record["hugr_ref"]["id"], project=project); cost = record["costs"]["100"]
     if cost["status"] != "ok" or cost["confidence"] < 95.0: raise RuntimeError("replication cost gate failed")
-    if not args.execute:
-        print(json.dumps({"status": "costed_not_submitted", "candidate_id": args.candidate_id, "target": TARGET})); return 0
+    print(json.dumps({"status": "costed_not_submitted", "candidate_id": args.candidate_id, "target": TARGET})); return 0
     predicted = float(cost["predicted_hqc"]); max_cost = max(6.0, math.ceil(predicted * 1.15)); backend = _helios_config(qnx); job = qnx.start_execute_job(programs=[ref], backend_config=backend, n_shots=[100], n_qubits=[40], max_cost=[max_cost], project=project, name=f"budget-sqd-replication-{args.candidate_id}-100", description="Independent frozen replication; Helios-1E only"); event = {"status": "submitted", "label": "replication", "candidate_id": args.candidate_id, "shots": 100, "predicted_hqc": predicted, "max_cost_hqc": max_cost, "job_ref": str(getattr(job, "id", job)), "timestamp_utc": datetime.now(timezone.utc).isoformat()}; ledger.setdefault("events", []).append(event); ledger["submitted_jobs"] = ledger.get("submitted_jobs", 0) + 1; ledger["cumulative_predicted_hqc"] = ledger.get("cumulative_predicted_hqc", 0.0) + predicted; ledger_path.write_text(json.dumps(ledger, indent=2) + "\n")
     try:
         qnx.jobs.wait_for(job); result = qnx.jobs.results(job)[0].download_result(); samples = _rows_from_qsys(result)

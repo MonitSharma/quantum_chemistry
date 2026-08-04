@@ -17,6 +17,11 @@ HARD_CAP = 250.0
 def main() -> int:
     parser = argparse.ArgumentParser(); parser.add_argument("--execute", action="store_true")
     args = parser.parse_args()
+    if args.execute:
+        raise RuntimeError(
+            "submission disabled: finalist validation is preserved as historical evidence; "
+            "no new emulator or hardware job may be created by this task"
+        )
     jobs = json.loads((OUT / "helios_1e_jobs.json").read_text(encoding="utf-8"))
     analysis = json.loads((OUT / "helios_1e_analysis.json").read_text(encoding="utf-8"))
     finalists = [row for row in analysis["prospective_finalist_scores"] if row["qualifies_for_validation"]]
@@ -30,8 +35,7 @@ def main() -> int:
     refs = {row["candidate_id"]: qnx.hugr.get(id=candidate_records[row["candidate_id"]]["hugr_ref"]["id"], project=project) for row in finalists}
     costs = {row["candidate_id"]: candidate_records[row["candidate_id"]]["costs"]["100"] for row in finalists}
     if any(c["status"] != "ok" or c["confidence"] < 95.0 for c in costs.values()): raise RuntimeError("finalist exact cost/confidence gate failed")
-    if not args.execute:
-        print(json.dumps({"status": "costed_not_submitted", "finalists": finalists, "target": TARGET})); return 0
+    print(json.dumps({"status": "costed_not_submitted", "finalists": finalists, "target": TARGET})); return 0
     backend = _helios_config(qnx); raw_dir = OUT / "helios_1e_raw_samples"; raw_dir.mkdir(parents=True, exist_ok=True)
     completed = []
     for row in finalists:

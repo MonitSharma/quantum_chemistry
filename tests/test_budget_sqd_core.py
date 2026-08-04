@@ -240,6 +240,13 @@ def test_hardware_safety_requires_explicit_approval(tmp_path):
     dry=check_submission_safety(submit=False,target=None,protocol_hash="",system_hash="",circuit_hash="",predicted_hqc=1,campaign_hqc=1,max_job_hqc=1000,pending_manifest=tmp_path/"pending.json",approval_file=tmp_path/"missing")
     assert dry["submit"] is False
 
+def test_historical_helios_helpers_are_fail_closed():
+    import subprocess, sys
+    for script in ("scripts/validation/run_helios_1e_finalists.py", "scripts/validation/run_helios_1e_replication.py"):
+        result = subprocess.run([sys.executable, script, "--execute"], capture_output=True, text=True)
+        assert result.returncode != 0
+        assert "submission disabled" in (result.stdout + result.stderr)
+
 def test_local_promotion_and_emulator_boundaries_are_explicit():
     import json
     with open("results/budget_sqd_2fe2s/local_screening_results.json", encoding="utf-8") as handle:

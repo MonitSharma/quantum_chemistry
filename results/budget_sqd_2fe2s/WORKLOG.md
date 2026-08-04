@@ -51,6 +51,7 @@
 - [x] Expanded result-package validation to enforce the eight certified baseline methods, requested K coverage, 20 stochastic seeds, all circuit hash/rationale metadata, and the frozen S-CORE primary/ablation policy.
 - [x] Added truthfulness gates for required FINAL_REPORT limitations and the explicit partial/source-limited completion-audit statuses.
 - [x] Clarified in FINAL_REPORT that the original external FCIDUMP was absent and the packaged FCIDUMP was deterministically generated from the frozen NPZ; CCSD remains diagnostic because its site-basis Fock approximation is not a certified determinant-basis mapping.
+- [x] Disabled finalist-validation and replication `--execute` paths and added fail-closed regression tests; historical Helios records remain readable while no new paid job can be created.
 
 Execution note: the Windows interpreter lacks the scientific stack. The repository's
 WSL environment `.venv-qtm` has NumPy/SciPy/PySCF/qiskit-addon-sqd/CUDA-Q/CuPy and
