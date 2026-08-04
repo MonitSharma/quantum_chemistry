@@ -6,6 +6,8 @@ The exact-joint determinant representation, full PySCF projected-matrix oracle, 
 
 ## Validation and numerical work
 
+The default WSL suite passes with 34 tests, and the integration-marked suite independently passes with 19 tests (34 deselected).
+
 The WSL `.venv-qtm` environment was used with the RTX 3070 visible through WSL. CUDA-Q 0.15.0 selected the local NVIDIA `tensornet-mps` target and sampled all eight frozen circuits for 80 total local GPU shots; all observed shots were particle-valid. This is local GPU evidence, not emulator or physical-hardware evidence. Core tests pass; the campaign generated all requested K values and 20 independent stochastic seeds. Future exact-joint rows record sampled peak-RSS interval/method provenance; the existing rows retain their measured peak RSS, residual, requested/effective eigensolver tolerances, software versions, and separate proposal/solver convergence status. The refresh tooling can add a clearly labelled Slater–Condon structural connectivity count without recomputing certified eigenvalues; a numerical matrix nnz remains distinct and is not fabricated. The package also retains unconverged-row counts, full successful energy distributions, 95% confidence-interval summaries, adjacent-K marginal gains, and Jaccard overlap matrices from independently regenerated joint supports. Rows marked `not_converged` are not certified. The local sampling campaign ran 80 noisy synthetic-control shots and produced particle-valid rates, unique support, and duplicate statistics for all eight circuits. A separate WSL `.venv-block2` run completed a measured SU(2) DMRG smoke at bond dimensions 16 and 32, producing a portable CSF coefficient table; it is partial and not a converged reference.
 
 ## Quantum/S-CORE local evidence

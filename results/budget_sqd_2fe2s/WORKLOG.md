@@ -57,6 +57,8 @@
 - [x] Extended validation to prove the recorded immutable pilot commit exists in Git history and is an ancestor of the current final-validation branch.
 - [x] Made the main Helios preflight artifact explicitly `cost_only` and removed its unreachable duplicate return; no execution mode is representable in the current runner.
 
+- [x] Ran the broader WSL integration-marked suite: 19 passed, 34 deselected in 157 seconds; recorded separately from the default 34-test suite.
+
 Execution note: the Windows interpreter lacks the scientific stack. The repository's
 WSL environment `.venv-qtm` has NumPy/SciPy/PySCF/qiskit-addon-sqd/CUDA-Q/CuPy and
 must be used for the benchmark commands.
