@@ -175,8 +175,13 @@ def test_canonical_orbital_provenance_hashes():
     assert "independently unconstrained" in manifest["reference"]["convergence_status"]
 
 def test_hardware_safety_requires_explicit_approval(tmp_path):
+    valid_hash = "a" * 64
     with pytest.raises(RuntimeError, match="approval"):
-        check_submission_safety(submit=True,target="Helios-1",protocol_hash="p",system_hash="s",circuit_hash="c",predicted_hqc=1,campaign_hqc=1,max_job_hqc=1000,pending_manifest=tmp_path/"pending.json",approval_file=tmp_path/"missing")
+        check_submission_safety(submit=True,target="Helios-1",protocol_hash=valid_hash,system_hash=valid_hash,circuit_hash=valid_hash,predicted_hqc=1,campaign_hqc=1,max_job_hqc=1000,pending_manifest=tmp_path/"pending.json",approval_file=tmp_path/"missing")
+    with pytest.raises(RuntimeError, match="safety gate"):
+        check_submission_safety(submit=True,target="Helios-1",protocol_hash="p",system_hash=valid_hash,circuit_hash=valid_hash,predicted_hqc=1,campaign_hqc=1,max_job_hqc=1000,pending_manifest=tmp_path/"pending.json",approval_file=tmp_path/"missing")
+    limited = check_submission_safety(submit=False,target=None,protocol_hash=valid_hash,system_hash=valid_hash,circuit_hash=valid_hash,predicted_hqc=6,campaign_hqc=6,max_job_hqc=1000,campaign_cap_hqc=5,pending_manifest=tmp_path/"pending.json",approval_file=tmp_path/"missing")
+    assert limited["checks"]["campaign_hqc_within_cap"] is False
     dry=check_submission_safety(submit=False,target=None,protocol_hash="",system_hash="",circuit_hash="",predicted_hqc=1,campaign_hqc=1,max_job_hqc=1000,pending_manifest=tmp_path/"pending.json",approval_file=tmp_path/"missing")
     assert dry["submit"] is False
 
