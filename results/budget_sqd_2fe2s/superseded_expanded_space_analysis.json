@@ -1,0 +1,756 @@
+{
+  "schema_version": 1,
+  "status": "superseded_by_fixed_budget_reanalysis",
+  "metric": "expanded_space_gain_from_fixed_A99_Eh",
+  "historical_rows": [
+    {
+      "job_identity": "d5ed8bdc067b4bd5e440cae82fff7081a73e37b96c78979e81d5c411fa24be5c",
+      "candidate_id": "generation_2_hybrid_angle_3",
+      "purpose": "recovery_50_shot",
+      "independent_label": "phase2-g2-recovery-001",
+      "shots": 50,
+      "predicted_hqc": 21.0,
+      "actual_hqc": 19.94,
+      "confidence_percent": 95.0,
+      "particle_valid_rate": 0.86,
+      "valid_count": 43,
+      "unique_valid": 10,
+      "duplicate_rate": 0.7674418604651163,
+      "empirical_entropy_bits": 1.4036197174343878,
+      "novel_to_asci_anchor": 9,
+      "valid_support_hash": "2f4cbdee64e63819ee9b8b12c515a540395c95e750a0cfbc5a85dc99c22b020a",
+      "valid_determinants": [
+        {
+          "alpha": 32767,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 49151
+        },
+        {
+          "alpha": 32767,
+          "beta": 63487
+        },
+        {
+          "alpha": 32767,
+          "beta": 65533
+        },
+        {
+          "alpha": 32767,
+          "beta": 294399
+        },
+        {
+          "alpha": 32767,
+          "beta": 294907
+        },
+        {
+          "alpha": 98175,
+          "beta": 32767
+        },
+        {
+          "alpha": 159743,
+          "beta": 32767
+        },
+        {
+          "alpha": 294399,
+          "beta": 32767
+        },
+        {
+          "alpha": 557054,
+          "beta": 32767
+        }
+      ],
+      "supported_r": 9,
+      "strict_no_fallback_gain_Eh": 0.01061085657349281,
+      "solver_residual": 3.7302959912160654e-14,
+      "raw_response_sha256": "33e0d4db53d24ab743889f9c5b410e323a4b13c904eb420ab351999f5f71a2e9",
+      "sample_sha256": "6fbd0a2084dd96036f361ddac63bd0828d3cb1a20ffdacc936b9897678d0da08"
+    },
+    {
+      "job_identity": "dce3b29bdee9863f27cbf8c76087150d6cc8798ea53d7239985725d1b747090d",
+      "candidate_id": "generation_2_hybrid_angle_3",
+      "purpose": "replication_100_shot",
+      "independent_label": "phase2-g2-replication-001",
+      "shots": 100,
+      "predicted_hqc": 35.0,
+      "actual_hqc": 34.88,
+      "confidence_percent": 95.0,
+      "particle_valid_rate": 0.9,
+      "valid_count": 90,
+      "unique_valid": 23,
+      "duplicate_rate": 0.7444444444444445,
+      "empirical_entropy_bits": 2.3539260325906626,
+      "novel_to_asci_anchor": 22,
+      "valid_support_hash": "cb60ec4488a5b420dc3ea02ae374bd51bf6cb959b6c942a96c281d92622eddfe",
+      "valid_determinants": [
+        {
+          "alpha": 32767,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 61439
+        },
+        {
+          "alpha": 32767,
+          "beta": 63487
+        },
+        {
+          "alpha": 32767,
+          "beta": 64511
+        },
+        {
+          "alpha": 32767,
+          "beta": 65533
+        },
+        {
+          "alpha": 32767,
+          "beta": 98175
+        },
+        {
+          "alpha": 32767,
+          "beta": 98287
+        },
+        {
+          "alpha": 32767,
+          "beta": 159743
+        },
+        {
+          "alpha": 32767,
+          "beta": 290815
+        },
+        {
+          "alpha": 32767,
+          "beta": 323579
+        },
+        {
+          "alpha": 63487,
+          "beta": 32767
+        },
+        {
+          "alpha": 64511,
+          "beta": 32767
+        },
+        {
+          "alpha": 65471,
+          "beta": 32767
+        },
+        {
+          "alpha": 65503,
+          "beta": 32767
+        },
+        {
+          "alpha": 65533,
+          "beta": 32767
+        },
+        {
+          "alpha": 97279,
+          "beta": 32767
+        },
+        {
+          "alpha": 98175,
+          "beta": 32767
+        },
+        {
+          "alpha": 294399,
+          "beta": 32767
+        },
+        {
+          "alpha": 294399,
+          "beta": 63487
+        },
+        {
+          "alpha": 294907,
+          "beta": 32767
+        },
+        {
+          "alpha": 556031,
+          "beta": 32767
+        },
+        {
+          "alpha": 557054,
+          "beta": 32767
+        },
+        {
+          "alpha": 572415,
+          "beta": 32767
+        }
+      ],
+      "supported_r": 10,
+      "strict_no_fallback_gain_Eh": 0.00987525826815272,
+      "solver_residual": 5.611094251708312e-14,
+      "raw_response_sha256": "015d5412ae515d493468d3da1543bf4286bbce72413e5f9c845d4260668c7d74",
+      "sample_sha256": "49f9bd9589b13494ed94320070fa587df1f3e8d314d0fec2f151b2e122861751"
+    },
+    {
+      "job_identity": "4a8c0aa51b43a464ef71c5444a2571bb5fd295c2be8b9c2ed3cd6e4362ac554b",
+      "candidate_id": "generation_2_hybrid_angle_3",
+      "purpose": "replication_100_shot",
+      "independent_label": "phase2-g2-replication-002",
+      "shots": 100,
+      "predicted_hqc": 35.0,
+      "actual_hqc": 34.88,
+      "confidence_percent": 95.0,
+      "particle_valid_rate": 0.91,
+      "valid_count": 91,
+      "unique_valid": 25,
+      "duplicate_rate": 0.7252747252747253,
+      "empirical_entropy_bits": 2.319221329825221,
+      "novel_to_asci_anchor": 22,
+      "valid_support_hash": "81ad3bce19f7730d0687d550559ceb14ad306422bb2ec511a31e553bdaa91413",
+      "valid_determinants": [
+        {
+          "alpha": 32767,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 49151
+        },
+        {
+          "alpha": 32767,
+          "beta": 61439
+        },
+        {
+          "alpha": 32767,
+          "beta": 63487
+        },
+        {
+          "alpha": 32767,
+          "beta": 64511
+        },
+        {
+          "alpha": 32767,
+          "beta": 65471
+        },
+        {
+          "alpha": 32767,
+          "beta": 65503
+        },
+        {
+          "alpha": 32767,
+          "beta": 65533
+        },
+        {
+          "alpha": 32767,
+          "beta": 98287
+        },
+        {
+          "alpha": 32767,
+          "beta": 190463
+        },
+        {
+          "alpha": 32767,
+          "beta": 294399
+        },
+        {
+          "alpha": 63487,
+          "beta": 32767
+        },
+        {
+          "alpha": 65471,
+          "beta": 32767
+        },
+        {
+          "alpha": 65533,
+          "beta": 32767
+        },
+        {
+          "alpha": 65533,
+          "beta": 556031
+        },
+        {
+          "alpha": 97279,
+          "beta": 32767
+        },
+        {
+          "alpha": 97279,
+          "beta": 49151
+        },
+        {
+          "alpha": 98175,
+          "beta": 159743
+        },
+        {
+          "alpha": 98295,
+          "beta": 32767
+        },
+        {
+          "alpha": 98295,
+          "beta": 65533
+        },
+        {
+          "alpha": 159743,
+          "beta": 32767
+        },
+        {
+          "alpha": 159743,
+          "beta": 49151
+        },
+        {
+          "alpha": 294907,
+          "beta": 32767
+        },
+        {
+          "alpha": 556031,
+          "beta": 32767
+        },
+        {
+          "alpha": 557054,
+          "beta": 32767
+        }
+      ],
+      "supported_r": 10,
+      "strict_no_fallback_gain_Eh": 0.006305035626851918,
+      "solver_residual": 1.858160774384514e-14,
+      "raw_response_sha256": "af2a845af24b40dac57d10759d1e0a98ee9cd677e487ad4d50f358d856f0a9e5",
+      "sample_sha256": "48236df576287fda3979f270edca98df05e330a6d5bf6e91e5c31cb3c3bc01db"
+    },
+    {
+      "job_identity": "577d7fb9b386ff65337e801fc365daffa342cda6cefefd54e1631ad17d2ee0ad",
+      "candidate_id": "generation_2_hybrid_angle_3",
+      "purpose": "replication_100_shot",
+      "independent_label": "phase2-g2-replication-003",
+      "shots": 100,
+      "predicted_hqc": 35.0,
+      "actual_hqc": 34.88,
+      "confidence_percent": 95.0,
+      "particle_valid_rate": 0.91,
+      "valid_count": 91,
+      "unique_valid": 29,
+      "duplicate_rate": 0.6813186813186813,
+      "empirical_entropy_bits": 3.0264378550901987,
+      "novel_to_asci_anchor": 27,
+      "valid_support_hash": "c722ba8aa1ea680d491b33b55c9e931ebe07a885f840dafff18a72aabf574516",
+      "valid_determinants": [
+        {
+          "alpha": 32767,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 49151
+        },
+        {
+          "alpha": 32767,
+          "beta": 61439
+        },
+        {
+          "alpha": 32767,
+          "beta": 64511
+        },
+        {
+          "alpha": 32767,
+          "beta": 65471
+        },
+        {
+          "alpha": 32767,
+          "beta": 65503
+        },
+        {
+          "alpha": 32767,
+          "beta": 65533
+        },
+        {
+          "alpha": 32767,
+          "beta": 97279
+        },
+        {
+          "alpha": 32767,
+          "beta": 159743
+        },
+        {
+          "alpha": 32767,
+          "beta": 163583
+        },
+        {
+          "alpha": 32767,
+          "beta": 294399
+        },
+        {
+          "alpha": 32767,
+          "beta": 556031
+        },
+        {
+          "alpha": 61439,
+          "beta": 32767
+        },
+        {
+          "alpha": 63487,
+          "beta": 32767
+        },
+        {
+          "alpha": 63487,
+          "beta": 49151
+        },
+        {
+          "alpha": 63487,
+          "beta": 126959
+        },
+        {
+          "alpha": 64511,
+          "beta": 32767
+        },
+        {
+          "alpha": 64511,
+          "beta": 49151
+        },
+        {
+          "alpha": 65471,
+          "beta": 32767
+        },
+        {
+          "alpha": 65503,
+          "beta": 32767
+        },
+        {
+          "alpha": 65533,
+          "beta": 32767
+        },
+        {
+          "alpha": 65533,
+          "beta": 159743
+        },
+        {
+          "alpha": 97279,
+          "beta": 32767
+        },
+        {
+          "alpha": 98175,
+          "beta": 32767
+        },
+        {
+          "alpha": 114559,
+          "beta": 32767
+        },
+        {
+          "alpha": 159743,
+          "beta": 32767
+        },
+        {
+          "alpha": 290815,
+          "beta": 32767
+        },
+        {
+          "alpha": 290815,
+          "beta": 61439
+        },
+        {
+          "alpha": 557054,
+          "beta": 49151
+        }
+      ],
+      "supported_r": 10,
+      "strict_no_fallback_gain_Eh": 0.01022184197728393,
+      "solver_residual": 4.992752645031222e-14,
+      "raw_response_sha256": "1973f135ebc2dfa071345d58aa6f6316b1ef8392e9c863732d8a2eca8cf8a37a",
+      "sample_sha256": "3b2202c3c15b1aeca00449eb2f0eb538d9523af5ae7cb0d06b41c75939cb6053"
+    },
+    {
+      "job_identity": "503e6d5f41e25c2163b123feeb305c3d70f30c157fa0d56b86367234195245e7",
+      "candidate_id": "generation_2_hybrid_angle_3",
+      "purpose": "replication_100_shot",
+      "independent_label": "phase2-g2-replication-004",
+      "shots": 100,
+      "predicted_hqc": 35.0,
+      "actual_hqc": 34.88,
+      "confidence_percent": 95.0,
+      "particle_valid_rate": 0.95,
+      "valid_count": 95,
+      "unique_valid": 18,
+      "duplicate_rate": 0.8105263157894737,
+      "empirical_entropy_bits": 1.8184142084678332,
+      "novel_to_asci_anchor": 17,
+      "valid_support_hash": "b1f971aba64bb037b0016a9d81eb5a80e092089fce7a88f2d42da6e429438d1b",
+      "valid_determinants": [
+        {
+          "alpha": 32767,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 49151
+        },
+        {
+          "alpha": 32767,
+          "beta": 63487
+        },
+        {
+          "alpha": 32767,
+          "beta": 64511
+        },
+        {
+          "alpha": 32767,
+          "beta": 98175
+        },
+        {
+          "alpha": 32767,
+          "beta": 98287
+        },
+        {
+          "alpha": 32767,
+          "beta": 159743
+        },
+        {
+          "alpha": 32767,
+          "beta": 294399
+        },
+        {
+          "alpha": 32767,
+          "beta": 556031
+        },
+        {
+          "alpha": 63487,
+          "beta": 32767
+        },
+        {
+          "alpha": 65471,
+          "beta": 32767
+        },
+        {
+          "alpha": 65533,
+          "beta": 32767
+        },
+        {
+          "alpha": 98287,
+          "beta": 32767
+        },
+        {
+          "alpha": 163583,
+          "beta": 98175
+        },
+        {
+          "alpha": 290815,
+          "beta": 32767
+        },
+        {
+          "alpha": 294399,
+          "beta": 32767
+        },
+        {
+          "alpha": 327611,
+          "beta": 32767
+        },
+        {
+          "alpha": 557054,
+          "beta": 32767
+        }
+      ],
+      "supported_r": 10,
+      "strict_no_fallback_gain_Eh": 0.005552192296235603,
+      "solver_residual": 6.303580265246494e-14,
+      "raw_response_sha256": "8d679ebd57b047ad1430ee2b2e6cfa15fb26bfeff82c183845b2542775a92c3a",
+      "sample_sha256": "95711d6e6025c8959e0cb45e9eb016c2ce5286f6808b0cbb71a30d562997426a"
+    },
+    {
+      "job_identity": "d865f1170a638d8671e64222e51d2bec0045015c36fa4fcd38fa103bb8c2ec75",
+      "candidate_id": "generation_1_hf_mst",
+      "purpose": "replication_100_shot",
+      "independent_label": "phase2-g1-replication-002",
+      "shots": 100,
+      "predicted_hqc": 35.0,
+      "actual_hqc": 34.88,
+      "confidence_percent": 95.0,
+      "particle_valid_rate": 0.92,
+      "valid_count": 92,
+      "unique_valid": 15,
+      "duplicate_rate": 0.8369565217391304,
+      "empirical_entropy_bits": 1.4338398195493416,
+      "novel_to_asci_anchor": 14,
+      "valid_support_hash": "ff50a194f2b1dffe58923e4aeb3e1a81b16fe93f8b0de3ad2cc47b0d7b7bb7f6",
+      "valid_determinants": [
+        {
+          "alpha": 32767,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 63487
+        },
+        {
+          "alpha": 32767,
+          "beta": 65533
+        },
+        {
+          "alpha": 32767,
+          "beta": 98295
+        },
+        {
+          "alpha": 32767,
+          "beta": 294907
+        },
+        {
+          "alpha": 32767,
+          "beta": 557039
+        },
+        {
+          "alpha": 32767,
+          "beta": 557054
+        },
+        {
+          "alpha": 32767,
+          "beta": 620535
+        },
+        {
+          "alpha": 65503,
+          "beta": 32767
+        },
+        {
+          "alpha": 65533,
+          "beta": 32767
+        },
+        {
+          "alpha": 98287,
+          "beta": 32767
+        },
+        {
+          "alpha": 98295,
+          "beta": 32767
+        },
+        {
+          "alpha": 159743,
+          "beta": 32767
+        },
+        {
+          "alpha": 163583,
+          "beta": 32767
+        },
+        {
+          "alpha": 556031,
+          "beta": 32767
+        }
+      ],
+      "supported_r": 10,
+      "strict_no_fallback_gain_Eh": 0.009620398870850977,
+      "solver_residual": 3.28687661601304e-14,
+      "raw_response_sha256": "6d1fb174089a880d2db351c29aef6e1663672e1981d0d3953301eeac0f3d56c4",
+      "sample_sha256": "9da234aef27c82c0a7e15b632b44c91c0a8e2e39ebf177dc52dc5a098f489887"
+    },
+    {
+      "job_identity": "457c83e4c93a796cc939b911ac5c74d90b33076ae3cd2d2a0c3af92618ba2ccd",
+      "candidate_id": "generation_1_hf_mst",
+      "purpose": "followup_200_shot",
+      "independent_label": "phase2-g1-followup-200-001",
+      "shots": 200,
+      "predicted_hqc": 65.0,
+      "actual_hqc": 64.76,
+      "confidence_percent": 95.0,
+      "particle_valid_rate": 0.865,
+      "valid_count": 173,
+      "unique_valid": 25,
+      "duplicate_rate": 0.8554913294797688,
+      "empirical_entropy_bits": 1.661824424907924,
+      "novel_to_asci_anchor": 24,
+      "valid_support_hash": "d2acdb6bb9979173f2c68c577ec79637882b678bf2ce6850bb3921473ae604d5",
+      "valid_determinants": [
+        {
+          "alpha": 32767,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 49151
+        },
+        {
+          "alpha": 32767,
+          "beta": 63487
+        },
+        {
+          "alpha": 32767,
+          "beta": 65533
+        },
+        {
+          "alpha": 32767,
+          "beta": 98287
+        },
+        {
+          "alpha": 32767,
+          "beta": 98295
+        },
+        {
+          "alpha": 32767,
+          "beta": 159743
+        },
+        {
+          "alpha": 32767,
+          "beta": 294907
+        },
+        {
+          "alpha": 32767,
+          "beta": 555007
+        },
+        {
+          "alpha": 32767,
+          "beta": 557039
+        },
+        {
+          "alpha": 32767,
+          "beta": 557054
+        },
+        {
+          "alpha": 32767,
+          "beta": 817147
+        },
+        {
+          "alpha": 63487,
+          "beta": 32767
+        },
+        {
+          "alpha": 65503,
+          "beta": 32767
+        },
+        {
+          "alpha": 98175,
+          "beta": 32767
+        },
+        {
+          "alpha": 98295,
+          "beta": 32767
+        },
+        {
+          "alpha": 98295,
+          "beta": 98287
+        },
+        {
+          "alpha": 163327,
+          "beta": 557054
+        },
+        {
+          "alpha": 163775,
+          "beta": 32767
+        },
+        {
+          "alpha": 286719,
+          "beta": 32767
+        },
+        {
+          "alpha": 294399,
+          "beta": 32767
+        },
+        {
+          "alpha": 294907,
+          "beta": 32767
+        },
+        {
+          "alpha": 555007,
+          "beta": 65533
+        },
+        {
+          "alpha": 556031,
+          "beta": 32767
+        },
+        {
+          "alpha": 556543,
+          "beta": 32767
+        }
+      ],
+      "supported_r": 10,
+      "strict_no_fallback_gain_Eh": 0.009747596348447018,
+      "solver_residual": 1.1189269252949784e-14,
+      "raw_response_sha256": "d26cd0fe04cfd5a48834b161d12e475d268aa4091bae77085313ef5801ef5db9",
+      "sample_sha256": "5b4be92f6b8fe3da4ab5162c4761bcc01949f9c179c0673e577c6bd1105f0990"
+    }
+  ],
+  "eligible_for_matched_superiority": false
+}

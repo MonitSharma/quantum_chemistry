@@ -263,6 +263,41 @@ def test_phase2_authorization_and_budget_gates():
     with pytest.raises(RuntimeError, match="2500"):
         validate_cost(1.0, 95.0, 2500.0)
 
+def test_fixed_budget_selection_enforces_exact_anchor_and_cardinality():
+    from chemistry.budget_sqd.determinants import Determinant
+    from chemistry.budget_sqd.fixed_budget import build_fixed_budget_augmentation
+    anchor = [Determinant(i, i) for i in range(10)]
+    proposals = [anchor[0], Determinant(20, 20), Determinant(21, 21), Determinant(22, 22)]
+    result = build_fixed_budget_augmentation(K=5, r=2, anchor_ordering=anchor, proposal_ordering=proposals)
+    assert result.status == "ok"
+    assert result.anchor_size == 3 and result.returned_r == 2
+    assert result.final_cardinality == 5 and len(set(result.final)) == 5
+    assert result.fallback_used is False and result.support_source_is_explicit is True
+
+def test_fixed_budget_support_shortfall_is_explicit():
+    from chemistry.budget_sqd.determinants import Determinant
+    from chemistry.budget_sqd.fixed_budget import build_fixed_budget_augmentation
+    result = build_fixed_budget_augmentation(K=5, r=2, anchor_ordering=[Determinant(i, i) for i in range(3)], proposal_ordering=[])
+    assert result.status == "support_shortfall" and result.returned_r == 0
+
+def test_quantum_frequency_ordering_uses_first_seen_ties_not_lexical_order():
+    import numpy as np
+    from chemistry.budget_sqd.determinants import Determinant
+    from chemistry.budget_sqd.fixed_budget import rank_quantum_samples
+    first = Determinant(3, 3).to_bool_array(3)
+    second = Determinant(5, 5).to_bool_array(3)
+    samples = np.asarray([second, first, second, first], dtype=bool)
+    ordering, metadata = rank_quantum_samples(samples, nelec=(2, 2))
+    assert ordering == [second, first]
+    assert metadata["frequency_ordering"].startswith("frequency_descending")
+
+def test_fixed_budget_row_rejects_expanded_space_and_missing_comparator():
+    from chemistry.budget_sqd.fixed_budget import validate_fixed_budget_row
+    row = {"K": 100, "r": 10, "anchor_size": 99, "returned_r": 10, "final_cardinality": 109,
+           "unique_final_determinants": 109, "fallback_used": False, "support_source_is_explicit": True}
+    with pytest.raises(ValueError, match="final_cardinality"):
+        validate_fixed_budget_row(row)
+
 def test_local_promotion_and_emulator_boundaries_are_explicit():
     import json
     with open("results/budget_sqd_2fe2s/local_screening_results.json", encoding="utf-8") as handle:

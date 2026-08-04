@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "gates": [
+    {
+      "candidate_id": "generation_1_hf_mst",
+      "gate_1_raw_fixed_budget": false,
+      "gate_2_classical_superiority": true,
+      "gate_3_cross_budget": true,
+      "gate_4_support_sufficiency": true,
+      "additional_job_justified": false
+    },
+    {
+      "candidate_id": "generation_2_hybrid_angle_3",
+      "gate_1_raw_fixed_budget": true,
+      "gate_2_classical_superiority": true,
+      "gate_3_cross_budget": true,
+      "gate_4_support_sufficiency": true,
+      "additional_job_justified": false
+    }
+  ],
+  "additional_job_rule": "no new HQC until corrected gates are evaluated"
+}

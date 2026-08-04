@@ -1,0 +1,121 @@
+{
+  "schema_version": 2,
+  "rows": [
+    {
+      "candidate_id": "generation_2_hybrid_angle_3",
+      "job_a": "phase2-g2-recovery-001",
+      "job_b": "phase2-g2-replication-001",
+      "jaccard_support": 0.2222222222222222,
+      "weighted_jaccard_frequency": 0.0,
+      "shared_novel_determinants": 5,
+      "job_specific_novel_a": 4,
+      "job_specific_novel_b": 16
+    },
+    {
+      "candidate_id": "generation_2_hybrid_angle_3",
+      "job_a": "phase2-g2-recovery-001",
+      "job_b": "phase2-g2-replication-002",
+      "jaccard_support": 0.25,
+      "weighted_jaccard_frequency": 0.0,
+      "shared_novel_determinants": 6,
+      "job_specific_novel_a": 3,
+      "job_specific_novel_b": 15
+    },
+    {
+      "candidate_id": "generation_2_hybrid_angle_3",
+      "job_a": "phase2-g2-recovery-001",
+      "job_b": "phase2-g2-replication-003",
+      "jaccard_support": 0.18181818181818182,
+      "weighted_jaccard_frequency": 0.0,
+      "shared_novel_determinants": 5,
+      "job_specific_novel_a": 4,
+      "job_specific_novel_b": 18
+    },
+    {
+      "candidate_id": "generation_2_hybrid_angle_3",
+      "job_a": "phase2-g2-recovery-001",
+      "job_b": "phase2-g2-replication-004",
+      "jaccard_support": 0.2727272727272727,
+      "weighted_jaccard_frequency": 0.0,
+      "shared_novel_determinants": 5,
+      "job_specific_novel_a": 4,
+      "job_specific_novel_b": 12
+    },
+    {
+      "candidate_id": "generation_2_hybrid_angle_3",
+      "job_a": "phase2-g2-replication-001",
+      "job_b": "phase2-g2-replication-002",
+      "jaccard_support": 0.37142857142857144,
+      "weighted_jaccard_frequency": 0.0,
+      "shared_novel_determinants": 12,
+      "job_specific_novel_a": 9,
+      "job_specific_novel_b": 9
+    },
+    {
+      "candidate_id": "generation_2_hybrid_angle_3",
+      "job_a": "phase2-g2-replication-001",
+      "job_b": "phase2-g2-replication-003",
+      "jaccard_support": 0.3,
+      "weighted_jaccard_frequency": 0.0,
+      "shared_novel_determinants": 11,
+      "job_specific_novel_a": 10,
+      "job_specific_novel_b": 12
+    },
+    {
+      "candidate_id": "generation_2_hybrid_angle_3",
+      "job_a": "phase2-g2-replication-001",
+      "job_b": "phase2-g2-replication-004",
+      "jaccard_support": 0.36666666666666664,
+      "weighted_jaccard_frequency": 0.0,
+      "shared_novel_determinants": 10,
+      "job_specific_novel_a": 11,
+      "job_specific_novel_b": 7
+    },
+    {
+      "candidate_id": "generation_2_hybrid_angle_3",
+      "job_a": "phase2-g2-replication-002",
+      "job_b": "phase2-g2-replication-003",
+      "jaccard_support": 0.3170731707317073,
+      "weighted_jaccard_frequency": 0.0,
+      "shared_novel_determinants": 12,
+      "job_specific_novel_a": 9,
+      "job_specific_novel_b": 11
+    },
+    {
+      "candidate_id": "generation_2_hybrid_angle_3",
+      "job_a": "phase2-g2-replication-002",
+      "job_b": "phase2-g2-replication-004",
+      "jaccard_support": 0.30303030303030304,
+      "weighted_jaccard_frequency": 0.0,
+      "shared_novel_determinants": 9,
+      "job_specific_novel_a": 12,
+      "job_specific_novel_b": 8
+    },
+    {
+      "candidate_id": "generation_2_hybrid_angle_3",
+      "job_a": "phase2-g2-replication-003",
+      "job_b": "phase2-g2-replication-004",
+      "jaccard_support": 0.2702702702702703,
+      "weighted_jaccard_frequency": 0.0,
+      "shared_novel_determinants": 9,
+      "job_specific_novel_a": 14,
+      "job_specific_novel_b": 8
+    },
+    {
+      "candidate_id": "generation_1_hf_mst",
+      "job_a": "phase2-g1-replication-002",
+      "job_b": "phase2-g1-followup-200-001",
+      "jaccard_support": 0.3333333333333333,
+      "weighted_jaccard_frequency": 0.0,
+      "shared_novel_determinants": 9,
+      "job_specific_novel_a": 4,
+      "job_specific_novel_b": 13
+    }
+  ],
+  "stability_levels": [
+    "exact determinant identities",
+    "excitation classes",
+    "orbital-transition classes",
+    "aggregate fixed-budget gain"
+  ]
+}
