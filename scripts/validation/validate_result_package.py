@@ -59,6 +59,21 @@ def main() -> int:
         errors.append(f"unexpected classical curve shape: rows={len(rows)}, K={sorted(ks)}")
     if any(row["status"] != "ok" for row in rows):
         errors.append("classical curve contains non-certified rows")
+    for row in rows:
+        try:
+            if row.get("nonzero_count", "") not in ("", None):
+                if int(row["nonzero_count"]) < 1 or int(row.get("peak_python_allocated_bytes", 0)) < 0:
+                    errors.append("classical curve has invalid optional solver resource metadata")
+                    break
+                if row.get("resource_metadata_source") != "frozen_proposal_hamiltonian_refresh":
+                    errors.append("classical curve resource metadata source is not identified")
+                    break
+            if float(row["residual_norm"]) > float(row["requested_eigensolver_tolerance"]):
+                errors.append("classical curve residual exceeds declared tolerance")
+                break
+        except (KeyError, TypeError, ValueError):
+            errors.append("classical curve has invalid residual/resource metadata")
+            break
     if len(load("classical_ek_curves.json")) != len(rows):
         errors.append("CSV/JSON classical curve row counts differ")
 

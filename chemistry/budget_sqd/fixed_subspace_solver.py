@@ -192,10 +192,11 @@ def solve_exact_joint_subspace(
                 coeffs = evecs[:, 0]
             else:
                 H_sparse = sp.csr_matrix(H_matrix)
-                # Tighten the actual Krylov solve for the certification path.
-                # eigsh's default ncv/maxiter can leave residuals materially
-                # above the requested acceptance threshold at K=1000/2000.
-                effective_solver_tolerance = min(float(tolerance), 1e-10)
+                # Honor the declared acceptance tolerance directly.  The
+                # residual is checked below; forcing a stricter hidden Krylov
+                # tolerance can make stochastic large-K campaign rows
+                # needlessly unbounded while not changing the acceptance rule.
+                effective_solver_tolerance = float(tolerance)
                 ncv = min(K - 1, max(40, min(200, K // 2)))
                 maxiter = max(1000, 20 * K)
                 evals, evecs = eigsh(

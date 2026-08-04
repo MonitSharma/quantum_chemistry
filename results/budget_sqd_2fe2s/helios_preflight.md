@@ -1,3 +1,3 @@
 # Helios preflight
 
-Nexus-native Guppy→HUGR syntax-checker costing only. No paid job or execution was submitted. See `helios_syntax_checker_costs.json` for exact estimates and confidence values; failed calls are reported as unavailable.
+Nexus-native Guppy→HUGR syntax-checker costing only. Exact estimates and confidence values are recorded in `helios_syntax_checker_costs.json`; failed calls are unavailable rather than estimated. No paid job or hardware execution is submitted by this local campaign runner.
