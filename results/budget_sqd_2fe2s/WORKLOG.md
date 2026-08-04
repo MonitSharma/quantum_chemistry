@@ -54,6 +54,7 @@
 - [x] Disabled finalist-validation and replication `--execute` paths and added fail-closed regression tests; historical Helios records remain readable while no new paid job can be created.
 - [x] Removed unreachable provider-execution code from the finalist and replication helpers; both are now provider-free cost/status reporters, leaving no `start_execute_job` call in the BUDGET-SQD validation helpers.
 - [x] Added a static result-validator guard that rejects any future `start_execute_job` reintroduction into the three BUDGET-SQD Helios validation helpers.
+- [x] Extended validation to prove the recorded immutable pilot commit exists in Git history and is an ancestor of the current final-validation branch.
 
 Execution note: the Windows interpreter lacks the scientific stack. The repository's
 WSL environment `.venv-qtm` has NumPy/SciPy/PySCF/qiskit-addon-sqd/CUDA-Q/CuPy and

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import csv
 import json
+import subprocess
 from pathlib import Path
 
 OUT = Path("results/budget_sqd_2fe2s")
@@ -145,6 +146,14 @@ def main() -> int:
         errors.append("completion status does not identify the final-validation branch")
     if status.get("immutable_pilot_commit") != "08f136ca5a38e0a07897fbffcd6cd8270dcd64c0":
         errors.append("completion status does not preserve the immutable pilot commit")
+    pilot_commit = status.get("immutable_pilot_commit", "")
+    pilot_check = subprocess.run(
+        ["git", "merge-base", "--is-ancestor", pilot_commit, "HEAD"],
+        capture_output=True,
+        check=False,
+    ) if pilot_commit else None
+    if pilot_check is None or pilot_check.returncode != 0:
+        errors.append("immutable pilot commit is not an ancestor of the current branch")
     if status["measured"]["hardware_jobs_submitted"] != 0:
         errors.append("completion status reports submitted hardware jobs")
     audit = load("completion_audit.json")
