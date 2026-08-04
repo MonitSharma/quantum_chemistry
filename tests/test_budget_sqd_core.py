@@ -75,6 +75,17 @@ def test_local_sampling_is_sector_preserving_and_reproducible():
     with pytest.raises(ValueError, match="hash"):
         validate_sample_stream(s)
 
+def test_sample_analysis_reports_support_overlap_and_rank_metrics():
+    c=build_circuit_pool()[0]; s=sample_candidate(c, 20, seed=7)
+    hf=get_hf_determinant(15,15)
+    analysis=analyze_samples(s, classical_sets={"hf":[hf]})
+    assert analysis["spin_sector_valid_rate"] == 1.0
+    assert analysis["target_spin_sector"] == {"N_alpha":15,"N_beta":15}
+    assert sum(analysis["excitation_rank_distribution"].values()) == 20
+    assert analysis["support_growth"][-1]["unique_valid"] == analysis["unique_valid_joint_determinants"]
+    assert "hf" in analysis["overlap_vs_classical"]
+    assert analysis["marginal_energy_gain"] is None
+
 def test_local_givens_mixes_occupied_virtual_pair():
     state = _apply_givens({1: 1.0 + 0.0j}, 0, 1, 0.4)
     assert len(state) == 2 and abs(state[2]) > 1e-12

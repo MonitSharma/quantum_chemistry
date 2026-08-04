@@ -35,6 +35,7 @@
 - [x] Disable new Helios-1E/emulator execution paths; preserve historical job artifacts while enforcing the submission-free task boundary.
 - [x] Strengthen determinant convention validation for duplicate/negative occupations, active-space bounds, and particle-conserving excitation ranks; full suite now reports 28 passing tests.
 - [x] Harden hardware safety checks for SHA-256 identities, finite HQC inputs, and explicit campaign caps; no submission path was enabled.
+- [x] Complete common sample analysis metrics: spin-sector validity, excitation ranks, support growth, baseline overlap, and optional exact-joint energy/resource-normalized gains.
 
 Execution note: the Windows interpreter lacks the scientific stack. The repository's
 WSL environment `.venv-qtm` has NumPy/SciPy/PySCF/qiskit-addon-sqd/CUDA-Q/CuPy and
