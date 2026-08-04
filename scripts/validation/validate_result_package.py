@@ -151,8 +151,30 @@ def main() -> int:
     audit_by_id = {item["id"]: item for item in audit.get("requirements", [])}
     if audit_by_id.get("exact_joint_solver", {}).get("status") != "complete":
         errors.append("completion audit does not certify exact-joint solver")
+    expected_partial_boundaries = {
+        "canonical_system": "complete_with_source_limit",
+        "classical_baselines": "partial",
+        "dmrg": "partial",
+    }
+    for requirement_id, expected_status in expected_partial_boundaries.items():
+        if audit_by_id.get(requirement_id, {}).get("status") != expected_status:
+            errors.append(f"completion audit boundary changed for {requirement_id}")
     if audit_by_id.get("hardware_safety", {}).get("status") != "complete_with_submission_blocked":
         errors.append("completion audit hardware boundary is not explicit")
+    report = (OUT / "FINAL_REPORT.md").read_text(encoding="utf-8")
+    required_limitations = (
+        "Dice/SHCI is unavailable",
+        "canonical CCSD diagnostic did not converge",
+        "direct block2 MPS sampling is not exposed",
+        "mutual-information source data are absent",
+        "physical approval is absent",
+        "not exact FCI",
+        "No physical Helios job was submitted",
+        "refuses `--execute`",
+    )
+    for limitation in required_limitations:
+        if limitation not in report:
+            errors.append(f"FINAL_REPORT.md omits required limitation: {limitation}")
     cuda = load("cuda_environment.json")
     if cuda.get("cuda_visible") is not True or cuda.get("smoke") != "pass" or cuda.get("pip_check") != "pass":
         errors.append("WSL CUDA/dependency evidence is not passing")

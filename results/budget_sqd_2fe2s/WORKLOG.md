@@ -49,6 +49,7 @@
 
 - [x] Added exact optional-backend recovery commands and upstream references for Dice/SHCI installation, structured SHCI status inspection, and the bounded block2 DMRG smoke; unavailable/partial results remain explicitly non-certified.
 - [x] Expanded result-package validation to enforce the eight certified baseline methods, requested K coverage, 20 stochastic seeds, all circuit hash/rationale metadata, and the frozen S-CORE primary/ablation policy.
+- [x] Added truthfulness gates for required FINAL_REPORT limitations and the explicit partial/source-limited completion-audit statuses.
 
 Execution note: the Windows interpreter lacks the scientific stack. The repository's
 WSL environment `.venv-qtm` has NumPy/SciPy/PySCF/qiskit-addon-sqd/CUDA-Q/CuPy and
