@@ -64,3 +64,13 @@
 Execution note: the Windows interpreter lacks the scientific stack. The repository's
 WSL environment `.venv-qtm` has NumPy/SciPy/PySCF/qiskit-addon-sqd/CUDA-Q/CuPy and
 must be used for the benchmark commands.
+
+## Phase-three closeout and zero-HQC audit
+
+- [x] Preserved the corrected fixed-budget phase-three state at tag `budget-sqd-phase3-7aab979`.
+- [x] Confirmed the phase-three ledger: 15 recorded jobs, 10 completed, 5 provider parsing failures, no physical jobs.
+- [x] Repaired validity-control and invalid-sector artifacts so local control coverage, deviation distributions, and provider-control records are machine-readable.
+- [x] Repaired frequency-weighted support overlap using canonical determinant keys; added excitation-rank, orbital-transition, spin-sector, and counterfactual shared/job-specific energy diagnostics.
+- [x] Strengthened the package validator to parse JSON, require CSV data rows, enforce substantive coverage, validate overlap arithmetic, check failure provenance, and reject underspecified paper sections.
+- [x] Synchronized STATUS.md, README.md, and this worklog with the completed emulator phases and conservative unresolved-attribution outcome.
+- [ ] Chemistry-design attribution remains an explicit future decision, not a completed causal claim; no additional HQC jobs were submitted during this audit.

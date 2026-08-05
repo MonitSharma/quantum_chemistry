@@ -8,5 +8,22 @@ Generation 2 has five successful independent 100-shot jobs after one phase-three
 All seven required ablations passed local structural/screening checks or were rejected by explicit promotion gates. Four were promoted to Helios-1E 25-shot discovery. Three validity controls completed 100-shot jobs; the random-angle control failed at the provider with a parsing error. Shuffled-angle and random-tree controls each produced one successful 100-shot replication, while several other attempts failed with the same provider parser error. Consequently, the result supports candidate-specific determinant discovery but does not establish chemistry-informed design attribution.
 
 \subsection{Scaling, support stability, and accounting}
-Shot-prefix scaling is reported as a within-job diagnostic and never as independent replication. Support overlap, weighted overlap, shared novel determinants, invalid-sector distributions, and gain-per-HQC are reported in the v2 machine-readable artifacts and figures. The phase-three ledger records 15 submitted Helios-1E jobs, 10 successful sample-producing jobs, five provider failures, predicted spend 396 HQC, actual charged spend 217.72 HQC, and zero physical jobs.
+Shot-prefix scaling is reported as a within-job diagnostic and never as independent replication. The corrected weighted Jaccard metric is $\sum_d\min(c_a(d),c_b(d))/\sum_d\max(c_a(d),c_b(d))$ over valid determinant frequencies; it is positive for every same-candidate pair with shared support. The artifact additionally reports excitation-rank, orbital-transition, spin-sector transition, and separate shared/job-specific counterfactual energy diagnostics. These energy diagnostics are not additive decompositions. The phase-three ledger records 15 submitted Helios-1E jobs, 10 successful sample-producing jobs, five provider failures, predicted spend 396 HQC, actual charged spend 217.72 HQC, and zero physical jobs.
+
+\subsection{Numerical reporting table}
+\begin{table}[h]
+\centering
+\caption{Primary fixed-budget evidence and its qualification.}
+\begin{tabular}{lll}
+Quantity & Value & Interpretation\\
+\hline
+Generation-2 successful 100-shot jobs & 5 & independent emulator jobs\\
+$K,r$ primary setting & 100,10 & exact joint determinant budget\\
+Mean excess over matched classical & $0.0074184\,E_h$ & generation-2 estimate\\
+Phase-three jobs & 15 & 10 completed, 5 provider failures\\
+Physical jobs & 0 & emulator-only evidence\\
+\end{tabular}
+\end{table}
+
+The provider-failure sensitivity is material: uniform-angle replication failed twice, shuffled-angle and random-tree controls each yielded one successful 100-shot result, and other matched jobs failed with ``Selene error: Parsing error: Unexpected end of stream (code: 1000)''. The successful controls are descriptive matched comparisons, not a balanced causal ablation. The correct conclusion is candidate-specific fixed-budget support with unresolved chemistry-design attribution.
 

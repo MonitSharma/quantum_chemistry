@@ -1,6 +1,6 @@
 """Validate the complete fixed-budget/phase-three scientific package."""
 from __future__ import annotations
-import json, re, subprocess, sys
+import csv, json, re, subprocess, sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path: sys.path.insert(0,str(ROOT))
@@ -8,12 +8,27 @@ from chemistry.budget_sqd.phase3_protocol import HARD_CAP_HQC, TARGET, load_auth
 OUT=ROOT/"results"/"budget_sqd_2fe2s"
 REQUIRED=["BRANCH_CLEANUP_AUDIT.md","fixed_budget_quantum_reanalysis.json","fixed_budget_quantum_reanalysis.csv","fixed_budget_quantum_reanalysis.md","fixed_budget_pilot_reanalysis.json","fixed_budget_phase2_reanalysis.json","superseded_expanded_space_analysis.json","matched_classical_continuations_v3.json","matched_classical_continuations_v3.csv","matched_classical_continuations_v3.md","classical_fixed_budget_validation.json","independent_job_fixed_budget_statistics.json","independent_job_fixed_budget_statistics.csv","candidate_fixed_budget_summary.json","candidate_fixed_budget_summary.md","leave_one_job_out_analysis.json","circuit_ablation_manifest_v2.json","circuit_ablation_local_results_v2.json","circuit_ablation_emulator_results_v2.json","emulator_validity_control_manifest.json","emulator_validity_control_results.json","invalid_sector_analysis_v2.json","invalid_sector_analysis_v2.csv","support_overlap_analysis_v2.json","support_overlap_analysis_v2.csv","support_stability_summary.md","shot_scaling_analysis_v2.json","shot_scaling_analysis_v2.csv","shot_scaling_analysis_v2.md","emulator_budget_ledger_phase3.json","helios_1e_phase3_jobs.json","final_comparison_table_v3.csv","final_comparison_table_v3.md","CLAIM_LEDGER.md","PAPER_METHODS_DRAFT.tex","PAPER_RESULTS_DRAFT.tex","PAPER_DISCUSSION_DRAFT.tex","PAPER_LIMITATIONS_DRAFT.tex","PAPER_FIGURE_MANIFEST.md","PAPER_TABLE_MANIFEST.md","REPRODUCIBILITY_MANIFEST.json","PHYSICAL_HELIOS_REVIEW_PACKAGE.md","FINAL_REPORT.md","NEXT_DECISION.md"]
 def load(n): return json.loads((OUT/n).read_text(encoding="utf-8"))
+JSON_REQUIRED=[n for n in REQUIRED if n.endswith(".json")]
+CSV_REQUIRED=[n for n in REQUIRED if n.endswith(".csv")]
+def nonempty_rows(name):
+    with (OUT/name).open(newline="",encoding="utf-8") as h: return list(csv.DictReader(h))
 def main():
     errors=[]
     try: auth=load_authorization(); verify_ancestry()
     except Exception as exc: errors.append(f"authorization: {exc}"); auth={}
     for name in REQUIRED:
         if not (OUT/name).exists(): errors.append(f"missing:{name}")
+        elif (OUT/name).stat().st_size == 0: errors.append(f"empty:{name}")
+    parsed={}
+    for name in JSON_REQUIRED:
+        if (OUT/name).exists():
+            try: parsed[name]=load(name)
+            except Exception as exc: errors.append(f"invalid_json:{name}:{exc}")
+    for name in CSV_REQUIRED:
+        if (OUT/name).exists():
+            try:
+                if not nonempty_rows(name): errors.append(f"csv_has_no_data_rows:{name}")
+            except Exception as exc: errors.append(f"invalid_csv:{name}:{exc}")
     qpath=OUT/"fixed_budget_quantum_reanalysis.json"
     if qpath.exists():
         q=load("fixed_budget_quantum_reanalysis.json")
@@ -27,6 +42,29 @@ def main():
     if cpath.exists():
         for row in load("matched_classical_continuations_v3.json").get("rows",[]):
             if row.get("status")=="ok" and (int(row.get("anchor_size",-1)) != int(row["K"])-int(row["r"]) or int(row.get("returned_r",-1)) != int(row["r"]) or int(row.get("final_cardinality",-1)) != int(row["K"]) or row.get("fallback_used") is not False): errors.append("classical invariant")
+        if len(load("matched_classical_continuations_v3.json").get("rows",[])) < 300: errors.append("classical coverage too small")
+    q=parsed.get("fixed_budget_quantum_reanalysis.json",{}); qrows=q.get("rows",[])
+    if len(qrows)<500 or not any(r.get("primary_valid") for r in qrows): errors.append("quantum artifact lacks substantive rows")
+    if len({r.get("candidate_id") for r in qrows})<2 or {int(r.get("K",-1)) for r in qrows}!={100,250,500,1000}: errors.append("quantum coverage incomplete")
+    stats=parsed.get("independent_job_fixed_budget_statistics.json",{})
+    if len(stats.get("rows",[]))<10: errors.append("independent statistics incomplete")
+    validity=parsed.get("emulator_validity_control_results.json",{}); controls=parsed.get("emulator_validity_control_manifest.json",{}).get("controls",[]); vrows=validity.get("rows",[])
+    if len(controls)!=4 or len(vrows)<20 or len({r.get("candidate_id") for r in vrows})!=4: errors.append("validity-control coverage incomplete")
+    invalid=parsed.get("invalid_sector_analysis_v2.json",{})
+    if len(invalid.get("control_summary",[]))<20 or len(invalid.get("deviation_rows",[]))<1000: errors.append("invalid-sector artifact incomplete")
+    overlap=parsed.get("support_overlap_analysis_v2.json",{}); orows=overlap.get("rows",[])
+    if len(orows)<10: errors.append("support-overlap coverage incomplete")
+    if orows and not any(float(r.get("weighted_jaccard_frequency",0))>0 for r in orows if int(r.get("shared_novel_determinants",0))>0): errors.append("weighted overlap is not positive for shared support")
+    required_overlap=("shared_excitation_ranks","shared_alpha_transition_classes","shared_beta_transition_classes","shared_spin_sector_transitions","shared_energy_diagnostic")
+    if orows and any(k not in orows[0] for k in required_overlap): errors.append("support-overlap stability metrics incomplete")
+    jobs=parsed.get("helios_1e_phase3_jobs.json",{}).get("jobs",[])
+    if len(jobs)<15 or not any(j.get("status")=="failed" and "Unexpected end of stream" in str(j.get("provider_error")) for j in jobs): errors.append("phase3 job/failure ledger incomplete")
+    for name in ("PAPER_METHODS_DRAFT.tex","PAPER_RESULTS_DRAFT.tex","PAPER_DISCUSSION_DRAFT.tex","PAPER_LIMITATIONS_DRAFT.tex"):
+        if (OUT/name).exists() and len((OUT/name).read_text(encoding="utf-8"))<1500: errors.append(f"paper section too short:{name}")
+    if (OUT/"PAPER_RESULTS_DRAFT.tex").exists():
+        text=(OUT/"PAPER_RESULTS_DRAFT.tex").read_text(encoding="utf-8")
+        for phrase in ("weighted Jaccard","provider","100-shot","table"):
+            if phrase not in text: errors.append(f"paper results missing:{phrase}")
     ledger_path=OUT/"emulator_budget_ledger_phase3.json"
     if ledger_path.exists():
         ledger=load("emulator_budget_ledger_phase3.json")

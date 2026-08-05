@@ -6,6 +6,13 @@ scientific question is whether shallow, number-preserving circuits can add usefu
 joint determinants under a fixed budget compared with matched classical proposals.
 The project does not claim quantum advantage or complete ground-state reconstruction.
 
+The phase-three emulator package is now closed as a reproducible candidate-specific
+fixed-budget result: generation 2 has five successful independent 100-shot jobs,
+while chemistry-informed design attribution remains unresolved because matched
+controls include provider failures. No new emulator or physical jobs are part of
+the current closeout; see `results/budget_sqd_2fe2s/FINAL_REPORT.md` and
+`results/budget_sqd_2fe2s/NEXT_DECISION.md`.
+
 1. **N₂ Dissociation** (56-Qubit and 16-Qubit Models)
 2. **[2Fe-2S] Cluster** (40-Qubit Model)
 3. **[4Fe-4S] Biological Cluster** (72-Qubit Scale)

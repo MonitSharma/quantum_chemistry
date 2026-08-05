@@ -12,13 +12,15 @@ Pivot the project from full ground-state distribution reconstruction to an HQC-e
 - **Hardware Topology Claims:** The claim that all-to-all connectivity is strictly mandatory based *only* on the IBM vs Quantinuum comparison is toned down. The topology tax is severe, but other variables (error rates, compilers) also differed.
 - **Flawless Reconstruction Claim:** 8 surviving shots from the Quantinuum run passed parity checks and allowed the S-CORE algorithm to latch onto a signal, but they were not "flawless" or a complete reconstruction of the ground state.
 
-## Blocked Experiments
+## Deferred Experiments
 - **Full N₂ or 4Fe-4S Hardware Submission:** Suspended. We will not run 56-qubit or 72-qubit circuits until the BUDGET-SQD pipeline is proven on 2Fe-2S.
-- **Any new 40-qubit BUDGET-SQD Hardware Run:** Blocked until the current exact-joint solver, matched proposal baselines, and classical $E(K)$ curves are reviewed for an authorized experiment. The historical exploratory pilot above is preserved separately and is not current BUDGET-SQD evidence.
+- **Any new 40-qubit BUDGET-SQD Hardware Run:** Deferred. Phase two and phase three emulator evidence are complete; the package now records a reproducible candidate-specific fixed-budget result, unresolved chemistry-design attribution, and provider parsing failures. No new emulator or physical jobs are authorized in this closeout.
 
-## Next Authorized Hardware Experiment
-- **BUDGET-SQD Discovery Run (2Fe-2S, 40 Qubits):** An ensemble of exactly 8 shallow circuits, utilizing ~80 shots total. This will measure empirical novelty rate and marginal energy gain against classical baselines. (Status: local CUDA-Q evidence complete; target-specific Helios preflight is blocked by unavailable backend metadata, and physical submission remains approval-gated).
+## Current Phase-Three Disposition
+- **Emulator proof of concept:** Complete. Generation 2 has five successful independent 100-shot jobs and exceeds the matched classical continuation under the frozen fixed-budget analysis, with emulator-only qualifications.
+- **Chemistry-design attribution:** Unresolved. The matched ablation campaign is incomplete because several provider jobs failed with the recorded end-of-stream parsing error; the conservative candidate-specific outcome is retained.
+- **Physical Helios execution:** Deferred until package integrity, attribution evidence, provider reliability, and the exact physical question are separately predeclared.
 
 ## Remaining Budgets
 - **Legacy budget figures:** Historical emulator/hardware budget estimates are retained for provenance and are not an authorization or current balance.
-- **Current BUDGET-SQD boundary:** no new paid emulator or physical-hardware jobs may be submitted by this task.
+- **Current BUDGET-SQD boundary:** no new paid emulator or physical-hardware jobs may be submitted by this task. The zero-HQC integrity audit and manuscript closeout are the active work.

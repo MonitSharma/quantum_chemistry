@@ -8,6 +8,17 @@ For a determinant set $\mathcal S$, the reported energy is $E(\mathcal S)=\lambd
 \subsection{Quantum ordering and classical comparators}
 Valid sampled determinants are ordered by observed frequency descending, first-seen shot index ascending, alpha integer ascending, and beta integer ascending. No Hamiltonian score or final gain is used to rerank the primary quantum support. Uniform, HF-coupling, MP2-proxy, denominator, diagonal-connected, HF singles/doubles diagonal, and ASCI proposals are evaluated from common declared anchor families. ASCI convergence is assessed with $|E_t-E_{t-1}|<10^{-6}E_h$ and top-support Jaccard at least 0.99.
 
+\subsection{Introduction and related-work positioning}
+The objective is deliberately narrower than a claim of quantum advantage. We ask whether a frozen shallow number-preserving circuit can contribute determinant identities that improve a variational subspace at fixed cardinality and fixed sampling budget. This places the study between selected-configuration-interaction methods, which construct compact determinant spaces with Hamiltonian-informed proposals, and quantum-sampling approaches, which obtain occupation samples from a circuit and then perform classical post-processing. The comparison is prospective: quantum ordering is fixed before projected-energy evaluation, while every classical continuation uses the same joint solver.
+
+\subsection{Formal algorithm and invariants}
+\textbf{Algorithm 1 (fixed-budget continuation).} Given anchor ordering $A$, sampled proposal ordering $Q$, budget $K$, and replacement count $r$, set $a=K-r$; retain the first $a$ unique members of $A$; scan $Q$ in frozen order, skipping anchor members and duplicates; stop after $r$ additions. Return ``support shortfall'' if fewer than $r$ additions are available. An admissible row has exactly $K$ unique joint determinants. This prevents silent padding and prevents Hamiltonian information from altering the primary quantum ordering.
+
+\textbf{Proposition 1 (budget invariant).} Every admissible row returned by Algorithm 1 has exactly $K$ unique joint determinants, by construction. \textbf{Proposition 2 (replication unit).} Independent-job statistics do not treat shots or shot prefixes as independent observations; confidence intervals and leave-one-job-out analyses are indexed by independent job labels.
+
+\subsection{Provenance and reproducibility}
+The active-space integrals, determinant convention, circuit source, parameter vectors, serialized HUGR, raw result, and decoded sample stream are identified by SHA-256 records. The phase-three authorization fixes Helios-1E as the target, disables physical execution, and records predicted and actual HQC accounting. The reproducibility manifest names the scripts and artifacts needed to regenerate the analysis. The package validator parses every required JSON artifact, checks CSV data rows, verifies ledger and branch ancestry, and checks semantic consistency between the claim ledger, final report, support metrics, and paper sections.
+
 \subsection{Circuit generation and emulator protocol}
 Chemistry-informed candidates use number-preserving Givens/XX+YY rotations on 40 qubits initialized from the Hartree--Fock determinant. Phase-three jobs were restricted to Helios-1E, with physical execution disabled, 95\% minimum cost confidence, a 100-HQC per-job cap, and a 1,250-HQC campaign cap. Every submitted job has source, parameter, HUGR, raw-result, and sample hashes.
 

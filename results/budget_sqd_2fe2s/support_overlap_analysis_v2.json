@@ -1,121 +1,542 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "rows": [
     {
       "candidate_id": "generation_2_hybrid_angle_3",
       "job_a": "phase2-g2-recovery-001",
       "job_b": "phase2-g2-replication-001",
       "jaccard_support": 0.2222222222222222,
-      "weighted_jaccard_frequency": 0.0,
+      "weighted_jaccard_frequency": 0.4148936170212766,
+      "weighted_numerator": 39,
+      "weighted_denominator": 94,
       "shared_novel_determinants": 5,
       "job_specific_novel_a": 4,
-      "job_specific_novel_b": 16
+      "job_specific_novel_b": 16,
+      "shared_excitation_ranks": [
+        1
+      ],
+      "shared_alpha_transition_classes": [
+        "((0, 19),)",
+        "((7, 16),)",
+        "((9, 18),)",
+        "()"
+      ],
+      "shared_beta_transition_classes": [
+        "((1, 15),)",
+        "((11, 15),)",
+        "()"
+      ],
+      "shared_spin_sector_transitions": [
+        "(0, 1)",
+        "(1, 0)"
+      ],
+      "job_specific_a_energy_diagnostic": {
+        "status": "insufficient_support",
+        "support_size": 4
+      },
+      "job_specific_b_energy_diagnostic": {
+        "status": "ok",
+        "support_size": 16,
+        "fixed_budget_gain_Eh": 0.0031489540493794266
+      },
+      "shared_energy_diagnostic": {
+        "status": "insufficient_support",
+        "support_size": 5
+      },
+      "energy_diagnostic_note": "Separate counterfactual K=100,r=10 subspace gains; not an additive decomposition."
     },
     {
       "candidate_id": "generation_2_hybrid_angle_3",
       "job_a": "phase2-g2-recovery-001",
       "job_b": "phase2-g2-replication-002",
       "jaccard_support": 0.25,
-      "weighted_jaccard_frequency": 0.0,
+      "weighted_jaccard_frequency": 0.425531914893617,
+      "weighted_numerator": 40,
+      "weighted_denominator": 94,
       "shared_novel_determinants": 6,
       "job_specific_novel_a": 3,
-      "job_specific_novel_b": 15
+      "job_specific_novel_b": 15,
+      "shared_excitation_ranks": [
+        1
+      ],
+      "shared_alpha_transition_classes": [
+        "((0, 19),)",
+        "((12, 17),)",
+        "()"
+      ],
+      "shared_beta_transition_classes": [
+        "((1, 15),)",
+        "((11, 15),)",
+        "((14, 15),)",
+        "((9, 18),)",
+        "()"
+      ],
+      "shared_spin_sector_transitions": [
+        "(0, 1)",
+        "(1, 0)"
+      ],
+      "job_specific_a_energy_diagnostic": {
+        "status": "insufficient_support",
+        "support_size": 3
+      },
+      "job_specific_b_energy_diagnostic": {
+        "status": "ok",
+        "support_size": 15,
+        "fixed_budget_gain_Eh": 8.877791708528093e-05
+      },
+      "shared_energy_diagnostic": {
+        "status": "insufficient_support",
+        "support_size": 6
+      },
+      "energy_diagnostic_note": "Separate counterfactual K=100,r=10 subspace gains; not an additive decomposition."
     },
     {
       "candidate_id": "generation_2_hybrid_angle_3",
       "job_a": "phase2-g2-recovery-001",
       "job_b": "phase2-g2-replication-003",
       "jaccard_support": 0.18181818181818182,
-      "weighted_jaccard_frequency": 0.0,
+      "weighted_jaccard_frequency": 0.4105263157894737,
+      "weighted_numerator": 39,
+      "weighted_denominator": 95,
       "shared_novel_determinants": 5,
       "job_specific_novel_a": 4,
-      "job_specific_novel_b": 18
+      "job_specific_novel_b": 18,
+      "shared_excitation_ranks": [
+        1
+      ],
+      "shared_alpha_transition_classes": [
+        "((12, 17),)",
+        "((7, 16),)",
+        "()"
+      ],
+      "shared_beta_transition_classes": [
+        "((1, 15),)",
+        "((14, 15),)",
+        "((9, 18),)",
+        "()"
+      ],
+      "shared_spin_sector_transitions": [
+        "(0, 1)",
+        "(1, 0)"
+      ],
+      "job_specific_a_energy_diagnostic": {
+        "status": "insufficient_support",
+        "support_size": 4
+      },
+      "job_specific_b_energy_diagnostic": {
+        "status": "ok",
+        "support_size": 18,
+        "fixed_budget_gain_Eh": 0.010924821298772258
+      },
+      "shared_energy_diagnostic": {
+        "status": "insufficient_support",
+        "support_size": 5
+      },
+      "energy_diagnostic_note": "Separate counterfactual K=100,r=10 subspace gains; not an additive decomposition."
     },
     {
       "candidate_id": "generation_2_hybrid_angle_3",
       "job_a": "phase2-g2-recovery-001",
       "job_b": "phase2-g2-replication-004",
       "jaccard_support": 0.2727272727272727,
-      "weighted_jaccard_frequency": 0.0,
+      "weighted_jaccard_frequency": 0.3939393939393939,
+      "weighted_numerator": 39,
+      "weighted_denominator": 99,
       "shared_novel_determinants": 5,
       "job_specific_novel_a": 4,
-      "job_specific_novel_b": 12
+      "job_specific_novel_b": 12,
+      "shared_excitation_ranks": [
+        1
+      ],
+      "shared_alpha_transition_classes": [
+        "((0, 19),)",
+        "((9, 18),)",
+        "()"
+      ],
+      "shared_beta_transition_classes": [
+        "((11, 15),)",
+        "((14, 15),)",
+        "((9, 18),)",
+        "()"
+      ],
+      "shared_spin_sector_transitions": [
+        "(0, 1)",
+        "(1, 0)"
+      ],
+      "job_specific_a_energy_diagnostic": {
+        "status": "insufficient_support",
+        "support_size": 4
+      },
+      "job_specific_b_energy_diagnostic": {
+        "status": "ok",
+        "support_size": 12,
+        "fixed_budget_gain_Eh": 0.010105433293034594
+      },
+      "shared_energy_diagnostic": {
+        "status": "insufficient_support",
+        "support_size": 5
+      },
+      "energy_diagnostic_note": "Separate counterfactual K=100,r=10 subspace gains; not an additive decomposition."
     },
     {
       "candidate_id": "generation_2_hybrid_angle_3",
       "job_a": "phase2-g2-replication-001",
       "job_b": "phase2-g2-replication-002",
       "jaccard_support": 0.37142857142857144,
-      "weighted_jaccard_frequency": 0.0,
+      "weighted_jaccard_frequency": 0.6915887850467289,
+      "weighted_numerator": 74,
+      "weighted_denominator": 107,
       "shared_novel_determinants": 12,
       "job_specific_novel_a": 9,
-      "job_specific_novel_b": 9
+      "job_specific_novel_b": 9,
+      "shared_excitation_ranks": [
+        1
+      ],
+      "shared_alpha_transition_classes": [
+        "((0, 19),)",
+        "((1, 15),)",
+        "((10, 16),)",
+        "((10, 19),)",
+        "((11, 15),)",
+        "((2, 18),)",
+        "((6, 15),)",
+        "()"
+      ],
+      "shared_beta_transition_classes": [
+        "((1, 15),)",
+        "((10, 15),)",
+        "((11, 15),)",
+        "((12, 15),)",
+        "((4, 16),)",
+        "()"
+      ],
+      "shared_spin_sector_transitions": [
+        "(0, 1)",
+        "(1, 0)"
+      ],
+      "job_specific_a_energy_diagnostic": {
+        "status": "insufficient_support",
+        "support_size": 9
+      },
+      "job_specific_b_energy_diagnostic": {
+        "status": "insufficient_support",
+        "support_size": 9
+      },
+      "shared_energy_diagnostic": {
+        "status": "ok",
+        "support_size": 12,
+        "fixed_budget_gain_Eh": 0.010808984203464433
+      },
+      "energy_diagnostic_note": "Separate counterfactual K=100,r=10 subspace gains; not an additive decomposition."
     },
     {
       "candidate_id": "generation_2_hybrid_angle_3",
       "job_a": "phase2-g2-replication-001",
       "job_b": "phase2-g2-replication-003",
       "jaccard_support": 0.3,
-      "weighted_jaccard_frequency": 0.0,
+      "weighted_jaccard_frequency": 0.5470085470085471,
+      "weighted_numerator": 64,
+      "weighted_denominator": 117,
       "shared_novel_determinants": 11,
       "job_specific_novel_a": 10,
-      "job_specific_novel_b": 12
+      "job_specific_novel_b": 12,
+      "shared_excitation_ranks": [
+        1
+      ],
+      "shared_alpha_transition_classes": [
+        "((1, 15),)",
+        "((10, 15),)",
+        "((10, 16),)",
+        "((11, 15),)",
+        "((5, 15),)",
+        "((6, 15),)",
+        "((7, 16),)",
+        "()"
+      ],
+      "shared_beta_transition_classes": [
+        "((1, 15),)",
+        "((10, 15),)",
+        "((12, 15),)",
+        "((12, 17),)",
+        "()"
+      ],
+      "shared_spin_sector_transitions": [
+        "(0, 1)",
+        "(1, 0)"
+      ],
+      "job_specific_a_energy_diagnostic": {
+        "status": "ok",
+        "support_size": 10,
+        "fixed_budget_gain_Eh": 0.00360524804762008
+      },
+      "job_specific_b_energy_diagnostic": {
+        "status": "ok",
+        "support_size": 12,
+        "fixed_budget_gain_Eh": 0.005959094637574935
+      },
+      "shared_energy_diagnostic": {
+        "status": "ok",
+        "support_size": 11,
+        "fixed_budget_gain_Eh": 0.0098224574173571
+      },
+      "energy_diagnostic_note": "Separate counterfactual K=100,r=10 subspace gains; not an additive decomposition."
     },
     {
       "candidate_id": "generation_2_hybrid_angle_3",
       "job_a": "phase2-g2-replication-001",
       "job_b": "phase2-g2-replication-004",
       "jaccard_support": 0.36666666666666664,
-      "weighted_jaccard_frequency": 0.0,
+      "weighted_jaccard_frequency": 0.6371681415929203,
+      "weighted_numerator": 72,
+      "weighted_denominator": 113,
       "shared_novel_determinants": 10,
       "job_specific_novel_a": 11,
-      "job_specific_novel_b": 7
+      "job_specific_novel_b": 7,
+      "shared_excitation_ranks": [
+        1
+      ],
+      "shared_alpha_transition_classes": [
+        "((0, 19),)",
+        "((1, 15),)",
+        "((11, 15),)",
+        "((6, 15),)",
+        "((9, 18),)",
+        "()"
+      ],
+      "shared_beta_transition_classes": [
+        "((10, 15),)",
+        "((11, 15),)",
+        "((12, 17),)",
+        "((4, 16),)",
+        "((7, 16),)",
+        "()"
+      ],
+      "shared_spin_sector_transitions": [
+        "(0, 1)",
+        "(1, 0)"
+      ],
+      "job_specific_a_energy_diagnostic": {
+        "status": "ok",
+        "support_size": 11,
+        "fixed_budget_gain_Eh": 0.010791232531971673
+      },
+      "job_specific_b_energy_diagnostic": {
+        "status": "insufficient_support",
+        "support_size": 7
+      },
+      "shared_energy_diagnostic": {
+        "status": "ok",
+        "support_size": 10,
+        "fixed_budget_gain_Eh": 0.010171877386511596
+      },
+      "energy_diagnostic_note": "Separate counterfactual K=100,r=10 subspace gains; not an additive decomposition."
     },
     {
       "candidate_id": "generation_2_hybrid_angle_3",
       "job_a": "phase2-g2-replication-002",
       "job_b": "phase2-g2-replication-003",
       "jaccard_support": 0.3170731707317073,
-      "weighted_jaccard_frequency": 0.0,
+      "weighted_jaccard_frequency": 0.5423728813559322,
+      "weighted_numerator": 64,
+      "weighted_denominator": 118,
       "shared_novel_determinants": 12,
       "job_specific_novel_a": 9,
-      "job_specific_novel_b": 11
+      "job_specific_novel_b": 11,
+      "shared_excitation_ranks": [
+        1
+      ],
+      "shared_alpha_transition_classes": [
+        "((1, 15),)",
+        "((10, 16),)",
+        "((11, 15),)",
+        "((12, 17),)",
+        "((6, 15),)",
+        "()"
+      ],
+      "shared_beta_transition_classes": [
+        "((1, 15),)",
+        "((10, 15),)",
+        "((12, 15),)",
+        "((14, 15),)",
+        "((5, 15),)",
+        "((6, 15),)",
+        "((9, 18),)",
+        "()"
+      ],
+      "shared_spin_sector_transitions": [
+        "(0, 1)",
+        "(1, 0)"
+      ],
+      "job_specific_a_energy_diagnostic": {
+        "status": "insufficient_support",
+        "support_size": 9
+      },
+      "job_specific_b_energy_diagnostic": {
+        "status": "ok",
+        "support_size": 11,
+        "fixed_budget_gain_Eh": 0.006159062474949906
+      },
+      "shared_energy_diagnostic": {
+        "status": "ok",
+        "support_size": 12,
+        "fixed_budget_gain_Eh": 0.014425679462561902
+      },
+      "energy_diagnostic_note": "Separate counterfactual K=100,r=10 subspace gains; not an additive decomposition."
     },
     {
       "candidate_id": "generation_2_hybrid_angle_3",
       "job_a": "phase2-g2-replication-002",
       "job_b": "phase2-g2-replication-004",
       "jaccard_support": 0.30303030303030304,
-      "weighted_jaccard_frequency": 0.0,
+      "weighted_jaccard_frequency": 0.631578947368421,
+      "weighted_numerator": 72,
+      "weighted_denominator": 114,
       "shared_novel_determinants": 9,
       "job_specific_novel_a": 12,
-      "job_specific_novel_b": 8
+      "job_specific_novel_b": 8,
+      "shared_excitation_ranks": [
+        1
+      ],
+      "shared_alpha_transition_classes": [
+        "((0, 19),)",
+        "((1, 15),)",
+        "((11, 15),)",
+        "((6, 15),)",
+        "()"
+      ],
+      "shared_beta_transition_classes": [
+        "((10, 15),)",
+        "((11, 15),)",
+        "((14, 15),)",
+        "((4, 16),)",
+        "((9, 18),)",
+        "()"
+      ],
+      "shared_spin_sector_transitions": [
+        "(0, 1)",
+        "(1, 0)"
+      ],
+      "job_specific_a_energy_diagnostic": {
+        "status": "ok",
+        "support_size": 12,
+        "fixed_budget_gain_Eh": 0.01009936201438677
+      },
+      "job_specific_b_energy_diagnostic": {
+        "status": "insufficient_support",
+        "support_size": 8
+      },
+      "shared_energy_diagnostic": {
+        "status": "insufficient_support",
+        "support_size": 9
+      },
+      "energy_diagnostic_note": "Separate counterfactual K=100,r=10 subspace gains; not an additive decomposition."
     },
     {
       "candidate_id": "generation_2_hybrid_angle_3",
       "job_a": "phase2-g2-replication-003",
       "job_b": "phase2-g2-replication-004",
       "jaccard_support": 0.2702702702702703,
-      "weighted_jaccard_frequency": 0.0,
+      "weighted_jaccard_frequency": 0.5121951219512195,
+      "weighted_numerator": 63,
+      "weighted_denominator": 123,
       "shared_novel_determinants": 9,
       "job_specific_novel_a": 14,
-      "job_specific_novel_b": 8
+      "job_specific_novel_b": 8,
+      "shared_excitation_ranks": [
+        1
+      ],
+      "shared_alpha_transition_classes": [
+        "((1, 15),)",
+        "((11, 15),)",
+        "((12, 18),)",
+        "((6, 15),)",
+        "()"
+      ],
+      "shared_beta_transition_classes": [
+        "((10, 15),)",
+        "((10, 19),)",
+        "((12, 17),)",
+        "((14, 15),)",
+        "((9, 18),)",
+        "()"
+      ],
+      "shared_spin_sector_transitions": [
+        "(0, 1)",
+        "(1, 0)"
+      ],
+      "job_specific_a_energy_diagnostic": {
+        "status": "ok",
+        "support_size": 14,
+        "fixed_budget_gain_Eh": 0.010216202088230375
+      },
+      "job_specific_b_energy_diagnostic": {
+        "status": "insufficient_support",
+        "support_size": 8
+      },
+      "shared_energy_diagnostic": {
+        "status": "insufficient_support",
+        "support_size": 9
+      },
+      "energy_diagnostic_note": "Separate counterfactual K=100,r=10 subspace gains; not an additive decomposition."
     },
     {
       "candidate_id": "generation_1_hf_mst",
       "job_a": "phase2-g1-replication-002",
       "job_b": "phase2-g1-followup-200-001",
       "jaccard_support": 0.3333333333333333,
-      "weighted_jaccard_frequency": 0.0,
+      "weighted_jaccard_frequency": 0.45604395604395603,
+      "weighted_numerator": 83,
+      "weighted_denominator": 182,
       "shared_novel_determinants": 9,
       "job_specific_novel_a": 4,
-      "job_specific_novel_b": 13
+      "job_specific_novel_b": 13,
+      "shared_excitation_ranks": [
+        1
+      ],
+      "shared_alpha_transition_classes": [
+        "((10, 19),)",
+        "((3, 16),)",
+        "((5, 15),)",
+        "()"
+      ],
+      "shared_beta_transition_classes": [
+        "((0, 19),)",
+        "((1, 15),)",
+        "((11, 15),)",
+        "((2, 18),)",
+        "((3, 16),)",
+        "((4, 19),)",
+        "()"
+      ],
+      "shared_spin_sector_transitions": [
+        "(0, 1)",
+        "(1, 0)"
+      ],
+      "job_specific_a_energy_diagnostic": {
+        "status": "insufficient_support",
+        "support_size": 4
+      },
+      "job_specific_b_energy_diagnostic": {
+        "status": "ok",
+        "support_size": 13,
+        "fixed_budget_gain_Eh": 0.0030282847416742698
+      },
+      "shared_energy_diagnostic": {
+        "status": "insufficient_support",
+        "support_size": 9
+      },
+      "energy_diagnostic_note": "Separate counterfactual K=100,r=10 subspace gains; not an additive decomposition."
     }
   ],
+  "metric_definitions": {
+    "weighted_jaccard_frequency": "sum_d min(count_a[d],count_b[d]) / sum_d max(count_a[d],count_b[d]) over valid observed support",
+    "energy_diagnostics": "baseline ASCI anchor versus anchor plus the indicated shared or job-specific support, when ten additions are available"
+  },
   "stability_levels": [
     "exact determinant identities",
     "excitation classes",
     "orbital-transition classes",
-    "aggregate fixed-budget gain"
+    "spin-sector transition classes",
+    "counterfactual fixed-budget energy diagnostics"
   ]
 }
