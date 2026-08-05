@@ -1,0 +1,111 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref}
+\title{Fixed-Budget Quantum Determinant Discovery for a [2Fe--2S] Active Space on the Quantinuum Helios Emulator}
+\author{BUDGET-SQD benchmark study}
+\date{Draft closeout manuscript}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study whether a frozen shallow number-preserving quantum circuit can supply useful Slater determinants to a fixed-cardinality variational subspace for a 30-electron, 20-orbital [2Fe--2S] active space. The scientific unit is a fixed-budget continuation: an exact joint determinant solver receives a frozen anchor of size $K-r$ and replaces it with $r$ unique determinants ordered only by measured frequency, first-seen position, and determinant identity. We compare the quantum support with matched classical proposals over $K\in\{100,250,500,1000\}$ and $r\in\{1,2,5,10\}$. In the primary generation-2 setting, five successful independent 100-shot emulator jobs produce a positive mean excess over the strongest matched classical continuation at $K=100,r=10$, approximately $0.0074184\,E_h$. The result is reproducible for this candidate and protocol, but it is not a quantum-advantage or physical-device claim. A matched chemistry-design ablation is incomplete because five phase-three jobs returned the provider error ``Selene error: Parsing error: Unexpected end of stream (code: 1000)''. We therefore conclude candidate-specific fixed-budget determinant discovery with unresolved chemistry-design attribution.
+\end{abstract}
+
+\section{Introduction}
+Selected configuration-interaction (SCI) methods approximate full configuration interaction by diagonalizing the Hamiltonian in a compact, adaptively chosen determinant space. Their success depends on finding determinants with useful amplitudes or couplings while avoiding the combinatorial cost of the full space. Quantum-selected configuration interaction (QSCI), also called sample-based quantum diagonalization in related work, proposes to use computational-basis samples from a quantum state to select such determinants and then performs a classical subspace diagonalization.
+
+This work isolates one question in that hybrid workflow: under a fixed determinant budget and a fixed shot budget, does a frozen quantum proposal stream improve a variational subspace relative to matched classical continuations? The restriction is intentional. It prevents a post hoc energy score from changing the quantum ordering, separates discovery from diagonalization, and makes support shortfalls visible rather than silently padded. It also avoids conflating a candidate-specific emulator observation with a claim of quantum advantage.
+
+Our contribution is a reproducibility-oriented benchmark package for the [2Fe--2S] active space. It freezes the determinant convention, anchor families, proposal sets, $K,r$ grid, independent-job labels, and numerical tables. It reports exact-joint energies, validity controls, support stability, provider failures, HQC accounting, and claim boundaries. The primary scientific conclusion is deliberately four-part: the circuit produces valid and novel support; sampled support improves a fixed-$K$ subspace; the improvement exceeds the tested matched classical continuation for generation 2; chemistry-informed circuit construction is not yet shown to cause that improvement.
+
+\section{Related work and positioning}
+SCI and ASCI select determinants using approximate first-order importance measures, while heat-bath CI uses Hamiltonian screening to control determinant selection and perturbative corrections. QSCI extends the selection idea by using quantum computational-basis samples before classical diagonalization. The present benchmark is complementary: it does not replace SCI, claim to solve the full electronic-structure problem, or assume that sampling a chemically motivated state is causally superior. Instead, it evaluates the proposal stream under a prospective fixed-budget rule and keeps classical comparators in the same exact joint determinant representation.
+
+\section{Electronic structure and computational representation}
+The target is a canonical [2Fe--2S] instance with 30 electrons in 20 spatial orbitals, represented in the $(N_\alpha,N_\beta)=(15,15)$ sector. A determinant is the ordered pair of integer occupation bit strings $(\alpha,\beta)$. The frozen canonical NPZ file supplies one- and two-electron integrals and the core energy. For a determinant set $\mathcal S$, the reported value is
+\[
+ E(\mathcal S)=\lambda_{\min}\left(H\big|_{\mathrm{span}(\mathcal S)}\right),
+\]
+where $H$ is constructed directly in the supplied joint determinant basis using Slater--Condon matrix elements. Cartesian products of alpha and beta spaces are not used for the primary result.
+
+The Hartree--Fock determinant occupies the lowest 15 spatial orbitals in each spin sector. Circuit samples are decoded into the canonical determinant representation only after validity checks. A shot is valid when both spin sectors contain exactly 15 particles. Invalid observations are retained in the validity and invalid-sector artifacts and are not silently discarded from reported rates.
+
+\section{Fixed-budget protocol}
+For each anchor ordering $A$, proposal ordering $Q$, budget $K$, and replacement count $r$, define $a=K-r$. The continuation algorithm is:
+
+\begin{enumerate}
+\item retain the first $a$ unique determinants in $A$;
+\item scan $Q$ in its frozen order;
+\item skip determinants already in the anchor or already selected;
+\item stop after $r$ additions, or return support shortfall if fewer than $r$ are available;
+\item diagonalize the exact joint Hamiltonian in the resulting set.
+\end{enumerate}
+
+An admissible primary row requires anchor size $a$, exactly $r$ returned additions, exactly $K$ unique final determinants, no fallback, and an explicit support source. This gives the budget invariant $|\mathcal S|=K$ for every valid row. The quantum ordering is frequency descending, first-seen shot index ascending, alpha integer ascending, and beta integer ascending. No Hamiltonian score or final gain is used to rerank the primary quantum support.
+
+\section{Circuit construction and emulator protocol}
+The candidate circuits use number-preserving Givens or XX+YY rotations on 40 qubits, initialized from Hartree--Fock. The generation-2 circuit is the primary chemistry-informed candidate. Matched ablations include uniform angles, shuffled angles, reversed weight-angle mapping, a random matched spanning tree, a random angle multiset, near-zero angles, and graph-only small angles. Validity controls include HF preparation and measurement, HF plus one Givens layer, matched-depth near-zero angles, and matched-depth random angles.
+
+Phase-three records are restricted to the Helios-1E emulator target. Physical execution is disabled. The authorization specifies a 95\% minimum cost confidence, a 100-HQC per-job cap, and a 1,250-HQC campaign cap. Source, parameter, HUGR, raw-result, sample, and job identity hashes are preserved wherever applicable. The campaign ledger records 15 jobs, 10 completed, 5 provider failures, 396 predicted HQC, 217.72 actual HQC, and zero physical jobs.
+
+\section{Classical comparators}
+The matched classical package includes uniform, HF-coupling, MP2-proxy, denominator, diagonal-connected, HF singles/doubles diagonal, ASCI, and diagnostic CCSD proposals. Each proposal is evaluated from common declared anchor families, using the same exact joint solver and the same $K,r$ grid. ASCI convergence requires both an energy change below $10^{-6}E_h$ and top-support Jaccard at least 0.99. Classical methods are not allowed to receive a larger determinant budget or a different joint-space definition.
+
+\section{Statistical methodology and diagnostics}
+The independent Nexus job is the replication unit; shots and within-job prefixes are not independent replicates. We report particle validity, unique support, duplicate rate, entropy, fixed-budget gain, excess over the strongest matched classical continuation, bootstrap intervals, and leave-one-job-out sensitivity. Local controls use 1,000 ideal shots and five validation seeds. Prefix scaling is explicitly descriptive.
+
+For two jobs with valid determinant frequencies $c_a(d)$ and $c_b(d)$, weighted support overlap is
+\[
+ J_w(a,b)=\frac{\sum_d\min(c_a(d),c_b(d))}{\sum_d\max(c_a(d),c_b(d))}.
+\]
+The package also reports exact determinant overlap, excitation ranks relative to Hartree--Fock, alpha and beta orbital-transition classes, spin-sector transition classes, and separate counterfactual subspace gains for shared and job-specific support. Those energy diagnostics are not additive decompositions.
+
+\section{Results}
+\subsection{Primary fixed-budget result}
+The corrected reanalysis contains 576 quantum rows across the frozen anchor families and full grid; 480 rows satisfy the fixed-budget invariants and 96 are explicit support shortfalls. Generation 2 has five successful independent 100-shot jobs after one phase-three replication. At $K=100,r=10$, every generation-2 job has positive fixed-budget gain and the mean excess over the strongest matched classical continuation is approximately $0.0074184\,E_h$. The phase-two-only generation-2 result remains positive at $K=100,250,500,1000$ for $r=10$.
+
+\begin{table}[h]
+\centering
+\caption{Primary fixed-budget evidence. Values are frozen package outputs.}
+\begin{tabular}{lll}
+\toprule
+Quantity & Value & Qualification\\
+\midrule
+Successful generation-2 100-shot jobs & 5 & independent emulator jobs\\
+Primary budget & $K=100,r=10$ & exact joint determinant space\\
+Mean excess over matched classical & $0.0074184\,E_h$ & candidate-specific estimate\\
+Quantum reanalysis rows & 576 & 480 valid, 96 shortfalls\\
+Physical Helios jobs & 0 & emulator-only evidence\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Controls, ablations, and support stability}
+The local validity controls show high sector validity for HF preparation plus measurement and HF plus one Givens layer; the matched-depth controls are retained as explicit distributions. Four ablation variants passed to 25-shot discovery. Shuffled-angle and random-tree each produced one successful 100-shot result; uniform-angle failed at both 100-shot attempts, and the matched random-angle validity control failed at 100 shots. This incomplete and unbalanced campaign cannot establish chemistry-design attribution.
+
+The corrected weighted Jaccard values are positive whenever same-candidate jobs share support. The previous all-zero values resulted from joining SQD-encoded rows to canonical determinant keys rather than from zero frequency overlap. Exact support and transition-class metrics are therefore reported as diagnostics of reproducibility, not as causal evidence.
+
+\section{Provider-failure analysis}
+Five phase-three jobs returned `Selene error: Parsing error: Unexpected end of stream (code: 1000)'. The full Nexus references, shot counts, HUGR hashes, source hashes, parameter hashes, and charge status are in `QUANTINUUM_PROVIDER_ERROR_REPORT.md`. All five are recorded at zero actual HQC with confirmed zero charge. All four promoted ablations succeeded at 25 shots, while only selected circuits succeeded at 100 shots. The pattern is consistent with a provider or result-stream reliability issue, but the available records do not identify its root cause. Failed jobs are treated as missing provider observations, never as negative scientific results.
+
+\section{Discussion}
+The result supports a reproducible candidate-specific emulator finding: generation 2 contributes useful determinant support beyond the tested matched classical continuation at fixed budget. It does not support the stronger statement that chemistry-informed construction caused the improvement. A balanced future campaign would require a prospectively fixed shot count, multiple successful independent jobs per circuit, and provider confirmation that the parser failure is resolved. Until then, the correct framing is a fixed-budget quantum determinant-discovery proof of concept, not quantum advantage.
+
+\section{Limitations}
+The evidence is emulator-only and the independent sample is small. Five successful generation-2 jobs support reproducibility for this candidate but not broad generalization. Control failures are not missing at random from the perspective of causal attribution. The active space, integrals, determinant ordering, anchor sets, budget grid, and solver are frozen; another orbital basis or active space may change the result. Prefix diagnostics are not independent replication. Optional Dice/SHCI, block2 MPS, and external FCIDUMP sources were unavailable or not certified, so the package does not claim chemical accuracy or exact FCI.
+
+\section{Reproducibility appendix}
+The audited closeout is frozen at tag `budget-sqd-audited-closeout-01a306c`, pointing to commit `01a306ce360047ddecc2e086ca61ce63f67993cc`. The earlier experimental freeze is `budget-sqd-phase3-7aab979`. Raw phase-three sample streams, ledgers, hashes, fixed-budget tables, validity controls, overlap diagnostics, figures, and claim ledger are under `results/budget_sqd_2fe2s/`. The semantic validator is `scripts/validation/validate_phase3_result_package.py`; the scientific environment is the WSL `.venv-qtm` environment. Reproduction should use the recorded artifacts and must not submit new jobs.
+
+\section*{Data and code availability}
+All numerical outputs used here are committed in the repository. The package validator reports the required-artifact set as semantically valid. Future manuscript edits must not regenerate experimental outputs unless a documented defect is identified and separately reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{holmes2016hci} A. A. Holmes, N. M. Tubman, and C. J. Umrigar, ``Heat-bath configuration interaction: An efficient selected configuration interaction algorithm inspired by heat-bath sampling,'' \emph{J. Chem. Theory Comput.} (2016), doi:10.1021/acs.jctc.6b00407.
+\bibitem{tubman2016asci} N. M. Tubman et al., ``Modern approaches to exact diagonalization and selected configuration interaction with the adaptive sampling CI method,'' arXiv:1807.00821 (2018).
+\bibitem{kanno2023qsci} R. Kanno et al., ``Quantum-selected configuration interaction: Classical diagonalization of Hamiltonians in subspaces selected by quantum computers,'' arXiv:2302.11320 (2023).
+\bibitem{nakano2024adapt} M. Nakano et al., ``ADAPT-QSCI: Adaptive construction of an input state for quantum-selected configuration interaction,'' \emph{J. Chem. Theory Comput.} (2024), doi:10.1021/acs.jctc.4c00846.
+\end{thebibliography}
+
+\end{document}
