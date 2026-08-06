@@ -8,15 +8,19 @@
   "max_primary_100_shot_jobs": 5,
   "max_provider_retries": 3,
   "physical_target": "Helios-1",
-  "authorization_stage": "H1_SMOKE_ONLY",
+  "authorization_stage": "H1_SMOKE_SUBMITTED",
   "authorized_shots": [
     10
   ],
   "maximum_jobs": 1,
-  "physical_execution_allowed": true,
+  "physical_execution_allowed": false,
   "cost_gate": "PASS_FRESH_10_SHOT_COST",
   "fresh_10_shot_cost": 9.0,
   "fresh_10_shot_confidence_percent": 95.0,
-  "physical_jobs_submitted": 0,
-  "fresh_10_shot_costing_record": "costing/helios_1sc_cost_estimates.json"
+  "physical_jobs_submitted": 1,
+  "fresh_10_shot_costing_record": "costing/helios_1sc_cost_estimates.json",
+  "h1_job_reference": "9c5a8c9d-9c68-43fd-97ac-fe66a3edc13a",
+  "h1_provider_status": "QUEUED",
+  "h1_observed_provider_cost_hqc": 5.0,
+  "h1_cost_is_final": false
 }

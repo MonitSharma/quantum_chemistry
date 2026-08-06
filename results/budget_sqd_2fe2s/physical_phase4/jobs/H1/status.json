@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "stage": "H1_physical_smoke",
+  "candidate_id": "generation_2_hybrid_angle_3",
+  "target": "Helios-1",
+  "job_reference": "9c5a8c9d-9c68-43fd-97ac-fe66a3edc13a",
+  "requested_shots": 10,
+  "hugr_sha256": "82bac7c068d31a52332068d697351f93ca0d3b735944e48493cd9790dfe0df4b",
+  "provider_status": "QUEUED",
+  "observed_provider_cost_hqc": 5.0,
+  "cost_is_final": false,
+  "result_returned": false,
+  "physical_jobs_submitted": 1,
+  "retry_submitted": false,
+  "next_action": "wait_for_provider_completion; do not submit another job"
+}
