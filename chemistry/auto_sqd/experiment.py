@@ -1,8 +1,8 @@
-"""Editable AutoSQD policy surface.
+"""Editable AutoSQD candidate-allocation policy surface.
 
-An LLM/code agent may edit only the four functions below. The evaluator,
-Hamiltonian, cached CUDA-Q shot pools, recovery implementation, train/dev
-splits, and objective remain fixed.
+An LLM/code agent may edit ``choose_candidate``. The evaluator, Hamiltonian,
+cached CUDA-Q shot pools, chunk size, recovery implementation, stopping rule,
+train/dev splits, and objective remain fixed.
 """
 from __future__ import annotations
 
@@ -46,26 +46,3 @@ def choose_candidate(state: dict[str, Any], candidates: list[dict[str, Any]]) ->
     if best_id is None:
         raise RuntimeError("No candidate was selected.")
     return best_id
-
-
-def choose_chunk_size(state: dict[str, Any]) -> int:
-    """Choose the next shot increment."""
-    remaining = int(state["shot_budget"] - state["total_shots"])
-    return max(0, min(int(state["default_chunk"]), remaining))
-
-
-def recovery_configuration(state: dict[str, Any]) -> dict[str, Any]:
-    """Choose bounded S-CORE settings for this online evaluation."""
-    fraction = state["total_shots"] / max(1, state["shot_budget"])
-    if fraction < 0.75:
-        return {"n_iter": 1, "determinant_cap": 128}
-    return {"n_iter": 2, "determinant_cap": 256}
-
-
-def should_stop(state: dict[str, Any]) -> bool:
-    """Reference-free early stopping rule."""
-    if state["total_shots"] >= state["shot_budget"]:
-        return True
-    if any(candidate["pulls"] == 0 for candidate in state["candidates"]):
-        return False
-    return state["stagnant_rounds"] >= 4 and state["global_recent_novelty"] < 0.02

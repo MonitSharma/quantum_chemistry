@@ -61,12 +61,10 @@ def load_policy(path: Path):
         raise RuntimeError(f"Cannot import policy module: {path}")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    required = (
-        "choose_candidate",
-        "choose_chunk_size",
-        "recovery_configuration",
-        "should_stop",
-    )
+    # Phase-1 policy surface: allocation only. Chunk size, recovery settings,
+    # and stopping are evaluator-owned so baselines and experiments share the
+    # same action budget and recovery protocol.
+    required = ("choose_candidate",)
     missing = [name for name in required if not hasattr(module, name)]
     if missing:
         raise RuntimeError(f"Policy is missing functions: {missing}")
@@ -192,8 +190,7 @@ def run_replay(*, system: dict[str, Any], pools: dict[str, np.ndarray], candidat
             "global_recent_novelty": last_global_novelty,
             "candidates": available_candidates,
         }
-        should_stop = policy_module.should_stop if policy_kind == "experiment" else baseline_should_stop
-        if round_index > 0 and should_stop(state):
+        if round_index > 0 and baseline_should_stop(state):
             break
         if policy_kind == "equal":
             candidate_id = equal_choice(state, available_candidates)
@@ -206,7 +203,7 @@ def run_replay(*, system: dict[str, Any], pools: dict[str, np.ndarray], candidat
         if candidate_id not in pools:
             raise ValueError(f"Policy selected unknown candidate: {candidate_id}")
 
-        chunk_size = int(policy_module.choose_chunk_size(state) if policy_kind == "experiment" else BASELINE_CHUNK)
+        chunk_size = BASELINE_CHUNK
         chunk_size = min(chunk_size, shot_budget - int(state["total_shots"]))
         if chunk_size <= 0:
             break
@@ -234,9 +231,7 @@ def run_replay(*, system: dict[str, Any], pools: dict[str, np.ndarray], candidat
         last_global_novelty = novelty
 
         all_shots = np.concatenate(accumulated, axis=0)
-        recovery_state = dict(state)
-        recovery_state["total_shots"] = len(all_shots)
-        recovery = policy_module.recovery_configuration(recovery_state) if policy_kind == "experiment" else BASELINE_RECOVERY
+        recovery = BASELINE_RECOVERY
         n_iter = int(recovery.get("n_iter", 1))
         determinant_cap = recovery.get("determinant_cap")
         determinant_cap = None if determinant_cap is None else int(determinant_cap)
