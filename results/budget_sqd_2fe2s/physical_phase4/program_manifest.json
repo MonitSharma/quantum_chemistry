@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "target": "Helios-1SC cost-only preflight / Helios-1E physical campaign",
+  "physical_execution_submitted": 0,
+  "programs": [
+    {
+      "candidate_id": "generation_2_hybrid_angle_3",
+      "variant_id": "generation_2_hybrid_angle_3",
+      "purpose": "primary_transfer",
+      "source_commit": "e4c48813003cda61201cd63ad4db29dad54e5f9b",
+      "source_path": "results/budget_sqd_2fe2s/physical_phase4/programs/primary/generation_2_hybrid_angle_3.py",
+      "source_sha256": "d70a85245e339c672ff3c9635d9e8eaf9d4a05709bbbb615c6515a3b4fb0b5c9",
+      "parameter_sha256": "7af5dc6a9db5abf7e42cd394d99d78b37e22080086057e749751f27c8b92f642",
+      "mapping_sha256": "fddf40145a7096ac5147e5711f73aedf728c3cea48a401a547e648012ca86b70",
+      "hugr_path": "results/budget_sqd_2fe2s/physical_phase4/programs/primary/generation_2_hybrid_angle_3.hugr",
+      "hugr_sha256": "82bac7c068d31a52332068d697351f93ca0d3b735944e48493cd9790dfe0df4b",
+      "hugr_serialization": "to_bytes",
+      "compiler_version": "guppylang package compiler",
+      "qnexus_version": "not used in zero-HQC local preparation",
+      "guppy_version": "not used in zero-HQC local preparation",
+      "creation_timestamp_utc": "2026-08-06T03:09:12.174304+00:00",
+      "shots_allowed": [
+        10,
+        25,
+        50,
+        100
+      ]
+    },
+    {
+      "candidate_id": "phase4_control_hf_measurement",
+      "variant_id": "phase4_control_hf_measurement",
+      "purpose": "validity_control",
+      "source_commit": "e4c48813003cda61201cd63ad4db29dad54e5f9b",
+      "source_path": "results/budget_sqd_2fe2s/physical_phase4/programs/hf_control/phase4_control_hf_measurement.py",
+      "source_sha256": "4cd88d09b0e0ee6d95de3cc87b33eac8b91f2d8f090ce094d024632dba58f197",
+      "parameter_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "mapping_sha256": "fddf40145a7096ac5147e5711f73aedf728c3cea48a401a547e648012ca86b70",
+      "hugr_path": "results/budget_sqd_2fe2s/physical_phase4/programs/hf_control/phase4_control_hf_measurement.hugr",
+      "hugr_sha256": "ae3a7deb5d54e2ed01fa79f03e0d0001a3b038125fb864a1ee0202abcc01631b",
+      "hugr_serialization": "to_bytes",
+      "compiler_version": "guppylang package compiler",
+      "qnexus_version": "not used in zero-HQC local preparation",
+      "guppy_version": "not used in zero-HQC local preparation",
+      "creation_timestamp_utc": "2026-08-06T03:09:12.543665+00:00",
+      "shots_allowed": [
+        25,
+        50,
+        100
+      ]
+    },
+    {
+      "candidate_id": "phase4_control_near_zero",
+      "variant_id": "phase4_control_near_zero",
+      "purpose": "validity_control",
+      "source_commit": "e4c48813003cda61201cd63ad4db29dad54e5f9b",
+      "source_path": "results/budget_sqd_2fe2s/physical_phase4/programs/near_zero_control/phase4_control_near_zero.py",
+      "source_sha256": "bb9be6acace9ddafa4363f450a49d19584f74ad4da9a6cce32b23eb2fd7e8288",
+      "parameter_sha256": "c2eb5ab335c9865ed7d2087e56a30f945cf2189a042be771874369db4cfd76a3",
+      "mapping_sha256": "fddf40145a7096ac5147e5711f73aedf728c3cea48a401a547e648012ca86b70",
+      "hugr_path": "results/budget_sqd_2fe2s/physical_phase4/programs/near_zero_control/phase4_control_near_zero.hugr",
+      "hugr_sha256": "38e4045204fb88391ec610c5f2f7e5e0a904005b758ede7dfada8e078aa6cde5",
+      "hugr_serialization": "to_bytes",
+      "compiler_version": "guppylang package compiler",
+      "qnexus_version": "not used in zero-HQC local preparation",
+      "guppy_version": "not used in zero-HQC local preparation",
+      "creation_timestamp_utc": "2026-08-06T03:09:13.703401+00:00",
+      "shots_allowed": [
+        25,
+        50,
+        100
+      ]
+    },
+    {
+      "candidate_id": "phase4_control_shuffled_angles",
+      "variant_id": "phase4_control_shuffled_angles",
+      "purpose": "optional_attribution_control",
+      "source_commit": "e4c48813003cda61201cd63ad4db29dad54e5f9b",
+      "source_path": "results/budget_sqd_2fe2s/physical_phase4/programs/optional_controls/phase4_control_shuffled_angles.py",
+      "source_sha256": "62b22d050c8e558af350e503561738d0d240520e073ca5ab3d4e34878a94a706",
+      "parameter_sha256": "7c5c9c2727484552dd891ceb9114e4f02299a9f456fd9e9ed341dec6479b82bc",
+      "mapping_sha256": "fddf40145a7096ac5147e5711f73aedf728c3cea48a401a547e648012ca86b70",
+      "hugr_path": "results/budget_sqd_2fe2s/physical_phase4/programs/optional_controls/phase4_control_shuffled_angles.hugr",
+      "hugr_sha256": "619b1d9f2c086364c26b44570276b2335d2e3266448b1c6c604fe529f3ba6b53",
+      "hugr_serialization": "to_bytes",
+      "compiler_version": "guppylang package compiler",
+      "qnexus_version": "not used in zero-HQC local preparation",
+      "guppy_version": "not used in zero-HQC local preparation",
+      "creation_timestamp_utc": "2026-08-06T03:09:14.994430+00:00",
+      "shots_allowed": [
+        25,
+        50,
+        100
+      ]
+    },
+    {
+      "candidate_id": "phase4_control_random_matched_tree",
+      "variant_id": "phase4_control_random_matched_tree",
+      "purpose": "optional_attribution_control",
+      "source_commit": "e4c48813003cda61201cd63ad4db29dad54e5f9b",
+      "source_path": "results/budget_sqd_2fe2s/physical_phase4/programs/optional_controls/phase4_control_random_matched_tree.py",
+      "source_sha256": "464eec07d4617bba7f0c66e36935093f45ff991e7c0460e0d2fb62fa03b8d3c4",
+      "parameter_sha256": "7af5dc6a9db5abf7e42cd394d99d78b37e22080086057e749751f27c8b92f642",
+      "mapping_sha256": "fddf40145a7096ac5147e5711f73aedf728c3cea48a401a547e648012ca86b70",
+      "hugr_path": "results/budget_sqd_2fe2s/physical_phase4/programs/optional_controls/phase4_control_random_matched_tree.hugr",
+      "hugr_sha256": "c105ad6f668456007e621195be1a2345022342978ea86df81821430a8561eb67",
+      "hugr_serialization": "to_bytes",
+      "compiler_version": "guppylang package compiler",
+      "qnexus_version": "not used in zero-HQC local preparation",
+      "guppy_version": "not used in zero-HQC local preparation",
+      "creation_timestamp_utc": "2026-08-06T03:09:16.273819+00:00",
+      "shots_allowed": [
+        25,
+        50,
+        100
+      ]
+    }
+  ]
+}

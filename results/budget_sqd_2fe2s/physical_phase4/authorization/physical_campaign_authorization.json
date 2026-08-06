@@ -1,0 +1,14 @@
+{
+  "campaign": "budget_sqd_2fe2s_physical_phase4",
+  "preferred_hqc": 280,
+  "hard_cap_hqc": 350,
+  "per_job_hard_cap_hqc": 45,
+  "allow_200_shot_jobs": false,
+  "allow_physical_angle_optimization": false,
+  "max_primary_100_shot_jobs": 5,
+  "max_provider_retries": 3,
+  "physical_execution_allowed": false,
+  "cost_gate": "COST_UNAVAILABLE_REQUIRES_COST_RETRY",
+  "recommended_campaign_hqc": 246.0,
+  "physical_jobs_submitted": 0
+}

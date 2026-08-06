@@ -1,0 +1,16 @@
+candidate_id,confidence_percent,costing_label,nexus_api_system_name,physical_execution_submitted,predicted_hqc,provenance,purpose,recommended_job_max_hqc,shots,status,variant_id
+generation_2_hybrid_angle_3,95.0,Helios-1SC,Helios-1,0,9.0,helios_1e_jobs.json,primary_transfer,10,10,historical_record,generation_2_hybrid_angle_3
+generation_2_hybrid_angle_3,95.0,Helios-1SC,Helios-1,0,13.0,helios_1e_jobs.json,primary_transfer,15,25,historical_record,generation_2_hybrid_angle_3
+generation_2_hybrid_angle_3,,Helios-1SC,Helios-1,0,,Fresh Helios-1SC cost-only request timed out before a response; no value imputed,primary_transfer,,50,unavailable,generation_2_hybrid_angle_3
+generation_2_hybrid_angle_3,95.0,Helios-1SC,Helios-1,0,35.0,helios_1e_jobs.json,primary_transfer,39,100,historical_record,generation_2_hybrid_angle_3
+generation_2_hybrid_angle_3,,Helios-1SC,Helios-1,0,,Fresh Helios-1SC cost-only request timed out before a response; no value imputed,primary_transfer,,200,unavailable,generation_2_hybrid_angle_3
+phase4_control_hf_measurement,,Helios-1SC,Helios-1,0,,Fresh Helios-1SC cost-only request timed out before a response; no value imputed,validity_control,,25,unavailable,phase4_control_hf_measurement
+phase4_control_hf_measurement,,Helios-1SC,Helios-1,0,,Fresh Helios-1SC cost-only request timed out before a response; no value imputed,validity_control,,50,unavailable,phase4_control_hf_measurement
+phase4_control_hf_measurement,95.0,Helios-1SC,Helios-1,0,14.0,helios_1e_phase3_jobs.json,validity_control,16,100,historical_record,phase4_control_hf_measurement
+phase4_control_near_zero,,Helios-1SC,Helios-1,0,,Fresh Helios-1SC cost-only request timed out before a response; no value imputed,validity_control,,25,unavailable,phase4_control_near_zero
+phase4_control_near_zero,,Helios-1SC,Helios-1,0,,Fresh Helios-1SC cost-only request timed out before a response; no value imputed,validity_control,,50,unavailable,phase4_control_near_zero
+phase4_control_near_zero,95.0,Helios-1SC,Helios-1,0,35.0,helios_1e_phase3_jobs.json,validity_control,39,100,historical_record,phase4_control_near_zero
+phase4_control_shuffled_angles,,Helios-1SC,Helios-1,0,,Fresh Helios-1SC cost-only request timed out before a response; no value imputed,optional_attribution_control,,50,unavailable,phase4_control_shuffled_angles
+phase4_control_shuffled_angles,95.0,Helios-1SC,Helios-1,0,35.0,helios_1e_phase3_jobs.json,optional_attribution_control,39,100,historical_record,phase4_control_shuffled_angles
+phase4_control_random_matched_tree,,Helios-1SC,Helios-1,0,,Fresh Helios-1SC cost-only request timed out before a response; no value imputed,optional_attribution_control,,50,unavailable,phase4_control_random_matched_tree
+phase4_control_random_matched_tree,95.0,Helios-1SC,Helios-1,0,35.0,helios_1e_phase3_jobs.json,optional_attribution_control,39,100,historical_record,phase4_control_random_matched_tree

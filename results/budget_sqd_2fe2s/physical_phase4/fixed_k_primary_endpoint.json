@@ -1,0 +1,495 @@
+{
+  "schema_version": 1,
+  "endpoint": {
+    "K": 100,
+    "r": 10
+  },
+  "candidate_id": "generation_2_hybrid_angle_3",
+  "rows": [
+    {
+      "phase": "pilot",
+      "candidate_id": "generation_2_hybrid_angle_3",
+      "independent_job_label": "discovery",
+      "nexus_job_reference": "edbf065c-f51d-49c8-baed-95cf539f6da7",
+      "shots": 25,
+      "raw_sample_hash": "35fd6ffefd9735286802b7d8e32efc744fdf428ba79e906cbda36ac8ebb7563c",
+      "raw_response_hash": null,
+      "hugr_hash": "82bac7c068d31a52332068d697351f93ca0d3b735944e48493cd9790dfe0df4b",
+      "parameter_hash": "7af5dc6a9db5abf7e42cd394d99d78b37e22080086057e749751f27c8b92f642",
+      "anchor_family": "common_asci_anchor",
+      "K": 100,
+      "r": 10,
+      "anchor_size": 90,
+      "valid_shot_count": 23,
+      "invalid_shot_count": 2,
+      "particle_valid_rate": 0.92,
+      "unique_valid_support": 8,
+      "duplicate_rate": 0.6521739130434783,
+      "empirical_entropy": 1.3091008516833653,
+      "number_novel_relative_to_anchor": 7,
+      "ordered_quantum_additions": [
+        {
+          "alpha": 32767,
+          "beta": 556031
+        },
+        {
+          "alpha": 32767,
+          "beta": 163583
+        },
+        {
+          "alpha": 32767,
+          "beta": 65533
+        },
+        {
+          "alpha": 556031,
+          "beta": 98287
+        },
+        {
+          "alpha": 63487,
+          "beta": 290815
+        },
+        {
+          "alpha": 32767,
+          "beta": 49151
+        },
+        {
+          "alpha": 63487,
+          "beta": 32767
+        }
+      ],
+      "quantum_addition_hash": "d551bec803fe8cf8d62ccee57d2aad57a4e729405bf1c457ef45ca63dfa67961",
+      "final_cardinality": 97,
+      "unique_final_determinants": 97,
+      "final_determinant_set_hash": "118f55bebee870fd77c9846a41f6788670db93ac3a677047389ae2bf9ce21de4",
+      "fallback_used": false,
+      "support_source_is_explicit": true,
+      "returned_r": 7,
+      "support_status": "support_shortfall",
+      "actual_hqc": 13.0,
+      "status": "support_shortfall",
+      "primary_valid": false,
+      "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+      "frequency_ordering_hash": "d3b0686c60868a9c72adc9b73a02b277d12316d3cbf07016ffc42ed32644f442"
+    },
+    {
+      "phase": "phase2",
+      "candidate_id": "generation_2_hybrid_angle_3",
+      "independent_job_label": "phase2-g2-recovery-001",
+      "nexus_job_reference": "02e7dfd1-060c-43e0-86fb-810f7655f008",
+      "shots": 50,
+      "raw_sample_hash": "6fbd0a2084dd96036f361ddac63bd0828d3cb1a20ffdacc936b9897678d0da08",
+      "raw_response_hash": "33e0d4db53d24ab743889f9c5b410e323a4b13c904eb420ab351999f5f71a2e9",
+      "hugr_hash": "82bac7c068d31a52332068d697351f93ca0d3b735944e48493cd9790dfe0df4b",
+      "parameter_hash": null,
+      "anchor_family": "common_asci_anchor",
+      "K": 100,
+      "r": 10,
+      "anchor_size": 90,
+      "valid_shot_count": 43,
+      "invalid_shot_count": 7,
+      "particle_valid_rate": 0.86,
+      "unique_valid_support": 10,
+      "duplicate_rate": 0.7674418604651163,
+      "empirical_entropy": 0.9729150497179929,
+      "number_novel_relative_to_anchor": 9,
+      "ordered_quantum_additions": [
+        {
+          "alpha": 557054,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 49151
+        },
+        {
+          "alpha": 32767,
+          "beta": 294399
+        },
+        {
+          "alpha": 294399,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 65533
+        },
+        {
+          "alpha": 98175,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 63487
+        },
+        {
+          "alpha": 159743,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 294907
+        }
+      ],
+      "quantum_addition_hash": "62e56ff5e92dec12a863109780ca86846282ea2f513888488497a2ff6b4c69c0",
+      "final_cardinality": 99,
+      "unique_final_determinants": 99,
+      "final_determinant_set_hash": "7cfe8f8f11f6b2c4580e9e09bb9561c203aa62f779b1ffa9d2a01c35d30bd6d8",
+      "fallback_used": false,
+      "support_source_is_explicit": true,
+      "returned_r": 9,
+      "support_status": "support_shortfall",
+      "actual_hqc": 19.94,
+      "status": "support_shortfall",
+      "primary_valid": false,
+      "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+      "frequency_ordering_hash": "4f228b3247787d82ed6fee6b69995b1f77805b73722b3e8461e2f853212ebd71"
+    },
+    {
+      "phase": "phase2",
+      "candidate_id": "generation_2_hybrid_angle_3",
+      "independent_job_label": "phase2-g2-replication-001",
+      "nexus_job_reference": "bac12826-2ea6-4386-ba49-6cfd3fe22e50",
+      "shots": 100,
+      "raw_sample_hash": "49f9bd9589b13494ed94320070fa587df1f3e8d314d0fec2f151b2e122861751",
+      "raw_response_hash": "015d5412ae515d493468d3da1543bf4286bbce72413e5f9c845d4260668c7d74",
+      "hugr_hash": "82bac7c068d31a52332068d697351f93ca0d3b735944e48493cd9790dfe0df4b",
+      "parameter_hash": null,
+      "anchor_family": "common_asci_anchor",
+      "K": 100,
+      "r": 10,
+      "anchor_size": 90,
+      "valid_shot_count": 90,
+      "invalid_shot_count": 10,
+      "particle_valid_rate": 0.9,
+      "unique_valid_support": 23,
+      "duplicate_rate": 0.7444444444444445,
+      "empirical_entropy": 1.631617192736875,
+      "number_novel_relative_to_anchor": 10,
+      "ordered_quantum_additions": [
+        {
+          "alpha": 32767,
+          "beta": 63487
+        },
+        {
+          "alpha": 32767,
+          "beta": 64511
+        },
+        {
+          "alpha": 65471,
+          "beta": 32767
+        },
+        {
+          "alpha": 98175,
+          "beta": 32767
+        },
+        {
+          "alpha": 63487,
+          "beta": 32767
+        },
+        {
+          "alpha": 97279,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 159743
+        },
+        {
+          "alpha": 572415,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 61439
+        },
+        {
+          "alpha": 32767,
+          "beta": 98287
+        }
+      ],
+      "quantum_addition_hash": "c8787fe356aa4d1ed7717d9fd6eb2fcd346b95bb3bcc781d41760421b2362857",
+      "final_cardinality": 100,
+      "unique_final_determinants": 100,
+      "final_determinant_set_hash": "7e49f90ee6c9e4b200c55d07f298a5d8fd0f66e5576a4fbd932c6c3102bdab83",
+      "fallback_used": false,
+      "support_source_is_explicit": true,
+      "returned_r": 10,
+      "support_status": "ok",
+      "actual_hqc": 34.88,
+      "anchor_energy_Eh": -116.29846310687967,
+      "quantum_final_energy_Eh": -116.30159011205765,
+      "quantum_gain_Eh": 0.00312700517798703,
+      "solver_residual": 5.017678091534416e-14,
+      "strongest_classical_method": "hf_coupling",
+      "strongest_classical_gain_Eh": 0.0031133898932296233,
+      "excess_gain_Eh": 1.3615284757406698e-05,
+      "gain_per_shot_Eh": 3.12700517798703e-05,
+      "gain_per_actual_HQC_Eh": 8.965037780926118e-05,
+      "status": "ok",
+      "primary_valid": true,
+      "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+      "frequency_ordering_hash": "57cf177938fff3bdc7213e6a9e13010f3c94a81f0d5996438214351394944b74"
+    },
+    {
+      "phase": "phase2",
+      "candidate_id": "generation_2_hybrid_angle_3",
+      "independent_job_label": "phase2-g2-replication-002",
+      "nexus_job_reference": "5d6767e5-7c9a-4683-a16a-d77fb2bc5311",
+      "shots": 100,
+      "raw_sample_hash": "48236df576287fda3979f270edca98df05e330a6d5bf6e91e5c31cb3c3bc01db",
+      "raw_response_hash": "af2a845af24b40dac57d10759d1e0a98ee9cd677e487ad4d50f358d856f0a9e5",
+      "hugr_hash": "82bac7c068d31a52332068d697351f93ca0d3b735944e48493cd9790dfe0df4b",
+      "parameter_hash": null,
+      "anchor_family": "common_asci_anchor",
+      "K": 100,
+      "r": 10,
+      "anchor_size": 90,
+      "valid_shot_count": 91,
+      "invalid_shot_count": 9,
+      "particle_valid_rate": 0.91,
+      "unique_valid_support": 25,
+      "duplicate_rate": 0.7252747252747253,
+      "empirical_entropy": 1.6075617258628379,
+      "number_novel_relative_to_anchor": 10,
+      "ordered_quantum_additions": [
+        {
+          "alpha": 32767,
+          "beta": 65533
+        },
+        {
+          "alpha": 32767,
+          "beta": 64511
+        },
+        {
+          "alpha": 32767,
+          "beta": 63487
+        },
+        {
+          "alpha": 98295,
+          "beta": 65533
+        },
+        {
+          "alpha": 98175,
+          "beta": 159743
+        },
+        {
+          "alpha": 159743,
+          "beta": 32767
+        },
+        {
+          "alpha": 97279,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 65503
+        },
+        {
+          "alpha": 32767,
+          "beta": 49151
+        },
+        {
+          "alpha": 32767,
+          "beta": 61439
+        }
+      ],
+      "quantum_addition_hash": "2cd2f02cebfaf886e97e6035fd1d7efdf7d3c2c94ba3bd41befd9758a4f17bc2",
+      "final_cardinality": 100,
+      "unique_final_determinants": 100,
+      "final_determinant_set_hash": "da06442230d6fb41a7fdd28862ae196609d24bb8c5256fdd54e2baf5d19b778e",
+      "fallback_used": false,
+      "support_source_is_explicit": true,
+      "returned_r": 10,
+      "support_status": "ok",
+      "actual_hqc": 34.88,
+      "anchor_energy_Eh": -116.29846310687967,
+      "quantum_final_energy_Eh": -116.30863626070362,
+      "quantum_gain_Eh": 0.010173153823956227,
+      "solver_residual": 1.4136562402446618e-14,
+      "strongest_classical_method": "hf_coupling",
+      "strongest_classical_gain_Eh": 0.0031133898932296233,
+      "excess_gain_Eh": 0.007059763930726604,
+      "gain_per_shot_Eh": 0.00010173153823956227,
+      "gain_per_actual_HQC_Eh": 0.00029166152018223124,
+      "status": "ok",
+      "primary_valid": true,
+      "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+      "frequency_ordering_hash": "97f8cbe8bca2f4e3cf8803354861245d4b6d559408821dc028f393eb6f63407b"
+    },
+    {
+      "phase": "phase2",
+      "candidate_id": "generation_2_hybrid_angle_3",
+      "independent_job_label": "phase2-g2-replication-003",
+      "nexus_job_reference": "c2ac9cec-3eb5-421f-b956-ce50c274655c",
+      "shots": 100,
+      "raw_sample_hash": "3b2202c3c15b1aeca00449eb2f0eb538d9523af5ae7cb0d06b41c75939cb6053",
+      "raw_response_hash": "1973f135ebc2dfa071345d58aa6f6316b1ef8392e9c863732d8a2eca8cf8a37a",
+      "hugr_hash": "82bac7c068d31a52332068d697351f93ca0d3b735944e48493cd9790dfe0df4b",
+      "parameter_hash": null,
+      "anchor_family": "common_asci_anchor",
+      "K": 100,
+      "r": 10,
+      "anchor_size": 90,
+      "valid_shot_count": 91,
+      "invalid_shot_count": 9,
+      "particle_valid_rate": 0.91,
+      "unique_valid_support": 29,
+      "duplicate_rate": 0.6813186813186813,
+      "empirical_entropy": 2.0977668663956597,
+      "number_novel_relative_to_anchor": 10,
+      "ordered_quantum_additions": [
+        {
+          "alpha": 64511,
+          "beta": 32767
+        },
+        {
+          "alpha": 65533,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 64511
+        },
+        {
+          "alpha": 32767,
+          "beta": 61439
+        },
+        {
+          "alpha": 32767,
+          "beta": 556031
+        },
+        {
+          "alpha": 98175,
+          "beta": 32767
+        },
+        {
+          "alpha": 159743,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 49151
+        },
+        {
+          "alpha": 64511,
+          "beta": 49151
+        },
+        {
+          "alpha": 114559,
+          "beta": 32767
+        }
+      ],
+      "quantum_addition_hash": "4afe9c304c75890a4cfdfc199d90b218a567409dd099f51c23d49f86b467e609",
+      "final_cardinality": 100,
+      "unique_final_determinants": 100,
+      "final_determinant_set_hash": "396876770deb08e724bec5f245ae4a93032058ac6ede6484530a3c99cc2d109d",
+      "fallback_used": false,
+      "support_source_is_explicit": true,
+      "returned_r": 10,
+      "support_status": "ok",
+      "actual_hqc": 34.88,
+      "anchor_energy_Eh": -116.29846310687967,
+      "quantum_final_energy_Eh": -116.31242800966098,
+      "quantum_gain_Eh": 0.013964902781310684,
+      "solver_residual": 3.070299895240743e-14,
+      "strongest_classical_method": "hf_coupling",
+      "strongest_classical_gain_Eh": 0.0031133898932296233,
+      "excess_gain_Eh": 0.01085151288808106,
+      "gain_per_shot_Eh": 0.00013964902781310684,
+      "gain_per_actual_HQC_Eh": 0.00040036991918895306,
+      "status": "ok",
+      "primary_valid": true,
+      "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+      "frequency_ordering_hash": "c0bd0d52e41a3b79afa2cb0d6ce30bf90054382a2135a0a0251cb1686087e06b"
+    },
+    {
+      "phase": "phase2",
+      "candidate_id": "generation_2_hybrid_angle_3",
+      "independent_job_label": "phase2-g2-replication-004",
+      "nexus_job_reference": "a88ce999-d238-4be2-a322-c1a0f7864086",
+      "shots": 100,
+      "raw_sample_hash": "95711d6e6025c8959e0cb45e9eb016c2ce5286f6808b0cbb71a30d562997426a",
+      "raw_response_hash": "8d679ebd57b047ad1430ee2b2e6cfa15fb26bfeff82c183845b2542775a92c3a",
+      "hugr_hash": "82bac7c068d31a52332068d697351f93ca0d3b735944e48493cd9790dfe0df4b",
+      "parameter_hash": null,
+      "anchor_family": "common_asci_anchor",
+      "K": 100,
+      "r": 10,
+      "anchor_size": 90,
+      "valid_shot_count": 95,
+      "invalid_shot_count": 5,
+      "particle_valid_rate": 0.95,
+      "unique_valid_support": 18,
+      "duplicate_rate": 0.8105263157894737,
+      "empirical_entropy": 1.2604286816896224,
+      "number_novel_relative_to_anchor": 10,
+      "ordered_quantum_additions": [
+        {
+          "alpha": 32767,
+          "beta": 98287
+        },
+        {
+          "alpha": 65533,
+          "beta": 32767
+        },
+        {
+          "alpha": 63487,
+          "beta": 32767
+        },
+        {
+          "alpha": 294399,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 49151
+        },
+        {
+          "alpha": 32767,
+          "beta": 64511
+        },
+        {
+          "alpha": 327611,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 159743
+        },
+        {
+          "alpha": 65471,
+          "beta": 32767
+        },
+        {
+          "alpha": 290815,
+          "beta": 32767
+        }
+      ],
+      "quantum_addition_hash": "be3be7702eec391b8a5eafcade1d700bbfb2316c9d509d9f15fb7346d436dcda",
+      "final_cardinality": 100,
+      "unique_final_determinants": 100,
+      "final_determinant_set_hash": "0f93227abb6477eccb7b2cd2953333d47dbcd0fcc34c38c2b38b749976484dbc",
+      "fallback_used": false,
+      "support_source_is_explicit": true,
+      "returned_r": 10,
+      "support_status": "ok",
+      "actual_hqc": 34.88,
+      "anchor_energy_Eh": -116.29846310687967,
+      "quantum_final_energy_Eh": -116.3086495235168,
+      "quantum_gain_Eh": 0.010186416637139928,
+      "solver_residual": 2.6935286643302904e-14,
+      "strongest_classical_method": "hf_coupling",
+      "strongest_classical_gain_Eh": 0.0031133898932296233,
+      "excess_gain_Eh": 0.0070730267439103045,
+      "gain_per_shot_Eh": 0.00010186416637139928,
+      "gain_per_actual_HQC_Eh": 0.0002920417613858924,
+      "status": "ok",
+      "primary_valid": true,
+      "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+      "frequency_ordering_hash": "8cf0ea968fd000a07a5c53096559c9511a616e97eaec35c441a8f8d96d0a992b"
+    }
+  ],
+  "primary_endpoint_missing_if_support_shortfall": true,
+  "source_artifact": "fixed_budget_quantum_reanalysis.json",
+  "superseded_metric_excluded": "expanded_space_gain_from_fixed_A99_Eh"
+}

@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "campaign": "budget_sqd_2fe2s_physical_phase4",
+  "target_costing_system": "Helios-1SC",
+  "nexus_api_system_name": "Helios-1",
+  "costing_mode": "historical_frozen_records_with_unavailable_gaps",
+  "fresh_costing_status": "timed_out_without_response",
+  "physical_jobs_submitted": 0,
+  "raw_cost_estimates": [
+    {
+      "candidate_id": "generation_2_hybrid_angle_3",
+      "variant_id": "generation_2_hybrid_angle_3",
+      "purpose": "primary_transfer",
+      "shots": 10,
+      "costing_label": "Helios-1SC",
+      "nexus_api_system_name": "Helios-1",
+      "confidence_percent": 95.0,
+      "predicted_hqc": 9.0,
+      "recommended_job_max_hqc": 10,
+      "status": "historical_record",
+      "provenance": "helios_1e_jobs.json",
+      "physical_execution_submitted": 0
+    },
+    {
+      "candidate_id": "generation_2_hybrid_angle_3",
+      "variant_id": "generation_2_hybrid_angle_3",
+      "purpose": "primary_transfer",
+      "shots": 25,
+      "costing_label": "Helios-1SC",
+      "nexus_api_system_name": "Helios-1",
+      "confidence_percent": 95.0,
+      "predicted_hqc": 13.0,
+      "recommended_job_max_hqc": 15,
+      "status": "historical_record",
+      "provenance": "helios_1e_jobs.json",
+      "physical_execution_submitted": 0
+    },
+    {
+      "candidate_id": "generation_2_hybrid_angle_3",
+      "variant_id": "generation_2_hybrid_angle_3",
+      "purpose": "primary_transfer",
+      "shots": 50,
+      "costing_label": "Helios-1SC",
+      "nexus_api_system_name": "Helios-1",
+      "confidence_percent": null,
+      "predicted_hqc": null,
+      "recommended_job_max_hqc": null,
+      "status": "unavailable",
+      "provenance": "Fresh Helios-1SC cost-only request timed out before a response; no value imputed",
+      "physical_execution_submitted": 0
+    },
+    {
+      "candidate_id": "generation_2_hybrid_angle_3",
+      "variant_id": "generation_2_hybrid_angle_3",
+      "purpose": "primary_transfer",
+      "shots": 100,
+      "costing_label": "Helios-1SC",
+      "nexus_api_system_name": "Helios-1",
+      "confidence_percent": 95.0,
+      "predicted_hqc": 35.0,
+      "recommended_job_max_hqc": 39,
+      "status": "historical_record",
+      "provenance": "helios_1e_jobs.json",
+      "physical_execution_submitted": 0
+    },
+    {
+      "candidate_id": "generation_2_hybrid_angle_3",
+      "variant_id": "generation_2_hybrid_angle_3",
+      "purpose": "primary_transfer",
+      "shots": 200,
+      "costing_label": "Helios-1SC",
+      "nexus_api_system_name": "Helios-1",
+      "confidence_percent": null,
+      "predicted_hqc": null,
+      "recommended_job_max_hqc": null,
+      "status": "unavailable",
+      "provenance": "Fresh Helios-1SC cost-only request timed out before a response; no value imputed",
+      "physical_execution_submitted": 0
+    },
+    {
+      "candidate_id": "phase4_control_hf_measurement",
+      "variant_id": "phase4_control_hf_measurement",
+      "purpose": "validity_control",
+      "shots": 25,
+      "costing_label": "Helios-1SC",
+      "nexus_api_system_name": "Helios-1",
+      "confidence_percent": null,
+      "predicted_hqc": null,
+      "recommended_job_max_hqc": null,
+      "status": "unavailable",
+      "provenance": "Fresh Helios-1SC cost-only request timed out before a response; no value imputed",
+      "physical_execution_submitted": 0
+    },
+    {
+      "candidate_id": "phase4_control_hf_measurement",
+      "variant_id": "phase4_control_hf_measurement",
+      "purpose": "validity_control",
+      "shots": 50,
+      "costing_label": "Helios-1SC",
+      "nexus_api_system_name": "Helios-1",
+      "confidence_percent": null,
+      "predicted_hqc": null,
+      "recommended_job_max_hqc": null,
+      "status": "unavailable",
+      "provenance": "Fresh Helios-1SC cost-only request timed out before a response; no value imputed",
+      "physical_execution_submitted": 0
+    },
+    {
+      "candidate_id": "phase4_control_hf_measurement",
+      "variant_id": "phase4_control_hf_measurement",
+      "purpose": "validity_control",
+      "shots": 100,
+      "costing_label": "Helios-1SC",
+      "nexus_api_system_name": "Helios-1",
+      "confidence_percent": 95.0,
+      "predicted_hqc": 14.0,
+      "recommended_job_max_hqc": 16,
+      "status": "historical_record",
+      "provenance": "helios_1e_phase3_jobs.json",
+      "physical_execution_submitted": 0
+    },
+    {
+      "candidate_id": "phase4_control_near_zero",
+      "variant_id": "phase4_control_near_zero",
+      "purpose": "validity_control",
+      "shots": 25,
+      "costing_label": "Helios-1SC",
+      "nexus_api_system_name": "Helios-1",
+      "confidence_percent": null,
+      "predicted_hqc": null,
+      "recommended_job_max_hqc": null,
+      "status": "unavailable",
+      "provenance": "Fresh Helios-1SC cost-only request timed out before a response; no value imputed",
+      "physical_execution_submitted": 0
+    },
+    {
+      "candidate_id": "phase4_control_near_zero",
+      "variant_id": "phase4_control_near_zero",
+      "purpose": "validity_control",
+      "shots": 50,
+      "costing_label": "Helios-1SC",
+      "nexus_api_system_name": "Helios-1",
+      "confidence_percent": null,
+      "predicted_hqc": null,
+      "recommended_job_max_hqc": null,
+      "status": "unavailable",
+      "provenance": "Fresh Helios-1SC cost-only request timed out before a response; no value imputed",
+      "physical_execution_submitted": 0
+    },
+    {
+      "candidate_id": "phase4_control_near_zero",
+      "variant_id": "phase4_control_near_zero",
+      "purpose": "validity_control",
+      "shots": 100,
+      "costing_label": "Helios-1SC",
+      "nexus_api_system_name": "Helios-1",
+      "confidence_percent": 95.0,
+      "predicted_hqc": 35.0,
+      "recommended_job_max_hqc": 39,
+      "status": "historical_record",
+      "provenance": "helios_1e_phase3_jobs.json",
+      "physical_execution_submitted": 0
+    },
+    {
+      "candidate_id": "phase4_control_shuffled_angles",
+      "variant_id": "phase4_control_shuffled_angles",
+      "purpose": "optional_attribution_control",
+      "shots": 50,
+      "costing_label": "Helios-1SC",
+      "nexus_api_system_name": "Helios-1",
+      "confidence_percent": null,
+      "predicted_hqc": null,
+      "recommended_job_max_hqc": null,
+      "status": "unavailable",
+      "provenance": "Fresh Helios-1SC cost-only request timed out before a response; no value imputed",
+      "physical_execution_submitted": 0
+    },
+    {
+      "candidate_id": "phase4_control_shuffled_angles",
+      "variant_id": "phase4_control_shuffled_angles",
+      "purpose": "optional_attribution_control",
+      "shots": 100,
+      "costing_label": "Helios-1SC",
+      "nexus_api_system_name": "Helios-1",
+      "confidence_percent": 95.0,
+      "predicted_hqc": 35.0,
+      "recommended_job_max_hqc": 39,
+      "status": "historical_record",
+      "provenance": "helios_1e_phase3_jobs.json",
+      "physical_execution_submitted": 0
+    },
+    {
+      "candidate_id": "phase4_control_random_matched_tree",
+      "variant_id": "phase4_control_random_matched_tree",
+      "purpose": "optional_attribution_control",
+      "shots": 50,
+      "costing_label": "Helios-1SC",
+      "nexus_api_system_name": "Helios-1",
+      "confidence_percent": null,
+      "predicted_hqc": null,
+      "recommended_job_max_hqc": null,
+      "status": "unavailable",
+      "provenance": "Fresh Helios-1SC cost-only request timed out before a response; no value imputed",
+      "physical_execution_submitted": 0
+    },
+    {
+      "candidate_id": "phase4_control_random_matched_tree",
+      "variant_id": "phase4_control_random_matched_tree",
+      "purpose": "optional_attribution_control",
+      "shots": 100,
+      "costing_label": "Helios-1SC",
+      "nexus_api_system_name": "Helios-1",
+      "confidence_percent": 95.0,
+      "predicted_hqc": 35.0,
+      "recommended_job_max_hqc": 39,
+      "status": "historical_record",
+      "provenance": "helios_1e_phase3_jobs.json",
+      "physical_execution_submitted": 0
+    }
+  ],
+  "required_stage_jobs": [
+    [
+      "generation_2_hybrid_angle_3",
+      10
+    ],
+    [
+      "generation_2_hybrid_angle_3",
+      25
+    ],
+    [
+      "generation_2_hybrid_angle_3",
+      100
+    ],
+    [
+      "generation_2_hybrid_angle_3",
+      100
+    ],
+    [
+      "generation_2_hybrid_angle_3",
+      100
+    ],
+    [
+      "generation_2_hybrid_angle_3",
+      100
+    ],
+    [
+      "generation_2_hybrid_angle_3",
+      100
+    ],
+    [
+      "phase4_control_hf_measurement",
+      100
+    ],
+    [
+      "phase4_control_near_zero",
+      100
+    ]
+  ],
+  "recommended_campaign_hqc": 246.0,
+  "optional_control_100_shot_hqc": 70.0,
+  "preferred_hqc": 280,
+  "hard_cap_hqc": 350,
+  "per_job_hard_cap_hqc": 45,
+  "allow_200_shot_jobs": false,
+  "allow_physical_angle_optimization": false,
+  "max_primary_100_shot_jobs": 5,
+  "max_provider_retries": 3,
+  "gate": "COST_UNAVAILABLE_REQUIRES_COST_RETRY"
+}

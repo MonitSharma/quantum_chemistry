@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "campaign": "budget_sqd_2fe2s_physical_phase4",
+  "expected_physical_cost_range_hqc": [
+    245,
+    280
+  ],
+  "preferred_hqc": 280,
+  "hard_cap_hqc": 350,
+  "recommended_campaign_hqc": 246.0,
+  "optional_control_reserve_hqc": 70.0,
+  "no_200_shot_physical_jobs_initially": true,
+  "physical_jobs_submitted": 0,
+  "gate": "COST_UNAVAILABLE_REQUIRES_COST_RETRY"
+}
