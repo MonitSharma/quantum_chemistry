@@ -7,8 +7,16 @@
   "allow_physical_angle_optimization": false,
   "max_primary_100_shot_jobs": 5,
   "max_provider_retries": 3,
-  "physical_execution_allowed": false,
-  "cost_gate": "COST_UNAVAILABLE_REQUIRES_COST_RETRY",
-  "recommended_campaign_hqc": 246.0,
-  "physical_jobs_submitted": 0
+  "physical_target": "Helios-1",
+  "authorization_stage": "H1_SMOKE_ONLY",
+  "authorized_shots": [
+    10
+  ],
+  "maximum_jobs": 1,
+  "physical_execution_allowed": true,
+  "cost_gate": "PASS_FRESH_10_SHOT_COST",
+  "fresh_10_shot_cost": 9.0,
+  "fresh_10_shot_confidence_percent": 95.0,
+  "physical_jobs_submitted": 0,
+  "fresh_10_shot_costing_record": "costing/helios_1sc_cost_estimates.json"
 }

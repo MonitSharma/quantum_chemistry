@@ -11,5 +11,13 @@
   "optional_control_reserve_hqc": 70.0,
   "no_200_shot_physical_jobs_initially": true,
   "physical_jobs_submitted": 0,
-  "gate": "COST_UNAVAILABLE_REQUIRES_COST_RETRY"
+  "physical_target": "Helios-1",
+  "authorization_stage": "H1_SMOKE_ONLY",
+  "authorized_shots": [
+    10
+  ],
+  "maximum_jobs": 1,
+  "fresh_cost_required_for_next_job": false,
+  "gate": "PASS_FRESH_10_SHOT_COST",
+  "fresh_10_shot_cost": 9.0
 }

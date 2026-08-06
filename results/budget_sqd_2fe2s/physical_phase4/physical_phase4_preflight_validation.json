@@ -1,8 +1,14 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "status": "pass",
   "errors": [],
   "physical_jobs_submitted": 0,
-  "execution_authorized": false,
-  "cost_gate": "COST_UNAVAILABLE_REQUIRES_COST_RETRY"
+  "execution_authorized": true,
+  "physical_target": "Helios-1",
+  "authorization_stage": "H1_SMOKE_ONLY",
+  "authorized_shots": [
+    10
+  ],
+  "maximum_jobs": 1,
+  "fresh_10_shot_cost": 9.0
 }

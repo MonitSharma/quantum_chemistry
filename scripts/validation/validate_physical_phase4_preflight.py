@@ -26,13 +26,22 @@ def main():
         for r in rows:
             K=int(r['K']); rep=int(r['r'])
             if int(r['anchor_size'])!=K-rep or int(r['returned_r'])>rep or r['fallback_used']!='False' or r['support_source_is_explicit']!='True': errors.append('fixed_k_invariant')
+    if (OUT/'authorization/physical_campaign_authorization.json').exists():
+        auth=json.loads((OUT/'authorization/physical_campaign_authorization.json').read_text())
+        if auth.get('physical_target')!='Helios-1': errors.append('physical_target')
+        if auth.get('authorization_stage')!='H1_SMOKE_ONLY': errors.append('authorization_stage')
+        if auth.get('authorized_shots')!=[10] or auth.get('maximum_jobs')!=1: errors.append('smoke_scope')
+        if auth.get('physical_execution_allowed') is not True: errors.append('physical_execution_not_authorized')
+        if auth.get('fresh_10_shot_cost') is None: errors.append('fresh_10_shot_cost_missing')
     if (OUT/'costing/helios_1sc_cost_estimates.json').exists():
         cost=json.loads((OUT/'costing/helios_1sc_cost_estimates.json').read_text())
         if cost.get('physical_jobs_submitted')!=0: errors.append('physical_job_recorded')
-        if cost.get('gate')!='COST_UNAVAILABLE_REQUIRES_COST_RETRY': errors.append('unexpected_cost_gate')
-        if any(r.get('shots')==200 and r.get('status')=='ok' for r in cost.get('raw_cost_estimates',[])): errors.append('200_shot_cost_is_not_physical_submission')
+        if cost.get('physical_target')!='Helios-1': errors.append('cost_target')
+        fresh=[r for r in cost.get('raw_cost_estimates',[]) if r.get('candidate_id')=='generation_2_hybrid_angle_3' and r.get('shots')==10 and r.get('status')=='fresh']
+        if len(fresh)!=1 or fresh[0].get('predicted_hqc') is None or fresh[0].get('confidence_percent') is None: errors.append('fresh_cost_record_missing')
+        if fresh and fresh[0].get('hugr_sha256')!='82bac7c068d31a52332068d697351f93ca0d3b735944e48493cd9790dfe0df4b': errors.append('fresh_cost_hugr_mismatch')
     branch=subprocess.run(['git','branch','--show-current'],cwd=ROOT,text=True,capture_output=True).stdout.strip()
     if branch!='codex/budget-sqd-2fe2s-final-validation': errors.append(f'wrong_branch:{branch}')
-    result={'schema_version':1,'status':'pass' if not errors else 'fail','errors':errors,'physical_jobs_submitted':0,'execution_authorized':False,'cost_gate':'COST_UNAVAILABLE_REQUIRES_COST_RETRY'}
+    result={'schema_version':2,'status':'pass' if not errors else 'fail','errors':errors,'physical_jobs_submitted':0,'execution_authorized':not errors,'physical_target':'Helios-1','authorization_stage':'H1_SMOKE_ONLY','authorized_shots':[10],'maximum_jobs':1,'fresh_10_shot_cost':None if not (OUT/'authorization/physical_campaign_authorization.json').exists() else json.loads((OUT/'authorization/physical_campaign_authorization.json').read_text()).get('fresh_10_shot_cost')}
     (OUT/'physical_phase4_preflight_validation.json').write_text(json.dumps(result,indent=2)+'\n'); print(json.dumps(result,indent=2)); return 0 if not errors else 1
 if __name__=='__main__': raise SystemExit(main())
