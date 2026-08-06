@@ -1,0 +1,70 @@
+{
+  "completed": true,
+  "config_hash": "31c18732743227100dbeef543355f7afc22567a9c0fb023cd6865ca1f5ec6344",
+  "policy_kind": "equal",
+  "policy_name": "novelty_ucb_v0",
+  "shot_budget": 128,
+  "shots_consumed": 128,
+  "rounds": 2,
+  "noise_probability": 0.03,
+  "final_energy_ha": -108.38137100991247,
+  "best_energy_ha": -108.38137100991247,
+  "reference_energy_ha": -108.74939286757518,
+  "best_error_mha": 368.0218576627112,
+  "endpoint_energies_ha": [
+    -108.24993459859255,
+    -108.24766874581118,
+    -108.24759585132253,
+    -108.24585761636666,
+    -108.24266562639079
+  ],
+  "endpoint_signed_error_mha": [
+    499.4582689826359,
+    501.72412176399916,
+    501.7970162526524,
+    503.5352512085183,
+    506.72724118439305
+  ],
+  "endpoint_absolute_error_mha": [
+    499.4582689826359,
+    501.72412176399916,
+    501.7970162526524,
+    503.5352512085183,
+    506.72724118439305
+  ],
+  "endpoint_variational_violation_mha": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "endpoint_median_absolute_error_mha": 501.7970162526524,
+  "global_valid_support": 11,
+  "candidate_statistics": [
+    {
+      "candidate_id": "D1",
+      "pulls": 1,
+      "shots": 64,
+      "available_shots": 128,
+      "exhausted": false,
+      "mean_novelty": 0.24324324324324326,
+      "mean_valid_fraction": 0.578125,
+      "energy_gain_mha_per_1000_shots": 0.0,
+      "two_qubit_gates": 592
+    },
+    {
+      "candidate_id": "S",
+      "pulls": 1,
+      "shots": 64,
+      "available_shots": 128,
+      "exhausted": false,
+      "mean_novelty": 0.05128205128205128,
+      "mean_valid_fraction": 0.609375,
+      "energy_gain_mha_per_1000_shots": 10802.629180242995,
+      "two_qubit_gates": 528
+    }
+  ],
+  "events_path": "/mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/results/autosqd_smoke/runs/16q/seed_11/noise_0.0300/budget_128/equal/events.jsonl",
+  "events_sha256": "18c4768dd30bc7dde17da88fa9ef5c406a37f65d70acdbe74e6df28a0a335810"
+}

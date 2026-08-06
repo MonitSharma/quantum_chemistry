@@ -1,0 +1,668 @@
+{
+  "runs": [
+    {
+      "size": "16q",
+      "seed": 11,
+      "completed": true,
+      "config_hash": "f12b7da9d1d114a334247233b90611e0876bd2275b3dc1d065c97713e444b6a3",
+      "policy_kind": "equal",
+      "policy_name": "novelty_ucb_v0",
+      "shot_budget": 512,
+      "shots_consumed": 512,
+      "rounds": 8,
+      "noise_probability": 0.03,
+      "final_energy_ha": -108.25211540654402,
+      "best_energy_ha": -108.61269606416566,
+      "reference_energy_ha": -108.74939286757518,
+      "best_error_mha": 136.69680340952084,
+      "endpoint_energies_ha": [
+        -108.48384090704525,
+        -108.25813401234053,
+        -108.48467196659507,
+        -108.48282168484295,
+        -108.48447741302282
+      ],
+      "endpoint_signed_error_mha": [
+        265.55196052993324,
+        491.25885523464774,
+        264.7209009801088,
+        266.57118273223546,
+        264.91545455236576
+      ],
+      "endpoint_absolute_error_mha": [
+        265.55196052993324,
+        491.25885523464774,
+        264.7209009801088,
+        266.57118273223546,
+        264.91545455236576
+      ],
+      "endpoint_variational_violation_mha": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "endpoint_median_absolute_error_mha": 265.55196052993324,
+      "global_valid_support": 53,
+      "candidate_statistics": [
+        {
+          "candidate_id": "D1",
+          "pulls": 3,
+          "shots": 192,
+          "available_shots": 2048,
+          "exhausted": false,
+          "mean_novelty": 0.15633153396311292,
+          "mean_valid_fraction": 0.609375,
+          "energy_gain_mha_per_1000_shots": 556.96211467815,
+          "two_qubit_gates": 592
+        },
+        {
+          "candidate_id": "S",
+          "pulls": 3,
+          "shots": 192,
+          "available_shots": 2048,
+          "exhausted": false,
+          "mean_novelty": 0.025480367585630742,
+          "mean_valid_fraction": 0.59375,
+          "energy_gain_mha_per_1000_shots": 1406.2272748702753,
+          "two_qubit_gates": 528
+        },
+        {
+          "candidate_id": "Spanning-Ansatz",
+          "pulls": 2,
+          "shots": 128,
+          "available_shots": 2048,
+          "exhausted": false,
+          "mean_novelty": 0.4409888357256778,
+          "mean_valid_fraction": 0.5546875,
+          "energy_gain_mha_per_1000_shots": 19.90443867572189,
+          "two_qubit_gates": 672
+        }
+      ],
+      "events_path": "/mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/results/autosqd_pilot_v1/runs/16q/seed_11/noise_0.0300/budget_512/equal/events.jsonl",
+      "events_sha256": "429b837ddf2bfa5a151669acfa98d01c6bcab09b181c95884fba33d5dc073723"
+    },
+    {
+      "size": "16q",
+      "seed": 11,
+      "completed": true,
+      "config_hash": "7d7f55ea57128c79c6e936f8d4e5728f60c2040031d9a651c65df46dd20afb26",
+      "policy_kind": "experiment",
+      "policy_name": "novelty_ucb_v0",
+      "shot_budget": 512,
+      "shots_consumed": 512,
+      "rounds": 8,
+      "noise_probability": 0.03,
+      "final_energy_ha": -108.25109030919316,
+      "best_energy_ha": -108.48102974382556,
+      "reference_energy_ha": -108.74939286757518,
+      "best_error_mha": 268.3631237496229,
+      "endpoint_energies_ha": [
+        -108.56678518707707,
+        -108.48072776134478,
+        -108.48847140735043,
+        -108.49041239847345,
+        -108.48493046208809
+      ],
+      "endpoint_signed_error_mha": [
+        182.6076804981085,
+        268.66510623040085,
+        260.9214602247505,
+        258.9804691017292,
+        264.46240548709454
+      ],
+      "endpoint_absolute_error_mha": [
+        182.6076804981085,
+        268.66510623040085,
+        260.9214602247505,
+        258.9804691017292,
+        264.46240548709454
+      ],
+      "endpoint_variational_violation_mha": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "endpoint_median_absolute_error_mha": 260.9214602247505,
+      "global_valid_support": 62,
+      "candidate_statistics": [
+        {
+          "candidate_id": "D1",
+          "pulls": 2,
+          "shots": 128,
+          "available_shots": 2048,
+          "exhausted": false,
+          "mean_novelty": 0.09144736842105262,
+          "mean_valid_fraction": 0.609375,
+          "energy_gain_mha_per_1000_shots": 5550.790258795568,
+          "two_qubit_gates": 592
+        },
+        {
+          "candidate_id": "S",
+          "pulls": 1,
+          "shots": 64,
+          "available_shots": 2048,
+          "exhausted": false,
+          "mean_novelty": 0.21052631578947367,
+          "mean_valid_fraction": 0.59375,
+          "energy_gain_mha_per_1000_shots": 0.0,
+          "two_qubit_gates": 528
+        },
+        {
+          "candidate_id": "Spanning-Ansatz",
+          "pulls": 5,
+          "shots": 320,
+          "available_shots": 2048,
+          "exhausted": false,
+          "mean_novelty": 0.25821944246496314,
+          "mean_valid_fraction": 0.5875,
+          "energy_gain_mha_per_1000_shots": 347.70852895054105,
+          "two_qubit_gates": 672
+        }
+      ],
+      "events_path": "/mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/results/autosqd_pilot_v1/runs/16q/seed_11/noise_0.0300/budget_512/experiment/events.jsonl",
+      "events_sha256": "626e6abdd6e4da60d7c1462fed84f640cda723c0b3ee26b29e3c94e9a18f4d6d"
+    },
+    {
+      "size": "16q",
+      "seed": 11,
+      "completed": true,
+      "config_hash": "3f619f92170d497d7f43b8c95fe6b4985d68b9faf6c6d317d7bf1e9b5eb57c1b",
+      "policy_kind": "equal",
+      "policy_name": "novelty_ucb_v0",
+      "shot_budget": 1024,
+      "shots_consumed": 1024,
+      "rounds": 16,
+      "noise_probability": 0.03,
+      "final_energy_ha": -108.26928471729791,
+      "best_energy_ha": -108.48602638574948,
+      "reference_energy_ha": -108.74939286757518,
+      "best_error_mha": 263.3664818256989,
+      "endpoint_energies_ha": [
+        -108.48834865380009,
+        -108.50398489331671,
+        -108.48929907812845,
+        -108.48853350720293,
+        -108.49614773119816
+      ],
+      "endpoint_signed_error_mha": [
+        261.0442137750937,
+        245.4079742584696,
+        260.0937894467279,
+        260.8593603722511,
+        253.24513637701784
+      ],
+      "endpoint_absolute_error_mha": [
+        261.0442137750937,
+        245.4079742584696,
+        260.0937894467279,
+        260.8593603722511,
+        253.24513637701784
+      ],
+      "endpoint_variational_violation_mha": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "endpoint_median_absolute_error_mha": 260.0937894467279,
+      "global_valid_support": 70,
+      "candidate_statistics": [
+        {
+          "candidate_id": "D1",
+          "pulls": 6,
+          "shots": 384,
+          "available_shots": 2048,
+          "exhausted": false,
+          "mean_novelty": 0.0583992208992209,
+          "mean_valid_fraction": 0.6302083333333334,
+          "energy_gain_mha_per_1000_shots": 3.357019837187577,
+          "two_qubit_gates": 592
+        },
+        {
+          "candidate_id": "S",
+          "pulls": 5,
+          "shots": 320,
+          "available_shots": 2048,
+          "exhausted": false,
+          "mean_novelty": 0.025830066266523267,
+          "mean_valid_fraction": 0.628125,
+          "energy_gain_mha_per_1000_shots": 59.02093358187699,
+          "two_qubit_gates": 528
+        },
+        {
+          "candidate_id": "Spanning-Ansatz",
+          "pulls": 5,
+          "shots": 320,
+          "available_shots": 2048,
+          "exhausted": false,
+          "mean_novelty": 0.28897330510233743,
+          "mean_valid_fraction": 0.571875,
+          "energy_gain_mha_per_1000_shots": 2708.4886013942546,
+          "two_qubit_gates": 672
+        }
+      ],
+      "events_path": "/mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/results/autosqd_pilot_v1/runs/16q/seed_11/noise_0.0300/budget_1024/equal/events.jsonl",
+      "events_sha256": "694700c67a4f8dbf23da63d618fced76e62735c32d6716aa5499ff0ee28d3177"
+    },
+    {
+      "size": "16q",
+      "seed": 11,
+      "completed": true,
+      "config_hash": "037d988c60da89da4ccfde5718a2e1b4616b2852c92ccd58309fab4ade7b4e51",
+      "policy_kind": "experiment",
+      "policy_name": "novelty_ucb_v0",
+      "shot_budget": 1024,
+      "shots_consumed": 1024,
+      "rounds": 16,
+      "noise_probability": 0.03,
+      "final_energy_ha": -108.4850505049993,
+      "best_energy_ha": -108.48551376796743,
+      "reference_energy_ha": -108.74939286757518,
+      "best_error_mha": 263.8790996077489,
+      "endpoint_energies_ha": [
+        -108.49541819206283,
+        -108.48887671520399,
+        -108.49226844791423,
+        -108.51575501999534,
+        -108.48849505786387
+      ],
+      "endpoint_signed_error_mha": [
+        253.9746755123531,
+        260.51615237119563,
+        257.1244196609541,
+        233.63784757984263,
+        260.8978097113095
+      ],
+      "endpoint_absolute_error_mha": [
+        253.9746755123531,
+        260.51615237119563,
+        257.1244196609541,
+        233.63784757984263,
+        260.8978097113095
+      ],
+      "endpoint_variational_violation_mha": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "endpoint_median_absolute_error_mha": 257.1244196609541,
+      "global_valid_support": 82,
+      "candidate_statistics": [
+        {
+          "candidate_id": "D1",
+          "pulls": 4,
+          "shots": 256,
+          "available_shots": 2048,
+          "exhausted": false,
+          "mean_novelty": 0.030681818181818185,
+          "mean_valid_fraction": 0.62890625,
+          "energy_gain_mha_per_1000_shots": 3673.7071246293885,
+          "two_qubit_gates": 592
+        },
+        {
+          "candidate_id": "S",
+          "pulls": 1,
+          "shots": 64,
+          "available_shots": 2048,
+          "exhausted": false,
+          "mean_novelty": 0.18421052631578946,
+          "mean_valid_fraction": 0.59375,
+          "energy_gain_mha_per_1000_shots": 0.0,
+          "two_qubit_gates": 528
+        },
+        {
+          "candidate_id": "Spanning-Ansatz",
+          "pulls": 11,
+          "shots": 704,
+          "available_shots": 2048,
+          "exhausted": false,
+          "mean_novelty": 0.17459348644697936,
+          "mean_valid_fraction": 0.5994318181818182,
+          "energy_gain_mha_per_1000_shots": 1175.4306279547968,
+          "two_qubit_gates": 672
+        }
+      ],
+      "events_path": "/mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/results/autosqd_pilot_v1/runs/16q/seed_11/noise_0.0300/budget_1024/experiment/events.jsonl",
+      "events_sha256": "d6468f8322d3707c4d3c116b77ce777a191aff000ba858f2b68c5014d5a41487"
+    },
+    {
+      "size": "16q",
+      "seed": 17,
+      "completed": true,
+      "config_hash": "f4a5395fdcf0bd1382d3b95d4f8e3c678b8955472cb8d62440b440283285f1fe",
+      "policy_kind": "equal",
+      "policy_name": "novelty_ucb_v0",
+      "shot_budget": 512,
+      "shots_consumed": 512,
+      "rounds": 8,
+      "noise_probability": 0.03,
+      "final_energy_ha": -108.34555371955179,
+      "best_energy_ha": -108.38542414776109,
+      "reference_energy_ha": -108.74939286757518,
+      "best_error_mha": 363.9687198140962,
+      "endpoint_energies_ha": [
+        -108.48012053664243,
+        -108.32737546071662,
+        -108.37308380685357,
+        -108.48241285066246,
+        -108.47822293386446
+      ],
+      "endpoint_signed_error_mha": [
+        269.2723309327505,
+        422.0174068585578,
+        376.30906072160997,
+        266.98001691272566,
+        271.1699337107234
+      ],
+      "endpoint_absolute_error_mha": [
+        269.2723309327505,
+        422.0174068585578,
+        376.30906072160997,
+        266.98001691272566,
+        271.1699337107234
+      ],
+      "endpoint_variational_violation_mha": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "endpoint_median_absolute_error_mha": 271.1699337107234,
+      "global_valid_support": 50,
+      "candidate_statistics": [
+        {
+          "candidate_id": "D1",
+          "pulls": 3,
+          "shots": 192,
+          "available_shots": 2048,
+          "exhausted": false,
+          "mean_novelty": 0.12391117654275548,
+          "mean_valid_fraction": 0.5729166666666666,
+          "energy_gain_mha_per_1000_shots": 252.06412278159598,
+          "two_qubit_gates": 592
+        },
+        {
+          "candidate_id": "S",
+          "pulls": 3,
+          "shots": 192,
+          "available_shots": 2048,
+          "exhausted": false,
+          "mean_novelty": 0.019047619047619046,
+          "mean_valid_fraction": 0.6145833333333334,
+          "energy_gain_mha_per_1000_shots": 422.422936900165,
+          "two_qubit_gates": 528
+        },
+        {
+          "candidate_id": "Spanning-Ansatz",
+          "pulls": 2,
+          "shots": 128,
+          "available_shots": 2048,
+          "exhausted": false,
+          "mean_novelty": 0.40389016018306634,
+          "mean_valid_fraction": 0.65625,
+          "energy_gain_mha_per_1000_shots": 1104.5214078283516,
+          "two_qubit_gates": 672
+        }
+      ],
+      "events_path": "/mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/results/autosqd_pilot_v1/runs/16q/seed_17/noise_0.0300/budget_512/equal/events.jsonl",
+      "events_sha256": "97718e21c0ad46a4cfd08ecd7e04f54014143bfb01e566bc9e08b47a6ae0948b"
+    },
+    {
+      "size": "16q",
+      "seed": 17,
+      "completed": true,
+      "config_hash": "b4e11dfc96971e7112202357a4eef39693b9f8549b1aa98cd00472c91230d547",
+      "policy_kind": "experiment",
+      "policy_name": "novelty_ucb_v0",
+      "shot_budget": 512,
+      "shots_consumed": 512,
+      "rounds": 8,
+      "noise_probability": 0.03,
+      "final_energy_ha": -108.25164764090026,
+      "best_energy_ha": -108.48271703441777,
+      "reference_energy_ha": -108.74939286757518,
+      "best_error_mha": 266.6758331574073,
+      "endpoint_energies_ha": [
+        -108.37289737250207,
+        -108.3900354111893,
+        -108.54391229609833,
+        -108.49272490806707,
+        -108.54607832731148
+      ],
+      "endpoint_signed_error_mha": [
+        376.4954950731152,
+        359.35745638587946,
+        205.48057147685483,
+        256.66795950810695,
+        203.31454026370466
+      ],
+      "endpoint_absolute_error_mha": [
+        376.4954950731152,
+        359.35745638587946,
+        205.48057147685483,
+        256.66795950810695,
+        203.31454026370466
+      ],
+      "endpoint_variational_violation_mha": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "endpoint_median_absolute_error_mha": 256.66795950810695,
+      "global_valid_support": 66,
+      "candidate_statistics": [
+        {
+          "candidate_id": "D1",
+          "pulls": 2,
+          "shots": 128,
+          "available_shots": 2048,
+          "exhausted": false,
+          "mean_novelty": 0.10725677830940988,
+          "mean_valid_fraction": 0.5546875,
+          "energy_gain_mha_per_1000_shots": 2273.308490735704,
+          "two_qubit_gates": 592
+        },
+        {
+          "candidate_id": "S",
+          "pulls": 1,
+          "shots": 64,
+          "available_shots": 2048,
+          "exhausted": false,
+          "mean_novelty": 0.125,
+          "mean_valid_fraction": 0.625,
+          "energy_gain_mha_per_1000_shots": 0.0,
+          "two_qubit_gates": 528
+        },
+        {
+          "candidate_id": "Spanning-Ansatz",
+          "pulls": 5,
+          "shots": 320,
+          "available_shots": 2048,
+          "exhausted": false,
+          "mean_novelty": 0.2507795732967358,
+          "mean_valid_fraction": 0.65,
+          "energy_gain_mha_per_1000_shots": 692.0938668677489,
+          "two_qubit_gates": 672
+        }
+      ],
+      "events_path": "/mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/results/autosqd_pilot_v1/runs/16q/seed_17/noise_0.0300/budget_512/experiment/events.jsonl",
+      "events_sha256": "a4704eaeb598822a4db3726c2e233fed669bcef00e0424402957acf6d14823f7"
+    },
+    {
+      "size": "16q",
+      "seed": 17,
+      "completed": true,
+      "config_hash": "bf1f94cba1b9dbdf584edf6048fb0196f734c6652614c2977071c00a55b24855",
+      "policy_kind": "equal",
+      "policy_name": "novelty_ucb_v0",
+      "shot_budget": 1024,
+      "shots_consumed": 1024,
+      "rounds": 16,
+      "noise_probability": 0.03,
+      "final_energy_ha": -108.48270699493625,
+      "best_energy_ha": -108.60365022139436,
+      "reference_energy_ha": -108.74939286757518,
+      "best_error_mha": 145.7426461808211,
+      "endpoint_energies_ha": [
+        -108.49527187576041,
+        -108.54379083372436,
+        -108.4898276975134,
+        -108.54874878930248,
+        -108.4998147220141
+      ],
+      "endpoint_signed_error_mha": [
+        254.12099181477288,
+        205.60203385082332,
+        259.5651700617765,
+        200.6440782727026,
+        249.57814556108815
+      ],
+      "endpoint_absolute_error_mha": [
+        254.12099181477288,
+        205.60203385082332,
+        259.5651700617765,
+        200.6440782727026,
+        249.57814556108815
+      ],
+      "endpoint_variational_violation_mha": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "endpoint_median_absolute_error_mha": 249.57814556108815,
+      "global_valid_support": 74,
+      "candidate_statistics": [
+        {
+          "candidate_id": "D1",
+          "pulls": 6,
+          "shots": 384,
+          "available_shots": 2048,
+          "exhausted": false,
+          "mean_novelty": 0.0845876701139859,
+          "mean_valid_fraction": 0.6328125,
+          "energy_gain_mha_per_1000_shots": 290.46674154376007,
+          "two_qubit_gates": 592
+        },
+        {
+          "candidate_id": "S",
+          "pulls": 5,
+          "shots": 320,
+          "available_shots": 2048,
+          "exhausted": false,
+          "mean_novelty": 0.014109730848861284,
+          "mean_valid_fraction": 0.646875,
+          "energy_gain_mha_per_1000_shots": 2435.6376807196157,
+          "two_qubit_gates": 528
+        },
+        {
+          "candidate_id": "Spanning-Ansatz",
+          "pulls": 5,
+          "shots": 320,
+          "available_shots": 2048,
+          "exhausted": false,
+          "mean_novelty": 0.24577446523284951,
+          "mean_valid_fraction": 0.659375,
+          "energy_gain_mha_per_1000_shots": 1260.878602155202,
+          "two_qubit_gates": 672
+        }
+      ],
+      "events_path": "/mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/results/autosqd_pilot_v1/runs/16q/seed_17/noise_0.0300/budget_1024/equal/events.jsonl",
+      "events_sha256": "7387c86e74f2e4ba54f018259cda58914c8c38e542f408b35e6e97c5708fdc98"
+    },
+    {
+      "size": "16q",
+      "seed": 17,
+      "completed": true,
+      "config_hash": "d2382db16ac4e611f9447cec4689ce663ff55fcd2367e0e55305fa1e01391284",
+      "policy_kind": "experiment",
+      "policy_name": "novelty_ucb_v0",
+      "shot_budget": 1024,
+      "shots_consumed": 1024,
+      "rounds": 16,
+      "noise_probability": 0.03,
+      "final_energy_ha": -108.54398460764077,
+      "best_energy_ha": -108.54853592159321,
+      "reference_energy_ha": -108.74939286757518,
+      "best_error_mha": 200.85694598196824,
+      "endpoint_energies_ha": [
+        -108.51011506309267,
+        -108.54359771615805,
+        -108.57616321466631,
+        -108.54995401954565,
+        -108.61942713417926
+      ],
+      "endpoint_signed_error_mha": [
+        239.27780448251212,
+        205.795151417135,
+        173.22965290887282,
+        199.43884802952994,
+        129.96573339592032
+      ],
+      "endpoint_absolute_error_mha": [
+        239.27780448251212,
+        205.795151417135,
+        173.22965290887282,
+        199.43884802952994,
+        129.96573339592032
+      ],
+      "endpoint_variational_violation_mha": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "endpoint_median_absolute_error_mha": 199.43884802952994,
+      "global_valid_support": 86,
+      "candidate_statistics": [
+        {
+          "candidate_id": "D1",
+          "pulls": 4,
+          "shots": 256,
+          "available_shots": 2048,
+          "exhausted": false,
+          "mean_novelty": 0.06593406593406594,
+          "mean_valid_fraction": 0.6328125,
+          "energy_gain_mha_per_1000_shots": 1780.5175240420135,
+          "two_qubit_gates": 592
+        },
+        {
+          "candidate_id": "S",
+          "pulls": 1,
+          "shots": 64,
+          "available_shots": 2048,
+          "exhausted": false,
+          "mean_novelty": 0.1,
+          "mean_valid_fraction": 0.625,
+          "energy_gain_mha_per_1000_shots": 0.0,
+          "two_qubit_gates": 528
+        },
+        {
+          "candidate_id": "Spanning-Ansatz",
+          "pulls": 11,
+          "shots": 704,
+          "available_shots": 2048,
+          "exhausted": false,
+          "mean_novelty": 0.1585401808985028,
+          "mean_valid_fraction": 0.6434659090909091,
+          "energy_gain_mha_per_1000_shots": 1447.304940745661,
+          "two_qubit_gates": 672
+        }
+      ],
+      "events_path": "/mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/results/autosqd_pilot_v1/runs/16q/seed_17/noise_0.0300/budget_1024/experiment/events.jsonl",
+      "events_sha256": "44af4dad03a64995fc4a96adb0119e0832012702366b0d61e8540e1878c339d1"
+    }
+  ]
+}

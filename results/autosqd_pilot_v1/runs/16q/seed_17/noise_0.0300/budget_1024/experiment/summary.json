@@ -1,0 +1,81 @@
+{
+  "completed": true,
+  "config_hash": "d2382db16ac4e611f9447cec4689ce663ff55fcd2367e0e55305fa1e01391284",
+  "policy_kind": "experiment",
+  "policy_name": "novelty_ucb_v0",
+  "shot_budget": 1024,
+  "shots_consumed": 1024,
+  "rounds": 16,
+  "noise_probability": 0.03,
+  "final_energy_ha": -108.54398460764077,
+  "best_energy_ha": -108.54853592159321,
+  "reference_energy_ha": -108.74939286757518,
+  "best_error_mha": 200.85694598196824,
+  "endpoint_energies_ha": [
+    -108.51011506309267,
+    -108.54359771615805,
+    -108.57616321466631,
+    -108.54995401954565,
+    -108.61942713417926
+  ],
+  "endpoint_signed_error_mha": [
+    239.27780448251212,
+    205.795151417135,
+    173.22965290887282,
+    199.43884802952994,
+    129.96573339592032
+  ],
+  "endpoint_absolute_error_mha": [
+    239.27780448251212,
+    205.795151417135,
+    173.22965290887282,
+    199.43884802952994,
+    129.96573339592032
+  ],
+  "endpoint_variational_violation_mha": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "endpoint_median_absolute_error_mha": 199.43884802952994,
+  "global_valid_support": 86,
+  "candidate_statistics": [
+    {
+      "candidate_id": "D1",
+      "pulls": 4,
+      "shots": 256,
+      "available_shots": 2048,
+      "exhausted": false,
+      "mean_novelty": 0.06593406593406594,
+      "mean_valid_fraction": 0.6328125,
+      "energy_gain_mha_per_1000_shots": 1780.5175240420135,
+      "two_qubit_gates": 592
+    },
+    {
+      "candidate_id": "S",
+      "pulls": 1,
+      "shots": 64,
+      "available_shots": 2048,
+      "exhausted": false,
+      "mean_novelty": 0.1,
+      "mean_valid_fraction": 0.625,
+      "energy_gain_mha_per_1000_shots": 0.0,
+      "two_qubit_gates": 528
+    },
+    {
+      "candidate_id": "Spanning-Ansatz",
+      "pulls": 11,
+      "shots": 704,
+      "available_shots": 2048,
+      "exhausted": false,
+      "mean_novelty": 0.1585401808985028,
+      "mean_valid_fraction": 0.6434659090909091,
+      "energy_gain_mha_per_1000_shots": 1447.304940745661,
+      "two_qubit_gates": 672
+    }
+  ],
+  "events_path": "/mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/results/autosqd_pilot_v1/runs/16q/seed_17/noise_0.0300/budget_1024/experiment/events.jsonl",
+  "events_sha256": "44af4dad03a64995fc4a96adb0119e0832012702366b0d61e8540e1878c339d1"
+}
