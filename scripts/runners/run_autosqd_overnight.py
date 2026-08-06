@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import json
 import os
 import sys
 from pathlib import Path
@@ -100,19 +101,29 @@ def main() -> None:
     args.analysis_dir = args.analysis_dir.expanduser().resolve()
     args.out_dir = args.out_dir.expanduser().resolve()
     args.policy_file = args.policy_file.expanduser().resolve()
+    if args.max_shots_per_candidate < max(args.shot_budgets):
+        raise ValueError("--max-shots-per-candidate must be at least the largest --shot-budgets value")
     args.out_dir.mkdir(parents=True, exist_ok=True)
     cudaq = configure_cudaq(args)
+    import qiskit
+
     policy_module = load_policy(args.policy_file)
     build_args = SimpleNamespace(
         n_reps=args.n_reps, truncated_reps=args.truncated_reps,
         spanning_reps=args.spanning_reps, spanning_maxiter=args.spanning_maxiter,
     )
-    campaign_summaries = []
+    campaign_path = args.out_dir / "campaign_summary.json"
+    if campaign_path.is_file():
+        campaign_summaries = json.loads(campaign_path.read_text(encoding="utf-8")).get("runs", [])
+    else:
+        campaign_summaries = []
     for size in args.sizes:
         system_path = args.analysis_dir / f"n2_{size}.npz"
         if not system_path.is_file():
             raise FileNotFoundError(system_path)
         system = load_system(system_path)
+        system_sha256 = sha256_file(system_path)
+        system["_system_sha256"] = system_sha256
         prepared = {variant: prepare_candidate(system, size, variant, build_args) for variant in args.variants}
         candidate_metadata = {
             variant: {"candidate_id": variant, "two_qubit_gates": int(row["two_qubit_gates"]), "circuit_sha256": row["circuit_sha256"], "n_reps": int(row["n_reps"])}
@@ -127,17 +138,42 @@ def main() -> None:
                 metadata_path = cache_dir / f"{variant}.json"
                 if args.replay_only and not cache_path.is_file():
                     raise FileNotFoundError(cache_path)
+                expected_metadata = {
+                    **candidate_metadata[variant],
+                    "system_sha256": system_sha256,
+                    "sampling_seed": seed,
+                    "target": args.target,
+                    "shots": args.max_shots_per_candidate,
+                    "n_qubits": int(row["circuit"].num_qubits),
+                    "cudaq_version": getattr(cudaq, "__version__", "unknown"),
+                    "qiskit_version": getattr(qiskit, "__version__", "unknown"),
+                    "transpilation_basis": ["rx", "ry", "rz", "cx", "h", "x", "y", "z", "s", "sdg", "t", "tdg"],
+                    "mps_bond": args.mps_bond if args.target == "tensornet-mps" else None,
+                    "mps_abs_cutoff": str(args.mps_abs_cutoff) if args.target == "tensornet-mps" else None,
+                    "mps_relative_cutoff": str(args.mps_relative_cutoff) if args.target == "tensornet-mps" else None,
+                    "bit_order": "q0_to_qn_minus_1",
+                }
                 if cache_path.is_file():
+                    if not metadata_path.is_file():
+                        raise RuntimeError(f"Cache metadata missing; refusing stale cache: {metadata_path}")
+                    metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+                    for key, expected in expected_metadata.items():
+                        if metadata.get(key) != expected:
+                            raise RuntimeError(f"Cache metadata mismatch for {cache_path}: {key} expected {expected!r}, got {metadata.get(key)!r}")
+                    if metadata.get("array_sha256") != sha256_file(cache_path):
+                        raise RuntimeError(f"Cached array hash mismatch: {cache_path}")
                     pool = np.load(cache_path, allow_pickle=False)
+                    if len(pool) != args.max_shots_per_candidate:
+                        raise RuntimeError(f"Cached shot count mismatch: {cache_path}")
                 else:
                     print(f"[sample] size={size} seed={seed} variant={variant} target={args.target} shots={args.max_shots_per_candidate}", flush=True)
                     pool = sample_candidate(circuit=row["circuit"], shots=args.max_shots_per_candidate, target=args.target, seed=seed, cudaq=cudaq)
                     np.save(cache_path, pool)
                     atomic_json(metadata_path, {
-                        **candidate_metadata[variant], "size": size, "seed": seed,
-                        "target": args.target, "shots": len(pool), "n_qubits": int(row["circuit"].num_qubits),
-                        "mps_bond": args.mps_bond if args.target == "tensornet-mps" else None,
-                        "posthoc_permutation_seed": seed, "cache_sha256": sha256_file(cache_path),
+                        **expected_metadata,
+                        "size": size,
+                        "posthoc_permutation_seed": seed,
+                        "array_sha256": sha256_file(cache_path),
                     })
                 pools[variant] = pool
             if args.cache_only:
@@ -155,8 +191,13 @@ def main() -> None:
                             recovery_seed=stable_seed(size, seed, noise_probability, shot_budget),
                             output_dir=run_dir,
                         )
-                        campaign_summaries.append({"size": size, "seed": seed, **summary})
-                        atomic_json(args.out_dir / "campaign_summary.json", {"runs": campaign_summaries})
+                        campaign_entry = {"size": size, "seed": seed, **summary}
+                        campaign_summaries = [
+                            row for row in campaign_summaries
+                            if row.get("config_hash") != summary.get("config_hash")
+                        ]
+                        campaign_summaries.append(campaign_entry)
+                        atomic_json(campaign_path, {"runs": campaign_summaries})
     print(f"Wrote results to {args.out_dir}", flush=True)
 
 
