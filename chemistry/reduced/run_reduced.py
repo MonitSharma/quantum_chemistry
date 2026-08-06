@@ -45,7 +45,7 @@ def build_reduced_system(atom, basis, ncas, nelecas):
                 e_hf=float(mf.e_tot), t1=md.ccsd_t1, t2=md.ccsd_t2)
 
 
-def sample(tqc, n_shots, seed=1):
+def sample(tqc, n_shots, seed=1, target="nvidia"):
     import qiskit
     import cudaq
     import numpy as np
@@ -59,7 +59,12 @@ def sample(tqc, n_shots, seed=1):
     
     # Build kernel
     kernel = qiskit_to_cudaq(tqc_transpiled)
-    cudaq.set_target("nvidia")
+    cudaq.set_target(target)
+    # CUDA-Q controls the quantum sampling stream on exact statevector
+    # targets. cuTensorNet-MPS does not currently guarantee seed control, so
+    # its seed is recorded only through the deterministic post-hoc shuffle.
+    if target != "tensornet-mps":
+        cudaq.set_random_seed(seed)
     
     # Execute sample
     result = cudaq.sample(kernel, shots_count=n_shots)
@@ -72,8 +77,7 @@ def sample(tqc, n_shots, seed=1):
             arr.append(bits)
             
     # Shuffle the array to simulate chronological measurement
-    np.random.seed(seed)
-    np.random.shuffle(arr)
+    np.random.default_rng(seed).shuffle(arr)
     
     return np.asarray(arr, dtype=np.int8)
 
