@@ -41,6 +41,7 @@ def main() -> int:
     v2_50_authorization = load(CAMPAIGN / "v2" / "authorization" / "discovery_50_authorization.json")
     v2_50_submission = load(CAMPAIGN / "v2" / "discovery" / "primary_50" / "submission.json")
     v2_50_analysis = load(CAMPAIGN / "v2" / "discovery" / "primary_50" / "analysis.json")
+    v2_50_duplicate_audit = load(CAMPAIGN / "v2" / "discovery" / "primary_50" / "duplicate_submission_audit.json")
     support_manifest = load(CAMPAIGN / "provider_support_package" / "support_manifest.json")
     if not protocol:
         errors.append("missing protocol")
@@ -231,6 +232,11 @@ def main() -> int:
             errors.append("v2 50-shot authorization says submitted but no 50-shot ledger/submission exists")
         if auth50_status == "AUTHORIZED_NOT_SUBMITTED" and (v2_protocol.get("submission_permitted") is not True or v2_readiness.get("submission_permitted") is not True):
             errors.append("v2 protocol/readiness did not open for the authorized 50-shot job")
+    if v2_50_duplicate_audit:
+        if v2_50_duplicate_audit.get("duplicate_provider_status") != "CANCELLED" or float(v2_50_duplicate_audit.get("duplicate_actual_hqc", -1)) != 0.0 or v2_50_duplicate_audit.get("effective_physical_jobs") != 1:
+            errors.append("50-shot duplicate submission was not cancelled at zero HQC")
+        if v2_50_submission and v2_50_submission.get("job_reference") != v2_50_duplicate_audit.get("canonical_job_reference"):
+            errors.append("50-shot submission artifact does not identify the canonical job")
     if not v2_cost_summary or v2_cost_summary.get("costing_status") != "FRESH_H2_1SC_COSTS_CAPTURED":
         errors.append("fresh v2 H2-1SC cost summary is missing")
     else:
@@ -279,6 +285,22 @@ def main() -> int:
             "actual_hqc": discovery.get("actual_hqc"),
             "status": "discovery_25_completed" if v2_analysis else "discovery_25_submitted_pending_analysis",
         })
+    if v2_50_analysis or v2_50_submission:
+        discovery = v2_50_analysis or v2_50_submission
+        table_rows.append({
+            "job": "h2_v2_discovery_50", "device": "H2-1", "shots": discovery.get("returned_shots", discovery.get("requested_shots", 50)),
+            "valid_fraction": discovery.get("particle_validity"), "hf_fraction": discovery.get("hf_exact_recovery_rate"),
+            "unique_valid": discovery.get("unique_valid_determinants"), "anchor_novel": discovery.get("unique_anchor_novel_r10"),
+            "supports_r5": (discovery.get("unique_anchor_novel_r5") >= 5) if discovery.get("unique_anchor_novel_r5") is not None else None,
+            "supports_r10": (discovery.get("unique_anchor_novel_r10") >= 10) if discovery.get("unique_anchor_novel_r10") is not None else None,
+            "GQ_K100_r5": ((discovery.get("fixed_budget_metrics") or {}).get("r5", {}).get("GQ_K100_r5")),
+            "deltaGbest_K100_r5": ((discovery.get("fixed_budget_metrics") or {}).get("r5", {}).get("deltaGbest_Eh")),
+            "GQ_K100_r10": ((discovery.get("fixed_budget_metrics") or {}).get("r10", {}).get("GQ_K100_r10")),
+            "deltaGbest_K100_r10": ((discovery.get("fixed_budget_metrics") or {}).get("r10", {}).get("deltaGbest_Eh")),
+            "predicted_hqc": v2_50_authorization.get("predicted_hqc") if v2_50_authorization else None,
+            "actual_hqc": discovery.get("actual_hqc"),
+            "status": "discovery_50_completed" if v2_50_analysis else "discovery_50_submitted_pending_analysis",
+        })
     table_path = CAMPAIGN / "physical_experiment_table.csv"
     fields = ["job", "device", "shots", "valid_fraction", "hf_fraction", "unique_valid", "anchor_novel", "supports_r5", "supports_r10", "GQ_K100_r5", "deltaGbest_K100_r5", "GQ_K100_r10", "deltaGbest_K100_r10", "predicted_hqc", "actual_hqc", "status"]
     with table_path.open("w", newline="", encoding="utf-8") as handle:
@@ -302,6 +324,8 @@ def main() -> int:
         fixed_status = "UNSUPPORTED"
         classical_status = "UNSUPPORTED"
         v2_decision = "V2_READY_FOR_FRESH_COSTING"
+    if v2_50_submission and not v2_50_analysis:
+        v2_decision = "DISCOVERY_50_SUBMITTED_PENDING_ANALYSIS"
     claims = {
         "physical_hardware_execution": {"status": "SUPPORTED", "basis": "completed H2-1 smoke and provider metadata"},
         "reproducible_physical_determinant_discovery": {"status": discovery_status, "basis": "v2 DISCOVERY_25 support gate and immutable decoded result" if v2_analysis else ("one authorized 25-shot H2-1 job is submitted; analysis pending" if v2_submission else "one non-HF anchor-novel determinant in a 10-shot smoke; no replication")},

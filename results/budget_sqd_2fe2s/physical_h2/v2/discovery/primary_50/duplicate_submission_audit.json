@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "event": "DUPLICATE_SUBMISSION_CANCELLED",
+  "canonical_job_reference": "46df418b-1b3a-44af-9c82-3a00c32f63af",
+  "canonical_job_created_utc": "2026-08-11T11:20:03.366089+00:00",
+  "duplicate_job_reference": "ff52a13e-4294-4cf8-97ad-f7995d4ccee9",
+  "duplicate_job_created_utc": "2026-08-11T11:20:20.229581+00:00",
+  "duplicate_provider_status": "CANCELLED",
+  "duplicate_actual_hqc": 0.0,
+  "effective_physical_jobs": 1,
+  "physical_job_creation_attempts": 2,
+  "cause": "first submission returned a provider job before the local submission record write completed; a retry was then stopped and cancelled",
+  "captured_utc": "2026-08-11T11:24:10.016284+00:00"
+}

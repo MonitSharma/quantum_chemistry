@@ -148,6 +148,21 @@ def main(job_id: str) -> None:
     hf = get_hf_determinant(15, 15)
     dets = [Determinant.from_bool_array(np.asarray(row, dtype=bool)) for row in samples]
     valid = [det for det in dets if det.is_valid(15, 15)]
+    hf_bits = hf.to_bool_array(20)
+    hamming_histogram = Counter(int(np.count_nonzero(np.asarray(row, dtype=bool) != hf_bits)) for row in samples)
+    invalid_sector_rows = []
+    for index, (row, det) in enumerate(zip(samples, dets)):
+        if det.is_valid(15, 15):
+            continue
+        bits = np.asarray(row, dtype=bool)
+        invalid_sector_rows.append({
+            "shot_index": index,
+            "alpha_count": int(bits[:20].sum()),
+            "beta_count": int(bits[20:].sum()),
+            "delta_n_alpha": int(bits[:20].sum()) - 15,
+            "delta_n_beta": int(bits[20:].sum()) - 15,
+            "hamming_distance_from_hf": int(np.count_nonzero(bits != hf_bits)),
+        })
     ordering, rank_meta = rank_quantum_samples(samples)
     proposal = load(ROOT / "results" / "budget_sqd_2fe2s" / "proposal_supports.json")
     asci = [Determinant(int(item["alpha"]), int(item["beta"])) for item in next(row for row in proposal["records"] if row["method"] == "asci")["determinants"]]
@@ -190,6 +205,8 @@ def main(job_id: str) -> None:
         "unique_anchor_novel_r10": len(novel_r10), "unique_anchor_novel_r5": len(novel_r5),
         "anchor_sizes": {"r10": 90, "r5": 95}, "hf_exact_recovery_count": sum(det == hf for det in dets),
         "hf_exact_recovery_rate": sum(det == hf for det in dets) / len(dets) if dets else 0.0,
+        "hamming_distance_from_hf_histogram": {str(distance): count for distance, count in sorted(hamming_histogram.items())},
+        "invalid_sector_rows": invalid_sector_rows,
         "valid_determinant_frequencies": {f"{det.alpha}:{det.beta}": int(frequencies[det]) for det in ordering},
         "support_rows": support_rows, "rank_metadata": rank_meta, "fixed_budget_metrics": metrics,
         "gate": gate, "gate_result": gate_result, "actual_hqc": actual, "provider_status": status_name,
