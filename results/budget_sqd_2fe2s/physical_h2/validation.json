@@ -4,7 +4,7 @@
   "errors": [],
   "warnings": [],
   "controller_state": "HF_CONTROL_INVESTIGATE",
-  "cumulative_actual_hqc": 21.58,
+  "cumulative_actual_hqc": 34.05,
   "rows": 3,
   "claims": {
     "physical_hardware_execution": {
@@ -12,16 +12,16 @@
       "basis": "completed H2-1 smoke and provider metadata"
     },
     "reproducible_physical_determinant_discovery": {
-      "status": "PENDING_ANALYSIS",
-      "basis": "one authorized 25-shot H2-1 job is submitted; analysis pending"
+      "status": "PARTIALLY_SUPPORTED",
+      "basis": "v2 DISCOVERY_25 support gate and immutable decoded result"
     },
     "physical_fixed_budget_improvement": {
-      "status": "PENDING_ANALYSIS",
-      "basis": "v2 DISCOVERY_25 result is pending"
+      "status": "PARTIALLY_SUPPORTED",
+      "basis": "v2 fixed-budget utility metrics"
     },
     "beats_strongest_matched_classical_continuation": {
-      "status": "PENDING_ANALYSIS",
-      "basis": "v2 DISCOVERY_25 result is pending"
+      "status": "UNSUPPORTED",
+      "basis": "v2 deltaGbest metric"
     },
     "chemistry_informed_design_causes_improvement": {
       "status": "FUTURE_WORK",
