@@ -189,7 +189,7 @@ def main() -> int:
         for key, value in protocol.get("hf_gate", {}).items():
             if closeout_gate.get(key) != value:
                 errors.append(f"protocol v1 HF threshold changed after closeout: {key}")
-    if not v2_protocol or v2_protocol.get("status") not in {"READY_FOR_FRESH_COSTING_ONLY", "READY_FOR_FRESH_COSTING", "AUTHORIZED_DISCOVERY_25"}:
+    if not v2_protocol or v2_protocol.get("status") not in {"READY_FOR_FRESH_COSTING_ONLY", "READY_FOR_FRESH_COSTING", "AUTHORIZED_DISCOVERY_25", "DISCOVERY_25_SUBMITTED", "DISCOVERY_25_COMPLETED", "DISCOVERY_50_COMPLETED"}:
         errors.append("protocol v2 must have an explicit costing or DISCOVERY_25 authorization state")
     if v2_protocol and (v2_protocol.get("fresh_cost_required") is not True or v2_protocol.get("discovery_stage_budget_hqc", {}).get("maximum_incremental_physical_spend_before_replication_review") != 50):
         errors.append("protocol v2 cost gate is invalid")
@@ -207,6 +207,8 @@ def main() -> int:
             errors.append("v2 execution gate was not closed after discovery submission")
         if auth_status != "AUTHORIZED_NOT_SUBMITTED" and not new_rows:
             errors.append("v2 authorization says submitted but the ledger has no discovery row")
+        if auth_status != "AUTHORIZED_NOT_SUBMITTED" and (v2_protocol.get("submission_permitted") is not False or v2_readiness.get("submission_permitted") is not False):
+            errors.append("v2 protocol/readiness remained open after discovery submission")
     elif v2_protocol.get("submission_permitted") is not False or v2_readiness.get("submission_permitted") is not False:
         errors.append("v2 must remain non-authorizing before the discovery authorization exists")
     if not v2_cost_summary or v2_cost_summary.get("costing_status") != "FRESH_H2_1SC_COSTS_CAPTURED":
@@ -237,15 +239,50 @@ def main() -> int:
         table_rows.append({"job": "h2_hf_control_100", "device": "H2-1", "shots": hf_analysis.get("returned_shots"), "valid_fraction": hf_analysis.get("particle_validity"), "hf_fraction": hf_analysis.get("hf_exact_recovery_rate"), "unique_valid": None, "anchor_novel": None, "supports_r5": None, "supports_r10": None, "GQ_K100_r5": None, "deltaGbest_K100_r5": None, "GQ_K100_r10": None, "deltaGbest_K100_r10": None, "predicted_hqc": hf_analysis.get("predicted_hqc"), "actual_hqc": hf_analysis.get("actual_hqc"), "status": "hf_control_completed"})
     elif hf_submission:
         table_rows.append({"job": "h2_hf_control_100", "device": "H2-1", "shots": 100, "valid_fraction": None, "hf_fraction": None, "unique_valid": None, "anchor_novel": None, "supports_r5": None, "supports_r10": None, "GQ_K100_r5": None, "deltaGbest_K100_r5": None, "GQ_K100_r10": None, "deltaGbest_K100_r10": None, "predicted_hqc": hf_cost.get("predicted_hqc"), "actual_hqc": None, "status": "submitted_pending_analysis"})
+    if v2_analysis or v2_submission:
+        discovery = v2_analysis or v2_submission
+        r5 = (discovery.get("fixed_budget_metrics") or {}).get("r5", {})
+        r10 = (discovery.get("fixed_budget_metrics") or {}).get("r10", {})
+        table_rows.append({
+            "job": "h2_v2_discovery_25", "device": "H2-1", "shots": discovery.get("returned_shots", discovery.get("requested_shots", 25)),
+            "valid_fraction": discovery.get("particle_validity"), "hf_fraction": discovery.get("hf_exact_recovery_rate"),
+            "unique_valid": discovery.get("unique_valid_determinants"), "anchor_novel": discovery.get("unique_anchor_novel_r10"),
+            "supports_r5": (discovery.get("unique_anchor_novel_r5") >= 5) if discovery.get("unique_anchor_novel_r5") is not None else None,
+            "supports_r10": (discovery.get("unique_anchor_novel_r10") >= 10) if discovery.get("unique_anchor_novel_r10") is not None else None,
+            "GQ_K100_r5": r5.get("GQ_K100_r5"), "deltaGbest_K100_r5": r5.get("deltaGbest_Eh"),
+            "GQ_K100_r10": r10.get("GQ_K100_r10"), "deltaGbest_K100_r10": r10.get("deltaGbest_Eh"),
+            "predicted_hqc": v2_authorization.get("predicted_hqc") if v2_authorization else None,
+            "actual_hqc": discovery.get("actual_hqc"),
+            "status": "discovery_25_completed" if v2_analysis else "discovery_25_submitted_pending_analysis",
+        })
     table_path = CAMPAIGN / "physical_experiment_table.csv"
     fields = ["job", "device", "shots", "valid_fraction", "hf_fraction", "unique_valid", "anchor_novel", "supports_r5", "supports_r10", "GQ_K100_r5", "deltaGbest_K100_r5", "GQ_K100_r10", "deltaGbest_K100_r10", "predicted_hqc", "actual_hqc", "status"]
     with table_path.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields); writer.writeheader(); writer.writerows(table_rows)
+    if v2_analysis:
+        r10_support = int(v2_analysis.get("unique_anchor_novel_r10", 0))
+        r5_support = int(v2_analysis.get("unique_anchor_novel_r5", 0))
+        r10_delta = ((v2_analysis.get("fixed_budget_metrics") or {}).get("r10", {}).get("deltaGbest_Eh"))
+        r5_delta = ((v2_analysis.get("fixed_budget_metrics") or {}).get("r5", {}).get("deltaGbest_Eh"))
+        discovery_status = "SUPPORTED" if r10_support >= 10 else ("PARTIALLY_SUPPORTED" if r5_support >= 5 else "UNSUPPORTED")
+        fixed_status = "SUPPORTED" if r10_delta is not None and r10_delta > 0 else ("PARTIALLY_SUPPORTED" if r5_delta is not None and r5_delta > 0 else "UNSUPPORTED")
+        classical_status = "SUPPORTED" if r10_delta is not None and r10_delta > 0 else "UNSUPPORTED"
+        v2_decision = str(v2_analysis.get("gate_result", "DISCOVERY_25_ANALYZED"))
+    elif v2_submission:
+        discovery_status = "PENDING_ANALYSIS"
+        fixed_status = "PENDING_ANALYSIS"
+        classical_status = "PENDING_ANALYSIS"
+        v2_decision = "DISCOVERY_25_SUBMITTED_PENDING_ANALYSIS"
+    else:
+        discovery_status = "PARTIALLY_SUPPORTED"
+        fixed_status = "UNSUPPORTED"
+        classical_status = "UNSUPPORTED"
+        v2_decision = "V2_READY_FOR_FRESH_COSTING"
     claims = {
         "physical_hardware_execution": {"status": "SUPPORTED", "basis": "completed H2-1 smoke and provider metadata"},
-        "reproducible_physical_determinant_discovery": {"status": "PARTIALLY_SUPPORTED", "basis": "one non-HF anchor-novel determinant in a 10-shot smoke; no replication"},
-        "physical_fixed_budget_improvement": {"status": "UNSUPPORTED", "basis": "smoke has only one anchor-novel determinant and no strict K=100 endpoint"},
-        "beats_strongest_matched_classical_continuation": {"status": "UNSUPPORTED", "basis": "no supported physical fixed-budget endpoint"},
+        "reproducible_physical_determinant_discovery": {"status": discovery_status, "basis": "v2 DISCOVERY_25 support gate and immutable decoded result" if v2_analysis else ("one authorized 25-shot H2-1 job is submitted; analysis pending" if v2_submission else "one non-HF anchor-novel determinant in a 10-shot smoke; no replication")},
+        "physical_fixed_budget_improvement": {"status": fixed_status, "basis": "v2 fixed-budget utility metrics" if v2_analysis else ("v2 DISCOVERY_25 result is pending" if v2_submission else "smoke has only one anchor-novel determinant and no strict K=100 endpoint")},
+        "beats_strongest_matched_classical_continuation": {"status": classical_status, "basis": "v2 deltaGbest metric" if v2_analysis else ("v2 DISCOVERY_25 result is pending" if v2_submission else "no supported physical fixed-budget endpoint")},
         "chemistry_informed_design_causes_improvement": {"status": "FUTURE_WORK", "basis": "no physical attribution campaign"},
         "emulator_predicts_hardware": {"status": "UNSUPPORTED", "basis": "H2 smoke is a separate transfer stratum"},
         "forensic_decoder_and_mapping": {"status": "SUPPORTED", "basis": "provider payload reversal, source map, circuit audit, and deterministic raw reanalysis agree"},
@@ -254,7 +291,7 @@ def main() -> int:
         "hardware_robustness": {"status": "PARTIALLY_SUPPORTED", "basis": "HF control completed, but the 90% point estimate and 0.826 Wilson lower bound require investigation before discovery"},
         "quantum_advantage": {"status": "UNSUPPORTED", "basis": "explicitly prohibited claim"},
     }
-    (CAMPAIGN / "claim_audit.json").write_text(json.dumps({"schema_version": 1, "updated_utc": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(), "phase_a_decision": "WAIT_FOR_QUANTINUUM_RESPONSE", "v2_decision": "V2_READY_FOR_FRESH_COSTING", "new_real_hqc_spent": 0.0, "new_physical_jobs_submitted": 0, "claims": claims}, indent=2) + "\n", encoding="utf-8")
+    (CAMPAIGN / "claim_audit.json").write_text(json.dumps({"schema_version": 1, "updated_utc": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(), "phase_a_decision": "WAIT_FOR_QUANTINUUM_RESPONSE", "v2_decision": v2_decision, "new_real_hqc_spent": max(0.0, actual_total - 21.58), "new_physical_jobs_submitted": len(new_rows), "claims": claims}, indent=2) + "\n", encoding="utf-8")
     report = {"schema_version": 1, "status": "PASS" if not errors else "FAIL", "errors": errors, "warnings": warnings, "controller_state": state.get("state"), "cumulative_actual_hqc": actual_total, "rows": len(table_rows), "claims": claims}
     (CAMPAIGN / "validation.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report))

@@ -113,6 +113,14 @@ def main() -> None:
         "next_action": "recover_this_job_only_and_apply_DISCOVERY_25_gate",
     })
     AUTH_PATH.write_text(json.dumps(auth, indent=2) + "\n", encoding="utf-8")
+    protocol_path = CAMPAIGN / "protocol_v2.json"
+    protocol = json.loads(protocol_path.read_text(encoding="utf-8"))
+    protocol.update({"status": "DISCOVERY_25_SUBMITTED", "submission_permitted": False, "authorization_ready": False, "authorization_stage": "H2_V2_DISCOVERY_25_ONLY", "job_reference": job_id})
+    protocol_path.write_text(json.dumps(protocol, indent=2) + "\n", encoding="utf-8")
+    readiness_path = CAMPAIGN / "v2_readiness.json"
+    readiness = json.loads(readiness_path.read_text(encoding="utf-8"))
+    readiness.update({"status": "DISCOVERY_25_SUBMITTED_PENDING_ANALYSIS", "submission_permitted": False, "authorization_stage": "H2_V2_DISCOVERY_25_ONLY", "job_reference": job_id})
+    readiness_path.write_text(json.dumps(readiness, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(submission))
 
 

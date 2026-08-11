@@ -1,26 +1,26 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-08-11T10:32:43.805978+00:00",
+  "updated_utc": "2026-08-11T10:40:34.186878+00:00",
   "phase_a_decision": "WAIT_FOR_QUANTINUUM_RESPONSE",
-  "v2_decision": "V2_READY_FOR_FRESH_COSTING",
+  "v2_decision": "DISCOVERY_25_SUBMITTED_PENDING_ANALYSIS",
   "new_real_hqc_spent": 0.0,
-  "new_physical_jobs_submitted": 0,
+  "new_physical_jobs_submitted": 1,
   "claims": {
     "physical_hardware_execution": {
       "status": "SUPPORTED",
       "basis": "completed H2-1 smoke and provider metadata"
     },
     "reproducible_physical_determinant_discovery": {
-      "status": "PARTIALLY_SUPPORTED",
-      "basis": "one non-HF anchor-novel determinant in a 10-shot smoke; no replication"
+      "status": "PENDING_ANALYSIS",
+      "basis": "one authorized 25-shot H2-1 job is submitted; analysis pending"
     },
     "physical_fixed_budget_improvement": {
-      "status": "UNSUPPORTED",
-      "basis": "smoke has only one anchor-novel determinant and no strict K=100 endpoint"
+      "status": "PENDING_ANALYSIS",
+      "basis": "v2 DISCOVERY_25 result is pending"
     },
     "beats_strongest_matched_classical_continuation": {
-      "status": "UNSUPPORTED",
-      "basis": "no supported physical fixed-budget endpoint"
+      "status": "PENDING_ANALYSIS",
+      "basis": "v2 DISCOVERY_25 result is pending"
     },
     "chemistry_informed_design_causes_improvement": {
       "status": "FUTURE_WORK",

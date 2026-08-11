@@ -1,3 +1,4 @@
 stage,experiment_id,device,shots,status,predicted_hqc,actual_hqc,cumulative_actual_hqc,scientific_gate,gate_result,job_id,notes
 smoke,h2_smoke_10,H2-1,10,completed,7.988,7.98,7.98,engineering_transfer,complete,6c2ebece-c382-4539-806d-14ab8889056d,"10 shots; 7/10 sector-valid; 2 unique valid; not a scientific replication"
 hf_control,h2_hf_control_100,H2-1,100,completed,13.6,13.6,21.58,HF_CONTROL_REQUIRED,HF_CONTROL_INVESTIGATE,5a3607ce-662d-4513-a087-f8659e0411e1,"HF baseline intermediate; stop and investigate before discovery"
+discovery_25,h2_v2_discovery_25,H2-1,25,submitted,12.469999999999999,,21.58,DISCOVERY_25,submitted_pending_analysis,63679458-16c1-47e8-a823-4860efad8b4a,Exactly one authorized v2 discovery job; no 50/100-shot job was submitted.

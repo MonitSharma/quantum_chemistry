@@ -33,6 +33,20 @@
       "gate_result": "HF_CONTROL_INVESTIGATE",
       "job_id": "5a3607ce-662d-4513-a087-f8659e0411e1",
       "notes": "One explicitly authorized HF control; no discovery job may be submitted before analysis."
+    },
+    {
+      "stage": "discovery_25",
+      "experiment_id": "h2_v2_discovery_25",
+      "device": "H2-1",
+      "shots": 25,
+      "status": "submitted",
+      "predicted_hqc": 12.469999999999999,
+      "actual_hqc": null,
+      "cumulative_actual_hqc": 21.58,
+      "scientific_gate": "DISCOVERY_25",
+      "gate_result": "submitted_pending_analysis",
+      "job_id": "63679458-16c1-47e8-a823-4860efad8b4a",
+      "notes": "Exactly one authorized v2 discovery job; no 50/100-shot job was submitted."
     }
   ]
 }

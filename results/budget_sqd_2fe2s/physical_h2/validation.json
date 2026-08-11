@@ -5,23 +5,23 @@
   "warnings": [],
   "controller_state": "HF_CONTROL_INVESTIGATE",
   "cumulative_actual_hqc": 21.58,
-  "rows": 2,
+  "rows": 3,
   "claims": {
     "physical_hardware_execution": {
       "status": "SUPPORTED",
       "basis": "completed H2-1 smoke and provider metadata"
     },
     "reproducible_physical_determinant_discovery": {
-      "status": "PARTIALLY_SUPPORTED",
-      "basis": "one non-HF anchor-novel determinant in a 10-shot smoke; no replication"
+      "status": "PENDING_ANALYSIS",
+      "basis": "one authorized 25-shot H2-1 job is submitted; analysis pending"
     },
     "physical_fixed_budget_improvement": {
-      "status": "UNSUPPORTED",
-      "basis": "smoke has only one anchor-novel determinant and no strict K=100 endpoint"
+      "status": "PENDING_ANALYSIS",
+      "basis": "v2 DISCOVERY_25 result is pending"
     },
     "beats_strongest_matched_classical_continuation": {
-      "status": "UNSUPPORTED",
-      "basis": "no supported physical fixed-budget endpoint"
+      "status": "PENDING_ANALYSIS",
+      "basis": "v2 DISCOVERY_25 result is pending"
     },
     "chemistry_informed_design_causes_improvement": {
       "status": "FUTURE_WORK",
