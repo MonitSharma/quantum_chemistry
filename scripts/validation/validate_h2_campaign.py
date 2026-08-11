@@ -36,6 +36,8 @@ def main() -> int:
     v2_readiness = load(CAMPAIGN / "v2_readiness.json")
     v2_cost_summary = load(CAMPAIGN / "v2" / "costing" / "V2_COST_SUMMARY.json")
     v2_authorization = load(CAMPAIGN / "v2" / "authorization" / "discovery_25_authorization.json")
+    v2_submission = load(CAMPAIGN / "v2" / "discovery" / "primary_25" / "submission.json")
+    v2_analysis = load(CAMPAIGN / "v2" / "discovery" / "primary_25" / "analysis.json")
     support_manifest = load(CAMPAIGN / "provider_support_package" / "support_manifest.json")
     if not protocol:
         errors.append("missing protocol")
@@ -129,11 +131,28 @@ def main() -> int:
         errors.append("campaign HQC cap exceeded")
     if state.get("submission_permitted") is not False:
         errors.append("controller submission_permitted must be false after HF submission")
-    if abs(actual_total - 21.58) > 1e-9:
-        errors.append("zero-HQC forensic audit must preserve the frozen 21.58 HQC campaign total")
     expected_job_ids = {"6c2ebece-c382-4539-806d-14ab8889056d", "5a3607ce-662d-4513-a087-f8659e0411e1"}
-    if set(job_ids) != expected_job_ids:
-        errors.append("physical job IDs changed during zero-HQC forensic audit")
+    baseline_job_ids = set(job_ids) & expected_job_ids
+    new_rows = [row for row in rows if row.get("job_id") not in expected_job_ids]
+    if not expected_job_ids.issubset(set(job_ids)):
+        errors.append("frozen physical job IDs are missing from the H2 ledger")
+    if len(new_rows) > 1:
+        errors.append("more than one post-v1 H2 physical job is present")
+    if not new_rows and abs(actual_total - 21.58) > 1e-9:
+        errors.append("zero-HQC forensic audit must preserve the frozen 21.58 HQC campaign total before discovery submission")
+    if new_rows:
+        discovery = new_rows[0]
+        if discovery.get("experiment_id") != "h2_v2_discovery_25" or discovery.get("device") != "H2-1" or discovery.get("shots") != 25:
+            errors.append("post-v1 H2 row is not the authorized 25-shot discovery job")
+        if discovery.get("status") not in {"submitted", "completed", "error", "failed", "cancelled"}:
+            errors.append("post-v1 discovery row has an invalid provider status")
+        discovery_actual = discovery.get("actual_hqc")
+        if discovery_actual not in (None, "") and float(discovery_actual) > 50:
+            errors.append("post-v1 discovery job exceeds the 50 HQC incremental envelope")
+        if v2_authorization and discovery.get("job_id") != v2_authorization.get("job_reference"):
+            errors.append("discovery ledger row does not match the authorized/submitted job")
+    elif v2_submission:
+        errors.append("discovery submission artifact exists without a ledger row")
     required_forensic = [
         forensic / name for name in (
             "bit_order_interpretation_comparison.csv", "measurement_map.csv", "measurement_map.json",
@@ -177,10 +196,17 @@ def main() -> int:
     if not v2_readiness or v2_readiness.get("forensic_clearance") is not True or v2_readiness.get("next_proposed_stage") != "DISCOVERY_25":
         errors.append("v2 readiness forensic clearance or next stage is invalid")
     if v2_authorization:
-        if v2_authorization.get("status") != "AUTHORIZED_NOT_SUBMITTED" or v2_authorization.get("physical_execution_allowed") is not True or v2_authorization.get("shots") != 25 or v2_authorization.get("maximum_jobs") != 1:
-            errors.append("v2 authorization is not exactly one non-submitted 25-shot job")
+        auth_status = v2_authorization.get("status")
+        if auth_status not in {"AUTHORIZED_NOT_SUBMITTED", "SUBMITTED", "COMPLETED", "FAILED"} or v2_authorization.get("shots") != 25 or v2_authorization.get("maximum_jobs") != 1:
+            errors.append("v2 authorization is not exactly one 25-shot job")
         if v2_authorization.get("no_50_or_100_shot_authorization") is not True or float(v2_authorization.get("maximum_cost_hqc", 999)) > 20:
             errors.append("v2 authorization exceeds the 25-shot gate or authorizes other shot counts")
+        if auth_status == "AUTHORIZED_NOT_SUBMITTED" and v2_authorization.get("physical_execution_allowed") is not True:
+            errors.append("v2 pre-submission authorization is not execution-enabled")
+        if auth_status != "AUTHORIZED_NOT_SUBMITTED" and v2_authorization.get("physical_execution_allowed") is not False:
+            errors.append("v2 execution gate was not closed after discovery submission")
+        if auth_status != "AUTHORIZED_NOT_SUBMITTED" and not new_rows:
+            errors.append("v2 authorization says submitted but the ledger has no discovery row")
     elif v2_protocol.get("submission_permitted") is not False or v2_readiness.get("submission_permitted") is not False:
         errors.append("v2 must remain non-authorizing before the discovery authorization exists")
     if not v2_cost_summary or v2_cost_summary.get("costing_status") != "FRESH_H2_1SC_COSTS_CAPTURED":
