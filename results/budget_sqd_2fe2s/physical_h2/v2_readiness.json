@@ -1,19 +1,19 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "protocol_version": "h2-physical-transfer-v2",
-  "forensic_clearance": false,
+  "forensic_clearance": true,
   "mapping_verified": true,
   "decoder_verified": true,
   "hf_circuit_verified": true,
-  "provider_anomaly_unresolved": true,
-  "next_proposed_stage": null,
-  "proposed_next_stage_if_provider_clarified": "DISCOVERY_25",
+  "provider_job_time_calibration_available": false,
+  "provider_calibration_uncertainty_accepted_as_limitation": true,
+  "next_proposed_stage": "DISCOVERY_25",
   "submission_permitted": false,
   "fresh_cost_required": true,
+  "discovery_stage_budget_hqc": 50,
+  "primary_25_cost_gate_maximum_hqc": 20,
   "real_hqc_spent_during_v2_preparation": 0,
-  "blocking_reasons": [
-    "Job-time H2-1 calibration/provider interpretation is still material after the local audit.",
-    "No provider clarification has been received for the isolated error pattern."
-  ],
-  "v1_reference": "dc45445e44d6e6ba06b2cb9329a27508b5e0d805"
+  "blocking_reasons": [],
+  "v1_reference": "dc45445e44d6e6ba06b2cb9329a27508b5e0d805",
+  "status": "READY_FOR_FRESH_COSTING_ONLY"
 }

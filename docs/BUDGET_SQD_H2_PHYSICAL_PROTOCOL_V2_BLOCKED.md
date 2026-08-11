@@ -1,4 +1,6 @@
-# H2-1 protocol v2 — blocked prospective proposal
+# H2-1 protocol v2 — superseded blocked proposal
+
+This historical blocked proposal has been superseded by the formal no-provider-response amendment in [BUDGET_SQD_H2_PHYSICAL_PROTOCOL_V2.md](BUDGET_SQD_H2_PHYSICAL_PROTOCOL_V2.md). It is retained to show the v1-to-v2 decision history.
 
 Protocol v2 is recorded prospectively but is not cleared or authorization-ready. It preserves the v1 candidate, endpoints, frozen scientific HUGR lineage, ranking, no-fallback rule, separate hardware strata, and support gates. Its only proposed next stage is a future 25-shot generation-2 discovery job, with `submission_permitted=false` and a fresh cost requirement.
 

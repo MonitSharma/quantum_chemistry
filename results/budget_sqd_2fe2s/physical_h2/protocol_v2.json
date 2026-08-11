@@ -1,27 +1,44 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "protocol_version": "h2-physical-transfer-v2",
-  "status": "BLOCKED_PENDING_PROVIDER_RESPONSE",
-  "forensic_clearance": false,
-  "submission_permitted": false,
-  "fresh_cost_required": true,
+  "status": "READY_FOR_FRESH_COSTING",
+  "amendment_basis": "no-provider-response-zero-hqc-forensic-amendment",
+  "v1_reference": "dc45445e44d6e6ba06b2cb9329a27508b5e0d805",
+  "forensic_clearance": true,
+  "mapping_verified": true,
+  "decoder_verified": true,
+  "hf_circuit_verified": true,
+  "provider_job_time_calibration_available": false,
+  "provider_calibration_uncertainty_accepted_as_limitation": true,
   "candidate_id": "generation_2_hybrid_angle_3",
   "primary_endpoint": {"K": 100, "r": 10},
   "secondary_endpoint": {"K": 100, "r": 5},
   "frozen_hugr_sha256": "82bac7c068d31a52332068d697351f93ca0d3b735944e48493cd9790dfe0df4b",
   "next_proposed_stage": "DISCOVERY_25",
-  "support_gate": {"anchor_novel_minimum_for_r5": 5, "after_shortfall_max_50_shot_jobs": 1},
+  "submission_permitted": false,
+  "fresh_cost_required": true,
+  "discovery_stage_budget_hqc": {
+    "maximum_incremental_physical_spend_before_replication_review": 50,
+    "is_hard_ceiling": true,
+    "primary_25_cost_gate_maximum": 20
+  },
+  "support_gate": {
+    "anchor_novel_for_r5": 5,
+    "strong_discovery_anchor_novel_for_r5_and_r10": 10,
+    "maximum_discovery_50_shot_jobs": 1,
+    "do_not_pool_25_and_50_shot_jobs": true
+  },
   "retained_rules": [
     "no physical angle optimization",
     "no Hamiltonian reranking",
     "no classical fallback or padding",
     "H2-1 and Helios remain separate strata",
     "provider failures are technical missing observations",
-    "fresh cost required before any future physical submission"
+    "frequency_descending_then_first_seen_then_alpha_beta ranking",
+    "fresh costing before every physical job",
+    "primary K=100,r=10 and secondary K=100,r=5 remain frozen"
   ],
-  "blocking_reasons": [
-    "Provider/job-time calibration interpretation remains unresolved.",
-    "This blocked proposal is not an authorization-ready protocol."
-  ],
-  "v1_reference": "dc45445e44d6e6ba06b2cb9329a27508b5e0d805"
+  "hf_interpretation": "v1 stopped correctly; v2 treats the measured 90% exact-HF/sector recovery as an empirical physical baseline and does not claim nominal-calibration agreement",
+  "zero_hqc_preparation_spent": 0,
+  "authorization_ready": false
 }

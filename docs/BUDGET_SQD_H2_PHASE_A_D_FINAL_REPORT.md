@@ -2,9 +2,9 @@
 
 ## Decision
 
-**WAIT_FOR_QUANTINUUM_RESPONSE**
+**V2_READY_FOR_FRESH_COSTING**
 
-The local forensic audit is clean enough to rule out a global decoder/endian/register bug, but provider/job-time calibration remains material. The support package and query are prepared for manual submission. No v2 physical execution is authorized.
+The local forensic audit is clean enough to rule out a global decoder/endian/register bug. Provider/job-time calibration remains unavailable and is explicitly accepted as a limitation in prospective protocol v2. No v2 physical execution has yet been authorized.
 
 ## Requirement-by-requirement answers
 
@@ -22,8 +22,8 @@ The local forensic audit is clean enough to rule out a global decoder/endian/reg
 12. **Smoke/HF overlap:** exploratory Jaccard overlap is 2 shared bits out of 13 in the nearest-valid-smoke comparison, `J=0.153846`. Shared bits are q27 and q30. The smoke sample is too small and chemistry-bearing to be treated as an independent SPAM calibration.
 13. **Quantinuum clarification:** yes. Job-time calibration, affected-qubit behavior, measurement-zone effects, and provider-side result ordering remain material.
 14. **Protocol v1:** preserved unchanged. The v1 protocol SHA and frozen closeout commit are recorded in `protocol_v1_closeout.json`; the conservative Wilson gate remains intact.
-15. **Protocol v2:** not cleared. A blocked prospective proposal records the retained scientific definitions and a future `DISCOVERY_25` stage, but `submission_permitted=false` and `v2_readiness.forensic_clearance=false`.
-16. **Allowed future step:** manually send `docs/QUANTINUUM_H2_HF_SUPPORT_QUERY.md` with `provider_support_package/`; wait for the response. If clarified, perform a separate fresh-cost-only preparation for 25-shot discovery. Do not submit during this goal.
+15. **Protocol v2:** prospectively cleared for fresh costing only. It retains the frozen science, accepts unavailable job-time calibration as a limitation, sets the discovery envelope to 50 HQC, and keeps `submission_permitted=false` until explicit authorization.
+16. **Allowed next step:** fresh H2-1SC costing is complete and the 25-shot gate passes at 12.47 HQC (≤20 HQC). Create authorization for exactly one 25-shot H2-1 discovery job; do not authorize 50/100-shot jobs simultaneously.
 17. **Additional real HQC spent:** **0 HQC**.
 
 ## Evidence map

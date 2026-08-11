@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "protocol_version": "h2-physical-transfer-v2",
+  "costing_status": "FRESH_H2_1SC_COSTS_CAPTURED",
+  "cost_checker": "H2-1SC",
+  "target_if_executed": "H2-1",
+  "records": [
+    {
+      "file": "primary_25.json",
+      "shot_count": 25,
+      "candidate": "generation_2_hybrid_angle_3",
+      "predicted_hqc": 12.469999999999999,
+      "circuit_ref": "b45f0836-38c4-4a27-9292-91e31d84e588"
+    },
+    {
+      "file": "primary_50.json",
+      "shot_count": 50,
+      "candidate": "generation_2_hybrid_angle_3",
+      "predicted_hqc": 19.939999999999998,
+      "circuit_ref": "b45f0836-38c4-4a27-9292-91e31d84e588"
+    },
+    {
+      "file": "primary_100.json",
+      "shot_count": 100,
+      "candidate": "generation_2_hybrid_angle_3",
+      "predicted_hqc": 34.879999999999995,
+      "circuit_ref": "b45f0836-38c4-4a27-9292-91e31d84e588"
+    },
+    {
+      "file": "near_zero_100.json",
+      "shot_count": 100,
+      "candidate": "phase4_control_near_zero",
+      "predicted_hqc": 34.879999999999995,
+      "circuit_ref": "2644e434-e758-482f-9260-821012f8cf6a"
+    }
+  ],
+  "primary_25_cost_gate_maximum_hqc": 20,
+  "primary_25_cost_gate_pass": true,
+  "discovery_stage_hard_ceiling_hqc": 50,
+  "physical_jobs_submitted": 0,
+  "real_hqc_spent_by_cost_only_planning": 0,
+  "near_zero_cost_is_informational_only": true
+}

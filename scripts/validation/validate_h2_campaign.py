@@ -32,7 +32,9 @@ def main() -> int:
     forensic_decision = load(forensic / "PHASE_A_FORENSIC_DECISION.json")
     reanalysis = load(forensic / "reanalysis_reproducibility.json")
     v1_closeout = load(CAMPAIGN / "protocol_v1_closeout.json")
+    v2_protocol = load(CAMPAIGN / "protocol_v2.json")
     v2_readiness = load(CAMPAIGN / "v2_readiness.json")
+    v2_cost_summary = load(CAMPAIGN / "v2" / "costing" / "V2_COST_SUMMARY.json")
     support_manifest = load(CAMPAIGN / "provider_support_package" / "support_manifest.json")
     if not protocol:
         errors.append("missing protocol")
@@ -167,8 +169,25 @@ def main() -> int:
         for key, value in protocol.get("hf_gate", {}).items():
             if closeout_gate.get(key) != value:
                 errors.append(f"protocol v1 HF threshold changed after closeout: {key}")
-    if not v2_readiness or v2_readiness.get("submission_permitted") is not False or v2_readiness.get("forensic_clearance") is not False:
-        errors.append("blocked v2 readiness must remain non-authorizing")
+    if not v2_protocol or v2_protocol.get("status") != "READY_FOR_FRESH_COSTING_ONLY" and v2_protocol.get("status") != "READY_FOR_FRESH_COSTING":
+        errors.append("protocol v2 must be explicitly ready for fresh costing only")
+    if v2_protocol and (v2_protocol.get("submission_permitted") is not False or v2_protocol.get("fresh_cost_required") is not True or v2_protocol.get("discovery_stage_budget_hqc", {}).get("maximum_incremental_physical_spend_before_replication_review") != 50):
+        errors.append("protocol v2 cost/submission gate is invalid")
+    if not v2_readiness or v2_readiness.get("submission_permitted") is not False or v2_readiness.get("forensic_clearance") is not True or v2_readiness.get("next_proposed_stage") != "DISCOVERY_25":
+        errors.append("v2 readiness must be cleared for fresh costing but remain non-authorizing")
+    if not v2_cost_summary or v2_cost_summary.get("costing_status") != "FRESH_H2_1SC_COSTS_CAPTURED":
+        errors.append("fresh v2 H2-1SC cost summary is missing")
+    else:
+        if v2_cost_summary.get("primary_25_cost_gate_pass") is not True or float(v2_cost_summary.get("primary_25_cost_gate_maximum_hqc", 0)) != 20:
+            errors.append("v2 primary 25-shot cost gate failed")
+        if v2_cost_summary.get("physical_jobs_submitted") != 0 or v2_cost_summary.get("real_hqc_spent_by_cost_only_planning") != 0:
+            errors.append("v2 cost-only planning records physical spend")
+        if len(v2_cost_summary.get("records", [])) != 4:
+            errors.append("v2 cost summary does not contain primary 25/50/100 and near-zero 100 records")
+        for record_summary in v2_cost_summary.get("records", []):
+            record = load(CAMPAIGN / "v2" / "costing" / record_summary.get("file", ""), {})
+            if record.get("cost_checker") != "H2-1SC" or record.get("device") != "H2-1SC" or record.get("cost_only") is not True or record.get("physical_jobs_submitted") != 0:
+                errors.append(f"invalid v2 cost-only record: {record_summary.get('file')}")
     if not support_manifest or support_manifest.get("secret_scan", {}).get("status") != "PASS" or support_manifest.get("contains_credentials") is not False:
         errors.append("provider support package secret-scan/credential declaration failed")
     claim_file = CAMPAIGN / "claim_audit.json"
@@ -201,7 +220,7 @@ def main() -> int:
         "hardware_robustness": {"status": "PARTIALLY_SUPPORTED", "basis": "HF control completed, but the 90% point estimate and 0.826 Wilson lower bound require investigation before discovery"},
         "quantum_advantage": {"status": "UNSUPPORTED", "basis": "explicitly prohibited claim"},
     }
-    (CAMPAIGN / "claim_audit.json").write_text(json.dumps({"schema_version": 1, "updated_utc": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(), "phase_a_decision": "WAIT_FOR_QUANTINUUM_RESPONSE", "new_real_hqc_spent": 0.0, "new_physical_jobs_submitted": 0, "claims": claims}, indent=2) + "\n", encoding="utf-8")
+    (CAMPAIGN / "claim_audit.json").write_text(json.dumps({"schema_version": 1, "updated_utc": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(), "phase_a_decision": "WAIT_FOR_QUANTINUUM_RESPONSE", "v2_decision": "V2_READY_FOR_FRESH_COSTING", "new_real_hqc_spent": 0.0, "new_physical_jobs_submitted": 0, "claims": claims}, indent=2) + "\n", encoding="utf-8")
     report = {"schema_version": 1, "status": "PASS" if not errors else "FAIL", "errors": errors, "warnings": warnings, "controller_state": state.get("state"), "cumulative_actual_hqc": actual_total, "rows": len(table_rows), "claims": claims}
     (CAMPAIGN / "validation.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report))

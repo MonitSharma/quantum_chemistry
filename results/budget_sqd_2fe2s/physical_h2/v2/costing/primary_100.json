@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "candidate": "generation_2_hybrid_angle_3",
+  "variant": "generation_2_hybrid_angle_3",
+  "purpose": "prospective_replication_cost_only",
+  "device": "H2-1SC",
+  "physical_target_if_executed": "H2-1",
+  "shot_count": 100,
+  "circuit_ref": "b45f0836-38c4-4a27-9292-91e31d84e588",
+  "scientific_hugr_lineage": "82bac7c068d31a52332068d697351f93ca0d3b735944e48493cd9790dfe0df4b",
+  "uploaded_circuit_sha256": "82615040f5110c37b3802dee1d001c3fc04e144843815d77ec760f3f6ccf774f",
+  "source_sha256": "d70a85245e339c672ff3c9635d9e8eaf9d4a05709bbbb615c6515a3b4fb0b5c9",
+  "parameter_sha256": "7af5dc6a9db5abf7e42cd394d99d78b37e22080086057e749751f27c8b92f642",
+  "predicted_hqc": 34.879999999999995,
+  "confidence_percent": -1.0,
+  "cost_checker": "H2-1SC",
+  "timestamp_utc": "2026-08-11T10:27:26.281179+00:00",
+  "git_commit": "09efe4f569fab230bbdb532476fc89443a6cac51",
+  "cost_only": true,
+  "physical_jobs_submitted": 0,
+  "raw_provider_cost_record": {
+    "cost_confidence_response": [
+      [
+        34.879999999999995,
+        -1.0
+      ]
+    ],
+    "job_reference": "d97719b4-57d8-45e7-945e-543d20aa53e0"
+  },
+  "package_versions": {
+    "qnexus": "0.46.0",
+    "pytket": "2.18.1",
+    "pytket-quantinuum": "0.59.1",
+    "guppylang": "0.21.16",
+    "hugr": "0.16.0",
+    "quantinuum-schemas": "7.7.1"
+  }
+}
