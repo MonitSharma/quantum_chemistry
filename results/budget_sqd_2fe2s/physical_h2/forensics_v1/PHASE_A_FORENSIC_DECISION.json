@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "phase": "A",
+  "decision": "A-PROVIDER",
+  "final_status": "WAIT_FOR_QUANTINUUM_RESPONSE",
+  "canonical_bit_order_verified": true,
+  "alpha_beta_mapping_verified_from_source_and_protocol": true,
+  "measurement_map_verified": true,
+  "hf_circuit_verified": true,
+  "raw_reanalysis_deterministic": true,
+  "global_decoder_or_mapping_bug_found": false,
+  "provider_anomaly_possible": true,
+  "provider_reason": "Observed exact-HF rate is below the captured representative-SPAM reference expectation, while errors are dispersed single-bit events and no local mapping/compiler defect was found; job-time calibration is unavailable.",
+  "v2_clearance": false,
+  "blocking_reasons": [
+    "Quantinuum job-time calibration/provider interpretation remains material to distinguish ordinary SPAM from calibration-dependent degradation."
+  ],
+  "baseline_commit": "dc45445e44d6e6ba06b2cb9329a27508b5e0d805",
+  "baseline_hqc": 21.58,
+  "new_real_hqc_spent": 0.0,
+  "new_physical_jobs_submitted": 0
+}

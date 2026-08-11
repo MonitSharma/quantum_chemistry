@@ -1,0 +1,11 @@
+{
+  "seed": 20260811,
+  "replicates": 10000,
+  "observed_zero_error_shots": 90,
+  "monte_carlo_probability_zero_error_shots_le_observed": 0.0202,
+  "zero_error_shots_quantiles": {
+    "0.025": 91.0,
+    "0.5": 95.0,
+    "0.975": 99.0
+  }
+}

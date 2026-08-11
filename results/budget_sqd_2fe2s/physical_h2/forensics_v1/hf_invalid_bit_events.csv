@@ -1,0 +1,11 @@
+shot_index,result_column,classical_bit,logical_qubit,spin_sector,spatial_orbital,expected_bit,observed_bit,flip_direction,alpha_count,beta_count,delta_n_alpha,delta_n_beta
+5,31,c31,31,beta,11,1,0,1_to_0,15,14,0,-1
+6,30,c30,30,beta,10,1,0,1_to_0,15,14,0,-1
+7,31,c31,31,beta,11,1,0,1_to_0,15,14,0,-1
+46,16,c16,16,alpha,16,0,1,0_to_1,16,15,1,0
+47,0,c0,0,alpha,0,1,0,1_to_0,14,15,-1,0
+48,27,c27,27,beta,7,1,0,1_to_0,15,14,0,-1
+67,32,c32,32,beta,12,1,0,1_to_0,15,14,0,-1
+71,29,c29,29,beta,9,1,0,1_to_0,15,14,0,-1
+77,9,c9,9,alpha,9,1,0,1_to_0,14,15,-1,0
+96,6,c6,6,alpha,6,1,0,1_to_0,14,15,-1,0

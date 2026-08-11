@@ -1,0 +1,46 @@
+[
+  {
+    "interpretation": "canonical_increasing_cbit_order",
+    "hf_exact_count": 90,
+    "hf_exact_rate": 0.9,
+    "sector_valid_count": 90,
+    "sector_valid_rate": 0.9,
+    "mean_hamming_distance": 0.1,
+    "max_hamming_distance": 1,
+    "consistent_with_frozen_mapping": true,
+    "interpretation_note": ""
+  },
+  {
+    "interpretation": "reversed_cbit_order",
+    "hf_exact_count": 0,
+    "hf_exact_rate": 0.0,
+    "sector_valid_count": 90,
+    "sector_valid_rate": 0.9,
+    "mean_hamming_distance": 20.06,
+    "max_hamming_distance": 21,
+    "consistent_with_frozen_mapping": false,
+    "interpretation_note": ""
+  },
+  {
+    "interpretation": "alpha_beta_halves_swapped",
+    "hf_exact_count": 90,
+    "hf_exact_rate": 0.9,
+    "sector_valid_count": 90,
+    "sector_valid_rate": 0.9,
+    "mean_hamming_distance": 0.1,
+    "max_hamming_distance": 1,
+    "consistent_with_frozen_mapping": false,
+    "interpretation_note": "HF is symmetric under alpha/beta block exchange; the source and circuit map, not HF alone, resolve that ambiguity."
+  },
+  {
+    "interpretation": "orbital_order_reversed_within_blocks",
+    "hf_exact_count": 0,
+    "hf_exact_rate": 0.0,
+    "sector_valid_count": 90,
+    "sector_valid_rate": 0.9,
+    "mean_hamming_distance": 20.06,
+    "max_hamming_distance": 21,
+    "consistent_with_frozen_mapping": false,
+    "interpretation_note": ""
+  }
+]

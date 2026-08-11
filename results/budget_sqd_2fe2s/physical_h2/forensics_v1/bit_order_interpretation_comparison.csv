@@ -1,0 +1,5 @@
+interpretation,hf_exact_count,hf_exact_rate,sector_valid_count,sector_valid_rate,mean_hamming_distance,max_hamming_distance,consistent_with_frozen_mapping,interpretation_note
+canonical_increasing_cbit_order,90,0.9,90,0.9,0.1,1,True,
+reversed_cbit_order,0,0.0,90,0.9,20.06,21,False,
+alpha_beta_halves_swapped,90,0.9,90,0.9,0.1,1,False,"HF is symmetric under alpha/beta block exchange; the source and circuit map, not HF alone, resolve that ambiguity."
+orbital_order_reversed_within_blocks,0,0.0,90,0.9,20.06,21,False,

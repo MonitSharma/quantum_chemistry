@@ -1,0 +1,39 @@
+{
+  "source": "captured H2-1 Nexus backend_snapshot noise_specs",
+  "official_documentation": "https://docs.quantinuum.com/systems/user_guide/hardware_user_guide/performance_validation.html",
+  "snapshot_date": "2025-04-30",
+  "p_meas_0_0_to_1": 0.0006,
+  "p_meas_1_1_to_0": 0.00139,
+  "uncertainty": 8.16e-05,
+  "p_meas_1_unc": 0.000124,
+  "prepared_zero_opportunities_per_shot": 10,
+  "prepared_one_opportunities_per_shot": 30,
+  "observed_hf_events": {
+    "zero_bit_errors": 90,
+    "one_bit_errors": 10,
+    "two_or_more_bit_errors": 0
+  },
+  "reference_probabilities_per_shot": {
+    "exactly_0_errors": 0.9533903965520556,
+    "exactly_1_error": 0.04553549446929559,
+    "two_or_more_errors": 0.001074108978648812
+  },
+  "reference_expected_counts_in_100_shots": {
+    "0_errors": 95.33903965520555,
+    "1_error": 4.553549446929559,
+    ">=2_errors": 0.1074108978648812
+  },
+  "observed_vs_reference_classification": "SOMEWHAT_WORSE_THAN_REPRESENTATIVE_SPAM",
+  "calibration_caveat": "The backend snapshot is representative metadata, not a job-time per-qubit calibration record.",
+  "simulation_summary": {
+    "seed": 20260811,
+    "replicates": 10000,
+    "observed_zero_error_shots": 90,
+    "monte_carlo_probability_zero_error_shots_le_observed": 0.0202,
+    "zero_error_shots_quantiles": {
+      "0.025": 91.0,
+      "0.5": 95.0,
+      "0.975": 99.0
+    }
+  }
+}

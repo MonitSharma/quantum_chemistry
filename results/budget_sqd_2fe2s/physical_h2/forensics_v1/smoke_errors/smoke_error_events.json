@@ -1,0 +1,54 @@
+[
+  {
+    "shot_index": 1,
+    "relative_to": "nearest_valid_smoke_bitstring",
+    "nearest_valid_index": 0,
+    "hamming_distance": 3,
+    "relative_to_hf_bits": [
+      26,
+      30,
+      39
+    ],
+    "measurement_error_candidate_bits": [
+      26,
+      30,
+      39
+    ],
+    "alpha_count": 15,
+    "beta_count": 14
+  },
+  {
+    "shot_index": 3,
+    "relative_to": "nearest_valid_smoke_bitstring",
+    "nearest_valid_index": 0,
+    "hamming_distance": 4,
+    "relative_to_hf_bits": [
+      24,
+      27,
+      30,
+      36
+    ],
+    "measurement_error_candidate_bits": [
+      24,
+      27,
+      30,
+      36
+    ],
+    "alpha_count": 15,
+    "beta_count": 13
+  },
+  {
+    "shot_index": 5,
+    "relative_to": "nearest_valid_smoke_bitstring",
+    "nearest_valid_index": 0,
+    "hamming_distance": 1,
+    "relative_to_hf_bits": [
+      30
+    ],
+    "measurement_error_candidate_bits": [
+      30
+    ],
+    "alpha_count": 15,
+    "beta_count": 14
+  }
+]
