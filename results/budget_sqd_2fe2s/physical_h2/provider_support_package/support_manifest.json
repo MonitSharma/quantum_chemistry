@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "status": "SUPPORT_PACKAGE_READY",
+  "prepared_utc": "2026-08-11T10:07:54.080679+00:00",
+  "read_only_preparation": true,
+  "contains_credentials": false,
+  "job_reference": "5a3607ce-662d-4513-a087-f8659e0411e1",
+  "circuit_reference": "7febdef8-d828-43ce-a950-9a915cedf47f",
+  "result_reference": "cffca6c6-a913-41aa-afda-c7595df0ebab",
+  "device": "H2-1",
+  "execution_interval_utc": {
+    "created": "2026-08-11T09:19:24.714060Z",
+    "submitted": "2026-08-11T09:19:26.044710+00:00",
+    "completed": "2026-08-11T09:26:08.181665+00:00"
+  },
+  "requested_shots": 100,
+  "returned_shots": 100,
+  "bits_per_shot": 40,
+  "particle_sector_valid": 90,
+  "exact_hf_recovery": 90,
+  "invalid_one_bit_events": 10,
+  "actual_hqc": 13.6,
+  "backend_config": {
+    "type": "QuantinuumConfig",
+    "device_name": "H2-1",
+    "simulator": "state-vector",
+    "machine_debug": false,
+    "attempt_batching": false,
+    "allow_implicit_swaps": true,
+    "postprocess": false,
+    "noisy_simulation": true,
+    "max_batch_cost": 0.0,
+    "no_opt": true,
+    "allow_2q_gate_rebase": false,
+    "leakage_detection": false,
+    "simplify_initial": false
+  },
+  "software_versions": {
+    "qnexus": "0.46.0",
+    "pytket": "2.18.1",
+    "pytket-quantinuum": "0.59.1",
+    "guppylang": "0.21.16",
+    "hugr": "0.16.0",
+    "quantinuum-schemas": "7.7.1"
+  },
+  "raw_provider_metadata_sha256": {
+    "job": "3beca658e325a72474722481cba944395d545aab0f6bc2038a99c84707c7003b",
+    "result": "8b98770d9bcc5f3980ab40e35d0faa30bccde6e99ad7d49bc96d8dd0c2431047"
+  },
+  "support_files_sha256": {
+    "README.md": "181140f125ac973c0e773ea22c3495ea9d7999f6295ddbe99fa53febf7745edb",
+    "error_bit_table.csv": "6291b4ae04cfb22fe6626782d81d1eba62fe6a85432593afb545badf0dbbb873",
+    "nonsecret_metadata/circuit_lineage.json": "4478ae69157c99cf4e7e5645903deeee40f4888cab35b83dae7b6b5b3125cc83",
+    "nonsecret_metadata/environment_versions.json": "2edde619307349afa109b9a769244e38959c9d544822d0d6d3346336ade673d9",
+    "nonsecret_metadata/hf_analysis.json": "d99126ee7543b1488960368ea12dbfb9f3b053f7b239acef1bf037788fdd10a1",
+    "nonsecret_metadata/hf_circuit_audit.json": "13d2f8f5918dd0844caf1f9ad54f6cde7702b77e32eba59427dab41b79cccd36",
+    "nonsecret_metadata/hf_job_response.json": "3beca658e325a72474722481cba944395d545aab0f6bc2038a99c84707c7003b",
+    "nonsecret_metadata/hf_result_response.json": "8b98770d9bcc5f3980ab40e35d0faa30bccde6e99ad7d49bc96d8dd0c2431047",
+    "nonsecret_metadata/measurement_map.json": "f089077751947eb9543bb8a4de38122bbd22a3b04ba2d30b9ef9546a32b525be"
+  },
+  "secret_scan": {
+    "patterns_checked": [
+      "Bearer",
+      "api_key",
+      "access_token",
+      "client_secret",
+      "BEGIN PRIVATE KEY"
+    ],
+    "matches": [],
+    "status": "PASS"
+  },
+  "manual_submission_only": true
+}

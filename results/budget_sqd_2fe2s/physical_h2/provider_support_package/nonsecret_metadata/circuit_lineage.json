@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "audit_status": "LINEAGE_HASHES_VERIFIED; SERIALIZATION_TYPES_DISTINCT",
+  "records": [
+    {
+      "candidate_id": "generation_2_hybrid_angle_3",
+      "role": "frozen candidate smoke serialization",
+      "source_artifact": "results/budget_sqd_2fe2s/physical_phase4/programs/primary/generation_2_hybrid_angle_3.py",
+      "source_sha256_actual": "d70a85245e339c672ff3c9635d9e8eaf9d4a05709bbbb615c6515a3b4fb0b5c9",
+      "source_sha256_manifest": "d70a85245e339c672ff3c9635d9e8eaf9d4a05709bbbb615c6515a3b4fb0b5c9",
+      "hugr_artifact": "results/budget_sqd_2fe2s/physical_phase4/programs/primary/generation_2_hybrid_angle_3.hugr",
+      "hugr_sha256_actual": "82bac7c068d31a52332068d697351f93ca0d3b735944e48493cd9790dfe0df4b",
+      "hugr_sha256_manifest": "82bac7c068d31a52332068d697351f93ca0d3b735944e48493cd9790dfe0df4b",
+      "h2_transformation_method": "local Guppy/HUGR-to-pytket CircuitRef serialization used for H2-1; provider CircuitRef is a separate serialization from HUGR bytes",
+      "uploaded_circuit_reference": "b45f0836-38c4-4a27-9292-91e31d84e588",
+      "uploaded_serialization_sha256": "82615040f5110c37b3802dee1d001c3fc04e144843815d77ec760f3f6ccf774f",
+      "device": "H2-1",
+      "source_hugr_hash_matches_manifest": true
+    },
+    {
+      "candidate_id": "phase4_control_hf_measurement",
+      "role": "HF control serialization",
+      "source_artifact": "results/budget_sqd_2fe2s/physical_phase4/programs/hf_control/phase4_control_hf_measurement.py",
+      "source_sha256_actual": "4cd88d09b0e0ee6d95de3cc87b33eac8b91f2d8f090ce094d024632dba58f197",
+      "source_sha256_manifest": "4cd88d09b0e0ee6d95de3cc87b33eac8b91f2d8f090ce094d024632dba58f197",
+      "hugr_artifact": "results/budget_sqd_2fe2s/physical_phase4/programs/hf_control/phase4_control_hf_measurement.hugr",
+      "hugr_sha256_actual": "ae3a7deb5d54e2ed01fa79f03e0d0001a3b038125fb864a1ee0202abcc01631b",
+      "hugr_sha256_manifest": "ae3a7deb5d54e2ed01fa79f03e0d0001a3b038125fb864a1ee0202abcc01631b",
+      "h2_transformation_method": "local Guppy/HUGR-to-pytket CircuitRef serialization used for H2-1; provider CircuitRef is a separate serialization from HUGR bytes",
+      "uploaded_circuit_reference": "7febdef8-d828-43ce-a950-9a915cedf47f",
+      "uploaded_serialization_sha256": "ab9b41535c4df71187414d4966acdab639e8129aff8b913a9bb7ddb4fb82cdc9",
+      "device": "H2-1",
+      "source_hugr_hash_matches_manifest": true
+    }
+  ],
+  "equivalence_note": "The scientific HUGR SHA and H2 CircuitRef serialization SHA are expected to differ because they are different serialized program representations. The HF source-to-HUGR lineage and H2 CircuitRef reference are independently recorded; no cross-representation byte equality is claimed.",
+  "critical_blocker": false
+}

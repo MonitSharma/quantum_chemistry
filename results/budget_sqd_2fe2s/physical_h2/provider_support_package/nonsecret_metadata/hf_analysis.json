@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "experiment_id": "h2_hf_control_100",
+  "stage": "HF_CONTROL",
+  "hardware_stratum": "H2-1",
+  "device": "H2-1",
+  "job_reference": "5a3607ce-662d-4513-a087-f8659e0411e1",
+  "circuit_reference": "7febdef8-d828-43ce-a950-9a915cedf47f",
+  "primary_frozen_hugr_lineage_sha256": "82bac7c068d31a52332068d697351f93ca0d3b735944e48493cd9790dfe0df4b",
+  "control_hugr_sha256": "ae3a7deb5d54e2ed01fa79f03e0d0001a3b038125fb864a1ee0202abcc01631b",
+  "uploaded_circuit_sha256": "ab9b41535c4df71187414d4966acdab639e8129aff8b913a9bb7ddb4fb82cdc9",
+  "requested_shots": 100,
+  "returned_shots": 100,
+  "bits_per_shot": 40,
+  "alpha_beta_layout": "classical c00..c19 alpha, c20..c39 beta; pytket get_shots ordering",
+  "particle_valid_shots": 90,
+  "particle_invalid_shots": 10,
+  "particle_validity": 0.9,
+  "particle_validity_wilson_95": {
+    "low": 0.8256343384950865,
+    "high": 0.9447708629393249
+  },
+  "hf_exact_recovery_count": 90,
+  "hf_exact_recovery_rate": 0.9,
+  "hf_exact_recovery_wilson_95": {
+    "low": 0.8256343384950865,
+    "high": 0.9447708629393249
+  },
+  "invalid_sector_rows": [
+    {
+      "shot_index": 5,
+      "alpha_count": 15,
+      "beta_count": 14,
+      "delta_n_alpha": 0,
+      "delta_n_beta": -1,
+      "hamming_distance_from_hf": 1
+    },
+    {
+      "shot_index": 6,
+      "alpha_count": 15,
+      "beta_count": 14,
+      "delta_n_alpha": 0,
+      "delta_n_beta": -1,
+      "hamming_distance_from_hf": 1
+    },
+    {
+      "shot_index": 7,
+      "alpha_count": 15,
+      "beta_count": 14,
+      "delta_n_alpha": 0,
+      "delta_n_beta": -1,
+      "hamming_distance_from_hf": 1
+    },
+    {
+      "shot_index": 46,
+      "alpha_count": 16,
+      "beta_count": 15,
+      "delta_n_alpha": 1,
+      "delta_n_beta": 0,
+      "hamming_distance_from_hf": 1
+    },
+    {
+      "shot_index": 47,
+      "alpha_count": 14,
+      "beta_count": 15,
+      "delta_n_alpha": -1,
+      "delta_n_beta": 0,
+      "hamming_distance_from_hf": 1
+    },
+    {
+      "shot_index": 48,
+      "alpha_count": 15,
+      "beta_count": 14,
+      "delta_n_alpha": 0,
+      "delta_n_beta": -1,
+      "hamming_distance_from_hf": 1
+    },
+    {
+      "shot_index": 67,
+      "alpha_count": 15,
+      "beta_count": 14,
+      "delta_n_alpha": 0,
+      "delta_n_beta": -1,
+      "hamming_distance_from_hf": 1
+    },
+    {
+      "shot_index": 71,
+      "alpha_count": 15,
+      "beta_count": 14,
+      "delta_n_alpha": 0,
+      "delta_n_beta": -1,
+      "hamming_distance_from_hf": 1
+    },
+    {
+      "shot_index": 77,
+      "alpha_count": 14,
+      "beta_count": 15,
+      "delta_n_alpha": -1,
+      "delta_n_beta": 0,
+      "hamming_distance_from_hf": 1
+    },
+    {
+      "shot_index": 96,
+      "alpha_count": 14,
+      "beta_count": 15,
+      "delta_n_alpha": -1,
+      "delta_n_beta": 0,
+      "hamming_distance_from_hf": 1
+    }
+  ],
+  "valid_determinant_frequencies": {
+    "32767:32767": 90
+  },
+  "actual_hqc": 13.6,
+  "predicted_hqc": 13.6,
+  "provider_status": "JobStatusEnum.COMPLETED",
+  "downloaded_utc": "2026-08-11T09:26:30.323920+00:00",
+  "decoding_reproducible": true,
+  "gate_decision": "HF_CONTROL_INVESTIGATE",
+  "physical_jobs_submitted": 1
+}
