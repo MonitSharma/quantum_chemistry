@@ -1,6 +1,6 @@
 """Semantic validator and machine table builder for the H2-1 campaign."""
 from __future__ import annotations
-import csv, json, sys
+import csv, hashlib, json, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -9,6 +9,10 @@ CAMPAIGN = ROOT / "results" / "budget_sqd_2fe2s" / "physical_h2"
 
 def load(path: Path, default=None):
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
+
+
+def sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def main() -> int:
@@ -23,6 +27,12 @@ def main() -> int:
     hf_auth = load(CAMPAIGN / "controls" / "hf" / "authorization.json")
     hf_submission = load(CAMPAIGN / "controls" / "hf" / "submission.json")
     hf_analysis = load(CAMPAIGN / "controls" / "hf" / "analysis.json")
+    forensic = CAMPAIGN / "forensics_v1"
+    forensic_decision = load(forensic / "PHASE_A_FORENSIC_DECISION.json")
+    reanalysis = load(forensic / "reanalysis_reproducibility.json")
+    v1_closeout = load(CAMPAIGN / "protocol_v1_closeout.json")
+    v2_readiness = load(CAMPAIGN / "v2_readiness.json")
+    support_manifest = load(CAMPAIGN / "provider_support_package" / "support_manifest.json")
     if not protocol:
         errors.append("missing protocol")
     if protocol.get("candidate_id") != "generation_2_hybrid_angle_3":
@@ -115,6 +125,47 @@ def main() -> int:
         errors.append("campaign HQC cap exceeded")
     if state.get("submission_permitted") is not False:
         errors.append("controller submission_permitted must be false after HF submission")
+    if abs(actual_total - 21.58) > 1e-9:
+        errors.append("zero-HQC forensic audit must preserve the frozen 21.58 HQC campaign total")
+    expected_job_ids = {"6c2ebece-c382-4539-806d-14ab8889056d", "5a3607ce-662d-4513-a087-f8659e0411e1"}
+    if set(job_ids) != expected_job_ids:
+        errors.append("physical job IDs changed during zero-HQC forensic audit")
+    required_forensic = [
+        forensic / name for name in (
+            "bit_order_interpretation_comparison.csv", "measurement_map.csv", "measurement_map.json",
+            "hf_invalid_bit_events.csv", "hf_invalid_bit_events.json", "hf_per_bit_error_summary.csv",
+            "smoke_vs_hf_error_overlap.json", "spam_reference_model.json", "spam_reference_simulation.csv",
+            "circuit_lineage.json", "reanalysis_reproducibility.json", "PHASE_A_FORENSIC_DECISION.json",
+            "PHASE_A_FORENSIC_REPORT.md",
+        )
+    ]
+    errors.extend(f"missing forensic artifact: {path.relative_to(ROOT)}" for path in required_forensic if not path.exists() or path.stat().st_size == 0)
+    if not forensic_decision or forensic_decision.get("final_status") != "WAIT_FOR_QUANTINUUM_RESPONSE":
+        errors.append("Phase A decision must be WAIT_FOR_QUANTINUUM_RESPONSE")
+    if forensic_decision and (forensic_decision.get("new_real_hqc_spent") != 0.0 or forensic_decision.get("new_physical_jobs_submitted") != 0):
+        errors.append("forensic decision records nonzero new physical spend")
+    if not reanalysis or not reanalysis.get("hf_reanalysis_matches") or not reanalysis.get("smoke_reanalysis_matches") or reanalysis.get("differences"):
+        errors.append("raw-result reanalysis is not reproducible")
+    if not v1_closeout or v1_closeout.get("status") != "CLOSED_CONSERVATIVELY":
+        errors.append("protocol v1 closeout missing or not conservative")
+    else:
+        protocol_sha = sha256(CAMPAIGN / "protocol.json")
+        if protocol_sha != v1_closeout.get("protocol_sha256"):
+            errors.append("protocol v1 artifact hash changed after closeout")
+        closeout_gate = v1_closeout.get("hf_gate", {})
+        for key, value in protocol.get("hf_gate", {}).items():
+            if closeout_gate.get(key) != value:
+                errors.append(f"protocol v1 HF threshold changed after closeout: {key}")
+    if not v2_readiness or v2_readiness.get("submission_permitted") is not False or v2_readiness.get("forensic_clearance") is not False:
+        errors.append("blocked v2 readiness must remain non-authorizing")
+    if not support_manifest or support_manifest.get("secret_scan", {}).get("status") != "PASS" or support_manifest.get("contains_credentials") is not False:
+        errors.append("provider support package secret-scan/credential declaration failed")
+    claim_file = CAMPAIGN / "claim_audit.json"
+    if claim_file.exists():
+        claim_payload = load(claim_file, {})
+        claims_payload = claim_payload.get("claims", {})
+        if "quantum_advantage" not in claims_payload or claims_payload["quantum_advantage"].get("status") == "SUPPORTED":
+            errors.append("quantum-advantage claim must remain unsupported")
     table_rows = []
     if smoke:
         table_rows.append({"job": "h2_smoke_10", "device": "H2-1", "shots": smoke.get("returned_shots"), "valid_fraction": smoke.get("valid_fraction"), "hf_fraction": (smoke.get("hf_count", 0) / smoke.get("returned_shots", 1)), "unique_valid": smoke.get("unique_valid"), "anchor_novel": smoke.get("anchor_novel_count"), "supports_r5": False, "supports_r10": False, "GQ_K100_r5": None, "deltaGbest_K100_r5": None, "GQ_K100_r10": None, "deltaGbest_K100_r10": None, "predicted_hqc": smoke.get("predicted_hqc"), "actual_hqc": smoke.get("actual_hqc"), "status": "smoke_only"})
@@ -133,11 +184,13 @@ def main() -> int:
         "beats_strongest_matched_classical_continuation": {"status": "UNSUPPORTED", "basis": "no supported physical fixed-budget endpoint"},
         "chemistry_informed_design_causes_improvement": {"status": "FUTURE_WORK", "basis": "no physical attribution campaign"},
         "emulator_predicts_hardware": {"status": "UNSUPPORTED", "basis": "H2 smoke is a separate transfer stratum"},
+        "forensic_decoder_and_mapping": {"status": "SUPPORTED", "basis": "provider payload reversal, source map, circuit audit, and deterministic raw reanalysis agree"},
+        "provider_job_time_calibration": {"status": "UNRESOLVED", "basis": "representative H2 snapshot is available but job-time calibration was not captured; support query prepared"},
         "hf_control_baseline": {"status": "PARTIALLY_SUPPORTED", "basis": "100-shot HF control completed at 90% validity and 90% exact-HF recovery; Wilson lower bound 0.826 makes the gate intermediate"},
         "hardware_robustness": {"status": "PARTIALLY_SUPPORTED", "basis": "HF control completed, but the 90% point estimate and 0.826 Wilson lower bound require investigation before discovery"},
         "quantum_advantage": {"status": "UNSUPPORTED", "basis": "explicitly prohibited claim"},
     }
-    (CAMPAIGN / "claim_audit.json").write_text(json.dumps({"schema_version": 1, "updated_utc": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(), "claims": claims}, indent=2) + "\n", encoding="utf-8")
+    (CAMPAIGN / "claim_audit.json").write_text(json.dumps({"schema_version": 1, "updated_utc": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(), "phase_a_decision": "WAIT_FOR_QUANTINUUM_RESPONSE", "new_real_hqc_spent": 0.0, "new_physical_jobs_submitted": 0, "claims": claims}, indent=2) + "\n", encoding="utf-8")
     report = {"schema_version": 1, "status": "PASS" if not errors else "FAIL", "errors": errors, "warnings": warnings, "controller_state": state.get("state"), "cumulative_actual_hqc": actual_total, "rows": len(table_rows), "claims": claims}
     (CAMPAIGN / "validation.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report))

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "protocol_version": "h2-physical-transfer-v2",
+  "status": "BLOCKED_PENDING_PROVIDER_RESPONSE",
+  "forensic_clearance": false,
+  "submission_permitted": false,
+  "fresh_cost_required": true,
+  "candidate_id": "generation_2_hybrid_angle_3",
+  "primary_endpoint": {"K": 100, "r": 10},
+  "secondary_endpoint": {"K": 100, "r": 5},
+  "frozen_hugr_sha256": "82bac7c068d31a52332068d697351f93ca0d3b735944e48493cd9790dfe0df4b",
+  "next_proposed_stage": "DISCOVERY_25",
+  "support_gate": {"anchor_novel_minimum_for_r5": 5, "after_shortfall_max_50_shot_jobs": 1},
+  "retained_rules": [
+    "no physical angle optimization",
+    "no Hamiltonian reranking",
+    "no classical fallback or padding",
+    "H2-1 and Helios remain separate strata",
+    "provider failures are technical missing observations",
+    "fresh cost required before any future physical submission"
+  ],
+  "blocking_reasons": [
+    "Provider/job-time calibration interpretation remains unresolved.",
+    "This blocked proposal is not an authorization-ready protocol."
+  ],
+  "v1_reference": "dc45445e44d6e6ba06b2cb9329a27508b5e0d805"
+}

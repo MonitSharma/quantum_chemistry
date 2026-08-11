@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "protocol_version": "h2-physical-transfer-v1",
+  "frozen_commit": "dc45445e44d6e6ba06b2cb9329a27508b5e0d805",
+  "protocol_sha256": "13b1cd5c1b8d06af231635a34664ab8ad7e0c6dc4ca20912c7f0c142d153ad54",
+  "status": "CLOSED_CONSERVATIVELY",
+  "reason": "HF_CONTROL_INTERMEDIATE",
+  "hqc_spent": 21.58,
+  "new_jobs_authorized": 0,
+  "physical_jobs_submitted_at_checkpoint": 2,
+  "primary_endpoint": {"K": 100, "r": 10},
+  "secondary_endpoint": {"K": 100, "r": 5},
+  "hf_gate": {
+    "strong_point_estimate_minimum": 0.9,
+    "strong_wilson_lower_minimum": 0.85,
+    "poor_wilson_upper_maximum": 0.8,
+    "observed_point_estimate": 0.9,
+    "observed_wilson_95": {"low": 0.8256343384950865, "high": 0.9447708629393249}
+  },
+  "physical_fixed_budget_result_available": false,
+  "chemistry_negative_conclusion": false,
+  "protocol_artifact_unchanged": true,
+  "zero_hqc_forensic_audit_spent": 0.0,
+  "next_decision": "WAIT_FOR_QUANTINUUM_RESPONSE"
+}

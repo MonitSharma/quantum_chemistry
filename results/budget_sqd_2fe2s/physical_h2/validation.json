@@ -31,6 +31,14 @@
       "status": "UNSUPPORTED",
       "basis": "H2 smoke is a separate transfer stratum"
     },
+    "forensic_decoder_and_mapping": {
+      "status": "SUPPORTED",
+      "basis": "provider payload reversal, source map, circuit audit, and deterministic raw reanalysis agree"
+    },
+    "provider_job_time_calibration": {
+      "status": "UNRESOLVED",
+      "basis": "representative H2 snapshot is available but job-time calibration was not captured; support query prepared"
+    },
     "hf_control_baseline": {
       "status": "PARTIALLY_SUPPORTED",
       "basis": "100-shot HF control completed at 90% validity and 90% exact-HF recovery; Wilson lower bound 0.826 makes the gate intermediate"
