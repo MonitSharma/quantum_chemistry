@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "experiment_id": "h2_hf_control_100",
+  "stage": "HF_CONTROL",
+  "hardware_stratum": "H2-1",
+  "device": "H2-1",
+  "job_reference": "5a3607ce-662d-4513-a087-f8659e0411e1",
+  "circuit_reference": "7febdef8-d828-43ce-a950-9a915cedf47f",
+  "uploaded_circuit_sha256": "ab9b41535c4df71187414d4966acdab639e8129aff8b913a9bb7ddb4fb82cdc9",
+  "primary_frozen_hugr_lineage_sha256": "82bac7c068d31a52332068d697351f93ca0d3b735944e48493cd9790dfe0df4b",
+  "control_hugr_sha256": "ae3a7deb5d54e2ed01fa79f03e0d0001a3b038125fb864a1ee0202abcc01631b",
+  "requested_shots": 100,
+  "n_qubits": 40,
+  "max_cost_hqc": 15,
+  "predicted_hqc": 13.6,
+  "provider_status_at_submission": "JobStatusEnum.SUBMITTED",
+  "submitted_utc": "2026-08-11T09:19:24.762823+00:00",
+  "physical_jobs_submitted": 1,
+  "retry_submitted": false,
+  "next_action": "wait_for_hf_completion; do_not_retry_or_submit_discovery"
+}
