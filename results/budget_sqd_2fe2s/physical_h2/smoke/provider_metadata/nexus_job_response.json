@@ -1,0 +1,204 @@
+{
+  "data": {
+    "id": "6c2ebece-c382-4539-806d-14ab8889056d",
+    "attributes": {
+      "timestamps": {
+        "created": "2026-08-11T07:59:35.437349Z",
+        "modified": "2026-08-11T08:19:08.116789Z"
+      },
+      "name": "BUDGET-SQD generation-2 H2-1 physical smoke",
+      "description": "Single authorized 10-shot H2-1 smoke test; stop after submission.",
+      "properties": {},
+      "job_type": "execute",
+      "status": {
+        "status": "COMPLETED",
+        "message": "The job is completed.",
+        "completed_time": "2026-08-11T08:19:08.116789+00:00",
+        "queued_time": "2026-08-11T07:59:40.364543+00:00",
+        "submitted_time": "2026-08-11T07:59:36.968336+00:00",
+        "cost": 7.9879999999999995
+      },
+      "definition": {
+        "job_definition_type": "execute_job_definition",
+        "backend_config": {
+          "type": "QuantinuumConfig",
+          "device_name": "H2-1",
+          "simulator": "state-vector",
+          "machine_debug": false,
+          "attempt_batching": false,
+          "allow_implicit_swaps": true,
+          "postprocess": false,
+          "noisy_simulation": true,
+          "max_batch_cost": 0.0,
+          "no_opt": true,
+          "allow_2q_gate_rebase": false,
+          "leakage_detection": false,
+          "simplify_initial": false
+        },
+        "batch_id": "",
+        "valid_check": true,
+        "language": "AUTO",
+        "target_region": "us",
+        "is_local": true,
+        "total_items": 1,
+        "items": [
+          {
+            "program_id": "b45f0836-38c4-4a27-9292-91e31d84e588",
+            "n_shots": 10,
+            "max_cost": 9.0,
+            "n_qubits": 40,
+            "item_id": 4767804,
+            "item_uuid": "67faeaa3-728f-4d1c-aac6-d9e742ce66b4",
+            "result_id": "96ea2f32-f7a2-403d-b397-e47b89a2a90f",
+            "external_handle": "67faeaa3-728f-4d1c-aac6-d9e742ce66b4",
+            "status": {
+              "status": "COMPLETED",
+              "message": "Program has completed",
+              "completed_time": "2026-08-11T08:19:01.818451+00:00",
+              "queued_time": "2026-08-11T07:59:40.034927+00:00",
+              "submitted_time": "2026-08-11T07:59:36.532687+00:00",
+              "cost": 7.9879999999999995,
+              "n_shots_completed": 10
+            },
+            "result_type": "PYTKET",
+            "has_runtime_traces": false
+          }
+        ]
+      }
+    },
+    "relationships": {
+      "creator": {
+        "links": {
+          "self": "https://nexus.quantinuum.com/api/users/v1beta/06670ab9-7f18-44f7-a501-33f41bf46757"
+        },
+        "data": {
+          "id": "06670ab9-7f18-44f7-a501-33f41bf46757",
+          "type": "user"
+        }
+      },
+      "project": {
+        "links": {
+          "self": "https://nexus.quantinuum.com/api/projects/v1beta2/d8d26a93-f74f-4b35-8345-5f6270271ed2"
+        },
+        "data": {
+          "id": "d8d26a93-f74f-4b35-8345-5f6270271ed2",
+          "type": "project"
+        }
+      },
+      "organization": {
+        "links": {
+          "self": "https://nexus.quantinuum.com/api/organizations/v1beta/5a2e0245-5bc0-421c-8d14-ed385b3a8784"
+        },
+        "data": {
+          "id": "5a2e0245-5bc0-421c-8d14-ed385b3a8784",
+          "type": "organization"
+        }
+      },
+      "programs": {
+        "links": {
+          "self": "https://nexus.quantinuum.com/api/jobs/v1beta3/6c2ebece-c382-4539-806d-14ab8889056d/relationships/programs",
+          "related": "https://nexus.quantinuum.com/api/jobs/v1beta3/6c2ebece-c382-4539-806d-14ab8889056d/programs"
+        },
+        "data": [
+          {
+            "id": "b45f0836-38c4-4a27-9292-91e31d84e588",
+            "type": "circuit"
+          }
+        ]
+      },
+      "group": {
+        "links": {
+          "self": "https://nexus.quantinuum.com/api/admin/groups/v1beta/cd12ad66-1b6a-4cd6-8b56-0c405e98830f"
+        },
+        "data": {
+          "id": "cd12ad66-1b6a-4cd6-8b56-0c405e98830f",
+          "type": "group"
+        }
+      },
+      "system": {
+        "links": {
+          "self": "https://nexus.quantinuum.com/api/systems/v1beta/9103d2e0-f313-4102-94d1-101ceb7d5a6e"
+        },
+        "data": {
+          "id": "9103d2e0-f313-4102-94d1-101ceb7d5a6e",
+          "type": "system"
+        }
+      }
+    },
+    "links": {
+      "self": "https://nexus.quantinuum.com/api/jobs/v1beta3/6c2ebece-c382-4539-806d-14ab8889056d"
+    },
+    "type": "job"
+  },
+  "included": [
+    {
+      "id": "d8d26a93-f74f-4b35-8345-5f6270271ed2",
+      "attributes": {
+        "timestamps": {
+          "created": "2026-08-11T07:47:53.988264Z",
+          "modified": "2026-08-11T07:47:53.988264Z"
+        },
+        "name": "budget-sqd-2fe2s-physical-phase4-h2",
+        "properties": {},
+        "archived": false,
+        "contents_modified": "2026-08-11T08:19:08.116789Z"
+      },
+      "relationships": {
+        "creator": {
+          "links": {
+            "self": "https://nexus.quantinuum.com/api/users/v1beta/06670ab9-7f18-44f7-a501-33f41bf46757"
+          },
+          "data": {
+            "id": "06670ab9-7f18-44f7-a501-33f41bf46757",
+            "type": "user"
+          }
+        }
+      },
+      "links": {
+        "self": "https://nexus.quantinuum.com/api/projects/v1beta2/d8d26a93-f74f-4b35-8345-5f6270271ed2"
+      },
+      "type": "project"
+    },
+    {
+      "id": "06670ab9-7f18-44f7-a501-33f41bf46757",
+      "type": "user",
+      "attributes": {
+        "username": "MonitSharma",
+        "display_name": "Monit Sharma"
+      }
+    },
+    {
+      "id": "cd12ad66-1b6a-4cd6-8b56-0c405e98830f",
+      "attributes": {
+        "name": "SMU - Hybrid Quantum-Classical Algorithms for Combinatorial Optimization",
+        "priority": 5,
+        "created": "2026-04-17T03:38:29.158827Z",
+        "l4_quota_enabled": true
+      },
+      "relationships": {
+        "organization": {
+          "data": {
+            "id": "5a2e0245-5bc0-421c-8d14-ed385b3a8784",
+            "type": "organization"
+          }
+        }
+      },
+      "links": {
+        "self": "https://nexus.quantinuum.com/api/admin/groups/v1beta/cd12ad66-1b6a-4cd6-8b56-0c405e98830f"
+      },
+      "type": "group"
+    },
+    {
+      "id": "9103d2e0-f313-4102-94d1-101ceb7d5a6e",
+      "attributes": {
+        "name": "H2-1",
+        "provider_name": "Quantinuum"
+      },
+      "relationships": {},
+      "links": {
+        "self": "https://nexus.quantinuum.com/api/systems/v1beta/9103d2e0-f313-4102-94d1-101ceb7d5a6e"
+      },
+      "type": "system"
+    }
+  ]
+}

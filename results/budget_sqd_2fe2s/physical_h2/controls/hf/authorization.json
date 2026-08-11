@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "experiment_id": "h2_hf_control_100",
+  "state": "COSTED_NOT_AUTHORIZED",
+  "physical_execution_allowed": false,
+  "physical_execution_submitted": false,
+  "fresh_cost_required_for_submission": true,
+  "costing_record": "controls/hf/costing.json",
+  "next_gate": "HF_CONTROL_SUBMISSION_REQUIRES_EXPLICIT_USER_AUTHORIZATION_AFTER_COST_REVIEW"
+}

@@ -1,0 +1,606 @@
+{
+  "data": {
+    "id": "96ea2f32-f7a2-403d-b397-e47b89a2a90f",
+    "attributes": {
+      "qubits": [],
+      "bits": [
+        [
+          "c",
+          [
+            39
+          ]
+        ],
+        [
+          "c",
+          [
+            38
+          ]
+        ],
+        [
+          "c",
+          [
+            37
+          ]
+        ],
+        [
+          "c",
+          [
+            36
+          ]
+        ],
+        [
+          "c",
+          [
+            35
+          ]
+        ],
+        [
+          "c",
+          [
+            34
+          ]
+        ],
+        [
+          "c",
+          [
+            33
+          ]
+        ],
+        [
+          "c",
+          [
+            32
+          ]
+        ],
+        [
+          "c",
+          [
+            31
+          ]
+        ],
+        [
+          "c",
+          [
+            30
+          ]
+        ],
+        [
+          "c",
+          [
+            29
+          ]
+        ],
+        [
+          "c",
+          [
+            28
+          ]
+        ],
+        [
+          "c",
+          [
+            27
+          ]
+        ],
+        [
+          "c",
+          [
+            26
+          ]
+        ],
+        [
+          "c",
+          [
+            25
+          ]
+        ],
+        [
+          "c",
+          [
+            24
+          ]
+        ],
+        [
+          "c",
+          [
+            23
+          ]
+        ],
+        [
+          "c",
+          [
+            22
+          ]
+        ],
+        [
+          "c",
+          [
+            21
+          ]
+        ],
+        [
+          "c",
+          [
+            20
+          ]
+        ],
+        [
+          "c",
+          [
+            19
+          ]
+        ],
+        [
+          "c",
+          [
+            18
+          ]
+        ],
+        [
+          "c",
+          [
+            17
+          ]
+        ],
+        [
+          "c",
+          [
+            16
+          ]
+        ],
+        [
+          "c",
+          [
+            15
+          ]
+        ],
+        [
+          "c",
+          [
+            14
+          ]
+        ],
+        [
+          "c",
+          [
+            13
+          ]
+        ],
+        [
+          "c",
+          [
+            12
+          ]
+        ],
+        [
+          "c",
+          [
+            11
+          ]
+        ],
+        [
+          "c",
+          [
+            10
+          ]
+        ],
+        [
+          "c",
+          [
+            9
+          ]
+        ],
+        [
+          "c",
+          [
+            8
+          ]
+        ],
+        [
+          "c",
+          [
+            7
+          ]
+        ],
+        [
+          "c",
+          [
+            6
+          ]
+        ],
+        [
+          "c",
+          [
+            5
+          ]
+        ],
+        [
+          "c",
+          [
+            4
+          ]
+        ],
+        [
+          "c",
+          [
+            3
+          ]
+        ],
+        [
+          "c",
+          [
+            2
+          ]
+        ],
+        [
+          "c",
+          [
+            1
+          ]
+        ],
+        [
+          "c",
+          [
+            0
+          ]
+        ]
+      ],
+      "counts": [],
+      "shots": {
+        "width": 40,
+        "array": [
+          [
+            7,
+            255,
+            240,
+            127,
+            255
+          ],
+          [
+            135,
+            187,
+            240,
+            127,
+            255
+          ],
+          [
+            14,
+            255,
+            240,
+            127,
+            255
+          ],
+          [
+            23,
+            182,
+            240,
+            127,
+            255
+          ],
+          [
+            7,
+            255,
+            240,
+            127,
+            255
+          ],
+          [
+            7,
+            191,
+            240,
+            127,
+            255
+          ],
+          [
+            7,
+            255,
+            240,
+            127,
+            255
+          ],
+          [
+            7,
+            255,
+            240,
+            127,
+            255
+          ],
+          [
+            7,
+            255,
+            240,
+            127,
+            255
+          ],
+          [
+            7,
+            255,
+            240,
+            127,
+            255
+          ]
+        ]
+      },
+      "timestamps": {
+        "created": "2026-08-11T08:19:08.052193Z",
+        "modified": "2026-08-11T08:19:08.093858Z"
+      },
+      "name": "H2-1 Execution Result",
+      "properties": {},
+      "counts_formatted": [
+        {
+          "bitstring": "0000011110111111111100000111111111111111",
+          "count": 1
+        },
+        {
+          "bitstring": "0000011111111111111100000111111111111111",
+          "count": 6
+        },
+        {
+          "bitstring": "0000111011111111111100000111111111111111",
+          "count": 1
+        },
+        {
+          "bitstring": "0001011110110110111100000111111111111111",
+          "count": 1
+        },
+        {
+          "bitstring": "1000011110111011111100000111111111111111",
+          "count": 1
+        }
+      ]
+    },
+    "relationships": {
+      "creator": {
+        "links": {
+          "self": "https://nexus.quantinuum.com/api/users/v1beta/06670ab9-7f18-44f7-a501-33f41bf46757"
+        },
+        "data": {
+          "id": "06670ab9-7f18-44f7-a501-33f41bf46757",
+          "type": "user"
+        }
+      },
+      "project": {
+        "links": {
+          "self": "https://nexus.quantinuum.com/api/projects/v1beta2/d8d26a93-f74f-4b35-8345-5f6270271ed2"
+        },
+        "data": {
+          "id": "d8d26a93-f74f-4b35-8345-5f6270271ed2",
+          "type": "project"
+        }
+      },
+      "circuit": {
+        "links": {
+          "self": "https://nexus.quantinuum.com/api/circuits/v1beta2/b45f0836-38c4-4a27-9292-91e31d84e588"
+        },
+        "data": {
+          "id": "b45f0836-38c4-4a27-9292-91e31d84e588",
+          "type": "circuit"
+        }
+      },
+      "program": {
+        "links": {
+          "self": "https://nexus.quantinuum.com/api/programs/v1beta?filter[id]=b45f0836-38c4-4a27-9292-91e31d84e588"
+        },
+        "data": {
+          "id": "b45f0836-38c4-4a27-9292-91e31d84e588",
+          "type": "circuit"
+        }
+      },
+      "backend_snapshot": {
+        "links": {
+          "self": "https://nexus.quantinuum.com/api/backend_snapshots/v1beta/c5868e43-3a19-4059-bd7f-aa1c0f9f24c3"
+        },
+        "data": {
+          "id": "c5868e43-3a19-4059-bd7f-aa1c0f9f24c3",
+          "type": "backend_snapshot"
+        }
+      }
+    },
+    "links": {
+      "self": "https://nexus.quantinuum.com/api/results/v1beta3/96ea2f32-f7a2-403d-b397-e47b89a2a90f"
+    },
+    "type": "result"
+  },
+  "included": [
+    {
+      "id": "d8d26a93-f74f-4b35-8345-5f6270271ed2",
+      "attributes": {
+        "timestamps": {
+          "created": "2026-08-11T07:47:53.988264Z",
+          "modified": "2026-08-11T07:47:53.988264Z"
+        },
+        "name": "budget-sqd-2fe2s-physical-phase4-h2",
+        "properties": {},
+        "archived": false,
+        "contents_modified": "2026-08-11T08:19:08.116789Z"
+      },
+      "relationships": {
+        "creator": {
+          "links": {
+            "self": "https://nexus.quantinuum.com/api/users/v1beta/06670ab9-7f18-44f7-a501-33f41bf46757"
+          },
+          "data": {
+            "id": "06670ab9-7f18-44f7-a501-33f41bf46757",
+            "type": "user"
+          }
+        }
+      },
+      "links": {
+        "self": "https://nexus.quantinuum.com/api/projects/v1beta2/d8d26a93-f74f-4b35-8345-5f6270271ed2"
+      },
+      "type": "project"
+    },
+    {
+      "id": "06670ab9-7f18-44f7-a501-33f41bf46757",
+      "type": "user",
+      "attributes": {
+        "username": "MonitSharma",
+        "display_name": "Monit Sharma"
+      }
+    },
+    {
+      "id": "b45f0836-38c4-4a27-9292-91e31d84e588",
+      "attributes": {
+        "timestamps": {
+          "created": "2026-08-11T07:56:59.061650Z",
+          "modified": "2026-08-11T07:56:59.124332Z"
+        },
+        "name": "phase4-generation-2-h2-smoke",
+        "description": "H2-1 serialization of frozen generation-2 candidate; native pytket CircuitRef, 40 qubits, 40 measurements",
+        "properties": {},
+        "program_type": "circuit"
+      },
+      "relationships": {
+        "creator": {
+          "links": {
+            "self": "https://nexus.quantinuum.com/api/users/v1beta/06670ab9-7f18-44f7-a501-33f41bf46757"
+          },
+          "data": {
+            "id": "06670ab9-7f18-44f7-a501-33f41bf46757",
+            "type": "user"
+          }
+        },
+        "project": {
+          "links": {
+            "self": "https://nexus.quantinuum.com/api/projects/v1beta2/d8d26a93-f74f-4b35-8345-5f6270271ed2"
+          },
+          "data": {
+            "id": "d8d26a93-f74f-4b35-8345-5f6270271ed2",
+            "type": "project"
+          }
+        }
+      },
+      "links": {
+        "self": "https://nexus.quantinuum.com/api/programs/v1beta?filter[id]=b45f0836-38c4-4a27-9292-91e31d84e588"
+      },
+      "type": "circuit"
+    },
+    {
+      "id": "b45f0836-38c4-4a27-9292-91e31d84e588",
+      "attributes": {
+        "name": "phase4-generation-2-h2-smoke",
+        "phase": "(not included)",
+        "qubits": [],
+        "bits": [],
+        "commands": [],
+        "created_qubits": [],
+        "discarded_qubits": [],
+        "implicit_permutation": [],
+        "timestamps": {
+          "created": "2026-08-11T07:56:59.061650Z",
+          "modified": "2026-08-11T07:56:59.124332Z"
+        },
+        "description": "H2-1 serialization of frozen generation-2 candidate; native pytket CircuitRef, 40 qubits, 40 measurements",
+        "properties": {},
+        "digest": "(not included)"
+      },
+      "relationships": {
+        "creator": {
+          "links": {
+            "self": "https://nexus.quantinuum.com/api/users/v1beta/06670ab9-7f18-44f7-a501-33f41bf46757"
+          },
+          "data": {
+            "id": "06670ab9-7f18-44f7-a501-33f41bf46757",
+            "type": "user"
+          }
+        },
+        "project": {
+          "links": {
+            "self": "https://nexus.quantinuum.com/api/projects/v1beta2/d8d26a93-f74f-4b35-8345-5f6270271ed2"
+          },
+          "data": {
+            "id": "d8d26a93-f74f-4b35-8345-5f6270271ed2",
+            "type": "project"
+          }
+        }
+      },
+      "links": {
+        "self": "https://nexus.quantinuum.com/api/circuits/v1beta2/b45f0836-38c4-4a27-9292-91e31d84e588"
+      },
+      "type": "circuit"
+    },
+    {
+      "id": "c5868e43-3a19-4059-bd7f-aa1c0f9f24c3",
+      "attributes": {
+        "name": "H2-1 Snapshot",
+        "device_name": "H2-1",
+        "version": "0.1.0",
+        "device": {
+          "nodes": [],
+          "edges": [],
+          "node_label": "FCNode",
+          "n_nodes": 56,
+          "fully_connected": true
+        },
+        "gate_set": [
+          "RZZ",
+          "Rxxyyzz",
+          "Rz",
+          "U1q",
+          "ZZ"
+        ],
+        "n_cl_reg": 4000,
+        "supports_fast_feedforward": true,
+        "supports_reset": true,
+        "supports_midcircuit_measurement": true,
+        "misc": {
+          "noise_specs": {
+            "date": "2025-04-30",
+            "spam_error": {
+              "p_meas_0": 0.0006,
+              "p_meas_1": 0.00139,
+              "p_meas_0_unc": 8.16e-05,
+              "p_meas_1_unc": 0.000124
+            },
+            "memory_error": {
+              "memory_error": 0.000203,
+              "memory_error_unc": 2.34e-05
+            },
+            "1q_gate_error": {
+              "p1": 1.89e-05,
+              "p1_unc": 4.23e-06
+            },
+            "2q_gate_error": {
+              "p2": 0.00105,
+              "p2_unc": 8.08e-05
+            },
+            "crosstalk_error": {
+              "p_crosstalk_meas": 6.65e-06,
+              "p_crosstalk_meas_unc": 8.98e-07
+            }
+          }
+        },
+        "timestamps": {
+          "created": "2026-08-11T08:19:07.891404Z",
+          "modified": "2026-08-11T08:19:07.972227Z"
+        },
+        "properties": {}
+      },
+      "relationships": {
+        "creator": {
+          "links": {
+            "self": "https://nexus.quantinuum.com/api/users/v1beta/06670ab9-7f18-44f7-a501-33f41bf46757"
+          },
+          "data": {
+            "id": "06670ab9-7f18-44f7-a501-33f41bf46757",
+            "type": "user"
+          }
+        },
+        "project": {
+          "links": {
+            "self": "https://nexus.quantinuum.com/api/projects/v1beta2/d8d26a93-f74f-4b35-8345-5f6270271ed2"
+          },
+          "data": {
+            "id": "d8d26a93-f74f-4b35-8345-5f6270271ed2",
+            "type": "project"
+          }
+        }
+      },
+      "links": {
+        "self": "https://nexus.quantinuum.com/api/backend_snapshots/v1beta/c5868e43-3a19-4059-bd7f-aa1c0f9f24c3"
+      },
+      "type": "backend_snapshot"
+    }
+  ]
+}

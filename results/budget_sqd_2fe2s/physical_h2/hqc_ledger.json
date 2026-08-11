@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "hardware_stratum": "H2-1",
+  "max_single_physical_job_hqc": 50,
+  "max_stage_hqc": 125,
+  "max_new_campaign_hqc": 250,
+  "cumulative_actual_hqc": 7.98,
+  "rows": [
+    {
+      "stage": "smoke",
+      "experiment_id": "h2_smoke_10",
+      "device": "H2-1",
+      "shots": 10,
+      "status": "completed",
+      "predicted_hqc": 7.988,
+      "actual_hqc": 7.98,
+      "cumulative_actual_hqc": 7.98,
+      "scientific_gate": "engineering_transfer",
+      "gate_result": "complete",
+      "job_id": "6c2ebece-c382-4539-806d-14ab8889056d",
+      "notes": "Smoke only; H2 and Helios strata are not pooled."
+    }
+  ]
+}

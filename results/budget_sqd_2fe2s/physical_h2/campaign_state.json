@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "controller": "h2_campaign_controller",
+  "hardware_stratum": "H2-1",
+  "state": "HF_CONTROL_REQUIRED",
+  "next_action": "prepare and fresh-cost the 100-shot H2-1 Hartree-Fock control; do not submit yet",
+  "submission_permitted": false,
+  "cumulative_actual_hqc": 7.98,
+  "remaining_new_campaign_hqc": 242.02,
+  "ledger_rows": 1,
+  "physical_job_ids": [
+    "6c2ebece-c382-4539-806d-14ab8889056d"
+  ],
+  "duplicate_job_ids": [],
+  "smoke_completed": true,
+  "hf_control_present": false,
+  "hf_gate": null,
+  "primary_25_present": false,
+  "primary_50_present": false,
+  "primary_completed": 0,
+  "pooling_forbidden": true,
+  "provider_failures_are_not_negative_chemistry": true
+}
