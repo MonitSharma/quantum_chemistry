@@ -5,6 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 CAMPAIGN = ROOT / "results" / "budget_sqd_2fe2s" / "physical_h2"
+PHASE4 = ROOT / "results" / "budget_sqd_2fe2s" / "physical_phase4"
 
 
 def load(path: Path, default=None):
@@ -146,6 +147,16 @@ def main() -> int:
         errors.append("forensic decision records nonzero new physical spend")
     if not reanalysis or not reanalysis.get("hf_reanalysis_matches") or not reanalysis.get("smoke_reanalysis_matches") or reanalysis.get("differences"):
         errors.append("raw-result reanalysis is not reproducible")
+    if reanalysis:
+        for relative, expected_hash in reanalysis.get("immutable_raw_file_sha256", {}).items():
+            path = ROOT / relative
+            if not path.exists() or sha256(path) != expected_hash:
+                errors.append(f"immutable raw evidence hash changed: {relative}")
+        frozen_inputs = load(PHASE4 / "frozen_inputs.json", {})
+        decoder_record = frozen_inputs.get("frozen_files", {}).get("decoder", {})
+        decoder_path = ROOT / "scripts" / "validation" / "run_helios_1e_campaign.py"
+        if decoder_record and (not decoder_path.exists() or sha256(decoder_path) != decoder_record.get("sha256")):
+            errors.append("decoder changed without provenance")
     if not v1_closeout or v1_closeout.get("status") != "CLOSED_CONSERVATIVELY":
         errors.append("protocol v1 closeout missing or not conservative")
     else:
