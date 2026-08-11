@@ -42,6 +42,7 @@ def main() -> int:
     v2_50_submission = load(CAMPAIGN / "v2" / "discovery" / "primary_50" / "submission.json")
     v2_50_analysis = load(CAMPAIGN / "v2" / "discovery" / "primary_50" / "analysis.json")
     v2_50_duplicate_audit = load(CAMPAIGN / "v2" / "discovery" / "primary_50" / "duplicate_submission_audit.json")
+    v2_closeout = load(CAMPAIGN / "v2" / "discovery_closeout.json")
     support_manifest = load(CAMPAIGN / "provider_support_package" / "support_manifest.json")
     if not protocol:
         errors.append("missing protocol")
@@ -109,6 +110,12 @@ def main() -> int:
     actual_total = sum(float(row["actual_hqc"]) for row in rows if row.get("actual_hqc") not in (None, ""))
     if abs(actual_total - float(ledger.get("cumulative_actual_hqc", -1))) > 1e-9:
         errors.append("ledger cumulative actual HQC mismatch")
+    running_total = 0.0
+    for row in rows:
+        if row.get("actual_hqc") not in (None, ""):
+            running_total += float(row["actual_hqc"])
+        if row.get("cumulative_actual_hqc") not in (None, "") and abs(float(row["cumulative_actual_hqc"]) - running_total) > 1e-9:
+            errors.append(f"ledger per-row cumulative HQC mismatch: {row.get('experiment_id')}")
     csv_ledger_path = CAMPAIGN / "hqc_ledger.csv"
     if not csv_ledger_path.exists():
         errors.append("missing CSV HQC ledger")
@@ -200,7 +207,7 @@ def main() -> int:
         errors.append("protocol v2 must have an explicit costing or DISCOVERY_25 authorization state")
     if v2_protocol and (v2_protocol.get("fresh_cost_required") is not True or v2_protocol.get("discovery_stage_budget_hqc", {}).get("maximum_incremental_physical_spend_before_replication_review") != 50):
         errors.append("protocol v2 cost gate is invalid")
-    if not v2_readiness or v2_readiness.get("forensic_clearance") is not True or v2_readiness.get("next_proposed_stage") not in {"DISCOVERY_25", "DISCOVERY_50"}:
+    if not v2_readiness or v2_readiness.get("forensic_clearance") is not True or v2_readiness.get("next_proposed_stage") not in {"DISCOVERY_25", "DISCOVERY_50", "DISCOVERY_50_ANALYZED_STOP_OR_REVIEW", "REPLICATION_100_REVIEW"}:
         errors.append("v2 readiness forensic clearance or next stage is invalid")
     if v2_authorization:
         auth_status = v2_authorization.get("status")
@@ -237,6 +244,13 @@ def main() -> int:
             errors.append("50-shot duplicate submission was not cancelled at zero HQC")
         if v2_50_submission and v2_50_submission.get("job_reference") != v2_50_duplicate_audit.get("canonical_job_reference"):
             errors.append("50-shot submission artifact does not identify the canonical job")
+    if v2_closeout:
+        if v2_closeout.get("status") != "CLOSED_AFTER_DISCOVERY_50" or abs(float(v2_closeout.get("actual_hqc_total", -1)) - actual_total) > 1e-9:
+            errors.append("v2 discovery closeout status or total is invalid")
+        if v2_closeout.get("primary_r10_support_feasible") is not False or v2_closeout.get("secondary_r5_utility_positive") is not True or v2_closeout.get("hundred_shot_jobs_submitted") != 0:
+            errors.append("v2 discovery closeout does not encode the support-limited stop gate")
+    else:
+        errors.append("v2 discovery closeout artifact is missing")
     if not v2_cost_summary or v2_cost_summary.get("costing_status") != "FRESH_H2_1SC_COSTS_CAPTURED":
         errors.append("fresh v2 H2-1SC cost summary is missing")
     else:
@@ -326,11 +340,19 @@ def main() -> int:
         v2_decision = "V2_READY_FOR_FRESH_COSTING"
     if v2_50_submission and not v2_50_analysis:
         v2_decision = "DISCOVERY_50_SUBMITTED_PENDING_ANALYSIS"
+    if v2_50_analysis:
+        r50_support = int(v2_50_analysis.get("unique_anchor_novel_r10", 0))
+        r50_r5_support = int(v2_50_analysis.get("unique_anchor_novel_r5", 0))
+        r50_delta = ((v2_50_analysis.get("fixed_budget_metrics") or {}).get("r5", {}).get("deltaGbest_Eh"))
+        discovery_status = "SUPPORTED" if r50_support >= 10 else ("PARTIALLY_SUPPORTED" if r50_r5_support >= 5 else "UNSUPPORTED")
+        fixed_status = "PARTIALLY_SUPPORTED" if r50_delta is not None and r50_delta > 0 else "UNSUPPORTED"
+        classical_status = "UNSUPPORTED"  # the primary r10 endpoint is support-short and has no valid primary delta
+        v2_decision = "DISCOVERY_50_ANALYZED_STOP_OR_REVIEW" if r50_support < 10 else "REPLICATION_100_REVIEW"
     claims = {
         "physical_hardware_execution": {"status": "SUPPORTED", "basis": "completed H2-1 smoke and provider metadata"},
-        "reproducible_physical_determinant_discovery": {"status": discovery_status, "basis": "v2 DISCOVERY_25 support gate and immutable decoded result" if v2_analysis else ("one authorized 25-shot H2-1 job is submitted; analysis pending" if v2_submission else "one non-HF anchor-novel determinant in a 10-shot smoke; no replication")},
-        "physical_fixed_budget_improvement": {"status": fixed_status, "basis": "v2 fixed-budget utility metrics" if v2_analysis else ("v2 DISCOVERY_25 result is pending" if v2_submission else "smoke has only one anchor-novel determinant and no strict K=100 endpoint")},
-        "beats_strongest_matched_classical_continuation": {"status": classical_status, "basis": "v2 deltaGbest metric" if v2_analysis else ("v2 DISCOVERY_25 result is pending" if v2_submission else "no supported physical fixed-budget endpoint")},
+        "reproducible_physical_determinant_discovery": {"status": discovery_status, "basis": "v2 DISCOVERY_50 support gate and immutable decoded result" if v2_50_analysis else ("v2 DISCOVERY_25 support gate and immutable decoded result" if v2_analysis else ("one authorized 25-shot H2-1 job is submitted; analysis pending" if v2_submission else "one non-HF anchor-novel determinant in a 10-shot smoke; no replication"))},
+        "physical_fixed_budget_improvement": {"status": fixed_status, "basis": "v2 fixed-budget utility metrics" if v2_50_analysis or v2_analysis else ("v2 DISCOVERY_25 result is pending" if v2_submission else "smoke has only one anchor-novel determinant and no strict K=100 endpoint")},
+        "beats_strongest_matched_classical_continuation": {"status": classical_status, "basis": "primary r10 endpoint is support-short; secondary r5 utility is positive but not the preregistered primary claim" if v2_50_analysis else ("v2 deltaGbest metric" if v2_analysis else ("v2 DISCOVERY_25 result is pending" if v2_submission else "no supported physical fixed-budget endpoint"))},
         "chemistry_informed_design_causes_improvement": {"status": "FUTURE_WORK", "basis": "no physical attribution campaign"},
         "emulator_predicts_hardware": {"status": "UNSUPPORTED", "basis": "H2 smoke is a separate transfer stratum"},
         "forensic_decoder_and_mapping": {"status": "SUPPORTED", "basis": "provider payload reversal, source map, circuit audit, and deterministic raw reanalysis agree"},

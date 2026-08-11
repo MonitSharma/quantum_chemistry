@@ -7,7 +7,7 @@
   "hf_circuit_verified": true,
   "provider_job_time_calibration_available": false,
   "provider_calibration_uncertainty_accepted_as_limitation": true,
-  "next_proposed_stage": "DISCOVERY_50",
+  "next_proposed_stage": "DISCOVERY_50_ANALYZED_STOP_OR_REVIEW",
   "submission_permitted": false,
   "fresh_cost_required": true,
   "discovery_stage_budget_hqc": 50,
@@ -15,7 +15,7 @@
   "real_hqc_spent_during_v2_preparation": 0,
   "blocking_reasons": [],
   "v1_reference": "dc45445e44d6e6ba06b2cb9329a27508b5e0d805",
-  "status": "DISCOVERY_50_SUBMITTED_PENDING_ANALYSIS",
+  "status": "DISCOVERY_50_COMPLETED",
   "authorization_stage": "H2_V2_DISCOVERY_50_ONLY",
   "authorization_reference": "v2/authorization/discovery_50_authorization.json",
   "job_reference": "46df418b-1b3a-44af-9c82-3a00c32f63af"

@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "protocol_version": "h2-physical-transfer-v2",
-  "status": "DISCOVERY_50_SUBMITTED",
+  "status": "DISCOVERY_50_COMPLETED",
   "amendment_basis": "no-provider-response-zero-hqc-forensic-amendment",
   "v1_reference": "dc45445e44d6e6ba06b2cb9329a27508b5e0d805",
   "forensic_clearance": true,
@@ -20,7 +20,7 @@
     "r": 5
   },
   "frozen_hugr_sha256": "82bac7c068d31a52332068d697351f93ca0d3b735944e48493cd9790dfe0df4b",
-  "next_proposed_stage": "DISCOVERY_50",
+  "next_proposed_stage": "DISCOVERY_50_ANALYZED_STOP_OR_REVIEW",
   "submission_permitted": false,
   "fresh_cost_required": true,
   "discovery_stage_budget_hqc": {

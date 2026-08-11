@@ -4,7 +4,7 @@
   "max_single_physical_job_hqc": 50,
   "max_stage_hqc": 125,
   "max_new_campaign_hqc": 250,
-  "cumulative_actual_hqc": 34.05,
+  "cumulative_actual_hqc": 53.98,
   "rows": [
     {
       "stage": "smoke",
@@ -53,12 +53,12 @@
       "experiment_id": "h2_v2_discovery_50",
       "device": "H2-1",
       "shots": 50,
-      "status": "submitted",
+      "status": "completed",
       "predicted_hqc": 19.939999999999998,
-      "actual_hqc": null,
-      "cumulative_actual_hqc": 34.05,
+      "actual_hqc": 19.93,
+      "cumulative_actual_hqc": 53.98,
       "scientific_gate": "DISCOVERY_50",
-      "gate_result": "submitted_pending_analysis_duplicate_resolved",
+      "gate_result": "r5_utility_positive",
       "job_id": "46df418b-1b3a-44af-9c82-3a00c32f63af",
       "notes": "Canonical 50-shot job retained; later duplicate was cancelled before execution at 0 HQC."
     }

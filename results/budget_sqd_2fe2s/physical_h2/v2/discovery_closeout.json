@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "status": "CLOSED_AFTER_DISCOVERY_50",
+  "protocol_version": "h2-physical-transfer-v2",
+  "candidate_id": "generation_2_hybrid_angle_3",
+  "device": "H2-1",
+  "primary_endpoint": {"K": 100, "r": 10},
+  "secondary_endpoint": {"K": 100, "r": 5},
+  "jobs": [
+    {
+      "experiment_id": "h2_v2_discovery_25",
+      "job_reference": "63679458-16c1-47e8-a823-4860efad8b4a",
+      "shots": 25,
+      "returned_shots": 25,
+      "particle_validity": 0.76,
+      "unique_anchor_novel_r10": 5,
+      "unique_anchor_novel_r5": 5,
+      "GQ_K100_r5": 0.013259520835845251,
+      "deltaGbest_r5_Eh": 0.011747205484923029,
+      "actual_hqc": 12.47,
+      "gate": "G_B_SUPPORT_R5_ONLY_EVALUATE_UTILITY"
+    },
+    {
+      "experiment_id": "h2_v2_discovery_50",
+      "job_reference": "46df418b-1b3a-44af-9c82-3a00c32f63af",
+      "shots": 50,
+      "returned_shots": 50,
+      "particle_validity": 0.68,
+      "unique_anchor_novel_r10": 6,
+      "unique_anchor_novel_r5": 6,
+      "GQ_K100_r5": 0.005800340612978516,
+      "deltaGbest_r5_Eh": 0.004288025262056294,
+      "actual_hqc": 19.93,
+      "gate": "H2_R5_SUPPORTED_R10_UNSUPPORTED_EVALUATE_UTILITY"
+    }
+  ],
+  "actual_hqc_total": 53.98,
+  "v2_incremental_actual_hqc": 32.4,
+  "discovery_stage_hard_ceiling_hqc": 50,
+  "shots_pooled": false,
+  "primary_r10_support_feasible": false,
+  "secondary_r5_utility_positive": true,
+  "hundred_shot_jobs_submitted": 0,
+  "follow_up_authorization": "REQUIRES_NEW_PROSPECTIVE_AUTHORIZATION",
+  "duplicate_audit": "v2/discovery/primary_50/duplicate_submission_audit.json",
+  "frozen_scientific_hugr": "82bac7c068d31a52332068d697351f93ca0d3b735944e48493cd9790dfe0df4b"
+}

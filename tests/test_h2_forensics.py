@@ -66,4 +66,4 @@ def test_reanalysis_is_deterministic_and_campaign_is_closed():
     assert v2["submission_permitted"] is False
     assert v2["forensic_clearance"] is True
     assert v2["authorization_stage"] == "H2_V2_DISCOVERY_50_ONLY"
-    assert v2["status"] == "DISCOVERY_50_SUBMITTED_PENDING_ANALYSIS"
+    assert v2["status"] == "DISCOVERY_50_COMPLETED"

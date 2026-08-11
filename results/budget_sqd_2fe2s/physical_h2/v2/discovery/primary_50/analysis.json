@@ -1,0 +1,317 @@
+{
+  "schema_version": 1,
+  "protocol_version": "h2-physical-transfer-v2",
+  "stage": "DISCOVERY_50",
+  "candidate_id": "generation_2_hybrid_angle_3",
+  "device": "H2-1",
+  "job_reference": "46df418b-1b3a-44af-9c82-3a00c32f63af",
+  "circuit_reference": "b45f0836-38c4-4a27-9292-91e31d84e588",
+  "uploaded_circuit_sha256": "82615040f5110c37b3802dee1d001c3fc04e144843815d77ec760f3f6ccf774f",
+  "scientific_hugr_lineage": "82bac7c068d31a52332068d697351f93ca0d3b735944e48493cd9790dfe0df4b",
+  "requested_shots": 50,
+  "returned_shots": 50,
+  "bits_per_shot": 40,
+  "alpha_beta_layout": "c00..c19 alpha and c20..c39 beta, canonical pytket get_shots ordering",
+  "particle_valid_shots": 34,
+  "particle_invalid_shots": 16,
+  "particle_validity": 0.68,
+  "unique_valid_determinants": 7,
+  "unique_anchor_novel_r10": 6,
+  "unique_anchor_novel_r5": 6,
+  "anchor_sizes": {
+    "r10": 90,
+    "r5": 95
+  },
+  "hf_exact_recovery_count": 27,
+  "hf_exact_recovery_rate": 0.54,
+  "hamming_distance_from_hf_histogram": {
+    "0": 27,
+    "1": 12,
+    "2": 6,
+    "3": 2,
+    "4": 3
+  },
+  "invalid_sector_rows": [
+    {
+      "shot_index": 3,
+      "alpha_count": 17,
+      "beta_count": 15,
+      "delta_n_alpha": 2,
+      "delta_n_beta": 0,
+      "hamming_distance_from_hf": 4
+    },
+    {
+      "shot_index": 7,
+      "alpha_count": 14,
+      "beta_count": 15,
+      "delta_n_alpha": -1,
+      "delta_n_beta": 0,
+      "hamming_distance_from_hf": 1
+    },
+    {
+      "shot_index": 11,
+      "alpha_count": 14,
+      "beta_count": 15,
+      "delta_n_alpha": -1,
+      "delta_n_beta": 0,
+      "hamming_distance_from_hf": 1
+    },
+    {
+      "shot_index": 15,
+      "alpha_count": 14,
+      "beta_count": 15,
+      "delta_n_alpha": -1,
+      "delta_n_beta": 0,
+      "hamming_distance_from_hf": 1
+    },
+    {
+      "shot_index": 21,
+      "alpha_count": 16,
+      "beta_count": 15,
+      "delta_n_alpha": 1,
+      "delta_n_beta": 0,
+      "hamming_distance_from_hf": 1
+    },
+    {
+      "shot_index": 22,
+      "alpha_count": 16,
+      "beta_count": 15,
+      "delta_n_alpha": 1,
+      "delta_n_beta": 0,
+      "hamming_distance_from_hf": 1
+    },
+    {
+      "shot_index": 24,
+      "alpha_count": 16,
+      "beta_count": 15,
+      "delta_n_alpha": 1,
+      "delta_n_beta": 0,
+      "hamming_distance_from_hf": 3
+    },
+    {
+      "shot_index": 25,
+      "alpha_count": 15,
+      "beta_count": 16,
+      "delta_n_alpha": 0,
+      "delta_n_beta": 1,
+      "hamming_distance_from_hf": 3
+    },
+    {
+      "shot_index": 26,
+      "alpha_count": 15,
+      "beta_count": 16,
+      "delta_n_alpha": 0,
+      "delta_n_beta": 1,
+      "hamming_distance_from_hf": 1
+    },
+    {
+      "shot_index": 30,
+      "alpha_count": 15,
+      "beta_count": 16,
+      "delta_n_alpha": 0,
+      "delta_n_beta": 1,
+      "hamming_distance_from_hf": 1
+    },
+    {
+      "shot_index": 39,
+      "alpha_count": 14,
+      "beta_count": 15,
+      "delta_n_alpha": -1,
+      "delta_n_beta": 0,
+      "hamming_distance_from_hf": 1
+    },
+    {
+      "shot_index": 42,
+      "alpha_count": 15,
+      "beta_count": 16,
+      "delta_n_alpha": 0,
+      "delta_n_beta": 1,
+      "hamming_distance_from_hf": 1
+    },
+    {
+      "shot_index": 43,
+      "alpha_count": 14,
+      "beta_count": 14,
+      "delta_n_alpha": -1,
+      "delta_n_beta": -1,
+      "hamming_distance_from_hf": 4
+    },
+    {
+      "shot_index": 44,
+      "alpha_count": 16,
+      "beta_count": 15,
+      "delta_n_alpha": 1,
+      "delta_n_beta": 0,
+      "hamming_distance_from_hf": 1
+    },
+    {
+      "shot_index": 46,
+      "alpha_count": 15,
+      "beta_count": 14,
+      "delta_n_alpha": 0,
+      "delta_n_beta": -1,
+      "hamming_distance_from_hf": 1
+    },
+    {
+      "shot_index": 48,
+      "alpha_count": 15,
+      "beta_count": 16,
+      "delta_n_alpha": 0,
+      "delta_n_beta": 1,
+      "hamming_distance_from_hf": 1
+    }
+  ],
+  "valid_determinant_frequencies": {
+    "32767:32767": 27,
+    "557054:32767": 2,
+    "32767:65533": 1,
+    "557039:32767": 1,
+    "98287:32767": 1,
+    "130045:32767": 1,
+    "32767:290815": 1
+  },
+  "support_rows": [
+    {
+      "alpha": 32767,
+      "beta": 32767,
+      "count": 27,
+      "first_seen_shot": 0,
+      "is_hf": true,
+      "anchor_novel_r10": false,
+      "anchor_novel_r5": false,
+      "excitation_rank_from_hf": 0
+    },
+    {
+      "alpha": 557054,
+      "beta": 32767,
+      "count": 2,
+      "first_seen_shot": 1,
+      "is_hf": false,
+      "anchor_novel_r10": true,
+      "anchor_novel_r5": true,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "alpha": 32767,
+      "beta": 65533,
+      "count": 1,
+      "first_seen_shot": 4,
+      "is_hf": false,
+      "anchor_novel_r10": true,
+      "anchor_novel_r5": true,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "alpha": 557039,
+      "beta": 32767,
+      "count": 1,
+      "first_seen_shot": 14,
+      "is_hf": false,
+      "anchor_novel_r10": true,
+      "anchor_novel_r5": true,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "alpha": 98287,
+      "beta": 32767,
+      "count": 1,
+      "first_seen_shot": 18,
+      "is_hf": false,
+      "anchor_novel_r10": true,
+      "anchor_novel_r5": true,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "alpha": 130045,
+      "beta": 32767,
+      "count": 1,
+      "first_seen_shot": 32,
+      "is_hf": false,
+      "anchor_novel_r10": true,
+      "anchor_novel_r5": true,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "alpha": 32767,
+      "beta": 290815,
+      "count": 1,
+      "first_seen_shot": 40,
+      "is_hf": false,
+      "anchor_novel_r10": true,
+      "anchor_novel_r5": true,
+      "excitation_rank_from_hf": 1
+    }
+  ],
+  "rank_metadata": {
+    "observed_shots": 50,
+    "valid_shots": 34,
+    "invalid_shots": 16,
+    "particle_valid_rate": 0.68,
+    "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+    "frequency": {
+      "32767:32767": 27,
+      "557054:32767": 2,
+      "32767:65533": 1,
+      "557039:32767": 1,
+      "98287:32767": 1,
+      "130045:32767": 1,
+      "32767:290815": 1
+    },
+    "first_seen_shot": {
+      "32767:32767": 0,
+      "557054:32767": 1,
+      "32767:65533": 4,
+      "557039:32767": 14,
+      "98287:32767": 18,
+      "130045:32767": 32,
+      "32767:290815": 40
+    }
+  },
+  "fixed_budget_metrics": {
+    "r5": {
+      "K": 100,
+      "r": 5,
+      "status": "ok",
+      "anchor_size": 95,
+      "returned_r": 5,
+      "final_cardinality": 100,
+      "fallback_used": false,
+      "support_source_is_explicit": true,
+      "anchor_hash": "ae9ca605f1c0922d485cf244a74ff25b822fb000c846af716aa6cb3a778be84e",
+      "additions_hash": "539631b5ca585526effa46fb096912421cfa49e309c9c4b2722462049e69d376",
+      "final_hash": "8714ee1d9be1cf25ab2175e52501c61c19f64bf9f4977b6f6db3a28f788d4b82",
+      "anchor_energy_Eh": -116.29986050216266,
+      "final_energy_Eh": -116.30566084277564,
+      "GQ_K100_r5": 0.005800340612978516,
+      "strongest_classical_gain_Eh": 0.001512315350922222,
+      "deltaGbest_Eh": 0.004288025262056294,
+      "solver_residual": 4.568308123254321e-14
+    },
+    "r10": {
+      "K": 100,
+      "r": 10,
+      "status": "support_shortfall",
+      "anchor_size": 90,
+      "returned_r": 6,
+      "final_cardinality": 96,
+      "fallback_used": false,
+      "support_source_is_explicit": true,
+      "anchor_hash": "fedc5badf434e90e81ea3ac1cf1f86240df50bc24f53eb225df0f8f391ea3d3a",
+      "additions_hash": "f274dde3b690856028f316a4b7d913e870f6178248e052be8a2c5024fb0c2878",
+      "final_hash": "113f89ccc986854c55b811100382f9403ca135000f38b03f83172bcbe090776e",
+      "GQ_K100_r10": null,
+      "strongest_classical_gain_Eh": 0.0031133898932296233,
+      "deltaGbest_Eh": null
+    }
+  },
+  "gate": "H2_R5_SUPPORTED_R10_UNSUPPORTED_EVALUATE_UTILITY",
+  "gate_result": "r5_utility_positive",
+  "actual_hqc": 19.93,
+  "provider_status": "JobStatusEnum.COMPLETED",
+  "raw_result_sha256": "aca04b3381a1f3a68a7dc3eb0708eeeaa721725c559dbac7b9b134d89f4f882f",
+  "sample_sha256": "fc61965d19cae9315e99bbb1b4200cd7119d16841f42cbe678e813299c4a74cd",
+  "decoded_utc": "2026-08-11T11:37:30.043345+00:00",
+  "decoding_reproducible": true,
+  "physical_jobs_submitted": 1,
+  "follow_up_jobs_submitted": 0
+}

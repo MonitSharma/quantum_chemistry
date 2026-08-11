@@ -1,0 +1,7 @@
+{
+  "job_reference": "46df418b-1b3a-44af-9c82-3a00c32f63af",
+  "provider_status": "JobStatusEnum.COMPLETED",
+  "status_repr": "JobStatus(status=<JobStatusEnum.COMPLETED: 'COMPLETED'>, message='The job is completed.', error_detail=None, completed_time=datetime.datetime(2026, 8, 11, 11, 33, 40, 12574, tzinfo=datetime.timezone.utc), queued_time=datetime.datetime(2026, 8, 11, 11, 20, 5, 129140, tzinfo=datetime.timezone.utc), submitted_time=datetime.datetime(2026, 8, 11, 11, 20, 3, 366089, tzinfo=datetime.timezone.utc), running_time=None, cancelled_time=None, error_time=None, queue_position=None, cost=19.93)",
+  "actual_hqc": 19.93,
+  "captured_utc": "2026-08-11T11:37:28.512109+00:00"
+}

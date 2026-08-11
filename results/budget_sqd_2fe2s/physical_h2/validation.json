@@ -4,8 +4,8 @@
   "errors": [],
   "warnings": [],
   "controller_state": "HF_CONTROL_INVESTIGATE",
-  "cumulative_actual_hqc": 34.05,
-  "rows": 3,
+  "cumulative_actual_hqc": 53.98,
+  "rows": 4,
   "claims": {
     "physical_hardware_execution": {
       "status": "SUPPORTED",
@@ -13,7 +13,7 @@
     },
     "reproducible_physical_determinant_discovery": {
       "status": "PARTIALLY_SUPPORTED",
-      "basis": "v2 DISCOVERY_25 support gate and immutable decoded result"
+      "basis": "v2 DISCOVERY_50 support gate and immutable decoded result"
     },
     "physical_fixed_budget_improvement": {
       "status": "PARTIALLY_SUPPORTED",
@@ -21,7 +21,7 @@
     },
     "beats_strongest_matched_classical_continuation": {
       "status": "UNSUPPORTED",
-      "basis": "v2 deltaGbest metric"
+      "basis": "primary r10 endpoint is support-short; secondary r5 utility is positive but not the preregistered primary claim"
     },
     "chemistry_informed_design_causes_improvement": {
       "status": "FUTURE_WORK",
