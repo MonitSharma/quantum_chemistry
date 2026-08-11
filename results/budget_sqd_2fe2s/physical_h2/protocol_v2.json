@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "protocol_version": "h2-physical-transfer-v2",
-  "status": "DISCOVERY_25_SUBMITTED",
+  "status": "AUTHORIZED_DISCOVERY_50",
   "amendment_basis": "no-provider-response-zero-hqc-forensic-amendment",
   "v1_reference": "dc45445e44d6e6ba06b2cb9329a27508b5e0d805",
   "forensic_clearance": true,
@@ -20,8 +20,8 @@
     "r": 5
   },
   "frozen_hugr_sha256": "82bac7c068d31a52332068d697351f93ca0d3b735944e48493cd9790dfe0df4b",
-  "next_proposed_stage": "DISCOVERY_25",
-  "submission_permitted": false,
+  "next_proposed_stage": "DISCOVERY_50",
+  "submission_permitted": true,
   "fresh_cost_required": true,
   "discovery_stage_budget_hqc": {
     "maximum_incremental_physical_spend_before_replication_review": 50,
@@ -47,7 +47,7 @@
   "hf_interpretation": "v1 stopped correctly; v2 treats the measured 90% exact-HF/sector recovery as an empirical physical baseline and does not claim nominal-calibration agreement",
   "zero_hqc_preparation_spent": 0,
   "authorization_ready": false,
-  "authorization_stage": "H2_V2_DISCOVERY_25_ONLY",
-  "authorization_reference": "v2/authorization/discovery_25_authorization.json",
+  "authorization_stage": "H2_V2_DISCOVERY_50_ONLY",
+  "authorization_reference": "v2/authorization/discovery_50_authorization.json",
   "job_reference": "63679458-16c1-47e8-a823-4860efad8b4a"
 }

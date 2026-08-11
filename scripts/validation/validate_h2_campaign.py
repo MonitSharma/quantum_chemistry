@@ -38,6 +38,9 @@ def main() -> int:
     v2_authorization = load(CAMPAIGN / "v2" / "authorization" / "discovery_25_authorization.json")
     v2_submission = load(CAMPAIGN / "v2" / "discovery" / "primary_25" / "submission.json")
     v2_analysis = load(CAMPAIGN / "v2" / "discovery" / "primary_25" / "analysis.json")
+    v2_50_authorization = load(CAMPAIGN / "v2" / "authorization" / "discovery_50_authorization.json")
+    v2_50_submission = load(CAMPAIGN / "v2" / "discovery" / "primary_50" / "submission.json")
+    v2_50_analysis = load(CAMPAIGN / "v2" / "discovery" / "primary_50" / "analysis.json")
     support_manifest = load(CAMPAIGN / "provider_support_package" / "support_manifest.json")
     if not protocol:
         errors.append("missing protocol")
@@ -136,21 +139,24 @@ def main() -> int:
     new_rows = [row for row in rows if row.get("job_id") not in expected_job_ids]
     if not expected_job_ids.issubset(set(job_ids)):
         errors.append("frozen physical job IDs are missing from the H2 ledger")
-    if len(new_rows) > 1:
-        errors.append("more than one post-v1 H2 physical job is present")
+    if len(new_rows) > 2:
+        errors.append("more than the authorized 25-shot plus one optional 50-shot H2 physical jobs are present")
     if not new_rows and abs(actual_total - 21.58) > 1e-9:
         errors.append("zero-HQC forensic audit must preserve the frozen 21.58 HQC campaign total before discovery submission")
     if new_rows:
         discovery = new_rows[0]
-        if discovery.get("experiment_id") != "h2_v2_discovery_25" or discovery.get("device") != "H2-1" or discovery.get("shots") != 25:
-            errors.append("post-v1 H2 row is not the authorized 25-shot discovery job")
-        if discovery.get("status") not in {"submitted", "completed", "error", "failed", "cancelled"}:
-            errors.append("post-v1 discovery row has an invalid provider status")
-        discovery_actual = discovery.get("actual_hqc")
-        if discovery_actual not in (None, "") and float(discovery_actual) > 50:
-            errors.append("post-v1 discovery job exceeds the 50 HQC incremental envelope")
-        if v2_authorization and discovery.get("job_id") != v2_authorization.get("job_reference"):
-            errors.append("discovery ledger row does not match the authorized/submitted job")
+        for discovery in new_rows:
+            if discovery.get("experiment_id") not in {"h2_v2_discovery_25", "h2_v2_discovery_50"} or discovery.get("device") != "H2-1" or discovery.get("shots") not in {25, 50}:
+                errors.append("post-v1 H2 row is not an authorized 25/50-shot discovery job")
+            if discovery.get("status") not in {"submitted", "completed", "error", "failed", "cancelled"}:
+                errors.append("post-v1 discovery row has an invalid provider status")
+            discovery_actual = discovery.get("actual_hqc")
+            if discovery_actual not in (None, "") and float(discovery_actual) > 50:
+                errors.append("post-v1 discovery job exceeds the 50 HQC incremental envelope")
+            if discovery.get("experiment_id") == "h2_v2_discovery_25" and v2_authorization and discovery.get("job_id") != v2_authorization.get("job_reference"):
+                errors.append("25-shot discovery ledger row does not match its authorization")
+            if discovery.get("experiment_id") == "h2_v2_discovery_50" and v2_50_authorization and discovery.get("job_id") != v2_50_authorization.get("job_reference"):
+                errors.append("50-shot discovery ledger row does not match its authorization")
     elif v2_submission:
         errors.append("discovery submission artifact exists without a ledger row")
     required_forensic = [
@@ -189,11 +195,11 @@ def main() -> int:
         for key, value in protocol.get("hf_gate", {}).items():
             if closeout_gate.get(key) != value:
                 errors.append(f"protocol v1 HF threshold changed after closeout: {key}")
-    if not v2_protocol or v2_protocol.get("status") not in {"READY_FOR_FRESH_COSTING_ONLY", "READY_FOR_FRESH_COSTING", "AUTHORIZED_DISCOVERY_25", "DISCOVERY_25_SUBMITTED", "DISCOVERY_25_COMPLETED", "DISCOVERY_50_COMPLETED"}:
+    if not v2_protocol or v2_protocol.get("status") not in {"READY_FOR_FRESH_COSTING_ONLY", "READY_FOR_FRESH_COSTING", "AUTHORIZED_DISCOVERY_25", "DISCOVERY_25_SUBMITTED", "DISCOVERY_25_COMPLETED", "AUTHORIZED_DISCOVERY_50", "DISCOVERY_50_SUBMITTED", "DISCOVERY_50_COMPLETED"}:
         errors.append("protocol v2 must have an explicit costing or DISCOVERY_25 authorization state")
     if v2_protocol and (v2_protocol.get("fresh_cost_required") is not True or v2_protocol.get("discovery_stage_budget_hqc", {}).get("maximum_incremental_physical_spend_before_replication_review") != 50):
         errors.append("protocol v2 cost gate is invalid")
-    if not v2_readiness or v2_readiness.get("forensic_clearance") is not True or v2_readiness.get("next_proposed_stage") != "DISCOVERY_25":
+    if not v2_readiness or v2_readiness.get("forensic_clearance") is not True or v2_readiness.get("next_proposed_stage") not in {"DISCOVERY_25", "DISCOVERY_50"}:
         errors.append("v2 readiness forensic clearance or next stage is invalid")
     if v2_authorization:
         auth_status = v2_authorization.get("status")
@@ -207,10 +213,24 @@ def main() -> int:
             errors.append("v2 execution gate was not closed after discovery submission")
         if auth_status != "AUTHORIZED_NOT_SUBMITTED" and not new_rows:
             errors.append("v2 authorization says submitted but the ledger has no discovery row")
-        if auth_status != "AUTHORIZED_NOT_SUBMITTED" and (v2_protocol.get("submission_permitted") is not False or v2_readiness.get("submission_permitted") is not False):
+        if auth_status != "AUTHORIZED_NOT_SUBMITTED" and not v2_50_authorization and (v2_protocol.get("submission_permitted") is not False or v2_readiness.get("submission_permitted") is not False):
             errors.append("v2 protocol/readiness remained open after discovery submission")
     elif v2_protocol.get("submission_permitted") is not False or v2_readiness.get("submission_permitted") is not False:
         errors.append("v2 must remain non-authorizing before the discovery authorization exists")
+    if v2_50_authorization:
+        auth50_status = v2_50_authorization.get("status")
+        if auth50_status not in {"AUTHORIZED_NOT_SUBMITTED", "SUBMITTED", "COMPLETED", "FAILED"} or v2_50_authorization.get("shots") != 50 or v2_50_authorization.get("maximum_jobs") != 1:
+            errors.append("v2 50-shot authorization is not exactly one 50-shot job")
+        if v2_50_authorization.get("no_25_or_100_shot_authorization") is not True or float(v2_50_authorization.get("maximum_cost_hqc", 999)) > 50:
+            errors.append("v2 50-shot authorization exceeds the discovery envelope or authorizes another shot count")
+        if auth50_status == "AUTHORIZED_NOT_SUBMITTED" and v2_50_authorization.get("physical_execution_allowed") is not True:
+            errors.append("v2 50-shot pre-submission authorization is not execution-enabled")
+        if auth50_status != "AUTHORIZED_NOT_SUBMITTED" and v2_50_authorization.get("physical_execution_allowed") is not False:
+            errors.append("v2 50-shot execution gate was not closed after submission")
+        if auth50_status != "AUTHORIZED_NOT_SUBMITTED" and not v2_50_submission and not any(row.get("experiment_id") == "h2_v2_discovery_50" for row in new_rows):
+            errors.append("v2 50-shot authorization says submitted but no 50-shot ledger/submission exists")
+        if auth50_status == "AUTHORIZED_NOT_SUBMITTED" and (v2_protocol.get("submission_permitted") is not True or v2_readiness.get("submission_permitted") is not True):
+            errors.append("v2 protocol/readiness did not open for the authorized 50-shot job")
     if not v2_cost_summary or v2_cost_summary.get("costing_status") != "FRESH_H2_1SC_COSTS_CAPTURED":
         errors.append("fresh v2 H2-1SC cost summary is missing")
     else:
@@ -224,6 +244,10 @@ def main() -> int:
             record = load(CAMPAIGN / "v2" / "costing" / record_summary.get("file", ""), {})
             if record.get("cost_checker") != "H2-1SC" or record.get("device") != "H2-1SC" or record.get("cost_only") is not True or record.get("physical_jobs_submitted") != 0:
                 errors.append(f"invalid v2 cost-only record: {record_summary.get('file')}")
+    if v2_50_authorization:
+        followup_cost = load(CAMPAIGN / "v2" / "costing" / "primary_50_followup_cost.json")
+        if followup_cost.get("device") != "H2-1SC" or followup_cost.get("cost_checker") != "H2-1SC" or followup_cost.get("shot_count") != 50 or followup_cost.get("cost_only") is not True or followup_cost.get("physical_jobs_submitted") != 0:
+            errors.append("fresh 50-shot follow-up cost record is invalid")
     if not support_manifest or support_manifest.get("secret_scan", {}).get("status") != "PASS" or support_manifest.get("contains_credentials") is not False:
         errors.append("provider support package secret-scan/credential declaration failed")
     claim_file = CAMPAIGN / "claim_audit.json"

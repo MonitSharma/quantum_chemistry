@@ -4,7 +4,7 @@
   "max_single_physical_job_hqc": 50,
   "max_stage_hqc": 125,
   "max_new_campaign_hqc": 250,
-  "cumulative_actual_hqc": 21.58,
+  "cumulative_actual_hqc": 34.05,
   "rows": [
     {
       "stage": "smoke",
@@ -39,12 +39,12 @@
       "experiment_id": "h2_v2_discovery_25",
       "device": "H2-1",
       "shots": 25,
-      "status": "submitted",
+      "status": "completed",
       "predicted_hqc": 12.469999999999999,
-      "actual_hqc": null,
-      "cumulative_actual_hqc": 21.58,
+      "actual_hqc": 12.47,
+      "cumulative_actual_hqc": 34.05,
       "scientific_gate": "DISCOVERY_25",
-      "gate_result": "submitted_pending_analysis",
+      "gate_result": "r5_utility_positive",
       "job_id": "63679458-16c1-47e8-a823-4860efad8b4a",
       "notes": "Exactly one authorized v2 discovery job; no 50/100-shot job was submitted."
     }

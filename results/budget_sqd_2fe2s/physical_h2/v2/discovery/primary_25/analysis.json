@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "protocol_version": "h2-physical-transfer-v2",
+  "stage": "DISCOVERY_25",
+  "candidate_id": "generation_2_hybrid_angle_3",
+  "device": "H2-1",
+  "job_reference": "63679458-16c1-47e8-a823-4860efad8b4a",
+  "circuit_reference": "b45f0836-38c4-4a27-9292-91e31d84e588",
+  "uploaded_circuit_sha256": "82615040f5110c37b3802dee1d001c3fc04e144843815d77ec760f3f6ccf774f",
+  "scientific_hugr_lineage": "82bac7c068d31a52332068d697351f93ca0d3b735944e48493cd9790dfe0df4b",
+  "requested_shots": 25,
+  "returned_shots": 25,
+  "bits_per_shot": 40,
+  "alpha_beta_layout": "c00..c19 alpha and c20..c39 beta, canonical pytket get_shots ordering",
+  "particle_valid_shots": 19,
+  "particle_invalid_shots": 6,
+  "particle_validity": 0.76,
+  "unique_valid_determinants": 6,
+  "unique_anchor_novel_r10": 5,
+  "unique_anchor_novel_r5": 5,
+  "anchor_sizes": {
+    "r10": 90,
+    "r5": 95
+  },
+  "hf_exact_recovery_count": 13,
+  "hf_exact_recovery_rate": 0.52,
+  "valid_determinant_frequencies": {
+    "32767:32767": 13,
+    "32767:159743": 2,
+    "32767:65533": 1,
+    "159743:32767": 1,
+    "290815:32767": 1,
+    "32767:98175": 1
+  },
+  "support_rows": [
+    {
+      "alpha": 32767,
+      "beta": 32767,
+      "count": 13,
+      "first_seen_shot": 1,
+      "is_hf": true,
+      "anchor_novel_r10": false,
+      "anchor_novel_r5": false,
+      "excitation_rank_from_hf": 0
+    },
+    {
+      "alpha": 32767,
+      "beta": 159743,
+      "count": 2,
+      "first_seen_shot": 5,
+      "is_hf": false,
+      "anchor_novel_r10": true,
+      "anchor_novel_r5": true,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "alpha": 32767,
+      "beta": 65533,
+      "count": 1,
+      "first_seen_shot": 6,
+      "is_hf": false,
+      "anchor_novel_r10": true,
+      "anchor_novel_r5": true,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "alpha": 159743,
+      "beta": 32767,
+      "count": 1,
+      "first_seen_shot": 8,
+      "is_hf": false,
+      "anchor_novel_r10": true,
+      "anchor_novel_r5": true,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "alpha": 290815,
+      "beta": 32767,
+      "count": 1,
+      "first_seen_shot": 13,
+      "is_hf": false,
+      "anchor_novel_r10": true,
+      "anchor_novel_r5": true,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "alpha": 32767,
+      "beta": 98175,
+      "count": 1,
+      "first_seen_shot": 22,
+      "is_hf": false,
+      "anchor_novel_r10": true,
+      "anchor_novel_r5": true,
+      "excitation_rank_from_hf": 1
+    }
+  ],
+  "rank_metadata": {
+    "observed_shots": 25,
+    "valid_shots": 19,
+    "invalid_shots": 6,
+    "particle_valid_rate": 0.76,
+    "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+    "frequency": {
+      "32767:32767": 13,
+      "32767:159743": 2,
+      "32767:65533": 1,
+      "159743:32767": 1,
+      "290815:32767": 1,
+      "32767:98175": 1
+    },
+    "first_seen_shot": {
+      "32767:32767": 1,
+      "32767:159743": 5,
+      "32767:65533": 6,
+      "159743:32767": 8,
+      "290815:32767": 13,
+      "32767:98175": 22
+    }
+  },
+  "fixed_budget_metrics": {
+    "r5": {
+      "K": 100,
+      "r": 5,
+      "status": "ok",
+      "anchor_size": 95,
+      "returned_r": 5,
+      "final_cardinality": 100,
+      "fallback_used": false,
+      "support_source_is_explicit": true,
+      "anchor_hash": "ae9ca605f1c0922d485cf244a74ff25b822fb000c846af716aa6cb3a778be84e",
+      "additions_hash": "8f021d21903c4a3628c96e84c7405d1e43002b380022cb490fd6fb059ac5e62c",
+      "final_hash": "62fed8a3352f836fced0e1ceb91609e1dc79527118794df87a335af1c7396cb7",
+      "anchor_energy_Eh": -116.29986050216266,
+      "final_energy_Eh": -116.3131200229985,
+      "GQ_K100_r5": 0.013259520835845251,
+      "strongest_classical_gain_Eh": 0.001512315350922222,
+      "deltaGbest_Eh": 0.011747205484923029,
+      "solver_residual": 4.0579071583518865e-14
+    },
+    "r10": {
+      "K": 100,
+      "r": 10,
+      "status": "support_shortfall",
+      "anchor_size": 90,
+      "returned_r": 5,
+      "final_cardinality": 95,
+      "fallback_used": false,
+      "support_source_is_explicit": true,
+      "anchor_hash": "fedc5badf434e90e81ea3ac1cf1f86240df50bc24f53eb225df0f8f391ea3d3a",
+      "additions_hash": "8f021d21903c4a3628c96e84c7405d1e43002b380022cb490fd6fb059ac5e62c",
+      "final_hash": "b7b1f60951c9a9f7f624869f4b337ac4974d589ca72d7b265352fbe9da2bc755",
+      "GQ_K100_r10": null,
+      "strongest_classical_gain_Eh": 0.0031133898932296233,
+      "deltaGbest_Eh": null
+    }
+  },
+  "gate": "G_B_SUPPORT_R5_ONLY_EVALUATE_UTILITY",
+  "gate_result": "r5_utility_positive",
+  "actual_hqc": 12.47,
+  "provider_status": "JobStatusEnum.COMPLETED",
+  "raw_result_sha256": "1d33fedd532ac8b116daacd91121b7973d4ad144b23f53cb8a59582741874e7c",
+  "sample_sha256": "6a43d2da6d694b2d68fdde44fa58456afddb5c514faeeaee4f599293bccc348f",
+  "decoded_utc": "2026-08-11T11:12:15.938481+00:00",
+  "decoding_reproducible": true,
+  "physical_jobs_submitted": 1,
+  "follow_up_jobs_submitted": 0
+}

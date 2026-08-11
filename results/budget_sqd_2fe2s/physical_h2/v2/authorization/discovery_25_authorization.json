@@ -2,7 +2,7 @@
   "schema_version": 1,
   "protocol_version": "h2-physical-transfer-v2",
   "authorization_stage": "H2_V2_DISCOVERY_25_ONLY",
-  "status": "SUBMITTED",
+  "status": "COMPLETED",
   "candidate_id": "generation_2_hybrid_angle_3",
   "device": "H2-1",
   "cost_checker": "H2-1SC",
@@ -30,5 +30,11 @@
   "provider_status_at_submission": "JobStatusEnum.SUBMITTED",
   "submitted_utc": "2026-08-11T10:36:03.275421+00:00",
   "physical_jobs_submitted": 1,
-  "follow_up_jobs_submitted": 0
+  "follow_up_jobs_submitted": 0,
+  "provider_status": "JobStatusEnum.COMPLETED",
+  "actual_hqc": 12.47,
+  "result_returned": true,
+  "gate": "G_B_SUPPORT_R5_ONLY_EVALUATE_UTILITY",
+  "gate_result": "r5_utility_positive",
+  "analysis_path": "results/budget_sqd_2fe2s/physical_h2/v2/discovery/primary_25/analysis.json"
 }

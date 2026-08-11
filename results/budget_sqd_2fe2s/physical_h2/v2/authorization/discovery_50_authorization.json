@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "protocol_version": "h2-physical-transfer-v2",
+  "authorization_stage": "H2_V2_DISCOVERY_50_ONLY",
+  "status": "AUTHORIZED_NOT_SUBMITTED",
+  "candidate_id": "generation_2_hybrid_angle_3",
+  "device": "H2-1",
+  "cost_checker": "H2-1SC",
+  "circuit_reference": "b45f0836-38c4-4a27-9292-91e31d84e588",
+  "uploaded_circuit_sha256": "82615040f5110c37b3802dee1d001c3fc04e144843815d77ec760f3f6ccf774f",
+  "scientific_hugr_lineage": "82bac7c068d31a52332068d697351f93ca0d3b735944e48493cd9790dfe0df4b",
+  "shots": 50,
+  "authorized_shots": [
+    50
+  ],
+  "maximum_jobs": 1,
+  "predicted_hqc": 19.939999999999998,
+  "maximum_cost_hqc": 22,
+  "discovery_stage_hard_ceiling_hqc": 50,
+  "cumulative_actual_hqc_before_submission": 34.05,
+  "incremental_actual_hqc_before_submission": 12.469999999999999,
+  "predicted_incremental_actual_hqc_after_submission": 32.41,
+  "physical_execution_allowed": true,
+  "submission_permitted": true,
+  "fresh_cost_required_satisfied_by": "v2/costing/primary_50_followup_cost.json",
+  "physical_jobs_submitted_before_authorization": 3,
+  "no_25_or_100_shot_authorization": true,
+  "support_gate_basis": {
+    "discovery_25_job_reference": "63679458-16c1-47e8-a823-4860efad8b4a",
+    "unique_anchor_novel_r5": 5,
+    "unique_anchor_novel_r10": 5,
+    "GQ_K100_r5": 0.013259520835845251,
+    "deltaGbest_Eh": 0.011747205484923029
+  },
+  "created_utc": "2026-08-11T11:16:17.897124+00:00",
+  "next_action": "submit exactly one independent 50-shot H2-1 job, then stop and analyze immediately"
+}
