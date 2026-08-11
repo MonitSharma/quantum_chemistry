@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "updated_utc": "2026-08-11T09:24:04.948479+00:00",
+  "claims": {
+    "physical_hardware_execution": {
+      "status": "SUPPORTED",
+      "basis": "completed H2-1 smoke and provider metadata"
+    },
+    "reproducible_physical_determinant_discovery": {
+      "status": "PARTIALLY_SUPPORTED",
+      "basis": "one non-HF anchor-novel determinant in a 10-shot smoke; no replication"
+    },
+    "physical_fixed_budget_improvement": {
+      "status": "UNSUPPORTED",
+      "basis": "smoke has only one anchor-novel determinant and no strict K=100 endpoint"
+    },
+    "beats_strongest_matched_classical_continuation": {
+      "status": "UNSUPPORTED",
+      "basis": "no supported physical fixed-budget endpoint"
+    },
+    "chemistry_informed_design_causes_improvement": {
+      "status": "FUTURE_WORK",
+      "basis": "no physical attribution campaign"
+    },
+    "emulator_predicts_hardware": {
+      "status": "UNSUPPORTED",
+      "basis": "H2 smoke is a separate transfer stratum"
+    },
+    "hardware_robustness": {
+      "status": "FUTURE_WORK",
+      "basis": "HF control and discovery gates are incomplete"
+    },
+    "quantum_advantage": {
+      "status": "UNSUPPORTED",
+      "basis": "explicitly prohibited claim"
+    }
+  }
+}

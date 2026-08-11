@@ -1,0 +1,110 @@
+"""Semantic validator and machine table builder for the H2-1 campaign."""
+from __future__ import annotations
+import csv, json, sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+CAMPAIGN = ROOT / "results" / "budget_sqd_2fe2s" / "physical_h2"
+
+
+def load(path: Path, default=None):
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
+
+
+def main() -> int:
+    errors: list[str] = []
+    warnings: list[str] = []
+    protocol = load(CAMPAIGN / "protocol.json", {})
+    state = load(CAMPAIGN / "campaign_state.json", {})
+    ledger = load(CAMPAIGN / "hqc_ledger.json", {})
+    smoke = load(CAMPAIGN / "smoke" / "analysis" / "h2_smoke_summary.json")
+    smoke_phase4 = load(CAMPAIGN / "smoke" / "decoded" / "phase4_analysis.json")
+    hf_cost = load(CAMPAIGN / "controls" / "hf" / "costing.json")
+    hf_auth = load(CAMPAIGN / "controls" / "hf" / "authorization.json")
+    hf_submission = load(CAMPAIGN / "controls" / "hf" / "submission.json")
+    hf_analysis = load(CAMPAIGN / "controls" / "hf" / "analysis.json")
+    if not protocol:
+        errors.append("missing protocol")
+    if protocol.get("candidate_id") != "generation_2_hybrid_angle_3":
+        errors.append("candidate identity mismatch")
+    if protocol.get("primary_endpoint") != {"K": 100, "r": 10} or protocol.get("secondary_endpoint") != {"K": 100, "r": 5}:
+        errors.append("fixed-budget endpoint mismatch")
+    if protocol.get("frozen_hugr_sha256") != "82bac7c068d31a52332068d697351f93ca0d3b735944e48493cd9790dfe0df4b":
+        errors.append("primary frozen HUGR lineage mismatch")
+    if protocol.get("pooling_policy", "").find("not pooled") < 0 and "separate" not in protocol.get("pooling_policy", ""):
+        errors.append("H2/Helios pooling policy missing")
+    if not smoke or smoke.get("hardware_stratum") != "H2-1":
+        errors.append("missing H2 smoke summary")
+    else:
+        if smoke.get("requested_shots") != 10 or smoke.get("returned_shots") != 10:
+            errors.append("smoke shot count mismatch")
+        if smoke.get("valid_shots") != 7 or smoke.get("unique_valid") != 2:
+            warnings.append("smoke summary differs from expected 7-valid/2-unique diagnostic")
+        if smoke.get("anchor_novel_count", 0) != 1:
+            warnings.append("smoke anchor-novel count is not one; inspect evidence")
+        if not smoke.get("provider_api_capture", {}).get("result_id"):
+            errors.append("missing raw Nexus result identifier")
+    if not smoke_phase4 or smoke_phase4.get("bits_per_shot") != 40:
+        errors.append("smoke bit-width evidence missing or not 40")
+    raw_files = [CAMPAIGN / "smoke" / "raw" / name for name in ("raw_result.json", "submission.json", "costing.json", "authorization.json")]
+    errors.extend(f"missing raw artifact: {path.relative_to(ROOT)}" for path in raw_files if not path.exists())
+    if not hf_cost or hf_cost.get("status") != "fresh_cost_only":
+        errors.append("missing fresh HF cost record")
+    else:
+        if hf_cost.get("device") != "H2-1" or hf_cost.get("syntax_checker") != "H2-1SC" or hf_cost.get("shots") != 100:
+            errors.append("HF cost target/shot mismatch")
+        if float(hf_cost.get("recommended_max_cost_hqc", 999)) > float(protocol["cost_guards_hqc"]["max_single_physical_job"]):
+            errors.append("HF cost exceeds single-job cap")
+        if hf_cost.get("primary_frozen_hugr_lineage_sha256") != protocol.get("frozen_hugr_sha256"):
+            errors.append("HF cost record primary HUGR lineage mismatch")
+    if hf_submission:
+        if not hf_auth or hf_auth.get("job_reference") != hf_submission.get("job_reference"):
+            errors.append("HF authorization/submission job mismatch")
+        if hf_submission.get("requested_shots") != 100 or hf_submission.get("device") != "H2-1":
+            errors.append("HF submission target/shot mismatch")
+        if hf_auth.get("physical_execution_allowed") is not False:
+            errors.append("physical execution gate was not closed after submission")
+    rows = ledger.get("rows", [])
+    job_ids = [row.get("job_id") for row in rows if row.get("job_id")]
+    duplicates = sorted({job_id for job_id in job_ids if job_ids.count(job_id) > 1})
+    if duplicates:
+        errors.append(f"duplicate provider job IDs: {duplicates}")
+    if any(row.get("device") != "H2-1" for row in rows):
+        errors.append("non-H2 device pooled into H2 ledger")
+    actual_total = sum(float(row["actual_hqc"]) for row in rows if row.get("actual_hqc") not in (None, ""))
+    if abs(actual_total - float(ledger.get("cumulative_actual_hqc", -1))) > 1e-9:
+        errors.append("ledger cumulative actual HQC mismatch")
+    if actual_total > float(protocol["cost_guards_hqc"]["max_new_campaign"]):
+        errors.append("campaign HQC cap exceeded")
+    if state.get("submission_permitted") is not False:
+        errors.append("controller submission_permitted must be false after HF submission")
+    table_rows = []
+    if smoke:
+        table_rows.append({"job": "h2_smoke_10", "device": "H2-1", "shots": smoke.get("returned_shots"), "valid_fraction": smoke.get("valid_fraction"), "hf_fraction": (smoke.get("hf_count", 0) / smoke.get("returned_shots", 1)), "unique_valid": smoke.get("unique_valid"), "anchor_novel": smoke.get("anchor_novel_count"), "supports_r5": False, "supports_r10": False, "GQ_K100_r5": None, "deltaGbest_K100_r5": None, "GQ_K100_r10": None, "deltaGbest_K100_r10": None, "predicted_hqc": smoke.get("predicted_hqc"), "actual_hqc": smoke.get("actual_hqc"), "status": "smoke_only"})
+    if hf_analysis:
+        table_rows.append({"job": "h2_hf_control_100", "device": "H2-1", "shots": hf_analysis.get("returned_shots"), "valid_fraction": hf_analysis.get("particle_validity"), "hf_fraction": hf_analysis.get("hf_exact_recovery_rate"), "unique_valid": None, "anchor_novel": None, "supports_r5": None, "supports_r10": None, "GQ_K100_r5": None, "deltaGbest_K100_r5": None, "GQ_K100_r10": None, "deltaGbest_K100_r10": None, "predicted_hqc": hf_analysis.get("predicted_hqc"), "actual_hqc": hf_analysis.get("actual_hqc"), "status": "hf_control_completed"})
+    elif hf_submission:
+        table_rows.append({"job": "h2_hf_control_100", "device": "H2-1", "shots": 100, "valid_fraction": None, "hf_fraction": None, "unique_valid": None, "anchor_novel": None, "supports_r5": None, "supports_r10": None, "GQ_K100_r5": None, "deltaGbest_K100_r5": None, "GQ_K100_r10": None, "deltaGbest_K100_r10": None, "predicted_hqc": hf_cost.get("predicted_hqc"), "actual_hqc": None, "status": "submitted_pending_analysis"})
+    table_path = CAMPAIGN / "physical_experiment_table.csv"
+    fields = ["job", "device", "shots", "valid_fraction", "hf_fraction", "unique_valid", "anchor_novel", "supports_r5", "supports_r10", "GQ_K100_r5", "deltaGbest_K100_r5", "GQ_K100_r10", "deltaGbest_K100_r10", "predicted_hqc", "actual_hqc", "status"]
+    with table_path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fields); writer.writeheader(); writer.writerows(table_rows)
+    claims = {
+        "physical_hardware_execution": {"status": "SUPPORTED", "basis": "completed H2-1 smoke and provider metadata"},
+        "reproducible_physical_determinant_discovery": {"status": "PARTIALLY_SUPPORTED", "basis": "one non-HF anchor-novel determinant in a 10-shot smoke; no replication"},
+        "physical_fixed_budget_improvement": {"status": "UNSUPPORTED", "basis": "smoke has only one anchor-novel determinant and no strict K=100 endpoint"},
+        "beats_strongest_matched_classical_continuation": {"status": "UNSUPPORTED", "basis": "no supported physical fixed-budget endpoint"},
+        "chemistry_informed_design_causes_improvement": {"status": "FUTURE_WORK", "basis": "no physical attribution campaign"},
+        "emulator_predicts_hardware": {"status": "UNSUPPORTED", "basis": "H2 smoke is a separate transfer stratum"},
+        "hardware_robustness": {"status": "FUTURE_WORK", "basis": "HF control and discovery gates are incomplete"},
+        "quantum_advantage": {"status": "UNSUPPORTED", "basis": "explicitly prohibited claim"},
+    }
+    (CAMPAIGN / "claim_audit.json").write_text(json.dumps({"schema_version": 1, "updated_utc": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(), "claims": claims}, indent=2) + "\n", encoding="utf-8")
+    report = {"schema_version": 1, "status": "PASS" if not errors else "FAIL", "errors": errors, "warnings": warnings, "controller_state": state.get("state"), "cumulative_actual_hqc": actual_total, "rows": len(table_rows), "claims": claims}
+    (CAMPAIGN / "validation.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(report))
+    return 0 if not errors else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
