@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "protocol_version": "h2-physical-transfer-v2",
+  "authorization_stage": "H2_V2_DISCOVERY_25_ONLY",
+  "status": "AUTHORIZED_NOT_SUBMITTED",
+  "candidate_id": "generation_2_hybrid_angle_3",
+  "device": "H2-1",
+  "cost_checker": "H2-1SC",
+  "circuit_reference": "b45f0836-38c4-4a27-9292-91e31d84e588",
+  "uploaded_circuit_sha256": "82615040f5110c37b3802dee1d001c3fc04e144843815d77ec760f3f6ccf774f",
+  "scientific_hugr_lineage": "82bac7c068d31a52332068d697351f93ca0d3b735944e48493cd9790dfe0df4b",
+  "shots": 25,
+  "authorized_shots": [
+    25
+  ],
+  "maximum_jobs": 1,
+  "predicted_hqc": 12.469999999999999,
+  "maximum_cost_hqc": 14,
+  "discovery_stage_hard_ceiling_hqc": 50,
+  "cumulative_actual_hqc_before_submission": 21.58,
+  "physical_execution_allowed": true,
+  "submission_permitted": true,
+  "fresh_cost_required_satisfied_by": "v2/costing/primary_25.json",
+  "physical_jobs_submitted_before_authorization": 2,
+  "no_50_or_100_shot_authorization": true,
+  "created_utc": "2026-08-11T10:31:33.094663+00:00",
+  "git_commit": "da6cef85b268fa2d4c2d72b557918b6b0358c661",
+  "next_action": "submit exactly one 25-shot H2-1 job, then stop and analyze immediately"
+}

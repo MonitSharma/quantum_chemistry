@@ -35,6 +35,7 @@ def main() -> int:
     v2_protocol = load(CAMPAIGN / "protocol_v2.json")
     v2_readiness = load(CAMPAIGN / "v2_readiness.json")
     v2_cost_summary = load(CAMPAIGN / "v2" / "costing" / "V2_COST_SUMMARY.json")
+    v2_authorization = load(CAMPAIGN / "v2" / "authorization" / "discovery_25_authorization.json")
     support_manifest = load(CAMPAIGN / "provider_support_package" / "support_manifest.json")
     if not protocol:
         errors.append("missing protocol")
@@ -169,12 +170,19 @@ def main() -> int:
         for key, value in protocol.get("hf_gate", {}).items():
             if closeout_gate.get(key) != value:
                 errors.append(f"protocol v1 HF threshold changed after closeout: {key}")
-    if not v2_protocol or v2_protocol.get("status") != "READY_FOR_FRESH_COSTING_ONLY" and v2_protocol.get("status") != "READY_FOR_FRESH_COSTING":
-        errors.append("protocol v2 must be explicitly ready for fresh costing only")
-    if v2_protocol and (v2_protocol.get("submission_permitted") is not False or v2_protocol.get("fresh_cost_required") is not True or v2_protocol.get("discovery_stage_budget_hqc", {}).get("maximum_incremental_physical_spend_before_replication_review") != 50):
-        errors.append("protocol v2 cost/submission gate is invalid")
-    if not v2_readiness or v2_readiness.get("submission_permitted") is not False or v2_readiness.get("forensic_clearance") is not True or v2_readiness.get("next_proposed_stage") != "DISCOVERY_25":
-        errors.append("v2 readiness must be cleared for fresh costing but remain non-authorizing")
+    if not v2_protocol or v2_protocol.get("status") not in {"READY_FOR_FRESH_COSTING_ONLY", "READY_FOR_FRESH_COSTING", "AUTHORIZED_DISCOVERY_25"}:
+        errors.append("protocol v2 must have an explicit costing or DISCOVERY_25 authorization state")
+    if v2_protocol and (v2_protocol.get("fresh_cost_required") is not True or v2_protocol.get("discovery_stage_budget_hqc", {}).get("maximum_incremental_physical_spend_before_replication_review") != 50):
+        errors.append("protocol v2 cost gate is invalid")
+    if not v2_readiness or v2_readiness.get("forensic_clearance") is not True or v2_readiness.get("next_proposed_stage") != "DISCOVERY_25":
+        errors.append("v2 readiness forensic clearance or next stage is invalid")
+    if v2_authorization:
+        if v2_authorization.get("status") != "AUTHORIZED_NOT_SUBMITTED" or v2_authorization.get("physical_execution_allowed") is not True or v2_authorization.get("shots") != 25 or v2_authorization.get("maximum_jobs") != 1:
+            errors.append("v2 authorization is not exactly one non-submitted 25-shot job")
+        if v2_authorization.get("no_50_or_100_shot_authorization") is not True or float(v2_authorization.get("maximum_cost_hqc", 999)) > 20:
+            errors.append("v2 authorization exceeds the 25-shot gate or authorizes other shot counts")
+    elif v2_protocol.get("submission_permitted") is not False or v2_readiness.get("submission_permitted") is not False:
+        errors.append("v2 must remain non-authorizing before the discovery authorization exists")
     if not v2_cost_summary or v2_cost_summary.get("costing_status") != "FRESH_H2_1SC_COSTS_CAPTURED":
         errors.append("fresh v2 H2-1SC cost summary is missing")
     else:
