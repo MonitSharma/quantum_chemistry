@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "stage": "H2_physical_smoke",
+  "candidate_id": "generation_2_hybrid_angle_3",
+  "target": "H2-1",
+  "job_reference": "6c2ebece-c382-4539-806d-14ab8889056d",
+  "circuit_reference": "b45f0836-38c4-4a27-9292-91e31d84e588",
+  "circuit_sha256": "82615040f5110c37b3802dee1d001c3fc04e144843815d77ec760f3f6ccf774f",
+  "hugr_sha256_lineage": "82bac7c068d31a52332068d697351f93ca0d3b735944e48493cd9790dfe0df4b",
+  "requested_shots": 10,
+  "returned_shots": 10,
+  "bits_per_shot": 40,
+  "alpha_beta_layout": "classical c00..c19 alpha, c20..c39 beta; pytket get_shots ordering",
+  "particle_valid_shots": 7,
+  "particle_invalid_shots": 3,
+  "particle_validity": 0.7,
+  "unique_valid_determinants": 2,
+  "unique_invalid_determinants": 3,
+  "hf_exact_recovery_count": 6,
+  "hf_exact_recovery_rate": 0.6,
+  "valid_determinant_frequencies": {
+    "32767:32767": 6,
+    "32767:61439": 1
+  },
+  "actual_hqc": 7.98,
+  "provider_status": "JobStatusEnum.COMPLETED",
+  "raw_result_sha256": "d9b167330673646a8113cf9ea1252c6cd7fa496678a91af1a66f381640649241",
+  "sample_sha256": "4bb2b0b067190429884aed81317364e6075cd878983c1461aef5ef980b6b5ade",
+  "downloaded_utc": "2026-08-11T08:25:27.926558+00:00",
+  "decoding_reproducible": true,
+  "physical_jobs_submitted": 1
+}
