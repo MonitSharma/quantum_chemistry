@@ -4,7 +4,7 @@
   "max_single_physical_job_hqc": 50,
   "max_stage_hqc": 125,
   "max_new_campaign_hqc": 250,
-  "cumulative_actual_hqc": 7.98,
+  "cumulative_actual_hqc": 21.58,
   "rows": [
     {
       "stage": "smoke",
@@ -25,12 +25,12 @@
       "experiment_id": "h2_hf_control_100",
       "device": "H2-1",
       "shots": 100,
-      "status": "submitted",
+      "status": "completed",
       "predicted_hqc": 13.6,
-      "actual_hqc": null,
-      "cumulative_actual_hqc": 7.98,
+      "actual_hqc": 13.6,
+      "cumulative_actual_hqc": 21.58,
       "scientific_gate": "HF_CONTROL_REQUIRED",
-      "gate_result": "submitted_pending_analysis",
+      "gate_result": "HF_CONTROL_INVESTIGATE",
       "job_id": "5a3607ce-662d-4513-a087-f8659e0411e1",
       "notes": "One explicitly authorized HF control; no discovery job may be submitted before analysis."
     }

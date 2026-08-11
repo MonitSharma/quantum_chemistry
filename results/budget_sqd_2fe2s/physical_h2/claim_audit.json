@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-08-11T09:24:04.948479+00:00",
+  "updated_utc": "2026-08-11T09:31:51.129998+00:00",
   "claims": {
     "physical_hardware_execution": {
       "status": "SUPPORTED",
@@ -26,9 +26,13 @@
       "status": "UNSUPPORTED",
       "basis": "H2 smoke is a separate transfer stratum"
     },
+    "hf_control_baseline": {
+      "status": "PARTIALLY_SUPPORTED",
+      "basis": "100-shot HF control completed at 90% validity and 90% exact-HF recovery; Wilson lower bound 0.826 makes the gate intermediate"
+    },
     "hardware_robustness": {
-      "status": "FUTURE_WORK",
-      "basis": "HF control and discovery gates are incomplete"
+      "status": "PARTIALLY_SUPPORTED",
+      "basis": "HF control completed, but the 90% point estimate and 0.826 Wilson lower bound require investigation before discovery"
     },
     "quantum_advantage": {
       "status": "UNSUPPORTED",

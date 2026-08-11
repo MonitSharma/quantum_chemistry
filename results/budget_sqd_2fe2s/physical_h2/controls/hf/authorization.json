@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "experiment_id": "h2_hf_control_100",
-  "state": "HF_CONTROL_SUBMITTED",
+  "state": "HF_CONTROL_COMPLETED",
   "physical_execution_allowed": false,
   "physical_execution_submitted": true,
   "fresh_cost_required_for_submission": true,
@@ -28,5 +28,9 @@
   "physical_jobs_submitted": 1,
   "job_reference": "5a3607ce-662d-4513-a087-f8659e0411e1",
   "provider_status_at_submission": "JobStatusEnum.SUBMITTED",
-  "submitted_utc": "2026-08-11T09:19:24.762823+00:00"
+  "submitted_utc": "2026-08-11T09:19:24.762823+00:00",
+  "actual_hqc": 13.6,
+  "provider_status": "JobStatusEnum.COMPLETED",
+  "result_returned": true,
+  "gate_decision": "HF_CONTROL_INVESTIGATE"
 }

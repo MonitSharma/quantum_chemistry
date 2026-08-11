@@ -64,6 +64,21 @@ def main() -> int:
             errors.append("HF submission target/shot mismatch")
         if hf_auth.get("physical_execution_allowed") is not False:
             errors.append("physical execution gate was not closed after submission")
+    if hf_analysis:
+        if hf_analysis.get("returned_shots") != 100 or hf_analysis.get("bits_per_shot") != 40:
+            errors.append("HF analysis shot count or bit width mismatch")
+        if hf_analysis.get("provider_status") not in {"COMPLETED", "JobStatusEnum.COMPLETED"}:
+            errors.append("HF analysis is not from a completed provider result")
+        if hf_analysis.get("gate_decision") != "HF_CONTROL_INVESTIGATE":
+            errors.append("HF analysis gate decision mismatch")
+        if abs(float(hf_analysis.get("actual_hqc", -1)) - 13.6) > 1e-9:
+            errors.append("HF analysis actual HQC mismatch")
+        if not hf_analysis.get("invalid_sector_rows"):
+            errors.append("HF invalid-sector analysis is empty")
+        hf_provider = CAMPAIGN / "controls" / "hf" / "provider_metadata"
+        for name in ("nexus_job_response.json", "nexus_result_response.json", "capture_manifest.json"):
+            if not (hf_provider / name).exists():
+                errors.append(f"missing HF provider provenance: {name}")
     rows = ledger.get("rows", [])
     job_ids = [row.get("job_id") for row in rows if row.get("job_id")]
     duplicates = sorted({job_id for job_id in job_ids if job_ids.count(job_id) > 1})
@@ -74,6 +89,28 @@ def main() -> int:
     actual_total = sum(float(row["actual_hqc"]) for row in rows if row.get("actual_hqc") not in (None, ""))
     if abs(actual_total - float(ledger.get("cumulative_actual_hqc", -1))) > 1e-9:
         errors.append("ledger cumulative actual HQC mismatch")
+    csv_ledger_path = CAMPAIGN / "hqc_ledger.csv"
+    if not csv_ledger_path.exists():
+        errors.append("missing CSV HQC ledger")
+    else:
+        with csv_ledger_path.open(newline="", encoding="utf-8") as handle:
+            csv_rows = list(csv.DictReader(handle))
+        if len(csv_rows) != len(rows):
+            errors.append("JSON and CSV ledger row counts differ")
+        by_id = {row.get("experiment_id"): row for row in csv_rows}
+        for row in rows:
+            csv_row = by_id.get(row.get("experiment_id"))
+            if not csv_row:
+                errors.append(f"missing CSV ledger experiment: {row.get('experiment_id')}")
+                continue
+            if csv_row.get("status") != row.get("status") or csv_row.get("gate_result") != row.get("gate_result"):
+                errors.append(f"CSV ledger status mismatch: {row.get('experiment_id')}")
+            csv_actual = csv_row.get("actual_hqc")
+            json_actual = row.get("actual_hqc")
+            if (csv_actual in (None, "")) != (json_actual in (None, "")):
+                errors.append(f"CSV ledger actual HQC mismatch: {row.get('experiment_id')}")
+            elif csv_actual not in (None, "") and abs(float(csv_actual) - float(json_actual)) > 1e-9:
+                errors.append(f"CSV ledger actual HQC mismatch: {row.get('experiment_id')}")
     if actual_total > float(protocol["cost_guards_hqc"]["max_new_campaign"]):
         errors.append("campaign HQC cap exceeded")
     if state.get("submission_permitted") is not False:
@@ -96,7 +133,8 @@ def main() -> int:
         "beats_strongest_matched_classical_continuation": {"status": "UNSUPPORTED", "basis": "no supported physical fixed-budget endpoint"},
         "chemistry_informed_design_causes_improvement": {"status": "FUTURE_WORK", "basis": "no physical attribution campaign"},
         "emulator_predicts_hardware": {"status": "UNSUPPORTED", "basis": "H2 smoke is a separate transfer stratum"},
-        "hardware_robustness": {"status": "FUTURE_WORK", "basis": "HF control and discovery gates are incomplete"},
+        "hf_control_baseline": {"status": "PARTIALLY_SUPPORTED", "basis": "100-shot HF control completed at 90% validity and 90% exact-HF recovery; Wilson lower bound 0.826 makes the gate intermediate"},
+        "hardware_robustness": {"status": "PARTIALLY_SUPPORTED", "basis": "HF control completed, but the 90% point estimate and 0.826 Wilson lower bound require investigation before discovery"},
         "quantum_advantage": {"status": "UNSUPPORTED", "basis": "explicitly prohibited claim"},
     }
     (CAMPAIGN / "claim_audit.json").write_text(json.dumps({"schema_version": 1, "updated_utc": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(), "claims": claims}, indent=2) + "\n", encoding="utf-8")
