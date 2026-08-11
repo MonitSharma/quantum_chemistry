@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "protocol_version": "h2-physical-transfer-v1",
+  "analysis_commit": "04b86c1c1ae369c92710c0324270662f658e1024",
+  "hardware_stratum": "H2-1",
+  "job_reference": "6c2ebece-c382-4539-806d-14ab8889056d",
+  "circuit_reference": "b45f0836-38c4-4a27-9292-91e31d84e588",
+  "candidate_id": "generation_2_hybrid_angle_3",
+  "frozen_hugr_sha256": "82bac7c068d31a52332068d697351f93ca0d3b735944e48493cd9790dfe0df4b",
+  "uploaded_circuit_sha256": "82615040f5110c37b3802dee1d001c3fc04e144843815d77ec760f3f6ccf774f",
+  "requested_shots": 10,
+  "returned_shots": 10,
+  "valid_shots": 7,
+  "valid_fraction": 0.7,
+  "unique_valid": 2,
+  "hf_count": 6,
+  "nonhf_valid_count": 1,
+  "anchor_novel_count": 1,
+  "prior_emulator_overlap_count": 1,
+  "actual_hqc": 7.98,
+  "predicted_hqc": 7.9879999999999995,
+  "provider_status": "JobStatusEnum.COMPLETED",
+  "valid_determinants": [
+    {
+      "alpha": 32767,
+      "beta": 32767,
+      "count": 6,
+      "first_seen_shot": 0,
+      "is_hf": true,
+      "in_asci_anchor": true,
+      "anchor_novel": false,
+      "in_prior_emulator_support": true,
+      "outside_prior_emulator_support": false,
+      "excitation_rank_from_hf": 0
+    },
+    {
+      "alpha": 32767,
+      "beta": 61439,
+      "count": 1,
+      "first_seen_shot": 2,
+      "is_hf": false,
+      "in_asci_anchor": false,
+      "anchor_novel": true,
+      "in_prior_emulator_support": false,
+      "outside_prior_emulator_support": true,
+      "excitation_rank_from_hf": 1
+    }
+  ],
+  "rank_metadata": {
+    "observed_shots": 10,
+    "valid_shots": 7,
+    "invalid_shots": 3,
+    "particle_valid_rate": 0.7,
+    "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+    "frequency": {
+      "32767:32767": 6,
+      "32767:61439": 1
+    },
+    "first_seen_shot": {
+      "32767:32767": 0,
+      "32767:61439": 2
+    }
+  },
+  "anchor_size": 99,
+  "prior_emulator_support_size": 63,
+  "prior_emulator_support_sources": [
+    "results/budget_sqd_2fe2s/helios_1e_phase3_raw_samples/bdb2ab618544e7ab89466e47ec98e406b7fc5311f94d2b003f925d2cff7d43de_samples.npz",
+    "results/budget_sqd_2fe2s/helios_1e_phase3_raw_samples/0faeb214416648e041df4030c0a45f34eb0dbd61f277dc97d95faf43fb49c6d5_samples.npz",
+    "results/budget_sqd_2fe2s/helios_1e_phase3_raw_samples/423a5f951a5ff78771d737907c9b0d235313e11031164296eda4f48b759314ba_samples.npz",
+    "results/budget_sqd_2fe2s/helios_1e_phase3_raw_samples/f81c5a3a1321db73230b501228e3c296e9d124920301152777d95164919bdf89_samples.npz",
+    "results/budget_sqd_2fe2s/helios_1e_phase3_raw_samples/b0f9e875b2daf65918227fa031fc0db3a0485d83501e415ece32f55be4c2d7f0_samples.npz",
+    "results/budget_sqd_2fe2s/helios_1e_phase3_raw_samples/ac9d1364f645103d42158a45d2bb610a7ca394ca70525a5681adda9851b28c1f_samples.npz",
+    "results/budget_sqd_2fe2s/helios_1e_phase3_raw_samples/f12cb27e6452245f5d5e9e658bb0c0e57a40fb165a200dc4ff6a2279fbf78732_samples.npz",
+    "results/budget_sqd_2fe2s/helios_1e_phase3_raw_samples/d412288d0875e9b937b57c39674624c28c4e2a158671181279531c04b3f406e7_samples.npz",
+    "results/budget_sqd_2fe2s/helios_1e_phase3_raw_samples/50f2f1c6d7d2e1a0df9313231a592e4aec842b9141b5ca3707db07f4b68b295e_samples.npz",
+    "results/budget_sqd_2fe2s/helios_1e_phase3_raw_samples/ac72de47a40e60a35bcb1ea5dc63f5185f5c7fd9de4397169f326333b6e40ab7_samples.npz"
+  ],
+  "provider_api_capture": {
+    "result_id": "96ea2f32-f7a2-403d-b397-e47b89a2a90f",
+    "job_api_sha256": "14cda784741b0ea4ae46156f60b130fbb4e6590329d2819ec2b813a79dcb84ff",
+    "result_api_sha256": "16234aa9fb94f69e52e577cdcb461753d5a87fde2501feb56932a03029e5b240"
+  },
+  "raw_artifact_sha256": {
+    "smoke/raw/authorization.json": "f2b0f9c259f218bc7aebd00d326e30fc61b2ded719217bccf38b5df28920b8b2",
+    "smoke/raw/costing.json": "b2ad711a94d5ba91eb8ec298fd636e6c54171e46c832f147e42ed3e59bc5f3ce",
+    "smoke/raw/raw_result.json": "d9b167330673646a8113cf9ea1252c6cd7fa496678a91af1a66f381640649241",
+    "smoke/raw/submission.json": "7932716b970c429fbfd70bce2c670649c2b6bb5a4d0440eef8a5ff32af1581c8"
+  },
+  "decoded_artifact_sha256": {
+    "smoke/decoded/phase4_analysis.json": "12cc8232afc087fd6aee909f6a7d09ce2cf119f73e5e49ae505c6d9ac5afa4a3",
+    "smoke/decoded/samples.npz": "4bb2b0b067190429884aed81317364e6075cd878983c1461aef5ef980b6b5ade"
+  },
+  "smoke_interpretation": "successful physical engineering transfer; scientific determinant-discovery support not established"
+}
