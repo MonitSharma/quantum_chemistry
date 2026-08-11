@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "status": "PASS_HF_COST_GATE_AUTHORIZED_PENDING_SUBMISSION",
+  "checks": {
+    "state_is_hf_required": true,
+    "fresh_cost": true,
+    "single_job_cap": true,
+    "stage_cap": true,
+    "campaign_cap": true,
+    "target": true,
+    "shots": true,
+    "no_prior_hf_submission": true,
+    "not_already_authorized": true
+  },
+  "predicted_hqc": 13.6,
+  "recommended_max_cost_hqc": 15,
+  "cumulative_actual_hqc": 7.98,
+  "physical_execution_submitted": false
+}

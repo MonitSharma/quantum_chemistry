@@ -1,10 +1,28 @@
 {
   "schema_version": 1,
   "experiment_id": "h2_hf_control_100",
-  "state": "COSTED_NOT_AUTHORIZED",
-  "physical_execution_allowed": false,
+  "state": "AUTHORIZED_ONE_HF_CONTROL",
+  "physical_execution_allowed": true,
   "physical_execution_submitted": false,
   "fresh_cost_required_for_submission": true,
   "costing_record": "controls/hf/costing.json",
-  "next_gate": "HF_CONTROL_SUBMISSION_REQUIRES_EXPLICIT_USER_AUTHORIZATION_AFTER_COST_REVIEW"
+  "next_gate": "HF_CONTROL_SUBMISSION_REQUIRES_EXPLICIT_USER_AUTHORIZATION_AFTER_COST_REVIEW",
+  "authorized_shots": [
+    100
+  ],
+  "maximum_jobs": 1,
+  "maximum_cost_hqc": 15,
+  "authorization_decision": "AUTHORIZE_EXACTLY_ONE_H2_HF_CONTROL",
+  "gate_checks": {
+    "state_is_hf_required": true,
+    "fresh_cost": true,
+    "single_job_cap": true,
+    "stage_cap": true,
+    "campaign_cap": true,
+    "target": true,
+    "shots": true,
+    "no_prior_hf_submission": true,
+    "not_already_authorized": true
+  },
+  "next_action": "submit only with --submit-physical --acknowledge-hqc-spend; then stop"
 }
