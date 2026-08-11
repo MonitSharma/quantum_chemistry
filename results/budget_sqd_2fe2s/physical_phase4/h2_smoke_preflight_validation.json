@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "status": "PASS_H2_SMOKE_AUTHORIZED_PENDING_COMMIT",
+  "checks": {
+    "target": true,
+    "stage": true,
+    "shots": true,
+    "single_job": true,
+    "fresh_cost": true,
+    "cost_ceiling": true,
+    "frozen_hugr_lineage": true,
+    "h2_circuit_reference": true,
+    "not_already_authorized": true
+  },
+  "physical_target": "H2-1",
+  "authorized_shots": [
+    10
+  ],
+  "maximum_jobs": 1,
+  "physical_jobs_submitted": 0,
+  "fresh_h2_10_shot_cost": 7.9879999999999995,
+  "fresh_h2_10_shot_confidence_percent": -1.0,
+  "hugr_sha256": "82bac7c068d31a52332068d697351f93ca0d3b735944e48493cd9790dfe0df4b",
+  "circuit_sha256": "82615040f5110c37b3802dee1d001c3fc04e144843815d77ec760f3f6ccf774f"
+}

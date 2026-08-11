@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "campaign": "budget_sqd_2fe2s_physical_phase4",
+  "physical_target": "H2-1",
+  "authorization_stage": "H2_SMOKE_ONLY",
+  "authorized_shots": [
+    10
+  ],
+  "maximum_jobs": 1,
+  "physical_execution_allowed": true,
+  "physical_jobs_submitted": 0,
+  "h1_job_reference": "9c5a8c9d-9c68-43fd-97ac-fe66a3edc13a",
+  "fresh_h2_10_shot_cost": 7.9879999999999995,
+  "fresh_h2_10_shot_confidence_percent": -1.0,
+  "costing_record": {
+    "candidate_id": "generation_2_hybrid_angle_3",
+    "variant_id": "generation_2_hybrid_angle_3",
+    "stage": "H2_SMOKE_ONLY",
+    "purpose": "physical_smoke_fallback",
+    "physical_target": "H2-1",
+    "costing_system_label": "H2-1SC",
+    "shots": 10,
+    "status": "fresh",
+    "predicted_hqc": 7.9879999999999995,
+    "confidence_percent": -1.0,
+    "confidence_note": "H2 CircuitRef costing endpoint returned -1; cost is fresh and positive, but no confidence value was exposed.",
+    "recommended_max_cost_hqc": 9,
+    "timestamp_utc": "2026-08-11T07:57:20.360715+00:00",
+    "circuit_reference": "b45f0836-38c4-4a27-9292-91e31d84e588",
+    "nexus_costing_job_reference": "5f325590-821f-423d-b46f-68a2a5ce5b27",
+    "costing_response": [
+      [
+        7.9879999999999995,
+        -1.0
+      ]
+    ],
+    "hugr_sha256": "82bac7c068d31a52332068d697351f93ca0d3b735944e48493cd9790dfe0df4b",
+    "circuit_sha256": "82615040f5110c37b3802dee1d001c3fc04e144843815d77ec760f3f6ccf774f",
+    "source_sha256": "d70a85245e339c672ff3c9635d9e8eaf9d4a05709bbbb615c6515a3b4fb0b5c9",
+    "parameter_sha256": "7af5dc6a9db5abf7e42cd394d99d78b37e22080086057e749751f27c8b92f642",
+    "serialization": "to_bytes",
+    "circuit_serialization": "pytket Circuit.to_dict",
+    "n_qubits": 40,
+    "n_classical_bits": 40,
+    "package_versions": {
+      "qnexus": "0.46.0",
+      "pytket": "2.18.1",
+      "pytket-quantinuum": "0.59.1",
+      "guppylang": "0.21.16",
+      "hugr": "0.16.0",
+      "quantinuum-schemas": "7.7.1"
+    }
+  },
+  "h2_program_format": "pytket CircuitRef; H2-1 does not accept HUGR",
+  "h2_authorization_pending_commit": false,
+  "authorization_decision": "AUTHORIZE_EXACTLY_ONE_H2_SMOKE_JOB",
+  "authorization_basis": "fresh H2-1SC 10-shot cost; H2 CircuitRef format; frozen candidate lineage",
+  "authorization_commit": "pending_commit_creation"
+}
