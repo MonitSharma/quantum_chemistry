@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "sector": {
+    "norb": 20,
+    "n_alpha": 1,
+    "n_beta": 1,
+    "dimension": 400
+  },
+  "tracker": {
+    "path": "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump",
+    "sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7"
+  },
+  "rhf": {
+    "path": "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_rhf.fcidump",
+    "sha256": "0c743f3d5ef692d68483574eee558144c3ca1c776d0d611bacf3aa1731000992"
+  },
+  "rotation": {
+    "path": "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_to_rhf_orbital_rotation.npy",
+    "sha256": "e39b51812ee6069e1554d53d66b8fa78d4037ee7ffd7302af12f563a77fe2786"
+  },
+  "spectral_comparison": {
+    "max_abs_eigenvalue_difference_Eh": 1.900701818158268e-13,
+    "mean_abs_eigenvalue_difference_Eh": 3.284927885260913e-14,
+    "lowest_tracker_Eh": -18.813305322034047,
+    "lowest_rhf_Eh": -18.813305322034047,
+    "first_five_tracker_Eh": [
+      -18.813305322034047,
+      -18.79252649852682,
+      -18.738928744792826,
+      -18.735847978050355,
+      -18.727337518254707
+    ],
+    "first_five_rhf_Eh": [
+      -18.813305322034047,
+      -18.792526498526875,
+      -18.738928744792812,
+      -18.73584797805029,
+      -18.727337518254707
+    ],
+    "passed_1e-10_Eh": true
+  },
+  "construction": "complete 20-orbital (Nalpha=1,Nbeta=1) sector; no orbital truncation",
+  "status": "PASS"
+}

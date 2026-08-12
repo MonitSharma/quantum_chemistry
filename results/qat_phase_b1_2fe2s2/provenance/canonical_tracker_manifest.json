@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "source_url": "https://raw.githubusercontent.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/main/data/variational-problems/hamiltonians/2fe_2s/2fe_2s_30e_20o.fcidump",
+  "source_repository": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io",
+  "source_commit": "29bf4d07fa3a16c8d280e717780633299da84c27",
+  "retrieved_at": "2026-08-12T18:15:03+08:00",
+  "local_path": "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump",
+  "sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+  "bytes": 959069,
+  "fcidump_header": {"NORB": 20, "NELEC": 30, "MS2": 0, "Nalpha": 15, "Nbeta": 15, "Ecore_Eh": 0.0},
+  "orbital_convention": "20 spatial orbitals, spin-free spatial FCIDUMP; PySCF chemist ERI restored for analysis",
+  "is_canonical_source": true,
+  "upstream_change_detected": false
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "path": "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_to_rhf_orbital_rotation.npy",
+  "sha256": "e39b51812ee6069e1554d53d66b8fa78d4037ee7ffd7302af12f563a77fe2786",
+  "shape": [20, 20],
+  "dtype": "float64",
+  "direction": "Tracker localized orbital coefficients -> RHF canonical orbital basis",
+  "source": "historical NPZ mo_coeff, independently replayed from canonical Tracker FCIDUMP",
+  "full_active_space": true,
+  "max_abs_orthogonality_residual": 2.0872192862952943e-14,
+  "frobenius_orthogonality_residual": 7.219211519214718e-14,
+  "determinant": 0.999999999999996,
+  "condition_number": 1.000000000000036,
+  "singular_value_range": [0.9999999999999801, 1.000000000000016],
+  "acceptance_tolerance": 1e-10
+}

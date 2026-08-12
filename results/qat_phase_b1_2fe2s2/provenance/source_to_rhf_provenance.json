@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "historical_generator": {
+    "path": "chemistry/fe2s2/prepare_fe2s2_campaign.py",
+    "commit": "dcd46788f8cff8078874760fb21b5f39801d293a",
+    "algorithm": ["read canonical Tracker FCIDUMP", "tools.fcidump.to_scf(..., molpro_orbsym=False)", "Newton-RHF with conv_tol=1e-10", "h1e = C.T @ h1_original @ C", "eri = ao2mo.incore.full(eri_original, C, compact=False)", "save h1e, eri, ecore, nelec, and mo_coeff to NPZ"],
+    "source_fcidump_basis": "Tracker localized active orbitals",
+    "output_basis": "RHF canonical rotation within the same 20-orbital active space"
+  },
+  "input": {"path": "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump", "sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7"},
+  "historical_output": {"path": "results/fe2s2_classical/fe2s2_40q_rhf_basis.npz", "sha256": "60910788e7f606a21c7bf704b6ca43710b5e7602a39ad507b331d5999ddd26ba"},
+  "replay": {"script": "scripts/qat_phase_b1/reconstruct_orbital_equivalence.py", "rotation": "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_to_rhf_orbital_rotation.npy", "rotation_sha256": "e39b51812ee6069e1554d53d66b8fa78d4037ee7ffd7302af12f563a77fe2786", "full_active_space_retained": true, "orbital_truncation": false, "replayed_rhf_energy_Eh": -116.20581611847054}
+}

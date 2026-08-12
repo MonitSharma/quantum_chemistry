@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "source": "tracker_2fe2s_30e_20o_canonical.fcidump",
+  "target": "tracker_2fe2s_30e_20o_rhf.npz / tracker_2fe2s_30e_20o_rhf.fcidump",
+  "rotation": "tracker_to_rhf_orbital_rotation.npy",
+  "full_active_space": true,
+  "h1": {"max_abs_Eh": 0.0, "mean_abs_Eh": 0.0, "rms_Eh": 0.0, "frobenius_Eh": 0.0, "nonzero_above_1e-10": 0},
+  "eri": {"max_abs_Eh": 2.220446049250313e-16, "mean_abs_Eh": 5.053301983985581e-19, "rms_Eh": 3.3957016178192982e-18, "frobenius_Eh": 1.3582806471277193e-15, "nonzero_above_1e-10": 0},
+  "independent_eri_cross_check": {"explicit_numpy_einsum_vs_pyscf_max_abs_Eh": 2.220446049250313e-16, "passed": true},
+  "conventions": {"input": "PySCF FCIDUMP H2 restored to chemist (pq|rs)", "output": "PySCF restored chemist ERI", "spin": "spin-free spatial orbital"},
+  "passed": true
+}

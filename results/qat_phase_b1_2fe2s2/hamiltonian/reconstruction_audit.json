@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "tracker_fcidump": {
+    "path": "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump",
+    "sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7"
+  },
+  "historical_npz": {
+    "path": "results/fe2s2_classical/fe2s2_40q_rhf_basis.npz",
+    "sha256": "60910788e7f606a21c7bf704b6ca43710b5e7602a39ad507b331d5999ddd26ba"
+  },
+  "environment": {
+    "python": "3.11.13 (main, Jun  4 2025, 08:57:29) [GCC 11.4.0]",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35"
+  },
+  "sector": {
+    "norb": 20,
+    "nelec": 30,
+    "n_alpha": 15,
+    "n_beta": 15,
+    "ms2": 0,
+    "ecore_tracker": 0.0,
+    "ecore_npz": 0.0
+  },
+  "replayed_rhf": {
+    "converged": true,
+    "energy_Eh": -116.20581611847054,
+    "shape": [
+      20,
+      20
+    ]
+  },
+  "historical_npz_shape": {
+    "norb": 20,
+    "nelec": [
+      15,
+      15
+    ],
+    "mo_coeff": [
+      20,
+      20
+    ]
+  },
+  "orbital_overlap_replayed_conjugate_transpose_times_historical": {
+    "shape": [
+      20,
+      20
+    ],
+    "max_abs_minus_identity": 3.1632785679180855e-13,
+    "singular_values": [
+      1.000000000000035,
+      1.000000000000031,
+      1.0000000000000027,
+      1.000000000000001,
+      1.0,
+      0.9999999999999999,
+      0.9999999999999998,
+      0.9999999999999998,
+      0.9999999999999997,
+      0.9999999999999994,
+      0.9999999999999994,
+      0.9999999999999992,
+      0.9999999999999991,
+      0.9999999999999991,
+      0.999999999999999,
+      0.999999999999999,
+      0.999999999999999,
+      0.9999999999999976,
+      0.9999999999999737,
+      0.9999999999999608
+    ]
+  },
+  "orthogonality": {
+    "historical_max_abs": 2.0872192862952943e-14,
+    "historical_frobenius": 7.219211519214718e-14,
+    "replayed_max_abs": 2.19824158875781e-14,
+    "replayed_frobenius": 6.915180674914926e-14,
+    "historical_determinant": 0.999999999999996,
+    "historical_condition_number": 1.000000000000036,
+    "historical_singular_value_min": 0.9999999999999801,
+    "historical_singular_value_max": 1.000000000000016
+  },
+  "forward_transform": {
+    "h1": {
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "rms": 0.0,
+      "frobenius": 0.0,
+      "nonzero_above_tolerance": 0,
+      "tolerance": 1e-10,
+      "worst_index": [
+        0,
+        0
+      ],
+      "worst_signed_difference": 0.0
+    },
+    "eri": {
+      "max_abs": 2.220446049250313e-16,
+      "mean_abs": 5.053301983985581e-19,
+      "rms": 3.3957016178192982e-18,
+      "frobenius": 1.3582806471277193e-15,
+      "nonzero_above_tolerance": 0,
+      "tolerance": 1e-10,
+      "worst_index": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "worst_signed_difference": -2.220446049250313e-16
+    },
+    "eri_explicit_einsum_vs_pyscf": {
+      "max_abs": 2.220446049250313e-16,
+      "mean_abs": 5.053301983985581e-19,
+      "rms": 3.3957016178192982e-18,
+      "frobenius": 1.3582806471277193e-15,
+      "nonzero_above_tolerance": 0,
+      "tolerance": 1e-10,
+      "worst_index": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "worst_signed_difference": -2.220446049250313e-16
+    }
+  },
+  "inverse_transform": {
+    "h1": {
+      "max_abs": 2.6833223143452045e-13,
+      "mean_abs": 2.4675501645774444e-14,
+      "rms": 4.5597140424160645e-14,
+      "frobenius": 9.119428084832128e-13,
+      "nonzero_above_tolerance": 0,
+      "tolerance": 1e-10,
+      "worst_index": [
+        12,
+        10
+      ],
+      "worst_signed_difference": -2.6833223143452045e-13
+    },
+    "eri": {
+      "max_abs": 1.7957857423311907e-14,
+      "mean_abs": 1.5797118132157137e-16,
+      "rms": 5.370347598538988e-16,
+      "frobenius": 2.148139039415595e-13,
+      "nonzero_above_tolerance": 0,
+      "tolerance": 1e-10,
+      "worst_index": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "worst_signed_difference": 1.7957857423311907e-14
+    }
+  },
+  "classification": "QAT_HAMILTONIAN_UNITARILY_EQUIVALENT_CANDIDATE",
+  "note": "The candidate classification still requires independent tensor-convention and many-body invariant checks before the gate can open."
+}

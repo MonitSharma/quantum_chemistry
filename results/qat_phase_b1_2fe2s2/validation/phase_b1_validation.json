@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "decision": "B1_UNITARILY_EQUIVALENT",
+  "parent_phase_b_commit": "99f5d3a39a64badb1ff1c08ac4d224704d8dcf56",
+  "historical_stop_preserved": true,
+  "canonical_tracker_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+  "rotation_archived": true,
+  "full_active_space": true,
+  "orthogonality_max_abs": 2.0872192862952943e-14,
+  "forward_h1_max_abs_Eh": 0.0,
+  "forward_eri_max_abs_Eh": 2.220446049250313e-16,
+  "inverse_h1_max_abs_Eh": 2.6833223143452045e-13,
+  "inverse_eri_max_abs_Eh": 1.7957857423311907e-14,
+  "many_body_spectrum_max_abs_Eh": 1.900701818158268e-13,
+  "physical_seed_basis_certificate": "PASS",
+  "new_real_hqc_spent": 0,
+  "new_emulator_hqc_spent": 0,
+  "new_physical_jobs_submitted": 0,
+  "submission_permitted": false,
+  "hardware_authorized": false
+}

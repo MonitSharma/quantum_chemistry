@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "basis": "RHF canonical active-orbital basis",
+  "canonical_tracker_hamiltonian": "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump",
+  "rotation": "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_to_rhf_orbital_rotation.npy",
+  "rotation_is_signed_permutation": false,
+  "decoder": "first 20 bits alpha, next 20 bits beta; PyTKET get_shots ordering",
+  "sector": [15, 15],
+  "source_script": "scripts/validation/recover_h2_v3.py",
+  "jobs_checked": ["H2_v2_25", "H2_v2_50", "H2_v3_confirm_01", "H2_v3_confirm_02", "H2_v3_confirm_03"],
+  "all_samples_shape_and_bit_domain_pass": true,
+  "admission": "historical samples may seed RHF-basis SCI only; no bit-index permutation is applied"
+}
