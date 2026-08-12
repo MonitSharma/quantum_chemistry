@@ -10,13 +10,33 @@ from __future__ import annotations
 import itertools
 import time
 from dataclasses import dataclass, asdict
-from typing import Iterable, Sequence
+from typing import Iterable, Iterator, Literal, Sequence
 
 import numpy as np
 from scipy.sparse import coo_matrix, csr_matrix
 from scipy.sparse.linalg import eigsh
 
 from .determinants import Determinant
+
+
+ExcitationKind = Literal["alpha_single", "beta_single", "alpha_double", "beta_double", "mixed_double"]
+
+
+@dataclass(frozen=True)
+class Excitation:
+    """A connected sector-preserving determinant excitation."""
+
+    source: Determinant
+    target: Determinant
+    kind: ExcitationKind
+    alpha_holes: tuple[int, ...]
+    alpha_particles: tuple[int, ...]
+    beta_holes: tuple[int, ...]
+    beta_particles: tuple[int, ...]
+
+    @property
+    def rank(self) -> int:
+        return len(self.alpha_holes) + len(self.beta_holes)
 
 
 def _parity(bits: int, left: int, right: int) -> float:
@@ -112,13 +132,18 @@ def joint_matrix_element(
     return 0.0
 
 
-def connected_determinants(det: Determinant, norb: int, *, include_doubles: bool = True) -> Iterable[Determinant]:
-    """Yield unique sector-valid singles and doubles in deterministic order."""
+def iter_connected_excitations(
+    det: Determinant,
+    norb: int,
+    *,
+    include_doubles: bool = True,
+) -> Iterator[Excitation]:
+    """Yield all unique connected singles/doubles with stable provenance."""
     alpha_occ = _occupied(det.alpha, norb)
     beta_occ = _occupied(det.beta, norb)
     alpha_vir = [p for p in range(norb) if p not in alpha_occ]
     beta_vir = [p for p in range(norb) if p not in beta_occ]
-    generated: set[Determinant] = set()
+    generated: dict[Determinant, Excitation] = {}
 
     def replace(bits: int, holes: Sequence[int], particles: Sequence[int]) -> int:
         result = bits
@@ -130,24 +155,34 @@ def connected_determinants(det: Determinant, norb: int, *, include_doubles: bool
 
     for hole in alpha_occ:
         for particle in alpha_vir:
-            generated.add(Determinant(replace(det.alpha, (hole,), (particle,)), det.beta))
+            target = Determinant(replace(det.alpha, (hole,), (particle,)), det.beta)
+            generated[target] = Excitation(det, target, "alpha_single", (hole,), (particle,), (), ())
     for hole in beta_occ:
         for particle in beta_vir:
-            generated.add(Determinant(det.alpha, replace(det.beta, (hole,), (particle,))))
+            target = Determinant(det.alpha, replace(det.beta, (hole,), (particle,)))
+            generated[target] = Excitation(det, target, "beta_single", (), (), (hole,), (particle,))
     if include_doubles:
         for holes in itertools.combinations(alpha_occ, 2):
             for particles in itertools.combinations(alpha_vir, 2):
-                generated.add(Determinant(replace(det.alpha, holes, particles), det.beta))
+                target = Determinant(replace(det.alpha, holes, particles), det.beta)
+                generated[target] = Excitation(det, target, "alpha_double", tuple(holes), tuple(particles), (), ())
         for holes in itertools.combinations(beta_occ, 2):
             for particles in itertools.combinations(beta_vir, 2):
-                generated.add(Determinant(det.alpha, replace(det.beta, holes, particles)))
+                target = Determinant(det.alpha, replace(det.beta, holes, particles))
+                generated[target] = Excitation(det, target, "beta_double", (), (), tuple(holes), tuple(particles))
         for ah in alpha_occ:
             for ap in alpha_vir:
                 for bh in beta_occ:
                     for bp in beta_vir:
-                        generated.add(Determinant(replace(det.alpha, (ah,), (ap,)), replace(det.beta, (bh,), (bp,))))
-    for candidate in sorted(generated, key=lambda d: (d.alpha, d.beta)):
-        yield candidate
+                        target = Determinant(replace(det.alpha, (ah,), (ap,)), replace(det.beta, (bh,), (bp,)))
+                        generated[target] = Excitation(det, target, "mixed_double", (ah,), (ap,), (bh,), (bp,))
+    for target in sorted(generated, key=lambda d: (d.alpha, d.beta)):
+        yield generated[target]
+
+
+def connected_determinants(det: Determinant, norb: int, *, include_doubles: bool = True) -> Iterable[Determinant]:
+    """Yield unique connected targets in deterministic order."""
+    return (excitation.target for excitation in iter_connected_excitations(det, norb, include_doubles=include_doubles))
 
 
 @dataclass
@@ -156,6 +191,35 @@ class SparseBuildStats:
     raw_connected_candidates: int
     stored_off_diagonal_elements: int
     wall_time_s: float
+
+
+def connected_joint_matvec(
+    determinants: Sequence[Determinant],
+    vector: np.ndarray,
+    norb: int,
+    h1e: np.ndarray,
+    eri: np.ndarray,
+    ecore: float,
+    nelec: tuple[int, int] | None = None,
+) -> np.ndarray:
+    """Apply H by direct connected-neighbor enumeration, without K² storage or scan."""
+    dets = list(dict.fromkeys(determinants))
+    values = np.asarray(vector, dtype=float)
+    if values.shape != (len(dets),):
+        raise ValueError("vector length must equal the unique selected-space size")
+    if nelec is not None:
+        for det in dets:
+            det.validate(norb, nelec)
+    index = {det: i for i, det in enumerate(dets)}
+    result = np.zeros(len(dets), dtype=float)
+    for i, source in enumerate(dets):
+        result[i] += _diagonal(source, norb, h1e, eri, ecore) * values[i]
+        for excitation in iter_connected_excitations(source, norb):
+            j = index.get(excitation.target)
+            if j is None:
+                continue
+            result[i] += joint_matrix_element(source, excitation.target, norb, h1e, eri, ecore) * values[j]
+    return result
 
 
 def build_sparse_hamiltonian(
@@ -181,8 +245,9 @@ def build_sparse_hamiltonian(
     raw = 0
     edges = 0
     for i, det in enumerate(dets):
-        for candidate in connected_determinants(det, norb):
+        for excitation in iter_connected_excitations(det, norb):
             raw += 1
+            candidate = excitation.target
             j = index.get(candidate)
             if j is None or j <= i:
                 continue
@@ -206,10 +271,13 @@ class DynamicSCIRecord:
     scored_candidates: int
     passing_candidates: int
     retained_candidates: int
+    coupling_evaluations: int
     wall_time_s: float
     sparse_build_s: float
     raw_connected_candidates: int
     stored_space_edges: int
+    near_zero_denominator_candidates: int = 0
+    termination_status: str = "iteration_in_progress"
 
 
 def solve_sparse_ground_state(matrix: csr_matrix, tolerance: float = 1e-8) -> tuple[float, np.ndarray, float]:
@@ -236,12 +304,16 @@ def _score_candidates(
     ecore: float,
     norb: int,
     method: str,
-) -> list[tuple[float, Determinant]]:
+) -> tuple[list[tuple[float, Determinant]], int]:
     scored: list[tuple[float, Determinant]] = []
+    near_zero = 0
     for det, (hci_score, numerator) in candidates.items():
         diagonal = _diagonal(det, norb, h1e, eri, ecore)
         denominator = energy - diagonal
-        safe_denominator = denominator if abs(denominator) >= 1e-8 else (-1e-8 if denominator < 0 else 1e-8)
+        if abs(denominator) < 1e-8 and method in {"EN_TOP_B", "ASCI_STYLE_TOP_B"}:
+            near_zero += 1
+            continue
+        safe_denominator = denominator
         if method == "HCI_THRESHOLD" or method == "HCI_TOP_B":
             score = abs(hci_score)
         elif method == "EN_TOP_B":
@@ -252,7 +324,7 @@ def _score_candidates(
             raise ValueError(f"unknown dynamic SCI method: {method}")
         scored.append((float(score), det))
     scored.sort(key=lambda item: (-item[0], item[1].alpha, item[1].beta))
-    return scored
+    return scored, near_zero
 
 
 def run_dynamic_sci(
@@ -265,9 +337,10 @@ def run_dynamic_sci(
     method: str = "HCI_TOP_B",
     max_determinants: int = 500,
     batch_size: int = 50,
-    coefficient_core: int = 50,
+    coefficient_core: int | None = 50,
     hci_threshold: float = 1e-4,
     max_iterations: int = 20,
+    trace: dict[Determinant, dict] | None = None,
 ) -> tuple[list[Determinant], list[DynamicSCIRecord], dict[Determinant, float]]:
     """Run a true coefficient-dependent selected-CI loop."""
     dets = list(dict.fromkeys(initial_determinants))
@@ -275,27 +348,49 @@ def run_dynamic_sci(
         det.validate(h1e.shape[0], nelec)
     records: list[DynamicSCIRecord] = []
     discovered: dict[Determinant, float] = {}
+    if trace is not None:
+        for det in dets:
+            trace.setdefault(det, {
+                "first_generated_iteration": -1,
+                "first_generated_candidate_count": 0,
+                "first_score": None,
+                "selected_iteration": -1,
+            })
+    cumulative_generated = 0
     for iteration in range(max_iterations):
         if len(dets) > max_determinants:
             dets = dets[:max_determinants]
         matrix, stats = build_sparse_hamiltonian(dets, h1e.shape[0], h1e, eri, ecore, nelec)
         started = time.perf_counter()
         energy, coefficients, residual = solve_sparse_ground_state(matrix)
-        core_indices = np.argsort(-np.abs(coefficients))[: min(coefficient_core, len(dets))]
+        if coefficient_core is None:
+            core_indices = np.arange(len(dets), dtype=int)
+        else:
+            core_indices = np.argsort(-np.abs(coefficients))[: min(coefficient_core, len(dets))]
         current = set(dets)
         candidates: dict[Determinant, tuple[float, float]] = {}
         generated = 0
+        coupling_evaluations = 0
         for index in core_indices:
             source = dets[int(index)]
             coefficient = float(coefficients[int(index)])
             for candidate in connected_determinants(source, h1e.shape[0]):
                 generated += 1
+                cumulative_generated += 1
                 if candidate in current:
                     continue
+                coupling_evaluations += 1
                 coupling = joint_matrix_element(candidate, source, h1e.shape[0], h1e, eri, ecore)
                 hci, numerator = candidates.get(candidate, (0.0, 0.0))
                 candidates[candidate] = (max(hci, abs(coupling * coefficient)), numerator + coupling * coefficient)
-        scored = _score_candidates(candidates, energy, h1e, eri, ecore, h1e.shape[0], method)
+                if trace is not None:
+                    trace.setdefault(candidate, {
+                        "first_generated_iteration": iteration,
+                        "first_generated_candidate_count": cumulative_generated,
+                        "first_score": None,
+                        "selected_iteration": None,
+                    })
+        scored, near_zero_denominators = _score_candidates(candidates, energy, h1e, eri, ecore, h1e.shape[0], method)
         if method == "HCI_THRESHOLD":
             passing = [item for item in scored if item[0] >= hci_threshold]
             selected = passing[:batch_size]
@@ -307,14 +402,27 @@ def run_dynamic_sci(
         for score, candidate in selected:
             dets.append(candidate)
             discovered.setdefault(candidate, float(score))
+            if trace is not None:
+                trace[candidate]["selected_iteration"] = iteration
+                trace[candidate]["first_score"] = float(score)
+        termination = "iteration_in_progress"
+        if not selected:
+            termination = "support_shortfall"
+        elif len(dets) >= max_determinants:
+            termination = "target_reached"
+        elif iteration + 1 >= max_iterations:
+            termination = "iteration_cap"
         records.append(DynamicSCIRecord(
             method=method, iteration=iteration, determinant_count=len(dets) - len(selected),
             energy_Eh=energy, residual_norm=residual, generated_candidates=generated,
             unique_external_candidates=len(candidates), scored_candidates=len(scored),
             passing_candidates=len(passing), retained_candidates=len(selected),
+            coupling_evaluations=coupling_evaluations,
             wall_time_s=time.perf_counter() - started, sparse_build_s=stats.wall_time_s,
             raw_connected_candidates=stats.raw_connected_candidates,
             stored_space_edges=stats.stored_off_diagonal_elements,
+            near_zero_denominator_candidates=near_zero_denominators,
+            termination_status=termination,
         ))
         if not selected or len(dets) >= max_determinants:
             break

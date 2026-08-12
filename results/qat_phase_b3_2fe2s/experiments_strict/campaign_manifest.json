@@ -1,0 +1,28 @@
+{
+  "new_emulator_hqc": 0,
+  "new_physical_hqc": 0,
+  "physical_seed_jobs": [
+    "H2_v2_25",
+    "H2_v2_50",
+    "H2_v3_confirm_01",
+    "H2_v3_confirm_02",
+    "H2_v3_confirm_03"
+  ],
+  "provider_calls": 0,
+  "run_selector": "emulator",
+  "schema_version": 2,
+  "settings": {
+    "batch_size": 50,
+    "coefficient_core": null,
+    "max_determinants": 250,
+    "max_iterations": 8,
+    "method": "HCI_TOP_B",
+    "nelec": [
+      15,
+      15
+    ],
+    "new_emulator_job_count": 0,
+    "norb": 20,
+    "physical_execute_count": 0
+  }
+}

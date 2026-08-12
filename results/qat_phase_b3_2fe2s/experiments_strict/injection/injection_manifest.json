@@ -1,0 +1,17 @@
+{
+  "families": [
+    "quantum",
+    "classical"
+  ],
+  "five_additions_each": true,
+  "k1000_evidence": "scaling probe reaches actual K=2000 with support_shortfall and approximately 128 MB peak RSS; no K=1000 injection was authorized beyond this cap",
+  "k1000_status": "infeasible_resource_cap",
+  "matched_cardinality_targets": [
+    100,
+    250
+  ],
+  "method": "HCI_TOP_B",
+  "new_emulator_job_count": 0,
+  "physical_execute_count": 0,
+  "schema_version": 2
+}

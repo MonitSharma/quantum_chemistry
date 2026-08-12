@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "programme_classification": "B3_CLASSICAL_BACKEND_BLOCKED",
+  "production_backend_classification": "B3_PRODUCTION_BACKEND_FAILED",
+  "quantum_seed_classification": "B3_QUANTUM_SEED_EARLY_EFFECT_ONLY",
+  "ranking_support_classification": "UNRESOLVED",
+  "tracker_status": {
+    "HI_VQE_TARGET_REACHED": false,
+    "HI_VQE_TARGET_BEATEN": false,
+    "HCI_TARGET_REACHED": false,
+    "BEST_VARIATIONAL_ENERGY_Eh": -116.35314870462302,
+    "BEST_PHYSICAL_SEEDED_ENERGY_Eh": -116.33789987481703,
+    "tracker_hci_Eh": -116.605425,
+    "tracker_hi_vqe_Eh": -116.6046821
+  },
+  "hardware_readiness": "NO_FURTHER_2FE2S_QPU_RECOMMENDED",
+  "future_physical_protocol": "NOT_AUTHORIZED",
+  "physical_job_submitted": "NO",
+  "new_B3_physical_HQC": 0,
+  "new_B3_emulator_HQC": 0,
+  "new_B3_emulator_jobs": 0,
+  "new_provider_calls": 0,
+  "emulator_decision": "NO_NEW_EMULATOR_NEEDED",
+  "reason": "Existing emulator data were available and the bounded dynamic classical gate failed; no unresolved zero-HQC question justified new emulator work.",
+  "claim_gate": "quantum_advantage_not_claimed"
+}

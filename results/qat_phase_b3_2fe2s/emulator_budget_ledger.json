@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "campaign": "QAT Phase B3",
+  "new_emulator_hqc_budget_default": 0,
+  "soft_limit_hqc": 40,
+  "hard_limit_hqc": 60,
+  "max_new_emulator_jobs": 3,
+  "max_single_job_hqc": 25,
+  "new_emulator_jobs": 0,
+  "new_emulator_hqc": 0,
+  "decision": "NO_NEW_EMULATOR_NEEDED",
+  "miniprotocol_path": null,
+  "compatibility_check": "not required because no new emulator question survived existing-data and classical-gate audit",
+  "cost_prediction": "not requested; no candidate job authorized",
+  "duplicate_check": "not applicable; no new submission",
+  "information_gain": "existing historical emulator data were sufficient for a separate-stratum reanalysis; additional jobs would not resolve the failed classical backend gate",
+  "physical_execution_count": 0,
+  "provider_calls": 0
+}

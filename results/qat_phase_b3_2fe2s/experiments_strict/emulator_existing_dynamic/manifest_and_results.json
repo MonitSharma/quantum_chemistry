@@ -1,0 +1,146 @@
+{
+  "count": 5,
+  "new_emulator_hqc": 0,
+  "new_emulator_job_count": 0,
+  "physical_execute_count": 0,
+  "rows": [
+    {
+      "cpu_system_s": 1.2566600000000006,
+      "cpu_user_s": 182.09579000000008,
+      "error_vs_HCI_mHa": 278.71998094099126,
+      "final_energy_Eh": -116.326705019059,
+      "final_space_size": 250,
+      "label": "emu_213a6319033ea709",
+      "new_emulator_job_count": 0,
+      "physical_execute_count": 0,
+      "settings": {
+        "batch_size": 50,
+        "coefficient_core": null,
+        "effective_max_determinants": 250,
+        "max_determinants": 250,
+        "max_iterations": 8,
+        "method": "HCI_TOP_B",
+        "nelec": [
+          15,
+          15
+        ],
+        "new_emulator_job_count": 0,
+        "norb": 20,
+        "physical_execute_count": 0
+      },
+      "source_json": "results/qat_phase_b3_2fe2s/experiments_strict/emulator_existing_dynamic/emu_213a6319033ea709.json",
+      "wall_time_s": 184.48194679099834
+    },
+    {
+      "cpu_system_s": 0.823305,
+      "cpu_user_s": 184.072279,
+      "error_vs_HCI_mHa": 288.700028092606,
+      "final_energy_Eh": -116.31672497190739,
+      "final_space_size": 250,
+      "label": "emu_5262da1d2c999fab",
+      "new_emulator_job_count": 0,
+      "physical_execute_count": 0,
+      "settings": {
+        "batch_size": 50,
+        "coefficient_core": null,
+        "effective_max_determinants": 250,
+        "max_determinants": 250,
+        "max_iterations": 8,
+        "method": "HCI_TOP_B",
+        "nelec": [
+          15,
+          15
+        ],
+        "new_emulator_job_count": 0,
+        "norb": 20,
+        "physical_execute_count": 0
+      },
+      "source_json": "results/qat_phase_b3_2fe2s/experiments_strict/emulator_existing_dynamic/emu_5262da1d2c999fab.json",
+      "wall_time_s": 185.26978616701672
+    },
+    {
+      "cpu_system_s": 0.8259089999999998,
+      "cpu_user_s": 179.79905199999996,
+      "error_vs_HCI_mHa": 272.09108124105796,
+      "final_energy_Eh": -116.33333391875894,
+      "final_space_size": 250,
+      "label": "emu_6dc1d4b00714576f",
+      "new_emulator_job_count": 0,
+      "physical_execute_count": 0,
+      "settings": {
+        "batch_size": 50,
+        "coefficient_core": null,
+        "effective_max_determinants": 250,
+        "max_determinants": 250,
+        "max_iterations": 8,
+        "method": "HCI_TOP_B",
+        "nelec": [
+          15,
+          15
+        ],
+        "new_emulator_job_count": 0,
+        "norb": 20,
+        "physical_execute_count": 0
+      },
+      "source_json": "results/qat_phase_b3_2fe2s/experiments_strict/emulator_existing_dynamic/emu_6dc1d4b00714576f.json",
+      "wall_time_s": 180.70936879201327
+    },
+    {
+      "cpu_system_s": 0.877772,
+      "cpu_user_s": 182.00478700000002,
+      "error_vs_HCI_mHa": 278.7851649997606,
+      "final_energy_Eh": -116.32663983500024,
+      "final_space_size": 250,
+      "label": "emu_aee2c52c1da565fb",
+      "new_emulator_job_count": 0,
+      "physical_execute_count": 0,
+      "settings": {
+        "batch_size": 50,
+        "coefficient_core": null,
+        "effective_max_determinants": 250,
+        "max_determinants": 250,
+        "max_iterations": 8,
+        "method": "HCI_TOP_B",
+        "nelec": [
+          15,
+          15
+        ],
+        "new_emulator_job_count": 0,
+        "norb": 20,
+        "physical_execute_count": 0
+      },
+      "source_json": "results/qat_phase_b3_2fe2s/experiments_strict/emulator_existing_dynamic/emu_aee2c52c1da565fb.json",
+      "wall_time_s": 183.10544445802225
+    },
+    {
+      "cpu_system_s": 1.009398,
+      "cpu_user_s": 181.94143999999994,
+      "error_vs_HCI_mHa": 277.1473974327421,
+      "final_energy_Eh": -116.32827760256725,
+      "final_space_size": 250,
+      "label": "emu_e1dec1ea244fb020",
+      "new_emulator_job_count": 0,
+      "physical_execute_count": 0,
+      "settings": {
+        "batch_size": 50,
+        "coefficient_core": null,
+        "effective_max_determinants": 250,
+        "max_determinants": 250,
+        "max_iterations": 8,
+        "method": "HCI_TOP_B",
+        "nelec": [
+          15,
+          15
+        ],
+        "new_emulator_job_count": 0,
+        "norb": 20,
+        "physical_execute_count": 0
+      },
+      "source_json": "results/qat_phase_b3_2fe2s/experiments_strict/emulator_existing_dynamic/emu_e1dec1ea244fb020.json",
+      "wall_time_s": 183.91294604097493
+    }
+  ],
+  "schema_version": 2,
+  "source_inventory_count": 22,
+  "stratum": "historical_emulator_generation2_100_shot_transfer"
+}

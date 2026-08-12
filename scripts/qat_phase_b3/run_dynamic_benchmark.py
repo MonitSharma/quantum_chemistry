@@ -8,6 +8,7 @@ emulator, costing, or QPU execution path.
 from __future__ import annotations
 
 import json
+import resource
 import sys
 import time
 from pathlib import Path
@@ -28,12 +29,13 @@ from scripts.qat_phase_b2.run_phase_b2 import (
 OUT = ROOT / "results" / "qat_phase_b3_2fe2s" / "production_dynamic"
 MAX_DETERMINANTS = 250
 BATCH_SIZE = 50
-COEFFICIENT_CORE = 10
+COEFFICIENT_CORE = None
 MAX_ITERATIONS = 8
 
 
 def run(label: str, method: str, initial, h1e, eri, ecore) -> dict:
     started = time.perf_counter()
+    rss_before = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     dets, records, coefficients = run_dynamic_sci(
         initial,
         h1e,
@@ -54,6 +56,7 @@ def run(label: str, method: str, initial, h1e, eri, ecore) -> dict:
     from chemistry.budget_sqd.dynamic_sci import build_sparse_hamiltonian, solve_sparse_ground_state
     matrix, final_stats = build_sparse_hamiltonian(dets, h1e.shape[0], h1e, eri, ecore, NELEC)
     final_energy, _, final_residual = solve_sparse_ground_state(matrix)
+    rss_after = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     payload = {
         "label": label,
         "method": method,
@@ -64,6 +67,7 @@ def run(label: str, method: str, initial, h1e, eri, ecore) -> dict:
         "final_residual_norm": final_residual,
         "returned_coefficients": len(coefficients),
         "wall_time_s_including_final_solve": time.perf_counter() - started,
+        "peak_rss_bytes": int(max(rss_before, rss_after)),
         "settings": {
             "max_determinants": MAX_DETERMINANTS,
             "batch_size": BATCH_SIZE,

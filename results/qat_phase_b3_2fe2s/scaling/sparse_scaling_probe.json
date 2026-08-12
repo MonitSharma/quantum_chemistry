@@ -1,0 +1,79 @@
+{
+  "dynamic_production": false,
+  "new_emulator_job_count": 0,
+  "physical_execute_count": 0,
+  "rows": [
+    {
+      "actual_K": 500,
+      "build_wall_time_s": 6.300812625035178,
+      "cpu_system_s": 0.010575999999999995,
+      "cpu_user_s": 6.314017,
+      "energy_Eh": -116.32308986994441,
+      "peak_rss_bytes": 99713024,
+      "raw_connected_candidates": 3937500,
+      "requested_K": 500,
+      "residual_norm": 3.445669035545021e-13,
+      "status": "completed",
+      "stored_off_diagonal_elements": 14744,
+      "total_wall_time_s": 6.324514999985695
+    },
+    {
+      "actual_K": 750,
+      "build_wall_time_s": 9.506982124992646,
+      "cpu_system_s": 0.015167999999999994,
+      "cpu_user_s": 9.556227,
+      "energy_Eh": -116.32699950716717,
+      "peak_rss_bytes": 99713024,
+      "raw_connected_candidates": 5906250,
+      "requested_K": 750,
+      "residual_norm": 1.5117690546947012e-13,
+      "status": "completed",
+      "stored_off_diagonal_elements": 28200,
+      "total_wall_time_s": 9.571061665948946
+    },
+    {
+      "actual_K": 1000,
+      "build_wall_time_s": 12.880321666016243,
+      "cpu_system_s": 0.023392999999999997,
+      "cpu_user_s": 12.983038,
+      "energy_Eh": -116.32894235281792,
+      "peak_rss_bytes": 99713024,
+      "raw_connected_candidates": 7875000,
+      "requested_K": 1000,
+      "residual_norm": 3.3185673140454983e-13,
+      "status": "completed",
+      "stored_off_diagonal_elements": 47458,
+      "total_wall_time_s": 13.005925833014771
+    },
+    {
+      "actual_K": 2000,
+      "build_wall_time_s": 27.10436491703149,
+      "cpu_system_s": 0.05013699999999999,
+      "cpu_user_s": 27.88077,
+      "energy_Eh": -116.33284918483916,
+      "peak_rss_bytes": 124092416,
+      "raw_connected_candidates": 15750000,
+      "requested_K": 2500,
+      "residual_norm": 2.570935150783065e-13,
+      "status": "support_shortfall",
+      "stored_off_diagonal_elements": 167187,
+      "total_wall_time_s": 27.92970062501263
+    },
+    {
+      "actual_K": 2000,
+      "build_wall_time_s": 27.098216749960557,
+      "cpu_system_s": 0.05187899999999998,
+      "cpu_user_s": 27.877218,
+      "energy_Eh": -116.33284918483916,
+      "peak_rss_bytes": 128565248,
+      "raw_connected_candidates": 15750000,
+      "requested_K": 5000,
+      "residual_norm": 2.570935150783065e-13,
+      "status": "support_shortfall",
+      "stored_off_diagonal_elements": 167187,
+      "total_wall_time_s": 27.928342083003372
+    }
+  ],
+  "schema_version": 1,
+  "scope": "frozen_ASCI_selected_space_resource_probe"
+}

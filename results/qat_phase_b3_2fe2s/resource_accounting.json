@@ -1,9 +1,18 @@
 {
-  "classical_wall_time_s_recorded": 248.5046072920086,
-  "new_B3_physical_HQC": 0,
+  "classical_cpu_hours_recorded": "not_captured_by_original_benchmark_runner",
+  "classical_cpu_hours_single_core_upper_bound": 0.8339070868169559,
+  "classical_wall_time_s_recorded": 3002.0655125410412,
+  "disk_bytes_b3_artifacts": 2050962,
+  "emulator_seconds": 917.4794922490255,
+  "historical_emulator_HQC": 476.82000000000005,
+  "historical_emulator_reanalysis_cpu_hours": 0.2540851088888889,
+  "historical_emulator_reanalysis_wall_time_s": 917.4794922490255,
+  "historical_physical_h2_HQC": "preserved_source_ledgers_only; not B3 spend",
   "new_B3_emulator_HQC": 0,
   "new_B3_emulator_jobs": 0,
+  "notes": "All B3 dynamic results use local frozen input artifacts; physical and emulator strata are not pooled. CPU time for the original nine-run benchmark was not captured and is labeled rather than inferred.",
+  "peak_memory_bytes_recorded": 727449600,
   "provider_calls": 0,
-  "memory": "per-run RSS was not captured by the initial benchmark runner",
-  "disk_artifacts": "see git diff and results/qat_phase_b3_2fe2s"
+  "schema_version": 2,
+  "syntax_checks": "historical/source manifests preserved; no B3 provider syntax call"
 }

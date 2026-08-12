@@ -1,0 +1,577 @@
+{
+  "final_energy_Eh": -116.36689162018968,
+  "final_space_size": 500,
+  "method": "EN_TOP_B",
+  "records": [
+    {
+      "coupling_evaluations": 7875,
+      "determinant_count": 1,
+      "energy_Eh": -116.20581611847054,
+      "generated_candidates": 7875,
+      "iteration": 0,
+      "method": "EN_TOP_B",
+      "near_zero_denominator_candidates": 0,
+      "passing_candidates": 7875,
+      "raw_connected_candidates": 7875,
+      "residual_norm": 0.0,
+      "retained_candidates": 50,
+      "scored_candidates": 7875,
+      "sparse_build_s": 0.017672957968898118,
+      "stored_space_edges": 0,
+      "termination_status": "iteration_in_progress",
+      "unique_external_candidates": 7875,
+      "wall_time_s": 0.5515478749875911
+    },
+    {
+      "coupling_evaluations": 400791,
+      "determinant_count": 51,
+      "energy_Eh": -116.27960149633843,
+      "generated_candidates": 401625,
+      "iteration": 1,
+      "method": "EN_TOP_B",
+      "near_zero_denominator_candidates": 0,
+      "passing_candidates": 253425,
+      "raw_connected_candidates": 401625,
+      "residual_norm": 4.44027032386188e-11,
+      "retained_candidates": 50,
+      "scored_candidates": 253425,
+      "sparse_build_s": 0.8125502500333823,
+      "stored_space_edges": 417,
+      "termination_status": "iteration_in_progress",
+      "unique_external_candidates": 253425,
+      "wall_time_s": 19.459620415989775
+    },
+    {
+      "coupling_evaluations": 792951,
+      "determinant_count": 101,
+      "energy_Eh": -116.33088742437873,
+      "generated_candidates": 795375,
+      "iteration": 2,
+      "method": "EN_TOP_B",
+      "near_zero_denominator_candidates": 0,
+      "passing_candidates": 420916,
+      "raw_connected_candidates": 795375,
+      "residual_norm": 5.856465917668463e-14,
+      "retained_candidates": 50,
+      "scored_candidates": 420916,
+      "sparse_build_s": 2.0167420000070706,
+      "stored_space_edges": 1212,
+      "termination_status": "iteration_in_progress",
+      "unique_external_candidates": 420916,
+      "wall_time_s": 34.12638779199915
+    },
+    {
+      "coupling_evaluations": 1184737,
+      "determinant_count": 151,
+      "energy_Eh": -116.33977019674417,
+      "generated_candidates": 1189125,
+      "iteration": 3,
+      "method": "EN_TOP_B",
+      "near_zero_denominator_candidates": 0,
+      "passing_candidates": 582846,
+      "raw_connected_candidates": 1189125,
+      "residual_norm": 5.441089664293248e-14,
+      "retained_candidates": 50,
+      "scored_candidates": 582846,
+      "sparse_build_s": 3.893875040987041,
+      "stored_space_edges": 2194,
+      "termination_status": "iteration_in_progress",
+      "unique_external_candidates": 582846,
+      "wall_time_s": 49.22844662499847
+    },
+    {
+      "coupling_evaluations": 1576083,
+      "determinant_count": 201,
+      "energy_Eh": -116.34739310235936,
+      "generated_candidates": 1582875,
+      "iteration": 4,
+      "method": "EN_TOP_B",
+      "near_zero_denominator_candidates": 0,
+      "passing_candidates": 742013,
+      "raw_connected_candidates": 1582875,
+      "residual_norm": 8.673066247664805e-14,
+      "retained_candidates": 50,
+      "scored_candidates": 742013,
+      "sparse_build_s": 5.214002041029744,
+      "stored_space_edges": 3396,
+      "termination_status": "iteration_in_progress",
+      "unique_external_candidates": 742013,
+      "wall_time_s": 64.15440779196797
+    },
+    {
+      "coupling_evaluations": 1967823,
+      "determinant_count": 251,
+      "energy_Eh": -116.35323463965605,
+      "generated_candidates": 1976625,
+      "iteration": 5,
+      "method": "EN_TOP_B",
+      "near_zero_denominator_candidates": 0,
+      "passing_candidates": 889931,
+      "raw_connected_candidates": 1976625,
+      "residual_norm": 9.885468454507617e-14,
+      "retained_candidates": 50,
+      "scored_candidates": 889931,
+      "sparse_build_s": 6.222136124968529,
+      "stored_space_edges": 4401,
+      "termination_status": "iteration_in_progress",
+      "unique_external_candidates": 889931,
+      "wall_time_s": 76.49138812499586
+    },
+    {
+      "coupling_evaluations": 2359421,
+      "determinant_count": 301,
+      "energy_Eh": -116.35756891850771,
+      "generated_candidates": 2370375,
+      "iteration": 6,
+      "method": "EN_TOP_B",
+      "near_zero_denominator_candidates": 0,
+      "passing_candidates": 1028980,
+      "raw_connected_candidates": 2370375,
+      "residual_norm": 5.063371692918663e-14,
+      "retained_candidates": 50,
+      "scored_candidates": 1028980,
+      "sparse_build_s": 6.910109709016979,
+      "stored_space_edges": 5477,
+      "termination_status": "iteration_in_progress",
+      "unique_external_candidates": 1028980,
+      "wall_time_s": 89.44823983300012
+    },
+    {
+      "coupling_evaluations": 2750329,
+      "determinant_count": 351,
+      "energy_Eh": -116.36104946089974,
+      "generated_candidates": 2764125,
+      "iteration": 7,
+      "method": "EN_TOP_B",
+      "near_zero_denominator_candidates": 0,
+      "passing_candidates": 1151439,
+      "raw_connected_candidates": 2764125,
+      "residual_norm": 8.708501934318959e-14,
+      "retained_candidates": 50,
+      "scored_candidates": 1151439,
+      "sparse_build_s": 7.412940000009257,
+      "stored_space_edges": 6898,
+      "termination_status": "iteration_in_progress",
+      "unique_external_candidates": 1151439,
+      "wall_time_s": 100.12014829198597
+    },
+    {
+      "coupling_evaluations": 3141797,
+      "determinant_count": 401,
+      "energy_Eh": -116.36411629931585,
+      "generated_candidates": 3157875,
+      "iteration": 8,
+      "method": "EN_TOP_B",
+      "near_zero_denominator_candidates": 0,
+      "passing_candidates": 1287038,
+      "raw_connected_candidates": 3157875,
+      "residual_norm": 9.340974751850934e-14,
+      "retained_candidates": 50,
+      "scored_candidates": 1287038,
+      "sparse_build_s": 8.973053666995838,
+      "stored_space_edges": 8039,
+      "termination_status": "iteration_in_progress",
+      "unique_external_candidates": 1287038,
+      "wall_time_s": 109.90246429201216
+    },
+    {
+      "coupling_evaluations": 3533279,
+      "determinant_count": 451,
+      "energy_Eh": -116.36689162018968,
+      "generated_candidates": 3551625,
+      "iteration": 9,
+      "method": "EN_TOP_B",
+      "near_zero_denominator_candidates": 0,
+      "passing_candidates": 1425281,
+      "raw_connected_candidates": 3551625,
+      "residual_norm": 1.0194187273437009e-13,
+      "retained_candidates": 49,
+      "scored_candidates": 1425281,
+      "sparse_build_s": 11.158849124971312,
+      "stored_space_edges": 9173,
+      "termination_status": "target_reached",
+      "unique_external_candidates": 1425281,
+      "wall_time_s": 122.86569758300902
+    }
+  ],
+  "rows": [
+    {
+      "determinant": {
+        "alpha": 32767,
+        "beta": 159743
+      },
+      "final_coefficient": 0.11442064785844523,
+      "final_coefficient_abs": 0.11442064785844523,
+      "final_present": true,
+      "first_generated_candidate_count": 138,
+      "first_generated_iteration": 0,
+      "first_score": 0.0017969108662941654,
+      "job": "H2_v2_25",
+      "measurement_rank": 1,
+      "selected_iteration": 1
+    },
+    {
+      "determinant": {
+        "alpha": 32767,
+        "beta": 65533
+      },
+      "final_coefficient": 0.17825932906175881,
+      "final_coefficient_abs": 0.17825932906175881,
+      "final_present": true,
+      "first_generated_candidate_count": 14,
+      "first_generated_iteration": 0,
+      "first_score": 0.0038305294865804288,
+      "job": "H2_v2_25",
+      "measurement_rank": 2,
+      "selected_iteration": 1
+    },
+    {
+      "determinant": {
+        "alpha": 159743,
+        "beta": 32767
+      },
+      "final_coefficient": 0.11409093374355941,
+      "final_coefficient_abs": 0.11409093374355941,
+      "final_present": true,
+      "first_generated_candidate_count": 3663,
+      "first_generated_iteration": 0,
+      "first_score": 0.0017969108662943519,
+      "job": "H2_v2_25",
+      "measurement_rank": 3,
+      "selected_iteration": 1
+    },
+    {
+      "determinant": {
+        "alpha": 290815,
+        "beta": 32767
+      },
+      "final_coefficient": null,
+      "final_coefficient_abs": null,
+      "final_present": false,
+      "first_generated_candidate_count": 5013,
+      "first_generated_iteration": 0,
+      "first_score": null,
+      "job": "H2_v2_25",
+      "measurement_rank": 4,
+      "selected_iteration": null
+    },
+    {
+      "determinant": {
+        "alpha": 32767,
+        "beta": 98175
+      },
+      "final_coefficient": null,
+      "final_coefficient_abs": null,
+      "final_present": false,
+      "first_generated_candidate_count": 23,
+      "first_generated_iteration": 0,
+      "first_score": null,
+      "job": "H2_v2_25",
+      "measurement_rank": 5,
+      "selected_iteration": null
+    },
+    {
+      "determinant": {
+        "alpha": 557054,
+        "beta": 32767
+      },
+      "final_coefficient": null,
+      "final_coefficient_abs": null,
+      "final_present": false,
+      "first_generated_candidate_count": 7380,
+      "first_generated_iteration": 0,
+      "first_score": null,
+      "job": "H2_v2_50",
+      "measurement_rank": 1,
+      "selected_iteration": null
+    },
+    {
+      "determinant": {
+        "alpha": 32767,
+        "beta": 65533
+      },
+      "final_coefficient": 0.17825932906175881,
+      "final_coefficient_abs": 0.17825932906175881,
+      "final_present": true,
+      "first_generated_candidate_count": 14,
+      "first_generated_iteration": 0,
+      "first_score": 0.0038305294865804288,
+      "job": "H2_v2_50",
+      "measurement_rank": 2,
+      "selected_iteration": 1
+    },
+    {
+      "determinant": {
+        "alpha": 557039,
+        "beta": 32767
+      },
+      "final_coefficient": 0.014081641731088668,
+      "final_coefficient_abs": 0.014081641731088668,
+      "final_present": true,
+      "first_generated_candidate_count": 7076,
+      "first_generated_iteration": 0,
+      "first_score": 5.954200969389957e-05,
+      "job": "H2_v2_50",
+      "measurement_rank": 3,
+      "selected_iteration": 6
+    },
+    {
+      "determinant": {
+        "alpha": 98287,
+        "beta": 32767
+      },
+      "final_coefficient": null,
+      "final_coefficient_abs": null,
+      "final_present": false,
+      "first_generated_candidate_count": 3026,
+      "first_generated_iteration": 0,
+      "first_score": null,
+      "job": "H2_v2_50",
+      "measurement_rank": 4,
+      "selected_iteration": null
+    },
+    {
+      "determinant": {
+        "alpha": 130045,
+        "beta": 32767
+      },
+      "final_coefficient": null,
+      "final_coefficient_abs": null,
+      "final_present": false,
+      "first_generated_candidate_count": 3464,
+      "first_generated_iteration": 0,
+      "first_score": null,
+      "job": "H2_v2_50",
+      "measurement_rank": 5,
+      "selected_iteration": null
+    },
+    {
+      "determinant": {
+        "alpha": 32767,
+        "beta": 65471
+      },
+      "final_coefficient": null,
+      "final_coefficient_abs": null,
+      "final_present": false,
+      "first_generated_candidate_count": 9,
+      "first_generated_iteration": 0,
+      "first_score": null,
+      "job": "H2_v3_confirm_01",
+      "measurement_rank": 1,
+      "selected_iteration": null
+    },
+    {
+      "determinant": {
+        "alpha": 290815,
+        "beta": 64511
+      },
+      "final_coefficient": null,
+      "final_coefficient_abs": null,
+      "final_present": false,
+      "first_generated_candidate_count": 5018,
+      "first_generated_iteration": 0,
+      "first_score": null,
+      "job": "H2_v3_confirm_01",
+      "measurement_rank": 2,
+      "selected_iteration": null
+    },
+    {
+      "determinant": {
+        "alpha": 360435,
+        "beta": 621559
+      },
+      "final_coefficient": null,
+      "final_coefficient_abs": null,
+      "final_present": false,
+      "first_generated_candidate_count": null,
+      "first_generated_iteration": null,
+      "first_score": null,
+      "job": "H2_v3_confirm_01",
+      "measurement_rank": 3,
+      "selected_iteration": null
+    },
+    {
+      "determinant": {
+        "alpha": 65533,
+        "beta": 65503
+      },
+      "final_coefficient": null,
+      "final_coefficient_abs": null,
+      "final_present": false,
+      "first_generated_candidate_count": 2124,
+      "first_generated_iteration": 0,
+      "first_score": null,
+      "job": "H2_v3_confirm_01",
+      "measurement_rank": 4,
+      "selected_iteration": null
+    },
+    {
+      "determinant": {
+        "alpha": 98295,
+        "beta": 32767
+      },
+      "final_coefficient": null,
+      "final_coefficient_abs": null,
+      "final_present": false,
+      "first_generated_candidate_count": 3102,
+      "first_generated_iteration": 0,
+      "first_score": null,
+      "job": "H2_v3_confirm_01",
+      "measurement_rank": 5,
+      "selected_iteration": null
+    },
+    {
+      "determinant": {
+        "alpha": 64511,
+        "beta": 32767
+      },
+      "final_coefficient": -0.019809186257253763,
+      "final_coefficient_abs": 0.019809186257253763,
+      "final_present": true,
+      "first_generated_candidate_count": 1430,
+      "first_generated_iteration": 0,
+      "first_score": 0.00010516684023067279,
+      "job": "H2_v3_confirm_02",
+      "measurement_rank": 1,
+      "selected_iteration": 3
+    },
+    {
+      "determinant": {
+        "alpha": 290815,
+        "beta": 32767
+      },
+      "final_coefficient": null,
+      "final_coefficient_abs": null,
+      "final_present": false,
+      "first_generated_candidate_count": 5013,
+      "first_generated_iteration": 0,
+      "first_score": null,
+      "job": "H2_v3_confirm_02",
+      "measurement_rank": 2,
+      "selected_iteration": null
+    },
+    {
+      "determinant": {
+        "alpha": 32767,
+        "beta": 98287
+      },
+      "final_coefficient": null,
+      "final_coefficient_abs": null,
+      "final_present": false,
+      "first_generated_candidate_count": 26,
+      "first_generated_iteration": 0,
+      "first_score": null,
+      "job": "H2_v3_confirm_02",
+      "measurement_rank": 3,
+      "selected_iteration": null
+    },
+    {
+      "determinant": {
+        "alpha": 290815,
+        "beta": 64511
+      },
+      "final_coefficient": null,
+      "final_coefficient_abs": null,
+      "final_present": false,
+      "first_generated_candidate_count": 5018,
+      "first_generated_iteration": 0,
+      "first_score": null,
+      "job": "H2_v3_confirm_02",
+      "measurement_rank": 4,
+      "selected_iteration": null
+    },
+    {
+      "determinant": {
+        "alpha": 32767,
+        "beta": 65471
+      },
+      "final_coefficient": null,
+      "final_coefficient_abs": null,
+      "final_present": false,
+      "first_generated_candidate_count": 9,
+      "first_generated_iteration": 0,
+      "first_score": null,
+      "job": "H2_v3_confirm_02",
+      "measurement_rank": 5,
+      "selected_iteration": null
+    },
+    {
+      "determinant": {
+        "alpha": 65471,
+        "beta": 32767
+      },
+      "final_coefficient": null,
+      "final_coefficient_abs": null,
+      "final_present": false,
+      "first_generated_candidate_count": 1734,
+      "first_generated_iteration": 0,
+      "first_score": null,
+      "job": "H2_v3_confirm_03",
+      "measurement_rank": 1,
+      "selected_iteration": null
+    },
+    {
+      "determinant": {
+        "alpha": 65533,
+        "beta": 32767
+      },
+      "final_coefficient": 0.1782551274502844,
+      "final_coefficient_abs": 0.1782551274502844,
+      "final_present": true,
+      "first_generated_candidate_count": 2114,
+      "first_generated_iteration": 0,
+      "first_score": 0.003830529486580944,
+      "job": "H2_v3_confirm_03",
+      "measurement_rank": 2,
+      "selected_iteration": 1
+    },
+    {
+      "determinant": {
+        "alpha": 32767,
+        "beta": 64511
+      },
+      "final_coefficient": -0.019811706375417962,
+      "final_coefficient_abs": 0.019811706375417962,
+      "final_present": true,
+      "first_generated_candidate_count": 5,
+      "first_generated_iteration": 0,
+      "first_score": 0.00010478712929354099,
+      "job": "H2_v3_confirm_03",
+      "measurement_rank": 3,
+      "selected_iteration": 3
+    },
+    {
+      "determinant": {
+        "alpha": 556031,
+        "beta": 32767
+      },
+      "final_coefficient": 0.1095906993097405,
+      "final_coefficient_abs": 0.1095906993097405,
+      "final_present": true,
+      "first_generated_candidate_count": 6620,
+      "first_generated_iteration": 0,
+      "first_score": 0.0018667184959923915,
+      "job": "H2_v3_confirm_03",
+      "measurement_rank": 4,
+      "selected_iteration": 1
+    },
+    {
+      "determinant": {
+        "alpha": 557054,
+        "beta": 32767
+      },
+      "final_coefficient": null,
+      "final_coefficient_abs": null,
+      "final_present": false,
+      "first_generated_candidate_count": 7380,
+      "first_generated_iteration": 0,
+      "first_score": null,
+      "job": "H2_v3_confirm_03",
+      "measurement_rank": 5,
+      "selected_iteration": null
+    }
+  ],
+  "schema_version": 1,
+  "threshold_abs_coefficient": 0.001,
+  "trace_semantics": "candidate count is cumulative raw connected candidates generated before first observed candidate"
+}

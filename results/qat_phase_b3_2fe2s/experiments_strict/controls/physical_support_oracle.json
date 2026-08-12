@@ -1,0 +1,140 @@
+{
+  "diagnostic_only": true,
+  "measurement_top5_by_job": {
+    "H2_v2_25": [
+      {
+        "alpha": 32767,
+        "beta": 159743
+      },
+      {
+        "alpha": 32767,
+        "beta": 65533
+      },
+      {
+        "alpha": 159743,
+        "beta": 32767
+      },
+      {
+        "alpha": 290815,
+        "beta": 32767
+      },
+      {
+        "alpha": 32767,
+        "beta": 98175
+      }
+    ],
+    "H2_v2_50": [
+      {
+        "alpha": 557054,
+        "beta": 32767
+      },
+      {
+        "alpha": 32767,
+        "beta": 65533
+      },
+      {
+        "alpha": 557039,
+        "beta": 32767
+      },
+      {
+        "alpha": 98287,
+        "beta": 32767
+      },
+      {
+        "alpha": 130045,
+        "beta": 32767
+      }
+    ],
+    "H2_v3_confirm_01": [
+      {
+        "alpha": 32767,
+        "beta": 65471
+      },
+      {
+        "alpha": 290815,
+        "beta": 64511
+      },
+      {
+        "alpha": 360435,
+        "beta": 621559
+      },
+      {
+        "alpha": 65533,
+        "beta": 65503
+      },
+      {
+        "alpha": 98295,
+        "beta": 32767
+      }
+    ],
+    "H2_v3_confirm_02": [
+      {
+        "alpha": 64511,
+        "beta": 32767
+      },
+      {
+        "alpha": 290815,
+        "beta": 32767
+      },
+      {
+        "alpha": 32767,
+        "beta": 98287
+      },
+      {
+        "alpha": 290815,
+        "beta": 64511
+      },
+      {
+        "alpha": 32767,
+        "beta": 65471
+      }
+    ],
+    "H2_v3_confirm_03": [
+      {
+        "alpha": 65471,
+        "beta": 32767
+      },
+      {
+        "alpha": 65533,
+        "beta": 32767
+      },
+      {
+        "alpha": 32767,
+        "beta": 64511
+      },
+      {
+        "alpha": 556031,
+        "beta": 32767
+      },
+      {
+        "alpha": 557054,
+        "beta": 32767
+      }
+    ]
+  },
+  "observed_support_size": 27,
+  "ranking": "abs_H_HF_q",
+  "schema_version": 1,
+  "top5": [
+    {
+      "alpha": 32767,
+      "beta": 130015
+    },
+    {
+      "alpha": 130045,
+      "beta": 32767
+    },
+    {
+      "alpha": 290815,
+      "beta": 64511
+    },
+    {
+      "alpha": 65533,
+      "beta": 65503
+    },
+    {
+      "alpha": 32767,
+      "beta": 98175
+    }
+  ]
+}

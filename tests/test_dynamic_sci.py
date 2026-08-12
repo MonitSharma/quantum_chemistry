@@ -3,9 +3,12 @@ import numpy as np
 from chemistry.budget_sqd.determinants import Determinant, get_hf_determinant
 from chemistry.budget_sqd.dynamic_sci import (
     build_sparse_hamiltonian,
+    connected_joint_matvec,
     connected_determinants,
+    iter_connected_excitations,
     joint_matrix_element,
     run_dynamic_sci,
+    _score_candidates,
 )
 from chemistry.budget_sqd.slater_condon import build_hamiltonian_matrix
 
@@ -16,6 +19,20 @@ def test_connected_generation_has_all_excitation_classes_and_no_duplicates():
     assert len(candidates) == len(set(candidates))
     assert any(det.excitation_rank(x) == 1 for x in candidates)
     assert any(det.excitation_rank(x) == 2 for x in candidates)
+
+
+def test_excitation_classes_have_expected_20_orbital_closed_shell_degree():
+    det = get_hf_determinant(15, 15)
+    excitations = list(iter_connected_excitations(det, 20))
+    counts = {kind: sum(exc.kind == kind for exc in excitations) for kind in {
+        "alpha_single", "beta_single", "alpha_double", "beta_double", "mixed_double"
+    }}
+    assert counts == {
+        "alpha_single": 75, "beta_single": 75,
+        "alpha_double": 1050, "beta_double": 1050,
+        "mixed_double": 5625,
+    }
+    assert len(excitations) == 7875
 
 
 def test_direct_matrix_element_matches_reference_for_random_joint_pairs():
@@ -42,3 +59,50 @@ def test_dynamic_selection_is_iterative_and_variational():
     assert len(coefficients) == len(dets)
     assert all(records[i + 1].energy_Eh <= records[i].energy_Eh + 1e-9 for i in range(len(records) - 1))
     assert all(record.generated_candidates >= record.unique_external_candidates for record in records)
+
+
+def test_connected_matrix_free_action_matches_dense_oracle():
+    rng = np.random.default_rng(33)
+    norb = 5
+    h1e = rng.normal(size=(norb, norb)); h1e = (h1e + h1e.T) / 2
+    eri = rng.normal(size=(norb, norb, norb, norb))
+    hf = get_hf_determinant(2, 2)
+    dets = [hf] + list(connected_determinants(hf, norb))[:25]
+    vector = rng.normal(size=len(dets))
+    dense = build_hamiltonian_matrix(dets, norb, h1e, eri, 0.17) @ vector
+    sparse = connected_joint_matvec(dets, vector, norb, h1e, eri, 0.17, (2, 2))
+    np.testing.assert_allclose(sparse, dense, atol=1e-10, rtol=0)
+    csr, _ = build_sparse_hamiltonian(dets, norb, h1e, eri, 0.17, (2, 2))
+    np.testing.assert_allclose(csr @ vector, dense, atol=1e-10, rtol=0)
+
+
+def test_score_modes_threshold_denominator_and_tie_breaking_are_deterministic():
+    norb = 4
+    h1e = np.eye(norb)
+    eri = np.zeros((norb, norb, norb, norb))
+    a = Determinant.from_occ_list([0, 1], [0, 1])
+    b = Determinant.from_occ_list([0, 2], [0, 1])
+    c = Determinant.from_occ_list([1, 2], [0, 1])
+    candidates = {b: (0.2, 0.2), c: (0.2, 0.2)}
+    scored, near_zero = _score_candidates(candidates, -3.0, h1e, eri, 0.0, norb, "HCI_TOP_B")
+    assert near_zero == 0
+    assert [d for _, d in scored] == sorted([b, c], key=lambda d: (d.alpha, d.beta))
+    # The denominator is exactly zero for diagonal=energy and must be skipped
+    # for EN/ASCI rather than converted into a score spike.
+    _, near_zero = _score_candidates({b: (0.2, 0.2)}, 4.0, h1e, eri, 0.0, norb, "EN_TOP_B")
+    assert near_zero == 1
+
+
+def test_explicit_joint_seed_cardinality_never_cartesian_expands():
+    hf = get_hf_determinant(15, 15)
+    alpha = [e.target for e in iter_connected_excitations(hf, 20) if e.kind == "alpha_single"][:2]
+    beta = [e.target for e in iter_connected_excitations(hf, 20) if e.kind == "beta_single"][:2]
+    mixed = [e.target for e in iter_connected_excitations(hf, 20) if e.kind == "mixed_double"][:1]
+    additions = alpha + beta + mixed
+    seed = [hf] + additions
+    assert len(seed) == 6
+    assert len({(d.alpha, d.beta) for d in seed}) == 6
+    assert all(d.is_valid(15, 15) for d in seed)
+    # A Cartesian alpha/beta expansion would exceed the explicit support; the
+    # production seed is exactly the requested joint list.
+    assert len(seed) != len({d.alpha for d in seed}) * len({d.beta for d in seed})

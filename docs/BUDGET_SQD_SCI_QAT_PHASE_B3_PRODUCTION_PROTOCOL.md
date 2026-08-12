@@ -43,10 +43,13 @@ space, with residual norm recorded.
 
 The feasible local production benchmark is frozen before primary seed
 comparison as `max_determinants=250`, `batch_size=50`,
-`coefficient_core=10`, and `max_iterations=8`. The extended EN check uses
-`max_determinants=500`, `batch_size=50`, `coefficient_core=10`, and
+`coefficient_core=None` (all selected determinants contribute external
+scores), and `max_iterations=8`. The extended EN check uses
+`max_determinants=500`, `batch_size=50`, `coefficient_core=None`, and
 `max_iterations=10`. These settings are not tuned per seed or after inspecting
-the seed outcomes.
+the seed outcomes. A coefficient-core truncation is retained only as a
+separate exploratory performance control and is never substituted for the
+primary all-selected path.
 
 The primary comparison uses the five historical physical job IDs
 `H2_v2_25`, `H2_v2_50`, `H2_v3_confirm_01`, `H2_v3_confirm_02`, and
