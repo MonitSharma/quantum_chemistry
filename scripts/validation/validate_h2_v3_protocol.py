@@ -79,11 +79,31 @@ def main():
     if len(primary) > 3:
         errors.append("more than three primary jobs")
     seen_ids = set()
+    seen_job_ids = set()
+    seen_names = set()
     for row in rows:
         experiment_id = row.get("experiment_id")
         if experiment_id in seen_ids:
             errors.append(f"duplicate experiment id: {experiment_id}")
         seen_ids.add(experiment_id)
+        job_id = row.get("job_id")
+        if job_id and job_id in seen_job_ids:
+            errors.append(f"duplicate provider job id: {job_id}")
+        if job_id:
+            seen_job_ids.add(job_id)
+        job_dir = V3 / "jobs" / str(experiment_id)
+        submission_path = job_dir / "submission.json"
+        if not submission_path.is_file():
+            errors.append(f"submission artifact missing: {experiment_id}")
+        else:
+            submission = read(submission_path)
+            if submission.get("job_reference") != job_id:
+                errors.append(f"submission/ledger job mismatch: {experiment_id}")
+            prospective_name = submission.get("prospective_name")
+            if prospective_name in seen_names:
+                errors.append(f"duplicate prospective job name: {prospective_name}")
+            if prospective_name:
+                seen_names.add(prospective_name)
         if row.get("protocol") != PROTOCOL_ID:
             errors.append(f"job missing v3 protocol: {experiment_id}")
         if row.get("device") != "H2-1":
@@ -98,15 +118,33 @@ def main():
             errors.append(f"fallback used: {experiment_id}")
         if row.get("pooled") is True:
             errors.append(f"shots pooled: {experiment_id}")
+        if row.get("status") == "completed":
+            for artifact in ("raw_result.json", "samples.npz", "analysis.json"):
+                if not (job_dir / artifact).is_file():
+                    errors.append(f"completed job missing immutable artifact {artifact}: {experiment_id}")
+        if row.get("status") == "submitted" and not (job_dir / "provider_status.json").is_file():
+            errors.append(f"submitted job missing provider status: {experiment_id}")
     actual = float(ledger.get("v3_incremental_actual_hqc", 0.0))
     if actual > 95:
         errors.append("absolute v3 incremental HQC ceiling exceeded")
     if actual > 70 and primary:
         errors.append("primary v3 HQC cap exceeded")
     if args.require_fresh_cost:
-        costs = [item for item in ledger.get("cost_estimates", []) if item.get("fresh") is True and item.get("shots") == 50 and item.get("hugr_sha256") == HUGR]
-        if not costs:
+        costs = [item for item in ledger.get("cost_estimates", []) if item.get("fresh") is True and item.get("shots") == 50]
+        primary_costs = [item for item in costs if item.get("label") == "primary_50" and item.get("hugr_sha256") == HUGR]
+        near_zero_costs = [item for item in costs if item.get("label") == "near_zero_50"]
+        if not primary_costs:
             errors.append("fresh 50-shot primary cost estimate missing")
+        if not near_zero_costs:
+            errors.append("fresh 50-shot near-zero cost estimate missing")
+    robustness = V3 / "classical_robustness" / "classical_robustness.json"
+    if robustness.is_file():
+        robustness_data = read(robustness)
+        if robustness_data.get("registered_baseline_is_unchanged") is not True:
+            errors.append("registered classical baseline is not explicitly unchanged")
+        for item in robustness_data.get("rows", []):
+            if item.get("baseline_class") != "POST_FROZEN_ROBUSTNESS_BASELINE":
+                errors.append(f"post-frozen classical row is mislabeled: {item.get('method')}")
     if args.require_clean_tree and not git_tree_is_clean():
         errors.append("working tree is not clean")
     zero_manifest = V3 / "zero_hqc_analysis" / "manifest.json"
