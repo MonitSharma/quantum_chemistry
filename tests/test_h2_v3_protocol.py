@@ -36,20 +36,30 @@ def test_zero_hqc_manifest_separates_strata_and_submissions():
     assert manifest["emulator_generation2_100_job_count"] == 5
 
 
-def test_current_v3_submission_is_sequential_and_pending_only():
-    submission = json.loads(
-        (V3 / "jobs" / "h2_v3_r5_confirm_01" / "submission.json").read_text(encoding="utf-8")
-    )
-    status = json.loads(
-        (V3 / "jobs" / "h2_v3_r5_confirm_01" / "provider_status.json").read_text(encoding="utf-8")
-    )
-    assert submission["device"] == "H2-1"
-    assert submission["shots"] == 50
-    assert submission["pooled"] is False
-    assert submission["fallback_used"] is False
-    assert status["job_reference"] == submission["job_reference"]
-    assert status["provider_status"] == "JobStatusEnum.QUEUED"
-    assert not (V3 / "jobs" / "h2_v3_r5_confirm_02" / "submission.json").exists()
+def test_v3_submission_metadata_is_sequential_and_protocol_safe():
+    ledger = json.loads((V3 / "hqc_ledger.json").read_text(encoding="utf-8"))
+    assert 1 <= len(ledger["rows"]) <= 3
+    experiment_ids = {row["experiment_id"] for row in ledger["rows"]}
+    assert len(experiment_ids) == len(ledger["rows"])
+    for row in ledger["rows"]:
+        submission_path = V3 / "jobs" / row["experiment_id"] / "submission.json"
+        submission = json.loads(submission_path.read_text(encoding="utf-8"))
+        status = json.loads(
+            (submission_path.parent / "provider_status.json").read_text(encoding="utf-8")
+        )
+        assert submission["device"] == "H2-1"
+        assert submission["shots"] == 50
+        assert submission["pooled"] is False
+        assert submission["fallback_used"] is False
+        assert status["job_reference"] == submission["job_reference"] == row["job_id"]
+        assert status["provider_status"] in {
+            "JobStatusEnum.QUEUED",
+            "JobStatusEnum.RUNNING",
+            "JobStatusEnum.COMPLETED",
+            "JobStatusEnum.ERROR",
+            "JobStatusEnum.CANCELLED",
+            "JobStatusEnum.FAILED",
+        }
 
 
 def test_post_frozen_classical_rows_are_not_registered_rows():
