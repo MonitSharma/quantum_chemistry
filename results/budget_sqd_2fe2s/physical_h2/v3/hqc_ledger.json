@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "protocol_id": "h2-physical-transfer-v3-r5-confirmation",
+  "device": "H2-1",
+  "v2_lifetime_actual_hqc_before_v3": 53.98,
+  "v3_incremental_actual_hqc": 0.0,
+  "primary_cap_hqc": 70.0,
+  "optional_control_cap_hqc": 25.0,
+  "absolute_incremental_cap_hqc": 95.0,
+  "rows": [],
+  "duplicate_audits": [],
+  "cost_estimates": [
+    {
+      "protocol": "h2-physical-transfer-v3-r5-confirmation",
+      "label": "primary_50",
+      "device": "H2-1SC",
+      "shots": 50,
+      "fresh": true,
+      "predicted_hqc": 21.0,
+      "confidence_percent": 95.0,
+      "hugr_sha256": "82bac7c068d31a52332068d697351f93ca0d3b735944e48493cd9790dfe0df4b",
+      "cost_record": "v3_cost_summary.json#primary_50"
+    },
+    {
+      "protocol": "h2-physical-transfer-v3-r5-confirmation",
+      "label": "near_zero_50",
+      "device": "H2-1SC",
+      "shots": 50,
+      "fresh": true,
+      "predicted_hqc": 21.0,
+      "confidence_percent": 95.0,
+      "hugr_sha256": "38e4045204fb88391ec610c5f2f7e5e0a904005b758ede7dfada8e078aa6cde5",
+      "cost_record": "v3_cost_summary.json#near_zero_50"
+    }
+  ],
+  "jobs_submitted": 0,
+  "primary_jobs_submitted": 0,
+  "optional_control_jobs_submitted": 0
+}

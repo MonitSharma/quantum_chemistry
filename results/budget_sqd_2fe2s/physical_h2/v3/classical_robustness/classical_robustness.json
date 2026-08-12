@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "rows": [
+    {
+      "baseline_class": "POST_FROZEN_ROBUSTNESS_BASELINE",
+      "method": "heat_bath_style",
+      "score_definition": "max_i |H_ai c_i| over frozen A95",
+      "K": 100,
+      "r": 5,
+      "candidate_pool_size": 7826,
+      "evaluated_candidates": 7826,
+      "anchor_energy_Eh": -116.29986050216266,
+      "gain_Eh": 0.0013887756909980453,
+      "final_cardinality": 100,
+      "returned_determinants": [
+        {
+          "alpha": 556031,
+          "beta": 556031
+        },
+        {
+          "alpha": 97279,
+          "beta": 97279
+        },
+        {
+          "alpha": 290815,
+          "beta": 290815
+        },
+        {
+          "alpha": 159743,
+          "beta": 556031
+        },
+        {
+          "alpha": 556031,
+          "beta": 159743
+        }
+      ],
+      "runtime_seconds": 14.751886570000002
+    },
+    {
+      "baseline_class": "POST_FROZEN_ROBUSTNESS_BASELINE",
+      "method": "EN2_proposal",
+      "score_definition": "|sum_i H_ai c_i|^2 / (|E0-Haa|+1e-4)",
+      "K": 100,
+      "r": 5,
+      "candidate_pool_size": 7826,
+      "evaluated_candidates": 7826,
+      "anchor_energy_Eh": -116.29986050216266,
+      "gain_Eh": 0.022925250979923817,
+      "final_cardinality": 100,
+      "returned_determinants": [
+        {
+          "alpha": 32767,
+          "beta": 65533
+        },
+        {
+          "alpha": 65533,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 556031
+        },
+        {
+          "alpha": 556031,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 159743
+        }
+      ],
+      "runtime_seconds": 14.751886570000002
+    }
+  ],
+  "registered_baseline_is_unchanged": true,
+  "registered_source": "matched_classical_continuations_v3.json",
+  "dice": {
+    "baseline_class": "POST_FROZEN_ROBUSTNESS_BASELINE",
+    "method": "Dice_SHCI",
+    "status": "backend_unavailable",
+    "shciscf_module_present": false,
+    "dice_executable": null,
+    "isolated_environment_checked": ".venv-dice",
+    "damage_to_venv_qtm": false,
+    "action": "No production SHCI result is claimed; repository retains explicit unavailable status and the validated internal heat-bath-style fallback."
+  }
+}

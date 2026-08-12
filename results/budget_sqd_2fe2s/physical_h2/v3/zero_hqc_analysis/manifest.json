@@ -1,0 +1,27 @@
+{
+  "analysis": "zero_hqc_h2_v3_support_and_utility_anatomy",
+  "candidate": "generation_2_hybrid_angle_3",
+  "emulator_generation2_100_job_count": 5,
+  "frozen_hugr": "82bac7c068d31a52332068d697351f93ca0d3b735944e48493cd9790dfe0df4b",
+  "hardware_submissions": 0,
+  "parquet_status": "not_written; CSV is canonical portable row format",
+  "physical_jobs_included": [
+    "h2_smoke_10",
+    "h2_hf_control_100",
+    "h2_v2_discovery_25",
+    "h2_v2_discovery_50"
+  ],
+  "schema_version": 1,
+  "shots_pooled": false,
+  "source_jobs": [
+    "h2_smoke_10",
+    "h2_hf_control_100",
+    "h2_v2_discovery_25",
+    "h2_v2_discovery_50",
+    "phase2-g2-replication-001",
+    "phase2-g2-replication-002",
+    "phase2-g2-replication-003",
+    "phase2-g2-replication-004",
+    "phase3-g2-replication-005"
+  ]
+}

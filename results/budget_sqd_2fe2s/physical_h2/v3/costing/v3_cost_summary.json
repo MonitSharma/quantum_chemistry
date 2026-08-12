@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "protocol_id": "h2-physical-transfer-v3-r5-confirmation",
+  "costing_status": "FRESH_50_SHOT_COSTS_CAPTURED",
+  "cost_checker": "Helios-1SC",
+  "nexus_api_system_name": "Helios-1",
+  "physical_target": "H2-1",
+  "primary_hugr_sha256": "82bac7c068d31a52332068d697351f93ca0d3b735944e48493cd9790dfe0df4b",
+  "primary_hugr_expected": "82bac7c068d31a52332068d697351f93ca0d3b735944e48493cd9790dfe0df4b",
+  "rows": [
+    {
+      "label": "primary_50",
+      "device_cost_checker": "Helios-1SC",
+      "nexus_api_system_name": "Helios-1",
+      "target_if_executed": "H2-1",
+      "shots": 50,
+      "predicted_hqc": 21.0,
+      "confidence_percent": 95.0,
+      "hugr_reference": "70f1e87f-1548-460e-9dad-cd72b6a10247",
+      "raw_cost_confidence_response": [
+        [
+          21.0,
+          95.0
+        ]
+      ],
+      "fresh": true,
+      "cost_only": true,
+      "physical_jobs_submitted": 0,
+      "real_hqc_spent": 0.0,
+      "candidate": "generation_2_hybrid_angle_3",
+      "scientific_hugr_sha256": "82bac7c068d31a52332068d697351f93ca0d3b735944e48493cd9790dfe0df4b",
+      "hugr_serialization": "to_bytes",
+      "timestamp_utc": "2026-08-12T04:51:59.334482+00:00",
+      "git_commit": "a761f78bbda6c3c99a29c6585b692afc113eec2f",
+      "package_versions": {
+        "qnexus": "0.46.0",
+        "guppylang": "0.21.16",
+        "hugr": "0.16.0",
+        "quantinuum-schemas": "7.7.1",
+        "pytket-quantinuum": "0.59.1"
+      }
+    },
+    {
+      "label": "near_zero_50",
+      "device_cost_checker": "Helios-1SC",
+      "nexus_api_system_name": "Helios-1",
+      "target_if_executed": "H2-1",
+      "shots": 50,
+      "predicted_hqc": 21.0,
+      "confidence_percent": 95.0,
+      "hugr_reference": "a6ad1211-15e3-4c41-b6c3-e6261aa12641",
+      "raw_cost_confidence_response": [
+        [
+          21.0,
+          95.0
+        ]
+      ],
+      "fresh": true,
+      "cost_only": true,
+      "physical_jobs_submitted": 0,
+      "real_hqc_spent": 0.0,
+      "candidate": "matched_depth_near_zero",
+      "scientific_hugr_sha256": "38e4045204fb88391ec610c5f2f7e5e0a904005b758ede7dfada8e078aa6cde5",
+      "hugr_serialization": "to_bytes",
+      "timestamp_utc": "2026-08-12T04:51:59.334482+00:00",
+      "git_commit": "a761f78bbda6c3c99a29c6585b692afc113eec2f",
+      "package_versions": {
+        "qnexus": "0.46.0",
+        "guppylang": "0.21.16",
+        "hugr": "0.16.0",
+        "quantinuum-schemas": "7.7.1",
+        "pytket-quantinuum": "0.59.1"
+      }
+    }
+  ],
+  "physical_jobs_submitted": 0,
+  "real_hqc_spent": 0.0,
+  "timestamp_utc": "2026-08-12T04:51:59.334482+00:00",
+  "git_commit": "a761f78bbda6c3c99a29c6585b692afc113eec2f",
+  "package_versions": {
+    "qnexus": "0.46.0",
+    "guppylang": "0.21.16",
+    "hugr": "0.16.0",
+    "quantinuum-schemas": "7.7.1",
+    "pytket-quantinuum": "0.59.1"
+  }
+}

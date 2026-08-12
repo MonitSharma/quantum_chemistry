@@ -1,0 +1,306 @@
+{
+  "ordering": "frozen measurement ordering; no energy reranking",
+  "rows": [
+    {
+      "GQ_Eh": 0.00280357968131284,
+      "K": 100,
+      "anchor_energy_Eh": -116.30135561400944,
+      "anchor_size": 99,
+      "deltaG_registered_Eh": 0.0023026648521380366,
+      "experiment_id": "h2_v2_discovery_25",
+      "final_cardinality": 100,
+      "ordered_additions": [
+        {
+          "alpha": 32767,
+          "beta": 159743
+        }
+      ],
+      "quantum_energy_Eh": -116.30415919369075,
+      "r": 1,
+      "registered_classical_gain_Eh": 0.0005009148291748033,
+      "registered_classical_method": "hf_coupling",
+      "returned_r": 1,
+      "role": "v2_discovery_25",
+      "status": "ok"
+    },
+    {
+      "GQ_Eh": 0.009746578529387762,
+      "K": 100,
+      "anchor_energy_Eh": -116.30125644522215,
+      "anchor_size": 98,
+      "deltaG_registered_Eh": 0.009172789606338938,
+      "experiment_id": "h2_v2_discovery_25",
+      "final_cardinality": 100,
+      "ordered_additions": [
+        {
+          "alpha": 32767,
+          "beta": 159743
+        },
+        {
+          "alpha": 32767,
+          "beta": 65533
+        }
+      ],
+      "quantum_energy_Eh": -116.31100302375154,
+      "r": 2,
+      "registered_classical_gain_Eh": 0.0005737889230488236,
+      "registered_classical_method": "hf_coupling",
+      "returned_r": 2,
+      "role": "v2_discovery_25",
+      "status": "ok"
+    },
+    {
+      "GQ_Eh": 0.013185104660067282,
+      "K": 100,
+      "anchor_energy_Eh": -116.30073218088017,
+      "anchor_size": 97,
+      "deltaG_registered_Eh": null,
+      "experiment_id": "h2_v2_discovery_25",
+      "final_cardinality": 100,
+      "ordered_additions": [
+        {
+          "alpha": 32767,
+          "beta": 159743
+        },
+        {
+          "alpha": 32767,
+          "beta": 65533
+        },
+        {
+          "alpha": 159743,
+          "beta": 32767
+        }
+      ],
+      "quantum_energy_Eh": -116.31391728554024,
+      "r": 3,
+      "registered_classical_gain_Eh": null,
+      "registered_classical_method": null,
+      "returned_r": 3,
+      "role": "v2_discovery_25",
+      "status": "ok"
+    },
+    {
+      "GQ_Eh": 0.013165319330269654,
+      "K": 100,
+      "anchor_energy_Eh": -116.30020784905966,
+      "anchor_size": 96,
+      "deltaG_registered_Eh": null,
+      "experiment_id": "h2_v2_discovery_25",
+      "final_cardinality": 100,
+      "ordered_additions": [
+        {
+          "alpha": 32767,
+          "beta": 159743
+        },
+        {
+          "alpha": 32767,
+          "beta": 65533
+        },
+        {
+          "alpha": 159743,
+          "beta": 32767
+        },
+        {
+          "alpha": 290815,
+          "beta": 32767
+        }
+      ],
+      "quantum_energy_Eh": -116.31337316838993,
+      "r": 4,
+      "registered_classical_gain_Eh": null,
+      "registered_classical_method": null,
+      "returned_r": 4,
+      "role": "v2_discovery_25",
+      "status": "ok"
+    },
+    {
+      "GQ_Eh": 0.013259520835845251,
+      "K": 100,
+      "anchor_energy_Eh": -116.29986050216266,
+      "anchor_size": 95,
+      "deltaG_registered_Eh": 0.011747205484923029,
+      "experiment_id": "h2_v2_discovery_25",
+      "final_cardinality": 100,
+      "ordered_additions": [
+        {
+          "alpha": 32767,
+          "beta": 159743
+        },
+        {
+          "alpha": 32767,
+          "beta": 65533
+        },
+        {
+          "alpha": 159743,
+          "beta": 32767
+        },
+        {
+          "alpha": 290815,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 98175
+        }
+      ],
+      "quantum_energy_Eh": -116.3131200229985,
+      "r": 5,
+      "registered_classical_gain_Eh": 0.001512315350922222,
+      "registered_classical_method": "asci",
+      "returned_r": 5,
+      "role": "v2_discovery_25",
+      "status": "ok"
+    },
+    {
+      "GQ_Eh": 4.885080784333695e-09,
+      "K": 100,
+      "anchor_energy_Eh": -116.30135561400944,
+      "anchor_size": 99,
+      "deltaG_registered_Eh": -0.000500909944094019,
+      "experiment_id": "h2_v2_discovery_50",
+      "final_cardinality": 100,
+      "ordered_additions": [
+        {
+          "alpha": 557054,
+          "beta": 32767
+        }
+      ],
+      "quantum_energy_Eh": -116.30135561889452,
+      "r": 1,
+      "registered_classical_gain_Eh": 0.0005009148291748033,
+      "registered_classical_method": "hf_coupling",
+      "returned_r": 1,
+      "role": "v2_discovery_50",
+      "status": "ok"
+    },
+    {
+      "GQ_Eh": 0.005886955747058664,
+      "K": 100,
+      "anchor_energy_Eh": -116.30125644522215,
+      "anchor_size": 98,
+      "deltaG_registered_Eh": 0.005313166824009841,
+      "experiment_id": "h2_v2_discovery_50",
+      "final_cardinality": 100,
+      "ordered_additions": [
+        {
+          "alpha": 557054,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 65533
+        }
+      ],
+      "quantum_energy_Eh": -116.30714340096921,
+      "r": 2,
+      "registered_classical_gain_Eh": 0.0005737889230488236,
+      "registered_classical_method": "hf_coupling",
+      "returned_r": 2,
+      "role": "v2_discovery_50",
+      "status": "ok"
+    },
+    {
+      "GQ_Eh": 0.005926988636346664,
+      "K": 100,
+      "anchor_energy_Eh": -116.30073218088017,
+      "anchor_size": 97,
+      "deltaG_registered_Eh": null,
+      "experiment_id": "h2_v2_discovery_50",
+      "final_cardinality": 100,
+      "ordered_additions": [
+        {
+          "alpha": 557054,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 65533
+        },
+        {
+          "alpha": 557039,
+          "beta": 32767
+        }
+      ],
+      "quantum_energy_Eh": -116.30665916951652,
+      "r": 3,
+      "registered_classical_gain_Eh": null,
+      "registered_classical_method": null,
+      "returned_r": 3,
+      "role": "v2_discovery_50",
+      "status": "ok"
+    },
+    {
+      "GQ_Eh": 0.005741207952979721,
+      "K": 100,
+      "anchor_energy_Eh": -116.30020784905966,
+      "anchor_size": 96,
+      "deltaG_registered_Eh": null,
+      "experiment_id": "h2_v2_discovery_50",
+      "final_cardinality": 100,
+      "ordered_additions": [
+        {
+          "alpha": 557054,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 65533
+        },
+        {
+          "alpha": 557039,
+          "beta": 32767
+        },
+        {
+          "alpha": 98287,
+          "beta": 32767
+        }
+      ],
+      "quantum_energy_Eh": -116.30594905701264,
+      "r": 4,
+      "registered_classical_gain_Eh": null,
+      "registered_classical_method": null,
+      "returned_r": 4,
+      "role": "v2_discovery_50",
+      "status": "ok"
+    },
+    {
+      "GQ_Eh": 0.005800340612978516,
+      "K": 100,
+      "anchor_energy_Eh": -116.29986050216266,
+      "anchor_size": 95,
+      "deltaG_registered_Eh": 0.004288025262056294,
+      "experiment_id": "h2_v2_discovery_50",
+      "final_cardinality": 100,
+      "ordered_additions": [
+        {
+          "alpha": 557054,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 65533
+        },
+        {
+          "alpha": 557039,
+          "beta": 32767
+        },
+        {
+          "alpha": 98287,
+          "beta": 32767
+        },
+        {
+          "alpha": 130045,
+          "beta": 32767
+        }
+      ],
+      "quantum_energy_Eh": -116.30566084277564,
+      "r": 5,
+      "registered_classical_gain_Eh": 0.001512315350922222,
+      "registered_classical_method": "asci",
+      "returned_r": 5,
+      "role": "v2_discovery_50",
+      "status": "ok"
+    }
+  ],
+  "schema_version": 1
+}

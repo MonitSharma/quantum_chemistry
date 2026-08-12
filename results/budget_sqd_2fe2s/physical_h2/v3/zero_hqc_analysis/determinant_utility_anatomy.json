@@ -1,0 +1,690 @@
+{
+  "diagnostic_only": true,
+  "rows": [
+    {
+      "GQ_r5_Eh": 0.013259520835845251,
+      "diagnostic_note": "LOO changes final cardinality to 99; Shapley subsets vary cardinality and are not the fixed-K primary metric.",
+      "experiment_id": "h2_v2_discovery_25",
+      "fraction_of_total_absolute_shapley": 0.5266063034851124,
+      "largest_single_diagnostic_contribution_Eh": 0.006982547253348296,
+      "leave_one_out": [
+        {
+          "E_minus_i_Eh": -116.31009485758071,
+          "delta_LOO_Eh": 0.003025165417795961,
+          "determinant": "32767:159743",
+          "final_cardinality": 99,
+          "index": 1
+        },
+        {
+          "E_minus_i_Eh": -116.30502627184177,
+          "delta_LOO_Eh": 0.008093751156735607,
+          "determinant": "32767:65533",
+          "final_cardinality": 99,
+          "index": 2
+        },
+        {
+          "E_minus_i_Eh": -116.30970087478161,
+          "delta_LOO_Eh": 0.003419148216892154,
+          "determinant": "159743:32767",
+          "final_cardinality": 99,
+          "index": 3
+        },
+        {
+          "E_minus_i_Eh": -116.31309287356439,
+          "delta_LOO_Eh": 2.714943411774584e-05,
+          "determinant": "290815:32767",
+          "final_cardinality": 99,
+          "index": 4
+        },
+        {
+          "E_minus_i_Eh": -116.31311986719997,
+          "delta_LOO_Eh": 1.5579853140934574e-07,
+          "determinant": "32767:98175",
+          "final_cardinality": 99,
+          "index": 5
+        }
+      ],
+      "leave_one_out_sign_change": false,
+      "number_of_determinants_with_positive_LOO_diagnostic": 5,
+      "ordered_additions": [
+        {
+          "alpha": 32767,
+          "beta": 159743
+        },
+        {
+          "alpha": 32767,
+          "beta": 65533
+        },
+        {
+          "alpha": 159743,
+          "beta": 32767
+        },
+        {
+          "alpha": 290815,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 98175
+        }
+      ],
+      "pairwise_interactions": [
+        {
+          "i": 1,
+          "interaction_Eh": 0.001071513605793939,
+          "j": 2
+        },
+        {
+          "i": 1,
+          "interaction_Eh": -0.0007717761828303082,
+          "j": 3
+        },
+        {
+          "i": 1,
+          "interaction_Eh": -1.948426373132861e-06,
+          "j": 4
+        },
+        {
+          "i": 1,
+          "interaction_Eh": -2.0467611250296613e-07,
+          "j": 5
+        },
+        {
+          "i": 2,
+          "interaction_Eh": 0.0014448023364508344,
+          "j": 3
+        },
+        {
+          "i": 2,
+          "interaction_Eh": 4.889236492999771e-06,
+          "j": 4
+        },
+        {
+          "i": 2,
+          "interaction_Eh": 2.765082740552316e-08,
+          "j": 5
+        },
+        {
+          "i": 3,
+          "interaction_Eh": 1.260108182066233e-05,
+          "j": 4
+        },
+        {
+          "i": 3,
+          "interaction_Eh": -1.2436129281923058e-07,
+          "j": 5
+        },
+        {
+          "i": 4,
+          "interaction_Eh": 8.502033210788795e-08,
+          "j": 5
+        }
+      ],
+      "selected_count": 5,
+      "shapley": [
+        {
+          "determinant": "32767:159743",
+          "index": 1,
+          "shapley_value_Eh": 0.003031772236237392
+        },
+        {
+          "determinant": "32767:65533",
+          "index": 2,
+          "shapley_value_Eh": 0.006982547253348296
+        },
+        {
+          "determinant": "159743:32767",
+          "index": 3,
+          "shapley_value_Eh": 0.0032271634813030897
+        },
+        {
+          "determinant": "290815:32767",
+          "index": 4,
+          "shapley_value_Eh": 1.7790813566402144e-05
+        },
+        {
+          "determinant": "32767:98175",
+          "index": 5,
+          "shapley_value_Eh": 2.470513900713437e-07
+        }
+      ],
+      "status": "ok"
+    },
+    {
+      "GQ_r5_Eh": 0.005800340612978516,
+      "diagnostic_note": "LOO changes final cardinality to 99; Shapley subsets vary cardinality and are not the fixed-K primary metric.",
+      "experiment_id": "h2_v2_discovery_50",
+      "fraction_of_total_absolute_shapley": 0.9993252617461585,
+      "largest_single_diagnostic_contribution_Eh": 0.0057964269012816295,
+      "leave_one_out": [
+        {
+          "E_minus_i_Eh": -116.30566083585572,
+          "delta_LOO_Eh": 6.919918860148755e-09,
+          "determinant": "557054:32767",
+          "final_cardinality": 99,
+          "index": 1
+        },
+        {
+          "E_minus_i_Eh": -116.29986452199782,
+          "delta_LOO_Eh": 0.005796320777818664,
+          "determinant": "32767:65533",
+          "final_cardinality": 99,
+          "index": 2
+        },
+        {
+          "E_minus_i_Eh": -116.30566006303172,
+          "delta_LOO_Eh": 7.797439138812479e-07,
+          "determinant": "557039:32767",
+          "final_cardinality": 99,
+          "index": 3
+        },
+        {
+          "E_minus_i_Eh": -116.30566081470627,
+          "delta_LOO_Eh": 2.806936549859529e-08,
+          "determinant": "98287:32767",
+          "final_cardinality": 99,
+          "index": 4
+        },
+        {
+          "E_minus_i_Eh": -116.30565785727259,
+          "delta_LOO_Eh": 2.9855030447833997e-06,
+          "determinant": "130045:32767",
+          "final_cardinality": 99,
+          "index": 5
+        }
+      ],
+      "leave_one_out_sign_change": false,
+      "number_of_determinants_with_positive_LOO_diagnostic": 5,
+      "ordered_additions": [
+        {
+          "alpha": 557054,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 65533
+        },
+        {
+          "alpha": 557039,
+          "beta": 32767
+        },
+        {
+          "alpha": 98287,
+          "beta": 32767
+        },
+        {
+          "alpha": 130045,
+          "beta": 32767
+        }
+      ],
+      "pairwise_interactions": [
+        {
+          "i": 1,
+          "interaction_Eh": 2.134186161129037e-10,
+          "j": 2
+        },
+        {
+          "i": 1,
+          "interaction_Eh": 1.2738610166707076e-10,
+          "j": 3
+        },
+        {
+          "i": 1,
+          "interaction_Eh": 1.878817101896857e-09,
+          "j": 4
+        },
+        {
+          "i": 1,
+          "interaction_Eh": 2.5579538487363607e-13,
+          "j": 5
+        },
+        {
+          "i": 2,
+          "interaction_Eh": 8.397402950777177e-08,
+          "j": 3
+        },
+        {
+          "i": 2,
+          "interaction_Eh": 1.2809607596864225e-08,
+          "j": 4
+        },
+        {
+          "i": 2,
+          "interaction_Eh": -2.9902815867899335e-07,
+          "j": 5
+        },
+        {
+          "i": 3,
+          "interaction_Eh": 3.6665142033598386e-09,
+          "j": 4
+        },
+        {
+          "i": 3,
+          "interaction_Eh": -3.64408947461925e-10,
+          "j": 5
+        },
+        {
+          "i": 4,
+          "interaction_Eh": -6.7933285663457355e-09,
+          "j": 5
+        }
+      ],
+      "selected_count": 5,
+      "shapley": [
+        {
+          "determinant": "557054:32767",
+          "index": 1,
+          "shapley_value_Eh": 5.993022729929485e-09
+        },
+        {
+          "determinant": "32767:65533",
+          "index": 2,
+          "shapley_value_Eh": 0.0057964269012816295
+        },
+        {
+          "determinant": "557039:32767",
+          "index": 3,
+          "shapley_value_Eh": 7.409004417979759e-07
+        },
+        {
+          "determinant": "98287:32767",
+          "index": 4,
+          "shapley_value_Eh": 2.8066133476537898e-08
+        },
+        {
+          "determinant": "130045:32767",
+          "index": 5,
+          "shapley_value_Eh": 3.1387520988819993e-06
+        }
+      ],
+      "status": "ok"
+    }
+  ],
+  "schema_version": 1,
+  "subset_rows": [
+    {
+      "experiment_id": "h2_v2_discovery_25",
+      "subset_mask": 0,
+      "subset_size": 0,
+      "value_Eh": 0.0
+    },
+    {
+      "experiment_id": "h2_v2_discovery_25",
+      "subset_mask": 1,
+      "subset_size": 1,
+      "value_Eh": 0.0029605717709699775
+    },
+    {
+      "experiment_id": "h2_v2_discovery_25",
+      "subset_mask": 2,
+      "subset_size": 1,
+      "value_Eh": 0.00579653055828544
+    },
+    {
+      "experiment_id": "h2_v2_discovery_25",
+      "subset_mask": 3,
+      "subset_size": 2,
+      "value_Eh": 0.009828615935049356
+    },
+    {
+      "experiment_id": "h2_v2_discovery_25",
+      "subset_mask": 4,
+      "subset_size": 1,
+      "value_Eh": 0.002959689286129219
+    },
+    {
+      "experiment_id": "h2_v2_discovery_25",
+      "subset_mask": 5,
+      "subset_size": 2,
+      "value_Eh": 0.005148484874268888
+    },
+    {
+      "experiment_id": "h2_v2_discovery_25",
+      "subset_mask": 6,
+      "subset_size": 2,
+      "value_Eh": 0.010201022180865493
+    },
+    {
+      "experiment_id": "h2_v2_discovery_25",
+      "subset_mask": 7,
+      "subset_size": 3,
+      "value_Eh": 0.013232292318789973
+    },
+    {
+      "experiment_id": "h2_v2_discovery_25",
+      "subset_mask": 8,
+      "subset_size": 1,
+      "value_Eh": 9.09501949308833e-06
+    },
+    {
+      "experiment_id": "h2_v2_discovery_25",
+      "subset_mask": 9,
+      "subset_size": 2,
+      "value_Eh": 0.002967718364089933
+    },
+    {
+      "experiment_id": "h2_v2_discovery_25",
+      "subset_mask": 10,
+      "subset_size": 2,
+      "value_Eh": 0.005810514814271528
+    },
+    {
+      "experiment_id": "h2_v2_discovery_25",
+      "subset_mask": 11,
+      "subset_size": 3,
+      "value_Eh": 0.009840174536023483
+    },
+    {
+      "experiment_id": "h2_v2_discovery_25",
+      "subset_mask": 12,
+      "subset_size": 2,
+      "value_Eh": 0.0029813853874429697
+    },
+    {
+      "experiment_id": "h2_v2_discovery_25",
+      "subset_mask": 13,
+      "subset_size": 3,
+      "value_Eh": 0.0051656119302947445
+    },
+    {
+      "experiment_id": "h2_v2_discovery_25",
+      "subset_mask": 14,
+      "subset_size": 3,
+      "value_Eh": 0.010233997818190232
+    },
+    {
+      "experiment_id": "h2_v2_discovery_25",
+      "subset_mask": 15,
+      "subset_size": 4,
+      "value_Eh": 0.013259365037313842
+    },
+    {
+      "experiment_id": "h2_v2_discovery_25",
+      "subset_mask": 16,
+      "subset_size": 1,
+      "value_Eh": 3.4629798051355465e-07
+    },
+    {
+      "experiment_id": "h2_v2_discovery_25",
+      "subset_mask": 17,
+      "subset_size": 2,
+      "value_Eh": 0.002960713392837988
+    },
+    {
+      "experiment_id": "h2_v2_discovery_25",
+      "subset_mask": 18,
+      "subset_size": 2,
+      "value_Eh": 0.005796904507093359
+    },
+    {
+      "experiment_id": "h2_v2_discovery_25",
+      "subset_mask": 19,
+      "subset_size": 3,
+      "value_Eh": 0.00982875287846241
+    },
+    {
+      "experiment_id": "h2_v2_discovery_25",
+      "subset_mask": 20,
+      "subset_size": 2,
+      "value_Eh": 0.0029599112228169133
+    },
+    {
+      "experiment_id": "h2_v2_discovery_25",
+      "subset_mask": 21,
+      "subset_size": 3,
+      "value_Eh": 0.005148577861632475
+    },
+    {
+      "experiment_id": "h2_v2_discovery_25",
+      "subset_mask": 22,
+      "subset_size": 3,
+      "value_Eh": 0.010201244912650509
+    },
+    {
+      "experiment_id": "h2_v2_discovery_25",
+      "subset_mask": 23,
+      "subset_size": 4,
+      "value_Eh": 0.013232371401727505
+    },
+    {
+      "experiment_id": "h2_v2_discovery_25",
+      "subset_mask": 24,
+      "subset_size": 2,
+      "value_Eh": 9.526337805709773e-06
+    },
+    {
+      "experiment_id": "h2_v2_discovery_25",
+      "subset_mask": 25,
+      "subset_size": 3,
+      "value_Eh": 0.0029679088188032665
+    },
+    {
+      "experiment_id": "h2_v2_discovery_25",
+      "subset_mask": 26,
+      "subset_size": 3,
+      "value_Eh": 0.0058109976354217
+    },
+    {
+      "experiment_id": "h2_v2_discovery_25",
+      "subset_mask": 27,
+      "subset_size": 4,
+      "value_Eh": 0.009840372618953097
+    },
+    {
+      "experiment_id": "h2_v2_discovery_25",
+      "subset_mask": 28,
+      "subset_size": 3,
+      "value_Eh": 0.0029817164013223874
+    },
+    {
+      "experiment_id": "h2_v2_discovery_25",
+      "subset_mask": 29,
+      "subset_size": 4,
+      "value_Eh": 0.005165769679109644
+    },
+    {
+      "experiment_id": "h2_v2_discovery_25",
+      "subset_mask": 30,
+      "subset_size": 4,
+      "value_Eh": 0.01023435541804929
+    },
+    {
+      "experiment_id": "h2_v2_discovery_25",
+      "subset_mask": 31,
+      "subset_size": 5,
+      "value_Eh": 0.013259520835845251
+    },
+    {
+      "experiment_id": "h2_v2_discovery_50",
+      "subset_mask": 0,
+      "subset_size": 0,
+      "value_Eh": 0.0
+    },
+    {
+      "experiment_id": "h2_v2_discovery_50",
+      "subset_mask": 1,
+      "subset_size": 1,
+      "value_Eh": 4.9340656005369965e-09
+    },
+    {
+      "experiment_id": "h2_v2_discovery_50",
+      "subset_mask": 2,
+      "subset_size": 1,
+      "value_Eh": 0.00579653055828544
+    },
+    {
+      "experiment_id": "h2_v2_discovery_50",
+      "subset_mask": 3,
+      "subset_size": 2,
+      "value_Eh": 0.0057965357057696565
+    },
+    {
+      "experiment_id": "h2_v2_discovery_50",
+      "subset_mask": 4,
+      "subset_size": 1,
+      "value_Eh": 6.997138655151502e-07
+    },
+    {
+      "experiment_id": "h2_v2_discovery_50",
+      "subset_mask": 5,
+      "subset_size": 2,
+      "value_Eh": 7.047753172173543e-07
+    },
+    {
+      "experiment_id": "h2_v2_discovery_50",
+      "subset_mask": 6,
+      "subset_size": 2,
+      "value_Eh": 0.005797314246180463
+    },
+    {
+      "experiment_id": "h2_v2_discovery_50",
+      "subset_mask": 7,
+      "subset_size": 3,
+      "value_Eh": 0.005797319259016831
+    },
+    {
+      "experiment_id": "h2_v2_discovery_50",
+      "subset_mask": 8,
+      "subset_size": 1,
+      "value_Eh": 2.5260817437811056e-08
+    },
+    {
+      "experiment_id": "h2_v2_discovery_50",
+      "subset_mask": 9,
+      "subset_size": 2,
+      "value_Eh": 3.207370014024491e-08
+    },
+    {
+      "experiment_id": "h2_v2_discovery_50",
+      "subset_mask": 10,
+      "subset_size": 2,
+      "value_Eh": 0.0057965686287104745
+    },
+    {
+      "experiment_id": "h2_v2_discovery_50",
+      "subset_mask": 11,
+      "subset_size": 3,
+      "value_Eh": 0.005796576135267628
+    },
+    {
+      "experiment_id": "h2_v2_discovery_50",
+      "subset_mask": 12,
+      "subset_size": 2,
+      "value_Eh": 7.286411971563211e-07
+    },
+    {
+      "experiment_id": "h2_v2_discovery_50",
+      "subset_mask": 13,
+      "subset_size": 3,
+      "value_Eh": 7.357469371527259e-07
+    },
+    {
+      "experiment_id": "h2_v2_discovery_50",
+      "subset_mask": 14,
+      "subset_size": 3,
+      "value_Eh": 0.0057973479152764185
+    },
+    {
+      "experiment_id": "h2_v2_discovery_50",
+      "subset_mask": 15,
+      "subset_size": 4,
+      "value_Eh": 0.005797355109933733
+    },
+    {
+      "experiment_id": "h2_v2_discovery_50",
+      "subset_mask": 16,
+      "subset_size": 1,
+      "value_Eh": 3.292052582537508e-06
+    },
+    {
+      "experiment_id": "h2_v2_discovery_50",
+      "subset_mask": 17,
+      "subset_size": 2,
+      "value_Eh": 3.29698690393343e-06
+    },
+    {
+      "experiment_id": "h2_v2_discovery_50",
+      "subset_mask": 18,
+      "subset_size": 2,
+      "value_Eh": 0.005799523582709298
+    },
+    {
+      "experiment_id": "h2_v2_discovery_50",
+      "subset_mask": 19,
+      "subset_size": 3,
+      "value_Eh": 0.005799528730477732
+    },
+    {
+      "experiment_id": "h2_v2_discovery_50",
+      "subset_mask": 20,
+      "subset_size": 2,
+      "value_Eh": 3.991402039105196e-06
+    },
+    {
+      "experiment_id": "h2_v2_discovery_50",
+      "subset_mask": 21,
+      "subset_size": 3,
+      "value_Eh": 3.996463703970221e-06
+    },
+    {
+      "experiment_id": "h2_v2_discovery_50",
+      "subset_mask": 22,
+      "subset_size": 3,
+      "value_Eh": 0.005800307530506643
+    },
+    {
+      "experiment_id": "h2_v2_discovery_50",
+      "subset_mask": 23,
+      "subset_size": 4,
+      "value_Eh": 0.005800312543613018
+    },
+    {
+      "experiment_id": "h2_v2_discovery_50",
+      "subset_mask": 24,
+      "subset_size": 2,
+      "value_Eh": 3.3105200714089733e-06
+    },
+    {
+      "experiment_id": "h2_v2_discovery_50",
+      "subset_mask": 25,
+      "subset_size": 3,
+      "value_Eh": 3.317047088557956e-06
+    },
+    {
+      "experiment_id": "h2_v2_discovery_50",
+      "subset_mask": 26,
+      "subset_size": 3,
+      "value_Eh": 0.0057995536430155425
+    },
+    {
+      "experiment_id": "h2_v2_discovery_50",
+      "subset_mask": 27,
+      "subset_size": 4,
+      "value_Eh": 0.005799560869064635
+    },
+    {
+      "experiment_id": "h2_v2_discovery_50",
+      "subset_mask": 28,
+      "subset_size": 3,
+      "value_Eh": 4.013021651871895e-06
+    },
+    {
+      "experiment_id": "h2_v2_discovery_50",
+      "subset_mask": 29,
+      "subset_size": 4,
+      "value_Eh": 4.019835159851937e-06
+    },
+    {
+      "experiment_id": "h2_v2_discovery_50",
+      "subset_mask": 30,
+      "subset_size": 4,
+      "value_Eh": 0.005800333693059656
+    },
+    {
+      "experiment_id": "h2_v2_discovery_50",
+      "subset_mask": 31,
+      "subset_size": 5,
+      "value_Eh": 0.005800340612978516
+    }
+  ]
+}

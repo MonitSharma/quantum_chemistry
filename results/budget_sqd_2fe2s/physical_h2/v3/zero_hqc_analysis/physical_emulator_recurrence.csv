@@ -1,0 +1,11 @@
+H2_25_present,H2_50_present,alpha,alpha_transition,alpha_transition_class,beta,beta_transition,beta_transition_class,determinant,emulator_job_1_present,emulator_job_2_present,emulator_job_3_present,emulator_job_4_present,emulator_job_5_present,emulator_recurrence_count,emulator_total_frequency,excitation_rank,hamming_distance_from_hf,physical_recurrence_count,physical_total_frequency,spin_sector_transition,spin_sector_transition_class
+True,True,32767,[],(),65533,"[[1, 15]]","((1, 15),)",32767:65533,True,True,True,False,True,4,9,1,2,2,2,"[0, 1]","(0, 1)"
+True,False,32767,[],(),98175,"[[7, 16]]","((7, 16),)",32767:98175,True,False,False,True,False,2,2,1,2,1,1,"[0, 1]","(0, 1)"
+True,False,32767,[],(),159743,"[[12, 17]]","((12, 17),)",32767:159743,True,False,True,True,False,3,3,1,2,1,2,"[0, 1]","(0, 1)"
+False,True,32767,[],(),290815,"[[12, 18]]","((12, 18),)",32767:290815,True,False,False,False,True,2,3,1,2,1,1,"[0, 1]","(0, 1)"
+False,True,98287,"[[4, 16]]","((4, 16),)",32767,[],(),98287:32767,False,False,False,True,False,1,1,1,2,1,1,"[1, 0]","(1, 0)"
+False,True,130045,"[[1, 15], [10, 16]]","((1, 15), (10, 16))",32767,[],(),130045:32767,False,False,False,False,False,0,0,2,4,1,1,"[2, 0]","(2, 0)"
+True,False,159743,"[[12, 17]]","((12, 17),)",32767,[],(),159743:32767,False,True,True,False,False,2,3,1,2,1,1,"[1, 0]","(1, 0)"
+True,False,290815,"[[12, 18]]","((12, 18),)",32767,[],(),290815:32767,False,False,True,True,False,2,2,1,2,1,1,"[1, 0]","(1, 0)"
+False,True,557039,"[[4, 19]]","((4, 19),)",32767,[],(),557039:32767,False,False,False,False,False,0,0,1,2,1,1,"[1, 0]","(1, 0)"
+False,True,557054,"[[0, 19]]","((0, 19),)",32767,[],(),557054:32767,True,True,False,True,False,3,3,1,2,1,2,"[1, 0]","(1, 0)"

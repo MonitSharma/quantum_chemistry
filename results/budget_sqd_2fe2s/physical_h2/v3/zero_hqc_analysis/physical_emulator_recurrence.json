@@ -1,0 +1,329 @@
+{
+  "rows": [
+    {
+      "H2_25_present": true,
+      "H2_50_present": true,
+      "alpha": 32767,
+      "alpha_transition": [],
+      "alpha_transition_class": "()",
+      "beta": 65533,
+      "beta_transition": [
+        [
+          1,
+          15
+        ]
+      ],
+      "beta_transition_class": "((1, 15),)",
+      "determinant": "32767:65533",
+      "emulator_job_1_present": true,
+      "emulator_job_2_present": true,
+      "emulator_job_3_present": true,
+      "emulator_job_4_present": false,
+      "emulator_job_5_present": true,
+      "emulator_recurrence_count": 4,
+      "emulator_total_frequency": 9,
+      "excitation_rank": 1,
+      "hamming_distance_from_hf": 2,
+      "physical_recurrence_count": 2,
+      "physical_total_frequency": 2,
+      "spin_sector_transition": [
+        0,
+        1
+      ],
+      "spin_sector_transition_class": "(0, 1)"
+    },
+    {
+      "H2_25_present": true,
+      "H2_50_present": false,
+      "alpha": 32767,
+      "alpha_transition": [],
+      "alpha_transition_class": "()",
+      "beta": 98175,
+      "beta_transition": [
+        [
+          7,
+          16
+        ]
+      ],
+      "beta_transition_class": "((7, 16),)",
+      "determinant": "32767:98175",
+      "emulator_job_1_present": true,
+      "emulator_job_2_present": false,
+      "emulator_job_3_present": false,
+      "emulator_job_4_present": true,
+      "emulator_job_5_present": false,
+      "emulator_recurrence_count": 2,
+      "emulator_total_frequency": 2,
+      "excitation_rank": 1,
+      "hamming_distance_from_hf": 2,
+      "physical_recurrence_count": 1,
+      "physical_total_frequency": 1,
+      "spin_sector_transition": [
+        0,
+        1
+      ],
+      "spin_sector_transition_class": "(0, 1)"
+    },
+    {
+      "H2_25_present": true,
+      "H2_50_present": false,
+      "alpha": 32767,
+      "alpha_transition": [],
+      "alpha_transition_class": "()",
+      "beta": 159743,
+      "beta_transition": [
+        [
+          12,
+          17
+        ]
+      ],
+      "beta_transition_class": "((12, 17),)",
+      "determinant": "32767:159743",
+      "emulator_job_1_present": true,
+      "emulator_job_2_present": false,
+      "emulator_job_3_present": true,
+      "emulator_job_4_present": true,
+      "emulator_job_5_present": false,
+      "emulator_recurrence_count": 3,
+      "emulator_total_frequency": 3,
+      "excitation_rank": 1,
+      "hamming_distance_from_hf": 2,
+      "physical_recurrence_count": 1,
+      "physical_total_frequency": 2,
+      "spin_sector_transition": [
+        0,
+        1
+      ],
+      "spin_sector_transition_class": "(0, 1)"
+    },
+    {
+      "H2_25_present": false,
+      "H2_50_present": true,
+      "alpha": 32767,
+      "alpha_transition": [],
+      "alpha_transition_class": "()",
+      "beta": 290815,
+      "beta_transition": [
+        [
+          12,
+          18
+        ]
+      ],
+      "beta_transition_class": "((12, 18),)",
+      "determinant": "32767:290815",
+      "emulator_job_1_present": true,
+      "emulator_job_2_present": false,
+      "emulator_job_3_present": false,
+      "emulator_job_4_present": false,
+      "emulator_job_5_present": true,
+      "emulator_recurrence_count": 2,
+      "emulator_total_frequency": 3,
+      "excitation_rank": 1,
+      "hamming_distance_from_hf": 2,
+      "physical_recurrence_count": 1,
+      "physical_total_frequency": 1,
+      "spin_sector_transition": [
+        0,
+        1
+      ],
+      "spin_sector_transition_class": "(0, 1)"
+    },
+    {
+      "H2_25_present": false,
+      "H2_50_present": true,
+      "alpha": 98287,
+      "alpha_transition": [
+        [
+          4,
+          16
+        ]
+      ],
+      "alpha_transition_class": "((4, 16),)",
+      "beta": 32767,
+      "beta_transition": [],
+      "beta_transition_class": "()",
+      "determinant": "98287:32767",
+      "emulator_job_1_present": false,
+      "emulator_job_2_present": false,
+      "emulator_job_3_present": false,
+      "emulator_job_4_present": true,
+      "emulator_job_5_present": false,
+      "emulator_recurrence_count": 1,
+      "emulator_total_frequency": 1,
+      "excitation_rank": 1,
+      "hamming_distance_from_hf": 2,
+      "physical_recurrence_count": 1,
+      "physical_total_frequency": 1,
+      "spin_sector_transition": [
+        1,
+        0
+      ],
+      "spin_sector_transition_class": "(1, 0)"
+    },
+    {
+      "H2_25_present": false,
+      "H2_50_present": true,
+      "alpha": 130045,
+      "alpha_transition": [
+        [
+          1,
+          15
+        ],
+        [
+          10,
+          16
+        ]
+      ],
+      "alpha_transition_class": "((1, 15), (10, 16))",
+      "beta": 32767,
+      "beta_transition": [],
+      "beta_transition_class": "()",
+      "determinant": "130045:32767",
+      "emulator_job_1_present": false,
+      "emulator_job_2_present": false,
+      "emulator_job_3_present": false,
+      "emulator_job_4_present": false,
+      "emulator_job_5_present": false,
+      "emulator_recurrence_count": 0,
+      "emulator_total_frequency": 0,
+      "excitation_rank": 2,
+      "hamming_distance_from_hf": 4,
+      "physical_recurrence_count": 1,
+      "physical_total_frequency": 1,
+      "spin_sector_transition": [
+        2,
+        0
+      ],
+      "spin_sector_transition_class": "(2, 0)"
+    },
+    {
+      "H2_25_present": true,
+      "H2_50_present": false,
+      "alpha": 159743,
+      "alpha_transition": [
+        [
+          12,
+          17
+        ]
+      ],
+      "alpha_transition_class": "((12, 17),)",
+      "beta": 32767,
+      "beta_transition": [],
+      "beta_transition_class": "()",
+      "determinant": "159743:32767",
+      "emulator_job_1_present": false,
+      "emulator_job_2_present": true,
+      "emulator_job_3_present": true,
+      "emulator_job_4_present": false,
+      "emulator_job_5_present": false,
+      "emulator_recurrence_count": 2,
+      "emulator_total_frequency": 3,
+      "excitation_rank": 1,
+      "hamming_distance_from_hf": 2,
+      "physical_recurrence_count": 1,
+      "physical_total_frequency": 1,
+      "spin_sector_transition": [
+        1,
+        0
+      ],
+      "spin_sector_transition_class": "(1, 0)"
+    },
+    {
+      "H2_25_present": true,
+      "H2_50_present": false,
+      "alpha": 290815,
+      "alpha_transition": [
+        [
+          12,
+          18
+        ]
+      ],
+      "alpha_transition_class": "((12, 18),)",
+      "beta": 32767,
+      "beta_transition": [],
+      "beta_transition_class": "()",
+      "determinant": "290815:32767",
+      "emulator_job_1_present": false,
+      "emulator_job_2_present": false,
+      "emulator_job_3_present": true,
+      "emulator_job_4_present": true,
+      "emulator_job_5_present": false,
+      "emulator_recurrence_count": 2,
+      "emulator_total_frequency": 2,
+      "excitation_rank": 1,
+      "hamming_distance_from_hf": 2,
+      "physical_recurrence_count": 1,
+      "physical_total_frequency": 1,
+      "spin_sector_transition": [
+        1,
+        0
+      ],
+      "spin_sector_transition_class": "(1, 0)"
+    },
+    {
+      "H2_25_present": false,
+      "H2_50_present": true,
+      "alpha": 557039,
+      "alpha_transition": [
+        [
+          4,
+          19
+        ]
+      ],
+      "alpha_transition_class": "((4, 19),)",
+      "beta": 32767,
+      "beta_transition": [],
+      "beta_transition_class": "()",
+      "determinant": "557039:32767",
+      "emulator_job_1_present": false,
+      "emulator_job_2_present": false,
+      "emulator_job_3_present": false,
+      "emulator_job_4_present": false,
+      "emulator_job_5_present": false,
+      "emulator_recurrence_count": 0,
+      "emulator_total_frequency": 0,
+      "excitation_rank": 1,
+      "hamming_distance_from_hf": 2,
+      "physical_recurrence_count": 1,
+      "physical_total_frequency": 1,
+      "spin_sector_transition": [
+        1,
+        0
+      ],
+      "spin_sector_transition_class": "(1, 0)"
+    },
+    {
+      "H2_25_present": false,
+      "H2_50_present": true,
+      "alpha": 557054,
+      "alpha_transition": [
+        [
+          0,
+          19
+        ]
+      ],
+      "alpha_transition_class": "((0, 19),)",
+      "beta": 32767,
+      "beta_transition": [],
+      "beta_transition_class": "()",
+      "determinant": "557054:32767",
+      "emulator_job_1_present": true,
+      "emulator_job_2_present": true,
+      "emulator_job_3_present": false,
+      "emulator_job_4_present": true,
+      "emulator_job_5_present": false,
+      "emulator_recurrence_count": 3,
+      "emulator_total_frequency": 3,
+      "excitation_rank": 1,
+      "hamming_distance_from_hf": 2,
+      "physical_recurrence_count": 1,
+      "physical_total_frequency": 2,
+      "spin_sector_transition": [
+        1,
+        0
+      ],
+      "spin_sector_transition_class": "(1, 0)"
+    }
+  ],
+  "schema_version": 1
+}
