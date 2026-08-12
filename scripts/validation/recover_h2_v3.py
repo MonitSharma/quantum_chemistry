@@ -80,12 +80,22 @@ def main(experiment_id):
     job = qnx.jobs.get(id=job_id)
     status = qnx.jobs.status(job)
     status_name = str(getattr(status, "status", status))
-    actual = float(getattr(status, "cost", 0.0) or 0.0)
-    provider_status = {"job_reference": job_id, "provider_status": status_name, "status_repr": repr(status), "actual_hqc": actual, "captured_utc": datetime.now(timezone.utc).isoformat()}
-    (job_dir / "provider_status.json").write_text(json.dumps(provider_status, indent=2) + "\n", encoding="utf-8")
+    observed_cost = float(getattr(status, "cost", 0.0) or 0.0)
     terminal = {"COMPLETED", "ERROR", "CANCELLED", "FAILED", "JobStatusEnum.COMPLETED", "JobStatusEnum.ERROR", "JobStatusEnum.CANCELLED", "JobStatusEnum.FAILED"}
-    if status_name not in terminal:
-        print(json.dumps({"status": "NOT_TERMINAL", "experiment_id": experiment_id, "job_reference": job_id, "provider_status": status_name, "actual_hqc": actual}))
+    is_terminal = status_name in terminal
+    actual = observed_cost if is_terminal else None
+    provider_status = {
+        "job_reference": job_id,
+        "provider_status": status_name,
+        "status_repr": repr(status),
+        "actual_hqc": actual,
+        "observed_provider_cost_hqc": observed_cost,
+        "cost_is_final": is_terminal,
+        "captured_utc": datetime.now(timezone.utc).isoformat(),
+    }
+    (job_dir / "provider_status.json").write_text(json.dumps(provider_status, indent=2) + "\n", encoding="utf-8")
+    if not is_terminal:
+        print(json.dumps({"status": "NOT_TERMINAL", "experiment_id": experiment_id, "job_reference": job_id, "provider_status": status_name, "observed_provider_cost_hqc": observed_cost, "actual_hqc": None}))
         return
     if status_name not in {"COMPLETED", "JobStatusEnum.COMPLETED"}:
         update_ledger(experiment_id, {"status": "technical_failure", "actual_hqc": actual, "support_gate": "technical_failure", "scientific_result": "TECHNICAL_FAILURE", "provider_status": status_name})

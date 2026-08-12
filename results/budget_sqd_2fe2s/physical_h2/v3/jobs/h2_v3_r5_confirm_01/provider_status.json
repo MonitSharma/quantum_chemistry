@@ -2,6 +2,8 @@
   "job_reference": "ff8d886e-17a0-432e-8862-833de8ea2214",
   "provider_status": "JobStatusEnum.QUEUED",
   "status_repr": "JobStatus(status=<JobStatusEnum.QUEUED: 'QUEUED'>, message='The job is queued.', error_detail=None, completed_time=None, queued_time=datetime.datetime(2026, 8, 12, 5, 1, 26, 439380, tzinfo=datetime.timezone.utc), submitted_time=datetime.datetime(2026, 8, 12, 5, 1, 23, 228119, tzinfo=datetime.timezone.utc), running_time=None, cancelled_time=None, error_time=None, queue_position=None, cost=19.93)",
-  "actual_hqc": 19.93,
-  "captured_utc": "2026-08-12T05:41:14.837145+00:00"
+  "actual_hqc": null,
+  "observed_provider_cost_hqc": 19.93,
+  "cost_is_final": false,
+  "captured_utc": "2026-08-12T05:44:20.429198+00:00"
 }
