@@ -1,6 +1,6 @@
 # BUDGET-SQD H2-1 physical protocol v3: prospective `r=5` confirmation
 
-Status: **prospectively registered; confirm-01 analyzed; confirm-02 submitted pending recovery**
+Status: **closed; three confirmatory jobs analyzed; mixed classical excess**
 Protocol identifier: `h2-physical-transfer-v3-r5-confirmation`
 Target: **H2-1 only**
 Checkpoint: [`budget-sqd-pre-v3-r5-confirmation`](../README.md)

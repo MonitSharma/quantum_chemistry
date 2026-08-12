@@ -1,6 +1,6 @@
 # BUDGET-SQD final scientific report
 
-Status: **interim v3 confirmation; confirm-01 and confirm-02 terminally analyzed**  
+Status: **final v3 confirmation; mixed classical excess**
 Branch: `main`  
 Candidate: `generation_2_hybrid_angle_3`  
 Scientific HUGR: `82bac7c068d31a52332068d697351f93ca0d3b735944e48493cd9790dfe0df4b`
@@ -62,7 +62,15 @@ determinants. Its `G_Q=0.00007658183236003424 E_h` was positive, but registered
 excess was `-0.0014357335185621878 E_h`; it is classified
 `REGISTERED_CLASSICAL_STRONGER` and is not retried. Confirm-03
 (`33844313-1560-463d-bb51-5d2730aca448`) is submitted as the final predeclared
-primary slot; its result and final cost remain pending.
+primary slot; it completed at 19.93 HQC with 39/50 particle-sector-valid shots
+and 8 anchor-novel determinants. Its `G_Q=0.010220492449221297 E_h` and
+registered excess `0.008708177098299075 E_h` were both positive, making it the
+sole `CONFIRMATORY_SUCCESS`. Across all three independent v3 jobs, support
+feasibility is 3/3, positive `G_Q` is 3/3, and registered-classical wins are
+1/3. Final v3 spend is 59.79 HQC and total H2-1 spend is 113.77 HQC. The
+final outcome is `R5_PHYSICAL_UTILITY_WITH_MIXED_CLASSICAL_EXCESS`; the
+optional near-zero control was not authorized and no fourth primary job is
+authorized.
 
 ## Claim discipline
 
@@ -72,11 +80,12 @@ or chemistry-design causality. H2-1 and Helios-1E are separate strata. Failed
 provider jobs are technical missing observations, not negative chemistry
 results. Support shortfall is not imputed as zero energy gain.
 
-## Closeout criteria
+## Closeout result
 
-The final version of this report will be updated only after v3 jobs are either
-terminally analyzed or legitimately provider-blocked. It will report every
-job-level value, support-feasibility fraction, positive-utility fraction,
-registered and post-frozen comparisons, determinant-level diagnostics, exact
-HQC accounting, optional-control status, pending Helios status, and the
-strongest defensible claim.
+All three v3 jobs are terminally analyzed. The package reports every job-level
+value, support-feasibility fraction, positive-utility fraction, registered and
+post-frozen comparisons, determinant-level diagnostics, exact HQC accounting,
+optional-control decision, separate pending Helios status, and the strongest
+defensible claim. No quantum-advantage, speedup, chemical-accuracy, generic
+selected-CI-superiority, emulator-to-hardware-prediction, or chemistry-design
+causality claim is made.

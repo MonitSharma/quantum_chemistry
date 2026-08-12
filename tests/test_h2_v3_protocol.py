@@ -17,16 +17,16 @@ def test_v3_protocol_freezes_r5_without_rescuing_r10():
 
 def test_v3_ledger_tracks_terminal_confirmatory_job():
     ledger = json.loads((V3 / "hqc_ledger.json").read_text(encoding="utf-8"))
-    assert len(ledger["rows"]) == 2
+    assert len(ledger["rows"]) == 3
     row = next(item for item in ledger["rows"] if item["experiment_id"] == "h2_v3_r5_confirm_01")
     assert row["experiment_id"] == "h2_v3_r5_confirm_01"
     assert row["status"] == "completed"
     assert row["job_id"] == "ff8d886e-17a0-432e-8862-833de8ea2214"
     assert row["actual_hqc"] == 19.93
     assert row["scientific_result"] == "REGISTERED_CLASSICAL_STRONGER"
-    assert ledger["jobs_submitted"] == 2
-    assert ledger["primary_jobs_submitted"] == 2
-    assert ledger["v3_incremental_actual_hqc"] == 39.86
+    assert ledger["jobs_submitted"] == 3
+    assert ledger["primary_jobs_submitted"] == 3
+    assert ledger["v3_incremental_actual_hqc"] == 59.79
     assert ledger["absolute_incremental_cap_hqc"] == 95.0
 
 

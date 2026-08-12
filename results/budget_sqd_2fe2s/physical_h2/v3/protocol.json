@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "protocol_id": "h2-physical-transfer-v3-r5-confirmation",
-  "status": "JOB_SUBMITTED_PENDING_ANALYSIS",
+  "status": "V3_COMPLETE_MIXED_CLASSICAL_EXCESS",
   "device": "H2-1",
   "candidate_id": "generation_2_hybrid_angle_3",
   "active_space": {
@@ -113,12 +113,12 @@
       "experiment_id": "h2_v3_r5_confirm_03",
       "role": "confirmatory",
       "shots": 50,
-      "status": "submitted_pending_analysis",
+      "status": "completed_analyzed",
       "job_reference": "33844313-1560-463d-bb51-5d2730aca448"
     }
   ],
   "v2_lifetime_hqc_before_v3": 53.98,
-  "v3_incremental_hqc": 39.86,
+  "v3_incremental_hqc": 59.79,
   "pending_helios_job": "9c5a8c9d-9c68-43fd-97ac-fe66a3edc13a",
   "helios_is_separate_stratum": true,
   "last_submitted_experiment_id": "h2_v3_r5_confirm_03",
@@ -146,5 +146,28 @@
     "actual_hqc": 19.93,
     "classification": "REGISTERED_CLASSICAL_STRONGER",
     "retry_authorized": false
+  },
+  "confirm_03_terminal_analysis": {
+    "provider_status": "COMPLETED",
+    "shots_returned": 50,
+    "particle_valid": 39,
+    "anchor_novel_r5": 8,
+    "supports_r5": true,
+    "GQ_r5": 0.010220492449221297,
+    "deltaG_registered_r5": 0.008708177098299075,
+    "actual_hqc": 19.93,
+    "classification": "CONFIRMATORY_SUCCESS",
+    "retry_authorized": false
+  },
+  "final_outcome": {
+    "class": "R5_PHYSICAL_UTILITY_WITH_MIXED_CLASSICAL_EXCESS",
+    "confirmatory_jobs_completed": 3,
+    "support_feasible_jobs": 3,
+    "positive_GQ_jobs": 3,
+    "registered_classical_wins": 1,
+    "registered_classical_excess_positive_fraction": 0.3333333333333333,
+    "optional_near_zero_control": "NOT_AUTHORIZED",
+    "optional_control_reason": "Only one of three confirmatory jobs beat the registered comparator; the repeated positive utility did not justify an additional diagnostic control under the HQC-conservation gate.",
+    "no_fourth_primary_job_authorized": true
   }
 }

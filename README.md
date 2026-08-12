@@ -28,7 +28,7 @@ not being rescued.
 - Confirm-01: job `ff8d886e-17a0-432e-8862-833de8ea2214` completed at 19.93 HQC; it returned 33/50 sector-valid shots and 9 anchor-novel r=5 determinants.
 - Confirm-01 supports the r=5 endpoint but is `REGISTERED_CLASSICAL_STRONGER` (registered excess `-0.00151075981952431 Eh`); it is not retried.
 - Confirm-02 (`374c9acb-bf59-4b4a-ba9a-9ad07a69e3a2`) completed at 19.93 HQC; it returned 35/50 sector-valid shots and 7 anchor-novel r=5 determinants. It supports r=5 but is again `REGISTERED_CLASSICAL_STRONGER`.
-- Confirm-03 (`33844313-1560-463d-bb51-5d2730aca448`) is now submitted as the final predeclared primary slot and is pending recovery; no fourth job is authorized.
+- Confirm-03 (`33844313-1560-463d-bb51-5d2730aca448`) completed at 19.93 HQC with 39/50 sector-valid shots and 8 anchor-novel r=5 determinants. It produced `GQ=0.010220492449221297 Eh` and positive registered excess `0.008708177098299075 Eh`; it is the sole registered-classical win among the three v3 jobs.
 - Zero-HQC analysis and figures: [`physical_h2/v3/`](results/budget_sqd_2fe2s/physical_h2/v3/)
 
 | Evidence stratum | Result | Disposition |
@@ -38,9 +38,9 @@ not being rescued.
 | H2-1 HF control | 100 shots, 90/100 sector-valid and 90/100 exact HF; intermediate Wilson gate | Baseline/diagnostic, not a passed v1 gate |
 | H2-1 v2 discovery | 25 and 50 shots analyzed independently; 5 and 6 anchor-novel determinants; positive `r=5` utility in both | Closed before `r=10` replication |
 | Helios-1 physical smoke | One 10-shot job remains queued with no returned result as of 2026-08-12 | Separate pending stratum; not pooled with H2-1 |
-| H2-1 v3 confirmation | Confirm-01 and confirm-02 completed with 2/2 support-feasible and 2/2 positive GQ but 0/2 registered-classical wins; confirm-03 is submitted pending recovery. | Final predeclared replication slot in progress |
+| H2-1 v3 confirmation | Three independent jobs completed: 3/3 support-feasible, 3/3 positive GQ, 1/3 registered-classical wins; v3 spend 59.79 HQC. | `R5_PHYSICAL_UTILITY_WITH_MIXED_CLASSICAL_EXCESS`; no fourth job or near-zero control |
 
-Physical H2-1 finalized spend is 93.84 HQC, including 53.98 HQC for protocol v2 and 39.86 HQC for v3 confirm-01/02. A duplicate 50-shot submission was cancelled while queued at 0 HQC and is documented rather than hidden.
+Physical H2-1 finalized spend is 113.77 HQC, including 53.98 HQC for protocol v2 and 59.79 HQC for v3 confirm-01/02/03. A duplicate 50-shot submission was cancelled while queued at 0 HQC and is documented rather than hidden.
 
 ## Start here
 
@@ -50,7 +50,7 @@ Physical H2-1 finalized spend is 93.84 HQC, including 53.98 HQC for protocol v2 
 4. [BUDGET-SQD final report](results/budget_sqd_2fe2s/FINAL_REPORT.md) — emulator closeout.
 5. [H2-1 v2 discovery closeout](docs/BUDGET_SQD_H2_PROTOCOL_V2_DISCOVERY_CLOSEOUT.md) — physical-transfer closeout.
 6. [Methods and claim boundaries](docs/BUDGET_SQD_2FE2S_METHOD.md) — frozen scientific protocol.
-7. [H2-1 v3 closeout](docs/BUDGET_SQD_H2_V3_CONFIRMATION_CLOSEOUT.md) — interim v3 status and final-report structure.
+7. [H2-1 v3 closeout](docs/BUDGET_SQD_H2_V3_CONFIRMATION_CLOSEOUT.md) — final v3 outcome and claim boundaries.
 
 ## Repository layout
 

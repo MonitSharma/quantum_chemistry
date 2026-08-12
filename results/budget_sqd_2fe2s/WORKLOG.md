@@ -84,5 +84,5 @@ must be used for the benchmark commands.
 - [x] Submitted v3 confirm-01 after duplicate checks; it completed at 19.93 HQC with a support-feasible but registered-classical-stronger outcome.
 - [x] Submitted exactly one next-sequential v3 confirm-02 job after a clean-tree/fresh-cost gate; it completed at 19.93 HQC with a support-feasible but registered-classical-stronger outcome.
 - [x] Preserved the separate Helios-1 10-shot smoke job, which remains queued and is never pooled with H2-1 evidence.
-- [x] Submitted the final predeclared v3 confirm-03 slot after the clean-tree/fresh-cost gate; it is pending recovery and no fourth job is authorized.
-- [ ] Recover confirm-03, decide the optional-control gate, and write the final outcome class.
+- [x] Submitted and recovered the final predeclared v3 confirm-03 slot after the clean-tree/fresh-cost gate; it completed with a positive registered-classical excess.
+- [x] Closed v3 as `R5_PHYSICAL_UTILITY_WITH_MIXED_CLASSICAL_EXCESS`; the optional near-zero control was not authorized because only 1/3 jobs beat the registered comparator, and no fourth job is authorized.

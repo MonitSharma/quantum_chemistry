@@ -11,7 +11,7 @@ This directory is the frozen result package for the BUDGET-SQD branch. Use the r
 5. [`REPRODUCIBILITY_MANIFEST.json`](REPRODUCIBILITY_MANIFEST.json) — hashes and frozen inputs.
 6. [`PAPER_MANUSCRIPT_DRAFT.tex`](PAPER_MANUSCRIPT_DRAFT.tex) — manuscript draft, not a final publication.
 7. [`physical_h2/v3/`](physical_h2/v3/) — prospective `r=5` confirmation protocol, zero-HQC analyses, fresh costs, figures, tables, and sequential job artifacts.
-8. [`../../docs/BUDGET_SQD_H2_V3_CONFIRMATION_CLOSEOUT.md`](../../docs/BUDGET_SQD_H2_V3_CONFIRMATION_CLOSEOUT.md) — interim v3 closeout and final-report structure.
+8. [`../../docs/BUDGET_SQD_H2_V3_CONFIRMATION_CLOSEOUT.md`](../../docs/BUDGET_SQD_H2_V3_CONFIRMATION_CLOSEOUT.md) — final v3 closeout and claim boundaries.
 
 ## Evidence domains
 

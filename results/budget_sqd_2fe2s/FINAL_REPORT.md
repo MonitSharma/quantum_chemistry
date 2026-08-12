@@ -16,7 +16,7 @@ The v2 discovery campaign did not submit a 100-shot rescue job. A separate
 prospective v3 campaign is now in progress and must not be conflated with this
 historical report.
 
-## V3 interim status after confirm-02
+## V3 final status
 
 Protocol `h2-physical-transfer-v3-r5-confirmation` was committed before
 execution. It fixes the new-study endpoint at `K=100,r=5`, exactly 50 shots per
@@ -37,7 +37,17 @@ positive fixed-budget gain (`0.00007658183236003424 Eh`), and negative
 registered excess (`-0.0014357335185621878 Eh`). It is classified
 `REGISTERED_CLASSICAL_STRONGER`, is not retried. Confirm-03
 (`33844313-1560-463d-bb51-5d2730aca448`) is submitted as the final predeclared
-primary slot; its result and final cost remain pending.
+primary slot; it completed at 19.93 HQC with 39/50 particle-sector-valid
+shots, 8 anchor-novel determinants, positive fixed-budget gain
+(`0.010220492449221297 Eh`), and positive registered excess
+(`0.008708177098299075 Eh`). Its classification is `CONFIRMATORY_SUCCESS`.
+
+Across the three independent v3 jobs, support feasibility is 3/3, positive
+fixed-budget utility is 3/3, and registered-classical wins are 1/3. Final v3
+spend is 59.79 HQC; total H2-1 spend is 113.77 HQC. The final outcome is
+`R5_PHYSICAL_UTILITY_WITH_MIXED_CLASSICAL_EXCESS`. The optional near-zero
+control was not authorized because one of three jobs beat the registered
+comparator; no fourth primary job is authorized.
 
 Zero-HQC v3 analyses are under
 `physical_h2/v3/zero_hqc_analysis/`, post-frozen classical robustness under

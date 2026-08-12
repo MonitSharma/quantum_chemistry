@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "protocol": "h2-physical-transfer-v3-r5-confirmation",
+  "experiment_id": "h2_v3_r5_confirm_03",
+  "job_reference": "33844313-1560-463d-bb51-5d2730aca448",
+  "candidate_id": "generation_2_hybrid_angle_3",
+  "device": "H2-1",
+  "scientific_hugr_sha256": "82bac7c068d31a52332068d697351f93ca0d3b735944e48493cd9790dfe0df4b",
+  "shots_requested": 50,
+  "shots_returned": 50,
+  "bits_per_shot": 40,
+  "particle_valid": 39,
+  "particle_valid_fraction": 0.78,
+  "HF_count": 27,
+  "unique_valid": 10,
+  "unique_nonHF": 9,
+  "anchor_novel_r5": 8,
+  "anchor_novel_r10": 8,
+  "supports_r5": true,
+  "supports_r10": false,
+  "GQ_r5": 0.010220492449221297,
+  "registered_classical_gain_r5": 0.001512315350922222,
+  "deltaG_registered_r5": 0.008708177098299075,
+  "postfrozen_robustness_best_gain_r5": 0.022925250979923817,
+  "deltaG_robustness_r5": -0.01270475853070252,
+  "actual_HQC": 19.93,
+  "novel_per_HQC": 0.40140491721023586,
+  "gain_per_HQC": 0.0005128194906784394,
+  "excess_per_HQC": 0.0004369381383993515,
+  "classification": "CONFIRMATORY_SUCCESS",
+  "fallback_used": false,
+  "hamiltonian_reranking": false,
+  "shots_pooled": false,
+  "invalid_sector_rows": [
+    {
+      "shot_index": 1,
+      "n_alpha": 14,
+      "n_beta": 15,
+      "delta_n_alpha": -1,
+      "delta_n_beta": 0
+    },
+    {
+      "shot_index": 2,
+      "n_alpha": 14,
+      "n_beta": 14,
+      "delta_n_alpha": -1,
+      "delta_n_beta": -1
+    },
+    {
+      "shot_index": 3,
+      "n_alpha": 15,
+      "n_beta": 14,
+      "delta_n_alpha": 0,
+      "delta_n_beta": -1
+    },
+    {
+      "shot_index": 9,
+      "n_alpha": 14,
+      "n_beta": 15,
+      "delta_n_alpha": -1,
+      "delta_n_beta": 0
+    },
+    {
+      "shot_index": 15,
+      "n_alpha": 8,
+      "n_beta": 15,
+      "delta_n_alpha": -7,
+      "delta_n_beta": 0
+    },
+    {
+      "shot_index": 16,
+      "n_alpha": 14,
+      "n_beta": 15,
+      "delta_n_alpha": -1,
+      "delta_n_beta": 0
+    },
+    {
+      "shot_index": 28,
+      "n_alpha": 15,
+      "n_beta": 16,
+      "delta_n_alpha": 0,
+      "delta_n_beta": 1
+    },
+    {
+      "shot_index": 32,
+      "n_alpha": 16,
+      "n_beta": 15,
+      "delta_n_alpha": 1,
+      "delta_n_beta": 0
+    },
+    {
+      "shot_index": 42,
+      "n_alpha": 15,
+      "n_beta": 14,
+      "delta_n_alpha": 0,
+      "delta_n_beta": -1
+    },
+    {
+      "shot_index": 43,
+      "n_alpha": 16,
+      "n_beta": 15,
+      "delta_n_alpha": 1,
+      "delta_n_beta": 0
+    },
+    {
+      "shot_index": 45,
+      "n_alpha": 16,
+      "n_beta": 16,
+      "delta_n_alpha": 1,
+      "delta_n_beta": 1
+    }
+  ],
+  "valid_determinant_frequencies": {
+    "32767:32767": 27,
+    "65471:32767": 2,
+    "65533:32767": 2,
+    "32767:64511": 2,
+    "556031:32767": 1,
+    "557054:32767": 1,
+    "32767:294399": 1,
+    "32767:61439": 1,
+    "65503:32767": 1,
+    "32767:130015": 1
+  },
+  "first_seen_shot": {
+    "32767:32767": 7,
+    "65471:32767": 4,
+    "65533:32767": 6,
+    "32767:64511": 8,
+    "556031:32767": 14,
+    "557054:32767": 21,
+    "32767:294399": 22,
+    "32767:61439": 31,
+    "65503:32767": 34,
+    "32767:130015": 38
+  },
+  "ordered_additions": [
+    {
+      "alpha": 65471,
+      "beta": 32767
+    },
+    {
+      "alpha": 65533,
+      "beta": 32767
+    },
+    {
+      "alpha": 32767,
+      "beta": 64511
+    },
+    {
+      "alpha": 556031,
+      "beta": 32767
+    },
+    {
+      "alpha": 557054,
+      "beta": 32767
+    }
+  ],
+  "rank_metadata": {
+    "observed_shots": 50,
+    "valid_shots": 39,
+    "invalid_shots": 11,
+    "particle_valid_rate": 0.78,
+    "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+    "frequency": {
+      "32767:32767": 27,
+      "65471:32767": 2,
+      "65533:32767": 2,
+      "32767:64511": 2,
+      "556031:32767": 1,
+      "557054:32767": 1,
+      "32767:294399": 1,
+      "32767:61439": 1,
+      "65503:32767": 1,
+      "32767:130015": 1
+    },
+    "first_seen_shot": {
+      "32767:32767": 6,
+      "65471:32767": 3,
+      "65533:32767": 5,
+      "32767:64511": 7,
+      "556031:32767": 13,
+      "557054:32767": 20,
+      "32767:294399": 21,
+      "32767:61439": 30,
+      "65503:32767": 33,
+      "32767:130015": 37
+    }
+  },
+  "raw_result_sha256": "e7950d8fa078390093c32d2d0b2b1af45f15ca22860e716f6c4888d47b6b0940",
+  "sample_sha256": "406b48be8cf0cc4c2fcd69aed5d7eb023e96bbe169b56650f77a133792c021cc",
+  "provider_status": "JobStatusEnum.COMPLETED",
+  "decoded_utc": "2026-08-12T09:33:21.710477+00:00",
+  "package_versions": {
+    "qnexus": "0.46.0",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "pytket-quantinuum": "0.59.1"
+  }
+}
