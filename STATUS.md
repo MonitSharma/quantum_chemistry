@@ -8,11 +8,19 @@ The active branch is `main`, which contains the BUDGET-SQD fixed-budget determin
 
 ## Authoritative disposition
 
-`main` is closed for the current physical discovery campaign at:
+Protocol v2 is closed for the current physical discovery campaign at:
 
 `CLOSED_AFTER_DISCOVERY_50`
 
 The authoritative closeout is [`results/budget_sqd_2fe2s/physical_h2/v2/discovery_closeout.json`](results/budget_sqd_2fe2s/physical_h2/v2/discovery_closeout.json) and the explanatory report is [`docs/BUDGET_SQD_H2_PROTOCOL_V2_DISCOVERY_CLOSEOUT.md`](docs/BUDGET_SQD_H2_PROTOCOL_V2_DISCOVERY_CLOSEOUT.md).
+
+The current project disposition is:
+
+`V3_CONFIRMATION_IN_PROGRESS`
+
+Protocol v3 is a separate prospective `K=100,r=5`, 50-shot H2-1 replication
+study. It does not redefine or rescue the historical v2 `r=10` primary
+endpoint. See [`docs/BUDGET_SQD_H2_PHYSICAL_PROTOCOL_V3_R5_CONFIRMATION.md`](docs/BUDGET_SQD_H2_PHYSICAL_PROTOCOL_V3_R5_CONFIRMATION.md) and the v3 ledger at [`results/budget_sqd_2fe2s/physical_h2/v3/hqc_ledger.json`](results/budget_sqd_2fe2s/physical_h2/v3/hqc_ledger.json).
 
 ## What the evidence supports
 
@@ -33,8 +41,21 @@ The H2-1 ledger is [`results/budget_sqd_2fe2s/physical_h2/hqc_ledger.json`](resu
 
 Total H2-1 spend is 53.98 HQC. The later duplicate 50-shot submission was cancelled at 0 HQC and is recorded in the duplicate audit.
 
+### Protocol v3
+
+Fresh H2-1SC costing is 21 HQC at 95% confidence for each 50-shot primary
+job. Confirm-01 (`ff8d886e-17a0-432e-8862-833de8ea2214`) was submitted after
+the exact-name Nexus duplicate check and is currently queued. Its final actual
+HQC and scientific result are not yet recorded. The v3 primary cap is 70 HQC
+for at most three independent jobs; no second job is authorized until
+confirm-01 has been recovered and analyzed.
+
 The separate Helios-1 physical smoke submission remains queued with no returned result as of this update. It is not pooled with H2-1 evidence.
 
 ## Next decision
 
-No 100-shot H2-1 job is authorized. Any future continuation must be a new prospective protocol decision with fresh H2-1SC costing, explicit support rationale, and a new authorization artifact. Physical Helios evidence remains a separate stratum.
+Recover and analyze confirm-01. If it is terminal and the prospective gates
+remain satisfied, submit confirm-02 sequentially, then confirm-03 at most. Do
+not submit a 100-shot H2-1 rescue, shuffled/random-tree controls, or any new
+Helios job. The optional near-zero control is not automatic and requires the
+v3 evidence gate after primary results.

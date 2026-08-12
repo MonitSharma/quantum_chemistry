@@ -11,6 +11,7 @@ This is the navigation page for the evidence on `main`. It separates scientific 
 | Did physical H2-1 establish the primary `r=10` endpoint? | No; support was 5/10 and 6/10 in the two discovery jobs | [`primary_25/analysis.json`](../results/budget_sqd_2fe2s/physical_h2/v2/discovery/primary_25/analysis.json), [`primary_50/analysis.json`](../results/budget_sqd_2fe2s/physical_h2/v2/discovery/primary_50/analysis.json) |
 | Did the study establish quantum advantage? | No | [`claim_audit.json`](../results/budget_sqd_2fe2s/physical_h2/claim_audit.json) |
 | Is chemistry-informed design causality established? | No; emulator controls were incomplete | [`CLAIM_LEDGER.md`](../results/budget_sqd_2fe2s/CLAIM_LEDGER.md), [`generation_2_provider_failure_analysis.md`](../results/budget_sqd_2fe2s/generation_2_provider_failure_analysis.md) |
+| Is the new v3 physical replication complete? | No; confirm-01 is submitted and currently queued | [`v3/hqc_ledger.json`](../results/budget_sqd_2fe2s/physical_h2/v3/hqc_ledger.json), [`v3/protocol.json`](../results/budget_sqd_2fe2s/physical_h2/v3/protocol.json) |
 
 ## 2. Frozen scientific definition
 
@@ -27,6 +28,7 @@ Protocol and methods:
 - [`BUDGET_SQD_2FE2S_METHOD.md`](BUDGET_SQD_2FE2S_METHOD.md)
 - [`BUDGET_SQD_H2_PHYSICAL_PROTOCOL_V2.md`](BUDGET_SQD_H2_PHYSICAL_PROTOCOL_V2.md)
 - [`BUDGET_SQD_H2_PROTOCOL_V2_DISCOVERY_CLOSEOUT.md`](BUDGET_SQD_H2_PROTOCOL_V2_DISCOVERY_CLOSEOUT.md)
+- [`BUDGET_SQD_H2_PHYSICAL_PROTOCOL_V3_R5_CONFIRMATION.md`](BUDGET_SQD_H2_PHYSICAL_PROTOCOL_V3_R5_CONFIRMATION.md)
 
 ## 3. Results by stratum
 
@@ -62,6 +64,21 @@ Primary artifacts:
 - [`v2/discovery_closeout.json`](../results/budget_sqd_2fe2s/physical_h2/v2/discovery_closeout.json)
 - [`forensics_v1/`](../results/budget_sqd_2fe2s/physical_h2/forensics_v1/)
 
+#### V3 prospective confirmation
+
+V3 is a new confirmatory stratum. It uses exactly 50 shots per independent H2-1
+job, at most three sequential primary jobs, and `K=100,r=5` as the new-study
+primary endpoint. Fresh H2-1SC costing is 21 HQC/job at 95% confidence. Confirm-01
+(`ff8d886e-17a0-432e-8862-833de8ea2214`) is queued; no final v3 scientific result
+or actual v3 spend is recorded yet.
+
+Zero-HQC artifacts already completed:
+
+- [`v3/zero_hqc_analysis/`](../results/budget_sqd_2fe2s/physical_h2/v3/zero_hqc_analysis/)
+- [`v3/classical_robustness/`](../results/budget_sqd_2fe2s/physical_h2/v3/classical_robustness/)
+- [`v3/figures/`](../results/budget_sqd_2fe2s/physical_h2/v3/figures/)
+- [`v3/costing/V3_COST_REPORT.md`](../results/budget_sqd_2fe2s/physical_h2/v3/costing/V3_COST_REPORT.md)
+
 ### Physical Helios-1
 
 One 10-shot smoke job was submitted using the frozen scientific HUGR. The provider status remains queued as of 2026-08-12; no raw result or final cost exists. It must not be pooled with H2-1.
@@ -83,5 +100,6 @@ Earlier N2, spanning-ansatz, IBM, S-CORE, and 4Fe-4S materials are preserved for
 - Claim audit: [`physical_h2/claim_audit.json`](../results/budget_sqd_2fe2s/physical_h2/claim_audit.json)
 - H2 package validation: [`physical_h2/validation.json`](../results/budget_sqd_2fe2s/physical_h2/validation.json)
 - Reproducibility manifest: [`REPRODUCIBILITY_MANIFEST.json`](../results/budget_sqd_2fe2s/REPRODUCIBILITY_MANIFEST.json)
+- V3 protocol validator: [`validate_h2_v3_protocol.py`](../scripts/validation/validate_h2_v3_protocol.py)
 
 The tracked `.npz` files under the BUDGET-SQD result package are the raw sample arrays and canonical Hamiltonian inputs required for reanalysis. Larger or transient simulator caches remain ignored by design.

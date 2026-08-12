@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "protocol": "h2-physical-transfer-v3-r5-confirmation",
+  "experiment_id": "h2_v3_r5_confirm_01",
+  "role": "confirmatory",
+  "device": "H2-1",
+  "shots": 50,
+  "max_cost_hqc": 25,
+  "predicted_hqc": 21.0,
+  "confidence_percent": 95.0,
+  "hugr_sha256": "82bac7c068d31a52332068d697351f93ca0d3b735944e48493cd9790dfe0df4b",
+  "circuit_reference": "b45f0836-38c4-4a27-9292-91e31d84e588",
+  "uploaded_circuit_sha256": "82615040f5110c37b3802dee1d001c3fc04e144843815d77ec760f3f6ccf774f",
+  "job_reference": "ff8d886e-17a0-432e-8862-833de8ea2214",
+  "prospective_name": "BUDGET-SQD v3 h2_v3_r5_confirm_01",
+  "provider_status_at_submission": "JobStatusEnum.SUBMITTED",
+  "submitted_utc": "2026-08-12T05:01:19.178701+00:00",
+  "retry_of": null,
+  "pooled": false,
+  "fallback_used": false,
+  "physical_jobs_submitted": 1,
+  "cost_estimate_record": "v3_cost_summary.json#primary_50",
+  "duplicate_check": {
+    "local_ledger": true,
+    "nexus_exact_name_matches": []
+  }
+}

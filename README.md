@@ -15,6 +15,20 @@ The strongest supported conclusion is candidate-specific and endpoint-specific:
 
 The result is not a quantum-advantage claim, an emulator-to-hardware prediction, or a causal attribution of the gain to chemistry-informed circuit design.
 
+## Current v3 confirmation gate
+
+Protocol v3 is a new prospective study, not a rewrite of v2. It tests only the
+new-study endpoint `K=100,r=5` with exactly 50 shots per independent H2-1 job.
+The historical v2 `K=100,r=10` primary endpoint remains support-limited and is
+not being rescued.
+
+- Protocol: [`BUDGET_SQD_H2_PHYSICAL_PROTOCOL_V3_R5_CONFIRMATION.md`](docs/BUDGET_SQD_H2_PHYSICAL_PROTOCOL_V3_R5_CONFIRMATION.md)
+- Fresh H2-1SC cost: 21 HQC per 50-shot primary job, 95% confidence; no cost-only HQC charged.
+- Primary cap: three jobs / 70 incremental HQC maximum.
+- Confirm-01: submitted as job `ff8d886e-17a0-432e-8862-833de8ea2214`; read-only recovery currently reports `QUEUED`.
+- No second job will be submitted until confirm-01 is recovered and analyzed.
+- Zero-HQC analysis and figures: [`physical_h2/v3/`](results/budget_sqd_2fe2s/physical_h2/v3/)
+
 | Evidence stratum | Result | Disposition |
 |---|---|---|
 | Helios-1E emulator | Five successful independent 100-shot generation-2 jobs; positive fixed-budget gains and positive mean excess over the strongest matched classical continuation | Reproducible candidate-specific emulator result; design attribution unresolved |
@@ -22,6 +36,7 @@ The result is not a quantum-advantage claim, an emulator-to-hardware prediction,
 | H2-1 HF control | 100 shots, 90/100 sector-valid and 90/100 exact HF; intermediate Wilson gate | Baseline/diagnostic, not a passed v1 gate |
 | H2-1 v2 discovery | 25 and 50 shots analyzed independently; 5 and 6 anchor-novel determinants; positive `r=5` utility in both | Closed before `r=10` replication |
 | Helios-1 physical smoke | One 10-shot job remains queued with no returned result as of 2026-08-12 | Separate pending stratum; not pooled with H2-1 |
+| H2-1 v3 confirmation | Confirm-01 submitted, currently queued; 0 final v3 HQC recorded | New prospective `r=5` study; not pooled with v2 |
 
 Physical H2-1 spend is 53.98 HQC total, including 32.40 HQC for protocol v2. A duplicate 50-shot submission was cancelled while queued at 0 HQC and is documented rather than hidden.
 

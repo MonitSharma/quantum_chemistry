@@ -7,7 +7,27 @@
   "primary_cap_hqc": 70.0,
   "optional_control_cap_hqc": 25.0,
   "absolute_incremental_cap_hqc": 95.0,
-  "rows": [],
+  "rows": [
+    {
+      "protocol": "h2-physical-transfer-v3-r5-confirmation",
+      "experiment_id": "h2_v3_r5_confirm_01",
+      "role": "confirmatory",
+      "device": "H2-1",
+      "shots": 50,
+      "predicted_hqc": 21.0,
+      "max_cost": 25,
+      "actual_hqc": null,
+      "cumulative_hqc": 53.98,
+      "job_id": "ff8d886e-17a0-432e-8862-833de8ea2214",
+      "status": "submitted",
+      "support_gate": "pending",
+      "scientific_result": null,
+      "retry_of": null,
+      "hugr_sha256": "82bac7c068d31a52332068d697351f93ca0d3b735944e48493cd9790dfe0df4b",
+      "fallback_used": false,
+      "pooled": false
+    }
+  ],
   "duplicate_audits": [],
   "cost_estimates": [
     {
@@ -33,7 +53,7 @@
       "cost_record": "v3_cost_summary.json#near_zero_50"
     }
   ],
-  "jobs_submitted": 0,
-  "primary_jobs_submitted": 0,
+  "jobs_submitted": 1,
+  "primary_jobs_submitted": 1,
   "optional_control_jobs_submitted": 0
 }
