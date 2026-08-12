@@ -27,6 +27,22 @@ def git(*args):
     return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
 
 
+def git_tree_is_clean():
+    """Allow only cross-platform line-ending noise from read-only validators."""
+    tracked = subprocess.run(
+        ["git", "diff", "--quiet", "--ignore-space-at-eol"],
+        cwd=ROOT,
+        check=False,
+    ).returncode == 0
+    staged = subprocess.run(
+        ["git", "diff", "--cached", "--quiet"],
+        cwd=ROOT,
+        check=False,
+    ).returncode == 0
+    untracked = git("ls-files", "--others", "--exclude-standard") == ""
+    return tracked and staged and untracked
+
+
 def gates(experiment_id):
     protocol = load(V3 / "protocol.json")
     ledger = load(V3 / "hqc_ledger.json")
@@ -34,7 +50,7 @@ def gates(experiment_id):
     errors = []
     if git("branch", "--show-current") != "main":
         errors.append("current branch is not main")
-    if git("status", "--porcelain"):
+    if not git_tree_is_clean():
         errors.append("working tree is not clean")
     if protocol.get("status") not in {"PROSPECTIVELY_REGISTERED_NO_JOBS_SUBMITTED", "JOB_SUBMITTED_PENDING_ANALYSIS"}:
         errors.append(f"protocol status is not executable: {protocol.get('status')}")

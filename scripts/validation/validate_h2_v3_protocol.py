@@ -22,6 +22,22 @@ def git(*args):
     return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
 
 
+def git_tree_is_clean():
+    """Ignore only LF/CRLF noise while failing on substantive changes."""
+    tracked = subprocess.run(
+        ["git", "diff", "--quiet", "--ignore-space-at-eol"],
+        cwd=ROOT,
+        check=False,
+    ).returncode == 0
+    staged = subprocess.run(
+        ["git", "diff", "--cached", "--quiet"],
+        cwd=ROOT,
+        check=False,
+    ).returncode == 0
+    untracked = git("ls-files", "--others", "--exclude-standard") == ""
+    return tracked and staged and untracked
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--require-fresh-cost", action="store_true")
@@ -91,7 +107,7 @@ def main():
         costs = [item for item in ledger.get("cost_estimates", []) if item.get("fresh") is True and item.get("shots") == 50 and item.get("hugr_sha256") == HUGR]
         if not costs:
             errors.append("fresh 50-shot primary cost estimate missing")
-    if args.require_clean_tree and git("status", "--porcelain"):
+    if args.require_clean_tree and not git_tree_is_clean():
         errors.append("working tree is not clean")
     zero_manifest = V3 / "zero_hqc_analysis" / "manifest.json"
     if zero_manifest.is_file():
