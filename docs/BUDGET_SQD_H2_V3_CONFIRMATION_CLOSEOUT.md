@@ -100,9 +100,9 @@ scientific values before v3 terminal recovery.
 | 5 | What fraction had positive `G_Q`? | Pending terminal v3 job analysis. |
 | 6 | What fraction beat the registered classical continuation? | Pending terminal v3 job analysis. |
 | 7 | Did stronger post-frozen classical search change the conclusion? | It supplies stronger robustness context, including EN2; it does not replace the registered benchmark and prevents a generic classical-superiority claim. |
-| 8 | Was physical utility dominated by one determinant? | Diagnostic anatomy is available; v2-25 and v2-50 show different concentration patterns and are non-additive diagnostics. |
+| 8 | Was physical utility dominated by one determinant? | Diagnostic Shapley anatomy is available: the largest absolute contribution accounts for 52.66% in v2-25 and 99.93% in v2-50; these are non-additive diagnostics. |
 | 9 | Which excitation classes recur? | Excitation-rank, alpha/beta transition, and spin-sector recurrence are in `physical_emulator_recurrence.json`. |
-| 10 | How much exact physical/emulator support overlaps? | Pairwise set and normalized weighted overlap are in `support_overlap.json`; no frequencies are pooled for inference. |
+| 10 | How much exact physical/emulator support overlaps? | For H2-25 versus H2-50, exact all-valid Jaccard is 0.1818, anchor-novel Jaccard is 0.10, and normalized weighted Jaccard is 0.5548; H2/emulator all-valid Jaccard ranges 0.0345–0.20 across pairs. |
 | 11 | Why did `r=10` fail physically? | The two v2 jobs supplied only 5 and 6 unique anchor-novel determinants, creating support shortfall without fallback. |
 | 12 | Does increasing shots necessarily increase utility? | No conclusion of monotonicity is justified; v2 support rose from 5 to 6 while `G_Q` decreased. |
 | 13 | What was total physical HQC spend? | 53.98 finalized H2-1 HQC before v3; the final total awaits v3 terminal costing. |
