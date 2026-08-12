@@ -34,3 +34,28 @@ def test_zero_hqc_manifest_separates_strata_and_submissions():
     assert manifest["shots_pooled"] is False
     assert manifest["hardware_submissions"] == 0
     assert manifest["emulator_generation2_100_job_count"] == 5
+
+
+def test_current_v3_submission_is_sequential_and_pending_only():
+    submission = json.loads(
+        (V3 / "jobs" / "h2_v3_r5_confirm_01" / "submission.json").read_text(encoding="utf-8")
+    )
+    status = json.loads(
+        (V3 / "jobs" / "h2_v3_r5_confirm_01" / "provider_status.json").read_text(encoding="utf-8")
+    )
+    assert submission["device"] == "H2-1"
+    assert submission["shots"] == 50
+    assert submission["pooled"] is False
+    assert submission["fallback_used"] is False
+    assert status["job_reference"] == submission["job_reference"]
+    assert status["provider_status"] == "JobStatusEnum.QUEUED"
+    assert not (V3 / "jobs" / "h2_v3_r5_confirm_02" / "submission.json").exists()
+
+
+def test_post_frozen_classical_rows_are_not_registered_rows():
+    robustness = json.loads(
+        (V3 / "classical_robustness" / "classical_robustness.json").read_text(encoding="utf-8")
+    )
+    assert robustness["registered_baseline_is_unchanged"] is True
+    assert robustness["registered_source"] == "matched_classical_continuations_v3.json"
+    assert all(row["baseline_class"] == "POST_FROZEN_ROBUSTNESS_BASELINE" for row in robustness["rows"])

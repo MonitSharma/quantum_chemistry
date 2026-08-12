@@ -18,6 +18,14 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def sha256(path):
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for block in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
 def git(*args):
     return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
 
@@ -122,6 +130,14 @@ def main():
             for artifact in ("raw_result.json", "samples.npz", "analysis.json"):
                 if not (job_dir / artifact).is_file():
                     errors.append(f"completed job missing immutable artifact {artifact}: {experiment_id}")
+            if (job_dir / "analysis.json").is_file():
+                analysis = read(job_dir / "analysis.json")
+                if analysis.get("job_reference") != job_id:
+                    errors.append(f"analysis/job mismatch: {experiment_id}")
+                if (job_dir / "raw_result.json").is_file() and analysis.get("raw_result_sha256") != sha256(job_dir / "raw_result.json"):
+                    errors.append(f"raw result hash mismatch: {experiment_id}")
+                if (job_dir / "samples.npz").is_file() and analysis.get("sample_sha256") != sha256(job_dir / "samples.npz"):
+                    errors.append(f"sample hash mismatch: {experiment_id}")
         if row.get("status") == "submitted" and not (job_dir / "provider_status.json").is_file():
             errors.append(f"submitted job missing provider status: {experiment_id}")
     actual = float(ledger.get("v3_incremental_actual_hqc", 0.0))
