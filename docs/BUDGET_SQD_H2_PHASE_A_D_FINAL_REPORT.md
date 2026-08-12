@@ -1,4 +1,6 @@
-# BUDGET-SQD H2-1 Phase A–D final report
+# BUDGET-SQD H2-1 Phase A–D final report — historical checkpoint
+
+> **Historical document.** Phase A–D led to the v2 discovery campaign. The current result and final stop gate are documented in [`BUDGET_SQD_H2_PROTOCOL_V2_DISCOVERY_CLOSEOUT.md`](BUDGET_SQD_H2_PROTOCOL_V2_DISCOVERY_CLOSEOUT.md).
 
 ## Decision
 

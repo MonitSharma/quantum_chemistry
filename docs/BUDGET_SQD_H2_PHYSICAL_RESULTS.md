@@ -1,4 +1,6 @@
-# BUDGET-SQD H2-1 Physical Results — Investigate and Stop
+# BUDGET-SQD H2-1 Physical Results — historical v1 checkpoint
+
+> **Historical document.** This file describes the pre-v2 21.58-HQC checkpoint and is superseded by [`BUDGET_SQD_H2_PROTOCOL_V2_DISCOVERY_CLOSEOUT.md`](BUDGET_SQD_H2_PROTOCOL_V2_DISCOVERY_CLOSEOUT.md), which records the completed 25-shot and 50-shot discovery jobs.
 
 The H2-1 campaign is not a physical fixed-budget scientific replication. The 10-shot smoke test established successful physical engineering transfer, with 10 returned 40-bit shots, 7/10 particle-sector-valid shots, 2 unique valid determinants, 6 exact Hartree–Fock outcomes, and 1 anchor-novel non-HF determinant. It cost 7.98 HQC.
 

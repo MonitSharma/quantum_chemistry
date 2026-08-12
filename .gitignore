@@ -26,6 +26,16 @@ analysis_fe2s2/
 analysis_fe4s4/
 scratch/
 
+# Keep the canonical BUDGET-SQD inputs and raw quantum sample arrays versioned.
+# Other simulator caches and transient arrays remain ignored.
+!analysis_fe2s2/
+analysis_fe2s2/*
+!analysis_fe2s2/*.npz
+!results/fe2s2_classical/*.npz
+!results/budget_sqd_2fe2s/helios_*_raw_samples/*.npz
+!results/budget_sqd_2fe2s/physical_h2/**/*.npz
+!results/budget_sqd_2fe2s/physical_phase4/jobs/H2/*.npz
+
 # Security and secrets
 .env
 *credentials*

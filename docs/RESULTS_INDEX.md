@@ -1,0 +1,87 @@
+# BUDGET-SQD results index
+
+This is the navigation page for the evidence on `main`. It separates scientific strata and distinguishes completed results from pending or historical material.
+
+## 1. Executive conclusions
+
+| Question | Answer | Evidence |
+|---|---|---|
+| Did the emulator produce a reproducible candidate-specific result? | Yes, with emulator-only qualifications | [`results/budget_sqd_2fe2s/FINAL_REPORT.md`](../results/budget_sqd_2fe2s/FINAL_REPORT.md), [`candidate_fixed_budget_summary.json`](../results/budget_sqd_2fe2s/candidate_fixed_budget_summary.json) |
+| Did physical H2-1 produce useful determinants? | Yes for the secondary `r=5` endpoint | [`v2/discovery_closeout.json`](../results/budget_sqd_2fe2s/physical_h2/v2/discovery_closeout.json) |
+| Did physical H2-1 establish the primary `r=10` endpoint? | No; support was 5/10 and 6/10 in the two discovery jobs | [`primary_25/analysis.json`](../results/budget_sqd_2fe2s/physical_h2/v2/discovery/primary_25/analysis.json), [`primary_50/analysis.json`](../results/budget_sqd_2fe2s/physical_h2/v2/discovery/primary_50/analysis.json) |
+| Did the study establish quantum advantage? | No | [`claim_audit.json`](../results/budget_sqd_2fe2s/physical_h2/claim_audit.json) |
+| Is chemistry-informed design causality established? | No; emulator controls were incomplete | [`CLAIM_LEDGER.md`](../results/budget_sqd_2fe2s/CLAIM_LEDGER.md), [`generation_2_provider_failure_analysis.md`](../results/budget_sqd_2fe2s/generation_2_provider_failure_analysis.md) |
+
+## 2. Frozen scientific definition
+
+- Candidate: `generation_2_hybrid_angle_3`
+- Active space: 30 electrons / 20 orbitals / 40 qubits
+- Primary endpoint: `K=100, r=10`
+- Secondary endpoint: `K=100, r=5`
+- Scientific HUGR lineage: `82bac7c068d31a52332068d697351f93ca0d3b735944e48493cd9790dfe0df4b`
+- Quantum support ordering: frequency descending, first-seen shot ascending, then determinant integers
+- No Hamiltonian reranking, angle optimization, classical padding, or cross-stratum pooling
+
+Protocol and methods:
+
+- [`BUDGET_SQD_2FE2S_METHOD.md`](BUDGET_SQD_2FE2S_METHOD.md)
+- [`BUDGET_SQD_H2_PHYSICAL_PROTOCOL_V2.md`](BUDGET_SQD_H2_PHYSICAL_PROTOCOL_V2.md)
+- [`BUDGET_SQD_H2_PROTOCOL_V2_DISCOVERY_CLOSEOUT.md`](BUDGET_SQD_H2_PROTOCOL_V2_DISCOVERY_CLOSEOUT.md)
+
+## 3. Results by stratum
+
+### Emulator: Helios-1E
+
+The emulator result is candidate-specific. Generation 2 has five successful independent 100-shot jobs, positive fixed-budget gains at the primary endpoint, and positive mean excess over the strongest matched classical continuation. It does not establish chemistry-design attribution because several matched controls failed with the provider’s end-of-stream error.
+
+Primary artifacts:
+
+- [`helios_1e_phase3_jobs.json`](../results/budget_sqd_2fe2s/helios_1e_phase3_jobs.json)
+- [`fixed_budget_quantum_reanalysis.json`](../results/budget_sqd_2fe2s/fixed_budget_quantum_reanalysis.json)
+- [`independent_job_fixed_budget_statistics.json`](../results/budget_sqd_2fe2s/independent_job_fixed_budget_statistics.json)
+- [`matched_classical_continuations_v3.json`](../results/budget_sqd_2fe2s/matched_classical_continuations_v3.json)
+- [`generation_2_provider_failure_analysis.md`](../results/budget_sqd_2fe2s/generation_2_provider_failure_analysis.md)
+- [`figures/`](../results/budget_sqd_2fe2s/figures/)
+
+### Physical H2-1
+
+H2-1 is a separate physical-transfer stratum. The smoke and HF control are baseline/diagnostic jobs. Protocol v2 then ran one 25-shot discovery job and one independently analyzed 50-shot extension.
+
+| Job | Returned | Sector-valid | Anchor-novel | Fixed-budget result |
+|---|---:|---:|---:|---|
+| Smoke | 10 | 7 | 1 | Diagnostic only |
+| HF control | 100 | 90 | n/a | Intermediate HF gate |
+| v2 discovery | 25 | 19 | 5 | `r=5`: `GQ=0.01325952 Eh`, `ΔGbest=+0.01174721 Eh` |
+| v2 extension | 50 | 34 | 6 | `r=5`: `GQ=0.00580034 Eh`, `ΔGbest=+0.00428803 Eh` |
+
+Primary artifacts:
+
+- [`physical_h2/README.md`](../results/budget_sqd_2fe2s/physical_h2/README.md)
+- [`hqc_ledger.json`](../results/budget_sqd_2fe2s/physical_h2/hqc_ledger.json)
+- [`physical_experiment_table.csv`](../results/budget_sqd_2fe2s/physical_h2/physical_experiment_table.csv)
+- [`v2/discovery_closeout.json`](../results/budget_sqd_2fe2s/physical_h2/v2/discovery_closeout.json)
+- [`forensics_v1/`](../results/budget_sqd_2fe2s/physical_h2/forensics_v1/)
+
+### Physical Helios-1
+
+One 10-shot smoke job was submitted using the frozen scientific HUGR. The provider status remains queued as of 2026-08-12; no raw result or final cost exists. It must not be pooled with H2-1.
+
+Artifacts:
+
+- [`physical_phase4/jobs/H1/submission.json`](../results/budget_sqd_2fe2s/physical_phase4/jobs/H1/submission.json)
+- [`physical_phase4/jobs/H1/status.json`](../results/budget_sqd_2fe2s/physical_phase4/jobs/H1/status.json)
+- [`physical_phase4/program_manifest.json`](../results/budget_sqd_2fe2s/physical_phase4/program_manifest.json)
+
+### Historical/legacy observations
+
+Earlier N2, spanning-ansatz, IBM, S-CORE, and 4Fe-4S materials are preserved for provenance. They are not evidence for the current BUDGET-SQD claims. Start with [`docs/archive/`](archive/) only when historical context is needed.
+
+## 4. Machine-readable ledgers and validation
+
+- Emulator budget: [`emulator_budget_ledger_phase3.json`](../results/budget_sqd_2fe2s/emulator_budget_ledger_phase3.json)
+- Physical H2-1 budget: [`physical_h2/hqc_ledger.json`](../results/budget_sqd_2fe2s/physical_h2/hqc_ledger.json)
+- Claim audit: [`physical_h2/claim_audit.json`](../results/budget_sqd_2fe2s/physical_h2/claim_audit.json)
+- H2 package validation: [`physical_h2/validation.json`](../results/budget_sqd_2fe2s/physical_h2/validation.json)
+- Reproducibility manifest: [`REPRODUCIBILITY_MANIFEST.json`](../results/budget_sqd_2fe2s/REPRODUCIBILITY_MANIFEST.json)
+
+The tracked `.npz` files under the BUDGET-SQD result package are the raw sample arrays and canonical Hamiltonian inputs required for reanalysis. Larger or transient simulator caches remain ignored by design.

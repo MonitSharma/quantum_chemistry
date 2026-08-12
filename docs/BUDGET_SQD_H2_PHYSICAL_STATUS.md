@@ -1,4 +1,6 @@
-# BUDGET-SQD H2-1 Physical Status
+# BUDGET-SQD H2-1 Physical Status — historical v1 checkpoint
+
+> **Historical document.** For the current H2-1 status, use root [`STATUS.md`](../STATUS.md), [`RESULTS_INDEX.md`](RESULTS_INDEX.md), and [`BUDGET_SQD_H2_PROTOCOL_V2_DISCOVERY_CLOSEOUT.md`](BUDGET_SQD_H2_PROTOCOL_V2_DISCOVERY_CLOSEOUT.md).
 
 Current physical stage: `HF_CONTROL_INVESTIGATE`
 Hardware stratum: `H2-1 physical-transfer`

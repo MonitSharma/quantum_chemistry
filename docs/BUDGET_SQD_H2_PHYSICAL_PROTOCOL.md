@@ -1,4 +1,6 @@
-# BUDGET-SQD H2-1 Physical-Transfer Protocol
+# BUDGET-SQD H2-1 Physical-Transfer Protocol — v1 historical protocol
+
+> **Historical protocol.** Protocol v1 is frozen and closed conservatively. The prospective continuation and completed discovery results are governed by [`BUDGET_SQD_H2_PHYSICAL_PROTOCOL_V2.md`](BUDGET_SQD_H2_PHYSICAL_PROTOCOL_V2.md) and [`BUDGET_SQD_H2_PROTOCOL_V2_DISCOVERY_CLOSEOUT.md`](BUDGET_SQD_H2_PROTOCOL_V2_DISCOVERY_CLOSEOUT.md).
 
 Protocol amendment version: `h2-physical-transfer-v1`  
 Amendment date: `2026-08-11`  
@@ -40,4 +42,3 @@ The campaign controller is idempotent and refuses duplicate submissions. The def
 Only a strong or explicitly cleared intermediate HF gate may permit the 25-shot primary discovery job. If 25 shots fail to provide at least five anchor-novel determinants for the secondary `r=5` endpoint, at most one 50-shot discovery job may be considered. If that also fails, stop as `PHYSICAL_SUPPORT_LIMITED_ON_H2_1`. Three independent 100-shot primary jobs are permitted only after the discovery support gate passes. Near-zero and other attribution controls are optional and require a new decision after interim analysis.
 
 Provider failures are technical missing observations, not negative chemistry results. Raw provider responses are immutable; processed results reference raw hashes. No physical stage is queued in advance.
-
