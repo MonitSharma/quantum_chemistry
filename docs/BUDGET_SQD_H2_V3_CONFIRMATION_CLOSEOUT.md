@@ -84,3 +84,32 @@ superiority, or chemistry-design-causality claim is made.
 
 Machine-readable protocol, ledger, figures, tables, and analysis artifacts are
 under `results/budget_sqd_2fe2s/physical_h2/v3/`.
+
+## Twenty-question reporting checklist
+
+This interim matrix prevents the final report from silently omitting a
+required question. `Pending` entries are intentionally not converted into
+scientific values before v3 terminal recovery.
+
+| # | Question | Interim answer |
+|---:|---|---|
+| 1 | Did emulator generation 2 reproduce? | Yes, five successful independent 100-shot Helios-1E jobs, with candidate-specific qualifications. |
+| 2 | Did physical H2 produce anchor-novel support? | Yes; v2 25- and 50-shot jobs produced 5 and 6 anchor-novel determinants. |
+| 3 | Was `r=5` discovery replicated prospectively? | Pending; confirm-01 is queued. |
+| 4 | What fraction of confirmatory jobs supported `r=5`? | Pending terminal v3 job analysis. |
+| 5 | What fraction had positive `G_Q`? | Pending terminal v3 job analysis. |
+| 6 | What fraction beat the registered classical continuation? | Pending terminal v3 job analysis. |
+| 7 | Did stronger post-frozen classical search change the conclusion? | It supplies stronger robustness context, including EN2; it does not replace the registered benchmark and prevents a generic classical-superiority claim. |
+| 8 | Was physical utility dominated by one determinant? | Diagnostic anatomy is available; v2-25 and v2-50 show different concentration patterns and are non-additive diagnostics. |
+| 9 | Which excitation classes recur? | Excitation-rank, alpha/beta transition, and spin-sector recurrence are in `physical_emulator_recurrence.json`. |
+| 10 | How much exact physical/emulator support overlaps? | Pairwise set and normalized weighted overlap are in `support_overlap.json`; no frequencies are pooled for inference. |
+| 11 | Why did `r=10` fail physically? | The two v2 jobs supplied only 5 and 6 unique anchor-novel determinants, creating support shortfall without fallback. |
+| 12 | Does increasing shots necessarily increase utility? | No conclusion of monotonicity is justified; v2 support rose from 5 to 6 while `G_Q` decreased. |
+| 13 | What was total physical HQC spend? | 53.98 finalized H2-1 HQC before v3; the final total awaits v3 terminal costing. |
+| 14 | What was v3 incremental HQC spend? | 0 finalized HQC currently; the queued provider cost is provisional and excluded. |
+| 15 | Did the near-zero control run? | No; the optional-control gate has not been met or authorized. |
+| 16 | What did it show? | Not applicable; no near-zero physical result exists. |
+| 17 | What is the pending Helios status? | Job `9c5a8c9d-9c68-43fd-97ac-fe66a3edc13a` remains queued with no result or final cost. |
+| 18 | What is the strongest defensible claim? | Candidate-specific emulator reproducibility plus exploratory H2-1 sparse `r=5` utility; v3 physical replication is pending. |
+| 19 | What remains unsupported? | Quantum advantage, speedup, chemical accuracy, generic selected-CI superiority, emulator-to-hardware prediction, and chemistry-design causality. |
+| 20 | Is another physical experiment necessary? | Not before v3 recovery; no new experiment is currently authorized. |
