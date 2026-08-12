@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "status": "SUBMITTED",
+  "protocol": "h2-physical-transfer-v3-r5-confirmation",
+  "experiment_id": "h2_v3_r5_confirm_03",
+  "device": "H2-1",
+  "shots": 50,
+  "max_cost_hqc": 25,
+  "prospective_name": "BUDGET-SQD v3 h2_v3_r5_confirm_03",
+  "hugr_sha256": "82bac7c068d31a52332068d697351f93ca0d3b735944e48493cd9790dfe0df4b",
+  "created_utc": "2026-08-12T09:17:59.571230+00:00",
+  "warning": "If the provider call returns a job but local write fails, query Nexus before any retry.",
+  "job_reference": "33844313-1560-463d-bb51-5d2730aca448",
+  "submitted_utc": "2026-08-12T09:18:00.084673+00:00"
+}

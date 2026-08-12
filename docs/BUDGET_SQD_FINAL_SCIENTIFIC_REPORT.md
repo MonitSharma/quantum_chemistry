@@ -60,7 +60,9 @@ retried. Confirm-02 (`374c9acb-bf59-4b4a-ba9a-9ad07a69e3a2`) then completed at
 19.93 HQC with 35/50 particle-sector-valid shots and 7 anchor-novel
 determinants. Its `G_Q=0.00007658183236003424 E_h` was positive, but registered
 excess was `-0.0014357335185621878 E_h`; it is classified
-`REGISTERED_CLASSICAL_STRONGER` and is not retried. Confirm-03 is not submitted.
+`REGISTERED_CLASSICAL_STRONGER` and is not retried. Confirm-03
+(`33844313-1560-463d-bb51-5d2730aca448`) is submitted as the final predeclared
+primary slot; its result and final cost remain pending.
 
 ## Claim discipline
 

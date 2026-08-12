@@ -35,8 +35,9 @@ retried. Confirm-02 (`374c9acb-bf59-4b4a-ba9a-9ad07a69e3a2`) then completed at
 19.93 HQC with 35/50 particle-sector-valid shots, 7 anchor-novel determinants,
 positive fixed-budget gain (`0.00007658183236003424 Eh`), and negative
 registered excess (`-0.0014357335185621878 Eh`). It is classified
-`REGISTERED_CLASSICAL_STRONGER`, is not retried, and leaves confirm-03 as the
-final predeclared primary slot.
+`REGISTERED_CLASSICAL_STRONGER`, is not retried. Confirm-03
+(`33844313-1560-463d-bb51-5d2730aca448`) is submitted as the final predeclared
+primary slot; its result and final cost remain pending.
 
 Zero-HQC v3 analyses are under
 `physical_h2/v3/zero_hqc_analysis/`, post-frozen classical robustness under

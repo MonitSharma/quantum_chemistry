@@ -49,6 +49,25 @@
       "pooled": false,
       "provider_status": "JobStatusEnum.COMPLETED",
       "analysis_path": "results/budget_sqd_2fe2s/physical_h2/v3/jobs/h2_v3_r5_confirm_02/analysis.json"
+    },
+    {
+      "protocol": "h2-physical-transfer-v3-r5-confirmation",
+      "experiment_id": "h2_v3_r5_confirm_03",
+      "role": "confirmatory",
+      "device": "H2-1",
+      "shots": 50,
+      "predicted_hqc": 21.0,
+      "max_cost": 25,
+      "actual_hqc": null,
+      "cumulative_hqc": 93.84,
+      "job_id": "33844313-1560-463d-bb51-5d2730aca448",
+      "status": "submitted",
+      "support_gate": "pending",
+      "scientific_result": null,
+      "retry_of": null,
+      "hugr_sha256": "82bac7c068d31a52332068d697351f93ca0d3b735944e48493cd9790dfe0df4b",
+      "fallback_used": false,
+      "pooled": false
     }
   ],
   "duplicate_audits": [],
@@ -76,8 +95,8 @@
       "cost_record": "v3_cost_summary.json#near_zero_50"
     }
   ],
-  "jobs_submitted": 2,
-  "primary_jobs_submitted": 2,
+  "jobs_submitted": 3,
+  "primary_jobs_submitted": 3,
   "optional_control_jobs_submitted": 0,
   "v3_total_actual_hqc_including_failures": 39.86
 }

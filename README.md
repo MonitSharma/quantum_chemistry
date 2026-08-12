@@ -28,7 +28,7 @@ not being rescued.
 - Confirm-01: job `ff8d886e-17a0-432e-8862-833de8ea2214` completed at 19.93 HQC; it returned 33/50 sector-valid shots and 9 anchor-novel r=5 determinants.
 - Confirm-01 supports the r=5 endpoint but is `REGISTERED_CLASSICAL_STRONGER` (registered excess `-0.00151075981952431 Eh`); it is not retried.
 - Confirm-02 (`374c9acb-bf59-4b4a-ba9a-9ad07a69e3a2`) completed at 19.93 HQC; it returned 35/50 sector-valid shots and 7 anchor-novel r=5 determinants. It supports r=5 but is again `REGISTERED_CLASSICAL_STRONGER`.
-- Confirm-03 is the final predeclared primary slot and remains gated until the two-job result is recorded and the clean-tree validator passes.
+- Confirm-03 (`33844313-1560-463d-bb51-5d2730aca448`) is now submitted as the final predeclared primary slot and is pending recovery; no fourth job is authorized.
 - Zero-HQC analysis and figures: [`physical_h2/v3/`](results/budget_sqd_2fe2s/physical_h2/v3/)
 
 | Evidence stratum | Result | Disposition |
@@ -38,7 +38,7 @@ not being rescued.
 | H2-1 HF control | 100 shots, 90/100 sector-valid and 90/100 exact HF; intermediate Wilson gate | Baseline/diagnostic, not a passed v1 gate |
 | H2-1 v2 discovery | 25 and 50 shots analyzed independently; 5 and 6 anchor-novel determinants; positive `r=5` utility in both | Closed before `r=10` replication |
 | Helios-1 physical smoke | One 10-shot job remains queued with no returned result as of 2026-08-12 | Separate pending stratum; not pooled with H2-1 |
-| H2-1 v3 confirmation | Confirm-01 and confirm-02 completed: 33/50 and 35/50 sector-valid; 9 and 7 r=5 anchor-novel; both positive GQ but registered-classical excess negative; 39.86 HQC v3 total. | Two valid prospective observations; final confirmatory slot remains gated |
+| H2-1 v3 confirmation | Confirm-01 and confirm-02 completed with 2/2 support-feasible and 2/2 positive GQ but 0/2 registered-classical wins; confirm-03 is submitted pending recovery. | Final predeclared replication slot in progress |
 
 Physical H2-1 finalized spend is 93.84 HQC, including 53.98 HQC for protocol v2 and 39.86 HQC for v3 confirm-01/02. A duplicate 50-shot submission was cancelled while queued at 0 HQC and is documented rather than hidden.
 

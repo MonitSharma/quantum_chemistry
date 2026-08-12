@@ -16,7 +16,7 @@ The authoritative closeout is [`results/budget_sqd_2fe2s/physical_h2/v2/discover
 
 The current project disposition is:
 
-`V3_CONFIRMATION_IN_PROGRESS_AFTER_CONFIRM_02`
+`V3_CONFIRMATION_FINAL_SLOT_PENDING_ANALYSIS`
 
 Protocol v3 is a separate prospective `K=100,r=5`, 50-shot H2-1 replication
 study. It does not redefine or rescue the historical v2 `r=10` primary
@@ -56,14 +56,16 @@ anchor-novel r=5 determinants. Its positive fixed-budget utility again did not
 exceed the registered classical continuation (registered excess
 `-0.0014357335185621878 Eh`). The two completed v3 jobs have 2/2 support
 feasibility, 2/2 positive GQ, and 0/2 registered-classical wins; v3 finalized
-spend is 39.86 HQC and confirm-03 is the final predeclared slot.
+spend is 39.86 HQC and confirm-03 (`33844313-1560-463d-bb51-5d2730aca448`)
+is submitted as the final predeclared slot, pending recovery. No fourth job is
+authorized.
 
 The separate Helios-1 physical smoke submission remains queued with no returned result as of this update. It is not pooled with H2-1 evidence.
 
 ## Next decision
 
-Record the two-job v3 result, then submit confirm-03 at most only after the
-same clean-tree and cost gates. Do
+Recover and analyze confirm-03, then close v3 without submitting another job.
+Do
 not submit a 100-shot H2-1 rescue, shuffled/random-tree controls, or any new
 Helios job. The optional near-zero control is not automatic and requires the
 v3 evidence gate after primary results.
