@@ -34,7 +34,7 @@ All five independent physical H2 jobs were processed separately before the union
 
 The best local SCI energy was `-116.399934612 Eh`, from the ASCI proposal. The live Tracker HCI reference is `-116.605425 Eh`; the best local SCI result is therefore `205.490 mHa` above that reference and no local trajectory crossed the target. The best quantum-seed result was `-116.399764211 Eh`, equal to the representative HF-only counterfactual to the reported precision and `0.170401 mHa` above the ASCI proposal.
 
-The five independent physical seeds had a small spread under the fixed schedule, but none established a quantum-seed improvement over the strongest matched classical proposal. The random controls were substantially more variable and did not change that conclusion. All tracked physical seed determinants survived into the final selected spin-string support in the recorded runs; support survival alone is not evidence of energetic usefulness.
+The five independent physical seeds had a small spread under the fixed schedule, but none established a quantum-seed improvement over the strongest matched classical proposal. The random controls were substantially more variable and did not change that conclusion. Four of the five independent jobs supplied five tracked determinants under the matched-spin pilot schedule; `H2_v3_confirm_01` supplied four. In that job, three of four tracked joint determinants survived (`0.75`), with `360435:621559` filtered from the final selected support. Support survival alone is not evidence of energetic usefulness.
 
 The conclusion is deliberately narrow:
 

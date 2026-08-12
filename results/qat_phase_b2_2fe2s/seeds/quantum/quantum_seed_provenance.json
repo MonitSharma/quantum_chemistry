@@ -1,0 +1,173 @@
+{
+  "basis_certificate": "results/validation/physical_seed_basis_certificate.json",
+  "jobs": [
+    {
+      "first_seen_shot": {
+        "159743:32767": 8,
+        "290815:32767": 13,
+        "32767:159743": 5,
+        "32767:32767": 1,
+        "32767:65533": 6,
+        "32767:98175": 22
+      },
+      "frequency": {
+        "159743:32767": 1,
+        "290815:32767": 1,
+        "32767:159743": 2,
+        "32767:32767": 13,
+        "32767:65533": 1,
+        "32767:98175": 1
+      },
+      "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+      "hamiltonian_reranked": false,
+      "invalid_shots": 6,
+      "label": "H2_v2_25",
+      "observed_shots": 25,
+      "ordering_is_measurement_only": true,
+      "particle_valid_rate": 0.76,
+      "path": "results/budget_sqd_2fe2s/physical_h2/v2/discovery/primary_25/samples.npz",
+      "samples_sha256": "6a43d2da6d694b2d68fdde44fa58456afddb5c514faeeaee4f599293bccc348f",
+      "unique_valid_determinants": 6,
+      "valid_shots": 19
+    },
+    {
+      "first_seen_shot": {
+        "130045:32767": 32,
+        "32767:290815": 40,
+        "32767:32767": 0,
+        "32767:65533": 4,
+        "557039:32767": 14,
+        "557054:32767": 1,
+        "98287:32767": 18
+      },
+      "frequency": {
+        "130045:32767": 1,
+        "32767:290815": 1,
+        "32767:32767": 27,
+        "32767:65533": 1,
+        "557039:32767": 1,
+        "557054:32767": 2,
+        "98287:32767": 1
+      },
+      "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+      "hamiltonian_reranked": false,
+      "invalid_shots": 16,
+      "label": "H2_v2_50",
+      "observed_shots": 50,
+      "ordering_is_measurement_only": true,
+      "particle_valid_rate": 0.68,
+      "path": "results/budget_sqd_2fe2s/physical_h2/v2/discovery/primary_50/samples.npz",
+      "samples_sha256": "fc61965d19cae9315e99bbb1b4200cd7119d16841f42cbe678e813299c4a74cd",
+      "unique_valid_determinants": 7,
+      "valid_shots": 34
+    },
+    {
+      "first_seen_shot": {
+        "290815:64511": 2,
+        "32767:32767": 0,
+        "32767:556031": 30,
+        "32767:65471": 1,
+        "360435:621559": 6,
+        "556031:32767": 31,
+        "64511:32767": 38,
+        "65471:32767": 29,
+        "65533:65503": 12,
+        "98295:32767": 14
+      },
+      "frequency": {
+        "290815:64511": 1,
+        "32767:32767": 22,
+        "32767:556031": 1,
+        "32767:65471": 3,
+        "360435:621559": 1,
+        "556031:32767": 1,
+        "64511:32767": 1,
+        "65471:32767": 1,
+        "65533:65503": 1,
+        "98295:32767": 1
+      },
+      "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+      "hamiltonian_reranked": false,
+      "invalid_shots": 17,
+      "label": "H2_v3_confirm_01",
+      "observed_shots": 50,
+      "ordering_is_measurement_only": true,
+      "particle_valid_rate": 0.66,
+      "path": "results/budget_sqd_2fe2s/physical_h2/v3/jobs/h2_v3_r5_confirm_01/samples.npz",
+      "samples_sha256": "6b18f6f3ed9a9acfc4479f5c49f78bdfaae4eb4c54c94129382d83dcda53c376",
+      "unique_valid_determinants": 10,
+      "valid_shots": 33
+    },
+    {
+      "first_seen_shot": {
+        "159743:32767": 20,
+        "290815:32767": 4,
+        "290815:64511": 5,
+        "32767:32767": 1,
+        "32767:65471": 12,
+        "32767:98287": 7,
+        "64511:32767": 15,
+        "98287:32767": 17
+      },
+      "frequency": {
+        "159743:32767": 1,
+        "290815:32767": 2,
+        "290815:64511": 1,
+        "32767:32767": 24,
+        "32767:65471": 1,
+        "32767:98287": 2,
+        "64511:32767": 3,
+        "98287:32767": 1
+      },
+      "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+      "hamiltonian_reranked": false,
+      "invalid_shots": 15,
+      "label": "H2_v3_confirm_02",
+      "observed_shots": 50,
+      "ordering_is_measurement_only": true,
+      "particle_valid_rate": 0.7,
+      "path": "results/budget_sqd_2fe2s/physical_h2/v3/jobs/h2_v3_r5_confirm_02/samples.npz",
+      "samples_sha256": "3a111bd1f70a8a5e8d71c786a28501d61661a9c9fd7fde1027a028ac33f86819",
+      "unique_valid_determinants": 8,
+      "valid_shots": 35
+    },
+    {
+      "first_seen_shot": {
+        "32767:130015": 37,
+        "32767:294399": 21,
+        "32767:32767": 6,
+        "32767:61439": 30,
+        "32767:64511": 7,
+        "556031:32767": 13,
+        "557054:32767": 20,
+        "65471:32767": 3,
+        "65503:32767": 33,
+        "65533:32767": 5
+      },
+      "frequency": {
+        "32767:130015": 1,
+        "32767:294399": 1,
+        "32767:32767": 27,
+        "32767:61439": 1,
+        "32767:64511": 2,
+        "556031:32767": 1,
+        "557054:32767": 1,
+        "65471:32767": 2,
+        "65503:32767": 1,
+        "65533:32767": 2
+      },
+      "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+      "hamiltonian_reranked": false,
+      "invalid_shots": 11,
+      "label": "H2_v3_confirm_03",
+      "observed_shots": 50,
+      "ordering_is_measurement_only": true,
+      "particle_valid_rate": 0.78,
+      "path": "results/budget_sqd_2fe2s/physical_h2/v3/jobs/h2_v3_r5_confirm_03/samples.npz",
+      "samples_sha256": "406b48be8cf0cc4c2fcd69aed5d7eb023e96bbe169b56650f77a133792c021cc",
+      "unique_valid_determinants": 10,
+      "valid_shots": 39
+    }
+  ],
+  "schema_version": 1
+}

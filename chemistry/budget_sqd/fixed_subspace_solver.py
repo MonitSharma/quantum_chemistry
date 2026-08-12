@@ -196,10 +196,9 @@ def solve_exact_joint_subspace(
     rss_sampler = _RssSampler()
     rss_sampler.start()
     
-    from .slater_condon import build_hamiltonian_matrix
+    from .slater_condon import build_hamiltonian_matrix, joint_hamiltonian_matvec
     from scipy.sparse.linalg import eigsh
     from scipy.linalg import eigh
-    import scipy.sparse as sp
     
     norb = h1e.shape[0]
     
@@ -213,36 +212,46 @@ def solve_exact_joint_subspace(
         for d in determinants:
             d.validate(norb, nelec)
 
-        H_matrix = build_hamiltonian_matrix(determinants, norb, h1e, eri, ecore)
-    
-        if not np.allclose(H_matrix, H_matrix.T, atol=1e-12):
-            raise ValueError("Projected Hamiltonian is not Hermitian")
-    
         K = len(determinants)
+        H_matrix = None
+        if K <= 500:
+            H_matrix = build_hamiltonian_matrix(determinants, norb, h1e, eri, ecore)
+            if not np.allclose(H_matrix, H_matrix.T, atol=1e-12):
+                raise ValueError("Projected Hamiltonian is not Hermitian")
+
         converged = True
         residual_norm = None
         effective_solver_tolerance = tolerance
     
         if K == 1:
+            assert H_matrix is not None
             e_val = H_matrix[0, 0]
             coeffs = np.array([1.0])
             residual_norm = 0.0
         else:
             if K <= 500:
+                assert H_matrix is not None
                 evals, evecs = eigh(H_matrix, subset_by_index=[0, 0], driver="evr")
                 e_val = evals[0]
                 coeffs = evecs[:, 0]
             else:
-                H_sparse = sp.csr_matrix(H_matrix)
-                # Honor the declared acceptance tolerance directly.  The
-                # residual is checked below; forcing a stricter hidden Krylov
-                # tolerance can make stochastic large-K campaign rows
-                # needlessly unbounded while not changing the acceptance rule.
+                # Use the explicit-joint matrix-free path for larger spaces.
+                # The dense matrix is retained only for small-space oracle
+                # validation; production callers must not allocate K x K.
+                from scipy.sparse.linalg import LinearOperator
+
+                operator = LinearOperator(
+                    (K, K),
+                    matvec=lambda vector: joint_hamiltonian_matvec(
+                        determinants, vector, norb, h1e, eri, ecore
+                    ),
+                    dtype=float,
+                )
                 effective_solver_tolerance = float(tolerance)
                 ncv = min(K - 1, max(40, min(200, K // 2)))
                 maxiter = max(1000, 20 * K)
                 evals, evecs = eigsh(
-                    H_sparse, k=1, which="SA", tol=effective_solver_tolerance,
+                    operator, k=1, which="SA", tol=effective_solver_tolerance,
                     ncv=ncv, maxiter=maxiter,
                 )
                 e_val = evals[0]
@@ -250,7 +259,12 @@ def solve_exact_joint_subspace(
                 
             # Verify residual against the declared acceptance tolerance, not
             # a looser undocumented multiple of it.
-            residual = H_matrix @ coeffs - e_val * coeffs
+            if K <= 500:
+                assert H_matrix is not None
+                h_times_coeffs = H_matrix @ coeffs
+            else:
+                h_times_coeffs = joint_hamiltonian_matvec(determinants, coeffs, norb, h1e, eri, ecore)
+            residual = h_times_coeffs - e_val * coeffs
             residual_norm = np.linalg.norm(residual)
             if residual_norm > tolerance:
                 converged = False
@@ -274,7 +288,7 @@ def solve_exact_joint_subspace(
         effective_eigensolver_tolerance=effective_solver_tolerance,
         residual_norm=residual_norm,
         converged=converged,
-        nonzero_count=int(np.count_nonzero(H_matrix)),
+        nonzero_count=None if K > 500 else int(np.count_nonzero(H_matrix)),
         peak_python_allocated_bytes=int(peak_python_allocated),
         peak_rss_sampling_interval_ms=rss_sampler.interval_seconds * 1000.0,
         peak_rss_sampling_method="psutil_background_sampler" if rss_sampler.process is not None else "start_end_snapshot",

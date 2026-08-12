@@ -1,0 +1,472 @@
+{
+  "r_grid": [
+    1,
+    2,
+    3,
+    5
+  ],
+  "rows": [
+    {
+      "cartesian_padding_used": false,
+      "common_reference_included": true,
+      "initial_space_size": 2,
+      "joint_determinants": [
+        {
+          "alpha": 49151,
+          "beta": 49151
+        }
+      ],
+      "r": 1,
+      "ranking_is_hamiltonian_classical": true,
+      "seed_joint_count": 1,
+      "source": "asci",
+      "status": "ok"
+    },
+    {
+      "cartesian_padding_used": false,
+      "common_reference_included": true,
+      "initial_space_size": 3,
+      "joint_determinants": [
+        {
+          "alpha": 49151,
+          "beta": 49151
+        },
+        {
+          "alpha": 63487,
+          "beta": 63487
+        }
+      ],
+      "r": 2,
+      "ranking_is_hamiltonian_classical": true,
+      "seed_joint_count": 2,
+      "source": "asci",
+      "status": "ok"
+    },
+    {
+      "cartesian_padding_used": false,
+      "common_reference_included": true,
+      "initial_space_size": 4,
+      "joint_determinants": [
+        {
+          "alpha": 49151,
+          "beta": 49151
+        },
+        {
+          "alpha": 63487,
+          "beta": 63487
+        },
+        {
+          "alpha": 556031,
+          "beta": 65533
+        }
+      ],
+      "r": 3,
+      "ranking_is_hamiltonian_classical": true,
+      "seed_joint_count": 3,
+      "source": "asci",
+      "status": "ok"
+    },
+    {
+      "cartesian_padding_used": false,
+      "common_reference_included": true,
+      "initial_space_size": 6,
+      "joint_determinants": [
+        {
+          "alpha": 49151,
+          "beta": 49151
+        },
+        {
+          "alpha": 63487,
+          "beta": 63487
+        },
+        {
+          "alpha": 556031,
+          "beta": 65533
+        },
+        {
+          "alpha": 65533,
+          "beta": 556031
+        },
+        {
+          "alpha": 65533,
+          "beta": 159743
+        }
+      ],
+      "r": 5,
+      "ranking_is_hamiltonian_classical": true,
+      "seed_joint_count": 5,
+      "source": "asci",
+      "status": "ok"
+    },
+    {
+      "cartesian_padding_used": false,
+      "common_reference_included": true,
+      "initial_space_size": 2,
+      "joint_determinants": [
+        {
+          "alpha": 65533,
+          "beta": 65533
+        }
+      ],
+      "r": 1,
+      "ranking_is_hamiltonian_classical": true,
+      "seed_joint_count": 1,
+      "source": "hf_coupling",
+      "status": "ok"
+    },
+    {
+      "cartesian_padding_used": false,
+      "common_reference_included": true,
+      "initial_space_size": 3,
+      "joint_determinants": [
+        {
+          "alpha": 65533,
+          "beta": 65533
+        },
+        {
+          "alpha": 65471,
+          "beta": 65471
+        }
+      ],
+      "r": 2,
+      "ranking_is_hamiltonian_classical": true,
+      "seed_joint_count": 2,
+      "source": "hf_coupling",
+      "status": "ok"
+    },
+    {
+      "cartesian_padding_used": false,
+      "common_reference_included": true,
+      "initial_space_size": 4,
+      "joint_determinants": [
+        {
+          "alpha": 65533,
+          "beta": 65533
+        },
+        {
+          "alpha": 65471,
+          "beta": 65471
+        },
+        {
+          "alpha": 49151,
+          "beta": 49151
+        }
+      ],
+      "r": 3,
+      "ranking_is_hamiltonian_classical": true,
+      "seed_joint_count": 3,
+      "source": "hf_coupling",
+      "status": "ok"
+    },
+    {
+      "cartesian_padding_used": false,
+      "common_reference_included": true,
+      "initial_space_size": 6,
+      "joint_determinants": [
+        {
+          "alpha": 65533,
+          "beta": 65533
+        },
+        {
+          "alpha": 65471,
+          "beta": 65471
+        },
+        {
+          "alpha": 49151,
+          "beta": 49151
+        },
+        {
+          "alpha": 65533,
+          "beta": 556031
+        },
+        {
+          "alpha": 556031,
+          "beta": 65533
+        }
+      ],
+      "r": 5,
+      "ranking_is_hamiltonian_classical": true,
+      "seed_joint_count": 5,
+      "source": "hf_coupling",
+      "status": "ok"
+    },
+    {
+      "cartesian_padding_used": false,
+      "common_reference_included": true,
+      "initial_space_size": 2,
+      "joint_determinants": [
+        {
+          "alpha": 49151,
+          "beta": 49151
+        }
+      ],
+      "r": 1,
+      "ranking_is_hamiltonian_classical": true,
+      "seed_joint_count": 1,
+      "source": "mp2_proxy",
+      "status": "ok"
+    },
+    {
+      "cartesian_padding_used": false,
+      "common_reference_included": true,
+      "initial_space_size": 3,
+      "joint_determinants": [
+        {
+          "alpha": 49151,
+          "beta": 49151
+        },
+        {
+          "alpha": 57343,
+          "beta": 49151
+        }
+      ],
+      "r": 2,
+      "ranking_is_hamiltonian_classical": true,
+      "seed_joint_count": 2,
+      "source": "mp2_proxy",
+      "status": "ok"
+    },
+    {
+      "cartesian_padding_used": false,
+      "common_reference_included": true,
+      "initial_space_size": 4,
+      "joint_determinants": [
+        {
+          "alpha": 49151,
+          "beta": 49151
+        },
+        {
+          "alpha": 57343,
+          "beta": 49151
+        },
+        {
+          "alpha": 49151,
+          "beta": 57343
+        }
+      ],
+      "r": 3,
+      "ranking_is_hamiltonian_classical": true,
+      "seed_joint_count": 3,
+      "source": "mp2_proxy",
+      "status": "ok"
+    },
+    {
+      "cartesian_padding_used": false,
+      "common_reference_included": true,
+      "initial_space_size": 6,
+      "joint_determinants": [
+        {
+          "alpha": 49151,
+          "beta": 49151
+        },
+        {
+          "alpha": 57343,
+          "beta": 49151
+        },
+        {
+          "alpha": 49151,
+          "beta": 57343
+        },
+        {
+          "alpha": 57343,
+          "beta": 57343
+        },
+        {
+          "alpha": 65471,
+          "beta": 65471
+        }
+      ],
+      "r": 5,
+      "ranking_is_hamiltonian_classical": true,
+      "seed_joint_count": 5,
+      "source": "mp2_proxy",
+      "status": "ok"
+    },
+    {
+      "cartesian_padding_used": false,
+      "common_reference_included": true,
+      "initial_space_size": 2,
+      "joint_determinants": [
+        {
+          "alpha": 57343,
+          "beta": 32767
+        }
+      ],
+      "r": 1,
+      "ranking_is_hamiltonian_classical": true,
+      "seed_joint_count": 1,
+      "source": "diagonal_connected",
+      "status": "ok"
+    },
+    {
+      "cartesian_padding_used": false,
+      "common_reference_included": true,
+      "initial_space_size": 3,
+      "joint_determinants": [
+        {
+          "alpha": 57343,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 57343
+        }
+      ],
+      "r": 2,
+      "ranking_is_hamiltonian_classical": true,
+      "seed_joint_count": 2,
+      "source": "diagonal_connected",
+      "status": "ok"
+    },
+    {
+      "cartesian_padding_used": false,
+      "common_reference_included": true,
+      "initial_space_size": 4,
+      "joint_determinants": [
+        {
+          "alpha": 57343,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 57343
+        },
+        {
+          "alpha": 32767,
+          "beta": 49151
+        }
+      ],
+      "r": 3,
+      "ranking_is_hamiltonian_classical": true,
+      "seed_joint_count": 3,
+      "source": "diagonal_connected",
+      "status": "ok"
+    },
+    {
+      "cartesian_padding_used": false,
+      "common_reference_included": true,
+      "initial_space_size": 6,
+      "joint_determinants": [
+        {
+          "alpha": 57343,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 57343
+        },
+        {
+          "alpha": 32767,
+          "beta": 49151
+        },
+        {
+          "alpha": 49151,
+          "beta": 32767
+        },
+        {
+          "alpha": 622579,
+          "beta": 32767
+        }
+      ],
+      "r": 5,
+      "ranking_is_hamiltonian_classical": true,
+      "seed_joint_count": 5,
+      "source": "diagonal_connected",
+      "status": "ok"
+    },
+    {
+      "cartesian_padding_used": false,
+      "common_reference_included": true,
+      "initial_space_size": 2,
+      "joint_determinants": [
+        {
+          "alpha": 57343,
+          "beta": 32767
+        }
+      ],
+      "r": 1,
+      "ranking_is_hamiltonian_classical": true,
+      "seed_joint_count": 1,
+      "source": "denominator_proxy",
+      "status": "ok"
+    },
+    {
+      "cartesian_padding_used": false,
+      "common_reference_included": true,
+      "initial_space_size": 3,
+      "joint_determinants": [
+        {
+          "alpha": 57343,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 57343
+        }
+      ],
+      "r": 2,
+      "ranking_is_hamiltonian_classical": true,
+      "seed_joint_count": 2,
+      "source": "denominator_proxy",
+      "status": "ok"
+    },
+    {
+      "cartesian_padding_used": false,
+      "common_reference_included": true,
+      "initial_space_size": 4,
+      "joint_determinants": [
+        {
+          "alpha": 57343,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 57343
+        },
+        {
+          "alpha": 32767,
+          "beta": 49151
+        }
+      ],
+      "r": 3,
+      "ranking_is_hamiltonian_classical": true,
+      "seed_joint_count": 3,
+      "source": "denominator_proxy",
+      "status": "ok"
+    },
+    {
+      "cartesian_padding_used": false,
+      "common_reference_included": true,
+      "initial_space_size": 6,
+      "joint_determinants": [
+        {
+          "alpha": 57343,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 57343
+        },
+        {
+          "alpha": 32767,
+          "beta": 49151
+        },
+        {
+          "alpha": 49151,
+          "beta": 32767
+        },
+        {
+          "alpha": 622579,
+          "beta": 32767
+        }
+      ],
+      "r": 5,
+      "ranking_is_hamiltonian_classical": true,
+      "seed_joint_count": 5,
+      "source": "denominator_proxy",
+      "status": "ok"
+    }
+  ],
+  "schema_version": 1,
+  "seed_definition": "HF plus exactly r explicit joint additions"
+}

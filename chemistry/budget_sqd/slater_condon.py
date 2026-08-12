@@ -236,3 +236,49 @@ def build_hamiltonian_matrix(
     beta_ints = np.array([d.beta for d in determinants], dtype=np.int64)
     
     return _build_H_matrix_numba(alpha_ints, beta_ints, norb, h1e, eri, ecore)
+
+
+def joint_hamiltonian_matvec(
+    determinants: Sequence[Determinant],
+    vector: np.ndarray,
+    norb: int,
+    h1e: np.ndarray,
+    eri: np.ndarray,
+    ecore: float,
+) -> np.ndarray:
+    """Apply the joint-determinant Hamiltonian without storing a KxK matrix.
+
+    This deliberately uses the same Slater--Condon implementation as the
+    small dense oracle, but evaluates one diagonal or connected pair at a
+    time.  It is a correctness-first matrix-free path for Davidson/Lanczos;
+    callers should use a compiled/chunked implementation for very large
+    production spaces.
+    """
+    dets = list(determinants)
+    x = np.asarray(vector, dtype=float)
+    if x.ndim != 1 or x.shape[0] != len(dets):
+        raise ValueError("vector length must equal the joint determinant count")
+    if len(set(dets)) != len(dets):
+        raise ValueError("duplicate determinants")
+    for determinant in dets:
+        determinant.validate(norb, (determinant.alpha.bit_count(), determinant.beta.bit_count()))
+
+    y = np.zeros_like(x, dtype=float)
+    for i, determinant in enumerate(dets):
+        y[i] += float(build_hamiltonian_matrix([determinant], norb, h1e, eri, ecore)[0, 0]) * x[i]
+        for j in range(i + 1, len(dets)):
+            other = dets[j]
+            alpha_diff = (determinant.alpha ^ other.alpha).bit_count()
+            beta_diff = (determinant.beta ^ other.beta).bit_count()
+            if alpha_diff + beta_diff not in (2, 4):
+                continue
+            if alpha_diff not in (0, 2, 4) or beta_diff not in (0, 2, 4):
+                continue
+            if alpha_diff == 4 and beta_diff != 0:
+                continue
+            if beta_diff == 4 and alpha_diff != 0:
+                continue
+            hij = float(build_hamiltonian_matrix([determinant, other], norb, h1e, eri, ecore)[0, 1])
+            y[i] += hij * x[j]
+            y[j] += hij * x[i]
+    return y

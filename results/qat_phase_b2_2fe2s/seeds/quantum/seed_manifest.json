@@ -1,0 +1,472 @@
+{
+  "r_grid": [
+    1,
+    2,
+    3,
+    5
+  ],
+  "rows": [
+    {
+      "cartesian_padding_used": false,
+      "common_reference_included": true,
+      "initial_space_size": 2,
+      "joint_determinants": [
+        {
+          "alpha": 32767,
+          "beta": 159743
+        }
+      ],
+      "measurement_ordering": "frequency_descending,first_seen_ascending,determinant_id_ascending",
+      "r": 1,
+      "seed_joint_count": 1,
+      "source": "H2_v2_25",
+      "status": "ok"
+    },
+    {
+      "cartesian_padding_used": false,
+      "common_reference_included": true,
+      "initial_space_size": 3,
+      "joint_determinants": [
+        {
+          "alpha": 32767,
+          "beta": 159743
+        },
+        {
+          "alpha": 32767,
+          "beta": 65533
+        }
+      ],
+      "measurement_ordering": "frequency_descending,first_seen_ascending,determinant_id_ascending",
+      "r": 2,
+      "seed_joint_count": 2,
+      "source": "H2_v2_25",
+      "status": "ok"
+    },
+    {
+      "cartesian_padding_used": false,
+      "common_reference_included": true,
+      "initial_space_size": 4,
+      "joint_determinants": [
+        {
+          "alpha": 32767,
+          "beta": 159743
+        },
+        {
+          "alpha": 32767,
+          "beta": 65533
+        },
+        {
+          "alpha": 159743,
+          "beta": 32767
+        }
+      ],
+      "measurement_ordering": "frequency_descending,first_seen_ascending,determinant_id_ascending",
+      "r": 3,
+      "seed_joint_count": 3,
+      "source": "H2_v2_25",
+      "status": "ok"
+    },
+    {
+      "cartesian_padding_used": false,
+      "common_reference_included": true,
+      "initial_space_size": 6,
+      "joint_determinants": [
+        {
+          "alpha": 32767,
+          "beta": 159743
+        },
+        {
+          "alpha": 32767,
+          "beta": 65533
+        },
+        {
+          "alpha": 159743,
+          "beta": 32767
+        },
+        {
+          "alpha": 290815,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 98175
+        }
+      ],
+      "measurement_ordering": "frequency_descending,first_seen_ascending,determinant_id_ascending",
+      "r": 5,
+      "seed_joint_count": 5,
+      "source": "H2_v2_25",
+      "status": "ok"
+    },
+    {
+      "cartesian_padding_used": false,
+      "common_reference_included": true,
+      "initial_space_size": 2,
+      "joint_determinants": [
+        {
+          "alpha": 557054,
+          "beta": 32767
+        }
+      ],
+      "measurement_ordering": "frequency_descending,first_seen_ascending,determinant_id_ascending",
+      "r": 1,
+      "seed_joint_count": 1,
+      "source": "H2_v2_50",
+      "status": "ok"
+    },
+    {
+      "cartesian_padding_used": false,
+      "common_reference_included": true,
+      "initial_space_size": 3,
+      "joint_determinants": [
+        {
+          "alpha": 557054,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 65533
+        }
+      ],
+      "measurement_ordering": "frequency_descending,first_seen_ascending,determinant_id_ascending",
+      "r": 2,
+      "seed_joint_count": 2,
+      "source": "H2_v2_50",
+      "status": "ok"
+    },
+    {
+      "cartesian_padding_used": false,
+      "common_reference_included": true,
+      "initial_space_size": 4,
+      "joint_determinants": [
+        {
+          "alpha": 557054,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 65533
+        },
+        {
+          "alpha": 557039,
+          "beta": 32767
+        }
+      ],
+      "measurement_ordering": "frequency_descending,first_seen_ascending,determinant_id_ascending",
+      "r": 3,
+      "seed_joint_count": 3,
+      "source": "H2_v2_50",
+      "status": "ok"
+    },
+    {
+      "cartesian_padding_used": false,
+      "common_reference_included": true,
+      "initial_space_size": 6,
+      "joint_determinants": [
+        {
+          "alpha": 557054,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 65533
+        },
+        {
+          "alpha": 557039,
+          "beta": 32767
+        },
+        {
+          "alpha": 98287,
+          "beta": 32767
+        },
+        {
+          "alpha": 130045,
+          "beta": 32767
+        }
+      ],
+      "measurement_ordering": "frequency_descending,first_seen_ascending,determinant_id_ascending",
+      "r": 5,
+      "seed_joint_count": 5,
+      "source": "H2_v2_50",
+      "status": "ok"
+    },
+    {
+      "cartesian_padding_used": false,
+      "common_reference_included": true,
+      "initial_space_size": 2,
+      "joint_determinants": [
+        {
+          "alpha": 32767,
+          "beta": 65471
+        }
+      ],
+      "measurement_ordering": "frequency_descending,first_seen_ascending,determinant_id_ascending",
+      "r": 1,
+      "seed_joint_count": 1,
+      "source": "H2_v3_confirm_01",
+      "status": "ok"
+    },
+    {
+      "cartesian_padding_used": false,
+      "common_reference_included": true,
+      "initial_space_size": 3,
+      "joint_determinants": [
+        {
+          "alpha": 32767,
+          "beta": 65471
+        },
+        {
+          "alpha": 290815,
+          "beta": 64511
+        }
+      ],
+      "measurement_ordering": "frequency_descending,first_seen_ascending,determinant_id_ascending",
+      "r": 2,
+      "seed_joint_count": 2,
+      "source": "H2_v3_confirm_01",
+      "status": "ok"
+    },
+    {
+      "cartesian_padding_used": false,
+      "common_reference_included": true,
+      "initial_space_size": 4,
+      "joint_determinants": [
+        {
+          "alpha": 32767,
+          "beta": 65471
+        },
+        {
+          "alpha": 290815,
+          "beta": 64511
+        },
+        {
+          "alpha": 360435,
+          "beta": 621559
+        }
+      ],
+      "measurement_ordering": "frequency_descending,first_seen_ascending,determinant_id_ascending",
+      "r": 3,
+      "seed_joint_count": 3,
+      "source": "H2_v3_confirm_01",
+      "status": "ok"
+    },
+    {
+      "cartesian_padding_used": false,
+      "common_reference_included": true,
+      "initial_space_size": 6,
+      "joint_determinants": [
+        {
+          "alpha": 32767,
+          "beta": 65471
+        },
+        {
+          "alpha": 290815,
+          "beta": 64511
+        },
+        {
+          "alpha": 360435,
+          "beta": 621559
+        },
+        {
+          "alpha": 65533,
+          "beta": 65503
+        },
+        {
+          "alpha": 98295,
+          "beta": 32767
+        }
+      ],
+      "measurement_ordering": "frequency_descending,first_seen_ascending,determinant_id_ascending",
+      "r": 5,
+      "seed_joint_count": 5,
+      "source": "H2_v3_confirm_01",
+      "status": "ok"
+    },
+    {
+      "cartesian_padding_used": false,
+      "common_reference_included": true,
+      "initial_space_size": 2,
+      "joint_determinants": [
+        {
+          "alpha": 64511,
+          "beta": 32767
+        }
+      ],
+      "measurement_ordering": "frequency_descending,first_seen_ascending,determinant_id_ascending",
+      "r": 1,
+      "seed_joint_count": 1,
+      "source": "H2_v3_confirm_02",
+      "status": "ok"
+    },
+    {
+      "cartesian_padding_used": false,
+      "common_reference_included": true,
+      "initial_space_size": 3,
+      "joint_determinants": [
+        {
+          "alpha": 64511,
+          "beta": 32767
+        },
+        {
+          "alpha": 290815,
+          "beta": 32767
+        }
+      ],
+      "measurement_ordering": "frequency_descending,first_seen_ascending,determinant_id_ascending",
+      "r": 2,
+      "seed_joint_count": 2,
+      "source": "H2_v3_confirm_02",
+      "status": "ok"
+    },
+    {
+      "cartesian_padding_used": false,
+      "common_reference_included": true,
+      "initial_space_size": 4,
+      "joint_determinants": [
+        {
+          "alpha": 64511,
+          "beta": 32767
+        },
+        {
+          "alpha": 290815,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 98287
+        }
+      ],
+      "measurement_ordering": "frequency_descending,first_seen_ascending,determinant_id_ascending",
+      "r": 3,
+      "seed_joint_count": 3,
+      "source": "H2_v3_confirm_02",
+      "status": "ok"
+    },
+    {
+      "cartesian_padding_used": false,
+      "common_reference_included": true,
+      "initial_space_size": 6,
+      "joint_determinants": [
+        {
+          "alpha": 64511,
+          "beta": 32767
+        },
+        {
+          "alpha": 290815,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 98287
+        },
+        {
+          "alpha": 290815,
+          "beta": 64511
+        },
+        {
+          "alpha": 32767,
+          "beta": 65471
+        }
+      ],
+      "measurement_ordering": "frequency_descending,first_seen_ascending,determinant_id_ascending",
+      "r": 5,
+      "seed_joint_count": 5,
+      "source": "H2_v3_confirm_02",
+      "status": "ok"
+    },
+    {
+      "cartesian_padding_used": false,
+      "common_reference_included": true,
+      "initial_space_size": 2,
+      "joint_determinants": [
+        {
+          "alpha": 65471,
+          "beta": 32767
+        }
+      ],
+      "measurement_ordering": "frequency_descending,first_seen_ascending,determinant_id_ascending",
+      "r": 1,
+      "seed_joint_count": 1,
+      "source": "H2_v3_confirm_03",
+      "status": "ok"
+    },
+    {
+      "cartesian_padding_used": false,
+      "common_reference_included": true,
+      "initial_space_size": 3,
+      "joint_determinants": [
+        {
+          "alpha": 65471,
+          "beta": 32767
+        },
+        {
+          "alpha": 65533,
+          "beta": 32767
+        }
+      ],
+      "measurement_ordering": "frequency_descending,first_seen_ascending,determinant_id_ascending",
+      "r": 2,
+      "seed_joint_count": 2,
+      "source": "H2_v3_confirm_03",
+      "status": "ok"
+    },
+    {
+      "cartesian_padding_used": false,
+      "common_reference_included": true,
+      "initial_space_size": 4,
+      "joint_determinants": [
+        {
+          "alpha": 65471,
+          "beta": 32767
+        },
+        {
+          "alpha": 65533,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 64511
+        }
+      ],
+      "measurement_ordering": "frequency_descending,first_seen_ascending,determinant_id_ascending",
+      "r": 3,
+      "seed_joint_count": 3,
+      "source": "H2_v3_confirm_03",
+      "status": "ok"
+    },
+    {
+      "cartesian_padding_used": false,
+      "common_reference_included": true,
+      "initial_space_size": 6,
+      "joint_determinants": [
+        {
+          "alpha": 65471,
+          "beta": 32767
+        },
+        {
+          "alpha": 65533,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 64511
+        },
+        {
+          "alpha": 556031,
+          "beta": 32767
+        },
+        {
+          "alpha": 557054,
+          "beta": 32767
+        }
+      ],
+      "measurement_ordering": "frequency_descending,first_seen_ascending,determinant_id_ascending",
+      "r": 5,
+      "seed_joint_count": 5,
+      "source": "H2_v3_confirm_03",
+      "status": "ok"
+    }
+  ],
+  "schema_version": 1,
+  "seed_definition": "HF plus exactly r explicit joint additions"
+}
