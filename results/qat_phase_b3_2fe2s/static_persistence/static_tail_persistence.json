@@ -1,0 +1,50 @@
+{
+  "checkpoints": [
+    500,
+    750,
+    1000
+  ],
+  "classification_at_K500": "STATIC_TAIL_SIGNAL_PERSISTS_STRONGLY",
+  "note": "Frozen-tail diagnostic only; not a replacement for iterative selected CI.",
+  "primary_dynamic_sci": false,
+  "schema_version": 1,
+  "seed_definition": "HF plus five frozen measurement-ranked physical determinants, then frozen ASCI tail",
+  "summary": {
+    "1000": {
+      "jobs_over_1mHa": 3,
+      "jobs_over_2mHa": 3,
+      "margins_mHa": {
+        "H2_v2_25": 15.38959148315655,
+        "H2_v2_50": 5.622740664378512,
+        "H2_v3_confirm_01": -0.02714901759759414,
+        "H2_v3_confirm_02": 0.021024441224426482,
+        "H2_v3_confirm_03": 11.08161574424571
+      },
+      "positive_jobs": 4
+    },
+    "500": {
+      "jobs_over_1mHa": 3,
+      "jobs_over_2mHa": 3,
+      "margins_mHa": {
+        "H2_v2_25": 15.384673931748694,
+        "H2_v2_50": 5.659951601202806,
+        "H2_v3_confirm_01": -0.1904919514146286,
+        "H2_v3_confirm_02": -0.14589661044794866,
+        "H2_v3_confirm_03": 11.187361600605072
+      },
+      "positive_jobs": 3
+    },
+    "750": {
+      "jobs_over_1mHa": 3,
+      "jobs_over_2mHa": 3,
+      "margins_mHa": {
+        "H2_v2_25": 15.263012241334195,
+        "H2_v2_50": 5.626168762816519,
+        "H2_v3_confirm_01": -0.02867977504195096,
+        "H2_v3_confirm_02": 0.013129510278986345,
+        "H2_v3_confirm_03": 11.08053695357114
+      },
+      "positive_jobs": 4
+    }
+  }
+}
