@@ -48,6 +48,7 @@ Physical H2-1 spend is 53.98 HQC total, including 32.40 HQC for protocol v2. A d
 4. [BUDGET-SQD final report](results/budget_sqd_2fe2s/FINAL_REPORT.md) — emulator closeout.
 5. [H2-1 v2 discovery closeout](docs/BUDGET_SQD_H2_PROTOCOL_V2_DISCOVERY_CLOSEOUT.md) — physical-transfer closeout.
 6. [Methods and claim boundaries](docs/BUDGET_SQD_2FE2S_METHOD.md) — frozen scientific protocol.
+7. [H2-1 v3 closeout](docs/BUDGET_SQD_H2_V3_CONFIRMATION_CLOSEOUT.md) — interim v3 status and final-report structure.
 
 ## Repository layout
 

@@ -29,6 +29,7 @@ Protocol and methods:
 - [`BUDGET_SQD_H2_PHYSICAL_PROTOCOL_V2.md`](BUDGET_SQD_H2_PHYSICAL_PROTOCOL_V2.md)
 - [`BUDGET_SQD_H2_PROTOCOL_V2_DISCOVERY_CLOSEOUT.md`](BUDGET_SQD_H2_PROTOCOL_V2_DISCOVERY_CLOSEOUT.md)
 - [`BUDGET_SQD_H2_PHYSICAL_PROTOCOL_V3_R5_CONFIRMATION.md`](BUDGET_SQD_H2_PHYSICAL_PROTOCOL_V3_R5_CONFIRMATION.md)
+- [`BUDGET_SQD_H2_V3_CONFIRMATION_CLOSEOUT.md`](BUDGET_SQD_H2_V3_CONFIRMATION_CLOSEOUT.md)
 
 ## 3. Results by stratum
 
@@ -77,6 +78,7 @@ Zero-HQC artifacts already completed:
 - [`v3/zero_hqc_analysis/`](../results/budget_sqd_2fe2s/physical_h2/v3/zero_hqc_analysis/)
 - [`v3/classical_robustness/`](../results/budget_sqd_2fe2s/physical_h2/v3/classical_robustness/)
 - [`v3/figures/`](../results/budget_sqd_2fe2s/physical_h2/v3/figures/)
+- [`v3/tables/`](../results/budget_sqd_2fe2s/physical_h2/v3/tables/)
 - [`v3/costing/V3_COST_REPORT.md`](../results/budget_sqd_2fe2s/physical_h2/v3/costing/V3_COST_REPORT.md)
 
 ### Physical Helios-1

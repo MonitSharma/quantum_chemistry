@@ -9,7 +9,7 @@ The repository contains two workflows and several generations of historical evid
 | `chemistry/budget_sqd/` | Fixed-budget determinant ranking, augmentation, and exact projected solver | Active scientific code |
 | `scripts/validation/` | Deterministic analyses, physical gates, recovery, and validators | Active tooling |
 | `results/budget_sqd_2fe2s/` | Frozen emulator package, figures, paper drafts, and ledgers | Primary evidence package |
-| `results/budget_sqd_2fe2s/physical_h2/` | H2-1 smoke, HF control, forensic audit, v2 discovery, and closeout | Completed physical-transfer package |
+| `results/budget_sqd_2fe2s/physical_h2/` | H2-1 smoke, HF control, forensic audit, v2 discovery, and v3 confirmation | Historical v2 closeout plus current v3 package |
 | `results/budget_sqd_2fe2s/physical_phase4/` | Program manifests, costing, and Helios/H2 preflight/submission records | Historical/operational provenance |
 | `results/fe2s2_classical/` | Canonical `[2Fe-2S]` Hamiltonian and chemistry inputs | Frozen input data |
 | `docs/` | Current methods, protocols, results index, and run instructions | Navigation and interpretation |

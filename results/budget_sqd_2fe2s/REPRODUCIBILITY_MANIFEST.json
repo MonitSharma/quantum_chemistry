@@ -1,9 +1,20 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "fixed_budget_protocol": "chemistry/budget_sqd/fixed_budget.py",
+  "scientific_hugr_sha256": "82bac7c068d31a52332068d697351f93ca0d3b735944e48493cd9790dfe0df4b",
   "phase3_authorization": "approvals/ALLOW_FE2S2_HELIOS_1E_PHASE3.json",
   "phase3_ledger": "emulator_budget_ledger_phase3.json",
+  "raw_phase2_directory": "helios_1e_phase2_raw_samples",
   "raw_phase3_directory": "helios_1e_phase3_raw_samples",
-  "physical_jobs_submitted": 0,
-  "outcome": "REPRODUCIBLE_CANDIDATE_SPECIFIC_SUPPORT_WITHOUT_CHEMISTRY_DESIGN_ATTRIBUTION"
+  "historical_phase3_physical_jobs_submitted": 0,
+  "physical_h2_v2_completed_jobs": 4,
+  "physical_h2_v2_actual_hqc": 53.98,
+  "physical_h2_v3_protocol": "physical_h2/v3/protocol.json",
+  "physical_h2_v3_submitted_jobs": 1,
+  "physical_h2_v3_terminal_jobs": 0,
+  "physical_h2_v3_finalized_hqc": 0.0,
+  "physical_h2_v3_pending_job": "ff8d886e-17a0-432e-8862-833de8ea2214",
+  "physical_helios_pending_job": "9c5a8c9d-9c68-43fd-97ac-fe66a3edc13a",
+  "current_status": "V3_CONFIRMATION_IN_PROGRESS",
+  "historical_outcome": "REPRODUCIBLE_CANDIDATE_SPECIFIC_SUPPORT_WITHOUT_CHEMISTRY_DESIGN_ATTRIBUTION"
 }
