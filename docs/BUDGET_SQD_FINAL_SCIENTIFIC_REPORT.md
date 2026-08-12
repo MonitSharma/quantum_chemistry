@@ -1,6 +1,6 @@
 # BUDGET-SQD final scientific report
 
-Status: **interim v3 confirmation; physical analysis not yet complete**  
+Status: **interim v3 confirmation; confirm-01 terminally analyzed**  
 Branch: `main`  
 Candidate: `generation_2_hybrid_angle_3`  
 Scientific HUGR: `82bac7c068d31a52332068d697351f93ca0d3b735944e48493cd9790dfe0df4b`
@@ -51,9 +51,12 @@ record.
 Fresh H2-1SC cost-only estimates are 21 HQC at 95% confidence for the exact
 50-shot primary and 21 HQC for the optional near-zero circuit. No cost-only HQC
 was charged. Confirm-01 (`ff8d886e-17a0-432e-8862-833de8ea2214`) was submitted
-after the exact-name Nexus duplicate check and is currently queued. Its final
-scientific classification and actual cost are pending. Confirm-02 and
-confirm-03 are not submitted.
+after the exact-name Nexus duplicate check and completed at 19.93 HQC. It
+returned 33/50 particle-sector-valid shots and 9 anchor-novel determinants at
+r=5. `G_Q=0.000001555531397912091 E_h` was positive, but registered excess was
+`-0.00151075981952431 E_h`; the classification is
+`REGISTERED_CLASSICAL_STRONGER`. This is not a provider failure and is not
+retried. Confirm-02 and confirm-03 are not submitted.
 
 ## Claim discipline
 

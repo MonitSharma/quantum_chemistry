@@ -9,4 +9,4 @@ confirmatory evidence. Support-shortfall is not imputed as zero energy gain.
 | HF control | `h2_hf_control_100` | 100 | 90 | 0 | no | — | — | 13.60 | completed |
 | v2 discovery | `h2_v2_discovery_25` | 25 | 19 | 5 | yes | 0.013259520835845251 | 0.011747205484923029 | 12.47 | exploratory |
 | v2 discovery | `h2_v2_discovery_50` | 50 | 34 | 6 | yes | 0.005800340612978516 | 0.004288025262056294 | 19.93 | exploratory |
-| v3 confirmatory | `h2_v3_r5_confirm_01` | 50 | pending | pending | pending | pending | pending | pending | queued |
+| v3 confirmatory | `h2_v3_r5_confirm_01` | 50 | 33 | 9 | yes | 0.000001555531397912091 | -0.00151075981952431 | 19.93 | completed; registered-classical stronger |

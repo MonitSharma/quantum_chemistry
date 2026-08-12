@@ -16,7 +16,7 @@ The v2 discovery campaign did not submit a 100-shot rescue job. A separate
 prospective v3 campaign is now in progress and must not be conflated with this
 historical report.
 
-## V3 interim status
+## V3 interim status after confirm-01
 
 Protocol `h2-physical-transfer-v3-r5-confirmation` was committed before
 execution. It fixes the new-study endpoint at `K=100,r=5`, exactly 50 shots per
@@ -26,8 +26,13 @@ and 21 HQC for the optional matched-depth near-zero circuit; cost-only planning
 charged 0 HQC.
 
 The first corrected submission, `ff8d886e-17a0-432e-8862-833de8ea2214`, is
-queued. Its result, final actual HQC, and v3 classification are pending. No
-second v3 job is authorized until confirm-01 is recovered and analyzed.
+terminally analyzed. It returned 50/50 shots, 33/50 particle-sector-valid
+shots, 9 anchor-novel determinants at r=5, and final cost 19.93 HQC. The
+fixed-budget gain was positive (`1.555531397912091e-6 Eh`), but the registered
+classical excess was negative (`-0.00151075981952431 Eh`), so its classification
+is `REGISTERED_CLASSICAL_STRONGER`. This is not a provider failure and is not
+retried. Confirm-02 is the next sequential primary job under the unchanged
+prospective protocol.
 
 Zero-HQC v3 analyses are under
 `physical_h2/v3/zero_hqc_analysis/`, post-frozen classical robustness under

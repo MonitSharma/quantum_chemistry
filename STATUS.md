@@ -16,7 +16,7 @@ The authoritative closeout is [`results/budget_sqd_2fe2s/physical_h2/v2/discover
 
 The current project disposition is:
 
-`V3_CONFIRMATION_IN_PROGRESS`
+`V3_CONFIRMATION_IN_PROGRESS_AFTER_CONFIRM_01`
 
 Protocol v3 is a separate prospective `K=100,r=5`, 50-shot H2-1 replication
 study. It does not redefine or rescue the historical v2 `r=10` primary
@@ -44,18 +44,20 @@ Total H2-1 spend is 53.98 HQC. The later duplicate 50-shot submission was cancel
 ### Protocol v3
 
 Fresh H2-1SC costing is 21 HQC at 95% confidence for each 50-shot primary
-job. Confirm-01 (`ff8d886e-17a0-432e-8862-833de8ea2214`) was submitted after
-the exact-name Nexus duplicate check and is currently queued. Its final actual
-HQC and scientific result are not yet recorded. The v3 primary cap is 70 HQC
-for at most three independent jobs; no second job is authorized until
-confirm-01 has been recovered and analyzed.
+job. Confirm-01 (`ff8d886e-17a0-432e-8862-833de8ea2214`) completed after the
+exact-name Nexus duplicate check at 19.93 HQC. It returned 33/50
+particle-sector-valid shots and 9 anchor-novel r=5 determinants. Its positive
+fixed-budget utility did not exceed the registered classical continuation
+(registered excess `-0.00151075981952431 Eh`), so it is a valid negative
+scientific result and is not retried. The v3 primary cap is 70 HQC for at most
+three independent jobs; confirm-02 is the next sequential gate.
 
 The separate Helios-1 physical smoke submission remains queued with no returned result as of this update. It is not pooled with H2-1 evidence.
 
 ## Next decision
 
-Recover and analyze confirm-01. If it is terminal and the prospective gates
-remain satisfied, submit confirm-02 sequentially, then confirm-03 at most. Do
+Submit confirm-02 sequentially after the clean-tree validator gate, then
+confirm-03 at most. Do
 not submit a 100-shot H2-1 rescue, shuffled/random-tree controls, or any new
 Helios job. The optional near-zero control is not automatic and requires the
 v3 evidence gate after primary results.

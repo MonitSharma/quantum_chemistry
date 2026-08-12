@@ -3,7 +3,7 @@
   "protocol_id": "h2-physical-transfer-v3-r5-confirmation",
   "device": "H2-1",
   "v2_lifetime_actual_hqc_before_v3": 53.98,
-  "v3_incremental_actual_hqc": 0.0,
+  "v3_incremental_actual_hqc": 19.93,
   "primary_cap_hqc": 70.0,
   "optional_control_cap_hqc": 25.0,
   "absolute_incremental_cap_hqc": 95.0,
@@ -16,16 +16,18 @@
       "shots": 50,
       "predicted_hqc": 21.0,
       "max_cost": 25,
-      "actual_hqc": null,
+      "actual_hqc": 19.93,
       "cumulative_hqc": 53.98,
       "job_id": "ff8d886e-17a0-432e-8862-833de8ea2214",
-      "status": "submitted",
-      "support_gate": "pending",
-      "scientific_result": null,
+      "status": "completed",
+      "support_gate": "r5_supported",
+      "scientific_result": "REGISTERED_CLASSICAL_STRONGER",
       "retry_of": null,
       "hugr_sha256": "82bac7c068d31a52332068d697351f93ca0d3b735944e48493cd9790dfe0df4b",
       "fallback_used": false,
-      "pooled": false
+      "pooled": false,
+      "provider_status": "JobStatusEnum.COMPLETED",
+      "analysis_path": "results/budget_sqd_2fe2s/physical_h2/v3/jobs/h2_v3_r5_confirm_01/analysis.json"
     }
   ],
   "duplicate_audits": [],
@@ -55,5 +57,6 @@
   ],
   "jobs_submitted": 1,
   "primary_jobs_submitted": 1,
-  "optional_control_jobs_submitted": 0
+  "optional_control_jobs_submitted": 0,
+  "v3_total_actual_hqc_including_failures": 19.93
 }
