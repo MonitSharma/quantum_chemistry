@@ -1,6 +1,9 @@
 # Claim ledger
 
-Outcome C: `REPRODUCIBLE_CANDIDATE_SPECIFIC_SUPPORT_WITHOUT_CHEMISTRY_DESIGN_ATTRIBUTION`
+Historical v2 outcome: `REPRODUCIBLE_CANDIDATE_SPECIFIC_SUPPORT_WITHOUT_CHEMISTRY_DESIGN_ATTRIBUTION`
+
+Current v3 status: `V3_CONFIRMATION_IN_PROGRESS`; confirm-01 is queued and has
+not yet produced a terminal scientific result.
 
 | Claim | Evidence | Status | Limitation |
 |---|---|---|---|
@@ -10,3 +13,7 @@ Outcome C: `REPRODUCIBLE_CANDIDATE_SPECIFIC_SUPPORT_WITHOUT_CHEMISTRY_DESIGN_ATT
 | Chemistry-informed construction caused the result | circuit_ablation_local_results_v2.json, circuit_ablation_emulator_results_v2.json | unsupported | Several matched 100-shot ablation attempts were provider failures |
 | Failed provider jobs are negative chemistry results | emulator_budget_ledger_phase3.json | unsupported | They are provider failures, not chemistry outcomes |
 | Physical-device performance, exact FCI, chemical accuracy, or quantum advantage | PHYSICAL_HELIOS_REVIEW_PACKAGE.md | unsupported | Physical execution was prohibited |
+| H2-1 v2 produces anchor-novel support at the new-study r=5 budget | physical_h2/v2/discovery/primary_25/analysis.json, physical_h2/v2/discovery/primary_50/analysis.json | supported_with_qualification | Exploratory v2 jobs; not prospective confirmation |
+| V3 confirmatory H2-1 replication is complete | physical_h2/v3/jobs/h2_v3_r5_confirm_01/provider_status.json | pending | Confirm-01 is queued; no v3 result or final actual HQC yet |
+| Post-frozen heat-bath-style/EN2 diagnostics strengthen classical robustness | physical_h2/v3/classical_robustness/classical_robustness.json | supported_as_robustness_only | Added after the registered comparator; not the original benchmark |
+| V3 established chemistry-design causality | physical_h2/v3/protocol.json | unsupported_pending_data | V3 has no causal control by default; any optional near-zero control is diagnostic only |

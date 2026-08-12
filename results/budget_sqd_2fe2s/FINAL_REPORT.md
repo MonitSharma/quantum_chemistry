@@ -1,15 +1,35 @@
 # BUDGET-SQD [2Fe–2S] final report
 
-## Outcome
+## Historical v2 outcome
 
 `REPRODUCIBLE_CANDIDATE_SPECIFIC_SUPPORT_WITHOUT_CHEMISTRY_DESIGN_ATTRIBUTION`
 
 The corrected fixed-budget analysis uses exact K-dimensional joint determinant subspaces, no fallback, and quantum support ordered by observed frequency, first-seen shot index, alpha integer, and beta integer. Generation-2 has 5 successful independent 100-shot jobs and 5 positive fixed-budget gains at K=100/r=10. Its mean excess gain over the strongest matched classical continuation is 0.0074184067 Eh, with bootstrap interval [0.0035904245, 0.010838724] Eh.
 
-The result is candidate-specific emulator evidence. Local ablations were completed, but provider replication was incomplete: several 100-shot ablation attempts returned `Selene error: Unexpected end of stream`; successful shuffled-angle and random-tree controls do not establish uniform chemistry-design attribution. No physical jobs were submitted.
+The result is candidate-specific emulator evidence. Local ablations were completed, but provider replication was incomplete: several 100-shot ablation attempts returned `Selene error: Unexpected end of stream`; successful shuffled-angle and random-tree controls do not establish uniform chemistry-design attribution. The historical v2 campaign submitted no physical job; the separate prospective v3 H2-1 campaign is tracked below.
 
 Phase-three ledger totals and all raw/HUGR/sample hashes are in emulator_budget_ledger_phase3.json; predicted spend remains below the 1,250-HQC cap. The former fixed-A99 enlarged-space metric is retained only as superseded diagnostic evidence.
 
-Limitations: Dice/SHCI is unavailable; the canonical CCSD diagnostic did not converge; direct block2 MPS sampling is not exposed; mutual-information source data are absent; physical approval is absent; the original external FCIDUMP source was not present; artifacts are generated deterministically from the frozen NPZ; this is not exact FCI; no chemical-accuracy or quantum-advantage claim is made.
+Limitations: Dice/SHCI is unavailable; the canonical CCSD diagnostic did not converge; direct block2 MPS sampling is not exposed; mutual-information source data are absent; the original external FCIDUMP source was not present; artifacts are generated deterministically from the frozen NPZ; this is not exact FCI; no chemical-accuracy or quantum-advantage claim is made. These limitations describe the historical v2 closeout.
 
-No physical Helios job was submitted. The hardened historical execution path refuses `--execute`.
+The v2 discovery campaign did not submit a 100-shot rescue job. A separate
+prospective v3 campaign is now in progress and must not be conflated with this
+historical report.
+
+## V3 interim status
+
+Protocol `h2-physical-transfer-v3-r5-confirmation` was committed before
+execution. It fixes the new-study endpoint at `K=100,r=5`, exactly 50 shots per
+independent H2-1 job, at most three primary jobs, and a 70-HQC primary cap.
+Fresh H2-1SC costing returned 21 HQC at 95% confidence for the frozen primary
+and 21 HQC for the optional matched-depth near-zero circuit; cost-only planning
+charged 0 HQC.
+
+The first corrected submission, `ff8d886e-17a0-432e-8862-833de8ea2214`, is
+queued. Its result, final actual HQC, and v3 classification are pending. No
+second v3 job is authorized until confirm-01 is recovered and analyzed.
+
+Zero-HQC v3 analyses are under
+`physical_h2/v3/zero_hqc_analysis/`, post-frozen classical robustness under
+`physical_h2/v3/classical_robustness/`, and publication figures under
+`physical_h2/v3/figures/`.
