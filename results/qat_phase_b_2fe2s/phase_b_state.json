@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "phase": "QAT-compatible BUDGET-SQD-SCI Phase B",
+  "status": "STOPPED_MANDATORY_HAMILTONIAN_AUDIT",
+  "final_decision": "QAT_SCI_HAMILTONIAN_MISMATCH",
+  "new_hqc_spent": 0.0,
+  "new_physical_jobs_submitted": 0,
+  "new_helios_jobs_submitted": 0,
+  "historical_experiment_reopened": false,
+  "tracker_claims_allowed": false,
+  "qat_submission_prepared": false,
+  "hardware_confirmation_justified": false,
+  "hardware_confirmation_reason": "Mandatory exact Hamiltonian equivalence was not established.",
+  "next_required_action": "Resolve the public Tracker FCIDUMP versus repository Hamiltonian mismatch before implementing or interpreting QAT-SCI benchmarks."
+}

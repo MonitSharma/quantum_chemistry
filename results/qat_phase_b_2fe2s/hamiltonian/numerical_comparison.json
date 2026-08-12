@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "retrieved_at": "2026-08-12T18:15:03+08:00",
+  "tracker_source_url": "https://raw.githubusercontent.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/main/data/variational-problems/hamiltonians/2fe_2s/2fe_2s_30e_20o.fcidump",
+  "tracker": {
+    "path": "/mnt/c/Users/monitsharma/AppData/Local/Temp/qat_2fe_2s_30e_20o_live.fcidump",
+    "sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7"
+  },
+  "repository": {
+    "path": "results/budget_sqd_2fe2s/canonical_2fe2s.fcidump",
+    "sha256": "0c743f3d5ef692d68483574eee558144c3ca1c776d0d611bacf3aa1731000992"
+  },
+  "headers": {
+    "tracker": {
+      "NORB": 20,
+      "NELEC": 30,
+      "MS2": 0,
+      "ecore": 0.0
+    },
+    "repository": {
+      "NORB": 20,
+      "NELEC": 30,
+      "MS2": 0,
+      "ecore": 0.0
+    }
+  },
+  "identity": {
+    "norb_matches": true,
+    "nelec_matches": true,
+    "ms2_matches": true,
+    "ecore_matches": true
+  },
+  "one_electron_integrals": {
+    "max_abs_difference": 0.00018322029228190484,
+    "mean_abs_difference": 2.2603445036623496e-05,
+    "rms_difference": 3.70229508027314e-05,
+    "nonzero_entries": 400
+  },
+  "two_electron_integrals_restored_chemist": {
+    "max_abs_difference": 4.3212619800489516e-05,
+    "mean_abs_difference": 7.206917745749763e-07,
+    "rms_difference": 1.7355555101044755e-06,
+    "nonzero_entries": 160000
+  },
+  "tolerance": 1e-10,
+  "status": "MISMATCH"
+}

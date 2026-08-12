@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "phase": "QAT-compatible BUDGET-SQD-SCI Phase B",
+  "frozen_at": "2026-08-12T18:15:03+08:00",
+  "branch": "main",
+  "commit": "f5e735c84680b2a03a857c02351671d0aaaba12f",
+  "tag": "budget-sqd-pre-qat-sci-phase-b",
+  "existing_experiment_status": "frozen",
+  "scientific_hugr_sha256": "82bac7c068d31a52332068d697351f93ca0d3b735944e48493cd9790dfe0df4b",
+  "h2_ledger_sha256": "9685e33e5041a8a7ec83e997d5690b1341f81cffbc2ba3c8ff377429bf1b4357",
+  "result_package_hashes": {
+    "reproducibility_manifest": "29bc8f149555a9f2b2752a60b5abf737ed26308fec05e9b34a58e206e5549d5a",
+    "result_package_validation": "35538680b7e4edf7527f7c54652ed55c191ad7f3af5c947cfbbf1308d5cb2d0f",
+    "canonical_fcidump": "0c743f3d5ef692d68483574eee558144c3ca1c776d0d611bacf3aa1731000992",
+    "hamiltonian_npz": "60910788e7f606a21c7bf704b6ca43710b5e7602a39ad507b331d5999ddd26ba"
+  },
+  "environment": {
+    "platform": "Windows workspace with WSL .venv-qtm",
+    "existing_validator": "PASS",
+    "existing_tests": "51 passed, 19 deselected"
+  }
+}

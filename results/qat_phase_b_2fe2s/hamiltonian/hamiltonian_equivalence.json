@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "hamiltonian_id": "2fe_2s_30e_20o",
+  "status": "UNRESOLVED_MISMATCH",
+  "tracker_source": "public Tracker 2fe_2s_30e_20o.fcidump",
+  "repository_source": "results/budget_sqd_2fe2s/canonical_2fe2s.fcidump generated from results/fe2s2_classical/fe2s2_40q_rhf_basis.npz",
+  "identity": {
+    "orbital_count_matches": true,
+    "electron_count_matches": true,
+    "spin_sector_matches": true,
+    "core_energy_convention_matches": true,
+    "orbital_ordering_verified": false,
+    "spin_orbital_convention_verified": false,
+    "one_electron_integrals_match": false,
+    "two_electron_integrals_match": false,
+    "byte_identical_integral_source": false
+  },
+  "blocking_reason": "The live public FCIDUMP and the repository canonical FCIDUMP have different SHA-256 hashes and different integral text values. No transformation proving numerical equivalence has been established.",
+  "tracker_claims_allowed": false,
+  "qat_submission_allowed": false,
+  "hardware_gate_allowed": false
+}

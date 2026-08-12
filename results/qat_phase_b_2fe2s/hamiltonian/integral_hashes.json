@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "hamiltonian_id": "2fe_2s_30e_20o",
+  "tracker_public_fcidump": {
+    "url": "https://raw.githubusercontent.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/main/data/variational-problems/hamiltonians/2fe_2s/2fe_2s_30e_20o.fcidump",
+    "sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+    "bytes": 959069,
+    "header": {
+      "norb": 20,
+      "nelec": 30,
+      "ms2": 0,
+      "n_alpha": 15,
+      "n_beta": 15,
+      "ecore": 0.0
+    }
+  },
+  "repository_canonical_fcidump": {
+    "path": "results/budget_sqd_2fe2s/canonical_2fe2s.fcidump",
+    "sha256": "0c743f3d5ef692d68483574eee558144c3ca1c776d0d611bacf3aa1731000992",
+    "bytes": 959085,
+    "header": {
+      "norb": 20,
+      "nelec": 30,
+      "ms2": 0,
+      "n_alpha": 15,
+      "n_beta": 15,
+      "ecore": 0.0
+    }
+  },
+  "repository_npz": {
+    "path": "results/fe2s2_classical/fe2s2_40q_rhf_basis.npz",
+    "sha256": "60910788e7f606a21c7bf704b6ca43710b5e7602a39ad507b331d5999ddd26ba",
+    "norb": 20,
+    "n_alpha": 15,
+    "n_beta": 15
+  },
+  "scientific_hugr_sha256": "82bac7c068d31a52332068d697351f93ca0d3b735944e48493cd9790dfe0df4b",
+  "byte_identical_public_fcidump_vs_repository_fcidump": false,
+  "numerical_integral_comparison": {
+    "comparison_script": "scripts/qat_phase_b/compare_hamiltonians.py",
+    "tolerance_Eh": 1e-10,
+    "h1_max_abs_difference_Eh": 0.00018322029228190484,
+    "h1_mean_abs_difference_Eh": 2.2603445036623496e-05,
+    "h1_rms_difference_Eh": 3.70229508027314e-05,
+    "eri_max_abs_difference_Eh": 4.3212619800489516e-05,
+    "eri_mean_abs_difference_Eh": 7.206917745749763e-07,
+    "eri_rms_difference_Eh": 1.7355555101044755e-06,
+    "status": "MISMATCH"
+  }
+}

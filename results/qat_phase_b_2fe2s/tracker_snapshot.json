@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "retrieved_at": "2026-08-12T18:15:03+08:00",
+  "source_repository": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io",
+  "source_commit": "29bf4d07fa3a16c8d280e717780633299da84c27",
+  "source_file": "data/variational-problems/submissions.json",
+  "source_file_sha256": "639e7beade574e5e9a8ad259a93f30775021cb0950dd921c9b1d37199f837bcc",
+  "hamiltonian_id": "2fe_2s_30e_20o",
+  "submissions": [
+    {
+      "submission_id": "issue-114",
+      "method": "HI-VQE",
+      "name": "[2Fe-2S] (30e, 20o) HI-VQE",
+      "energy_Eh": -116.6046821,
+      "qubits": 40,
+      "gates": 312,
+      "quantum_runtime_s": 394,
+      "classical_runtime_s": 41652,
+      "quantum_hardware": "IBM Heron r2",
+      "classical_hardware": "80 Node x AMD Epyc 7713 Rome (10,240 cores)",
+      "submission_url": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/114",
+      "created_at": "2026-02-27T22:26:09Z"
+    },
+    {
+      "submission_id": "issue-187",
+      "method": "HCI",
+      "name": "[2Fe-2S] (30e, 20o) HCI",
+      "energy_Eh": -116.605425,
+      "qubits": null,
+      "gates": null,
+      "quantum_runtime_s": null,
+      "classical_runtime_s": 43422.66,
+      "quantum_hardware": null,
+      "classical_hardware": "40 Node x Intel Xeon Platinum 8480+ (4,480 cores)",
+      "submission_url": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/187",
+      "created_at": "2026-06-16T05:08:32Z"
+    }
+  ],
+  "best_current_quantum_hybrid": {
+    "method": "HI-VQE",
+    "energy_Eh": -116.6046821,
+    "submission_id": "issue-114"
+  },
+  "best_current_overall_tracker_variational": {
+    "method": "HCI",
+    "energy_Eh": -116.605425,
+    "submission_id": "issue-187"
+  },
+  "strongest_overall_reference": {
+    "status": "not independently verified in the current repository or live Tracker snapshot",
+    "energy_Eh": null,
+    "label": "HIGH_ACCURACY_REFERENCE"
+  }
+}
