@@ -128,6 +128,17 @@ def main():
     submitted = datetime.now(timezone.utc).isoformat()
     submission = {"schema_version": 1, "protocol": PROTOCOL_ID, "experiment_id": args.experiment_id, "role": "confirmatory", "device": "H2-1", "shots": 50, "max_cost_hqc": 25, "predicted_hqc": cost["predicted_hqc"], "confidence_percent": cost["confidence_percent"], "hugr_sha256": HUGR, "circuit_reference": CIRCUIT_REFERENCE, "uploaded_circuit_sha256": CIRCUIT_SHA256, "job_reference": job_id, "prospective_name": name, "provider_status_at_submission": str(getattr(job, "last_status", "SUBMITTED")), "submitted_utc": submitted, "retry_of": None, "pooled": False, "fallback_used": False, "physical_jobs_submitted": 1, "cost_estimate_record": "v3_cost_summary.json#primary_50", "duplicate_check": {"local_ledger": True, "nexus_exact_name_matches": duplicates}}
     (job_dir / "submission.json").write_text(json.dumps(submission, indent=2) + "\n", encoding="utf-8")
+    initial_status = {
+        "job_reference": job_id,
+        "provider_status": str(getattr(job, "last_status", "SUBMITTED")),
+        "status_repr": repr(job),
+        "actual_hqc": None,
+        "observed_provider_cost_hqc": None,
+        "cost_is_final": False,
+        "captured_utc": submitted,
+    }
+    (job_dir / "provider_status.json").write_text(json.dumps(initial_status, indent=2) + "\n", encoding="utf-8")
+    (job_dir / "provider_status_history.jsonl").write_text(json.dumps(initial_status) + "\n", encoding="utf-8")
     intent.update({"status": "SUBMITTED", "job_reference": job_id, "submitted_utc": submitted})
     (job_dir / "submission_intent.json").write_text(json.dumps(intent, indent=2) + "\n", encoding="utf-8")
     ledger["rows"].append({"protocol": PROTOCOL_ID, "experiment_id": args.experiment_id, "role": "confirmatory", "device": "H2-1", "shots": 50, "predicted_hqc": cost["predicted_hqc"], "max_cost": 25, "actual_hqc": None, "cumulative_hqc": ledger.get("v2_lifetime_actual_hqc_before_v3", 53.98) + ledger.get("v3_incremental_actual_hqc", 0.0), "job_id": job_id, "status": "submitted", "support_gate": "pending", "scientific_result": None, "retry_of": None, "hugr_sha256": HUGR, "fallback_used": False, "pooled": False})

@@ -58,6 +58,7 @@ def test_v3_submission_metadata_is_sequential_and_protocol_safe():
         status = json.loads(status_path.read_text(encoding="utf-8"))
         assert status["job_reference"] == submission["job_reference"]
         assert status["provider_status"] in {
+            "JobStatusEnum.SUBMITTED",
             "JobStatusEnum.QUEUED",
             "JobStatusEnum.RUNNING",
             "JobStatusEnum.COMPLETED",
