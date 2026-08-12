@@ -1,7 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,booktabs,hyperref}
-\title{Fixed-Budget Quantum Determinant Discovery for a [2Fe--2S] Active Space on the Quantinuum Helios Emulator}
+\title{Fixed-Budget Quantum Determinant Discovery for a [2Fe--2S] Active Space: Emulator Reproduction and H2-1 Physical Validation}
 \author{BUDGET-SQD benchmark study}
 \date{Draft closeout manuscript}
 
@@ -9,7 +9,7 @@
 \maketitle
 
 \begin{abstract}
-We study whether a frozen shallow number-preserving quantum circuit can supply useful Slater determinants to a fixed-cardinality variational subspace for a 30-electron, 20-orbital [2Fe--2S] active space. The scientific unit is a fixed-budget continuation: an exact joint determinant solver receives a frozen anchor of size $K-r$ and replaces it with $r$ unique determinants ordered only by measured frequency, first-seen position, and determinant identity. We compare the quantum support with matched classical proposals over $K\in\{100,250,500,1000\}$ and $r\in\{1,2,5,10\}$. In the primary generation-2 setting, five successful independent 100-shot emulator jobs produce a positive mean excess over the strongest matched classical continuation at $K=100,r=10$, approximately $0.0074184\,E_h$. The result is reproducible for this candidate and protocol, but it is not a quantum-advantage or physical-device claim. A matched chemistry-design ablation is incomplete because five phase-three jobs returned the provider error ``Selene error: Parsing error: Unexpected end of stream (code: 1000)''. A new prospective H2-1 protocol fixes $K=100,r=5$ at 50 shots per independent job; its first job is queued at this interim cutoff. We therefore conclude candidate-specific fixed-budget determinant discovery with unresolved chemistry-design attribution, pending the v3 confirmation analysis.
+We study whether a frozen shallow number-preserving quantum circuit can supply useful Slater determinants to a fixed-cardinality variational subspace for a 30-electron, 20-orbital [2Fe--2S] active space. The scientific unit is a fixed-budget continuation: an exact joint determinant solver receives a frozen anchor of size $K-r$ and replaces it with $r$ unique determinants ordered only by measured frequency, first-seen position, and determinant identity. We compare the quantum support with matched classical proposals over $K\in\{100,250,500,1000\}$ and $r\in\{1,2,5,10\}$. In the primary generation-2 setting, five successful independent 100-shot emulator jobs produce a positive mean excess over the strongest matched classical continuation at $K=100,r=10$, approximately $0.0074184\,E_h$. In exploratory physical H2-1 discovery, 25- and 50-shot jobs produced five and six anchor-novel determinants and positive $K=100,r=5$ utility, while remaining support-limited for $r=10$. These results are not a quantum-advantage claim. A matched chemistry-design ablation is incomplete because five phase-three jobs returned the provider error ``Selene error: Parsing error: Unexpected end of stream (code: 1000)''. A new prospective H2-1 protocol fixes $K=100,r=5$ at 50 shots per independent job; its first job is queued at this interim cutoff. We therefore conclude candidate-specific fixed-budget determinant discovery with unresolved chemistry-design attribution, pending the v3 confirmation analysis.
 \end{abstract}
 
 \section{Introduction}
@@ -76,10 +76,54 @@ Successful generation-2 100-shot jobs & 5 & independent emulator jobs\\
 Primary budget & $K=100,r=10$ & exact joint determinant space\\
 Mean excess over matched classical & $0.0074184\,E_h$ & candidate-specific estimate\\
 Quantum reanalysis rows & 576 & 480 valid, 96 shortfalls\\
-Physical Helios jobs & 0 & emulator-only evidence\\
+Historical phase-three physical jobs & 0 & emulator package only; H2-1 is a separate stratum\\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\subsection{Physical H2-1 transfer}
+The physical-transfer records are a separate stratum from the Helios-1E
+emulator jobs. The 10-shot smoke returned 7 particle-valid shots and 1
+anchor-novel determinant at 7.98 HQC, which is engineering evidence rather
+than a discovery result. The 100-shot HF control returned 90 particle-valid
+shots and 90 exact HF recoveries at 13.60 HQC. In protocol v2, the 25-shot
+discovery returned 19 valid shots and 5 anchor-novel determinants; at
+$K=100,r=5$ it gave $G_Q=0.0132595208\,E_h$ and registered excess
+$0.0117472055\,E_h$ at 12.47 HQC. The independently analyzed 50-shot job
+returned 34 valid shots and 6 anchor-novel determinants; its corresponding
+values were $G_Q=0.0058003406\,E_h$, registered excess
+$0.0042880253\,E_h$, and 19.93 HQC. Both jobs were support-short for the
+historical $r=10$ endpoint. These are exploratory physical observations and
+do not constitute the new v3 replication study.
+
+Protocol v3 was prospectively registered after the v2 closeout with
+$K=100,r=5$ and exactly 50 shots per independent H2-1 job. Confirm-01 was
+submitted after fresh 21-HQC H2-1SC costing and is queued at the manuscript
+cutoff. Confirm-02 and confirm-03 have not been submitted. Consequently, no
+v3 support-feasibility or confirmatory-success fraction is reported yet.
+
+\subsection{Support quality versus support density}
+The physical data separate two properties that are often conflated. The
+anchor-novel determinants observed in the v2 jobs are sufficient to improve a
+fixed-cardinality subspace at $r=5$, indicating useful support quality. The
+same jobs produce only five and six unique anchor-novel determinants, so the
+larger historical $r=10$ continuation cannot be evaluated without padding or
+changing the protocol. Because fallback and Hamiltonian reranking are
+prohibited, that support shortfall is reported as an outcome of the sampler,
+not hidden by a classical substitute. Increasing the shot budget is therefore
+not assumed to increase utility monotonically; it can increase support while
+also changing the observed ordering and validity burden.
+
+\subsection{Classical robustness and resource efficiency}
+The frozen registered matched continuation remains the primary comparator.
+Post-frozen heat-bath-style and EN2 proposal diagnostics, deterministic
+search-budget curves, and a 2,000-draw random connected-set distribution are
+reported separately as robustness context. They are not relabeled as
+preregistered baselines and do not constitute an equal-compute quantum
+advantage test. The physical package also reports anchor-novel determinants
+per HQC, gain per HQC, excess per HQC, novel determinants per valid shot, and
+novel determinants per requested shot. These are resource-efficiency
+descriptors, not computational speedups.
 
 \subsection{Controls, ablations, and support stability}
 The local validity controls show high sector validity for HF preparation plus measurement and HF plus one Givens layer; the matched-depth controls are retained as explicit distributions. Four ablation variants passed to 25-shot discovery. Shuffled-angle and random-tree each produced one successful 100-shot result; uniform-angle failed at both 100-shot attempts, and the matched random-angle validity control failed at 100 shots. This incomplete and unbalanced campaign cannot establish chemistry-design attribution.
@@ -87,16 +131,16 @@ The local validity controls show high sector validity for HF preparation plus me
 The corrected weighted Jaccard values are positive whenever same-candidate jobs share support. The previous all-zero values resulted from joining SQD-encoded rows to canonical determinant keys rather than from zero frequency overlap. Exact support and transition-class metrics are therefore reported as diagnostics of reproducibility, not as causal evidence.
 
 \section{Provider-failure analysis}
-Five phase-three jobs returned `Selene error: Parsing error: Unexpected end of stream (code: 1000)'. The full Nexus references, shot counts, HUGR hashes, source hashes, parameter hashes, and charge status are in `QUANTINUUM_PROVIDER_ERROR_REPORT.md`. All five are recorded at zero actual HQC with confirmed zero charge. All four promoted ablations succeeded at 25 shots, while only selected circuits succeeded at 100 shots. The pattern is consistent with a provider or result-stream reliability issue, but the available records do not identify its root cause. Failed jobs are treated as missing provider observations, never as negative scientific results.
+Five phase-three jobs returned `Selene error: Parsing error: Unexpected end of stream (code: 1000)'. The full Nexus references, shot counts, HUGR hashes, source hashes, parameter hashes, and charge status are in \texttt{QUANTINUUM\_PROVIDER\_ERROR\_REPORT.md}. All five are recorded at zero actual HQC with confirmed zero charge. All four promoted ablations succeeded at 25 shots, while only selected circuits succeeded at 100 shots. The pattern is consistent with a provider or result-stream reliability issue, but the available records do not identify its root cause. Failed jobs are treated as missing provider observations, never as negative scientific results.
 
 \section{Discussion}
-The result supports a reproducible candidate-specific emulator finding: generation 2 contributes useful determinant support beyond the tested matched classical continuation at fixed budget. It does not support the stronger statement that chemistry-informed construction caused the improvement. A balanced future campaign would require a prospectively fixed shot count, multiple successful independent jobs per circuit, and provider confirmation that the parser failure is resolved. Until then, the correct framing is a fixed-budget quantum determinant-discovery proof of concept, not quantum advantage.
+The result supports a reproducible candidate-specific emulator finding and an exploratory physical H2-1 observation: sparse anchor-novel support can improve a fixed-cardinality subspace at $r=5$. It does not support the stronger statement that chemistry-informed construction caused the improvement, nor does it establish reproducibility across new physical jobs. Protocol v3 prospectively fixes the next question at 50 shots and is pending terminal recovery of confirm-01. Until that study is complete, the correct framing is a fixed-budget quantum determinant-discovery proof of concept with a support-quality/support-density distinction, not quantum advantage.
 
 \section{Limitations}
 The evidence is emulator-dominant and the independent sample is small. Five successful generation-2 jobs support reproducibility for this candidate but not broad generalization. Control failures are not missing at random from the perspective of causal attribution. The active space, integrals, determinant ordering, anchor sets, budget grid, and solver are frozen; another orbital basis or active space may change the result. Prefix diagnostics are not independent replication. Optional Dice/SHCI, block2 MPS, and external FCIDUMP sources were unavailable or not certified, so the package does not claim chemical accuracy or exact FCI. V3 confirm-01 is queued and cannot yet support a physical replication claim.
 
 \section{Reproducibility appendix}
-The audited closeout is frozen at tag `budget-sqd-audited-closeout-01a306c`, pointing to commit `01a306ce360047ddecc2e086ca61ce63f67993cc`. The earlier experimental freeze is `budget-sqd-phase3-7aab979`. Raw phase-three sample streams, ledgers, hashes, fixed-budget tables, validity controls, overlap diagnostics, figures, and claim ledger are under `results/budget_sqd_2fe2s/`. The semantic validator is `scripts/validation/validate_phase3_result_package.py`; the scientific environment is the WSL `.venv-qtm` environment. Reproduction should use the recorded artifacts and must not submit new jobs.
+The audited closeout is frozen at tag \texttt{budget-sqd-audited-closeout-01a306c}, pointing to commit \texttt{01a306ce360047ddecc2e086ca61ce63f67993cc}. The earlier experimental freeze is \texttt{budget-sqd-phase3-7aab979}. Raw phase-three sample streams, ledgers, hashes, fixed-budget tables, validity controls, overlap diagnostics, figures, and claim ledger are under \texttt{results/budget\_sqd\_2fe2s/}. The semantic validator is \texttt{scripts/validation/validate\_phase3\_result\_package.py}; the scientific environment is the WSL \texttt{.venv-qtm} environment. Reproduction should use the recorded artifacts and must not submit new jobs.
 
 \section*{Data and code availability}
 All numerical outputs used here are committed in the repository. The package validator reports the required-artifact set as semantically valid. Future manuscript edits must not regenerate experimental outputs unless a documented defect is identified and separately reviewed.
