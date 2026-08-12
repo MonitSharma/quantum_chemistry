@@ -68,9 +68,19 @@ must be used for the benchmark commands.
 ## Phase-three closeout and zero-HQC audit
 
 - [x] Preserved the corrected fixed-budget phase-three state at tag `budget-sqd-phase3-7aab979`.
-- [x] Confirmed the phase-three ledger: 15 recorded jobs, 10 completed, 5 provider parsing failures, no physical jobs.
+- [x] Confirmed the historical phase-three emulator ledger: 15 recorded jobs, 10 completed, 5 provider parsing failures, and no physical jobs in that phase-three authorization.
 - [x] Repaired validity-control and invalid-sector artifacts so local control coverage, deviation distributions, and provider-control records are machine-readable.
 - [x] Repaired frequency-weighted support overlap using canonical determinant keys; added excitation-rank, orbital-transition, spin-sector, and counterfactual shared/job-specific energy diagnostics.
 - [x] Strengthened the package validator to parse JSON, require CSV data rows, enforce substantive coverage, validate overlap arithmetic, check failure provenance, and reject underspecified paper sections.
 - [x] Synchronized STATUS.md, README.md, and this worklog with the completed emulator phases and conservative unresolved-attribution outcome.
 - [ ] Chemistry-design attribution remains an explicit future decision, not a completed causal claim; no additional HQC jobs were submitted during this audit.
+
+## H2-1 physical transfer and v3 confirmation
+
+- [x] Closed H2-1 protocol v2 after the 25- and 50-shot discovery jobs; preserved the 53.98-HQC lifetime ledger and the zero-HQC duplicate cancellation audit.
+- [x] Registered and committed protocol `h2-physical-transfer-v3-r5-confirmation` before submission, with a new-study `K=100,r=5` endpoint and exactly 50 shots per job.
+- [x] Completed fresh H2-1SC costing: 21 HQC at 95% confidence for the primary and optional near-zero 50-shot circuits.
+- [x] Completed zero-HQC support anatomy, determinant utility diagnostics, post-frozen classical robustness, figures, tables, and manuscript updates.
+- [x] Submitted exactly one v3 confirmatory H2-1 job after duplicate checks; confirm-01 remains queued and no confirm-02/03 job has been submitted.
+- [x] Preserved the separate Helios-1 10-shot smoke job, which remains queued and is never pooled with H2-1 evidence.
+- [ ] Recover terminal v3 results, analyze each independent job, decide the optional-control gate, and write the final outcome class.
