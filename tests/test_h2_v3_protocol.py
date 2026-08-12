@@ -15,10 +15,16 @@ def test_v3_protocol_freezes_r5_without_rescuing_r10():
     assert protocol["scientific_hugr_sha256"] == "82bac7c068d31a52332068d697351f93ca0d3b735944e48493cd9790dfe0df4b"
 
 
-def test_v3_ledger_starts_without_hardware_jobs_or_spend():
+def test_v3_ledger_tracks_submitted_job_without_finalized_spend():
     ledger = json.loads((V3 / "hqc_ledger.json").read_text(encoding="utf-8"))
-    assert ledger["rows"] == []
-    assert ledger["jobs_submitted"] == 0
+    assert len(ledger["rows"]) == 1
+    row = ledger["rows"][0]
+    assert row["experiment_id"] == "h2_v3_r5_confirm_01"
+    assert row["status"] == "submitted"
+    assert row["job_id"] == "ff8d886e-17a0-432e-8862-833de8ea2214"
+    assert row["actual_hqc"] is None
+    assert ledger["jobs_submitted"] == 1
+    assert ledger["primary_jobs_submitted"] == 1
     assert ledger["v3_incremental_actual_hqc"] == 0.0
     assert ledger["absolute_incremental_cap_hqc"] == 95.0
 
