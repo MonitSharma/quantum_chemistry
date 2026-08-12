@@ -1,0 +1,1377 @@
+{
+  "runs": [
+    {
+      "final": {
+        "candidate_evaluations": 303200,
+        "cartesian_dimension": 35910,
+        "ci_coeff_cutoff": 0.0001,
+        "coefficient_norm": 0.9999999999999996,
+        "cycle": 2,
+        "energy_Eh": -116.39940449698506,
+        "energy_mHa": -116399.40449698505,
+        "error_to_HCI_mHa": null,
+        "method": "quantum_h2",
+        "n_alpha_strings": 189,
+        "n_beta_strings": 190,
+        "peak_memory_mb": null,
+        "replicate": "H2_v2_25",
+        "select_cutoff": 0.005,
+        "solver": "pyscf.selected_ci.kernel_fixed_space",
+        "wall_time_s": 21.377075981000004
+      },
+      "final_support_hash": "4687950547ec7bb36c7c02f1b2d481f48b8123ff88c2daad7a3e39e231a818b2",
+      "initial_cartesian_dimension": 9,
+      "method": "quantum_h2",
+      "replicate": "H2_v2_25",
+      "seed_joint_count": 5,
+      "seed_n_alpha_strings": 3,
+      "seed_n_beta_strings": 3,
+      "seed_survival": [
+        {
+          "alpha": 32767,
+          "beta": 32767,
+          "coefficient": 0.7298126847562187,
+          "determinant": "32767:32767",
+          "survived": true
+        },
+        {
+          "alpha": 32767,
+          "beta": 159743,
+          "coefficient": -0.11142713942413335,
+          "determinant": "32767:159743",
+          "survived": true
+        },
+        {
+          "alpha": 32767,
+          "beta": 65533,
+          "coefficient": -0.1807169714749005,
+          "determinant": "32767:65533",
+          "survived": true
+        },
+        {
+          "alpha": 159743,
+          "beta": 32767,
+          "coefficient": -0.11209575101312565,
+          "determinant": "159743:32767",
+          "survived": true
+        },
+        {
+          "alpha": 290815,
+          "beta": 32767,
+          "coefficient": 0.0070856965529439465,
+          "determinant": "290815:32767",
+          "survived": true
+        }
+      ],
+      "seed_survival_count": 5,
+      "seed_survival_fraction": 1.0,
+      "source": "frozen physical H2 sample H2_v2_25"
+    },
+    {
+      "final": {
+        "candidate_evaluations": 307200,
+        "cartesian_dimension": 36864,
+        "ci_coeff_cutoff": 0.0001,
+        "coefficient_norm": 1.0000000000000004,
+        "cycle": 2,
+        "energy_Eh": -116.39976421141044,
+        "energy_mHa": -116399.76421141044,
+        "error_to_HCI_mHa": null,
+        "method": "quantum_h2",
+        "n_alpha_strings": 192,
+        "n_beta_strings": 192,
+        "peak_memory_mb": null,
+        "replicate": "H2_v2_50",
+        "select_cutoff": 0.005,
+        "solver": "pyscf.selected_ci.kernel_fixed_space",
+        "wall_time_s": 24.70404463899999
+      },
+      "final_support_hash": "5ac4caf3f946ab42777a4ccabbe6e92d341075d96c1067528897f755f73a43fd",
+      "initial_cartesian_dimension": 9,
+      "method": "quantum_h2",
+      "replicate": "H2_v2_50",
+      "seed_joint_count": 5,
+      "seed_n_alpha_strings": 3,
+      "seed_n_beta_strings": 3,
+      "seed_survival": [
+        {
+          "alpha": 32767,
+          "beta": 32767,
+          "coefficient": 0.7294261147453143,
+          "determinant": "32767:32767",
+          "survived": true
+        },
+        {
+          "alpha": 557054,
+          "beta": 32767,
+          "coefficient": 0.0002874392702280258,
+          "determinant": "557054:32767",
+          "survived": true
+        },
+        {
+          "alpha": 32767,
+          "beta": 65533,
+          "coefficient": -0.17991483326452348,
+          "determinant": "32767:65533",
+          "survived": true
+        },
+        {
+          "alpha": 557039,
+          "beta": 32767,
+          "coefficient": -0.008354564100360423,
+          "determinant": "557039:32767",
+          "survived": true
+        },
+        {
+          "alpha": 32767,
+          "beta": 290815,
+          "coefficient": 0.007022137489746569,
+          "determinant": "32767:290815",
+          "survived": true
+        }
+      ],
+      "seed_survival_count": 5,
+      "seed_survival_fraction": 1.0,
+      "source": "frozen physical H2 sample H2_v2_50"
+    },
+    {
+      "final": {
+        "candidate_evaluations": 304800,
+        "cartesian_dimension": 36290,
+        "ci_coeff_cutoff": 0.0001,
+        "coefficient_norm": 0.9999999999999999,
+        "cycle": 2,
+        "energy_Eh": -116.39944385383853,
+        "energy_mHa": -116399.44385383853,
+        "error_to_HCI_mHa": null,
+        "method": "quantum_h2",
+        "n_alpha_strings": 191,
+        "n_beta_strings": 190,
+        "peak_memory_mb": null,
+        "replicate": "H2_v3_confirm_01",
+        "select_cutoff": 0.005,
+        "solver": "pyscf.selected_ci.kernel_fixed_space",
+        "wall_time_s": 24.73302562799998
+      },
+      "final_support_hash": "e5bbf105218e5174d89b3f3c698c3bd7128ad3c17c1da32ee4d408bba0af18ac",
+      "initial_cartesian_dimension": 9,
+      "method": "quantum_h2",
+      "replicate": "H2_v3_confirm_01",
+      "seed_joint_count": 4,
+      "seed_n_alpha_strings": 3,
+      "seed_n_beta_strings": 3,
+      "seed_survival": [
+        {
+          "alpha": 32767,
+          "beta": 32767,
+          "coefficient": 0.7296977656972232,
+          "determinant": "32767:32767",
+          "survived": true
+        },
+        {
+          "alpha": 32767,
+          "beta": 65471,
+          "coefficient": 0.0004928665430888748,
+          "determinant": "32767:65471",
+          "survived": true
+        },
+        {
+          "alpha": 290815,
+          "beta": 64511,
+          "coefficient": 0.0011892085426639318,
+          "determinant": "290815:64511",
+          "survived": true
+        },
+        {
+          "alpha": 360435,
+          "beta": 621559,
+          "coefficient": null,
+          "determinant": "360435:621559",
+          "survived": false
+        }
+      ],
+      "seed_survival_count": 3,
+      "seed_survival_fraction": 0.75,
+      "source": "frozen physical H2 sample H2_v3_confirm_01"
+    },
+    {
+      "final": {
+        "candidate_evaluations": 307200,
+        "cartesian_dimension": 36864,
+        "ci_coeff_cutoff": 0.0001,
+        "coefficient_norm": 1.0,
+        "cycle": 2,
+        "energy_Eh": -116.39976421141034,
+        "energy_mHa": -116399.76421141034,
+        "error_to_HCI_mHa": null,
+        "method": "quantum_h2",
+        "n_alpha_strings": 192,
+        "n_beta_strings": 192,
+        "peak_memory_mb": null,
+        "replicate": "H2_v3_confirm_02",
+        "select_cutoff": 0.005,
+        "solver": "pyscf.selected_ci.kernel_fixed_space",
+        "wall_time_s": 26.09122847500001
+      },
+      "final_support_hash": "5ac4caf3f946ab42777a4ccabbe6e92d341075d96c1067528897f755f73a43fd",
+      "initial_cartesian_dimension": 9,
+      "method": "quantum_h2",
+      "replicate": "H2_v3_confirm_02",
+      "seed_joint_count": 5,
+      "seed_n_alpha_strings": 3,
+      "seed_n_beta_strings": 3,
+      "seed_survival": [
+        {
+          "alpha": 32767,
+          "beta": 32767,
+          "coefficient": 0.7294261146901027,
+          "determinant": "32767:32767",
+          "survived": true
+        },
+        {
+          "alpha": 64511,
+          "beta": 32767,
+          "coefficient": 0.0230433846821319,
+          "determinant": "64511:32767",
+          "survived": true
+        },
+        {
+          "alpha": 290815,
+          "beta": 32767,
+          "coefficient": 0.007022137235750396,
+          "determinant": "290815:32767",
+          "survived": true
+        },
+        {
+          "alpha": 32767,
+          "beta": 98287,
+          "coefficient": 0.0008644972551001589,
+          "determinant": "32767:98287",
+          "survived": true
+        },
+        {
+          "alpha": 290815,
+          "beta": 64511,
+          "coefficient": 0.0011808551244765746,
+          "determinant": "290815:64511",
+          "survived": true
+        }
+      ],
+      "seed_survival_count": 5,
+      "seed_survival_fraction": 1.0,
+      "source": "frozen physical H2 sample H2_v3_confirm_02"
+    },
+    {
+      "final": {
+        "candidate_evaluations": 307200,
+        "cartesian_dimension": 36864,
+        "ci_coeff_cutoff": 0.0001,
+        "coefficient_norm": 1.0,
+        "cycle": 2,
+        "energy_Eh": -116.39976421141034,
+        "energy_mHa": -116399.76421141034,
+        "error_to_HCI_mHa": null,
+        "method": "quantum_h2",
+        "n_alpha_strings": 192,
+        "n_beta_strings": 192,
+        "peak_memory_mb": null,
+        "replicate": "H2_v3_confirm_03",
+        "select_cutoff": 0.005,
+        "solver": "pyscf.selected_ci.kernel_fixed_space",
+        "wall_time_s": 26.66137969199997
+      },
+      "final_support_hash": "5ac4caf3f946ab42777a4ccabbe6e92d341075d96c1067528897f755f73a43fd",
+      "initial_cartesian_dimension": 9,
+      "method": "quantum_h2",
+      "replicate": "H2_v3_confirm_03",
+      "seed_joint_count": 5,
+      "seed_n_alpha_strings": 3,
+      "seed_n_beta_strings": 3,
+      "seed_survival": [
+        {
+          "alpha": 32767,
+          "beta": 32767,
+          "coefficient": 0.7294261145711528,
+          "determinant": "32767:32767",
+          "survived": true
+        },
+        {
+          "alpha": 65471,
+          "beta": 32767,
+          "coefficient": 0.0005303649255688,
+          "determinant": "65471:32767",
+          "survived": true
+        },
+        {
+          "alpha": 65533,
+          "beta": 32767,
+          "coefficient": -0.17991483366296346,
+          "determinant": "65533:32767",
+          "survived": true
+        },
+        {
+          "alpha": 32767,
+          "beta": 64511,
+          "coefficient": 0.023043385161938552,
+          "determinant": "32767:64511",
+          "survived": true
+        },
+        {
+          "alpha": 32767,
+          "beta": 294399,
+          "coefficient": 0.043183751560826475,
+          "determinant": "32767:294399",
+          "survived": true
+        }
+      ],
+      "seed_survival_count": 5,
+      "seed_survival_fraction": 1.0,
+      "source": "frozen physical H2 sample H2_v3_confirm_03"
+    },
+    {
+      "final": {
+        "candidate_evaluations": 303200,
+        "cartesian_dimension": 35910,
+        "ci_coeff_cutoff": 0.0001,
+        "coefficient_norm": 0.9999999999999996,
+        "cycle": 2,
+        "energy_Eh": -116.39940449698506,
+        "energy_mHa": -116399.40449698505,
+        "error_to_HCI_mHa": null,
+        "method": "quantum_h2_union",
+        "n_alpha_strings": 189,
+        "n_beta_strings": 190,
+        "peak_memory_mb": null,
+        "replicate": "all_five_jobs",
+        "select_cutoff": 0.005,
+        "solver": "pyscf.selected_ci.kernel_fixed_space",
+        "wall_time_s": 23.79430074100003
+      },
+      "final_support_hash": "4687950547ec7bb36c7c02f1b2d481f48b8123ff88c2daad7a3e39e231a818b2",
+      "initial_cartesian_dimension": 9,
+      "method": "quantum_h2_union",
+      "replicate": "all_five_jobs",
+      "seed_joint_count": 5,
+      "seed_n_alpha_strings": 3,
+      "seed_n_beta_strings": 3,
+      "seed_survival": [
+        {
+          "alpha": 32767,
+          "beta": 32767,
+          "coefficient": 0.7298126847562187,
+          "determinant": "32767:32767",
+          "survived": true
+        },
+        {
+          "alpha": 32767,
+          "beta": 159743,
+          "coefficient": -0.11142713942413335,
+          "determinant": "32767:159743",
+          "survived": true
+        },
+        {
+          "alpha": 32767,
+          "beta": 65533,
+          "coefficient": -0.1807169714749005,
+          "determinant": "32767:65533",
+          "survived": true
+        },
+        {
+          "alpha": 159743,
+          "beta": 32767,
+          "coefficient": -0.11209575101312565,
+          "determinant": "159743:32767",
+          "survived": true
+        },
+        {
+          "alpha": 290815,
+          "beta": 32767,
+          "coefficient": 0.0070856965529439465,
+          "determinant": "290815:32767",
+          "survived": true
+        }
+      ],
+      "seed_survival_count": 5,
+      "seed_survival_fraction": 1.0,
+      "source": "union of five frozen H2 jobs"
+    },
+    {
+      "final": {
+        "candidate_evaluations": 307200,
+        "cartesian_dimension": 36864,
+        "ci_coeff_cutoff": 0.0001,
+        "coefficient_norm": 0.9999999999999997,
+        "cycle": 2,
+        "energy_Eh": -116.39993461206049,
+        "energy_mHa": -116399.93461206049,
+        "error_to_HCI_mHa": null,
+        "method": "classical_asci",
+        "n_alpha_strings": 192,
+        "n_beta_strings": 192,
+        "peak_memory_mb": null,
+        "replicate": "matched_to_H2_v2_25",
+        "select_cutoff": 0.005,
+        "solver": "pyscf.selected_ci.kernel_fixed_space",
+        "wall_time_s": 28.710863628000027
+      },
+      "final_support_hash": "5e8350a147cc04cc228f9a90e2100b052e38d58644c3d2ee4c6e79bc0497089b",
+      "initial_cartesian_dimension": 9,
+      "method": "classical_asci",
+      "replicate": "matched_to_H2_v2_25",
+      "seed_joint_count": 5,
+      "seed_n_alpha_strings": 3,
+      "seed_n_beta_strings": 3,
+      "seed_survival": [
+        {
+          "alpha": 32767,
+          "beta": 32767,
+          "coefficient": 0.7282275638619925,
+          "determinant": "32767:32767",
+          "survived": true
+        },
+        {
+          "alpha": 49151,
+          "beta": 49151,
+          "coefficient": -0.12874079637198027,
+          "determinant": "49151:49151",
+          "survived": true
+        },
+        {
+          "alpha": 63487,
+          "beta": 63487,
+          "coefficient": -0.03106511041358935,
+          "determinant": "63487:63487",
+          "survived": true
+        },
+        {
+          "alpha": 49151,
+          "beta": 63487,
+          "coefficient": -0.012006337599758735,
+          "determinant": "49151:63487",
+          "survived": true
+        },
+        {
+          "alpha": 63487,
+          "beta": 49151,
+          "coefficient": -0.012006337599755373,
+          "determinant": "63487:49151",
+          "survived": true
+        }
+      ],
+      "seed_survival_count": 5,
+      "seed_survival_fraction": 1.0,
+      "source": "frozen proposal_supports.json:asci"
+    },
+    {
+      "final": {
+        "candidate_evaluations": 300800,
+        "cartesian_dimension": 35344,
+        "ci_coeff_cutoff": 0.0001,
+        "coefficient_norm": 0.9999999999999999,
+        "cycle": 2,
+        "energy_Eh": -116.39903515369865,
+        "energy_mHa": -116399.03515369864,
+        "error_to_HCI_mHa": null,
+        "method": "classical_hf_coupling",
+        "n_alpha_strings": 188,
+        "n_beta_strings": 188,
+        "peak_memory_mb": null,
+        "replicate": "matched_to_H2_v2_25",
+        "select_cutoff": 0.005,
+        "solver": "pyscf.selected_ci.kernel_fixed_space",
+        "wall_time_s": 23.833089066000014
+      },
+      "final_support_hash": "c02875a6e9ee97f3a96bcd97e0c894489f5a88cb4456252b05803b088ebf4e5b",
+      "initial_cartesian_dimension": 9,
+      "method": "classical_hf_coupling",
+      "replicate": "matched_to_H2_v2_25",
+      "seed_joint_count": 3,
+      "seed_n_alpha_strings": 3,
+      "seed_n_beta_strings": 3,
+      "seed_survival": [
+        {
+          "alpha": 32767,
+          "beta": 32767,
+          "coefficient": 0.7309136251378645,
+          "determinant": "32767:32767",
+          "survived": true
+        },
+        {
+          "alpha": 65533,
+          "beta": 65533,
+          "coefficient": 0.008052892422289822,
+          "determinant": "65533:65533",
+          "survived": true
+        },
+        {
+          "alpha": 65471,
+          "beta": 65471,
+          "coefficient": -0.07810610247436624,
+          "determinant": "65471:65471",
+          "survived": true
+        }
+      ],
+      "seed_survival_count": 3,
+      "seed_survival_fraction": 1.0,
+      "source": "frozen proposal_supports.json:hf_coupling"
+    },
+    {
+      "final": {
+        "candidate_evaluations": 308800,
+        "cartesian_dimension": 37249,
+        "ci_coeff_cutoff": 0.0001,
+        "coefficient_norm": 1.0000000000000002,
+        "cycle": 2,
+        "energy_Eh": -116.39984830432762,
+        "energy_mHa": -116399.84830432762,
+        "error_to_HCI_mHa": null,
+        "method": "classical_mp2_proxy",
+        "n_alpha_strings": 193,
+        "n_beta_strings": 193,
+        "peak_memory_mb": null,
+        "replicate": "matched_to_H2_v2_25",
+        "select_cutoff": 0.005,
+        "solver": "pyscf.selected_ci.kernel_fixed_space",
+        "wall_time_s": 24.96893409200004
+      },
+      "final_support_hash": "430af20e10bec69af600e87f7ecc8089838e6615eb3b347d349b6427e22309a0",
+      "initial_cartesian_dimension": 9,
+      "method": "classical_mp2_proxy",
+      "replicate": "matched_to_H2_v2_25",
+      "seed_joint_count": 5,
+      "seed_n_alpha_strings": 3,
+      "seed_n_beta_strings": 3,
+      "seed_survival": [
+        {
+          "alpha": 32767,
+          "beta": 32767,
+          "coefficient": 0.7282905123677281,
+          "determinant": "32767:32767",
+          "survived": true
+        },
+        {
+          "alpha": 49151,
+          "beta": 49151,
+          "coefficient": -0.12836421700832037,
+          "determinant": "49151:49151",
+          "survived": true
+        },
+        {
+          "alpha": 57343,
+          "beta": 49151,
+          "coefficient": 0.06505249195120864,
+          "determinant": "57343:49151",
+          "survived": true
+        },
+        {
+          "alpha": 49151,
+          "beta": 57343,
+          "coefficient": 0.06505249195119996,
+          "determinant": "49151:57343",
+          "survived": true
+        },
+        {
+          "alpha": 57343,
+          "beta": 57343,
+          "coefficient": -0.04952176726373783,
+          "determinant": "57343:57343",
+          "survived": true
+        }
+      ],
+      "seed_survival_count": 5,
+      "seed_survival_fraction": 1.0,
+      "source": "frozen proposal_supports.json:mp2_proxy"
+    },
+    {
+      "final": {
+        "candidate_evaluations": 308800,
+        "cartesian_dimension": 37249,
+        "ci_coeff_cutoff": 0.0001,
+        "coefficient_norm": 1.0000000000000002,
+        "cycle": 2,
+        "energy_Eh": -116.39984830432762,
+        "energy_mHa": -116399.84830432762,
+        "error_to_HCI_mHa": null,
+        "method": "classical_diagonal_connected",
+        "n_alpha_strings": 193,
+        "n_beta_strings": 193,
+        "peak_memory_mb": null,
+        "replicate": "matched_to_H2_v2_25",
+        "select_cutoff": 0.005,
+        "solver": "pyscf.selected_ci.kernel_fixed_space",
+        "wall_time_s": 25.05872389299998
+      },
+      "final_support_hash": "430af20e10bec69af600e87f7ecc8089838e6615eb3b347d349b6427e22309a0",
+      "initial_cartesian_dimension": 9,
+      "method": "classical_diagonal_connected",
+      "replicate": "matched_to_H2_v2_25",
+      "seed_joint_count": 5,
+      "seed_n_alpha_strings": 3,
+      "seed_n_beta_strings": 3,
+      "seed_survival": [
+        {
+          "alpha": 32767,
+          "beta": 32767,
+          "coefficient": 0.7282905123677281,
+          "determinant": "32767:32767",
+          "survived": true
+        },
+        {
+          "alpha": 57343,
+          "beta": 32767,
+          "coefficient": -0.004625281430935786,
+          "determinant": "57343:32767",
+          "survived": true
+        },
+        {
+          "alpha": 32767,
+          "beta": 57343,
+          "coefficient": -0.004625281430938779,
+          "determinant": "32767:57343",
+          "survived": true
+        },
+        {
+          "alpha": 32767,
+          "beta": 49151,
+          "coefficient": -0.0027955751115698035,
+          "determinant": "32767:49151",
+          "survived": true
+        },
+        {
+          "alpha": 49151,
+          "beta": 32767,
+          "coefficient": -0.002795575111565905,
+          "determinant": "49151:32767",
+          "survived": true
+        }
+      ],
+      "seed_survival_count": 5,
+      "seed_survival_fraction": 1.0,
+      "source": "frozen proposal_supports.json:diagonal_connected"
+    },
+    {
+      "final": {
+        "candidate_evaluations": 307200,
+        "cartesian_dimension": 36864,
+        "ci_coeff_cutoff": 0.0001,
+        "coefficient_norm": 0.9999999999999999,
+        "cycle": 2,
+        "energy_Eh": -116.39976421141046,
+        "energy_mHa": -116399.76421141045,
+        "error_to_HCI_mHa": null,
+        "method": "classical_uniform",
+        "n_alpha_strings": 192,
+        "n_beta_strings": 192,
+        "peak_memory_mb": null,
+        "replicate": "matched_to_H2_v2_25",
+        "select_cutoff": 0.005,
+        "solver": "pyscf.selected_ci.kernel_fixed_space",
+        "wall_time_s": 24.28310976900002
+      },
+      "final_support_hash": "5ac4caf3f946ab42777a4ccabbe6e92d341075d96c1067528897f755f73a43fd",
+      "initial_cartesian_dimension": 9,
+      "method": "classical_uniform",
+      "replicate": "matched_to_H2_v2_25",
+      "seed_joint_count": 3,
+      "seed_n_alpha_strings": 3,
+      "seed_n_beta_strings": 3,
+      "seed_survival": [
+        {
+          "alpha": 32767,
+          "beta": 32767,
+          "coefficient": -0.7294261146855237,
+          "determinant": "32767:32767",
+          "survived": true
+        },
+        {
+          "alpha": 712669,
+          "beta": 391155,
+          "coefficient": null,
+          "determinant": "712669:391155",
+          "survived": false
+        },
+        {
+          "alpha": 521182,
+          "beta": 255967,
+          "coefficient": null,
+          "determinant": "521182:255967",
+          "survived": false
+        }
+      ],
+      "seed_survival_count": 1,
+      "seed_survival_fraction": 0.3333333333333333,
+      "source": "frozen proposal_supports.json:uniform"
+    },
+    {
+      "final": {
+        "candidate_evaluations": 296800,
+        "cartesian_dimension": 34368,
+        "ci_coeff_cutoff": 0.0001,
+        "coefficient_norm": 0.9999999999999997,
+        "cycle": 2,
+        "energy_Eh": -116.16790367798012,
+        "energy_mHa": -116167.90367798012,
+        "error_to_HCI_mHa": null,
+        "method": "random_matched",
+        "n_alpha_strings": 192,
+        "n_beta_strings": 179,
+        "peak_memory_mb": null,
+        "replicate": "replicate_01",
+        "select_cutoff": 0.005,
+        "solver": "pyscf.selected_ci.kernel_fixed_space",
+        "wall_time_s": 26.42627818400001
+      },
+      "final_support_hash": "4c4fd83b0286ff9db63b25311370f4b12be08aa80c15e99a441ce186fc3cec11",
+      "initial_cartesian_dimension": 25,
+      "method": "random_matched",
+      "replicate": "replicate_01",
+      "seed_joint_count": 5,
+      "seed_n_alpha_strings": 5,
+      "seed_n_beta_strings": 5,
+      "seed_survival": [
+        {
+          "alpha": 1004799,
+          "beta": 517375,
+          "coefficient": null,
+          "determinant": "1004799:517375",
+          "survived": false
+        },
+        {
+          "alpha": 384383,
+          "beta": 999147,
+          "coefficient": null,
+          "determinant": "384383:999147",
+          "survived": false
+        },
+        {
+          "alpha": 1044330,
+          "beta": 687099,
+          "coefficient": null,
+          "determinant": "1044330:687099",
+          "survived": false
+        },
+        {
+          "alpha": 909270,
+          "beta": 982615,
+          "coefficient": null,
+          "determinant": "909270:982615",
+          "survived": false
+        },
+        {
+          "alpha": 908667,
+          "beta": 510973,
+          "coefficient": null,
+          "determinant": "908667:510973",
+          "survived": false
+        }
+      ],
+      "seed_survival_count": 0,
+      "seed_survival_fraction": 0.0,
+      "source": "deterministic local RNG seed 20260812"
+    },
+    {
+      "final": {
+        "candidate_evaluations": 268800,
+        "cartesian_dimension": 27548,
+        "ci_coeff_cutoff": 0.0001,
+        "coefficient_norm": 0.9999999999999999,
+        "cycle": 2,
+        "energy_Eh": -116.23654689518042,
+        "energy_mHa": -116236.54689518042,
+        "error_to_HCI_mHa": null,
+        "method": "random_matched",
+        "n_alpha_strings": 142,
+        "n_beta_strings": 194,
+        "peak_memory_mb": null,
+        "replicate": "replicate_02",
+        "select_cutoff": 0.005,
+        "solver": "pyscf.selected_ci.kernel_fixed_space",
+        "wall_time_s": 34.04630161299997
+      },
+      "final_support_hash": "b1e32e923966e61c2f29082ef1cfd2d79d077ed227dfc06892cf6810e9dde547",
+      "initial_cartesian_dimension": 25,
+      "method": "random_matched",
+      "replicate": "replicate_02",
+      "seed_joint_count": 5,
+      "seed_n_alpha_strings": 5,
+      "seed_n_beta_strings": 5,
+      "seed_survival": [
+        {
+          "alpha": 237503,
+          "beta": 522155,
+          "coefficient": null,
+          "determinant": "237503:522155",
+          "survived": false
+        },
+        {
+          "alpha": 913331,
+          "beta": 786356,
+          "coefficient": null,
+          "determinant": "913331:786356",
+          "survived": false
+        },
+        {
+          "alpha": 523957,
+          "beta": 909178,
+          "coefficient": null,
+          "determinant": "523957:909178",
+          "survived": false
+        },
+        {
+          "alpha": 941566,
+          "beta": 130039,
+          "coefficient": null,
+          "determinant": "941566:130039",
+          "survived": false
+        },
+        {
+          "alpha": 778202,
+          "beta": 352253,
+          "coefficient": null,
+          "determinant": "778202:352253",
+          "survived": false
+        }
+      ],
+      "seed_survival_count": 0,
+      "seed_survival_fraction": 0.0,
+      "source": "deterministic local RNG seed 20260812"
+    },
+    {
+      "final": {
+        "candidate_evaluations": 460800,
+        "cartesian_dimension": 78588,
+        "ci_coeff_cutoff": 0.0001,
+        "coefficient_norm": 0.9999999999999998,
+        "cycle": 2,
+        "energy_Eh": -116.00039266021471,
+        "energy_mHa": -116000.39266021471,
+        "error_to_HCI_mHa": null,
+        "method": "random_matched",
+        "n_alpha_strings": 354,
+        "n_beta_strings": 222,
+        "peak_memory_mb": null,
+        "replicate": "replicate_03",
+        "select_cutoff": 0.005,
+        "solver": "pyscf.selected_ci.kernel_fixed_space",
+        "wall_time_s": 113.64058223300003
+      },
+      "final_support_hash": "e713eb14ba1f266c2dae626c2580af509a141be2d50f78ee1676477b55d00ac0",
+      "initial_cartesian_dimension": 25,
+      "method": "random_matched",
+      "replicate": "replicate_03",
+      "seed_joint_count": 5,
+      "seed_n_alpha_strings": 5,
+      "seed_n_beta_strings": 5,
+      "seed_survival": [
+        {
+          "alpha": 387039,
+          "beta": 915831,
+          "coefficient": null,
+          "determinant": "387039:915831",
+          "survived": false
+        },
+        {
+          "alpha": 1036154,
+          "beta": 446461,
+          "coefficient": null,
+          "determinant": "1036154:446461",
+          "survived": false
+        },
+        {
+          "alpha": 917401,
+          "beta": 884631,
+          "coefficient": null,
+          "determinant": "917401:884631",
+          "survived": false
+        },
+        {
+          "alpha": 1014742,
+          "beta": 745431,
+          "coefficient": null,
+          "determinant": "1014742:745431",
+          "survived": false
+        },
+        {
+          "alpha": 1026007,
+          "beta": 784327,
+          "coefficient": null,
+          "determinant": "1026007:784327",
+          "survived": false
+        }
+      ],
+      "seed_survival_count": 0,
+      "seed_survival_fraction": 0.0,
+      "source": "deterministic local RNG seed 20260812"
+    },
+    {
+      "final": {
+        "candidate_evaluations": 301600,
+        "cartesian_dimension": 33726,
+        "ci_coeff_cutoff": 0.0001,
+        "coefficient_norm": 0.9999999999999999,
+        "cycle": 2,
+        "energy_Eh": -116.24329355131165,
+        "energy_mHa": -116243.29355131165,
+        "error_to_HCI_mHa": null,
+        "method": "random_matched",
+        "n_alpha_strings": 146,
+        "n_beta_strings": 231,
+        "peak_memory_mb": null,
+        "replicate": "replicate_04",
+        "select_cutoff": 0.005,
+        "solver": "pyscf.selected_ci.kernel_fixed_space",
+        "wall_time_s": 31.093767313999933
+      },
+      "final_support_hash": "bb3a6897d51ba72a29f35392f76eacf550b4f96c4d97498d2ab09f6a08cdff68",
+      "initial_cartesian_dimension": 25,
+      "method": "random_matched",
+      "replicate": "replicate_04",
+      "seed_joint_count": 5,
+      "seed_n_alpha_strings": 5,
+      "seed_n_beta_strings": 5,
+      "seed_survival": [
+        {
+          "alpha": 491183,
+          "beta": 771967,
+          "coefficient": null,
+          "determinant": "491183:771967",
+          "survived": false
+        },
+        {
+          "alpha": 974295,
+          "beta": 752887,
+          "coefficient": null,
+          "determinant": "974295:752887",
+          "survived": false
+        },
+        {
+          "alpha": 1034879,
+          "beta": 766911,
+          "coefficient": null,
+          "determinant": "1034879:766911",
+          "survived": false
+        },
+        {
+          "alpha": 515053,
+          "beta": 1027447,
+          "coefficient": null,
+          "determinant": "515053:1027447",
+          "survived": false
+        },
+        {
+          "alpha": 585726,
+          "beta": 883694,
+          "coefficient": null,
+          "determinant": "585726:883694",
+          "survived": false
+        }
+      ],
+      "seed_survival_count": 0,
+      "seed_survival_fraction": 0.0,
+      "source": "deterministic local RNG seed 20260812"
+    },
+    {
+      "final": {
+        "candidate_evaluations": 277600,
+        "cartesian_dimension": 30060,
+        "ci_coeff_cutoff": 0.0001,
+        "coefficient_norm": 1.0000000000000004,
+        "cycle": 2,
+        "energy_Eh": -116.17671758742154,
+        "energy_mHa": -116176.71758742153,
+        "error_to_HCI_mHa": null,
+        "method": "random_matched",
+        "n_alpha_strings": 180,
+        "n_beta_strings": 167,
+        "peak_memory_mb": null,
+        "replicate": "replicate_05",
+        "select_cutoff": 0.005,
+        "solver": "pyscf.selected_ci.kernel_fixed_space",
+        "wall_time_s": 75.71138880000001
+      },
+      "final_support_hash": "457366fadf7a8ca06b6a9e37150ae2f11d2524f697d2d5d0b33ab28e9a7d2b09",
+      "initial_cartesian_dimension": 25,
+      "method": "random_matched",
+      "replicate": "replicate_05",
+      "seed_joint_count": 5,
+      "seed_n_alpha_strings": 5,
+      "seed_n_beta_strings": 5,
+      "seed_survival": [
+        {
+          "alpha": 728959,
+          "beta": 708479,
+          "coefficient": null,
+          "determinant": "728959:708479",
+          "survived": false
+        },
+        {
+          "alpha": 518895,
+          "beta": 1036141,
+          "coefficient": null,
+          "determinant": "518895:1036141",
+          "survived": false
+        },
+        {
+          "alpha": 262130,
+          "beta": 446399,
+          "coefficient": null,
+          "determinant": "262130:446399",
+          "survived": false
+        },
+        {
+          "alpha": 780155,
+          "beta": 774131,
+          "coefficient": null,
+          "determinant": "780155:774131",
+          "survived": false
+        },
+        {
+          "alpha": 753275,
+          "beta": 499646,
+          "coefficient": null,
+          "determinant": "753275:499646",
+          "survived": false
+        }
+      ],
+      "seed_survival_count": 0,
+      "seed_survival_fraction": 0.0,
+      "source": "deterministic local RNG seed 20260812"
+    },
+    {
+      "final": {
+        "candidate_evaluations": 281600,
+        "cartesian_dimension": 30687,
+        "ci_coeff_cutoff": 0.0001,
+        "coefficient_norm": 0.9999999999999998,
+        "cycle": 2,
+        "energy_Eh": -116.14044219136446,
+        "energy_mHa": -116140.44219136446,
+        "error_to_HCI_mHa": null,
+        "method": "random_matched",
+        "n_alpha_strings": 159,
+        "n_beta_strings": 193,
+        "peak_memory_mb": null,
+        "replicate": "replicate_06",
+        "select_cutoff": 0.005,
+        "solver": "pyscf.selected_ci.kernel_fixed_space",
+        "wall_time_s": 31.894200625000053
+      },
+      "final_support_hash": "f4292ecac3b8998d051c3a0872daa34ee2bb8a9f7a966a101640c78dfd5fbf1f",
+      "initial_cartesian_dimension": 25,
+      "method": "random_matched",
+      "replicate": "replicate_06",
+      "seed_joint_count": 5,
+      "seed_n_alpha_strings": 5,
+      "seed_n_beta_strings": 5,
+      "seed_survival": [
+        {
+          "alpha": 372703,
+          "beta": 516054,
+          "coefficient": null,
+          "determinant": "372703:516054",
+          "survived": false
+        },
+        {
+          "alpha": 976855,
+          "beta": 376303,
+          "coefficient": null,
+          "determinant": "976855:376303",
+          "survived": false
+        },
+        {
+          "alpha": 589790,
+          "beta": 767455,
+          "coefficient": null,
+          "determinant": "589790:767455",
+          "survived": false
+        },
+        {
+          "alpha": 779967,
+          "beta": 908790,
+          "coefficient": null,
+          "determinant": "779967:908790",
+          "survived": false
+        },
+        {
+          "alpha": 965591,
+          "beta": 1044426,
+          "coefficient": null,
+          "determinant": "965591:1044426",
+          "survived": false
+        }
+      ],
+      "seed_survival_count": 0,
+      "seed_survival_fraction": 0.0,
+      "source": "deterministic local RNG seed 20260812"
+    },
+    {
+      "final": {
+        "candidate_evaluations": 293600,
+        "cartesian_dimension": 31866,
+        "ci_coeff_cutoff": 0.0001,
+        "coefficient_norm": 1.0000000000000004,
+        "cycle": 2,
+        "energy_Eh": -116.13518346077628,
+        "energy_mHa": -116135.18346077627,
+        "error_to_HCI_mHa": null,
+        "method": "random_matched",
+        "n_alpha_strings": 226,
+        "n_beta_strings": 141,
+        "peak_memory_mb": null,
+        "replicate": "replicate_07",
+        "select_cutoff": 0.005,
+        "solver": "pyscf.selected_ci.kernel_fixed_space",
+        "wall_time_s": 31.774028800999986
+      },
+      "final_support_hash": "53f26020876db258b166610b7e2da3dd9688bd6fa031e8456390532d537492c5",
+      "initial_cartesian_dimension": 25,
+      "method": "random_matched",
+      "replicate": "replicate_07",
+      "seed_joint_count": 5,
+      "seed_n_alpha_strings": 5,
+      "seed_n_beta_strings": 5,
+      "seed_survival": [
+        {
+          "alpha": 458647,
+          "beta": 846335,
+          "coefficient": 4.1338838687448e-06,
+          "determinant": "458647:846335",
+          "survived": true
+        },
+        {
+          "alpha": 908254,
+          "beta": 947903,
+          "coefficient": null,
+          "determinant": "908254:947903",
+          "survived": false
+        },
+        {
+          "alpha": 1038171,
+          "beta": 916797,
+          "coefficient": null,
+          "determinant": "1038171:916797",
+          "survived": false
+        },
+        {
+          "alpha": 229342,
+          "beta": 973806,
+          "coefficient": null,
+          "determinant": "229342:973806",
+          "survived": false
+        },
+        {
+          "alpha": 703991,
+          "beta": 916732,
+          "coefficient": null,
+          "determinant": "703991:916732",
+          "survived": false
+        }
+      ],
+      "seed_survival_count": 1,
+      "seed_survival_fraction": 0.2,
+      "source": "deterministic local RNG seed 20260812"
+    },
+    {
+      "final": {
+        "candidate_evaluations": 260800,
+        "cartesian_dimension": 26469,
+        "ci_coeff_cutoff": 0.0001,
+        "coefficient_norm": 0.9999999999999993,
+        "cycle": 2,
+        "energy_Eh": -116.07886359636043,
+        "energy_mHa": -116078.86359636043,
+        "error_to_HCI_mHa": null,
+        "method": "random_matched",
+        "n_alpha_strings": 153,
+        "n_beta_strings": 173,
+        "peak_memory_mb": null,
+        "replicate": "replicate_08",
+        "select_cutoff": 0.005,
+        "solver": "pyscf.selected_ci.kernel_fixed_space",
+        "wall_time_s": 20.654047164000076
+      },
+      "final_support_hash": "4a6c2f4b552f2fb7e19d5abf776074bb96dd7091f918818ee2baf9732ae67c01",
+      "initial_cartesian_dimension": 25,
+      "method": "random_matched",
+      "replicate": "replicate_08",
+      "seed_joint_count": 5,
+      "seed_n_alpha_strings": 5,
+      "seed_n_beta_strings": 5,
+      "seed_survival": [
+        {
+          "alpha": 259055,
+          "beta": 745459,
+          "coefficient": null,
+          "determinant": "259055:745459",
+          "survived": false
+        },
+        {
+          "alpha": 720619,
+          "beta": 769661,
+          "coefficient": null,
+          "determinant": "720619:769661",
+          "survived": false
+        },
+        {
+          "alpha": 778094,
+          "beta": 925693,
+          "coefficient": null,
+          "determinant": "778094:925693",
+          "survived": false
+        },
+        {
+          "alpha": 993023,
+          "beta": 327422,
+          "coefficient": null,
+          "determinant": "993023:327422",
+          "survived": false
+        },
+        {
+          "alpha": 911229,
+          "beta": 760703,
+          "coefficient": null,
+          "determinant": "911229:760703",
+          "survived": false
+        }
+      ],
+      "seed_survival_count": 0,
+      "seed_survival_fraction": 0.0,
+      "source": "deterministic local RNG seed 20260812"
+    },
+    {
+      "final": {
+        "candidate_evaluations": 412000,
+        "cartesian_dimension": 66300,
+        "ci_coeff_cutoff": 0.0001,
+        "coefficient_norm": 1.0,
+        "cycle": 2,
+        "energy_Eh": -116.10450117101881,
+        "energy_mHa": -116104.50117101881,
+        "error_to_HCI_mHa": null,
+        "method": "random_matched",
+        "n_alpha_strings": 260,
+        "n_beta_strings": 255,
+        "peak_memory_mb": null,
+        "replicate": "replicate_09",
+        "select_cutoff": 0.005,
+        "solver": "pyscf.selected_ci.kernel_fixed_space",
+        "wall_time_s": 118.15685556899996
+      },
+      "final_support_hash": "852fe6b8fc2bdb14ffc1c35714c2a6218472ba581374ba861e9063bc5a11cd01",
+      "initial_cartesian_dimension": 25,
+      "method": "random_matched",
+      "replicate": "replicate_09",
+      "seed_joint_count": 5,
+      "seed_n_alpha_strings": 5,
+      "seed_n_beta_strings": 5,
+      "seed_survival": [
+        {
+          "alpha": 1031515,
+          "beta": 647164,
+          "coefficient": null,
+          "determinant": "1031515:647164",
+          "survived": false
+        },
+        {
+          "alpha": 456663,
+          "beta": 901049,
+          "coefficient": null,
+          "determinant": "456663:901049",
+          "survived": false
+        },
+        {
+          "alpha": 749534,
+          "beta": 506867,
+          "coefficient": null,
+          "determinant": "749534:506867",
+          "survived": false
+        },
+        {
+          "alpha": 916966,
+          "beta": 785085,
+          "coefficient": null,
+          "determinant": "916966:785085",
+          "survived": false
+        },
+        {
+          "alpha": 974714,
+          "beta": 954239,
+          "coefficient": null,
+          "determinant": "974714:954239",
+          "survived": false
+        }
+      ],
+      "seed_survival_count": 0,
+      "seed_survival_fraction": 0.0,
+      "source": "deterministic local RNG seed 20260812"
+    },
+    {
+      "final": {
+        "candidate_evaluations": 310400,
+        "cartesian_dimension": 37536,
+        "ci_coeff_cutoff": 0.0001,
+        "coefficient_norm": 0.9999999999999999,
+        "cycle": 2,
+        "energy_Eh": -116.28869830118713,
+        "energy_mHa": -116288.69830118712,
+        "error_to_HCI_mHa": null,
+        "method": "random_matched",
+        "n_alpha_strings": 184,
+        "n_beta_strings": 204,
+        "peak_memory_mb": null,
+        "replicate": "replicate_10",
+        "select_cutoff": 0.005,
+        "solver": "pyscf.selected_ci.kernel_fixed_space",
+        "wall_time_s": 23.862072435000073
+      },
+      "final_support_hash": "4cb21f6b88955f2d42633b0320bef54ba5e83c0bffac6cddf26fbf034a219daf",
+      "initial_cartesian_dimension": 25,
+      "method": "random_matched",
+      "replicate": "replicate_10",
+      "seed_joint_count": 5,
+      "seed_n_alpha_strings": 5,
+      "seed_n_beta_strings": 5,
+      "seed_survival": [
+        {
+          "alpha": 783341,
+          "beta": 914365,
+          "coefficient": null,
+          "determinant": "783341:914365",
+          "survived": false
+        },
+        {
+          "alpha": 883701,
+          "beta": 1028011,
+          "coefficient": null,
+          "determinant": "883701:1028011",
+          "survived": false
+        },
+        {
+          "alpha": 1029625,
+          "beta": 484351,
+          "coefficient": null,
+          "determinant": "1029625:484351",
+          "survived": false
+        },
+        {
+          "alpha": 556927,
+          "beta": 226303,
+          "coefficient": 0.00023286251996644167,
+          "determinant": "556927:226303",
+          "survived": true
+        },
+        {
+          "alpha": 1028070,
+          "beta": 913338,
+          "coefficient": null,
+          "determinant": "1028070:913338",
+          "survived": false
+        }
+      ],
+      "seed_survival_count": 1,
+      "seed_survival_fraction": 0.2,
+      "source": "deterministic local RNG seed 20260812"
+    }
+  ],
+  "schema_version": 1
+}

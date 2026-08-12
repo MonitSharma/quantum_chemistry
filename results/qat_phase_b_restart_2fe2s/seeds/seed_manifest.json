@@ -1,0 +1,616 @@
+{
+  "schema_version": 1,
+  "seed_size": 5,
+  "seeds": [
+    {
+      "cartesian_dimension": 9,
+      "joint_seed_determinants": [
+        {
+          "alpha": 32767,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 159743
+        },
+        {
+          "alpha": 32767,
+          "beta": 65533
+        },
+        {
+          "alpha": 159743,
+          "beta": 32767
+        },
+        {
+          "alpha": 290815,
+          "beta": 32767
+        }
+      ],
+      "method": "quantum_h2",
+      "n_alpha_strings": 3,
+      "n_beta_strings": 3,
+      "replicate": "H2_v2_25",
+      "source": "frozen physical H2 sample H2_v2_25"
+    },
+    {
+      "cartesian_dimension": 9,
+      "joint_seed_determinants": [
+        {
+          "alpha": 32767,
+          "beta": 32767
+        },
+        {
+          "alpha": 557054,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 65533
+        },
+        {
+          "alpha": 557039,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 290815
+        }
+      ],
+      "method": "quantum_h2",
+      "n_alpha_strings": 3,
+      "n_beta_strings": 3,
+      "replicate": "H2_v2_50",
+      "source": "frozen physical H2 sample H2_v2_50"
+    },
+    {
+      "cartesian_dimension": 9,
+      "joint_seed_determinants": [
+        {
+          "alpha": 32767,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 65471
+        },
+        {
+          "alpha": 290815,
+          "beta": 64511
+        },
+        {
+          "alpha": 360435,
+          "beta": 621559
+        }
+      ],
+      "method": "quantum_h2",
+      "n_alpha_strings": 3,
+      "n_beta_strings": 3,
+      "replicate": "H2_v3_confirm_01",
+      "source": "frozen physical H2 sample H2_v3_confirm_01"
+    },
+    {
+      "cartesian_dimension": 9,
+      "joint_seed_determinants": [
+        {
+          "alpha": 32767,
+          "beta": 32767
+        },
+        {
+          "alpha": 64511,
+          "beta": 32767
+        },
+        {
+          "alpha": 290815,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 98287
+        },
+        {
+          "alpha": 290815,
+          "beta": 64511
+        }
+      ],
+      "method": "quantum_h2",
+      "n_alpha_strings": 3,
+      "n_beta_strings": 3,
+      "replicate": "H2_v3_confirm_02",
+      "source": "frozen physical H2 sample H2_v3_confirm_02"
+    },
+    {
+      "cartesian_dimension": 9,
+      "joint_seed_determinants": [
+        {
+          "alpha": 32767,
+          "beta": 32767
+        },
+        {
+          "alpha": 65471,
+          "beta": 32767
+        },
+        {
+          "alpha": 65533,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 64511
+        },
+        {
+          "alpha": 32767,
+          "beta": 294399
+        }
+      ],
+      "method": "quantum_h2",
+      "n_alpha_strings": 3,
+      "n_beta_strings": 3,
+      "replicate": "H2_v3_confirm_03",
+      "source": "frozen physical H2 sample H2_v3_confirm_03"
+    },
+    {
+      "cartesian_dimension": 9,
+      "joint_seed_determinants": [
+        {
+          "alpha": 32767,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 159743
+        },
+        {
+          "alpha": 32767,
+          "beta": 65533
+        },
+        {
+          "alpha": 159743,
+          "beta": 32767
+        },
+        {
+          "alpha": 290815,
+          "beta": 32767
+        }
+      ],
+      "method": "quantum_h2_union",
+      "n_alpha_strings": 3,
+      "n_beta_strings": 3,
+      "replicate": "all_five_jobs",
+      "source": "union of five frozen H2 jobs"
+    },
+    {
+      "cartesian_dimension": 9,
+      "joint_seed_determinants": [
+        {
+          "alpha": 32767,
+          "beta": 32767
+        },
+        {
+          "alpha": 49151,
+          "beta": 49151
+        },
+        {
+          "alpha": 63487,
+          "beta": 63487
+        },
+        {
+          "alpha": 49151,
+          "beta": 63487
+        },
+        {
+          "alpha": 63487,
+          "beta": 49151
+        }
+      ],
+      "method": "classical_asci",
+      "n_alpha_strings": 3,
+      "n_beta_strings": 3,
+      "replicate": "matched_to_H2_v2_25",
+      "source": "frozen proposal_supports.json:asci"
+    },
+    {
+      "cartesian_dimension": 9,
+      "joint_seed_determinants": [
+        {
+          "alpha": 32767,
+          "beta": 32767
+        },
+        {
+          "alpha": 65533,
+          "beta": 65533
+        },
+        {
+          "alpha": 65471,
+          "beta": 65471
+        }
+      ],
+      "method": "classical_hf_coupling",
+      "n_alpha_strings": 3,
+      "n_beta_strings": 3,
+      "replicate": "matched_to_H2_v2_25",
+      "source": "frozen proposal_supports.json:hf_coupling"
+    },
+    {
+      "cartesian_dimension": 9,
+      "joint_seed_determinants": [
+        {
+          "alpha": 32767,
+          "beta": 32767
+        },
+        {
+          "alpha": 49151,
+          "beta": 49151
+        },
+        {
+          "alpha": 57343,
+          "beta": 49151
+        },
+        {
+          "alpha": 49151,
+          "beta": 57343
+        },
+        {
+          "alpha": 57343,
+          "beta": 57343
+        }
+      ],
+      "method": "classical_mp2_proxy",
+      "n_alpha_strings": 3,
+      "n_beta_strings": 3,
+      "replicate": "matched_to_H2_v2_25",
+      "source": "frozen proposal_supports.json:mp2_proxy"
+    },
+    {
+      "cartesian_dimension": 9,
+      "joint_seed_determinants": [
+        {
+          "alpha": 32767,
+          "beta": 32767
+        },
+        {
+          "alpha": 57343,
+          "beta": 32767
+        },
+        {
+          "alpha": 32767,
+          "beta": 57343
+        },
+        {
+          "alpha": 32767,
+          "beta": 49151
+        },
+        {
+          "alpha": 49151,
+          "beta": 32767
+        }
+      ],
+      "method": "classical_diagonal_connected",
+      "n_alpha_strings": 3,
+      "n_beta_strings": 3,
+      "replicate": "matched_to_H2_v2_25",
+      "source": "frozen proposal_supports.json:diagonal_connected"
+    },
+    {
+      "cartesian_dimension": 9,
+      "joint_seed_determinants": [
+        {
+          "alpha": 32767,
+          "beta": 32767
+        },
+        {
+          "alpha": 712669,
+          "beta": 391155
+        },
+        {
+          "alpha": 521182,
+          "beta": 255967
+        }
+      ],
+      "method": "classical_uniform",
+      "n_alpha_strings": 3,
+      "n_beta_strings": 3,
+      "replicate": "matched_to_H2_v2_25",
+      "source": "frozen proposal_supports.json:uniform"
+    },
+    {
+      "cartesian_dimension": 25,
+      "joint_seed_determinants": [
+        {
+          "alpha": 1004799,
+          "beta": 517375
+        },
+        {
+          "alpha": 384383,
+          "beta": 999147
+        },
+        {
+          "alpha": 1044330,
+          "beta": 687099
+        },
+        {
+          "alpha": 909270,
+          "beta": 982615
+        },
+        {
+          "alpha": 908667,
+          "beta": 510973
+        }
+      ],
+      "method": "random_matched",
+      "n_alpha_strings": 5,
+      "n_beta_strings": 5,
+      "replicate": "replicate_01",
+      "source": "deterministic local RNG seed 20260812"
+    },
+    {
+      "cartesian_dimension": 25,
+      "joint_seed_determinants": [
+        {
+          "alpha": 237503,
+          "beta": 522155
+        },
+        {
+          "alpha": 913331,
+          "beta": 786356
+        },
+        {
+          "alpha": 523957,
+          "beta": 909178
+        },
+        {
+          "alpha": 941566,
+          "beta": 130039
+        },
+        {
+          "alpha": 778202,
+          "beta": 352253
+        }
+      ],
+      "method": "random_matched",
+      "n_alpha_strings": 5,
+      "n_beta_strings": 5,
+      "replicate": "replicate_02",
+      "source": "deterministic local RNG seed 20260812"
+    },
+    {
+      "cartesian_dimension": 25,
+      "joint_seed_determinants": [
+        {
+          "alpha": 387039,
+          "beta": 915831
+        },
+        {
+          "alpha": 1036154,
+          "beta": 446461
+        },
+        {
+          "alpha": 917401,
+          "beta": 884631
+        },
+        {
+          "alpha": 1014742,
+          "beta": 745431
+        },
+        {
+          "alpha": 1026007,
+          "beta": 784327
+        }
+      ],
+      "method": "random_matched",
+      "n_alpha_strings": 5,
+      "n_beta_strings": 5,
+      "replicate": "replicate_03",
+      "source": "deterministic local RNG seed 20260812"
+    },
+    {
+      "cartesian_dimension": 25,
+      "joint_seed_determinants": [
+        {
+          "alpha": 491183,
+          "beta": 771967
+        },
+        {
+          "alpha": 974295,
+          "beta": 752887
+        },
+        {
+          "alpha": 1034879,
+          "beta": 766911
+        },
+        {
+          "alpha": 515053,
+          "beta": 1027447
+        },
+        {
+          "alpha": 585726,
+          "beta": 883694
+        }
+      ],
+      "method": "random_matched",
+      "n_alpha_strings": 5,
+      "n_beta_strings": 5,
+      "replicate": "replicate_04",
+      "source": "deterministic local RNG seed 20260812"
+    },
+    {
+      "cartesian_dimension": 25,
+      "joint_seed_determinants": [
+        {
+          "alpha": 728959,
+          "beta": 708479
+        },
+        {
+          "alpha": 518895,
+          "beta": 1036141
+        },
+        {
+          "alpha": 262130,
+          "beta": 446399
+        },
+        {
+          "alpha": 780155,
+          "beta": 774131
+        },
+        {
+          "alpha": 753275,
+          "beta": 499646
+        }
+      ],
+      "method": "random_matched",
+      "n_alpha_strings": 5,
+      "n_beta_strings": 5,
+      "replicate": "replicate_05",
+      "source": "deterministic local RNG seed 20260812"
+    },
+    {
+      "cartesian_dimension": 25,
+      "joint_seed_determinants": [
+        {
+          "alpha": 372703,
+          "beta": 516054
+        },
+        {
+          "alpha": 976855,
+          "beta": 376303
+        },
+        {
+          "alpha": 589790,
+          "beta": 767455
+        },
+        {
+          "alpha": 779967,
+          "beta": 908790
+        },
+        {
+          "alpha": 965591,
+          "beta": 1044426
+        }
+      ],
+      "method": "random_matched",
+      "n_alpha_strings": 5,
+      "n_beta_strings": 5,
+      "replicate": "replicate_06",
+      "source": "deterministic local RNG seed 20260812"
+    },
+    {
+      "cartesian_dimension": 25,
+      "joint_seed_determinants": [
+        {
+          "alpha": 458647,
+          "beta": 846335
+        },
+        {
+          "alpha": 908254,
+          "beta": 947903
+        },
+        {
+          "alpha": 1038171,
+          "beta": 916797
+        },
+        {
+          "alpha": 229342,
+          "beta": 973806
+        },
+        {
+          "alpha": 703991,
+          "beta": 916732
+        }
+      ],
+      "method": "random_matched",
+      "n_alpha_strings": 5,
+      "n_beta_strings": 5,
+      "replicate": "replicate_07",
+      "source": "deterministic local RNG seed 20260812"
+    },
+    {
+      "cartesian_dimension": 25,
+      "joint_seed_determinants": [
+        {
+          "alpha": 259055,
+          "beta": 745459
+        },
+        {
+          "alpha": 720619,
+          "beta": 769661
+        },
+        {
+          "alpha": 778094,
+          "beta": 925693
+        },
+        {
+          "alpha": 993023,
+          "beta": 327422
+        },
+        {
+          "alpha": 911229,
+          "beta": 760703
+        }
+      ],
+      "method": "random_matched",
+      "n_alpha_strings": 5,
+      "n_beta_strings": 5,
+      "replicate": "replicate_08",
+      "source": "deterministic local RNG seed 20260812"
+    },
+    {
+      "cartesian_dimension": 25,
+      "joint_seed_determinants": [
+        {
+          "alpha": 1031515,
+          "beta": 647164
+        },
+        {
+          "alpha": 456663,
+          "beta": 901049
+        },
+        {
+          "alpha": 749534,
+          "beta": 506867
+        },
+        {
+          "alpha": 916966,
+          "beta": 785085
+        },
+        {
+          "alpha": 974714,
+          "beta": 954239
+        }
+      ],
+      "method": "random_matched",
+      "n_alpha_strings": 5,
+      "n_beta_strings": 5,
+      "replicate": "replicate_09",
+      "source": "deterministic local RNG seed 20260812"
+    },
+    {
+      "cartesian_dimension": 25,
+      "joint_seed_determinants": [
+        {
+          "alpha": 783341,
+          "beta": 914365
+        },
+        {
+          "alpha": 883701,
+          "beta": 1028011
+        },
+        {
+          "alpha": 1029625,
+          "beta": 484351
+        },
+        {
+          "alpha": 556927,
+          "beta": 226303
+        },
+        {
+          "alpha": 1028070,
+          "beta": 913338
+        }
+      ],
+      "method": "random_matched",
+      "n_alpha_strings": 5,
+      "n_beta_strings": 5,
+      "replicate": "replicate_10",
+      "source": "deterministic local RNG seed 20260812"
+    }
+  ]
+}

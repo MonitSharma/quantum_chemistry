@@ -1,0 +1,15 @@
+{
+  "campaign": "BUDGET-SQD SCI QAT Phase B restart",
+  "canonical_tracker_source": "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump",
+  "frozen_physical_inputs": [
+    "results/budget_sqd_2fe2s/physical_h2/v2",
+    "results/budget_sqd_2fe2s/physical_h2/v3"
+  ],
+  "new_emulator_hqc_spent": 0,
+  "new_real_hqc_spent": 0,
+  "provider_execution": false,
+  "runs": 21,
+  "schema_version": 1,
+  "submission_permitted": false,
+  "working_basis": "RHF representation proven unitarily equivalent in B1"
+}

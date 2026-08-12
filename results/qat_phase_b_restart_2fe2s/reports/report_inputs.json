@@ -1,0 +1,21 @@
+{
+  "best_local_sci_energy_Eh": -116.39993461206049,
+  "figures": [
+    "results/qat_phase_b_restart_2fe2s/figures/01_restart_architecture.png",
+    "results/qat_phase_b_restart_2fe2s/figures/02_energy_trajectories.png",
+    "results/qat_phase_b_restart_2fe2s/figures/03_error_to_tracker_hci.png",
+    "results/qat_phase_b_restart_2fe2s/figures/04_dimension_vs_error.png",
+    "results/qat_phase_b_restart_2fe2s/figures/05_wall_time.png",
+    "results/qat_phase_b_restart_2fe2s/figures/06_seed_survival.png",
+    "results/qat_phase_b_restart_2fe2s/figures/07_random_seed_robustness.png",
+    "results/qat_phase_b_restart_2fe2s/figures/08_live_tracker_comparison.png"
+  ],
+  "hardware_recommendation": "SCI_SIGNAL_TOO_WEAK_STOP_HARDWARE",
+  "schema_version": 1,
+  "status": "PASS",
+  "tables": [
+    "results/qat_phase_b_restart_2fe2s/reports/table_final_sci_comparison.csv",
+    "results/qat_phase_b_restart_2fe2s/reports/table_discovery_trajectories.csv"
+  ],
+  "target_crossed": false
+}

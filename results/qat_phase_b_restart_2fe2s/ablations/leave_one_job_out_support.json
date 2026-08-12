@@ -1,0 +1,43 @@
+{
+  "interpretation": "measurement-only support robustness; no SCI rerun or Hamiltonian reranking",
+  "jobs": [
+    "H2_v2_25",
+    "H2_v2_50",
+    "H2_v3_confirm_01",
+    "H2_v3_confirm_02",
+    "H2_v3_confirm_03"
+  ],
+  "rows": [
+    {
+      "full_unique_valid_support": 27,
+      "omitted_job": "H2_v2_25",
+      "remaining_unique_valid_support": 25,
+      "support_retained_fraction": 0.9259259259259259
+    },
+    {
+      "full_unique_valid_support": 27,
+      "omitted_job": "H2_v2_50",
+      "remaining_unique_valid_support": 24,
+      "support_retained_fraction": 0.8888888888888888
+    },
+    {
+      "full_unique_valid_support": 27,
+      "omitted_job": "H2_v3_confirm_01",
+      "remaining_unique_valid_support": 23,
+      "support_retained_fraction": 0.8518518518518519
+    },
+    {
+      "full_unique_valid_support": 27,
+      "omitted_job": "H2_v3_confirm_02",
+      "remaining_unique_valid_support": 26,
+      "support_retained_fraction": 0.9629629629629629
+    },
+    {
+      "full_unique_valid_support": 27,
+      "omitted_job": "H2_v3_confirm_03",
+      "remaining_unique_valid_support": 21,
+      "support_retained_fraction": 0.7777777777777778
+    }
+  ],
+  "schema_version": 1
+}
