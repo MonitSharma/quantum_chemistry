@@ -64,6 +64,9 @@ def test_v3_submission_metadata_is_sequential_and_protocol_safe():
             assert status["actual_hqc"] is None
             assert status["cost_is_final"] is False
             assert status["observed_provider_cost_hqc"] >= 0.0
+        history = submission_path.parent / "provider_status_history.jsonl"
+        assert history.is_file()
+        assert history.read_text(encoding="utf-8").strip()
 
 
 def test_post_frozen_classical_rows_are_not_registered_rows():

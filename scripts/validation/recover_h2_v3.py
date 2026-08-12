@@ -93,6 +93,9 @@ def main(experiment_id):
         "cost_is_final": is_terminal,
         "captured_utc": datetime.now(timezone.utc).isoformat(),
     }
+    history_path = job_dir / "provider_status_history.jsonl"
+    with history_path.open("a", encoding="utf-8") as history:
+        history.write(json.dumps(provider_status, sort_keys=True) + "\n")
     (job_dir / "provider_status.json").write_text(json.dumps(provider_status, indent=2) + "\n", encoding="utf-8")
     if not is_terminal:
         print(json.dumps({"status": "NOT_TERMINAL", "experiment_id": experiment_id, "job_reference": job_id, "provider_status": status_name, "observed_provider_cost_hqc": observed_cost, "actual_hqc": None}))
