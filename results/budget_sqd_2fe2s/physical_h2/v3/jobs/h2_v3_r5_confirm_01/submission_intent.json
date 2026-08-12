@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "status": "SUBMISSION_FAILED_NO_JOB_CREATED",
+  "protocol": "h2-physical-transfer-v3-r5-confirmation",
+  "experiment_id": "h2_v3_r5_confirm_01",
+  "device": "H2-1",
+  "shots": 50,
+  "max_cost_hqc": 25,
+  "prospective_name": "BUDGET-SQD v3 h2_v3_r5_confirm_01",
+  "hugr_sha256": "82bac7c068d31a52332068d697351f93ca0d3b735944e48493cd9790dfe0df4b",
+  "created_utc": "2026-08-12T04:59:20.299053+00:00",
+  "provider_job_created": false,
+  "provider_error_path": "results/budget_sqd_2fe2s/physical_h2/v3/jobs/h2_v3_r5_confirm_01/provider_error.json",
+  "retry_count": 1,
+  "warning": "The first attempt was rejected before a provider job reference was returned; exact-name Nexus duplicate verification is required before one corrected retry."
+}

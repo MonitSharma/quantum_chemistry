@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "experiment_id": "h2_v3_r5_confirm_01",
+  "prospective_name": "BUDGET-SQD v3 h2_v3_r5_confirm_01",
+  "attempted_utc": "2026-08-12T04:59:20.299053+00:00",
+  "provider_job_created": false,
+  "actual_hqc": 0.0,
+  "error_type": "ResourceCreateFailed",
+  "error": "HUGR programs are only supported for Helios devices. H2-1 is not a known Helios device.",
+  "retry_policy": "one corrected technical submission is permitted only after exact-name Nexus duplicate check",
+  "note": "The terminal error was observed before any Nexus job reference was returned."
+}

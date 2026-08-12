@@ -15,6 +15,8 @@ ROOT = Path(__file__).resolve().parents[2]
 V3 = ROOT / "results" / "budget_sqd_2fe2s" / "physical_h2" / "v3"
 PROTOCOL_ID = "h2-physical-transfer-v3-r5-confirmation"
 HUGR = "82bac7c068d31a52332068d697351f93ca0d3b735944e48493cd9790dfe0df4b"
+CIRCUIT_REFERENCE = "b45f0836-38c4-4a27-9292-91e31d84e588"
+CIRCUIT_SHA256 = "82615040f5110c37b3802dee1d001c3fc04e144843815d77ec760f3f6ccf774f"
 
 
 def load(path):
@@ -47,8 +49,12 @@ def gates(experiment_id):
         errors.append(f"experiment already present in local ledger: {experiment_id}")
     intent = V3 / "jobs" / experiment_id / "submission_intent.json"
     submission = V3 / "jobs" / experiment_id / "submission.json"
-    if intent.exists() or submission.exists():
+    if submission.exists():
         errors.append(f"local submission artifact already exists: {experiment_id}")
+    if intent.exists():
+        intent_payload = load(intent)
+        if intent_payload.get("status") not in {"SUBMISSION_FAILED_NO_JOB_CREATED"}:
+            errors.append(f"local submission intent is unresolved: {experiment_id}")
     if not costs:
         errors.append("fresh 50-shot primary cost missing")
     elif float(costs[0]["predicted_hqc"]) > 25:
@@ -88,16 +94,23 @@ def main():
         raise SystemExit(json.dumps({"status": "DUPLICATE_PROVIDER_JOB", "name": name, "matches": duplicates}, indent=2))
     cost_summary = load(V3 / "costing" / "v3_cost_summary.json")
     primary_cost_row = next(row for row in cost_summary["rows"] if row["label"] == "primary_50")
-    hugr_ref = qnx.hugr.get(id=primary_cost_row["hugr_reference"])
+    circuit_ref = qnx.circuits.get(id=CIRCUIT_REFERENCE)
     job_dir = V3 / "jobs" / args.experiment_id
-    job_dir.mkdir(parents=True, exist_ok=False)
+    job_dir.mkdir(parents=True, exist_ok=True)
     timestamp = datetime.now(timezone.utc).isoformat()
     intent = {"schema_version": 1, "status": "SUBMISSION_IN_FLIGHT", "protocol": PROTOCOL_ID, "experiment_id": args.experiment_id, "device": "H2-1", "shots": 50, "max_cost_hqc": 25, "prospective_name": name, "hugr_sha256": HUGR, "created_utc": timestamp, "warning": "If the provider call returns a job but local write fails, query Nexus before any retry."}
     (job_dir / "submission_intent.json").write_text(json.dumps(intent, indent=2) + "\n", encoding="utf-8")
-    job = qnx.start_execute_job(programs=[hugr_ref], n_shots=[50], n_qubits=[40], max_cost=[25], backend_config=qnx.QuantinuumConfig(device_name="H2-1"), project=project, name=name, description="BUDGET-SQD H2 v3 confirmatory r5 job; exactly 50 shots, independent job, no batching.")
+    try:
+        job = qnx.start_execute_job(programs=[circuit_ref], n_shots=[50], n_qubits=[40], max_cost=[25], backend_config=qnx.QuantinuumConfig(device_name="H2-1"), project=project, name=name, description="BUDGET-SQD H2 v3 confirmatory r5 job; exactly 50 shots, independent job, no batching.")
+    except Exception as exc:
+        failure = {"schema_version": 1, "experiment_id": args.experiment_id, "prospective_name": name, "attempted_utc": datetime.now(timezone.utc).isoformat(), "provider_job_created": False, "actual_hqc": 0.0, "error_type": type(exc).__name__, "error": str(exc), "retry_policy": "one corrected technical submission is permitted only after exact-name Nexus duplicate check"}
+        (job_dir / "provider_error.json").write_text(json.dumps(failure, indent=2) + "\n", encoding="utf-8")
+        intent.update({"status": "SUBMISSION_FAILED_NO_JOB_CREATED", "provider_job_created": False, "provider_error_path": str((job_dir / "provider_error.json").relative_to(ROOT)), "retry_count": int(intent.get("retry_count", 0)) + 1})
+        (job_dir / "submission_intent.json").write_text(json.dumps(intent, indent=2) + "\n", encoding="utf-8")
+        raise
     job_id = str(getattr(job, "id", job))
     submitted = datetime.now(timezone.utc).isoformat()
-    submission = {"schema_version": 1, "protocol": PROTOCOL_ID, "experiment_id": args.experiment_id, "role": "confirmatory", "device": "H2-1", "shots": 50, "max_cost_hqc": 25, "predicted_hqc": cost["predicted_hqc"], "confidence_percent": cost["confidence_percent"], "hugr_sha256": HUGR, "hugr_reference": primary_cost_row["hugr_reference"], "job_reference": job_id, "prospective_name": name, "provider_status_at_submission": str(getattr(job, "last_status", "SUBMITTED")), "submitted_utc": submitted, "retry_of": None, "pooled": False, "fallback_used": False, "physical_jobs_submitted": 1, "cost_estimate_record": "v3_cost_summary.json#primary_50", "duplicate_check": {"local_ledger": True, "nexus_exact_name_matches": duplicates}}
+    submission = {"schema_version": 1, "protocol": PROTOCOL_ID, "experiment_id": args.experiment_id, "role": "confirmatory", "device": "H2-1", "shots": 50, "max_cost_hqc": 25, "predicted_hqc": cost["predicted_hqc"], "confidence_percent": cost["confidence_percent"], "hugr_sha256": HUGR, "circuit_reference": CIRCUIT_REFERENCE, "uploaded_circuit_sha256": CIRCUIT_SHA256, "job_reference": job_id, "prospective_name": name, "provider_status_at_submission": str(getattr(job, "last_status", "SUBMITTED")), "submitted_utc": submitted, "retry_of": None, "pooled": False, "fallback_used": False, "physical_jobs_submitted": 1, "cost_estimate_record": "v3_cost_summary.json#primary_50", "duplicate_check": {"local_ledger": True, "nexus_exact_name_matches": duplicates}}
     (job_dir / "submission.json").write_text(json.dumps(submission, indent=2) + "\n", encoding="utf-8")
     intent.update({"status": "SUBMITTED", "job_reference": job_id, "submitted_utc": submitted})
     (job_dir / "submission_intent.json").write_text(json.dumps(intent, indent=2) + "\n", encoding="utf-8")
