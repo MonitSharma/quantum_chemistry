@@ -1,6 +1,6 @@
 # BUDGET-SQD final scientific report
 
-Status: **interim v3 confirmation; confirm-01 terminally analyzed**  
+Status: **interim v3 confirmation; confirm-01 and confirm-02 terminally analyzed**  
 Branch: `main`  
 Candidate: `generation_2_hybrid_angle_3`  
 Scientific HUGR: `82bac7c068d31a52332068d697351f93ca0d3b735944e48493cd9790dfe0df4b`
@@ -56,9 +56,11 @@ returned 33/50 particle-sector-valid shots and 9 anchor-novel determinants at
 r=5. `G_Q=0.000001555531397912091 E_h` was positive, but registered excess was
 `-0.00151075981952431 E_h`; the classification is
 `REGISTERED_CLASSICAL_STRONGER`. This is not a provider failure and is not
-retried. Confirm-02 (`374c9acb-bf59-4b4a-ba9a-9ad07a69e3a2`) was then submitted
-as the next sequential job; its result and final cost are pending. Confirm-03
-is not submitted.
+retried. Confirm-02 (`374c9acb-bf59-4b4a-ba9a-9ad07a69e3a2`) then completed at
+19.93 HQC with 35/50 particle-sector-valid shots and 7 anchor-novel
+determinants. Its `G_Q=0.00007658183236003424 E_h` was positive, but registered
+excess was `-0.0014357335185621878 E_h`; it is classified
+`REGISTERED_CLASSICAL_STRONGER` and is not retried. Confirm-03 is not submitted.
 
 ## Claim discipline
 

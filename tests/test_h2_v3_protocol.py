@@ -26,7 +26,7 @@ def test_v3_ledger_tracks_terminal_confirmatory_job():
     assert row["scientific_result"] == "REGISTERED_CLASSICAL_STRONGER"
     assert ledger["jobs_submitted"] == 2
     assert ledger["primary_jobs_submitted"] == 2
-    assert ledger["v3_incremental_actual_hqc"] == 19.93
+    assert ledger["v3_incremental_actual_hqc"] == 39.86
     assert ledger["absolute_incremental_cap_hqc"] == 95.0
 
 

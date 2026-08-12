@@ -106,7 +106,7 @@
       "experiment_id": "h2_v3_r5_confirm_02",
       "role": "confirmatory",
       "shots": 50,
-      "status": "submitted_pending_analysis",
+      "status": "completed_analyzed",
       "job_reference": "374c9acb-bf59-4b4a-ba9a-9ad07a69e3a2"
     },
     {
@@ -117,7 +117,7 @@
     }
   ],
   "v2_lifetime_hqc_before_v3": 53.98,
-  "v3_incremental_hqc": 19.93,
+  "v3_incremental_hqc": 39.86,
   "pending_helios_job": "9c5a8c9d-9c68-43fd-97ac-fe66a3edc13a",
   "helios_is_separate_stratum": true,
   "last_submitted_experiment_id": "h2_v3_r5_confirm_02",
@@ -130,6 +130,18 @@
     "supports_r5": true,
     "GQ_r5": 1.555531397912091e-06,
     "deltaG_registered_r5": -0.00151075981952431,
+    "actual_hqc": 19.93,
+    "classification": "REGISTERED_CLASSICAL_STRONGER",
+    "retry_authorized": false
+  },
+  "confirm_02_terminal_analysis": {
+    "provider_status": "COMPLETED",
+    "shots_returned": 50,
+    "particle_valid": 35,
+    "anchor_novel_r5": 7,
+    "supports_r5": true,
+    "GQ_r5": 0.00007658183236003424,
+    "deltaG_registered_r5": -0.0014357335185621878,
     "actual_hqc": 19.93,
     "classification": "REGISTERED_CLASSICAL_STRONGER",
     "retry_authorized": false

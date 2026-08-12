@@ -82,6 +82,6 @@ must be used for the benchmark commands.
 - [x] Completed fresh H2-1SC costing: 21 HQC at 95% confidence for the primary and optional near-zero 50-shot circuits.
 - [x] Completed zero-HQC support anatomy, determinant utility diagnostics, post-frozen classical robustness, figures, tables, and manuscript updates.
 - [x] Submitted v3 confirm-01 after duplicate checks; it completed at 19.93 HQC with a support-feasible but registered-classical-stronger outcome.
-- [x] Submitted exactly one next-sequential v3 confirm-02 job after a clean-tree/fresh-cost gate; it is pending recovery and no confirm-03 job has been submitted.
+- [x] Submitted exactly one next-sequential v3 confirm-02 job after a clean-tree/fresh-cost gate; it completed at 19.93 HQC with a support-feasible but registered-classical-stronger outcome.
 - [x] Preserved the separate Helios-1 10-shot smoke job, which remains queued and is never pooled with H2-1 evidence.
-- [ ] Recover terminal v3 results, analyze each independent job, decide the optional-control gate, and write the final outcome class.
+- [ ] Submit and recover the final predeclared v3 confirm-03 slot, decide the optional-control gate, and write the final outcome class.
