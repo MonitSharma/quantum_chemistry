@@ -17,15 +17,15 @@ def test_v3_protocol_freezes_r5_without_rescuing_r10():
 
 def test_v3_ledger_tracks_terminal_confirmatory_job():
     ledger = json.loads((V3 / "hqc_ledger.json").read_text(encoding="utf-8"))
-    assert len(ledger["rows"]) == 1
-    row = ledger["rows"][0]
+    assert len(ledger["rows"]) == 2
+    row = next(item for item in ledger["rows"] if item["experiment_id"] == "h2_v3_r5_confirm_01")
     assert row["experiment_id"] == "h2_v3_r5_confirm_01"
     assert row["status"] == "completed"
     assert row["job_id"] == "ff8d886e-17a0-432e-8862-833de8ea2214"
     assert row["actual_hqc"] == 19.93
     assert row["scientific_result"] == "REGISTERED_CLASSICAL_STRONGER"
-    assert ledger["jobs_submitted"] == 1
-    assert ledger["primary_jobs_submitted"] == 1
+    assert ledger["jobs_submitted"] == 2
+    assert ledger["primary_jobs_submitted"] == 2
     assert ledger["v3_incremental_actual_hqc"] == 19.93
     assert ledger["absolute_incremental_cap_hqc"] == 95.0
 
@@ -45,14 +45,18 @@ def test_v3_submission_metadata_is_sequential_and_protocol_safe():
     for row in ledger["rows"]:
         submission_path = V3 / "jobs" / row["experiment_id"] / "submission.json"
         submission = json.loads(submission_path.read_text(encoding="utf-8"))
-        status = json.loads(
-            (submission_path.parent / "provider_status.json").read_text(encoding="utf-8")
-        )
         assert submission["device"] == "H2-1"
         assert submission["shots"] == 50
         assert submission["pooled"] is False
         assert submission["fallback_used"] is False
-        assert status["job_reference"] == submission["job_reference"] == row["job_id"]
+        assert submission["job_reference"] == row["job_id"]
+        status_path = submission_path.parent / "provider_status.json"
+        if not status_path.exists():
+            assert row["status"] == "submitted"
+            assert row["actual_hqc"] is None
+            continue
+        status = json.loads(status_path.read_text(encoding="utf-8"))
+        assert status["job_reference"] == submission["job_reference"]
         assert status["provider_status"] in {
             "JobStatusEnum.QUEUED",
             "JobStatusEnum.RUNNING",

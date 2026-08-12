@@ -42,7 +42,8 @@ The v3 primary job is:
 |---|---|---|---:|---|
 | `h2_v3_r5_confirm_01` | `ff8d886e-17a0-432e-8862-833de8ea2214` | completed | 50 | 33 valid; 9 anchor-novel r=5; `G_Q=0.000001555531397912091 E_h`; registered excess `-0.00151075981952431 E_h`; 19.93 HQC; `REGISTERED_CLASSICAL_STRONGER` |
 
-No confirm-02 or confirm-03 job has been submitted. Confirm-01 is support-
+Confirm-02 (`374c9acb-bf59-4b4a-ba9a-9ad07a69e3a2`) is now submitted and
+pending recovery; confirm-03 has not been submitted. Confirm-01 is support-
 feasible and has positive fixed-budget utility, but it does not beat the
 registered classical continuation. This is a valid negative scientific result,
 not a provider failure, and it is not retried.
@@ -99,7 +100,7 @@ replication-level conclusions remain pending until the v3 sequence is finished.
 |---:|---|---|
 | 1 | Did emulator generation 2 reproduce? | Yes, five successful independent 100-shot Helios-1E jobs, with candidate-specific qualifications. |
 | 2 | Did physical H2 produce anchor-novel support? | Yes; v2 25- and 50-shot jobs produced 5 and 6 anchor-novel determinants. |
-| 3 | Was `r=5` discovery replicated prospectively? | Not yet; confirm-01 is one completed prospective observation, with confirm-02 next. |
+| 3 | Was `r=5` discovery replicated prospectively? | Not yet; confirm-01 is one completed prospective observation and confirm-02 is pending recovery. |
 | 4 | What fraction of confirmatory jobs supported `r=5`? | 1/1 completed v3 job (100% so far); replication denominator is not complete. |
 | 5 | What fraction had positive `G_Q`? | 1/1 completed v3 job (100% so far). |
 | 6 | What fraction beat the registered classical continuation? | 0/1 completed v3 jobs (0% so far). |
@@ -116,4 +117,4 @@ replication-level conclusions remain pending until the v3 sequence is finished.
 | 17 | What is the pending Helios status? | Job `9c5a8c9d-9c68-43fd-97ac-fe66a3edc13a` remains queued with no result or final cost. |
 | 18 | What is the strongest defensible claim? | Candidate-specific emulator reproducibility plus one prospective H2-1 observation with support-feasible positive `r=5` utility; confirm-01 did not beat the registered classical continuation. |
 | 19 | What remains unsupported? | Quantum advantage, speedup, chemical accuracy, generic selected-CI superiority, emulator-to-hardware prediction, and chemistry-design causality. |
-| 20 | Is another physical experiment necessary? | Confirm-02 remains authorized by the predeclared sequential v3 protocol if the clean-tree and cost gates pass; no Helios job or optional control is authorized by this update. |
+| 20 | Is another physical experiment necessary? | Confirm-02 is already submitted; no further physical experiment is authorized until it is recovered and analyzed. No Helios job or optional control is authorized by this update. |

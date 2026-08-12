@@ -81,6 +81,7 @@ must be used for the benchmark commands.
 - [x] Registered and committed protocol `h2-physical-transfer-v3-r5-confirmation` before submission, with a new-study `K=100,r=5` endpoint and exactly 50 shots per job.
 - [x] Completed fresh H2-1SC costing: 21 HQC at 95% confidence for the primary and optional near-zero 50-shot circuits.
 - [x] Completed zero-HQC support anatomy, determinant utility diagnostics, post-frozen classical robustness, figures, tables, and manuscript updates.
-- [x] Submitted exactly one v3 confirmatory H2-1 job after duplicate checks; confirm-01 completed at 19.93 HQC with support-feasible but registered-classical-stronger outcome; no confirm-02/03 job has yet been submitted.
+- [x] Submitted v3 confirm-01 after duplicate checks; it completed at 19.93 HQC with a support-feasible but registered-classical-stronger outcome.
+- [x] Submitted exactly one next-sequential v3 confirm-02 job after a clean-tree/fresh-cost gate; it is pending recovery and no confirm-03 job has been submitted.
 - [x] Preserved the separate Helios-1 10-shot smoke job, which remains queued and is never pooled with H2-1 evidence.
 - [ ] Recover terminal v3 results, analyze each independent job, decide the optional-control gate, and write the final outcome class.

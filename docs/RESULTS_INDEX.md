@@ -11,7 +11,7 @@ This is the navigation page for the evidence on `main`. It separates scientific 
 | Did physical H2-1 establish the primary `r=10` endpoint? | No; support was 5/10 and 6/10 in the two discovery jobs | [`primary_25/analysis.json`](../results/budget_sqd_2fe2s/physical_h2/v2/discovery/primary_25/analysis.json), [`primary_50/analysis.json`](../results/budget_sqd_2fe2s/physical_h2/v2/discovery/primary_50/analysis.json) |
 | Did the study establish quantum advantage? | No | [`claim_audit.json`](../results/budget_sqd_2fe2s/physical_h2/claim_audit.json) |
 | Is chemistry-informed design causality established? | No; emulator controls were incomplete | [`CLAIM_LEDGER.md`](../results/budget_sqd_2fe2s/CLAIM_LEDGER.md), [`generation_2_provider_failure_analysis.md`](../results/budget_sqd_2fe2s/generation_2_provider_failure_analysis.md) |
-| Is the new v3 physical replication complete? | No; confirm-01 is terminally analyzed, with confirm-02 next | [`v3/hqc_ledger.json`](../results/budget_sqd_2fe2s/physical_h2/v3/hqc_ledger.json), [`v3/protocol.json`](../results/budget_sqd_2fe2s/physical_h2/v3/protocol.json) |
+| Is the new v3 physical replication complete? | No; confirm-01 is terminally analyzed and confirm-02 is submitted pending recovery | [`v3/hqc_ledger.json`](../results/budget_sqd_2fe2s/physical_h2/v3/hqc_ledger.json), [`v3/protocol.json`](../results/budget_sqd_2fe2s/physical_h2/v3/protocol.json) |
 
 ## 2. Frozen scientific definition
 

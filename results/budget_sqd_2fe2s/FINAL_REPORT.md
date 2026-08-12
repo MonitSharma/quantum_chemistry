@@ -31,8 +31,9 @@ shots, 9 anchor-novel determinants at r=5, and final cost 19.93 HQC. The
 fixed-budget gain was positive (`1.555531397912091e-6 Eh`), but the registered
 classical excess was negative (`-0.00151075981952431 Eh`), so its classification
 is `REGISTERED_CLASSICAL_STRONGER`. This is not a provider failure and is not
-retried. Confirm-02 is the next sequential primary job under the unchanged
-prospective protocol.
+retried. Confirm-02 (`374c9acb-bf59-4b4a-ba9a-9ad07a69e3a2`) was then submitted
+as the next sequential primary job under the unchanged prospective protocol;
+its result and final cost are pending recovery.
 
 Zero-HQC v3 analyses are under
 `physical_h2/v3/zero_hqc_analysis/`, post-frozen classical robustness under

@@ -56,7 +56,9 @@ returned 33/50 particle-sector-valid shots and 9 anchor-novel determinants at
 r=5. `G_Q=0.000001555531397912091 E_h` was positive, but registered excess was
 `-0.00151075981952431 E_h`; the classification is
 `REGISTERED_CLASSICAL_STRONGER`. This is not a provider failure and is not
-retried. Confirm-02 and confirm-03 are not submitted.
+retried. Confirm-02 (`374c9acb-bf59-4b4a-ba9a-9ad07a69e3a2`) was then submitted
+as the next sequential job; its result and final cost are pending. Confirm-03
+is not submitted.
 
 ## Claim discipline
 
