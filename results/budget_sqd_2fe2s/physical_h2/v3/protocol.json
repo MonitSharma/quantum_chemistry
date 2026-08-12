@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "protocol_id": "h2-physical-transfer-v3-r5-confirmation",
+  "status": "PROSPECTIVELY_REGISTERED_NO_JOBS_SUBMITTED",
+  "device": "H2-1",
+  "candidate_id": "generation_2_hybrid_angle_3",
+  "active_space": {"electrons": 30, "spatial_orbitals": 20, "qubits": 40, "n_alpha": 15, "n_beta": 15},
+  "scientific_hugr_sha256": "82bac7c068d31a52332068d697351f93ca0d3b735944e48493cd9790dfe0df4b",
+  "historical_protocol": {
+    "v2_status": "CLOSED_AFTER_DISCOVERY_50",
+    "original_primary": {"K": 100, "r": 10},
+    "original_secondary": {"K": 100, "r": 5},
+    "r10_status": "SUPPORT_LIMITED_IN_V2_25_AND_V2_50",
+    "v3_does_not_rescue_or_redefine_r10": true
+  },
+  "primary_endpoint": {"K": 100, "r": 5, "shot_count_per_job": 50},
+  "replication_unit": "independent_Nexus_execute_job",
+  "max_primary_jobs": 3,
+  "attempt_batching": false,
+  "classification": {
+    "success": "R5_CONFIRMATORY_SUCCESS",
+    "support_shortfall": "R5_SUPPORT_SHORTFALL",
+    "other": ["UTILITY_NONPOSITIVE", "REGISTERED_CLASSICAL_STRONGER", "TECHNICAL_FAILURE"]
+  },
+  "composite_success": [
+    "at_least_5_particle_valid_anchor_novel_determinants",
+    "no_fallback",
+    "final_cardinality_exactly_100",
+    "GQ_K100_r5_positive",
+    "deltaG_registered_K100_r5_positive"
+  ],
+  "frozen_rules": {
+    "ordering": "frequency_descending,first_seen_shot_ascending,alpha_ascending,beta_ascending",
+    "hamiltonian_reranking": false,
+    "classical_padding": false,
+    "fallback": false,
+    "angle_optimization": false,
+    "shot_pooling": false,
+    "h2_helios_pooling": false
+  },
+  "cost_gate": {
+    "fresh_primary_cost_required": true,
+    "fresh_near_zero_cost_required_before_optional_control": true,
+    "max_single_job_hqc": 25,
+    "primary_hard_cap_hqc": 70,
+    "optional_control_hard_cap_hqc": 25,
+    "absolute_incremental_hard_cap_hqc": 95,
+    "historical_cost_is_authorization": false
+  },
+  "optional_control": {
+    "name": "matched_depth near-zero",
+    "max_jobs": 1,
+    "shots": 50,
+    "requires_at_least_two_positive_v3_GQ": true,
+    "requires_preferably_two_positive_registered_excess": true,
+    "is_automatic": false,
+    "causal_attribution_claim_permitted": false
+  },
+  "provider_failure_policy": {
+    "max_retry_per_technical_failure": 1,
+    "retry_requires_duplicate_check": true,
+    "support_shortfall_is_not_provider_failure": true,
+    "negative_result_is_not_provider_failure": true
+  },
+  "required_pre_submission_gates": [
+    "working_tree_clean",
+    "branch_main",
+    "protocol_committed",
+    "candidate_and_hugr_match",
+    "fresh_cost_estimate_present",
+    "remaining_hqc_sufficient",
+    "no_duplicate_experiment_id",
+    "no_equivalent_provider_job",
+    "validator_passed",
+    "explicit_submit_flags"
+  ],
+  "initial_jobs": [
+    {"experiment_id": "h2_v3_r5_confirm_01", "role": "confirmatory", "shots": 50, "status": "not_submitted"},
+    {"experiment_id": "h2_v3_r5_confirm_02", "role": "confirmatory", "shots": 50, "status": "not_submitted"},
+    {"experiment_id": "h2_v3_r5_confirm_03", "role": "confirmatory", "shots": 50, "status": "not_submitted"}
+  ],
+  "v2_lifetime_hqc_before_v3": 53.98,
+  "v3_incremental_hqc": 0.0,
+  "pending_helios_job": "9c5a8c9d-9c68-43fd-97ac-fe66a3edc13a",
+  "helios_is_separate_stratum": true
+}
