@@ -1,8 +1,13 @@
 # H2-1 v3 fresh cost-only report
 
-No physical execution job was submitted. The exact 50-shot frozen primary and matched-depth near-zero control were costed through the Helios-1SC syntax checker.
+During this cost-only phase, no physical execution job was submitted. The
+exact 50-shot frozen primary and matched-depth near-zero control were costed
+through the Helios-1SC syntax checker. A later, separately recorded v3 primary
+submission is tracked under `../jobs/h2_v3_r5_confirm_01/` and is currently
+queued; it is not part of the cost-only call records below.
 
 - `primary_50`: **21 HQC**, confidence 95%
 - `near_zero_50`: **21 HQC**, confidence 95%
 
-Physical jobs submitted: **0**. Real HQC spent: **0**.
+Cost-only jobs submitted: **0**. HQC charged by costing: **0**. See
+`../hqc_ledger.json` for the current physical execution ledger.
