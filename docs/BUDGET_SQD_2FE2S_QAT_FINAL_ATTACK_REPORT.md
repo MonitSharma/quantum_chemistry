@@ -120,6 +120,23 @@ RESULTS_INDEX.md. A larger measured-support recovery attempt was stopped
 after 276 seconds before any result was written because the first
 selected-CI expansion remained CPU-bound; that runtime limitation is preserved
 separately and is not treated as a negative energy result.
+
+### Measured-support recovery and architecture diagnostics
+
+The measured-only `K=500` recovery-order screen compared the frozen frequency
+ordering with deterministic excitation-rank and spin-sector round-robin
+orderings. Frequency ordering remained best at `-116.30948786955302 Eh`;
+the rank-balanced and spin-balanced orderings reached `-116.26999410730636 Eh`
+and `-116.307138005506 Eh`, respectively. This indicates that the recovery
+ordering itself is not the dominant missing-support problem.
+
+A bounded one-iteration EN selected-CI expansion from a 99-determinant measured
+anchor, with a reduced coefficient core of 20, returned a 500-determinant basis
+at `-116.35539948697607 Eh` with residual `4.815588232908657e-14`. It is below
+the prior recovery-axis best and is therefore a diagnostic, not a new primary
+result. A geometry-defined 20-edge cross-spin Jastrow screen was stopped at a
+300-second local runtime before any sample was returned; it consumed zero HQC
+and is recorded only as a simulator-cost limitation.
 22. **Any local candidate reached -116.55:** No.
 23. **Any local candidate reached -116.58:** No.
 24. **Any local candidate reached -116.60:** No.
@@ -148,7 +165,7 @@ separately and is not treated as a negative energy result.
 47. **QAT submission ready:** No.
 48. **Exact issue body to submit:** None should be submitted now. The required stopping state is `QAT_SUBMISSION_READY_FOR_HUMAN_REVIEW` only after a certified energy beats the refreshed live target; this condition is not met.
 49. **Strongest defensible publication claim:** “A reproducible fixed-budget BUDGET-SQD workflow generated useful determinant support on a frozen shallow circuit and showed candidate-specific fixed-budget utility on matched H2-1 evidence, while correlated-support limitations, QAT-target crossing, and chemistry-design attribution remain unresolved.”
-50. **Exact next action:** Keep execution at zero HQC; retain the corrected cuTensorNet and held-out graph evidence, then test a different correlated graph or a cheaper measured-support recovery implementation toward `-116.58 Eh`. Do not request emulator costing or submit a physical job until the local gate is met.
+50. **Exact next action:** Keep execution at zero HQC; retain the corrected cuTensorNet, measured-support recovery diagnostics, and held-out graph evidence, then pursue only a bounded sampler/recovery design with a credible path toward `-116.58 Eh`. Do not request emulator costing or submit a physical job until the local gate is met.
 
 ## Current B5 gate
 

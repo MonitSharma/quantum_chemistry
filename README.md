@@ -63,7 +63,13 @@ QAT-target recovery.
 The determinant-hash held-out graph follow-up was weaker: its best completed
 1,000-shot screen reached 63 unique determinants and 0.7434 guided-support
 weight, remaining support-short at K=100. The result is preserved as a
-zero-HQC negative design diagnostic.
+zero-HQC negative design diagnostic. A measured-only K=500 recovery-order
+diagnostic kept frequency ordering as the best endpoint at
+`-116.30948786955302 Eh`; balanced excitation-rank and spin-sector orderings
+were weaker. A bounded one-iteration reduced-core recovery reached
+`-116.35539948697607 Eh`, below the existing recovery-axis best, while a denser
+20-edge cross-spin architecture exceeded the local 300-second simulator limit
+without returning a sample. These diagnostics do not open the local gate.
 
 ## Current v3 confirmation gate
 

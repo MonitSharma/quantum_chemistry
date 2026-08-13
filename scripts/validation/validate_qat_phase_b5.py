@@ -68,6 +68,9 @@ def main() -> int:
         "covariance": ROOT / "results/qat_phase_b5_2fe2s/local_sampling/guided_support_sampler_J8_cov_1k.json",
     }
     guided_runtime_path = ROOT / "results/qat_phase_b5_2fe2s/recovery/large_support_recovery_runtime_diagnostic.json"
+    measured_ordering_path = ROOT / "results/qat_phase_b5_2fe2s/recovery/measured_recovery_ordering_screen.json"
+    fast_recovery_path = ROOT / "results/qat_phase_b5_2fe2s/recovery/large_support_recovery_fast_screen.json"
+    architecture_runtime_path = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/cross_spin_architecture_runtime_diagnostic.json"
     recovery_followups = {
         "combined_j16": {
             "path": ROOT / "results/qat_phase_b5_2fe2s/recovery/canonical_lucj_structured_recovery_combined_j16_en_core118_batch100.json",
@@ -167,6 +170,9 @@ def main() -> int:
     guided_graph = read_json(guided_graph_path, errors)
     guided_screens = {label: read_json(path, errors) for label, path in guided_screen_paths.items()}
     guided_runtime = read_json(guided_runtime_path, errors)
+    measured_ordering = read_json(measured_ordering_path, errors)
+    fast_recovery = read_json(fast_recovery_path, errors)
+    architecture_runtime = read_json(architecture_runtime_path, errors)
 
     fcidump = ROOT / "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump"
     if not fcidump.exists() or sha256(fcidump) != EXPECTED_FCIDUMP_SHA:
@@ -379,6 +385,26 @@ def main() -> int:
         errors.append("guided-support main screen must contain one 1,000-shot candidate")
     if guided_runtime.get("status") != "LOCAL_ZERO_HQC_LARGE_MEASURED_SUPPORT_RECOVERY_RUNTIME_LIMIT" or guided_runtime.get("completed_variants") != 0:
         errors.append("large measured-support recovery runtime diagnostic is missing or inconsistent")
+    if measured_ordering.get("status") != "LOCAL_ZERO_HQC_MEASURED_SUPPORT_RECOVERY_ORDERING_DIAGNOSTIC" or measured_ordering.get("target_size") != 500:
+        errors.append("measured-support recovery-order diagnostic is missing or invalid")
+    ordering_results = measured_ordering.get("results", [])
+    if len(ordering_results) != 3 or any(row.get("returned_basis_size") != 500 or row.get("status") != "RECOVERED" for row in ordering_results):
+        errors.append("measured-support recovery-order diagnostic lacks three complete K=500 rows")
+    if any(measured_ordering.get(key) != 0 for key in ("new_emulator_hqc", "new_physical_hqc", "provider_calls")):
+        errors.append("measured-support recovery-order diagnostic reports quantum/provider activity")
+    frequency_row = next((row for row in ordering_results if row.get("ordering") == "frequency_top_k"), {})
+    if frequency_row.get("energy_Eh") != -116.30948786955302:
+        errors.append("measured-support recovery-order frequency endpoint changed unexpectedly")
+    if fast_recovery.get("status") != "LOCAL_ZERO_HQC_LARGE_MEASURED_SUPPORT_RECOVERY_SCREEN" or len(fast_recovery.get("runs", [])) != 1:
+        errors.append("bounded measured-support recovery screen is missing or invalid")
+    else:
+        fast_row = fast_recovery["runs"][0]
+        if fast_row.get("returned_basis_size") != 500 or fast_row.get("final_energy_Eh") != -116.35539948697607 or not isinstance(fast_row.get("final_residual_norm"), (int, float)):
+            errors.append("bounded measured-support recovery screen final solve is invalid")
+    if any(fast_recovery.get(key) != 0 for key in ("new_emulator_hqc", "new_physical_hqc", "provider_calls")):
+        errors.append("bounded measured-support recovery screen reports quantum/provider activity")
+    if architecture_runtime.get("status") != "LOCAL_ZERO_HQC_CROSS_SPIN_ARCHITECTURE_RUNTIME_LIMIT" or architecture_runtime.get("completed_candidates") != 0 or architecture_runtime.get("raw_sample_archive_written") is not False:
+        errors.append("dense cross-spin architecture runtime diagnostic is missing or inconsistent")
     if any(sampler_2k.get(key) != 0 for key in ("provider_calls", "new_emulator_hqc", "new_physical_hqc")):
         errors.append("2,000-shot canonical sampler artifact reports quantum/provider activity")
     sampler_2k_results = sampler_2k.get("results", [])

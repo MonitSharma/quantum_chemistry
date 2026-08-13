@@ -36,6 +36,9 @@ support weight, with no K=100 recovery because of support shortfall.
 - [guided-support J8/L2/scale=4 screen](../results/qat_phase_b5_2fe2s/local_sampling/guided_support_sampler_screen.json)
 - [guided-support angle/graph scan artifacts](../results/qat_phase_b5_2fe2s/local_sampling/)
 - [large-support recovery runtime diagnostic](../results/qat_phase_b5_2fe2s/recovery/large_support_recovery_runtime_diagnostic.json)
+- [measured-only recovery-order diagnostic](../results/qat_phase_b5_2fe2s/recovery/measured_recovery_ordering_screen.json)
+- [bounded measured-support recovery screen](../results/qat_phase_b5_2fe2s/recovery/large_support_recovery_fast_screen.json)
+- [dense cross-spin architecture runtime diagnostic](../results/qat_phase_b5_2fe2s/local_sampling/cross_spin_architecture_runtime_diagnostic.json)
 - [B5 recovery table](../results/qat_phase_b5_2fe2s/tables/table_06_recovery.csv)
 
 | Question | Answer | Evidence |

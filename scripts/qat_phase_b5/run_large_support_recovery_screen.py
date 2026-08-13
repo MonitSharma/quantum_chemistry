@@ -23,6 +23,7 @@ sys.path.insert(0, str(ROOT))
 from chemistry.budget_sqd.determinants import Determinant
 from chemistry.budget_sqd.dynamic_sci import records_to_dict, run_dynamic_sci
 from chemistry.budget_sqd.fixed_budget import ordered_determinant_hash, rank_quantum_samples
+from chemistry.budget_sqd.fixed_subspace_solver import solve_exact_joint_subspace
 from scripts.qat_phase_b2.run_phase_b2 import load_integrals
 
 NELEC = (15, 15)
@@ -55,7 +56,7 @@ def load_ordering(path: Path, candidate: str | None) -> tuple[list[Determinant],
     }
 
 
-def run_one(anchor: list[Determinant], h1e, eri, ecore, method: str, anchor_size: int, target_size: int, batch_size: int, coefficient_core: int) -> dict:
+def run_one(anchor: list[Determinant], h1e, eri, ecore, method: str, anchor_size: int, target_size: int, batch_size: int, coefficient_core: int, max_iterations: int) -> dict:
     started = time.perf_counter()
     initial = anchor[:anchor_size]
     trace: dict[Determinant, dict] = {}
@@ -69,20 +70,25 @@ def run_one(anchor: list[Determinant], h1e, eri, ecore, method: str, anchor_size
         max_determinants=target_size,
         batch_size=batch_size,
         coefficient_core=coefficient_core,
-        max_iterations=12,
+        max_iterations=max_iterations,
         trace=trace,
     )
     terminal = records[-1] if records else None
+    final = solve_exact_joint_subspace(basis, h1e, eri, ecore, NELEC)
     return {
         "method": method,
         "anchor_size": anchor_size,
         "target_size": target_size,
         "batch_size": batch_size,
         "coefficient_core": coefficient_core,
+        "max_iterations": max_iterations,
         "status": "RECOVERED" if len(basis) >= target_size else "SUPPORT_SHORTFALL",
         "returned_basis_size": len(basis),
         "terminal_energy_Eh": None if terminal is None else float(terminal.energy_Eh),
         "terminal_residual_norm": None if terminal is None else float(terminal.residual_norm),
+        "final_energy_Eh": float(final.variational_energy),
+        "final_residual_norm": float(final.residual_norm),
+        "final_converged": bool(final.converged),
         "records": records_to_dict(records),
         "basis_hash_ordered": ordered_determinant_hash(basis),
         "anchor_hash_ordered": ordered_determinant_hash(initial),
@@ -101,14 +107,17 @@ def main() -> int:
     parser.add_argument("--target-size", type=int, default=500)
     parser.add_argument("--batch-size", type=int, default=100)
     parser.add_argument("--coefficient-core", type=int, default=99)
+    parser.add_argument("--max-iterations", type=int, default=12)
     args = parser.parse_args()
+    if args.max_iterations <= 0:
+        parser.error("max-iterations must be positive")
     samples = args.samples if args.samples.is_absolute() else ROOT / args.samples
     ordering, metadata = load_ordering(samples, args.candidate)
     if any(size <= 0 or size > len(ordering) for size in args.anchor_sizes):
         parser.error("anchor sizes must be positive and fit the measured ordering")
     h1e, eri, ecore = load_integrals()
     runs = [
-        run_one(ordering, h1e, eri, ecore, method, anchor_size, args.target_size, args.batch_size, args.coefficient_core)
+        run_one(ordering, h1e, eri, ecore, method, anchor_size, args.target_size, args.batch_size, args.coefficient_core, args.max_iterations)
         for anchor_size in args.anchor_sizes
         for method in args.methods
     ]
@@ -132,8 +141,8 @@ def main() -> int:
     }
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    best = min((row for row in runs if row["terminal_energy_Eh"] is not None), key=lambda row: row["terminal_energy_Eh"])
-    print(json.dumps({"status": payload["status"], "runs": len(runs), "best": {key: best[key] for key in ("method", "anchor_size", "terminal_energy_Eh", "terminal_residual_norm", "returned_basis_size")}}, indent=2))
+    best = min(runs, key=lambda row: row["final_energy_Eh"])
+    print(json.dumps({"status": payload["status"], "runs": len(runs), "best": {key: best[key] for key in ("method", "anchor_size", "final_energy_Eh", "final_residual_norm", "returned_basis_size")}}, indent=2))
     return 0
 
 

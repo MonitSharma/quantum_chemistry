@@ -7,7 +7,7 @@
   "canonical_fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
   "state": "LOCAL_SAMPLER_WEAK",
   "state_entered": "2026-08-14",
-  "last_decision": "The guided Davidson 512 support is now a hash-linked partial reference, but a deterministic held-out covariance graph and bounded J8/J16 angle scans remained support-short at K=100. The best completed guided-graph screen had 63 unique valid determinants and 0.7434220002325532 guided-support weight at 1,000 shots; J16 and lower-angle variants were weaker. The larger measured-support recovery route was stopped after 276 seconds before producing a result because the first selected-CI expansion remained CPU-bound. The prior best valid recovery remains -116.36082921935247 Eh. No emulator or physical execution is authorized.",
+  "last_decision": "The guided Davidson 512 support is now a hash-linked partial reference, but a deterministic held-out covariance graph and bounded J8/J16 angle scans remained support-short at K=100. A measured-only K=500 recovery-order diagnostic confirmed that frequency ordering remains best at -116.30948786955302 Eh; excitation-rank and spin-sector round-robin orderings were weaker. A one-iteration reduced-core selected-CI expansion reached -116.35539948697607 Eh, below the prior recovery-axis best of -116.36082921935247 Eh. A denser geometry-defined 20-edge cross-spin architecture was stopped after its 300-second local runtime without a sample. No emulator or physical execution is authorized.",
   "live_qat_snapshot": {
     "artifact": "results/qat_phase_b5_2fe2s/reference/tracker_live_snapshot_2026-08-13.json",
     "best_live_quantum_hybrid_energy_Eh": -116.6046821,
@@ -39,6 +39,10 @@
     "guided_support_sampler_covariance": "results/qat_phase_b5_2fe2s/local_sampling/guided_support_sampler_J8_cov_1k.json",
     "large_support_recovery_runtime_diagnostic": "results/qat_phase_b5_2fe2s/recovery/large_support_recovery_runtime_diagnostic.json",
     "large_support_recovery_runner": "scripts/qat_phase_b5/run_large_support_recovery_screen.py",
+    "large_support_recovery_fast_screen": "results/qat_phase_b5_2fe2s/recovery/large_support_recovery_fast_screen.json",
+    "measured_recovery_ordering_screen": "results/qat_phase_b5_2fe2s/recovery/measured_recovery_ordering_screen.json",
+    "cross_spin_architecture_runtime_diagnostic": "results/qat_phase_b5_2fe2s/local_sampling/cross_spin_architecture_runtime_diagnostic.json",
+    "cross_spin_architecture_runner": "scripts/qat_phase_b5/run_cross_spin_architecture_screen.py",
     "frozen_b4_disposition": "results/qat_phase_b4_2fe2s/final_programme_disposition.json",
     "live_tracker_snapshot": "results/qat_phase_b5_2fe2s/reference/tracker_live_snapshot_2026-08-13.json",
     "support_gap_metrics": "results/qat_phase_b5_2fe2s/correlations/support_gap_metrics.json",
@@ -72,8 +76,8 @@
   },
   "next_gate": "LOCAL_CORRELATED_SAMPLER_GATE",
   "next_actions": [
-    "Use the corrected CUDA-Q cuTensorNet, guided-support graph screens, and recovery-axis artifacts as the numerical baseline; the best valid local endpoint is -116.36082921935247 Eh, still requiring sampler improvement toward the -116.58 Eh gate.",
-    "Do not treat the guided-support covariance graph as successful: its completed J8/J16 and angle variants remained support-short at K=100, and the larger measured-support recovery route was CPU-limited before producing a result.",
+    "Use the corrected CUDA-Q cuTensorNet, measured-only recovery-order diagnostic, guided-support graph screens, and recovery-axis artifacts as the numerical baseline; the best valid local endpoint remains -116.36082921935247 Eh, still requiring sampler improvement toward the -116.58 Eh gate.",
+    "Do not treat the guided-support covariance graph or denser geometry-defined cross-spin architecture as successful: the completed guided variants remained support-short at K=100, and the denser architecture exceeded the bounded local simulator runtime without a scientific result.",
     "Do not request emulator costing or submit emulator/physical jobs until the local correlated-sampler gate is met."
   ]
 }

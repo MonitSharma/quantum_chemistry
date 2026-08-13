@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "status": "LOCAL_ZERO_HQC_CROSS_SPIN_ARCHITECTURE_RUNTIME_LIMIT",
+  "system": "2fe_2s_30e_20o",
+  "experiment": "geometry-defined 20-edge cross-spin Jastrow architecture screen",
+  "command": "wsl.exe -d Ubuntu -- bash -lc \"cd /mnt/c/Users/monitsharma/Downloads/quantinuum-challenge && .venv-qtm/bin/python scripts/qat_phase_b5/run_cross_spin_architecture_screen.py --shots 1000 --scale 4\"",
+  "planned_candidates": [
+    "b5_onsite_cross_spin_j20_L2_S4_LUCJ",
+    "b5_shifted_cross_spin_j20_L2_S4_LUCJ"
+  ],
+  "shots_per_candidate": 1000,
+  "runtime_limit_s": 300,
+  "completed_candidates": 0,
+  "raw_sample_archive_written": false,
+  "new_emulator_hqc": 0,
+  "new_physical_hqc": 0,
+  "provider_calls": 0,
+  "interpretation": "The denser architecture was stopped after the bounded local runtime without a returned sample or scientific energy. It is a simulator-cost diagnostic only and is not evidence for or against QAT."
+}

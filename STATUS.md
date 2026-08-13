@@ -1,6 +1,6 @@
 # Current project status
 
-Updated: 2026-08-13
+Updated: 2026-08-14
 
 ## Scope
 
@@ -130,4 +130,11 @@ and 0.7434220002325532 guided-support weight, and all tested variants remained
 support-short at K=100. A larger measured-support recovery attempt was stopped
 after 276 seconds before producing a result because the first selected-CI
 expansion was CPU-bound. This is preserved as a runtime diagnostic, not an
-energy result.
+energy result. A measured-only K=500 ordering diagnostic found the original
+frequency ordering best at `-116.30948786955302 Eh`; excitation-rank and
+spin-sector round-robin orderings were weaker. A bounded one-iteration,
+reduced-core selected-CI expansion reached `-116.35539948697607 Eh`, below
+the recovery-axis best, so recovery ordering is not the missing QAT ingredient.
+A denser geometry-defined 20-edge cross-spin architecture exceeded a 300-second
+local runtime before returning samples and is recorded only as a simulator-cost
+diagnostic.
