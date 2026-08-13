@@ -10,6 +10,7 @@ from chemistry.budget_sqd.correlated_sampler import (
     _rows_from_cudaq_counts,
 )
 from chemistry.budget_sqd.secondary_sampler import PairedDoubleSpec, fermionic_double_unitary, resource_metrics as paired_resource_metrics
+from scripts.qat_phase_b5.run_structured_recovery_screen import sqd_samples_to_canonical
 
 
 def _small_spec() -> CorrelatedSamplerSpec:
@@ -99,6 +100,16 @@ def test_canonical_lucj_ordering_is_explicit_and_inverts_first_rotation():
     first, final = _ordered_givens(spec)
     assert first == (-0.1,)
     assert final == (0.1,)
+
+
+def test_structured_recovery_decoder_round_trips_asymmetric_determinant():
+    from chemistry.budget_sqd.determinants import Determinant
+
+    determinant = Determinant.from_occ_list([0, 3, 7], [1, 5, 9])
+    sqd = determinant.to_sqd_convention(10)[None, :]
+    canonical = sqd_samples_to_canonical(sqd)
+    assert canonical.shape == (1, 20)
+    assert Determinant.from_bool_array(canonical[0]) == determinant
 
 
 def test_unmeasured_circuit_contains_givens_and_controlled_phases():

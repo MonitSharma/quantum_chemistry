@@ -22,6 +22,8 @@ def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     support = json.loads((ROOT / "results/qat_phase_b5_2fe2s/correlations/support_gap_metrics.json").read_text())
     recovery = json.loads((ROOT / "results/qat_phase_b5_2fe2s/recovery/frozen_recovery_audit.json").read_text())
+    structured_path = ROOT / "results/qat_phase_b5_2fe2s/recovery/canonical_lucj_structured_recovery.json"
+    structured = json.loads(structured_path.read_text()) if structured_path.exists() else None
     design = json.loads((ROOT / "results/qat_phase_b5_2fe2s/sampler_design/correlated_sampler_design_grid.json").read_text())
     table_rows = []
     table_rows.append({"table": 1, "name": "reference-state sources and energies", "artifact": write_csv("table_01_reference_sources.csv", [
@@ -34,7 +36,10 @@ def main() -> int:
     table_rows.append({"table": 3, "name": "correlation graph statistics", "artifact": write_csv("table_03_correlation_graph.csv", [{"edge_set": key, "edge_count": len(json.loads((ROOT / "results/qat_phase_b5_2fe2s/correlations/dmrg_partial_correlation_diagnostic.json").read_text())["occupation"]["edge_sets"][key])} for key in ("8", "16", "24", "32", "48", "64")]), "status": "generated_diagnostic"})
     table_rows.append({"table": 4, "name": "sampler architecture and resource estimates", "artifact": write_csv("table_04_sampler_resources.csv", [{"candidate": row["spec"]["candidate_id"], "family": row["family"], "layers": row["correlated_layers"], "jastrow_edges": row["actual_jastrow_edges_per_layer"], "logical_two_qubit_interactions": row["resource_metrics"]["logical_two_qubit_interactions"]} for row in design["rows"]]), "status": "generated_design_only"})
     table_rows.append({"table": 5, "name": "local sampler performance", "artifact": write_csv("table_05_local_sampler_performance.csv", [{"candidate": "B5 correlated grid", "status": "runtime-limited", "energy_Eh": "not measured"}, {"candidate": "B4 best hardware-realistic sampler", "status": "frozen", "energy_Eh": -116.31921386990427}]), "status": "generated_with_gap"})
-    table_rows.append({"table": 6, "name": "Ext-SQD recovery", "artifact": write_csv("table_06_recovery.csv", [{"proposal": row["proposal"], "K": row["K"], "energy_Eh": row["recovery"]["terminal_energy_Eh"], "status": row["status"]} for row in recovery["rows"]]), "status": "generated"})
+    recovery_rows = [{"proposal": row["proposal"], "K": row["K"], "energy_Eh": row["recovery"]["terminal_energy_Eh"], "status": row["status"]} for row in recovery["rows"]]
+    if structured is not None:
+        recovery_rows.extend({"proposal": f"canonical_lucj_structured/{run['method']}", "K": run["target_size"], "energy_Eh": run["terminal_energy_Eh"], "status": run["status"]} for run in structured["runs"])
+    table_rows.append({"table": 6, "name": "Ext-SQD recovery", "artifact": write_csv("table_06_recovery.csv", recovery_rows), "status": "generated"})
     table_rows.append({"table": 7, "name": "matched classical controls", "artifact": write_csv("table_07_classical_controls.csv", [{"proposal": row["proposal"], "K": row["K"], "mean_energy_Eh": row["recovery"]["terminal_energy_Eh"]} for row in recovery["rows"] if row["proposal"] != "quantum_frequency"]), "status": "generated"})
     table_rows.append({"table": 8, "name": "emulator results", "artifact": write_csv("table_08_emulator.csv", [{"jobs": 0, "new_hqc": 0, "status": "not_authorized"}]), "status": "generated_gate_status"})
     table_rows.append({"table": 9, "name": "physical results", "artifact": write_csv("table_09_physical.csv", [{"stream": row["label"], "shots": row["shots"], "valid_shots": row["valid_shots"], "target_hits": row["target_hits_unique"], "target_mass_fraction": row["target_coefficient_mass_fraction_within_proxy"]} for row in support["historical_streams"]]), "status": "generated_frozen"})
