@@ -157,3 +157,11 @@ G-J-G screen produced 643 determinants and 589 mixed-spin shots, but its best
 Jordan--Wigner mixed-spin double-excitation screen produced only 14--19
 determinants and remained support-short. These are zero-HQC negative design
 diagnostics; the local gate remains closed.
+
+The bounded follow-up is now complete. Target-graph J=`0.30` and J=`1.00`
+checks reached only `-116.08317410533223 Eh` and `-116.02993109268293 Eh` at
+`K=500`. The 32-generator Pauli double screen hit its 900-second local runtime
+bound without a result. Hamiltonian-ranked sparse doubles were feasible, but
+the best target-graph-plus-double result was `-116.04562150918551 Eh` at
+`K=500`; a sparse 8/16/32/64-edge Jastrow scan remained support-short at
+`K=500`. No new emulator or physical execution is authorized.

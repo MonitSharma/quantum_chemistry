@@ -34,7 +34,7 @@ that snapshot. See [the live snapshot](../results/qat_phase_b5_2fe2s/reference/t
 17. **Cross-spin correlation edges:** The design grid explicitly includes 8, 16, 24, 32, 48, and 64 requested cross-spin/combined edges where the available graph supports them. Every cross-spin candidate contains explicit alpha-beta Jastrow terms.
 18. **Ideal local determinant support generated:** The corrected CUDA-Q cuTensorNet screen generated 374, 362, 386, and 368 unique valid determinants at 1,000 shots for the four candidates. The best canonical candidate generated 1,709 unique valid determinants at 10,000 shots. The natural target-graph G-J-G diagnostic generated 643 unique determinants with 589 mixed-spin shots; the compressed double screen generated only 14--19.
 19. **Correlated target coefficient mass captured:** The four-candidate 1,000-shot screen captured `0.4747469262685545`–`0.5030892638725625` of the B4 proxy mass. The best candidate captured `0.7030192691903145` at 10,000 shots and overlapped the separately imported guided Davidson 512 support in 163 unique determinants, carrying `0.9216281990078959` of that support's re-diagonalized coefficient weight. The canonical J8/L2/scale=4 1,000-shot archive carried `0.7790594136744355` of the guided support weight. A new determinant-hash held-out guided-support graph screen reached `0.7434220002325532` guided-support weight at 1,000 shots for J8/L2/scale=4; J16 and the tested angle variants were lower. These are support diagnostics, not full Davidson-state overlap estimates.
-20. **Correlated fixed-K energy:** The best canonical candidate reached `-116.24795647382213 Eh` at K=100 and `-116.30948786955302 Eh` at K=500 in the 10,000-shot corrected local screen. The imported guided Davidson 512 support projects to `-116.37046267584526 Eh`, while the public natural top-512 support projects to `-116.48626027879892 Eh` in its own basis. The new held-out-graph screens were support-short at K=100; the natural target-graph G-J-G angle sweep reached only `-116.11234298462492 Eh` at K=500, and the double screen was support-short.
+20. **Correlated fixed-K energy:** The best canonical candidate reached `-116.24795647382213 Eh` at K=100 and `-116.30948786955302 Eh` at K=500 in the 10,000-shot corrected local screen. The imported guided Davidson 512 support projects to `-116.37046267584526 Eh`, while the public natural top-512 support projects to `-116.48626027879892 Eh` in its own basis. The natural target-graph G-J-G angle sweep reached only `-116.11234298462492 Eh` at K=500; J=0.30 and J=1.00 checks reached `-116.08317410533223 Eh` and `-116.02993109268293 Eh`. The larger sparse J8--J64 graph-size screen remained support-short at K=500, and the Hamiltonian-ranked sparse correlated screen reached only `-116.04562150918551 Eh` at K=500.
 21. **Ext-SQD recovered energy:** The frozen exact-joint recovery audit has a K=500 quantum-frequency mean of `-116.32946898965865 Eh`. Structured recovery from the canonical LUCJ `J8/L2/scale=4` sample archive reached `-116.35719210197172 Eh` with `HCI_TOP_B` and `-116.35939924234454 Eh` with `ASCI_STYLE_TOP_B` at `K=500` when all 99 sampled determinants were used as the coefficient core. The earlier bounded recovery-axis configuration reached `-116.36082921935247 Eh` at `K=500`, residual `2.9973295715127135e-13`. After correcting the sparse recovery implementation and certifying the returned selected space with an explicit Rayleigh quotient and residual, the strongest zero-HQC endpoint reached `-116.398650660827 Eh` at 4,099 returned determinants, with residual `1.3167212429163494e-13`. It remains above the `-116.58 Eh` local gate and the live QAT target.
 
 The natural-orbital reference audit added a public top-512 projected-energy
@@ -42,6 +42,21 @@ reference at `-116.48626027879892 Eh`, but the full vector remains unavailable.
 Natural-basis LUCJ, a held-out target-graph G-J-G sweep, and an explicit
 eight-generator mixed-spin double-excitation screen were all run locally with
 zero HQC; none opened the local gate.
+
+### Additional bounded local screens
+
+The J-scale follow-ups at `J=0.30` and `J=1.00` were weaker than the earlier
+`J=0.70` target-graph result. The attempted 32-generator Pauli-decomposed
+mixed-spin double screen was stopped at its 900-second local bound before any
+candidate completed; its runtime diagnostic is preserved and no provider was
+called. A Hamiltonian-ranked sparse fixed-sector double screen then tested
+`J=8,16,32` at three angle scales and a high-angle `J=32` continuation. The
+best standalone K=100 result was `-116.1937036683774 Eh`, and the best
+target-graph-plus-double K=500 result was `-116.04562150918551 Eh`.
+Finally, a sparse Jastrow graph-size scan at 8, 16, 32, and 64 cross-spin
+edges produced no K=500 gate candidate; its best finite K=100 result was
+`-115.97361948327284 Eh`. These are zero-HQC negative design diagnostics,
+not QAT-ready circuits.
 
 ### Canonical-LUCJ local addendum
 
@@ -188,7 +203,7 @@ determinants. Neither direction opens the local gate.
 47. **QAT submission ready:** No.
 48. **Exact issue body to submit:** None should be submitted now. The required stopping state is `QAT_SUBMISSION_READY_FOR_HUMAN_REVIEW` only after a certified energy beats the refreshed live target; this condition is not met.
 49. **Strongest defensible publication claim:** “A reproducible fixed-budget BUDGET-SQD workflow generated useful determinant support on a frozen shallow circuit and showed candidate-specific fixed-budget utility on matched H2-1 evidence, while correlated-support limitations, QAT-target crossing, and chemistry-design attribution remain unresolved.”
-50. **Exact next action:** Keep execution at zero HQC; retain the corrected cuTensorNet and measured-support recovery trajectories, then develop a genuinely richer correlated sampler or a prospectively justified recovery design capable of closing the remaining ~181 mHa gap to `-116.58 Eh`. Do not request emulator costing or submit a physical job until the local gate is met.
+50. **Exact next action:** Keep execution at zero HQC; retain the corrected cuTensorNet and measured-support recovery trajectories, and do not promote the negative J-scale, graph-size, or Hamiltonian-ranked sparse-double screens. Any next sampler or recovery design must be prospectively justified against the fixed-K objective and close the remaining ~181 mHa gap to `-116.58 Eh`. Do not request emulator costing or submit a physical job until the local gate is met.
 
 ## Current B5 gate
 

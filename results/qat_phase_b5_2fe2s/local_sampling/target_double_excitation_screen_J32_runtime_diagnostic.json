@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "status": "LOCAL_ZERO_HQC_TARGET_DOUBLE_EXCITATION_RUNTIME_LIMIT",
+  "system": "2fe_2s_30e_20o",
+  "planned_generator_count": 32,
+  "planned_angle_scales": [0.12, 0.24, 0.36],
+  "shots_per_candidate": 1000,
+  "repetitions": 1,
+  "runtime_limit_s": 900,
+  "observed_runtime_s": 912,
+  "peak_rss_kib_approx": 2441964,
+  "completed_candidates": 0,
+  "raw_result_written": false,
+  "new_emulator_hqc": 0,
+  "new_physical_hqc": 0,
+  "provider_calls": 0,
+  "interpretation": "The broader 32-generator mixed-spin double-excitation screen did not return a sample within the bounded local runtime. The 8-generator screen remains the completed secondary-family result; this diagnostic records that increasing generator count is not a practical local screening route under the current Pauli decomposition."
+}

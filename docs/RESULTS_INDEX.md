@@ -51,7 +51,14 @@ support weight, with no K=100 recovery because of support shortfall.
 - [natural-basis correlated screen](../results/qat_phase_b5_2fe2s/local_sampling/natural_basis_correlated_screen.json)
 - [held-out natural target-graph screen](../results/qat_phase_b5_2fe2s/local_sampling/natural_target_graph_screen.json)
 - [natural target-graph angle sweep](../results/qat_phase_b5_2fe2s/local_sampling/natural_target_graph_gjg_angle_sweep.json)
+- [natural target-graph J=0.30 follow-up](../results/qat_phase_b5_2fe2s/local_sampling/natural_target_graph_gjg_j0p30.json)
+- [natural target-graph J=1.00 follow-up](../results/qat_phase_b5_2fe2s/local_sampling/natural_target_graph_gjg_j1p00.json)
+- [sparse natural target-graph size scan](../results/qat_phase_b5_2fe2s/local_sampling/natural_target_graph_sparse_jcount_screen.json)
 - [compressed mixed-spin double screen](../results/qat_phase_b5_2fe2s/local_sampling/target_double_excitation_screen.json)
+- [32-generator double runtime diagnostic](../results/qat_phase_b5_2fe2s/local_sampling/target_double_excitation_screen_J32_runtime_diagnostic.json)
+- [Hamiltonian-ranked sparse double screen](../results/qat_phase_b5_2fe2s/local_sampling/hamiltonian_double_sparse_screen.json)
+- [Hamiltonian-ranked sparse high-angle screen](../results/qat_phase_b5_2fe2s/local_sampling/hamiltonian_double_sparse_screen_high.json)
+- [Hamiltonian-ranked correlated sparse screen](../results/qat_phase_b5_2fe2s/local_sampling/hamiltonian_correlated_sparse_screen.json)
 - [B5 recovery table](../results/qat_phase_b5_2fe2s/tables/table_06_recovery.csv)
 
 | Question | Answer | Evidence |

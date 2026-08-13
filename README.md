@@ -9,7 +9,7 @@ The branches are intentionally separate. This README describes the BUDGET-SQD br
 
 ## Current result
 
-The repository is now in the zero-HQC Phase B5 2Fe-2S QAT attack. The frozen B4 audit remains the current evidence baseline: official Dice SHCI reached 1,573,366 determinants on the canonical Tracker Hamiltonian, with a variational energy of `-116.5277641139 Eh` before the local memory limit stopped the next threshold. The refreshed Tracker HCI reference is `-116.605425 Eh`; no historical physical stream crossed it, and the best hardware-realistic local sampler reached only `-116.3192138699 Eh` at `K=500`. The current B5 state is `LOCAL_SAMPLER_WEAK`: no new emulator or physical job is authorized until a local correlated-sampler/recovery trajectory reaches the `-116.58 Eh` gate.
+The repository is now in the zero-HQC Phase B5 2Fe-2S QAT-readiness gate. The frozen B4 audit remains the current evidence baseline: official Dice SHCI reached 1,573,366 determinants on the canonical Tracker Hamiltonian, with a variational energy of `-116.5277641139 Eh` before the local memory limit stopped the next threshold. The refreshed Tracker HCI reference is `-116.605425 Eh`; no historical physical stream crossed it, and the best hardware-realistic local sampler reached only `-116.3192138699 Eh` at `K=500`. The current B5 state is `LOCAL_SAMPLER_WEAK`: no new emulator or physical job is authorized until a local correlated-sampler/recovery trajectory reaches the `-116.58 Eh` gate.
 
 - [B4 calibration checkpoint](docs/BUDGET_SQD_2FE2S_B4_BACKEND_CALIBRATION.md)
 - [Final QAT campaign report](docs/BUDGET_SQD_2FE2S_FINAL_QAT_CAMPAIGN_REPORT.md)
@@ -82,6 +82,15 @@ support to `-116.48626027879892 Eh`, but natural-basis LUCJ, held-out target
 graph G-J-G, and compressed mixed-spin double-excitation screens did not
 recover that support. The full vector remains unavailable locally, and no
 public determinant is inserted into quantum samples or recovery.
+
+Additional bounded zero-HQC screens were also negative. Target-graph J-scale
+checks at `J=0.30` and `J=1.00` reached only `-116.08317410533223 Eh` and
+`-116.02993109268293 Eh` at `K=500`. The 32-generator Pauli double screen hit
+its 900-second local runtime bound without returning a candidate. A faster
+Hamiltonian-ranked sparse double layer was feasible, but its best combined
+target-graph result was only `-116.04562150918551 Eh` at `K=500`; a sparse
+Jastrow graph-size scan over 8, 16, 32, and 64 edges remained support-short at
+`K=500`. These diagnostics reinforce the current `LOCAL_SAMPLER_WEAK` gate.
 
 ## Current v3 confirmation gate
 

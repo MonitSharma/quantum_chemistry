@@ -76,7 +76,14 @@ def main() -> int:
     natural_screen = load(ROOT / "results/qat_phase_b5_2fe2s/local_sampling/natural_basis_correlated_screen.json", errors)
     natural_graph = load(ROOT / "results/qat_phase_b5_2fe2s/local_sampling/natural_target_graph_screen.json", errors)
     natural_angle = load(ROOT / "results/qat_phase_b5_2fe2s/local_sampling/natural_target_graph_gjg_angle_sweep.json", errors)
+    natural_j030 = load(ROOT / "results/qat_phase_b5_2fe2s/local_sampling/natural_target_graph_gjg_j0p30.json", errors)
+    natural_j100 = load(ROOT / "results/qat_phase_b5_2fe2s/local_sampling/natural_target_graph_gjg_j1p00.json", errors)
+    natural_jcount = load(ROOT / "results/qat_phase_b5_2fe2s/local_sampling/natural_target_graph_sparse_jcount_screen.json", errors)
     double_screen = load(ROOT / "results/qat_phase_b5_2fe2s/local_sampling/target_double_excitation_screen.json", errors)
+    double_runtime = load(ROOT / "results/qat_phase_b5_2fe2s/local_sampling/target_double_excitation_screen_J32_runtime_diagnostic.json", errors)
+    hamiltonian_double = load(ROOT / "results/qat_phase_b5_2fe2s/local_sampling/hamiltonian_double_sparse_screen.json", errors)
+    hamiltonian_double_high = load(ROOT / "results/qat_phase_b5_2fe2s/local_sampling/hamiltonian_double_sparse_screen_high.json", errors)
+    hamiltonian_correlated = load(ROOT / "results/qat_phase_b5_2fe2s/local_sampling/hamiltonian_correlated_sparse_screen.json", errors)
     natural_replay_runtime = load(ROOT / "results/qat_phase_b5_2fe2s/reference/public_natural_support_energy_replay_runtime_diagnostic.json", errors)
     architecture_runtime = load(ROOT / "results/qat_phase_b5_2fe2s/local_sampling/cross_spin_architecture_runtime_diagnostic.json", errors)
 
@@ -145,9 +152,29 @@ def main() -> int:
         errors.append("public natural-orbital FCIDUMP hash mismatch")
     if natural_projection.get("same_support_optimized_energy_pyscf_eh") != -116.48626027879892 or natural_projection.get("projected_residual_pyscf_eh") > 1e-10:
         errors.append("public natural top-512 projected-energy reference is missing or inconsistent")
-    for label, artifact in (("natural-basis correlated screen", natural_screen), ("natural target graph screen", natural_graph), ("natural graph angle sweep", natural_angle), ("mixed-spin double screen", double_screen)):
+    for label, artifact in (("natural-basis correlated screen", natural_screen), ("natural target graph screen", natural_graph), ("natural graph angle sweep", natural_angle), ("natural J=0.30 screen", natural_j030), ("natural J=1.00 screen", natural_j100), ("natural graph-size sparse screen", natural_jcount), ("mixed-spin double screen", double_screen), ("Hamiltonian sparse double screen", hamiltonian_double), ("Hamiltonian sparse high-angle screen", hamiltonian_double_high), ("Hamiltonian correlated sparse screen", hamiltonian_correlated)):
         if not artifact.get("status", "").startswith("LOCAL_ZERO_HQC_") or any(artifact.get(key) != 0 for key in ("provider_calls", "new_emulator_hqc", "new_physical_hqc")):
             errors.append(f"{label} is missing or reports quantum/provider activity")
+        if not artifact.get("results"):
+            errors.append(f"{label} contains no candidate results")
+        for row in artifact.get("results", []):
+            analysis = row.get("analysis", row)
+            if int(analysis.get("unique_valid_determinants", 0)) <= 0:
+                errors.append(f"{label} contains a candidate with no measured support")
+    if double_runtime.get("status") != "LOCAL_ZERO_HQC_TARGET_DOUBLE_EXCITATION_RUNTIME_LIMIT" or double_runtime.get("completed_candidates") != 0 or double_runtime.get("raw_result_written") is not False:
+        errors.append("32-generator mixed-spin double runtime diagnostic is missing or inconsistent")
+    if any(double_runtime.get(key) != 0 for key in ("provider_calls", "new_emulator_hqc", "new_physical_hqc")):
+        errors.append("32-generator mixed-spin double runtime diagnostic reports quantum/provider activity")
+    for label, artifact, expected_count in (
+        ("natural J=0.30 screen", natural_j030, 3),
+        ("natural J=1.00 screen", natural_j100, 3),
+        ("natural graph-size sparse screen", natural_jcount, 12),
+        ("Hamiltonian sparse double screen", hamiltonian_double, 9),
+        ("Hamiltonian sparse high-angle screen", hamiltonian_double_high, 3),
+        ("Hamiltonian correlated sparse screen", hamiltonian_correlated, 9),
+    ):
+        if len(artifact.get("results", [])) != expected_count:
+            errors.append(f"{label} has an unexpected candidate count")
     if natural_replay_runtime.get("status") != "LOCAL_ZERO_HQC_PUBLIC_NATURAL_SUPPORT_REPLAY_RUNTIME_LIMIT" or natural_replay_runtime.get("raw_result_written") is not False:
         errors.append("public natural-support replay runtime diagnostic is missing or inconsistent")
 
