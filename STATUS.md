@@ -108,7 +108,8 @@ continuation reached `-116.35861771083624 Eh` and did not improve it. The next
 scientific step remains zero-HQC sampler or recovery improvement toward the
 `-116.58 Eh` gate. Emulator and
 physical execution remain disabled until that gate is met.
-Follow-up J8/L2 scale-6, J8/L2 scale-8, and J16/L2 scale-4 screens all
-regressed or remained support-short; further work should change the
-correlation graph or sampler family rather than simply increasing these
+Follow-up J8/L2 scale-6, J8/L2 scale-8, and J16/L2 scale-4 screens produced
+finite direct K=100 endpoints, but all remained support-short at K=500. Further
+work should change the correlation graph or sampler family rather than simply
+increasing these parameters.
 parameters.
