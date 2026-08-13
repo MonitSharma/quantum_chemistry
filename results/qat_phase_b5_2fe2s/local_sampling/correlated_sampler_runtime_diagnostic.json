@@ -116,6 +116,19 @@
       "status": "TIMEOUT_NO_ARTIFACT",
       "scientific_use": false,
       "note": "Bounded canonical-LUCJ 10,000-shot recovery attempt terminated after 19 minutes without a numerical artifact. No provider or HQC activity occurred."
+    },
+    {
+      "candidate_count": 1,
+      "shots_per_candidate": 2,
+      "execution_path": "ffsim_ccsd_seeded_lucj_sparse_S_L1_via_cudaq_tensornet",
+      "ccsd_status": "NONCONVERGED",
+      "ccsd_energy_Eh": -116.3316774653936,
+      "pre_fusion_cx": 2152,
+      "uncompiled_depth": 305,
+      "runtime_limit_seconds": 600,
+      "status": "FAILED_CUTENSORNET_INTERNAL_ERROR_NO_ARTIFACT",
+      "scientific_use": false,
+      "note": "The exact-FCIDUMP CCSD-seeded ffsim LUCJ circuit built successfully, but the local cuTensorNet sampling smoke terminated with CUTENSORNET_STATUS_INTERNAL_ERROR/segmentation fault before returning counts. No provider or HQC activity occurred."
     }
   ],
   "next_action": "Keep the emulator and physical gates closed; use the corrected cuTensorNet artifacts to guide local sampler/recovery improvements toward the -116.58 Eh gate."

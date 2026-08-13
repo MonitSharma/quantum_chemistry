@@ -47,6 +47,13 @@ cross-spin `J8/L2/scale=4` candidate improved to 99 unique valid determinants,
 rank-2/rank-3 support. Its fixed-budget endpoints still had support shortfall;
 the bounded 10,000-shot attempt timed out after 19 minutes without an artifact.
 This is useful local support evidence, not a QAT-ready result.
+
+An exact-FCIDUMP CCSD-seeded ffsim LUCJ construction was also attempted as a
+parameterized alternative. Its sparse one-layer circuit built successfully but
+required 2,152 pre-fusion CX gates and depth 305; the cuTensorNet two-shot
+smoke failed with an internal backend error before returning samples. It is
+therefore a recorded resource/viability diagnostic, not scientific sampler
+evidence.
 22. **Any local candidate reached -116.55:** No.
 23. **Any local candidate reached -116.58:** No.
 24. **Any local candidate reached -116.60:** No.
