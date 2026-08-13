@@ -62,6 +62,13 @@ It compares coefficient-core sizes 50 and 99, HCI/ASCI/EN selection, and EN
 batch sizes 25, 50, 100, and 200. Batch 100 was best; batch 200 slightly
 regressed, so the result is not interpreted as monotonic scaling.
 
+A bounded 2,000-shot continuation of the same canonical-LUCJ candidate is
+also preserved in [`correlated_sampler_lucj_j8_L2_scale_4p0_2k.json`](../results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_lucj_j8_L2_scale_4p0_2k.json).
+It produced 149 unique valid determinants and 78 mixed-spin shots, but the
+same EN core-149/batch-100 recovery reached only `-116.35861771083624 Eh` at
+`K=500`. Thus increased sampling diversity did not improve the fixed-budget
+endpoint in this continuation.
+
 An exact-FCIDUMP CCSD-seeded ffsim LUCJ construction was also attempted as a
 parameterized alternative. Its sparse one-layer circuit built successfully but
 required 2,152 pre-fusion CX gates and depth 305; the cuTensorNet two-shot

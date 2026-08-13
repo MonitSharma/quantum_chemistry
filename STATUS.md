@@ -103,6 +103,8 @@ shots, but remained support-short at `K=100/K=500`; its bounded 10,000-shot
 follow-up timed out locally. Zero-HQC structured recovery from the same frozen
 archive reached `-116.35719210197172 Eh` at `K=500` with HCI and
 `-116.35698473913462 Eh` with ASCI. The recovery-axis best is
-`-116.36082921935247 Eh` using EN core 99/batch 100. The next scientific step remains zero-HQC
-sampler or recovery improvement toward the `-116.58 Eh` gate. Emulator and
+`-116.36082921935247 Eh` using EN core 99/batch 100. A bounded 2,000-shot
+continuation reached `-116.35861771083624 Eh` and did not improve it. The next
+scientific step remains zero-HQC sampler or recovery improvement toward the
+`-116.58 Eh` gate. Emulator and
 physical execution remain disabled until that gate is met.

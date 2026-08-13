@@ -44,6 +44,9 @@ with ASCI. A bounded recovery-axis screen improved the best endpoint to
 `-116.36082921935247 Eh` using EN selection, coefficient core 99, and batch
 100, still above the local `-116.58 Eh` gate. See the [B5 final attack report](docs/BUDGET_SQD_2FE2S_QAT_FINAL_ATTACK_REPORT.md)
 and [runtime diagnostic](results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_runtime_diagnostic.json).
+The bounded 2,000-shot continuation produced more support but a weaker
+`-116.35861771083624 Eh` K=500 recovery, so more shots alone did not open the
+gate.
 
 ## Current v3 confirmation gate
 

@@ -17,12 +17,12 @@
   "new_emulator_hqc": 0,
   "new_physical_hqc": 0,
   "output_hash_scope": "canonical JSON payload with output_sha256=null",
-  "output_sha256": "4ae2f796f6a589421db93a531dfc6d6a41baa5e452b887e63efcbee3cf43b863",
+  "output_sha256": "7a5384f0714ce155e83ea34604bccfd6c36848338a5cfc1a158039d4ec73a7c4",
   "provider_calls": 0,
   "quantum_proposal_frozen": true,
   "sample_source": "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_lucj_j8_L2_scale_4p0_1k.npz",
   "schema_version": 1,
-  "source_commit": "021dcc662cfba4ec5ee486ce72c323a0d1d33a43",
+  "source_commit": "b123a1048059bcd22efbc9c8147fe32ca8ffa96c",
   "status": "LOCAL_ZERO_HQC_STRUCTURED_RECOVERY_AXIS_SCREEN",
   "system": "2fe_2s_30e_20o",
   "variants": [
@@ -165,6 +165,20 @@
       "target_size": 500,
       "terminal_energy_Eh": -116.36044536291335,
       "terminal_residual_norm": 1.2970361015554952e-13
+    },
+    {
+      "artifact": "results/qat_phase_b5_2fe2s/recovery/canonical_lucj_structured_recovery_2k_en_core149_batch100.json",
+      "artifact_payload_sha256": "50647e2359d02f2c07784c54094dbad373f6bf2c81c91485614eed38bbe5af68",
+      "batch_size": 100,
+      "coefficient_core": 149,
+      "max_iterations": 9,
+      "method": "EN_TOP_B",
+      "returned_basis_size": 500,
+      "source_commit": "a5bad8f54698e208f6455165e017237bfdd46beb",
+      "status": "RECOVERED",
+      "target_size": 500,
+      "terminal_energy_Eh": -116.35861771083624,
+      "terminal_residual_norm": 1.2691673124780357e-13
     }
   ]
 }
