@@ -310,11 +310,17 @@ def _score_candidates(
     ecore: float,
     norb: int,
     method: str,
+    diagonal_cache: dict[Determinant, float] | None = None,
 ) -> tuple[list[tuple[float, Determinant]], int]:
     scored: list[tuple[float, Determinant]] = []
     near_zero = 0
     for det, (hci_score, numerator) in candidates.items():
-        diagonal = _diagonal(det, norb, h1e, eri, ecore)
+        if diagonal_cache is not None and det in diagonal_cache:
+            diagonal = diagonal_cache[det]
+        else:
+            diagonal = _diagonal(det, norb, h1e, eri, ecore)
+            if diagonal_cache is not None:
+                diagonal_cache[det] = diagonal
         denominator = energy - diagonal
         if abs(denominator) < 1e-8 and method in {"EN_TOP_B", "ASCI_STYLE_TOP_B"}:
             near_zero += 1
@@ -381,6 +387,7 @@ def run_dynamic_sci(
                 "selected_iteration": -1,
             })
     cumulative_generated = 0
+    diagonal_cache: dict[Determinant, float] = {}
     for iteration in range(max_iterations):
         if len(dets) > max_determinants:
             dets = dets[:max_determinants]
@@ -414,7 +421,10 @@ def run_dynamic_sci(
                         "first_score": None,
                         "selected_iteration": None,
                     })
-        scored, near_zero_denominators = _score_candidates(candidates, energy, h1e, eri, ecore, h1e.shape[0], method)
+        scored, near_zero_denominators = _score_candidates(
+            candidates, energy, h1e, eri, ecore, h1e.shape[0], method,
+            diagonal_cache=diagonal_cache,
+        )
         if method == "HCI_THRESHOLD":
             passing = [item for item in scored if item[0] >= hci_threshold]
             selected = passing[:batch_size]

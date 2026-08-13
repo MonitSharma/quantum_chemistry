@@ -38,7 +38,7 @@
   "larger_cap_attempt": {
     "requested_caps": [250, 500, 1000, 2000],
     "status": "STOPPED_AFTER_LOCAL_RUNTIME_BOUND",
-    "reason": "The stricter connected-neighbor implementation became CPU-bound during the larger-cap run without producing a package artifact; no quantum resource was used.",
+    "reason": "The stricter connected-neighbor implementation remains CPU-bound during the larger-cap run even after adding diagonal-energy caching; the independent K=1000 retry was stopped after approximately nine minutes without producing a package artifact. No quantum resource was used.",
     "reproducible_script": "scripts/qat_phase_b4/run_backend_calibration.py"
   },
   "new_hqc": 0,

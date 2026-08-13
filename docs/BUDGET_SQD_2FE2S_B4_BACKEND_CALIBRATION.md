@@ -39,3 +39,5 @@ This checkpoint used no Quantinuum provider calls, no emulator HQC, and no physi
 4. Only after those gates pass, prepare a minimal emulator smoke decision; physical execution remains disabled until the QAT evidence package is complete.
 
 The fail-closed machine gate is `results/qat_phase_b4_2fe2s/physical_transfer_gate.json`; validate it with `python scripts/validation/validate_qat_phase_b4.py`.
+
+The larger-cap retry was also bounded and stopped after approximately nine minutes despite diagonal-energy caching. This remains a classical scaling limitation, not a quantum-resource event.
