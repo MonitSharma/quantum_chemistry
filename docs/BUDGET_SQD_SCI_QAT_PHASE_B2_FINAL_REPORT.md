@@ -91,7 +91,7 @@ SHA-256 is recorded in `results/qat_phase_b_2fe2s/tracker_snapshot.json`.
 
 The best B2 energy observed over pure-classical and exploratory seeded spaces
 was `-116.332017056 Eh`, `273.408 mHa` above HCI. The required pure-classical
-gate is within 5 mHa, so the correct decision is
+gate was not met—the result remained more than 100 mHa from HCI—so the correct decision is
 `B2_PRODUCTION_SCI_SOLVER_BLOCKED`, not a negative quantum-seed result.
 
 Primary artifacts are under
