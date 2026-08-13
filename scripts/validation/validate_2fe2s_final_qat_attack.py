@@ -90,6 +90,9 @@ def main() -> int:
     dmrg_natural = load(ROOT / "results/qat_phase_b5_2fe2s/local_sampling/dmrg_natural_sampler_screen.json", errors)
     natural_replay_runtime = load(ROOT / "results/qat_phase_b5_2fe2s/reference/public_natural_support_energy_replay_runtime_diagnostic.json", errors)
     architecture_runtime = load(ROOT / "results/qat_phase_b5_2fe2s/local_sampling/cross_spin_architecture_runtime_diagnostic.json", errors)
+    ensemble_recovery = load(ROOT / "results/qat_phase_b5_2fe2s/recovery/sampler_ensemble_recovery.json", errors)
+    ensemble_control = load(ROOT / "results/qat_phase_b5_2fe2s/recovery/correlated_sampler_best_10k_recovery.json", errors)
+    ensemble_anchor = load(ROOT / "results/qat_phase_b5_2fe2s/recovery/sampler_ensemble_recovery_anchor99_5000.json", errors)
 
     if not FCIDUMP.exists() or sha256(FCIDUMP) != EXPECTED_FCIDUMP:
         errors.append("canonical FCIDUMP hash mismatch")
@@ -194,6 +197,24 @@ def main() -> int:
         errors.append("DMRG double screen does not record its bounded sample selection")
     if natural_replay_runtime.get("status") != "LOCAL_ZERO_HQC_PUBLIC_NATURAL_SUPPORT_REPLAY_RUNTIME_LIMIT" or natural_replay_runtime.get("raw_result_written") is not False:
         errors.append("public natural-support replay runtime diagnostic is missing or inconsistent")
+    for label, artifact in (("sampler ensemble recovery", ensemble_recovery), ("sampler ensemble control", ensemble_control), ("sampler ensemble anchor recovery", ensemble_anchor)):
+        if artifact.get("status") != "LOCAL_ZERO_HQC_SAMPLER_ENSEMBLE_RECOVERY":
+            errors.append(f"{label} is missing or invalid")
+        if any(artifact.get(key) != 0 for key in ("provider_calls", "new_emulator_hqc", "new_physical_hqc")):
+            errors.append(f"{label} reports quantum/provider activity")
+        if not artifact.get("source_archives") or artifact.get("combined_unique_valid_determinants", 0) <= 0:
+            errors.append(f"{label} lacks measured-source provenance or support")
+        for row in artifact.get("results", []):
+            if not row.get("final_converged") or row.get("final_residual_norm", 1.0) > 1e-8:
+                errors.append(f"{label} lacks an independently replayed variational certificate")
+    if ensemble_recovery.get("combined_unique_valid_determinants") != 1713:
+        errors.append("sampler ensemble combined support count is inconsistent")
+    if ensemble_recovery.get("results", [{}, {}])[1].get("final_energy_Eh") != -116.37919522804992:
+        errors.append("sampler ensemble K=2500 result is inconsistent")
+    if ensemble_control.get("results", [{}, {}])[1].get("final_energy_Eh") != -116.38048264373879:
+        errors.append("sampler ensemble single-stratum control is inconsistent")
+    if ensemble_anchor.get("anchor_size") != 99 or ensemble_anchor.get("results", [{}])[0].get("final_energy_Eh") != -116.39614431688385:
+        errors.append("sampler ensemble anchor-99 ablation is inconsistent")
 
     if support.get("target_size") != 1000:
         errors.append("support-gap target size is not the frozen 1,000-determinant proxy")

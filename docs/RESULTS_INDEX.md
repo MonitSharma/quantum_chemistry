@@ -63,6 +63,10 @@ support weight, with no K=100 recovery because of support shortfall.
 - [DMRG-derived sparse double screen](../results/qat_phase_b5_2fe2s/local_sampling/dmrg_double_sparse_screen.json)
 - [DMRG natural-orbital sampler screen](../results/qat_phase_b5_2fe2s/local_sampling/dmrg_natural_sampler_screen.json)
 - [natural-basis measured Ext-SQD recovery](../results/qat_phase_b5_2fe2s/recovery/natural_measured_recovery_g0p48_2500.json)
+- [two-stratum sampler ensemble recovery](../results/qat_phase_b5_2fe2s/recovery/sampler_ensemble_recovery.json)
+- [single-stratum ensemble control](../results/qat_phase_b5_2fe2s/recovery/correlated_sampler_best_10k_recovery.json)
+- [matched 99-anchor ensemble ablation](../results/qat_phase_b5_2fe2s/recovery/sampler_ensemble_recovery_anchor99_5000.json)
+- [sampler ensemble recovery runner](../scripts/qat_phase_b5/run_sampler_ensemble_recovery.py)
 - [B5 recovery table](../results/qat_phase_b5_2fe2s/tables/table_06_recovery.csv)
 
 | Question | Answer | Evidence |

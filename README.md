@@ -102,6 +102,14 @@ still below the canonical measured-support recovery result. The partial MPS
 was used for graph/basis diagnostics only, not as a converged energy reference
 or as a source of recovery determinants.
 
+The subsequent zero-HQC two-stratum sampler-ensemble ablation also remained
+negative. Combining the 10,000-shot covariance sampler with the held-out
+guided-support sampler reached `-116.37919522804992 Eh` at K=2,500, `1.287 mHa`
+weaker than its single-stratum control; under the matched 99-anchor
+recovery it reached `-116.39614431688385 Eh`, weaker than the certified
+single-stratum `-116.398650660827 Eh` endpoint. The ensemble is not promoted,
+and emulator/physical execution remains disabled.
+
 ## Current v3 confirmation gate
 
 Protocol v3 is a new prospective study, not a rewrite of v2. It tests only the

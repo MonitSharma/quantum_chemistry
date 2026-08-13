@@ -193,6 +193,26 @@ more raw measured support can dilute the useful seed. The attempted full
 5,000-determinant comparison was stopped during initial sparse-matrix
 construction and is preserved as a runtime diagnostic.
 
+### Two-stratum sampler-ensemble ablation
+
+To test whether the broad covariance sampler and the held-out guided-support
+sampler were complementary after recovery, their immutable measured archives
+were combined prospectively and ranked with the same frequency/first-seen
+rule. The union contained 1,713 unique valid determinants. The shared EN
+recovery reached `-116.37919522804992 Eh` at a 2,500-determinant budget,
+compared with `-116.38048264373879 Eh` for the covariance-only control: the
+ensemble was `1.287 mHa` weaker.
+
+The stricter matched comparison used the same 99-determinant measured anchor,
+500-determinant batches, coefficient core 99, and eight recovery iterations as
+the certified single-stratum endpoint. The ensemble reached
+`-116.39614431688385 Eh` at 4,099 returned determinants, with an independently
+replayed Rayleigh residual of `1.63865655363965e-13`, whereas the covariance-only
+baseline reached `-116.398650660827 Eh`. The added guided stratum therefore
+did not improve the fixed-budget recovery trajectory and is recorded as a
+negative ablation, not as QAT-ready evidence. Raw source hashes and zero-HQC
+accounting are preserved in [`sampler_ensemble_recovery_anchor99_5000.json`](../results/qat_phase_b5_2fe2s/recovery/sampler_ensemble_recovery_anchor99_5000.json).
+
 As a separate initialization diagnostic, an active-space MP2 t2
 double-factorization was restricted to the held-out cross-spin graph. The
 principled LUCJ screen was support-short at K=100, and the corresponding MP2
@@ -226,7 +246,7 @@ determinants. Neither direction opens the local gate.
 47. **QAT submission ready:** No.
 48. **Exact issue body to submit:** None should be submitted now. The required stopping state is `QAT_SUBMISSION_READY_FOR_HUMAN_REVIEW` only after a certified energy beats the refreshed live target; this condition is not met.
 49. **Strongest defensible publication claim:** “A reproducible fixed-budget BUDGET-SQD workflow generated useful determinant support on a frozen shallow circuit and showed candidate-specific fixed-budget utility on matched H2-1 evidence, while correlated-support limitations, QAT-target crossing, and chemistry-design attribution remain unresolved.”
-50. **Exact next action:** Keep execution at zero HQC; retain the corrected cuTensorNet, canonical measured-support, and natural-basis recovery trajectories, and do not promote the negative J-scale, graph-size, Hamiltonian-ranked sparse-double, or DMRG-informed screens. Any next sampler or recovery design must be prospectively justified against the fixed-K objective and close the remaining ~181 mHa gap to `-116.58 Eh`. Do not request emulator costing or submit a physical job until the local gate is met.
+50. **Exact next action:** Keep execution at zero HQC; retain the corrected cuTensorNet, canonical measured-support, and natural-basis recovery trajectories, and do not promote the negative J-scale, graph-size, Hamiltonian-ranked sparse-double, DMRG-informed, or two-stratum ensemble screens. Any next sampler or recovery design must be prospectively justified against the fixed-K objective and close the remaining ~181 mHa gap to `-116.58 Eh`. Do not request emulator costing or submit a physical job until the local gate is met.
 
 ## Current B5 gate
 

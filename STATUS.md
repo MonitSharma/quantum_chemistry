@@ -174,3 +174,10 @@ only `-116.08140072685875 Eh` at `K=500`. Measured-only natural-basis Ext-SQD
 recovery reached `-116.31546282792279 Eh` at 2,099 returned determinants. The
 canonical measured-support EN recovery at `-116.398650660827 Eh` remains the
 strongest local endpoint. No new emulator or physical execution is authorized.
+
+The latest zero-HQC ensemble ablation combined the covariance and held-out
+guided-support measured archives. It reached `-116.37919522804992 Eh` at
+K=2,500 and `-116.39614431688385 Eh` in the matched 99-anchor, eight-iteration
+recovery, both weaker than the certified single-stratum endpoint. This is a
+negative ablation; future work must change the sampler or recovery mechanism,
+not pool the same streams. The local gate remains closed.
