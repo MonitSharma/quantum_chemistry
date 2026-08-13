@@ -38,7 +38,9 @@ audited separately from the historical exploratory G-J-G baseline. Its focused
 zero-HQC `J8/L2/scale=4` screen produced 99 unique valid determinants, 40
 mixed-spin shots, and rank-2/rank-3 support at 1,000 shots, but remained
 support-short at `K=100/K=500`. No emulator or physical execution is authorized
-from this result; see the [B5 final attack report](docs/BUDGET_SQD_2FE2S_QAT_FINAL_ATTACK_REPORT.md)
+from this result. Structured recovery from that frozen archive reached
+`-116.35719210197172 Eh` at `K=500` with HCI and `-116.35698473913462 Eh`
+with ASCI, still above the local `-116.58 Eh` gate. See the [B5 final attack report](docs/BUDGET_SQD_2FE2S_QAT_FINAL_ATTACK_REPORT.md)
 and [runtime diagnostic](results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_runtime_diagnostic.json).
 
 ## Current v3 confirmation gate

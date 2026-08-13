@@ -67,6 +67,8 @@ def main() -> int:
     manifest.append({"figure": 5, "path": path, "status": "generated", "source": "support_gap_metrics.json"})
 
     recovery = load("results/qat_phase_b5_2fe2s/recovery/frozen_recovery_audit.json")
+    structured_path = ROOT / "results/qat_phase_b5_2fe2s/recovery/canonical_lucj_structured_recovery.json"
+    structured = load(str(structured_path.relative_to(ROOT))) if structured_path.exists() else None
     plt.figure(figsize=(8, 5))
     proposals = ["quantum_frequency", "asci", "hf_coupling", "diagonal_connected", "uniform"]
     colors = ["#b35c3a", "#315f8c", "#4f8a5b", "#777777", "#aaaaaa"]
@@ -76,9 +78,13 @@ def main() -> int:
             vals = [row["recovery"]["terminal_energy_Eh"] for row in recovery["rows"] if row["proposal"] == proposal and row["K"] == K]
             xs.append(K); ys.append(float(np.mean(vals)))
         plt.plot(xs, ys, marker="o", label=proposal, color=color)
+    if structured is not None:
+        for method, color in (("HCI_TOP_B", "#d18b3b"), ("ASCI_STYLE_TOP_B", "#8c564b")):
+            rows = [row for row in structured["runs"] if row["method"] == method]
+            plt.plot([row["target_size"] for row in rows], [row["terminal_energy_Eh"] for row in rows], marker="s", linestyle="--", label=f"canonical LUCJ/{method}", color=color)
     plt.legend(fontsize=8)
     path = save("06_frozen_recovery_energy.png", "Frozen Ext-SQD-style recovery audit", "fixed joint space K", "variational energy (Eh)")
-    manifest.append({"figure": 6, "path": path, "status": "generated", "source": "frozen_recovery_audit.json"})
+    manifest.append({"figure": 6, "path": path, "status": "generated", "source": "frozen_recovery_audit.json and canonical_lucj_structured_recovery.json"})
 
     design = load("results/qat_phase_b5_2fe2s/sampler_design/correlated_sampler_design_grid.json")
     rows = design["rows"]
@@ -97,12 +103,12 @@ def main() -> int:
     manifest.append({"figure": 8, "path": path, "status": "generated", "source": "production_extension_result.json"})
 
     plt.figure(figsize=(7, 4))
-    names = ["HI-VQE", "HCI", "Davidson\n(public metadata)", "best H2 seeded", "best B5 frozen\nrecovery"]
-    energies = [-116.6046821, -116.605425, -116.60560912042631, -116.3585710099624, -116.33847454387602]
-    plt.bar(names, energies, color=["#315f8c", "#315f8c", "#6a4c93", "#b35c3a", "#4f8a5b"])
+    names = ["HI-VQE", "HCI", "Davidson\n(public metadata)", "best H2 seeded", "B5 frozen\nrecovery", "canonical LUCJ\nHCI K=500"]
+    energies = [-116.6046821, -116.605425, -116.60560912042631, -116.3585710099624, -116.33847454387602, -116.35719210197172]
+    plt.bar(names, energies, color=["#315f8c", "#315f8c", "#6a4c93", "#b35c3a", "#4f8a5b", "#d18b3b"])
     plt.ylim(-116.62, -116.30)
     path = save("09_qat_energy_comparison.png", "Current energy comparison", "reference or endpoint", "energy (Eh)")
-    manifest.append({"figure": 9, "path": path, "status": "generated", "source": "live snapshot, B4 disposition, recovery audit"})
+    manifest.append({"figure": 9, "path": path, "status": "generated", "source": "live snapshot, B4 disposition, recovery audit, canonical structured recovery"})
 
     plt.figure(figsize=(6, 4))
     plt.bar(["B5 emulator jobs", "B5 physical jobs"], [0, 0], color="#777777")
@@ -135,9 +141,10 @@ def main() -> int:
     plt.axhline(-116.60560912042631, color="#6a4c93", label="public Davidson metadata")
     plt.scatter([0], [-116.3585710099624], color="#b35c3a", label="best H2 seeded")
     plt.scatter([0], [-116.33847454387602], color="#d18b3b", label="best B5 frozen recovery")
+    plt.scatter([0], [-116.35719210197172], color="#8c564b", label="canonical LUCJ structured HCI K=500")
     plt.xlim(-1, 1); plt.xticks([]); plt.legend(fontsize=8)
     path = save("14_final_qat_comparison.png", "Final QAT comparison: no crossing established", "", "energy (Eh)")
-    manifest.append({"figure": 14, "path": path, "status": "generated_no_crossing", "source": "live snapshot, B4 disposition, recovery audit"})
+    manifest.append({"figure": 14, "path": path, "status": "generated_no_crossing", "source": "live snapshot, B4 disposition, recovery audit, canonical structured recovery"})
 
     payload = {"schema_version": 1, "status": "B5_FIGURE_SET_GENERATED", "figure_count": len(manifest), "figures": manifest, "new_hqc": 0, "provider_calls": 0}
     (OUT / "figure_manifest.json").write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")

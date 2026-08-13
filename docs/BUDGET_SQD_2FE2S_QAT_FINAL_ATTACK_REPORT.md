@@ -34,7 +34,7 @@ that snapshot. See [the live snapshot](../results/qat_phase_b5_2fe2s/reference/t
 18. **Ideal local determinant support generated:** The corrected CUDA-Q cuTensorNet screen generated 374, 362, 386, and 368 unique valid determinants at 1,000 shots for the four candidates. The best candidate generated 1,709 unique valid determinants at 10,000 shots.
 19. **Correlated target coefficient mass captured:** The four-candidate 1,000-shot screen captured `0.4747469262685545`–`0.5030892638725625` of the B4 proxy mass. The best candidate captured `0.7030192691903145` at 10,000 shots. None of the corrected correlated screens hit the public Davidson top-512 support, so the separate Davidson-derived support weight captured was `0.0`; these are support diagnostics, not full Davidson-state overlap estimates.
 20. **Correlated fixed-K energy:** The best candidate reached `-116.24795647382213 Eh` at K=100 and `-116.30948786955302 Eh` at K=500 in the 10,000-shot corrected local screen. The frozen historical recovery audit reached `-116.3131200229985 Eh` at K=100 and `-116.33847454387602 Eh` at K=500 for frequency-ranked H2 support.
-21. **Ext-SQD recovered energy:** The new frozen recovery audit uses exact joint variational recovery with fixed `K=100/500`, `r=5`, and no fallback. Its K=500 quantum-frequency mean is `-116.32946898965865 Eh`; this does not approach the QAT target.
+21. **Ext-SQD recovered energy:** The frozen exact-joint recovery audit has a K=500 quantum-frequency mean of `-116.32946898965865 Eh`. A separate zero-HQC structured recovery from the canonical LUCJ `J8/L2/scale=4` sample archive reached `-116.35719210197172 Eh` with `HCI_TOP_B` and `-116.35698473913462 Eh` with `ASCI_STYLE_TOP_B` at `K=500`; residuals were `1.03e-13` and `1.29e-13`, respectively. Neither approaches the `-116.58 Eh` local gate or the live QAT target.
 
 ### Canonical-LUCJ local addendum
 
@@ -47,6 +47,14 @@ cross-spin `J8/L2/scale=4` candidate improved to 99 unique valid determinants,
 rank-2/rank-3 support. Its fixed-budget endpoints still had support shortfall;
 the bounded 10,000-shot attempt timed out after 19 minutes without an artifact.
 This is useful local support evidence, not a QAT-ready result.
+
+The same frozen 1,000-shot canonical sample archive was then passed through
+the structured recovery screen in
+[`canonical_lucj_structured_recovery.json`](../results/qat_phase_b5_2fe2s/recovery/canonical_lucj_structured_recovery.json).
+The decoder explicitly converts SQD beta-MSB/alpha-MSB rows to the canonical
+alpha/beta representation before ranking; the artifact records the ordered
+basis manifests, source commit, command, environment, and a verified payload
+hash. This is a zero-HQC local recovery result, not a new quantum execution.
 
 An exact-FCIDUMP CCSD-seeded ffsim LUCJ construction was also attempted as a
 parameterized alternative. Its sparse one-layer circuit built successfully but
@@ -87,7 +95,8 @@ evidence.
 ## Current B5 gate
 
 The package validator passes integrity but reports `execution_authorized=false`.
-The correlated unit tests pass (`9 passed`). The 36-candidate design grid and
+The correlated unit tests pass (`11 passed` in the WSL scientific environment).
+The 36-candidate design grid and
 the frozen recovery audit are complete. CPU Aer MPS was memory-limited, but the
 validated local CUDA-Q cuTensorNet route completed the corrected four-candidate
 screen and a 10,000-shot best-candidate recovery with zero provider calls. The
@@ -97,5 +106,7 @@ decoder was reversed; the corrected artifacts are
 and [the 10,000-shot recovery](../results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_best_10k.json).
 The backend diagnosis and bounded attempts remain in
 [the runtime diagnostic](../results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_runtime_diagnostic.json).
+The structured recovery rows are included in the generated recovery table and
+the updated recovery/comparison figures.
 
 No emulator or physical execution is authorized from this state.

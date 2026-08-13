@@ -8,10 +8,17 @@ This is the navigation page for the evidence on `main`. It separates scientific 
 
 The current phase is a zero-HQC correlated-support and QAT-readiness gate. The B4 backend audit and the frozen H2-1 physical-transfer strata are complete; the corrected B5 local screens remain well above the QAT thresholds, so no emulator or physical execution is authorized from this checkpoint.
 
+The latest zero-HQC local result is canonical-LUCJ structured recovery:
+`-116.35719210197172 Eh` at `K=500` with HCI and
+`-116.35698473913462 Eh` with ASCI. It improves the local baseline but does
+not open the `-116.58 Eh` gate.
+
 - [B4 calibration report](BUDGET_SQD_2FE2S_B4_BACKEND_CALIBRATION.md)
 - [B4 decision record](../results/qat_phase_b4_2fe2s/b4_decision_record.json)
 - [B4 backend result](../results/qat_phase_b4_2fe2s/dice/production_result.json)
 - [B4 sampler audit](../results/qat_phase_b4_2fe2s/sampler_audit.json)
+- [canonical LUCJ structured recovery](../results/qat_phase_b5_2fe2s/recovery/canonical_lucj_structured_recovery.json)
+- [B5 recovery table](../results/qat_phase_b5_2fe2s/tables/table_06_recovery.csv)
 
 | Question | Answer | Evidence |
 |---|---|---|

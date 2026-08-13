@@ -100,6 +100,8 @@ explicit canonical-LUCJ ordering in addition to the preserved exploratory
 G-J-G baseline. The focused canonical `J8/L2/scale=4` screen produced 99 unique
 valid determinants, 40 mixed-spin shots, and rank-2/rank-3 support at 1,000
 shots, but remained support-short at `K=100/K=500`; its bounded 10,000-shot
-follow-up timed out locally. The next scientific step remains zero-HQC sampler
-or recovery improvement toward the `-116.58 Eh` gate. Emulator and physical
-execution remain disabled until that gate is met.
+follow-up timed out locally. Zero-HQC structured recovery from the same frozen
+archive reached `-116.35719210197172 Eh` at `K=500` with HCI and
+`-116.35698473913462 Eh` with ASCI. The next scientific step remains zero-HQC
+sampler or recovery improvement toward the `-116.58 Eh` gate. Emulator and
+physical execution remain disabled until that gate is met.

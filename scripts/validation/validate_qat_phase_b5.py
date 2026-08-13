@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -46,6 +47,7 @@ def main() -> int:
     davidson_csv_path = ROOT / "results/qat_phase_b5_2fe2s/davidson/top512_support_rediagonalized.csv"
     local_screen_path = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_local_screen.json"
     local_best_path = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_best_10k.json"
+    structured_recovery_path = ROOT / "results/qat_phase_b5_2fe2s/recovery/canonical_lucj_structured_recovery.json"
     state = read_json(state_path, errors)
     env = read_json(env_path, errors)
     inventory = read_json(inventory_path, errors)
@@ -56,6 +58,7 @@ def main() -> int:
     davidson_analysis = read_json(davidson_analysis_path, errors)
     local_screen = read_json(local_screen_path, errors)
     local_best = read_json(local_best_path, errors)
+    structured_recovery = read_json(structured_recovery_path, errors)
 
     fcidump = ROOT / "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump"
     if not fcidump.exists() or sha256(fcidump) != EXPECTED_FCIDUMP_SHA:
@@ -146,6 +149,38 @@ def main() -> int:
         errors.append("corrected best-candidate screen must contain one 10,000-shot candidate")
     if local_best.get("results", [{}])[0].get("fixed_budget_variational", {}).get("500", {}).get("converged") is not True:
         errors.append("corrected best-candidate screen lacks a converged K=500 recovery")
+
+    if structured_recovery.get("status") != "LOCAL_ZERO_HQC_STRUCTURED_RECOVERY_SCREEN":
+        errors.append("structured recovery artifact has an unexpected status")
+    if any(structured_recovery.get(key) != 0 for key in ("provider_calls", "new_emulator_hqc", "new_physical_hqc")):
+        errors.append("structured recovery artifact reports unexpected quantum/provider activity")
+    if structured_recovery.get("sample_metadata", {}).get("hf_present_in_quantum_ordering") is not True:
+        errors.append("structured recovery artifact does not prove that HF is present in the frozen proposal")
+    if structured_recovery.get("sample_metadata", {}).get("decoder") != "SQD beta-MSB/alpha-MSB to canonical alpha-low-bit/beta-low-bit before ranking":
+        errors.append("structured recovery artifact lacks the canonical SQD decoder provenance")
+    recorded_hash = structured_recovery.get("output_sha256")
+    if structured_recovery.get("output_hash_scope") != "canonical JSON payload with output_sha256=null" or not isinstance(recorded_hash, str):
+        errors.append("structured recovery artifact lacks a scoped payload hash")
+    else:
+        unhashed = dict(structured_recovery)
+        unhashed["output_sha256"] = None
+        expected_hash = hashlib.sha256((json.dumps(unhashed, indent=2, sort_keys=True) + "\n").encode("utf-8")).hexdigest()
+        if recorded_hash != expected_hash:
+            errors.append("structured recovery payload hash does not verify")
+    structured_runs = structured_recovery.get("runs", [])
+    expected_runs = {("HCI_TOP_B", 100), ("HCI_TOP_B", 500), ("ASCI_STYLE_TOP_B", 100), ("ASCI_STYLE_TOP_B", 500)}
+    observed_runs = {(row.get("method"), row.get("target_size")) for row in structured_runs}
+    if observed_runs != expected_runs:
+        errors.append("structured recovery does not contain the expected HCI/ASCI K=100/K=500 coverage")
+    for row in structured_runs:
+        energy = row.get("terminal_energy_Eh")
+        residual = row.get("terminal_residual_norm")
+        if row.get("status") != "RECOVERED" or row.get("returned_basis_size") != row.get("target_size"):
+            errors.append("structured recovery contains an incomplete run")
+        if not isinstance(energy, (int, float)) or not math.isfinite(float(energy)):
+            errors.append("structured recovery contains a non-numeric energy")
+        if not isinstance(residual, (int, float)) or not math.isfinite(float(residual)):
+            errors.append("structured recovery contains a non-numeric residual")
 
     sampler = ROOT / "chemistry/budget_sqd/correlated_sampler.py"
     if not sampler.exists() or sampler.stat().st_size == 0:

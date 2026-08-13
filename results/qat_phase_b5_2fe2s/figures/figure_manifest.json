@@ -34,7 +34,7 @@
     {
       "figure": 6,
       "path": "results/qat_phase_b5_2fe2s/figures/06_frozen_recovery_energy.png",
-      "source": "frozen_recovery_audit.json",
+      "source": "frozen_recovery_audit.json and canonical_lucj_structured_recovery.json",
       "status": "generated"
     },
     {
@@ -52,7 +52,7 @@
     {
       "figure": 9,
       "path": "results/qat_phase_b5_2fe2s/figures/09_qat_energy_comparison.png",
-      "source": "live snapshot, B4 disposition, recovery audit",
+      "source": "live snapshot, B4 disposition, recovery audit, canonical structured recovery",
       "status": "generated"
     },
     {
@@ -82,7 +82,7 @@
     {
       "figure": 14,
       "path": "results/qat_phase_b5_2fe2s/figures/14_final_qat_comparison.png",
-      "source": "live snapshot, B4 disposition, recovery audit",
+      "source": "live snapshot, B4 disposition, recovery audit, canonical structured recovery",
       "status": "generated_no_crossing"
     }
   ],
