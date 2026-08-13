@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "phase": "B4_MATURE_BACKEND_CALIBRATION",
-  "status": "ACTIVE_CONTINUATION",
-  "decision": "DICE_BACKEND_VALIDATED_CALIBRATION_CONTINUES",
+  "status": "ZERO_HQC_AUDIT_COMPLETE_NO_NEW_QUANTUM_EXECUTION",
+  "decision": "SAMPLER_REDESIGN_REQUIRED_BEFORE_EMULATOR_OR_PHYSICAL_EXECUTION",
   "scientific_target": "2Fe-2S 30-electron, 20-orbital active space",
   "mature_backend": "Dice SHCI",
   "mature_backend_result": "results/qat_phase_b4_2fe2s/dice/production_result.json",
   "live_reference": "results/qat_phase_b4_2fe2s/tracker_live_snapshot.json",
-  "interpretation": "The production SHCI backend completed successfully and improved substantially over the internal dynamic-SCI endpoint, but its 715288-determinant variational result remains 88.1030016 mHa above the refreshed Tracker HCI value. This is a calibration checkpoint, not a QAT success or a fundamental-method failure.",
+  "interpretation": "The production SHCI backend completed successfully and improved substantially over the internal dynamic-SCI endpoint. Its zero-HQC extension reached 1573366 determinants before the local memory limit stopped the next threshold, but the variational result remains 77.6608861 mHa above the refreshed Tracker HCI value. The five-stream physical reanalysis found no QAT crossing, and local sampler redesign screens did not produce a hardware-realistic candidate. This is an audited checkpoint, not a QAT success or a fundamental-method failure.",
   "physical_execution_allowed": false,
   "new_emulator_jobs": 0,
   "new_physical_jobs": 0,
   "new_provider_calls": 0,
-  "next_gate": "Independent backend calibration and sampler/integration audit before any emulator or physical submission"
+  "next_gate": "Hardware-realistic sampler redesign and local utility/compilation audit before any emulator or physical submission"
 }

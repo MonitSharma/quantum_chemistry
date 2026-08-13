@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "status": "LOCAL_RESOURCE_BOUNDARY_INTERRUPTED",
+  "job": "H2_v2_25",
+  "requested_max_determinants": 2000,
+  "requested_max_iterations": 40,
+  "elapsed_wall_time_s_approx": 5586,
+  "peak_rss_kb_observed_approx": 3233836,
+  "completed_output": false,
+  "reason": "The single-stream pure-HF/quantum/classical diagnostic was interrupted after approximately 93 minutes to preserve a bounded local resource envelope. The earlier ten-iteration five-stream audit remains the authoritative completed result.",
+  "new_hqc": 0,
+  "provider_calls": 0,
+  "physical_jobs_submitted": 0
+}

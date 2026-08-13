@@ -29,6 +29,12 @@ def main() -> int:
     target = read("results/qat_phase_b4_2fe2s/target_manifold.json")
     extension = read("results/qat_phase_b4_2fe2s/dice/production_extension_result.json")
     gate = read("results/qat_phase_b4_2fe2s/physical_transfer_gate.json")
+    physical_seeded = read("results/qat_phase_b4_2fe2s/physical_seeded_sci_k2000.json")
+    sampler_redesign = read("results/qat_phase_b4_2fe2s/sampler_redesign_local_screen.json")
+    double_screen = read("results/qat_phase_b4_2fe2s/double_excitation_sampler_screen.json")
+    decomposition = read("results/qat_phase_b4_2fe2s/double_gate_decomposition_estimate.json")
+    resource_boundary = read("results/qat_phase_b4_2fe2s/physical_seeded_sci_h2_v2_25_k2000_abort.json")
+    cross_spin_boundary = read("results/qat_phase_b4_2fe2s/cross_spin_exchange_sampler_abort.json")
     if manifest["status"] != "DICE_BUILT_PRODUCTION_CALIBRATION_COMPLETE":
         raise AssertionError("Dice production calibration is not recorded complete")
     if len(manifest["build_artifact_sha256"]) != 64 or len(manifest["canonical_fcidump_sha256"]) != 64:
@@ -51,7 +57,19 @@ def main() -> int:
         raise AssertionError("target manifold definition is not HF-excluded")
     if len(target["historical_physical_streams"]) != 5:
         raise AssertionError("target manifold does not cover all five historical physical streams")
-    for payload in (manifest, result, decision, solver, sampler, pyscf, target, extension, gate):
+    if physical_seeded["settings"]["max_determinants"] != 2000 or len(physical_seeded["results"]) != 15:
+        raise AssertionError("historical physical seeded-SCI audit is incomplete")
+    if any(row["target_crossed"] for row in physical_seeded["results"]):
+        raise AssertionError("historical physical audit incorrectly reports a target crossing")
+    if len(sampler_redesign["results"]) < 20 or len(double_screen["results"]) != 24:
+        raise AssertionError("local sampler redesign screens are incomplete")
+    if decomposition["two_qubit_gate_count"] <= 0 or decomposition["structured_two_qubit_gate_count"] <= 0 or decomposition["structured_unitary_max_abs_error"] > 1e-12 or decomposition["status"] != "LOCAL_TRANSPILE_ONLY":
+        raise AssertionError("double-excitation decomposition diagnostic is incomplete")
+    if resource_boundary["status"] != "LOCAL_RESOURCE_BOUNDARY_INTERRUPTED" or resource_boundary["completed_output"]:
+        raise AssertionError("resource-boundary diagnostic has an invalid status")
+    if cross_spin_boundary["status"] != "LOCAL_RESOURCE_BOUNDARY_INTERRUPTED" or cross_spin_boundary["completed_output"]:
+        raise AssertionError("cross-spin resource-boundary diagnostic has an invalid status")
+    for payload in (manifest, result, decision, solver, sampler, pyscf, target, extension, gate, physical_seeded, sampler_redesign, double_screen, decomposition, resource_boundary, cross_spin_boundary):
         if any(payload.get(key, 0) != 0 for key in ("new_hqc", "new_emulator_hqc", "new_physical_hqc", "new_physical_jobs", "physical_jobs_submitted", "provider_calls")):
             raise AssertionError("B4 zero-resource boundary was violated")
     if gate["physical_execution_allowed"] or gate["emulator_execution_allowed"]:

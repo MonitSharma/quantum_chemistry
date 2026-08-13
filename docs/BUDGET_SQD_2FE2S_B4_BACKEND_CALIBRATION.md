@@ -31,15 +31,36 @@ The existing internal trajectory remains certified at K=250 and K=500 with resid
 
 This checkpoint used no Quantinuum provider calls, no emulator HQC, and no physical HQC. It does not authorize a hardware run. The historical B3 report remains a record of the earlier blocked backend state; this B4 document is the current continuation record.
 
-## Next gated work
+## B4 audit disposition
 
-1. Run independent PySCF/oracle and determinant-sector checks against the mature-backend output.
-2. Calibrate the internal dynamic-SCI solver against the Dice energy/determinant trajectory, including explicit residual and convergence certificates.
-3. Audit the SQD sampler integration and frozen primary circuit against the refreshed Tracker provenance.
-4. Only after those gates pass, prepare a minimal emulator smoke decision; physical execution remains disabled until the QAT evidence package is complete.
+The independent PySCF/oracle, determinant-sector, sampler-provenance, and
+five-stream seeded-SCI checks are complete. The remaining gate is scientific:
+produce a hardware-realistic sampler that improves fixed-K SCI utility, then
+verify its local compilation and resource envelope. Until that happens, no
+emulator or physical execution is authorized.
 
 The independent, HF-excluded target manifold and five-stream coverage audit are in `results/qat_phase_b4_2fe2s/target_manifold.json`. It shows that historical physical streams provide only 3–6 unique hits each in the top-1000 correlated target set, with approximately 9–26% of valid shots landing there. This is a support-limited diagnosis, not a claim that the final sampler redesign has been tested.
 
 The fail-closed machine gate is `results/qat_phase_b4_2fe2s/physical_transfer_gate.json`; validate it with `python scripts/validation/validate_qat_phase_b4.py`.
+
+## Local sampler redesign screen
+
+Two zero-HQC diagnostics were added after the target-manifold audit. Scaling the
+frozen generation-2 angle by 2 increased ideal local support to 125 unique valid
+determinants, but the exact projected K=100 energy was only `-116.2326046212`
+Eh, far above the live Tracker target. A targeted mixed-spin double-excitation
+screen reached 617 unique ideal determinants at its largest 80-gate,
+`theta=0.30` setting, but its exact projected K=100 energy was only
+`-116.2882523003` Eh. Its nominal 16-two-qubit-per-gate value is only planning
+metadata: a generic local synthesis used 94 CX gates and a structured exact
+decomposition used 25 CX gates per excitation, making the 80-gate variant
+clearly noncompetitive as a hardware design. These screens
+therefore diagnose support/utility trade-offs but do not authorize a provider
+execution or establish a hardware-ready redesign.
+
+The machine-readable diagnostics are
+`results/qat_phase_b4_2fe2s/sampler_redesign_local_screen.json`,
+`results/qat_phase_b4_2fe2s/double_excitation_sampler_screen.json`, and
+`results/qat_phase_b4_2fe2s/double_gate_decomposition_estimate.json`.
 
 The larger-cap retry was also bounded and stopped after approximately nine minutes despite diagonal-energy caching. This remains a classical scaling limitation, not a quantum-resource event.

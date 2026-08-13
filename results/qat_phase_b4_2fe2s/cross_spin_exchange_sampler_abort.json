@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "status": "LOCAL_RESOURCE_BOUNDARY_INTERRUPTED",
+  "requested_candidate_counts": [4, 8, 12, 20, 40, 80],
+  "requested_shots_per_case": 2000,
+  "completed_output": false,
+  "peak_working_set_bytes_observed_approx": 1035198464,
+  "reason": "The exploratory cross-spin exchange simulator temporarily leaves the fixed spin sector and its state dictionary expanded to approximately 1 GB before producing a result. It was terminated as a noncompetitive local implementation; no provider call was made.",
+  "new_hqc": 0,
+  "provider_calls": 0,
+  "physical_jobs_submitted": 0
+}

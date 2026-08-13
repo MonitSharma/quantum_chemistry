@@ -9,7 +9,7 @@ The branches are intentionally separate. This README describes the BUDGET-SQD br
 
 ## Current result
 
-The active scientific continuation is the zero-HQC B4 mature-backend gate. Official Dice SHCI completes a bounded 715,288-determinant calibration on the canonical Tracker Hamiltonian at `-116.5173219984 Eh` variationally and `-116.5178537976 Eh` with deterministic PT. The refreshed Tracker HCI reference is `-116.605425 Eh`, so no new emulator or physical job is authorized yet.
+The active scientific continuation is the zero-HQC B4 audit. Official Dice SHCI reached 1,573,366 determinants on the canonical Tracker Hamiltonian, with a variational energy of `-116.5277641139 Eh` before the local memory limit stopped the next threshold. The refreshed Tracker HCI reference is `-116.605425 Eh`; no historical physical stream crossed it, and the tested sampler redesigns did not yet produce a hardware-realistic candidate. No new emulator or physical job is authorized yet.
 
 - [B4 calibration checkpoint](docs/BUDGET_SQD_2FE2S_B4_BACKEND_CALIBRATION.md)
 - [B4 decision record](results/qat_phase_b4_2fe2s/b4_decision_record.json)

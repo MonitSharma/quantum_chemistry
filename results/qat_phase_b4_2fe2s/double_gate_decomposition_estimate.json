@@ -1,0 +1,23 @@
+{
+  "depth": 320,
+  "note": "This is an exact four-qubit unitary synthesis estimate; it is not a provider-specific HUGR cost or hardware authorization.",
+  "operations": {
+    "cx": 94,
+    "rz": 239,
+    "sx": 154,
+    "x": 6
+  },
+  "status": "LOCAL_TRANSPILE_ONLY",
+  "structured_depth": 74,
+  "structured_operations": {
+    "cx": 25,
+    "rz": 32,
+    "sx": 28,
+    "x": 3
+  },
+  "structured_two_qubit_gate_count": 25,
+  "structured_unitary_max_abs_error": 4.440892098500626e-16,
+  "theta": 0.3,
+  "two_qubit_gate_count": 94,
+  "unitary_dimension": 16
+}
