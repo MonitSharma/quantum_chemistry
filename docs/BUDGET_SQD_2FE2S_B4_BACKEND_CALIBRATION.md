@@ -37,3 +37,5 @@ This checkpoint used no Quantinuum provider calls, no emulator HQC, and no physi
 2. Calibrate the internal dynamic-SCI solver against the Dice energy/determinant trajectory, including explicit residual and convergence certificates.
 3. Audit the SQD sampler integration and frozen primary circuit against the refreshed Tracker provenance.
 4. Only after those gates pass, prepare a minimal emulator smoke decision; physical execution remains disabled until the QAT evidence package is complete.
+
+The fail-closed machine gate is `results/qat_phase_b4_2fe2s/physical_transfer_gate.json`; validate it with `python scripts/validation/validate_qat_phase_b4.py`.
