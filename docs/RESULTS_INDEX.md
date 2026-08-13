@@ -8,11 +8,12 @@ This is the navigation page for the evidence on `main`. It separates scientific 
 
 The current phase is a zero-HQC correlated-support and QAT-readiness gate. The B4 backend audit and the frozen H2-1 physical-transfer strata are complete; the corrected B5 local screens remain well above the QAT thresholds, so no emulator or physical execution is authorized from this checkpoint.
 
-The latest zero-HQC local result is canonical-LUCJ structured recovery:
-`-116.35719210197172 Eh` at `K=500` with HCI and
-`-116.35698473913462 Eh` with ASCI. It improves the local baseline but does
-not open the `-116.58 Eh` gate. The best recovery-axis configuration is EN
-core 99/batch 100 at `-116.36082921935247 Eh`.
+The latest zero-HQC local result is the corrected EN selected-space recovery:
+`-116.398650660827 Eh` at a 4,099-determinant returned basis, with explicit
+Rayleigh and residual checks. It remains above the `-116.58 Eh` gate. The
+public Davidson natural top-512 support is a separate classical reference at
+`-116.48626027879892 Eh`; its full vector is not locally available and is not
+inserted into quantum proposals or recovery.
 The latest held-out guided-support graph screens were weaker: the best
 completed 1,000-shot variant reached 63 unique determinants and 0.7434 guided
 support weight, with no K=100 recovery because of support shortfall.
@@ -45,6 +46,12 @@ support weight, with no K=100 recovery because of support shortfall.
 - [full measured-support runtime diagnostic](../results/qat_phase_b5_2fe2s/recovery/large_support_recovery_full_measured_runtime_diagnostic.json)
 - [MP2-initialized LUCJ screen](../results/qat_phase_b5_2fe2s/local_sampling/mp2_initialized_lucj_screen.json)
 - [MP2-derived fixed-Givens Jastrow screen](../results/qat_phase_b5_2fe2s/local_sampling/mp2_jastrow_fixed_givens_screen.json)
+- [public natural-reference validation](../results/qat_phase_b5_2fe2s/reference/public_natural_reference_validation.json)
+- [public natural top-512 projected-energy report](../results/qat_phase_b5_2fe2s/reference/public_natural_top512_rediagonalization.json)
+- [natural-basis correlated screen](../results/qat_phase_b5_2fe2s/local_sampling/natural_basis_correlated_screen.json)
+- [held-out natural target-graph screen](../results/qat_phase_b5_2fe2s/local_sampling/natural_target_graph_screen.json)
+- [natural target-graph angle sweep](../results/qat_phase_b5_2fe2s/local_sampling/natural_target_graph_gjg_angle_sweep.json)
+- [compressed mixed-spin double screen](../results/qat_phase_b5_2fe2s/local_sampling/target_double_excitation_screen.json)
 - [B5 recovery table](../results/qat_phase_b5_2fe2s/tables/table_06_recovery.csv)
 
 | Question | Answer | Evidence |

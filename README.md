@@ -77,6 +77,11 @@ The corrected sparse EN recovery implementation was then extended beyond
 residual checks. Starting from all 1,709 measured determinants was weaker in a
 bounded comparison (`-116.37245741215915 Eh`). MP2-initialized LUCJ and
 MP2-derived fixed-Givens Jastrow diagnostics remained support-short at `K=100`.
+The newly archived public natural-orbital reference projects its top-512
+support to `-116.48626027879892 Eh`, but natural-basis LUCJ, held-out target
+graph G-J-G, and compressed mixed-spin double-excitation screens did not
+recover that support. The full vector remains unavailable locally, and no
+public determinant is inserted into quantum samples or recovery.
 
 ## Current v3 confirmation gate
 

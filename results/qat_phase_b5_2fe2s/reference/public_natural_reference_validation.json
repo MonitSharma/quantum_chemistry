@@ -1,0 +1,36 @@
+{
+  "command": "/mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/scripts/qat_phase_b5/verify_public_natural_reference.py --natural-fcidump /mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/results/qat_phase_b5_2fe2s/reference/public_natural_orbital.fcidump --rotation-csv /mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/results/qat_phase_b5_2fe2s/reference/public_natural_orbital_rotation.csv --output /mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/results/qat_phase_b5_2fe2s/reference/public_natural_reference_validation.json",
+  "environment": {
+    "numpy": "2.4.6",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "python": "3.11.13 (main, Jun  4 2025, 08:57:29) [GCC 11.4.0]"
+  },
+  "fcidump_member": "results/qat_phase_b5_2fe2s/reference/public_natural_orbital.fcidump",
+  "local_ecore": 0.0,
+  "local_integral_archive": "results/fe2s2_classical/fe2s2_40q_rhf_basis.npz",
+  "local_integral_archive_sha256": "60910788e7f606a21c7bf704b6ca43710b5e7602a39ad507b331d5999ddd26ba",
+  "new_emulator_hqc": 0,
+  "new_physical_hqc": 0,
+  "orthogonality_max_abs_error": 2.220446049250313e-15,
+  "provider_calls": 0,
+  "public_ecore": 0.0,
+  "public_full_vector_sha256": "45e63bb63cd10e953260b6f5dabb8a1dda5518fbf5959002c23888dacb599945",
+  "public_repository": "https://github.com/Osgood001/2fe2s-variational-benchmark",
+  "public_repository_commit": "22c3ff682752f49159d8c1a9bc305507857ec20c",
+  "reference_fcidump": "results/qat_phase_b5_2fe2s/reference/public_natural_orbital.fcidump",
+  "reference_fcidump_sha256": "adb401872023da5b0345ac473a121961d0553f9ddaaa808072423b0a6b24b2aa",
+  "release_archive": null,
+  "release_archive_sha256": null,
+  "rotation_member": "results/qat_phase_b5_2fe2s/reference/public_natural_orbital_rotation.csv",
+  "rotation_sha256": "3a3dcbdfac4cd66568c66c097fc2ca056a6dbc6027016e0aa63501acf5626532",
+  "rotation_shape": [
+    20,
+    20
+  ],
+  "schema_version": 1,
+  "source_commit": "f0a92e82b2ae2f9a33c8f0923e1c5055669da6c2",
+  "status": "LOCAL_ZERO_HQC_PUBLIC_NATURAL_REFERENCE_ROUNDED_ROTATION_CONSISTENT",
+  "system": "2fe_2s_30e_20o",
+  "transformed_eri_max_abs_error": 4.281038902767973e-05,
+  "transformed_h1e_max_abs_error": 0.00022962705622539374
+}

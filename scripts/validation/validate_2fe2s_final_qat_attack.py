@@ -71,6 +71,13 @@ def main() -> int:
     full_runtime = load(ROOT / "results/qat_phase_b5_2fe2s/recovery/large_support_recovery_full_measured_runtime_diagnostic.json", errors)
     mp2_lucj = load(ROOT / "results/qat_phase_b5_2fe2s/local_sampling/mp2_initialized_lucj_screen.json", errors)
     mp2_jastrow = load(ROOT / "results/qat_phase_b5_2fe2s/local_sampling/mp2_jastrow_fixed_givens_screen.json", errors)
+    natural_reference = load(ROOT / "results/qat_phase_b5_2fe2s/reference/public_natural_reference_validation.json", errors)
+    natural_projection = load(ROOT / "results/qat_phase_b5_2fe2s/reference/public_natural_top512_rediagonalization.json", errors)
+    natural_screen = load(ROOT / "results/qat_phase_b5_2fe2s/local_sampling/natural_basis_correlated_screen.json", errors)
+    natural_graph = load(ROOT / "results/qat_phase_b5_2fe2s/local_sampling/natural_target_graph_screen.json", errors)
+    natural_angle = load(ROOT / "results/qat_phase_b5_2fe2s/local_sampling/natural_target_graph_gjg_angle_sweep.json", errors)
+    double_screen = load(ROOT / "results/qat_phase_b5_2fe2s/local_sampling/target_double_excitation_screen.json", errors)
+    natural_replay_runtime = load(ROOT / "results/qat_phase_b5_2fe2s/reference/public_natural_support_energy_replay_runtime_diagnostic.json", errors)
     architecture_runtime = load(ROOT / "results/qat_phase_b5_2fe2s/local_sampling/cross_spin_architecture_runtime_diagnostic.json", errors)
 
     if not FCIDUMP.exists() or sha256(FCIDUMP) != EXPECTED_FCIDUMP:
@@ -130,6 +137,19 @@ def main() -> int:
     for label, artifact in (("MP2 LUCJ screen", mp2_lucj), ("MP2 fixed-Givens Jastrow screen", mp2_jastrow)):
         if not artifact.get("status", "").startswith("LOCAL_ZERO_HQC_") or any(artifact.get(key) != 0 for key in ("provider_calls", "new_emulator_hqc", "new_physical_hqc")):
             errors.append(f"{label} is missing or reports quantum/provider activity")
+    if natural_reference.get("status") != "LOCAL_ZERO_HQC_PUBLIC_NATURAL_REFERENCE_ROUNDED_ROTATION_CONSISTENT":
+        errors.append("public natural-orbital reference validation is missing or inconsistent")
+    if natural_reference.get("public_repository_commit") != "22c3ff682752f49159d8c1a9bc305507857ec20c":
+        errors.append("public natural-orbital reference is not pinned to the verified source commit")
+    if natural_reference.get("reference_fcidump_sha256") != "adb401872023da5b0345ac473a121961d0553f9ddaaa808072423b0a6b24b2aa":
+        errors.append("public natural-orbital FCIDUMP hash mismatch")
+    if natural_projection.get("same_support_optimized_energy_pyscf_eh") != -116.48626027879892 or natural_projection.get("projected_residual_pyscf_eh") > 1e-10:
+        errors.append("public natural top-512 projected-energy reference is missing or inconsistent")
+    for label, artifact in (("natural-basis correlated screen", natural_screen), ("natural target graph screen", natural_graph), ("natural graph angle sweep", natural_angle), ("mixed-spin double screen", double_screen)):
+        if not artifact.get("status", "").startswith("LOCAL_ZERO_HQC_") or any(artifact.get(key) != 0 for key in ("provider_calls", "new_emulator_hqc", "new_physical_hqc")):
+            errors.append(f"{label} is missing or reports quantum/provider activity")
+    if natural_replay_runtime.get("status") != "LOCAL_ZERO_HQC_PUBLIC_NATURAL_SUPPORT_REPLAY_RUNTIME_LIMIT" or natural_replay_runtime.get("raw_result_written") is not False:
+        errors.append("public natural-support replay runtime diagnostic is missing or inconsistent")
 
     if support.get("target_size") != 1000:
         errors.append("support-gap target size is not the frozen 1,000-determinant proxy")

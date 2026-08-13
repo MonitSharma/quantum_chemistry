@@ -143,3 +143,17 @@ residual `1.3167212429163494e-13 Eh`. The same one-iteration policy from all
 1,709 measured determinants reached `-116.37245741215915 Eh`, so more raw
 measured support did not improve the endpoint. MP2-initialized LUCJ and
 MP2-derived fixed-Givens Jastrow screens were also support-short at K=100.
+
+The public Davidson repository was rechecked at commit
+`22c3ff682752f49159d8c1a9bc305507857ec20c`. Its full CI vector is still not
+available locally, but the natural-orbital FCIDUMP, rounded orbital rotation,
+natural top-512 support, and hash-linked projected-energy report are archived
+under `results/qat_phase_b5_2fe2s/reference/`. The public natural top-512
+support projects to `-116.48626027879892 Eh`; it is a classical reference and
+is never appended to a quantum proposal or recovery space. A natural-basis
+LUCJ screen produced only 9--12 determinants. A held-out training-graph
+G-J-G screen produced 643 determinants and 589 mixed-spin shots, but its best
+`K=500` endpoint was `-116.11234298462492 Eh`. An eight-generator
+Jordan--Wigner mixed-spin double-excitation screen produced only 14--19
+determinants and remained support-short. These are zero-HQC negative design
+diagnostics; the local gate remains closed.

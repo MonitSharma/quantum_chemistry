@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "status": "LOCAL_ZERO_HQC_PUBLIC_NATURAL_SUPPORT_REPLAY_RUNTIME_LIMIT",
+  "system": "2fe_2s_30e_20o",
+  "basis": "public Davidson natural-orbital representation",
+  "support_size": 512,
+  "planned_check": "independent local Slater-Condon replay of the public natural top-512 projected energy",
+  "runtime_limit_s": 900,
+  "raw_result_written": false,
+  "public_hash_linked_reference": "results/qat_phase_b5_2fe2s/reference/public_natural_top512_rediagonalization.json",
+  "public_reported_energy_Eh": -116.48626027879892,
+  "new_emulator_hqc": 0,
+  "new_physical_hqc": 0,
+  "provider_calls": 0,
+  "interpretation": "The local dense replay was stopped after exceeding the bounded CPU limit. The public release JSON remains a separate provenance-linked reference; this diagnostic is not an independent replay result."
+}

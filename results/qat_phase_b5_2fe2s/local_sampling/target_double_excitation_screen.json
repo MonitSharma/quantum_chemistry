@@ -1,0 +1,301 @@
+{
+  "backend": "cudaq_tensornet_direct",
+  "basis": "public Davidson natural-orbital representation",
+  "command": "/mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/scripts/qat_phase_b5/run_target_double_excitation_screen.py --fcidump /mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/results/qat_phase_b5_2fe2s/reference/public_natural_orbital.fcidump --support /mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/results/qat_phase_b5_2fe2s/reference/public_natural_top512_support_rediagonalized.csv --shots 1000 --generator-count 8 --angle-scales 0.15 0.30 0.45 --reps 1 --output /mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/results/qat_phase_b5_2fe2s/local_sampling/target_double_excitation_screen.json",
+  "environment": {
+    "numpy": "2.4.6",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "python": "3.11.13 (main, Jun  4 2025, 08:57:29) [GCC 11.4.0]"
+  },
+  "fcidump_sha256": "adb401872023da5b0345ac473a121961d0553f9ddaaa808072423b0a6b24b2aa",
+  "fcidump_source": "results/qat_phase_b5_2fe2s/reference/public_natural_orbital.fcidump",
+  "generator_count": 8,
+  "generators_alpha_hole_particle_beta_hole_particle": [
+    [
+      14,
+      15,
+      14,
+      15
+    ],
+    [
+      13,
+      15,
+      14,
+      16
+    ],
+    [
+      13,
+      16,
+      13,
+      16
+    ],
+    [
+      14,
+      16,
+      13,
+      15
+    ],
+    [
+      12,
+      15,
+      14,
+      17
+    ],
+    [
+      12,
+      16,
+      13,
+      17
+    ],
+    [
+      14,
+      17,
+      12,
+      15
+    ],
+    [
+      13,
+      17,
+      12,
+      16
+    ]
+  ],
+  "new_emulator_hqc": 0,
+  "new_physical_hqc": 0,
+  "pauli_terms_per_generator": {
+    "12:15:14:17": 8,
+    "12:16:13:17": 8,
+    "13:15:14:16": 8,
+    "13:16:13:16": 8,
+    "13:17:12:16": 8,
+    "14:15:14:15": 8,
+    "14:16:13:15": 8,
+    "14:17:12:15": 8
+  },
+  "proposal_policy": "mixed-spin double generators selected from training-half target transitions; public determinants are not appended to measured samples or recovery",
+  "provider_calls": 0,
+  "raw_sample_archive": "results/qat_phase_b5_2fe2s/local_sampling/target_double_excitation_screen.npz",
+  "repetitions": 1,
+  "results": [
+    {
+      "angle_scale": 0.15,
+      "fixed_budget_variational": {
+        "100": {
+          "status": "support_shortfall"
+        },
+        "500": {
+          "status": "support_shortfall"
+        }
+      },
+      "heldout_support_hit_fraction": 0.0,
+      "heldout_support_hits": 0,
+      "mixed_spin_valid_shots": 174,
+      "ranking": {
+        "first_seen_shot": {
+          "106495:106495": 999,
+          "110591:172031": 0,
+          "147455:61439": 1,
+          "155647:94207": 944,
+          "172031:110591": 970,
+          "204799:118783": 862,
+          "217087:217087": 885,
+          "32767:32767": 36,
+          "49151:49151": 924,
+          "57343:81919": 23,
+          "61439:147455": 911,
+          "81919:57343": 863,
+          "90111:90111": 972,
+          "94207:155647": 886
+        },
+        "frequency": {
+          "106495:106495": 1,
+          "110591:172031": 1,
+          "147455:61439": 22,
+          "155647:94207": 26,
+          "172031:110591": 2,
+          "204799:118783": 1,
+          "217087:217087": 1,
+          "32767:32767": 826,
+          "49151:49151": 20,
+          "57343:81919": 13,
+          "61439:147455": 13,
+          "81919:57343": 22,
+          "90111:90111": 27,
+          "94207:155647": 25
+        },
+        "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+        "invalid_shots": 0,
+        "observed_shots": 1000,
+        "particle_valid_rate": 1.0,
+        "valid_shots": 1000
+      },
+      "repetitions": 1,
+      "sector_metrics": {
+        "bits_per_shot": 40,
+        "invalid_particle_sector_shots": 0,
+        "particle_sector_validity": 1.0,
+        "shots": 1000,
+        "valid_particle_sector_shots": 1000
+      },
+      "unique_valid_determinants": 14,
+      "wall_time_s": 49.49797090799984
+    },
+    {
+      "angle_scale": 0.3,
+      "fixed_budget_variational": {
+        "100": {
+          "status": "support_shortfall"
+        },
+        "500": {
+          "status": "support_shortfall"
+        }
+      },
+      "heldout_support_hit_fraction": 0.0,
+      "heldout_support_hits": 0,
+      "mixed_spin_valid_shots": 509,
+      "ranking": {
+        "first_seen_shot": {
+          "106495:106495": 5,
+          "110591:172031": 32,
+          "118783:204799": 139,
+          "147455:61439": 759,
+          "155647:94207": 843,
+          "172031:110591": 982,
+          "176127:176127": 56,
+          "184319:208895": 64,
+          "204799:118783": 154,
+          "217087:217087": 0,
+          "233471:233471": 171,
+          "32767:32767": 178,
+          "49151:49151": 889,
+          "57343:81919": 716,
+          "61439:147455": 935,
+          "81919:57343": 669,
+          "90111:90111": 69,
+          "94207:155647": 801
+        },
+        "frequency": {
+          "106495:106495": 27,
+          "110591:172031": 24,
+          "118783:204799": 15,
+          "147455:61439": 42,
+          "155647:94207": 46,
+          "172031:110591": 18,
+          "176127:176127": 8,
+          "184319:208895": 5,
+          "204799:118783": 17,
+          "217087:217087": 5,
+          "233471:233471": 7,
+          "32767:32767": 491,
+          "49151:49151": 46,
+          "57343:81919": 43,
+          "61439:147455": 47,
+          "81919:57343": 47,
+          "90111:90111": 70,
+          "94207:155647": 42
+        },
+        "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+        "invalid_shots": 0,
+        "observed_shots": 1000,
+        "particle_valid_rate": 1.0,
+        "valid_shots": 1000
+      },
+      "repetitions": 1,
+      "sector_metrics": {
+        "bits_per_shot": 40,
+        "invalid_particle_sector_shots": 0,
+        "particle_sector_validity": 1.0,
+        "shots": 1000,
+        "valid_particle_sector_shots": 1000
+      },
+      "unique_valid_determinants": 18,
+      "wall_time_s": 44.171320440000045
+    },
+    {
+      "angle_scale": 0.45,
+      "fixed_budget_variational": {
+        "100": {
+          "status": "support_shortfall"
+        },
+        "500": {
+          "status": "support_shortfall"
+        }
+      },
+      "heldout_support_hit_fraction": 0.0,
+      "heldout_support_hits": 0,
+      "mixed_spin_valid_shots": 821,
+      "ranking": {
+        "first_seen_shot": {
+          "106495:106495": 85,
+          "110591:172031": 341,
+          "118783:204799": 218,
+          "147455:61439": 877,
+          "155647:94207": 937,
+          "172031:110591": 37,
+          "176127:176127": 991,
+          "184319:208895": 975,
+          "204799:118783": 576,
+          "208895:184319": 208,
+          "217087:217087": 566,
+          "233471:233471": 825,
+          "32767:32767": 646,
+          "49151:49151": 392,
+          "57343:81919": 501,
+          "61439:147455": 434,
+          "81919:57343": 523,
+          "90111:90111": 274,
+          "94207:155647": 0
+        },
+        "frequency": {
+          "106495:106495": 123,
+          "110591:172031": 51,
+          "118783:204799": 56,
+          "147455:61439": 60,
+          "155647:94207": 38,
+          "172031:110591": 48,
+          "176127:176127": 9,
+          "184319:208895": 16,
+          "204799:118783": 70,
+          "208895:184319": 10,
+          "217087:217087": 10,
+          "233471:233471": 52,
+          "32767:32767": 179,
+          "49151:49151": 42,
+          "57343:81919": 22,
+          "61439:147455": 67,
+          "81919:57343": 43,
+          "90111:90111": 67,
+          "94207:155647": 37
+        },
+        "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+        "invalid_shots": 0,
+        "observed_shots": 1000,
+        "particle_valid_rate": 1.0,
+        "valid_shots": 1000
+      },
+      "repetitions": 1,
+      "sector_metrics": {
+        "bits_per_shot": 40,
+        "invalid_particle_sector_shots": 0,
+        "particle_sector_validity": 1.0,
+        "shots": 1000,
+        "valid_particle_sector_shots": 1000
+      },
+      "unique_valid_determinants": 19,
+      "wall_time_s": 43.62878076999982
+    }
+  ],
+  "schema_version": 1,
+  "shots_per_candidate": 1000,
+  "source_commit": "f0a92e82b2ae2f9a33c8f0923e1c5055669da6c2",
+  "split": {
+    "heldout_rows": 256,
+    "split_policy": "published row order; training only for generator selection",
+    "training_rows": 256
+  },
+  "status": "LOCAL_ZERO_HQC_TARGET_DOUBLE_EXCITATION_SCREEN",
+  "support_sha256": "68cc9a5c2c1b40b2695d48fd9c2ad9e05eea965373ad7bf1311a56b03eafef23",
+  "support_source": "results/qat_phase_b5_2fe2s/reference/public_natural_top512_support_rediagonalized.csv",
+  "system": "2fe_2s_30e_20o",
+  "wall_time_s": 137.39019893900013
+}
