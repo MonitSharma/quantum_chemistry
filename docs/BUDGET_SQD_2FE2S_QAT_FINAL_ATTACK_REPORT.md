@@ -113,6 +113,29 @@ Applying the same fixed EN core/batch recovery policy to those controls gave
 the stronger control recovery, but it remains below the recovery-axis best of
 `-116.36082921935247 Eh` and far above the `-116.58 Eh` local gate.
 
+### DMRG-informed follow-up
+
+The partial block2 SU(2) export was used for three additional zero-HQC design
+diagnostics. First, coefficient-weighted CSF hole/particle transitions were
+mapped from the recorded Fiedler site order to the canonical FCIDUMP basis and
+used to rank G-J-G edges. The best six-candidate result reached only
+`-116.21111681254564 Eh` at `K=100`, with every K=500 candidate support-short.
+Second, the same bounded DMRG sample information selected mixed-spin double
+generators; the largest tested family produced 136 unique determinants and
+remained support-short at K=100/K=500 except for a finite K=100 value of
+`-116.20708959106294 Eh`. The implementation used the top 100,000
+coefficient-squared CSF samples for bounded generator selection and did not
+insert any CSF as a quantum determinant.
+
+Third, the partial one-RDM was diagonalized after applying the recorded
+Fiedler-to-canonical permutation, and the canonical Hamiltonian was transformed
+with the resulting orthogonal rotation. A coupling-ranked natural-orbital
+G-J-G screen reached only `-116.08140072685875 Eh` at K=500. Measured-only
+natural-basis Ext-SQD recovery from the strongest target-graph archive reached
+`-116.31546282792279 Eh` at a 2,099-determinant returned basis. The partial MPS
+is explicitly a basis/graph diagnostic rather than a converged energy
+reference, and these results do not open the local gate.
+
 An exact-FCIDUMP CCSD-seeded ffsim LUCJ construction was also attempted as a
 parameterized alternative. Its sparse one-layer circuit built successfully but
 required 2,152 pre-fusion CX gates and depth 305; the cuTensorNet two-shot
@@ -203,7 +226,7 @@ determinants. Neither direction opens the local gate.
 47. **QAT submission ready:** No.
 48. **Exact issue body to submit:** None should be submitted now. The required stopping state is `QAT_SUBMISSION_READY_FOR_HUMAN_REVIEW` only after a certified energy beats the refreshed live target; this condition is not met.
 49. **Strongest defensible publication claim:** “A reproducible fixed-budget BUDGET-SQD workflow generated useful determinant support on a frozen shallow circuit and showed candidate-specific fixed-budget utility on matched H2-1 evidence, while correlated-support limitations, QAT-target crossing, and chemistry-design attribution remain unresolved.”
-50. **Exact next action:** Keep execution at zero HQC; retain the corrected cuTensorNet and measured-support recovery trajectories, and do not promote the negative J-scale, graph-size, or Hamiltonian-ranked sparse-double screens. Any next sampler or recovery design must be prospectively justified against the fixed-K objective and close the remaining ~181 mHa gap to `-116.58 Eh`. Do not request emulator costing or submit a physical job until the local gate is met.
+50. **Exact next action:** Keep execution at zero HQC; retain the corrected cuTensorNet, canonical measured-support, and natural-basis recovery trajectories, and do not promote the negative J-scale, graph-size, Hamiltonian-ranked sparse-double, or DMRG-informed screens. Any next sampler or recovery design must be prospectively justified against the fixed-K objective and close the remaining ~181 mHa gap to `-116.58 Eh`. Do not request emulator costing or submit a physical job until the local gate is met.
 
 ## Current B5 gate
 

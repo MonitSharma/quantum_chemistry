@@ -59,6 +59,10 @@ support weight, with no K=100 recovery because of support shortfall.
 - [Hamiltonian-ranked sparse double screen](../results/qat_phase_b5_2fe2s/local_sampling/hamiltonian_double_sparse_screen.json)
 - [Hamiltonian-ranked sparse high-angle screen](../results/qat_phase_b5_2fe2s/local_sampling/hamiltonian_double_sparse_screen_high.json)
 - [Hamiltonian-ranked correlated sparse screen](../results/qat_phase_b5_2fe2s/local_sampling/hamiltonian_correlated_sparse_screen.json)
+- [DMRG transition-derived sampler screen](../results/qat_phase_b5_2fe2s/local_sampling/dmrg_transition_sampler_screen.json)
+- [DMRG-derived sparse double screen](../results/qat_phase_b5_2fe2s/local_sampling/dmrg_double_sparse_screen.json)
+- [DMRG natural-orbital sampler screen](../results/qat_phase_b5_2fe2s/local_sampling/dmrg_natural_sampler_screen.json)
+- [natural-basis measured Ext-SQD recovery](../results/qat_phase_b5_2fe2s/recovery/natural_measured_recovery_g0p48_2500.json)
 - [B5 recovery table](../results/qat_phase_b5_2fe2s/tables/table_06_recovery.csv)
 
 | Question | Answer | Evidence |

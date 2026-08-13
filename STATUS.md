@@ -165,3 +165,12 @@ bound without a result. Hamiltonian-ranked sparse doubles were feasible, but
 the best target-graph-plus-double result was `-116.04562150918551 Eh` at
 `K=500`; a sparse 8/16/32/64-edge Jastrow scan remained support-short at
 `K=500`. No new emulator or physical execution is authorized.
+
+The DMRG-informed follow-up is also complete and remains negative. The
+coefficient-weighted CSF transition G-J-G screen reached at best
+`-116.21111681254564 Eh` at `K=100`; the DMRG-derived mixed-spin double screen
+was support-short; and the partial-MPS one-RDM natural-orbital screen reached
+only `-116.08140072685875 Eh` at `K=500`. Measured-only natural-basis Ext-SQD
+recovery reached `-116.31546282792279 Eh` at 2,099 returned determinants. The
+canonical measured-support EN recovery at `-116.398650660827 Eh` remains the
+strongest local endpoint. No new emulator or physical execution is authorized.

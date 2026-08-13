@@ -92,6 +92,16 @@ target-graph result was only `-116.04562150918551 Eh` at `K=500`; a sparse
 Jastrow graph-size scan over 8, 16, 32, and 64 edges remained support-short at
 `K=500`. These diagnostics reinforce the current `LOCAL_SAMPLER_WEAK` gate.
 
+The subsequent DMRG-informed batch was also completed locally. A CSF
+transition-derived G-J-G screen reached at best `-116.21111681254564 Eh` at
+`K=100`; a DMRG-derived mixed-spin double screen remained support-short; and
+a one-RDM-derived natural-orbital screen reached only
+`-116.08140072685875 Eh` at `K=500`. Measured-only Ext-SQD recovery in the
+natural basis reached `-116.31546282792279 Eh` at 2,099 returned determinants,
+still below the canonical measured-support recovery result. The partial MPS
+was used for graph/basis diagnostics only, not as a converged energy reference
+or as a source of recovery determinants.
+
 ## Current v3 confirmation gate
 
 Protocol v3 is a new prospective study, not a rewrite of v2. It tests only the
