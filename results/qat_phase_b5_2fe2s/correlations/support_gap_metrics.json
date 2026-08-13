@@ -1,7 +1,30 @@
 {
+  "davidson_top512_reference": {
+    "artifact": "results\\qat_phase_b5_2fe2s\\davidson\\top512_support_analysis.json",
+    "b4_proxy_overlap": {
+      "b4_proxy_coefficient_mass_fraction_in_overlap": 0.0,
+      "b4_proxy_size": 1000,
+      "overlap_count": 0,
+      "overlap_fraction_of_public_support": 0.0,
+      "overlap_mixed_spin_count": 0,
+      "overlap_rank_counts": {}
+    },
+    "interpretation": "Separate public Davidson-derived support reference; its re-diagonalized support weights must not be merged with the B4 proxy coefficient mass.",
+    "mixed_spin_coefficient_weight_fraction_within_rediagonalized_support": 0.9973052843614908,
+    "rank_coefficient_weight_fraction_within_rediagonalized_support": {
+      "3": 0.015139099954894654,
+      "4": 0.9848609000451052
+    },
+    "rank_counts": {
+      "3": 8,
+      "4": 504
+    },
+    "status": "PUBLIC_DAVIDSON_TOP512_SUPPORT_ANALYSIS",
+    "support_size": 512
+  },
   "historical_streams": [
     {
-      "artifact": "results/budget_sqd_2fe2s/physical_h2/v2/discovery/primary_25/samples.npz",
+      "artifact": "results\\budget_sqd_2fe2s\\physical_h2\\v2\\discovery\\primary_25\\samples.npz",
       "label": "H2_v2_25",
       "mixed_spin_hits": 0,
       "rank_counts_in_unique_hits": {
@@ -14,7 +37,7 @@
       "valid_shots": 19
     },
     {
-      "artifact": "results/budget_sqd_2fe2s/physical_h2/v2/discovery/primary_50/samples.npz",
+      "artifact": "results\\budget_sqd_2fe2s\\physical_h2\\v2\\discovery\\primary_50\\samples.npz",
       "label": "H2_v2_50",
       "mixed_spin_hits": 0,
       "rank_counts_in_unique_hits": {
@@ -27,7 +50,7 @@
       "valid_shots": 34
     },
     {
-      "artifact": "results/budget_sqd_2fe2s/physical_h2/v3/jobs/h2_v3_r5_confirm_01/samples.npz",
+      "artifact": "results\\budget_sqd_2fe2s\\physical_h2\\v3\\jobs\\h2_v3_r5_confirm_01\\samples.npz",
       "label": "H2_v3_confirm_01",
       "mixed_spin_hits": 0,
       "rank_counts_in_unique_hits": {
@@ -40,7 +63,7 @@
       "valid_shots": 33
     },
     {
-      "artifact": "results/budget_sqd_2fe2s/physical_h2/v3/jobs/h2_v3_r5_confirm_02/samples.npz",
+      "artifact": "results\\budget_sqd_2fe2s\\physical_h2\\v3\\jobs\\h2_v3_r5_confirm_02\\samples.npz",
       "label": "H2_v3_confirm_02",
       "mixed_spin_hits": 0,
       "rank_counts_in_unique_hits": {
@@ -53,7 +76,7 @@
       "valid_shots": 35
     },
     {
-      "artifact": "results/budget_sqd_2fe2s/physical_h2/v3/jobs/h2_v3_r5_confirm_03/samples.npz",
+      "artifact": "results\\budget_sqd_2fe2s\\physical_h2\\v3\\jobs\\h2_v3_r5_confirm_03\\samples.npz",
       "label": "H2_v3_confirm_03",
       "mixed_spin_hits": 0,
       "rank_counts_in_unique_hits": {
@@ -97,5 +120,5 @@
   "system": "2fe_2s_30e_20o",
   "target_definition": "B4 top-1000 non-HF selected-CI proxy",
   "target_size": 1000,
-  "target_source": "results/qat_phase_b4_2fe2s/target_manifold.json"
+  "target_source": "results\\qat_phase_b4_2fe2s\\target_manifold.json"
 }

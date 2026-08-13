@@ -7,7 +7,7 @@
   "canonical_fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
   "state": "REFERENCE_INCOMPLETE",
   "state_entered": "2026-08-13",
-  "last_decision": "B5 integrity, support-gap, design-grid, and frozen recovery audits passed; the local 40-qubit MPS screen was runtime-limited, so no emulator or physical execution is authorized.",
+  "last_decision": "The public Davidson top-512 support was imported and hash-verified as a separate partial target reference. B5 integrity, support-gap, design-grid, and frozen recovery audits passed; the local 40-qubit MPS screen was runtime-limited, so no emulator or physical execution is authorized.",
   "live_qat_snapshot": {
     "artifact": "results/qat_phase_b5_2fe2s/reference/tracker_live_snapshot_2026-08-13.json",
     "best_live_quantum_hybrid_energy_Eh": -116.6046821,
@@ -24,6 +24,9 @@
   "evidence": {
     "phase_a_environment": "results/qat_phase_b5_2fe2s/phase_a_environment.json",
     "reference_inventory": "results/qat_phase_b5_2fe2s/reference/REFERENCE_INVENTORY.json",
+    "davidson_support_manifest": "results/qat_phase_b5_2fe2s/davidson/public_davidson_support_manifest.json",
+    "davidson_support_analysis": "results/qat_phase_b5_2fe2s/davidson/top512_support_analysis.json",
+    "davidson_support_table": "results/qat_phase_b5_2fe2s/davidson/top512_support_rediagonalized.csv",
     "frozen_b4_disposition": "results/qat_phase_b4_2fe2s/final_programme_disposition.json",
     "live_tracker_snapshot": "results/qat_phase_b5_2fe2s/reference/tracker_live_snapshot_2026-08-13.json",
     "support_gap_metrics": "results/qat_phase_b5_2fe2s/correlations/support_gap_metrics.json",

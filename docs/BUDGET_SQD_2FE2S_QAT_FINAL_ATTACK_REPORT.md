@@ -16,17 +16,17 @@ that snapshot. See [the live snapshot](../results/qat_phase_b5_2fe2s/reference/t
 
 1. **Current live QAT quantum target:** `-116.6046821 Eh` (HI-VQE, Tracker issue #114).
 2. **Current strongest live classical reference:** `-116.605425 Eh` (HCI, Tracker issue #187).
-3. **Davidson state obtained:** The public repository metadata was verified at commit `22c3ff682752f49159d8c1a9bc305507857ec20c`; the 1.79-GiB vector is not in this worktree. It reports `-116.60560912042631 Eh`, residual `6.901557706123275e-7 Eh`, and `converged=false`.
+3. **Davidson reference obtained:** The full 1.79-GiB Davidson vector is not in this worktree, but the public reproduction was verified at commit `22c3ff682752f49159d8c1a9bc305507857ec20c` and provides a 512-determinant re-diagonalized support table. Its reported full-space result is `-116.60560912042631 Eh`, with residual `6.901557706123275e-7 Eh` and `converged=false`; the 512-support table is a partial reference, not the full coefficient vector.
 4. **Dice 1.57M state exported:** No. The energy-only export is preserved at 1,573,366 determinants; no coefficient/determinant vector was retained.
 5. **DMRG state/RDM information:** A partial block2 MPS was read successfully. One- and two-RDMs and 1,148,189 diagnostic CSF samples were exported, but the MPS is non-converged and the SU(2) export does not support validated spin-resolved rank analysis.
-6. **Best target-state reference:** The B4 top-1,000 non-HF selected-CI proxy, supplemented by partial DMRG covariance/RDM diagnostics. This is not a converged full coefficient reference.
-7. **Rank-1 important coefficient weight:** `0.33301364564646857` of the B4 top-1,000 proxy mass.
-8. **Rank-2 weight:** `0.5522125147598563`.
-9. **Rank-3 weight:** `0.08117441111725453`.
-10. **Rank-4+ weight:** `0.03359942847642059` (rank 4 in this proxy).
-11. **Mixed-spin coefficient weight:** `0.5611924673792562` of the proxy mass; the historical physical union contained zero mixed-spin hits.
-12. **Generation-2 captured target weight:** The union of the five frozen H2 streams captured `0.26596274348181065` of the B4 proxy coefficient mass; this is a historical-support diagnostic, not a correlated-sampler result.
-13. **Why generation 2 is limited:** It is principally separate alpha/beta Gaussian Givens evolution. The historical support is concentrated in rank-1 determinants and contains no mixed-spin target hits despite mixed-spin targets carrying substantial proxy weight.
+6. **Best target-state reference:** The public Davidson-derived top-512 support is the strongest available support-structure reference, supplemented by partial DMRG covariance/RDM diagnostics. Its coefficients are re-diagonalized within the 512-determinant support, not taken from the unavailable full vector; the B4 top-1,000 proxy remains a separate historical baseline.
+7. **Rank-1 important coefficient weight:** `0.33301364564646857` of the B4 top-1,000 proxy mass. The separate public Davidson top-512 support contains no rank-1 determinants.
+8. **Rank-2 weight:** `0.5522125147598563` of the B4 proxy mass. The separate public Davidson support contains no rank-2 determinants.
+9. **Rank-3 weight:** `0.08117441111725453` of the B4 proxy mass; the public Davidson support contains 8 rank-3 determinants, carrying `0.015139099954894654` of its re-diagonalized support weight.
+10. **Rank-4+ weight:** `0.03359942847642059` in the B4 proxy (rank 4 in this proxy). The public Davidson support contains 504 rank-4 determinants, carrying `0.9848609000451052` of its re-diagonalized support weight.
+11. **Mixed-spin coefficient weight:** `0.5611924673792562` of the B4 proxy mass; the separate public Davidson support carries `0.9973052843614908` mixed-spin re-diagonalized support weight. The historical physical union contained zero mixed-spin hits.
+12. **Generation-2 captured target weight:** The union of the five frozen H2 streams captured `0.26596274348181065` of the B4 proxy coefficient mass and had no overlap with the public Davidson top-512 support. These are historical-support diagnostics, not a correlated-sampler result or a full-state overlap estimate.
+13. **Why generation 2 is limited:** It is principally separate alpha/beta Gaussian Givens evolution. The historical support is concentrated in rank-1 determinants and contains no mixed-spin target hits, while the public Davidson-derived support is dominated by rank-4 and mixed-spin determinants. The two target references are deliberately kept separate because the full Davidson vector is not locally available.
 14. **Correlated sampler families built:** A 36-candidate prospective G-J-G grid (same-spin, cross-spin, combined; 1–2 Jastrow layers; 8–64 edges) and a secondary paired-double comparator.
 15. **Best correlated family:** Not established. The local 40-qubit MPS screen did not finish within the workstation runtime budget, so no family is promoted.
 16. **Native two-qubit interactions:** Primary G-J-G logical interaction count is `76 + J_edges × layers` before provider compilation. A concrete cross-spin J8/L1 candidate therefore has 84 logical interactions; native Quantinuum counts remain unmeasured.

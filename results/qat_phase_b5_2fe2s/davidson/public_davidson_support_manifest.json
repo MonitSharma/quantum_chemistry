@@ -1,0 +1,19 @@
+{
+  "canonical_fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+  "full_space_energy_Eh_reported": -116.60560912042631,
+  "full_vector_available_locally": false,
+  "full_vector_sha256_reported": "45e63bb63cd10e953260b6f5dabb8a1dda5518fbf5959002c23888dacb599945",
+  "new_hqc": 0,
+  "orbital_string_convention": "orbital 0 first; matches repository Determinant.to_bool_array",
+  "provider_calls": 0,
+  "reported_retained_norm2_before_support_coefficient_reoptimization": 0.1913458718218829,
+  "schema_version": 1,
+  "source_commit": "22c3ff682752f49159d8c1a9bc305507857ec20c",
+  "source_csv_rows": 512,
+  "source_csv_sha256": "27f1f47cdfb626060762ccf575b8f99ac81fea0d8de234d89ef48cb56bb1e4a8",
+  "source_repository": "https://github.com/Osgood001/2fe2s-variational-benchmark",
+  "source_url": "https://raw.githubusercontent.com/Osgood001/2fe2s-variational-benchmark/22c3ff682752f49159d8c1a9bc305507857ec20c/data/top512_support_rediagonalized.csv",
+  "status": "PUBLIC_DAVIDSON_TOP512_SUPPORT_IMPORTED",
+  "support_kind": "amplitude-ranked top-512 support with coefficients re-diagonalized in that support",
+  "system": "2fe_2s_30e_20o"
+}

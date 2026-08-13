@@ -1,0 +1,27 @@
+{
+  "b4_proxy_overlap": {
+    "b4_proxy_coefficient_mass_fraction_in_overlap": 0.0,
+    "b4_proxy_size": 1000,
+    "overlap_count": 0,
+    "overlap_fraction_of_public_support": 0.0,
+    "overlap_mixed_spin_count": 0,
+    "overlap_rank_counts": {}
+  },
+  "interpretation": "The coefficients are optimized within the public 512-determinant support. These weights describe the re-diagonalized support state, not the full Davidson coefficient distribution; they must not be merged with the B4 proxy mass metrics.",
+  "mixed_spin_coefficient_weight_fraction_within_rediagonalized_support": 0.9973052843614908,
+  "new_hqc": 0,
+  "optimized_support_coefficient_norm2": 1.0,
+  "provider_calls": 0,
+  "rank_coefficient_weight_fraction_within_rediagonalized_support": {
+    "3": 0.015139099954894654,
+    "4": 0.9848609000451052
+  },
+  "rank_counts": {
+    "3": 8,
+    "4": 504
+  },
+  "schema_version": 1,
+  "source_manifest": "results\\qat_phase_b5_2fe2s\\davidson\\public_davidson_support_manifest.json",
+  "status": "PUBLIC_DAVIDSON_TOP512_SUPPORT_ANALYSIS",
+  "support_size": 512
+}

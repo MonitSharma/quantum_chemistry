@@ -38,13 +38,20 @@ def main() -> int:
     state_path = ROOT / "results/qat_phase_b5_2fe2s/global_state.json"
     env_path = ROOT / "results/qat_phase_b5_2fe2s/phase_a_environment.json"
     inventory_path = ROOT / "results/qat_phase_b5_2fe2s/reference/REFERENCE_INVENTORY.json"
+    support_path = ROOT / "results/qat_phase_b5_2fe2s/correlations/support_gap_metrics.json"
     diagnostic_path = ROOT / "results/qat_phase_b5_2fe2s/correlations/dmrg_partial_correlation_diagnostic.json"
     extraction_path = ROOT / "results/qat_phase_b5_2fe2s/dmrg/dmrg_reference_extraction.json"
+    davidson_manifest_path = ROOT / "results/qat_phase_b5_2fe2s/davidson/public_davidson_support_manifest.json"
+    davidson_analysis_path = ROOT / "results/qat_phase_b5_2fe2s/davidson/top512_support_analysis.json"
+    davidson_csv_path = ROOT / "results/qat_phase_b5_2fe2s/davidson/top512_support_rediagonalized.csv"
     state = read_json(state_path, errors)
     env = read_json(env_path, errors)
     inventory = read_json(inventory_path, errors)
+    support = read_json(support_path, errors)
     diagnostic = read_json(diagnostic_path, errors)
     extraction = read_json(extraction_path, errors)
+    davidson_manifest = read_json(davidson_manifest_path, errors)
+    davidson_analysis = read_json(davidson_analysis_path, errors)
 
     fcidump = ROOT / "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump"
     if not fcidump.exists() or sha256(fcidump) != EXPECTED_FCIDUMP_SHA:
@@ -79,6 +86,33 @@ def main() -> int:
         errors.append("DMRG extraction status is missing or falsely promoted")
     if diagnostic.get("occupation", {}).get("spin_resolved_status") != "UNAVAILABLE_FROM_SU2_EXPORT":
         errors.append("spin-resolved DMRG rank data must remain unavailable for the SU(2) export")
+
+    if davidson_manifest.get("status") != "PUBLIC_DAVIDSON_TOP512_SUPPORT_IMPORTED":
+        errors.append("public Davidson support manifest is missing or has an unexpected status")
+    if davidson_manifest.get("canonical_fcidump_sha256") != EXPECTED_FCIDUMP_SHA:
+        errors.append("public Davidson support carries the wrong canonical FCIDUMP hash")
+    if davidson_manifest.get("source_commit") != "22c3ff682752f49159d8c1a9bc305507857ec20c":
+        errors.append("public Davidson support is not pinned to the verified source commit")
+    if davidson_manifest.get("source_csv_rows") != 512:
+        errors.append("public Davidson support does not contain exactly 512 rows")
+    if not davidson_csv_path.exists() or sha256(davidson_csv_path) != davidson_manifest.get("source_csv_sha256"):
+        errors.append("public Davidson support CSV hash does not match its manifest")
+    else:
+        csv_lines = davidson_csv_path.read_text(encoding="utf-8").splitlines()
+        if not csv_lines or csv_lines[0] != "alpha,beta,coefficient" or len(csv_lines) != 513:
+            errors.append("public Davidson support CSV header/row count is invalid")
+    if davidson_analysis.get("status") != "PUBLIC_DAVIDSON_TOP512_SUPPORT_ANALYSIS":
+        errors.append("public Davidson support analysis is missing or has an unexpected status")
+    if davidson_analysis.get("support_size") != 512:
+        errors.append("public Davidson support analysis has the wrong support size")
+    rank_weights = davidson_analysis.get("rank_coefficient_weight_fraction_within_rediagonalized_support", {})
+    if not rank_weights or abs(sum(float(value) for value in rank_weights.values()) - 1.0) > 1e-10:
+        errors.append("public Davidson support rank weights are not normalized")
+    mixed_weight = davidson_analysis.get("mixed_spin_coefficient_weight_fraction_within_rediagonalized_support")
+    if not isinstance(mixed_weight, (int, float)) or not 0.0 <= float(mixed_weight) <= 1.0:
+        errors.append("public Davidson mixed-spin support weight is invalid")
+    if support.get("davidson_top512_reference", {}).get("support_size") != 512:
+        errors.append("support-gap metrics do not include the verified public Davidson support")
 
     sampler = ROOT / "chemistry/budget_sqd/correlated_sampler.py"
     if not sampler.exists() or sampler.stat().st_size == 0:

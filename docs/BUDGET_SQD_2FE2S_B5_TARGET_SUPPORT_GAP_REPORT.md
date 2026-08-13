@@ -28,7 +28,7 @@ The available classical artifacts are not interchangeable:
 | Dice SHCI, 1,573,366 determinants | Energy-only; no coefficient export | Calibration energy only |
 | block2 DMRG smoke MPS, bond dimensions 250/500 | Partial and non-converged; RDM/CSF diagnostics exported | Correlation-structure diagnostic only |
 | PySCF direct-FCI diagnostic | Reports `converged=false` | Provenance/RDM context only |
-| Davidson vector reported by external reproduction | Not verified in this worktree | Cannot be used until source, shape, norm, and hash are checked |
+| Davidson full vector and public 512-support export | Full vector not local; public 512-support table is available from the verified reproduction | Use the 512-support table as a partial target-support reference, not as the full coefficient vector |
 
 The extracted DMRG CSF labels are SU(2) local-state labels rather than binary
 alpha/beta occupation strings. Consequently, the B5 correlation diagnostic
@@ -37,6 +37,17 @@ does not claim spin-resolved excitation-rank distributions from that export.
 Evidence: [reference inventory](../results/qat_phase_b5_2fe2s/reference/REFERENCE_INVENTORY.json),
 [DMRG extraction](../results/qat_phase_b5_2fe2s/dmrg/dmrg_reference_extraction.json),
 and [partial correlation diagnostic](../results/qat_phase_b5_2fe2s/correlations/dmrg_partial_correlation_diagnostic.json).
+
+The public Davidson-derived support is now imported and independently hash-checked
+at [top512_support_rediagonalized.csv](../results/qat_phase_b5_2fe2s/davidson/top512_support_rediagonalized.csv).
+It contains 512 unique determinants and has a re-diagonalized coefficient norm of
+one within that support. In this representation, 504 determinants are rank 4 and
+8 are rank 3 relative to the repository HF determinant; the corresponding
+re-diagonalized support weight is 98.486% rank 4 and 99.731% mixed-spin. There is
+no overlap with the B4 selected-CI proxy, which is evidence that the two artifacts
+must remain separate rather than being pooled into one coefficient-mass estimate.
+The full Davidson vector remains unavailable locally, so these values describe the
+public 512-support state and not the full-space Davidson coefficient distribution.
 
 ## B5 response
 

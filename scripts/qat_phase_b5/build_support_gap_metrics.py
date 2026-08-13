@@ -16,6 +16,7 @@ from chemistry.budget_sqd.determinants import get_hf_determinant
 
 TARGET = ROOT / "results/qat_phase_b4_2fe2s/target_manifold.json"
 OUT = ROOT / "results/qat_phase_b5_2fe2s/correlations/support_gap_metrics.json"
+DAVIDSON_ANALYSIS = ROOT / "results/qat_phase_b5_2fe2s/davidson/top512_support_analysis.json"
 STREAMS = {
     "H2_v2_25": ROOT / "results/budget_sqd_2fe2s/physical_h2/v2/discovery/primary_25/samples.npz",
     "H2_v2_50": ROOT / "results/budget_sqd_2fe2s/physical_h2/v2/discovery/primary_50/samples.npz",
@@ -60,6 +61,7 @@ def main() -> int:
             "mixed_spin_hits": sum(int(key[0] != hf.alpha and key[1] != hf.beta) for key in hits),
         })
     union_mass = sum(target[key]["weight"] for key in union)
+    davidson = json.loads(DAVIDSON_ANALYSIS.read_text(encoding="utf-8")) if DAVIDSON_ANALYSIS.exists() else None
     payload = {
         "schema_version": 1,
         "status": "FROZEN_SUPPORT_GAP_METRICS",
@@ -77,6 +79,25 @@ def main() -> int:
         "historical_union_target_coefficient_mass_fraction": union_mass / total_mass,
         "historical_union_rank_counts": dict(Counter(str(target[key]["rank"]) for key in union)),
         "historical_union_mixed_spin_hits": sum(int(key[0] != hf.alpha and key[1] != hf.beta) for key in union),
+        "davidson_top512_reference": {
+            "artifact": str(DAVIDSON_ANALYSIS.relative_to(ROOT)) if davidson else None,
+            "status": davidson.get("status") if davidson else "NOT_IMPORTED",
+            "support_size": davidson.get("support_size") if davidson else 0,
+            "rank_counts": davidson.get("rank_counts", {}) if davidson else {},
+            "rank_coefficient_weight_fraction_within_rediagonalized_support": (
+                davidson.get("rank_coefficient_weight_fraction_within_rediagonalized_support", {})
+                if davidson else {}
+            ),
+            "mixed_spin_coefficient_weight_fraction_within_rediagonalized_support": (
+                davidson.get("mixed_spin_coefficient_weight_fraction_within_rediagonalized_support")
+                if davidson else None
+            ),
+            "b4_proxy_overlap": davidson.get("b4_proxy_overlap", {}) if davidson else {},
+            "interpretation": (
+                "Separate public Davidson-derived support reference; its re-diagonalized support weights "
+                "must not be merged with the B4 proxy coefficient mass."
+            ),
+        },
         "new_hqc": 0,
         "provider_calls": 0,
         "interpretation": "These are support and coefficient-mass diagnostics for the frozen B4 target proxy. They do not establish a converged target-state distribution or causal chemistry-design attribution.",

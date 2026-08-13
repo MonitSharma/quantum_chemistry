@@ -50,6 +50,8 @@ def main() -> int:
     tracker = load(ROOT / "results/qat_phase_b5_2fe2s/reference/tracker_live_snapshot_2026-08-13.json", errors)
     b5_validation = load(ROOT / "results/qat_phase_b5_2fe2s/validation/b5_validation.json", errors)
     backend_repair = load(ROOT / "results/qat_phase_b5_2fe2s/local_sampling/local_backend_repair.json", errors)
+    davidson_manifest = load(ROOT / "results/qat_phase_b5_2fe2s/davidson/public_davidson_support_manifest.json", errors)
+    davidson_analysis = load(ROOT / "results/qat_phase_b5_2fe2s/davidson/top512_support_analysis.json", errors)
 
     if not FCIDUMP.exists() or sha256(FCIDUMP) != EXPECTED_FCIDUMP:
         errors.append("canonical FCIDUMP hash mismatch")
@@ -95,6 +97,27 @@ def main() -> int:
         errors.append("B5 package validator is not PASS")
     if backend_repair.get("import_check") != "PASS":
         errors.append("local Aer backend repair was not verified")
+
+    davidson_csv = ROOT / "results/qat_phase_b5_2fe2s/davidson/top512_support_rediagonalized.csv"
+    if davidson_manifest.get("status") != "PUBLIC_DAVIDSON_TOP512_SUPPORT_IMPORTED":
+        errors.append("public Davidson support manifest is missing or invalid")
+    if davidson_manifest.get("canonical_fcidump_sha256") != EXPECTED_FCIDUMP:
+        errors.append("public Davidson support has the wrong canonical FCIDUMP hash")
+    if davidson_manifest.get("source_commit") != "22c3ff682752f49159d8c1a9bc305507857ec20c":
+        errors.append("public Davidson support is not pinned to the verified source commit")
+    if davidson_manifest.get("source_csv_rows") != 512:
+        errors.append("public Davidson support does not contain 512 rows")
+    if not davidson_csv.exists() or sha256(davidson_csv) != davidson_manifest.get("source_csv_sha256"):
+        errors.append("public Davidson support CSV does not match its manifest hash")
+    if davidson_analysis.get("status") != "PUBLIC_DAVIDSON_TOP512_SUPPORT_ANALYSIS":
+        errors.append("public Davidson support analysis is missing or invalid")
+    if davidson_analysis.get("support_size") != 512:
+        errors.append("public Davidson support analysis has the wrong support size")
+    davidson_rank_weights = davidson_analysis.get("rank_coefficient_weight_fraction_within_rediagonalized_support", {})
+    if not davidson_rank_weights or abs(sum(float(value) for value in davidson_rank_weights.values()) - 1.0) > 1e-10:
+        errors.append("public Davidson support rank weights are not normalized")
+    if support.get("davidson_top512_reference", {}).get("support_size") != 512:
+        errors.append("support-gap metrics omit the public Davidson support")
 
     report_path = ROOT / "docs/BUDGET_SQD_2FE2S_QAT_FINAL_ATTACK_REPORT.md"
     if not report_path.exists() or report_path.stat().st_size < 5000:

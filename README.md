@@ -16,6 +16,7 @@ The repository is now in the zero-HQC Phase B5 2Fe-2S QAT attack. The frozen B4 
 - [B5 master protocol](docs/BUDGET_SQD_2FE2S_B5_MASTER_PROTOCOL.md)
 - [B5 target-support gap report](docs/BUDGET_SQD_2FE2S_B5_TARGET_SUPPORT_GAP_REPORT.md)
 - [B5 final attack report](docs/BUDGET_SQD_2FE2S_QAT_FINAL_ATTACK_REPORT.md)
+- [B5 Davidson top-512 support audit](results/qat_phase_b5_2fe2s/davidson/top512_support_analysis.json)
 - [B5 validation result](results/qat_phase_b5_2fe2s/validation/b5_validation.json)
 - [B5 final validator result](results/qat_phase_b5_2fe2s/validation/final_attack_validation.json)
 - [Final programme disposition](results/qat_phase_b4_2fe2s/final_programme_disposition.json)
