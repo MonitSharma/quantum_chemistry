@@ -79,6 +79,18 @@
       "candidate": "b5_cross_spin_jastrow_8_L1",
       "particle_sector_validity": 1.0,
       "K500_energy_Eh": -116.30948786955302
+    },
+    {
+      "candidate_count": 1,
+      "shots_per_candidate": 1000,
+      "max_bond_dimension": null,
+      "jastrow_edges": 64,
+      "jastrow_layers": 2,
+      "execution_path": "direct_cudaq_tensornet_corrected_decoder",
+      "runtime_limit_seconds": 1140,
+      "status": "TIMEOUT_NO_ARTIFACT",
+      "scientific_use": false,
+      "note": "Bounded local exploratory attempt terminated after 19 minutes without a numerical artifact. No provider or HQC activity occurred."
     }
   ],
   "next_action": "Keep the emulator and physical gates closed; use the corrected cuTensorNet artifacts to guide local sampler/recovery improvements toward the -116.58 Eh gate."

@@ -165,6 +165,9 @@ def main() -> int:
     parser.add_argument("--max-bond", type=int, default=256, help="CUDA-Q MPS maximum bond dimension")
     parser.add_argument("--candidate-limit", type=int, default=4, help="number of candidates to run")
     parser.add_argument("--jastrow-scale", type=float, default=1.0, help="scale for Jastrow angles in this bounded screen")
+    parser.add_argument("--family", choices=("cross_spin", "same_spin", "combined"), default=None, help="screen one explicit family")
+    parser.add_argument("--jastrow-count", type=int, default=None, help="screen one explicit Jastrow-edge count")
+    parser.add_argument("--jastrow-layers", type=int, default=1, help="number of Jastrow layers for an explicit candidate")
     parser.add_argument("--output", type=Path, default=OUT, help="JSON output path for this bounded screen")
     parser.add_argument(
         "--layout",
@@ -185,12 +188,24 @@ def main() -> int:
     corr = covariance_edges()
     target_weights, target_mass = target_map()
     h1e, eri, ecore = load_integrals()
-    specs = [
-        build_spec(base, corr, "cross_spin", 8, jastrow_scale=args.jastrow_scale),
-        build_spec(base, corr, "cross_spin", 16, jastrow_scale=args.jastrow_scale),
-        build_spec(base, corr, "cross_spin", 24, jastrow_scale=args.jastrow_scale),
-        build_spec(base, corr, "combined", 16, jastrow_scale=args.jastrow_scale),
-    ][:args.candidate_limit]
+    if args.jastrow_count is not None:
+        if args.jastrow_count <= 0 or args.jastrow_layers <= 0:
+            parser.error("--jastrow-count and --jastrow-layers must be positive")
+        specs = [build_spec(
+            base,
+            corr,
+            args.family or "cross_spin",
+            args.jastrow_count,
+            layer=args.jastrow_layers,
+            jastrow_scale=args.jastrow_scale,
+        )]
+    else:
+        specs = [
+            build_spec(base, corr, "cross_spin", 8, jastrow_scale=args.jastrow_scale),
+            build_spec(base, corr, "cross_spin", 16, jastrow_scale=args.jastrow_scale),
+            build_spec(base, corr, "cross_spin", 24, jastrow_scale=args.jastrow_scale),
+            build_spec(base, corr, "combined", 16, jastrow_scale=args.jastrow_scale),
+        ][:args.candidate_limit]
     rows_by_candidate = {}
     results = []
     for index, spec in enumerate(specs):

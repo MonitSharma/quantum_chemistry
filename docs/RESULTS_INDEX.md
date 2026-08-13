@@ -4,9 +4,9 @@ This is the navigation page for the evidence on `main`. It separates scientific 
 
 ## 1. Executive conclusions
 
-### Active continuation: B4 mature-backend gate
+### Active continuation: B5 correlated-support gate
 
-The current phase is a zero-HQC calibration and integration gate. Official Dice SHCI completed a bounded 715,288-determinant run on the canonical Tracker FCIDUMP at `-116.5173219984 Eh` variationally, versus the refreshed Tracker HCI reference `-116.605425 Eh`. No emulator or physical execution is authorized from this checkpoint.
+The current phase is a zero-HQC correlated-support and QAT-readiness gate. The B4 backend audit and the frozen H2-1 physical-transfer strata are complete; the corrected B5 local screens remain well above the QAT thresholds, so no emulator or physical execution is authorized from this checkpoint.
 
 - [B4 calibration report](BUDGET_SQD_2FE2S_B4_BACKEND_CALIBRATION.md)
 - [B4 decision record](../results/qat_phase_b4_2fe2s/b4_decision_record.json)
@@ -76,11 +76,12 @@ Primary artifacts:
 
 #### V3 prospective confirmation
 
-V3 is a new confirmatory stratum. It uses exactly 50 shots per independent H2-1
-job, at most three sequential primary jobs, and `K=100,r=5` as the new-study
-primary endpoint. Fresh H2-1SC costing is 21 HQC/job at 95% confidence. Confirm-01
-(`ff8d886e-17a0-432e-8862-833de8ea2214`) is queued; no final v3 scientific result
-or actual v3 spend is recorded yet.
+V3 is a completed confirmatory stratum. It used exactly 50 shots per independent
+H2-1 job, at most three sequential primary jobs, and `K=100,r=5` as the
+new-study primary endpoint. Fresh H2-1SC costing was 21 HQC/job at 95%
+confidence; all three jobs completed, with 3/3 support-feasible results, 3/3
+positive `GQ` values, 1/3 registered-classical wins, and finalized spend of
+59.79 HQC.
 
 Zero-HQC artifacts already completed:
 
