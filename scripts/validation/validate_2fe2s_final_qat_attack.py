@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 FCIDUMP = ROOT / "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump"
 EXPECTED_FCIDUMP = "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7"
 EXPECTED_CHECKPOINT = "aac0c8072f090fb27351ea617820d18b2d53aa8d"
+EXPECTED_OPTIMIZED_DAVIDSON_SHA = "1d9314c2c6e48fe82e45c932e8ca97f59d7156ec95ce7c19facad522f502a267"
 OUT = ROOT / "results/qat_phase_b5_2fe2s/validation/final_attack_validation.json"
 
 
@@ -52,6 +53,10 @@ def main() -> int:
     backend_repair = load(ROOT / "results/qat_phase_b5_2fe2s/local_sampling/local_backend_repair.json", errors)
     davidson_manifest = load(ROOT / "results/qat_phase_b5_2fe2s/davidson/public_davidson_support_manifest.json", errors)
     davidson_analysis = load(ROOT / "results/qat_phase_b5_2fe2s/davidson/top512_support_analysis.json", errors)
+    optimized_manifest = load(ROOT / "results/qat_phase_b5_2fe2s/davidson/optimized_512_support_manifest.json", errors)
+    optimized_analysis = load(ROOT / "results/qat_phase_b5_2fe2s/davidson/optimized_512_support_analysis.json", errors)
+    optimized_validation = load(ROOT / "results/qat_phase_b5_2fe2s/davidson/optimized_512_validation.json", errors)
+    optimized_overlap = load(ROOT / "results/qat_phase_b5_2fe2s/davidson/optimized_512_local_overlap.json", errors)
     local_screen = load(ROOT / "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_local_screen.json", errors)
     local_best = load(ROOT / "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_best_10k.json", errors)
 
@@ -120,6 +125,25 @@ def main() -> int:
         errors.append("public Davidson support rank weights are not normalized")
     if support.get("davidson_top512_reference", {}).get("support_size") != 512:
         errors.append("support-gap metrics omit the public Davidson support")
+    optimized_csv = ROOT / "results/qat_phase_b5_2fe2s/davidson/optimized_512_state.csv"
+    if optimized_manifest.get("status") != "PUBLIC_DAVIDSON_OPTIMIZED_512_SUPPORT_IMPORTED":
+        errors.append("optimized public Davidson support manifest is missing or invalid")
+    if optimized_manifest.get("canonical_fcidump_sha256") != EXPECTED_FCIDUMP or optimized_manifest.get("source_commit") != "22c3ff682752f49159d8c1a9bc305507857ec20c":
+        errors.append("optimized public Davidson support provenance is invalid")
+    if optimized_manifest.get("source_csv_sha256") != EXPECTED_OPTIMIZED_DAVIDSON_SHA or optimized_manifest.get("source_csv_rows") != 512:
+        errors.append("optimized public Davidson support identity is invalid")
+    if not optimized_csv.exists() or sha256(optimized_csv) != EXPECTED_OPTIMIZED_DAVIDSON_SHA:
+        errors.append("optimized public Davidson support CSV hash mismatch")
+    if optimized_validation.get("fcidump_sha256") != EXPECTED_FCIDUMP or optimized_validation.get("wavefunction_sha256") != EXPECTED_OPTIMIZED_DAVIDSON_SHA:
+        errors.append("optimized public Davidson validation hash mismatch")
+    if optimized_validation.get("energy_clean_room_slater_condon_eh") != -116.37046267584526:
+        errors.append("optimized public Davidson projected energy mismatch")
+    if optimized_analysis.get("status") != "PUBLIC_DAVIDSON_OPTIMIZED_512_SUPPORT_ANALYSIS" or optimized_analysis.get("support_size") != 512:
+        errors.append("optimized public Davidson support analysis is missing or invalid")
+    if optimized_overlap.get("status") != "LOCAL_ZERO_HQC_OPTIMIZED_DAVIDSON_SUPPORT_OVERLAP" or optimized_overlap.get("support_source_sha256") != EXPECTED_OPTIMIZED_DAVIDSON_SHA:
+        errors.append("optimized Davidson local-overlap analysis is missing or invalid")
+    if not any(row.get("guided_support_weight_fraction", 0.0) > 0.9 for row in optimized_overlap.get("rows", [])):
+        errors.append("optimized Davidson local-overlap analysis lacks positive coverage")
     for label, artifact in (("local correlated screen", local_screen), ("local best-candidate screen", local_best)):
         if artifact.get("status") != "LOCAL_ZERO_HQC_CORRELATED_SAMPLER_SCREEN":
             errors.append(f"{label} is missing or invalid")

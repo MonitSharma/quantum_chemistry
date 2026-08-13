@@ -118,3 +118,9 @@ and `-116.22662653815055 Eh`, respectively.
 Under the same fixed EN core/batch recovery policy, they reached
 `-116.35630077469874 Eh` and `-116.35870802999936 Eh`, respectively; neither
 improves the `-116.36082921935247 Eh` recovery-axis best.
+The public guided Davidson 512 support is now imported and hash-linked as a
+partial target-state reference. Its projected energy is `-116.37046267584526 Eh`;
+the best 10,000-shot correlated archive overlaps 163 guided-support determinants
+and captures `0.9216281990078959` of its re-diagonalized coefficient weight.
+This remains a zero-HQC support diagnostic, not a full Davidson reconstruction
+or a QAT-target crossing.

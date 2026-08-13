@@ -21,6 +21,8 @@ def write_csv(name: str, rows: list[dict]) -> str:
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     support = json.loads((ROOT / "results/qat_phase_b5_2fe2s/correlations/support_gap_metrics.json").read_text())
+    optimized_validation = json.loads((ROOT / "results/qat_phase_b5_2fe2s/davidson/optimized_512_validation.json").read_text())
+    optimized_overlap = json.loads((ROOT / "results/qat_phase_b5_2fe2s/davidson/optimized_512_local_overlap.json").read_text())
     recovery = json.loads((ROOT / "results/qat_phase_b5_2fe2s/recovery/frozen_recovery_audit.json").read_text())
     structured_path = ROOT / "results/qat_phase_b5_2fe2s/recovery/canonical_lucj_structured_recovery.json"
     structured = json.loads(structured_path.read_text()) if structured_path.exists() else None
@@ -37,6 +39,7 @@ def main() -> int:
         {"source": "Dice SHCI", "status": "energy-only", "energy_Eh": -116.5277641139, "determinants": 1573366},
         {"source": "partial block2 DMRG", "status": "diagnostic non-converged", "energy_Eh": -116.60306191814968, "determinants": "not applicable"},
         {"source": "public Davidson metadata", "status": "vector not local", "energy_Eh": -116.60560912042631, "determinants": 240374016},
+        {"source": "public guided Davidson 512 support", "status": "projected support reference", "energy_Eh": optimized_validation["energy_clean_room_slater_condon_eh"], "determinants": 512},
         {"source": "Tracker HCI", "status": "live reference", "energy_Eh": -116.605425, "determinants": "Tracker record"},
     ]), "status": "generated"})
     table_rows.append({"table": 2, "name": "target rank and coefficient distribution", "artifact": write_csv("table_02_target_rank_mass.csv", [{"rank": rank, "count": support["rank_counts"][str(rank)], "mass_fraction": support["rank_coefficient_mass_fraction"][str(rank)]} for rank in range(1, 5)]), "status": "generated"})
@@ -56,7 +59,7 @@ def main() -> int:
     table_rows.append({"table": 7, "name": "matched classical controls", "artifact": write_csv("table_07_classical_controls.csv", [{"proposal": row["proposal"], "K": row["K"], "mean_energy_Eh": row["recovery"]["terminal_energy_Eh"]} for row in recovery["rows"] if row["proposal"] != "quantum_frequency"]), "status": "generated"})
     table_rows.append({"table": 8, "name": "emulator results", "artifact": write_csv("table_08_emulator.csv", [{"jobs": 0, "new_hqc": 0, "status": "not_authorized"}]), "status": "generated_gate_status"})
     table_rows.append({"table": 9, "name": "physical results", "artifact": write_csv("table_09_physical.csv", [{"stream": row["label"], "shots": row["shots"], "valid_shots": row["valid_shots"], "target_hits": row["target_hits_unique"], "target_mass_fraction": row["target_coefficient_mass_fraction_within_proxy"]} for row in support["historical_streams"]]), "status": "generated_frozen"})
-    comparison_rows = [{"method": "HI-VQE", "energy_Eh": -116.6046821}, {"method": "HCI", "energy_Eh": -116.605425}, {"method": "public Davidson metadata", "energy_Eh": -116.60560912042631}, {"method": "best H2 seeded", "energy_Eh": -116.3585710099624}, {"method": "best B5 frozen recovery", "energy_Eh": -116.33847454387602}]
+    comparison_rows = [{"method": "HI-VQE", "energy_Eh": -116.6046821}, {"method": "HCI", "energy_Eh": -116.605425}, {"method": "public Davidson metadata", "energy_Eh": -116.60560912042631}, {"method": "public guided Davidson 512 support", "energy_Eh": optimized_validation["energy_clean_room_slater_condon_eh"]}, {"method": "best H2 seeded", "energy_Eh": -116.3585710099624}, {"method": "best B5 frozen recovery", "energy_Eh": -116.33847454387602}]
     if structured is not None:
         comparison_rows.extend({"method": f"canonical LUCJ structured/{run['method']} K={run['target_size']}", "energy_Eh": run["terminal_energy_Eh"]} for run in structured["runs"] if run["target_size"] == 500)
     if axis is not None:

@@ -9,6 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 EXPECTED_FCIDUMP_SHA = "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7"
 EXPECTED_CHECKPOINT = "aac0c8072f090fb27351ea617820d18b2d53aa8d"
+EXPECTED_OPTIMIZED_DAVIDSON_SHA = "1d9314c2c6e48fe82e45c932e8ca97f59d7156ec95ce7c19facad522f502a267"
 
 
 def read_json(path: Path, errors: list[str]) -> dict:
@@ -45,6 +46,11 @@ def main() -> int:
     davidson_manifest_path = ROOT / "results/qat_phase_b5_2fe2s/davidson/public_davidson_support_manifest.json"
     davidson_analysis_path = ROOT / "results/qat_phase_b5_2fe2s/davidson/top512_support_analysis.json"
     davidson_csv_path = ROOT / "results/qat_phase_b5_2fe2s/davidson/top512_support_rediagonalized.csv"
+    optimized_davidson_manifest_path = ROOT / "results/qat_phase_b5_2fe2s/davidson/optimized_512_support_manifest.json"
+    optimized_davidson_analysis_path = ROOT / "results/qat_phase_b5_2fe2s/davidson/optimized_512_support_analysis.json"
+    optimized_davidson_validation_path = ROOT / "results/qat_phase_b5_2fe2s/davidson/optimized_512_validation.json"
+    optimized_davidson_csv_path = ROOT / "results/qat_phase_b5_2fe2s/davidson/optimized_512_state.csv"
+    optimized_overlap_path = ROOT / "results/qat_phase_b5_2fe2s/davidson/optimized_512_local_overlap.json"
     local_screen_path = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_local_screen.json"
     local_best_path = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_best_10k.json"
     structured_recovery_path = ROOT / "results/qat_phase_b5_2fe2s/recovery/canonical_lucj_structured_recovery.json"
@@ -137,6 +143,10 @@ def main() -> int:
     extraction = read_json(extraction_path, errors)
     davidson_manifest = read_json(davidson_manifest_path, errors)
     davidson_analysis = read_json(davidson_analysis_path, errors)
+    optimized_davidson_manifest = read_json(optimized_davidson_manifest_path, errors)
+    optimized_davidson_analysis = read_json(optimized_davidson_analysis_path, errors)
+    optimized_davidson_validation = read_json(optimized_davidson_validation_path, errors)
+    optimized_overlap = read_json(optimized_overlap_path, errors)
     local_screen = read_json(local_screen_path, errors)
     local_best = read_json(local_best_path, errors)
     structured_recovery = read_json(structured_recovery_path, errors)
@@ -204,6 +214,34 @@ def main() -> int:
         errors.append("public Davidson mixed-spin support weight is invalid")
     if support.get("davidson_top512_reference", {}).get("support_size") != 512:
         errors.append("support-gap metrics do not include the verified public Davidson support")
+    if optimized_davidson_manifest.get("status") != "PUBLIC_DAVIDSON_OPTIMIZED_512_SUPPORT_IMPORTED":
+        errors.append("optimized public Davidson support manifest is missing or invalid")
+    if optimized_davidson_manifest.get("source_commit") != "22c3ff682752f49159d8c1a9bc305507857ec20c":
+        errors.append("optimized public Davidson support is not pinned to the verified source commit")
+    if optimized_davidson_manifest.get("canonical_fcidump_sha256") != EXPECTED_FCIDUMP_SHA:
+        errors.append("optimized public Davidson support has the wrong canonical FCIDUMP hash")
+    if optimized_davidson_manifest.get("source_csv_sha256") != EXPECTED_OPTIMIZED_DAVIDSON_SHA or optimized_davidson_manifest.get("source_csv_rows") != 512:
+        errors.append("optimized public Davidson support manifest has the wrong CSV identity")
+    if not optimized_davidson_csv_path.exists() or sha256(optimized_davidson_csv_path) != EXPECTED_OPTIMIZED_DAVIDSON_SHA:
+        errors.append("optimized public Davidson support CSV hash does not match its manifest")
+    else:
+        optimized_csv_lines = optimized_davidson_csv_path.read_text(encoding="utf-8").splitlines()
+        if not optimized_csv_lines or optimized_csv_lines[0] != "alpha,beta,coefficient" or len(optimized_csv_lines) != 513:
+            errors.append("optimized public Davidson support CSV header/row count is invalid")
+    if optimized_davidson_validation.get("fcidump_sha256") != EXPECTED_FCIDUMP_SHA or optimized_davidson_validation.get("wavefunction_sha256") != EXPECTED_OPTIMIZED_DAVIDSON_SHA:
+        errors.append("optimized public Davidson validation is not hash-linked to the canonical support")
+    if optimized_davidson_validation.get("energy_clean_room_slater_condon_eh") != -116.37046267584526:
+        errors.append("optimized public Davidson projected energy does not match the recorded result")
+    if optimized_davidson_analysis.get("status") != "PUBLIC_DAVIDSON_OPTIMIZED_512_SUPPORT_ANALYSIS" or optimized_davidson_analysis.get("support_size") != 512:
+        errors.append("optimized public Davidson support analysis is missing or invalid")
+    if optimized_overlap.get("status") != "LOCAL_ZERO_HQC_OPTIMIZED_DAVIDSON_SUPPORT_OVERLAP" or optimized_overlap.get("support_size") != 512:
+        errors.append("optimized Davidson local-overlap analysis is missing or invalid")
+    if optimized_overlap.get("support_source_sha256") != EXPECTED_OPTIMIZED_DAVIDSON_SHA or len(optimized_overlap.get("rows", [])) < 1:
+        errors.append("optimized Davidson local-overlap analysis has incomplete provenance")
+    if any(row.get("provider_calls") != 0 or row.get("new_emulator_hqc") != 0 or row.get("new_physical_hqc") != 0 for row in optimized_overlap.get("rows", [])):
+        errors.append("optimized Davidson local-overlap analysis reports quantum/provider activity")
+    if not any(row.get("guided_support_weight_fraction", 0.0) > 0.9 for row in optimized_overlap.get("rows", [])):
+        errors.append("optimized Davidson local-overlap analysis has no positive high-weight sample coverage")
 
     for label, artifact in (("local correlated screen", local_screen), ("local best-candidate screen", local_best)):
         if artifact.get("status") != "LOCAL_ZERO_HQC_CORRELATED_SAMPLER_SCREEN":

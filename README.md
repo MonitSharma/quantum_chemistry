@@ -17,6 +17,7 @@ The repository is now in the zero-HQC Phase B5 2Fe-2S QAT attack. The frozen B4 
 - [B5 target-support gap report](docs/BUDGET_SQD_2FE2S_B5_TARGET_SUPPORT_GAP_REPORT.md)
 - [B5 final attack report](docs/BUDGET_SQD_2FE2S_QAT_FINAL_ATTACK_REPORT.md)
 - [B5 Davidson top-512 support audit](results/qat_phase_b5_2fe2s/davidson/top512_support_analysis.json)
+- [B5 guided Davidson 512 support audit](results/qat_phase_b5_2fe2s/davidson/optimized_512_support_analysis.json)
 - [B5 validation result](results/qat_phase_b5_2fe2s/validation/b5_validation.json)
 - [B5 final validator result](results/qat_phase_b5_2fe2s/validation/final_attack_validation.json)
 - [Final programme disposition](results/qat_phase_b4_2fe2s/final_programme_disposition.json)
@@ -54,6 +55,11 @@ J8/L2/scale=4.
 The combined-spin and same-spin J16 controls also remained support-short at
 K=500; fixed EN recovery reached `-116.35630077469874 Eh` and
 `-116.35870802999936 Eh`, respectively, below the recovery-axis best.
+The separate guided Davidson 512 support is now available as a hash-linked
+partial reference: its projected energy is `-116.37046267584526 Eh`, and the
+best 10,000-shot correlated archive captures `0.9216281990078959` of its
+re-diagonalized coefficient weight. This does not imply full-state overlap or
+QAT-target recovery.
 
 ## Current v3 confirmation gate
 
