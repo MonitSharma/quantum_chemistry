@@ -35,6 +35,18 @@ that snapshot. See [the live snapshot](../results/qat_phase_b5_2fe2s/reference/t
 19. **Correlated target coefficient mass captured:** The four-candidate 1,000-shot screen captured `0.4747469262685545`–`0.5030892638725625` of the B4 proxy mass. The best candidate captured `0.7030192691903145` at 10,000 shots. None of the corrected correlated screens hit the public Davidson top-512 support, so the separate Davidson-derived support weight captured was `0.0`; these are support diagnostics, not full Davidson-state overlap estimates.
 20. **Correlated fixed-K energy:** The best candidate reached `-116.24795647382213 Eh` at K=100 and `-116.30948786955302 Eh` at K=500 in the 10,000-shot corrected local screen. The frozen historical recovery audit reached `-116.3131200229985 Eh` at K=100 and `-116.33847454387602 Eh` at K=500 for frequency-ranked H2 support.
 21. **Ext-SQD recovered energy:** The new frozen recovery audit uses exact joint variational recovery with fixed `K=100/500`, `r=5`, and no fallback. Its K=500 quantum-frequency mean is `-116.32946898965865 Eh`; this does not approach the QAT target.
+
+### Canonical-LUCJ local addendum
+
+The canonical ordering `U exp(iJ) U^dagger` is implemented explicitly and
+screened separately from the historical exploratory G-J-G ordering. The
+four-candidate 1,000-shot canonical screen generated 3, 10, 6, and 5 unique
+valid determinants and remained support-short at `K=100`. A focused
+cross-spin `J8/L2/scale=4` candidate improved to 99 unique valid determinants,
+30 B4-proxy hits, `0.3592063740733613` B4-proxy mass, 40 mixed-spin shots, and
+rank-2/rank-3 support. Its fixed-budget endpoints still had support shortfall;
+the bounded 10,000-shot attempt timed out after 19 minutes without an artifact.
+This is useful local support evidence, not a QAT-ready result.
 22. **Any local candidate reached -116.55:** No.
 23. **Any local candidate reached -116.58:** No.
 24. **Any local candidate reached -116.60:** No.

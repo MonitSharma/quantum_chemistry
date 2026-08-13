@@ -95,9 +95,11 @@ the closed v3 package.
 
 ## Next active decision
 
-The B4 zero-HQC integration, validation, and current sampler redesign gates are
-complete. The next scientific step is a materially more expressive correlated
-sampler backed by a higher-memory target-state reference, followed by local
-utility and compilation checks. A minimal emulator smoke may be proposed only
-after a candidate passes those checks; physical execution remains disabled until
-the complete QAT evidence package exists.
+The B4 zero-HQC integration and validation are complete. B5 now includes an
+explicit canonical-LUCJ ordering in addition to the preserved exploratory
+G-J-G baseline. The focused canonical `J8/L2/scale=4` screen produced 99 unique
+valid determinants, 40 mixed-spin shots, and rank-2/rank-3 support at 1,000
+shots, but remained support-short at `K=100/K=500`; its bounded 10,000-shot
+follow-up timed out locally. The next scientific step remains zero-HQC sampler
+or recovery improvement toward the `-116.58 Eh` gate. Emulator and physical
+execution remain disabled until that gate is met.

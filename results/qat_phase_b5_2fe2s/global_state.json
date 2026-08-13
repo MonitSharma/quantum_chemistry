@@ -7,7 +7,7 @@
   "canonical_fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
   "state": "REFERENCE_INCOMPLETE",
   "state_entered": "2026-08-13",
-  "last_decision": "The public Davidson top-512 support was imported and hash-verified as a separate partial target reference. The corrected CUDA-Q cuTensorNet local screen completed with 0.475–0.503 B4-proxy mass at 1,000 shots and the best 10,000-shot K=500 recovery reached -116.30948786955302 Eh; the local gate remains closed and no emulator or physical execution is authorized.",
+  "last_decision": "The public Davidson top-512 support was imported and hash-verified as a separate partial target reference. Canonical LUCJ ordering was implemented and tested without changing the frozen G-J-G baseline. A focused canonical J8/L2/scale-4 screen produced 99 unique valid determinants, 40 mixed-spin shots, and 0.3592063740733613 B4-proxy mass at 1,000 shots, but remained support-short at K=100/K=500; a bounded 10,000-shot attempt timed out. The local gate remains closed and no emulator or physical execution is authorized.",
   "live_qat_snapshot": {
     "artifact": "results/qat_phase_b5_2fe2s/reference/tracker_live_snapshot_2026-08-13.json",
     "best_live_quantum_hybrid_energy_Eh": -116.6046821,
@@ -39,6 +39,9 @@
       "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_j8_scale_0p5.json",
       "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_j8_scale_2p0.json"
     ],
+    "correlated_sampler_canonical_lucj_screen": "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_lucj_canonical_1k.json",
+    "correlated_sampler_canonical_l2_focus": "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_lucj_j8_L2_scale_4p0_1k.json",
+    "correlated_sampler_canonical_scale4_control": "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_lucj_j8_scale_4p0_1k.json",
     "local_backend_repair": "results/qat_phase_b5_2fe2s/local_sampling/local_backend_repair.json",
     "final_attack_report": "docs/BUDGET_SQD_2FE2S_QAT_FINAL_ATTACK_REPORT.md",
     "final_attack_validation": "results/qat_phase_b5_2fe2s/validation/final_attack_validation.json"
