@@ -49,7 +49,7 @@ def main() -> int:
     design = load(ROOT / "results/qat_phase_b5_2fe2s/sampler_design/correlated_sampler_design_grid.json", errors)
     figures = load(ROOT / "results/qat_phase_b5_2fe2s/figures/figure_manifest.json", errors)
     tables = load(ROOT / "results/qat_phase_b5_2fe2s/tables/table_manifest.json", errors)
-    tracker = load(ROOT / "results/qat_phase_b5_2fe2s/reference/tracker_live_snapshot_2026-08-13.json", errors)
+    tracker = load(ROOT / "results/qat_phase_b5_2fe2s/reference/tracker_live_snapshot_2026-08-14.json", errors)
     b5_validation = load(ROOT / "results/qat_phase_b5_2fe2s/validation/b5_validation.json", errors)
     backend_repair = load(ROOT / "results/qat_phase_b5_2fe2s/local_sampling/local_backend_repair.json", errors)
     davidson_manifest = load(ROOT / "results/qat_phase_b5_2fe2s/davidson/public_davidson_support_manifest.json", errors)
@@ -65,6 +65,12 @@ def main() -> int:
     guided_runtime = load(ROOT / "results/qat_phase_b5_2fe2s/recovery/large_support_recovery_runtime_diagnostic.json", errors)
     measured_ordering = load(ROOT / "results/qat_phase_b5_2fe2s/recovery/measured_recovery_ordering_screen.json", errors)
     fast_recovery = load(ROOT / "results/qat_phase_b5_2fe2s/recovery/large_support_recovery_fast_screen.json", errors)
+    deep_2500 = load(ROOT / "results/qat_phase_b5_2fe2s/recovery/large_support_recovery_deep_2500_v2.json", errors)
+    deep_5000 = load(ROOT / "results/qat_phase_b5_2fe2s/recovery/large_support_recovery_deep_5000.json", errors)
+    full_2500 = load(ROOT / "results/qat_phase_b5_2fe2s/recovery/large_support_recovery_full_measured_2500_one_iter.json", errors)
+    full_runtime = load(ROOT / "results/qat_phase_b5_2fe2s/recovery/large_support_recovery_full_measured_runtime_diagnostic.json", errors)
+    mp2_lucj = load(ROOT / "results/qat_phase_b5_2fe2s/local_sampling/mp2_initialized_lucj_screen.json", errors)
+    mp2_jastrow = load(ROOT / "results/qat_phase_b5_2fe2s/local_sampling/mp2_jastrow_fixed_givens_screen.json", errors)
     architecture_runtime = load(ROOT / "results/qat_phase_b5_2fe2s/local_sampling/cross_spin_architecture_runtime_diagnostic.json", errors)
 
     if not FCIDUMP.exists() or sha256(FCIDUMP) != EXPECTED_FCIDUMP:
@@ -113,6 +119,17 @@ def main() -> int:
         errors.append("bounded measured-support recovery final result is inconsistent")
     if architecture_runtime.get("status") != "LOCAL_ZERO_HQC_CROSS_SPIN_ARCHITECTURE_RUNTIME_LIMIT" or architecture_runtime.get("completed_candidates") != 0:
         errors.append("dense cross-spin architecture runtime diagnostic is missing or invalid")
+    if deep_2500.get("status") != "LOCAL_ZERO_HQC_LARGE_MEASURED_SUPPORT_RECOVERY_SCREEN" or deep_2500.get("runs", [{}])[0].get("final_energy_Eh") != -116.38962690304429:
+        errors.append("deep 2,500-determinant recovery result is missing or inconsistent")
+    if deep_5000.get("status") != "LOCAL_ZERO_HQC_LARGE_MEASURED_SUPPORT_RECOVERY_SCREEN" or deep_5000.get("runs", [{}])[0].get("final_energy_Eh") != -116.398650660827:
+        errors.append("deep 5,000-determinant recovery result is missing or inconsistent")
+    if full_2500.get("status") != "LOCAL_ZERO_HQC_LARGE_MEASURED_SUPPORT_RECOVERY_SCREEN" or full_2500.get("runs", [{}])[0].get("final_energy_Eh") != -116.37245741215915:
+        errors.append("full measured-support bounded comparison is missing or inconsistent")
+    if full_runtime.get("status") != "LOCAL_ZERO_HQC_FULL_MEASURED_SUPPORT_RECOVERY_RUNTIME_LIMIT" or full_runtime.get("completed_variants") != 0:
+        errors.append("full measured-support runtime diagnostic is missing or inconsistent")
+    for label, artifact in (("MP2 LUCJ screen", mp2_lucj), ("MP2 fixed-Givens Jastrow screen", mp2_jastrow)):
+        if not artifact.get("status", "").startswith("LOCAL_ZERO_HQC_") or any(artifact.get(key) != 0 for key in ("provider_calls", "new_emulator_hqc", "new_physical_hqc")):
+            errors.append(f"{label} is missing or reports quantum/provider activity")
 
     if support.get("target_size") != 1000:
         errors.append("support-gap target size is not the frozen 1,000-determinant proxy")

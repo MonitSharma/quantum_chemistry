@@ -1,0 +1,138 @@
+{
+  "analysis": {
+    "fixed_budget_variational": {
+      "100": {
+        "status": "support_shortfall"
+      },
+      "500": {
+        "status": "support_shortfall"
+      }
+    },
+    "ranking": {
+      "first_seen_shot": {
+        "32767:32767": 0
+      },
+      "frequency": {
+        "32767:32767": 1000
+      },
+      "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+      "invalid_shots": 0,
+      "observed_shots": 1000,
+      "particle_valid_rate": 1.0,
+      "valid_shots": 1000
+    },
+    "sector_metrics": {
+      "bits_per_shot": 40,
+      "invalid_particle_sector_shots": 0,
+      "particle_sector_validity": 1.0,
+      "shots": 1000,
+      "valid_particle_sector_shots": 1000
+    },
+    "unique_valid_determinants": 1
+  },
+  "backend": "cudaq_tensornet_direct",
+  "command": "scripts/qat_phase_b5/run_mp2_initialized_lucj_screen.py --shots 1000 --reps 2 --max-givens 8",
+  "cross_spin_pairs": [
+    [
+      6,
+      15
+    ],
+    [
+      10,
+      15
+    ],
+    [
+      12,
+      15
+    ],
+    [
+      14,
+      14
+    ],
+    [
+      14,
+      15
+    ],
+    [
+      15,
+      15
+    ]
+  ],
+  "environment": {
+    "numpy": "2.4.6",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "python": "3.11.13 (main, Jun  4 2025, 08:57:29) [GCC 11.4.0]"
+  },
+  "graph_policy": "six unique spatial cross-spin pairs derived from the held-out guided-support graph J8 edge set; graph used only for Jastrow interaction restriction",
+  "initialization": "active-space closed-shell MP2 t2 guess from canonical RHF h1e/eri; no physical samples or public determinants used",
+  "logical_circuit_depth": 3,
+  "logical_operation_counts": {
+    "measure": 40,
+    "ucj_balanced_jw": 1,
+    "x": 30
+  },
+  "new_emulator_hqc": 0,
+  "new_physical_hqc": 0,
+  "orb_rot_max_givens_per_layer": 8,
+  "orbital_energies": [
+    -0.4350145441086273,
+    -0.3625238016761827,
+    -0.36012403181451447,
+    -0.3412057183736046,
+    -0.31772583651274644,
+    -0.28417126367576717,
+    -0.2654847950346131,
+    -0.2353746684958926,
+    -0.1930710132147686,
+    -0.176073645479371,
+    -0.16043918151201186,
+    -0.14571643574019166,
+    -0.14095822996246188,
+    -0.09698116635043608,
+    -0.09348110218888817,
+    0.17251001936180277,
+    0.3638031612432311,
+    0.3768020600568729,
+    0.39345402256096484,
+    0.43127470606684426
+  ],
+  "provider_calls": 0,
+  "raw_sample_archive": "results/qat_phase_b5_2fe2s/local_sampling/mp2_initialized_lucj_screen.npz",
+  "repetitions": 2,
+  "resource_warning": "The truncated ffsim orbital-rotation decomposition is a local feasibility diagnostic; native Quantinuum compilation is not yet authorized or measured.",
+  "schema_version": 1,
+  "seed": 20260815,
+  "shots": 1000,
+  "source_artifacts": [
+    "results/budget_sqd_2fe2s/circuit_generations.json",
+    "results/qat_phase_b5_2fe2s/correlations/guided_support_correlation_graph.json",
+    "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_rhf.npz"
+  ],
+  "source_commit": "e3c2d3d4fcb730cf481c1adc8825dc74df224ba1",
+  "source_hashes": {
+    "results/budget_sqd_2fe2s/circuit_generations.json": "51a4a5d083bd66f1f8555b677d6addf6d835fbe93d9aed61a31f3a4dc3411547",
+    "results/qat_phase_b5_2fe2s/correlations/guided_support_correlation_graph.json": "37c9bfd3815587ba6614307a84f10eb6e268eb5e0e438f4f115981b41631c836"
+  },
+  "status": "LOCAL_ZERO_HQC_MP2_INITIALIZED_LUCJ_SCREEN",
+  "system": "2fe_2s_30e_20o",
+  "t2_frobenius_norm": 0.47475917760432157,
+  "t2_max_abs": 0.08873935526554742,
+  "t2_sha256": "f78c3ec9d268786fbded4601da9274c30be51de3b1a585a93e8691698a1e6f59",
+  "t2_shape": [
+    15,
+    15,
+    5,
+    5
+  ],
+  "transpile_and_sample_time_s": 18.422693935999973,
+  "transpiled_circuit_depth": 82,
+  "transpiled_operation_counts": {
+    "cx": 168,
+    "measure": 40,
+    "rx": 128,
+    "ry": 128,
+    "rz": 732,
+    "x": 30
+  },
+  "wall_time_s": 50.58750185699989
+}

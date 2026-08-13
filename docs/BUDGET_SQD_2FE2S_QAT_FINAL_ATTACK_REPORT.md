@@ -7,11 +7,11 @@ status report, not a QAT submission. The canonical system is
 `2fe_2s_30e_20o`; the canonical FCIDUMP SHA-256 is
 `bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7`.
 
-The live Tracker snapshot was refreshed on 2026-08-13 and byte-for-byte
+The live Tracker snapshot was refreshed on 2026-08-14 and byte-for-byte
 matches the frozen source snapshot. It records HI-VQE at
 `-116.6046821 Eh` and HCI at `-116.605425 Eh`; the public Davidson reproduction
 is recorded separately and is not present as an accepted Tracker submission in
-that snapshot. See [the live snapshot](../results/qat_phase_b5_2fe2s/reference/tracker_live_snapshot_2026-08-13.json).
+that snapshot. See [the live snapshot](../results/qat_phase_b5_2fe2s/reference/tracker_live_snapshot_2026-08-14.json).
 
 ## Answers to the 50 required questions
 
@@ -35,7 +35,7 @@ that snapshot. See [the live snapshot](../results/qat_phase_b5_2fe2s/reference/t
 18. **Ideal local determinant support generated:** The corrected CUDA-Q cuTensorNet screen generated 374, 362, 386, and 368 unique valid determinants at 1,000 shots for the four candidates. The best candidate generated 1,709 unique valid determinants at 10,000 shots.
 19. **Correlated target coefficient mass captured:** The four-candidate 1,000-shot screen captured `0.4747469262685545`–`0.5030892638725625` of the B4 proxy mass. The best candidate captured `0.7030192691903145` at 10,000 shots and overlapped the separately imported guided Davidson 512 support in 163 unique determinants, carrying `0.9216281990078959` of that support's re-diagonalized coefficient weight. The canonical J8/L2/scale=4 1,000-shot archive carried `0.7790594136744355` of the guided support weight. A new determinant-hash held-out guided-support graph screen reached `0.7434220002325532` guided-support weight at 1,000 shots for J8/L2/scale=4; J16 and the tested angle variants were lower. These are support diagnostics, not full Davidson-state overlap estimates.
 20. **Correlated fixed-K energy:** The best candidate reached `-116.24795647382213 Eh` at K=100 and `-116.30948786955302 Eh` at K=500 in the 10,000-shot corrected local screen. The imported guided Davidson 512 support projects to `-116.37046267584526 Eh`. The new held-out-graph screens were support-short at K=100, while the frozen historical recovery audit reached `-116.3131200229985 Eh` at K=100 and `-116.33847454387602 Eh` at K=500 for frequency-ranked H2 support.
-21. **Ext-SQD recovered energy:** The frozen exact-joint recovery audit has a K=500 quantum-frequency mean of `-116.32946898965865 Eh`. Structured recovery from the canonical LUCJ `J8/L2/scale=4` sample archive reached `-116.35719210197172 Eh` with `HCI_TOP_B` and `-116.35939924234454 Eh` with `ASCI_STYLE_TOP_B` at `K=500` when all 99 sampled determinants were used as the coefficient core. The best bounded recovery-axis configuration was `EN_TOP_B`, coefficient core 99, batch 100: `-116.36082921935247 Eh` at `K=500`, residual `2.9973295715127135e-13`. It remains far above the `-116.58 Eh` local gate and the live QAT target.
+21. **Ext-SQD recovered energy:** The frozen exact-joint recovery audit has a K=500 quantum-frequency mean of `-116.32946898965865 Eh`. Structured recovery from the canonical LUCJ `J8/L2/scale=4` sample archive reached `-116.35719210197172 Eh` with `HCI_TOP_B` and `-116.35939924234454 Eh` with `ASCI_STYLE_TOP_B` at `K=500` when all 99 sampled determinants were used as the coefficient core. The earlier bounded recovery-axis configuration reached `-116.36082921935247 Eh` at `K=500`, residual `2.9973295715127135e-13`. After correcting the sparse recovery implementation and certifying the returned selected space with an explicit Rayleigh quotient and residual, the strongest zero-HQC endpoint reached `-116.398650660827 Eh` at 4,099 returned determinants, with residual `1.3167212429163494e-13`. It remains above the `-116.58 Eh` local gate and the live QAT target.
 
 ### Canonical-LUCJ local addendum
 
@@ -137,6 +137,23 @@ the prior recovery-axis best and is therefore a diagnostic, not a new primary
 result. A geometry-defined 20-edge cross-spin Jastrow screen was stopped at a
 300-second local runtime before any sample was returned; it consumed zero HQC
 and is recorded only as a simulator-cost limitation.
+
+The recovery implementation was then corrected to bound the sparse Lanczos
+subspace and to certify the returned selected space with an explicit Rayleigh
+quotient and residual. From the 99-determinant measured anchor, four EN
+iterations reached `-116.38962690304429 Eh` at 2,099 determinants, and eight
+iterations reached `-116.398650660827 Eh` at 4,099 determinants with residual
+`1.3167212429163494e-13 Eh`. A bounded one-iteration run from all 1,709 unique
+measured determinants reached `-116.37245741215915 Eh`, demonstrating that
+more raw measured support can dilute the useful seed. The attempted full
+5,000-determinant comparison was stopped during initial sparse-matrix
+construction and is preserved as a runtime diagnostic.
+
+As a separate initialization diagnostic, an active-space MP2 t2
+double-factorization was restricted to the held-out cross-spin graph. The
+principled LUCJ screen was support-short at K=100, and the corresponding MP2
+phases on the fixed generation-2 Givens scaffold produced only two unique
+determinants. Neither direction opens the local gate.
 22. **Any local candidate reached -116.55:** No.
 23. **Any local candidate reached -116.58:** No.
 24. **Any local candidate reached -116.60:** No.
@@ -165,7 +182,7 @@ and is recorded only as a simulator-cost limitation.
 47. **QAT submission ready:** No.
 48. **Exact issue body to submit:** None should be submitted now. The required stopping state is `QAT_SUBMISSION_READY_FOR_HUMAN_REVIEW` only after a certified energy beats the refreshed live target; this condition is not met.
 49. **Strongest defensible publication claim:** “A reproducible fixed-budget BUDGET-SQD workflow generated useful determinant support on a frozen shallow circuit and showed candidate-specific fixed-budget utility on matched H2-1 evidence, while correlated-support limitations, QAT-target crossing, and chemistry-design attribution remain unresolved.”
-50. **Exact next action:** Keep execution at zero HQC; retain the corrected cuTensorNet, measured-support recovery diagnostics, and held-out graph evidence, then pursue only a bounded sampler/recovery design with a credible path toward `-116.58 Eh`. Do not request emulator costing or submit a physical job until the local gate is met.
+50. **Exact next action:** Keep execution at zero HQC; retain the corrected cuTensorNet and measured-support recovery trajectories, then develop a genuinely richer correlated sampler or a prospectively justified recovery design capable of closing the remaining ~181 mHa gap to `-116.58 Eh`. Do not request emulator costing or submit a physical job until the local gate is met.
 
 ## Current B5 gate
 

@@ -39,6 +39,12 @@ support weight, with no K=100 recovery because of support shortfall.
 - [measured-only recovery-order diagnostic](../results/qat_phase_b5_2fe2s/recovery/measured_recovery_ordering_screen.json)
 - [bounded measured-support recovery screen](../results/qat_phase_b5_2fe2s/recovery/large_support_recovery_fast_screen.json)
 - [dense cross-spin architecture runtime diagnostic](../results/qat_phase_b5_2fe2s/local_sampling/cross_spin_architecture_runtime_diagnostic.json)
+- [deep EN recovery to 2,500](../results/qat_phase_b5_2fe2s/recovery/large_support_recovery_deep_2500_v2.json)
+- [deep EN recovery to 5,000](../results/qat_phase_b5_2fe2s/recovery/large_support_recovery_deep_5000.json)
+- [full measured-support bounded comparison](../results/qat_phase_b5_2fe2s/recovery/large_support_recovery_full_measured_2500_one_iter.json)
+- [full measured-support runtime diagnostic](../results/qat_phase_b5_2fe2s/recovery/large_support_recovery_full_measured_runtime_diagnostic.json)
+- [MP2-initialized LUCJ screen](../results/qat_phase_b5_2fe2s/local_sampling/mp2_initialized_lucj_screen.json)
+- [MP2-derived fixed-Givens Jastrow screen](../results/qat_phase_b5_2fe2s/local_sampling/mp2_jastrow_fixed_givens_screen.json)
 - [B5 recovery table](../results/qat_phase_b5_2fe2s/tables/table_06_recovery.csv)
 
 | Question | Answer | Evidence |

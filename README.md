@@ -70,6 +70,13 @@ were weaker. A bounded one-iteration reduced-core recovery reached
 `-116.35539948697607 Eh`, below the existing recovery-axis best, while a denser
 20-edge cross-spin architecture exceeded the local 300-second simulator limit
 without returning a sample. These diagnostics do not open the local gate.
+The corrected sparse EN recovery implementation was then extended beyond
+`K=500`: from a 99-determinant measured anchor it reached
+`-116.38962690304429 Eh` at 2,099 determinants and
+`-116.398650660827 Eh` at 4,099 determinants, both with explicit Rayleigh and
+residual checks. Starting from all 1,709 measured determinants was weaker in a
+bounded comparison (`-116.37245741215915 Eh`). MP2-initialized LUCJ and
+MP2-derived fixed-Givens Jastrow diagnostics remained support-short at `K=100`.
 
 ## Current v3 confirmation gate
 

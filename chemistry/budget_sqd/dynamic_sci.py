@@ -293,7 +293,12 @@ def solve_sparse_ground_state(matrix: csr_matrix, tolerance: float = 1e-8) -> tu
         return energy, vector, residual
     v0 = np.ones(matrix.shape[0], dtype=float)
     v0 /= np.linalg.norm(v0)
-    values, vectors = eigsh(matrix, k=1, which="SA", tol=tolerance, v0=v0, ncv=min(max(20, matrix.shape[0] // 2), matrix.shape[0] - 1))
+    # Large selected spaces do not benefit from the historical ncv=K//2
+    # setting: it creates a very large Krylov basis and can dominate the
+    # recovery runtime.  A bounded subspace is also used by the matched exact
+    # solver; the residual below remains the acceptance check.
+    ncv = min(max(20, matrix.shape[0] // 2, 0), 200, matrix.shape[0] - 1)
+    values, vectors = eigsh(matrix, k=1, which="SA", tol=tolerance, v0=v0, ncv=ncv)
     energy = float(values[0])
     vector = np.asarray(vectors[:, 0], dtype=float)
     residual = float(np.linalg.norm(matrix @ vector - energy * vector))

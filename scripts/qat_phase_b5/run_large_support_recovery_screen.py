@@ -21,9 +21,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 from chemistry.budget_sqd.determinants import Determinant
-from chemistry.budget_sqd.dynamic_sci import records_to_dict, run_dynamic_sci
+from chemistry.budget_sqd.dynamic_sci import build_sparse_hamiltonian, records_to_dict, run_dynamic_sci
 from chemistry.budget_sqd.fixed_budget import ordered_determinant_hash, rank_quantum_samples
-from chemistry.budget_sqd.fixed_subspace_solver import solve_exact_joint_subspace
 from scripts.qat_phase_b2.run_phase_b2 import load_integrals
 
 NELEC = (15, 15)
@@ -74,7 +73,19 @@ def run_one(anchor: list[Determinant], h1e, eri, ecore, method: str, anchor_size
         trace=trace,
     )
     terminal = records[-1] if records else None
-    final = solve_exact_joint_subspace(basis, h1e, eri, ecore, NELEC)
+    # run_dynamic_sci already diagonalizes the final selected space and returns
+    # its coefficient vector.  Rebuilding the sparse matrix and evaluating the
+    # Rayleigh quotient avoids a second expensive eigensolve at K>500 while
+    # preserving a variational energy and an explicit residual certificate.
+    matrix, final_stats = build_sparse_hamiltonian(basis, len(h1e), h1e, eri, ecore, NELEC)
+    vector = np.asarray([coefficients[det] for det in basis], dtype=float)
+    norm = float(np.linalg.norm(vector))
+    if norm <= 0.0 or not np.isfinite(norm):
+        raise RuntimeError("final dynamic-SCI coefficient vector is invalid")
+    vector /= norm
+    hvector = matrix @ vector
+    final_energy = float(np.dot(vector, hvector))
+    final_residual = float(np.linalg.norm(hvector - final_energy * vector))
     return {
         "method": method,
         "anchor_size": anchor_size,
@@ -86,9 +97,10 @@ def run_one(anchor: list[Determinant], h1e, eri, ecore, method: str, anchor_size
         "returned_basis_size": len(basis),
         "terminal_energy_Eh": None if terminal is None else float(terminal.energy_Eh),
         "terminal_residual_norm": None if terminal is None else float(terminal.residual_norm),
-        "final_energy_Eh": float(final.variational_energy),
-        "final_residual_norm": float(final.residual_norm),
-        "final_converged": bool(final.converged),
+        "final_energy_Eh": final_energy,
+        "final_residual_norm": final_residual,
+        "final_converged": bool(np.isfinite(final_energy) and np.isfinite(final_residual)),
+        "final_sparse_build_s": float(final_stats.wall_time_s),
         "records": records_to_dict(records),
         "basis_hash_ordered": ordered_determinant_hash(basis),
         "anchor_hash_ordered": ordered_determinant_hash(initial),

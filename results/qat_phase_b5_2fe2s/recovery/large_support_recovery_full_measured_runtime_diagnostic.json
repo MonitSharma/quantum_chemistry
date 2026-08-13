@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "status": "LOCAL_ZERO_HQC_FULL_MEASURED_SUPPORT_RECOVERY_RUNTIME_LIMIT",
+  "system": "2fe_2s_30e_20o",
+  "experiment": "full 1,709-unique measured-support EN recovery comparison",
+  "planned_anchor_size": 1709,
+  "target_size": 5000,
+  "method": "EN_TOP_B",
+  "coefficient_core": 99,
+  "max_iterations": 8,
+  "runtime_limit_s": 720,
+  "completed_variants": 0,
+  "raw_result_written": false,
+  "new_emulator_hqc": 0,
+  "new_physical_hqc": 0,
+  "provider_calls": 0,
+  "interpretation": "The run was stopped after 11 minutes while still building the initial sparse selected-CI Hamiltonian. It produced no endpoint and is preserved only as a recovery-cost diagnostic."
+}

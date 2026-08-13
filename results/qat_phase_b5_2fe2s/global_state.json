@@ -7,9 +7,9 @@
   "canonical_fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
   "state": "LOCAL_SAMPLER_WEAK",
   "state_entered": "2026-08-14",
-  "last_decision": "The guided Davidson 512 support is now a hash-linked partial reference, but a deterministic held-out covariance graph and bounded J8/J16 angle scans remained support-short at K=100. A measured-only K=500 recovery-order diagnostic confirmed that frequency ordering remains best at -116.30948786955302 Eh; excitation-rank and spin-sector round-robin orderings were weaker. A one-iteration reduced-core selected-CI expansion reached -116.35539948697607 Eh, below the prior recovery-axis best of -116.36082921935247 Eh. A denser geometry-defined 20-edge cross-spin architecture was stopped after its 300-second local runtime without a sample. No emulator or physical execution is authorized.",
+  "last_decision": "The refreshed live Tracker snapshot still records HI-VQE -116.6046821 Eh and HCI -116.605425 Eh. A principled MP2-initialized LUCJ screen was support-short at 1,000 shots, while MP2-derived Jastrow phases on the fixed generation-2 scaffold produced only two determinants and were not a viable local direction at the tested compression. Corrected measured-support EN recovery from a 99-determinant anchor reached -116.398650660827 Eh at a 4,099-determinant returned basis with residual 1.3167212429163494e-13 Eh. Starting from all 1,709 measured determinants reached -116.37245741215915 Eh after one expansion, and the deeper full-support comparison was CPU-limited. No emulator or physical execution is authorized.",
   "live_qat_snapshot": {
-    "artifact": "results/qat_phase_b5_2fe2s/reference/tracker_live_snapshot_2026-08-13.json",
+    "artifact": "results/qat_phase_b5_2fe2s/reference/tracker_live_snapshot_2026-08-14.json",
     "best_live_quantum_hybrid_energy_Eh": -116.6046821,
     "best_live_classical_energy_Eh": -116.605425,
     "source_sha256": "639e7beade574e5e9a8ad259a93f30775021cb0950dd921c9b1d37199f837bcc"
@@ -41,10 +41,17 @@
     "large_support_recovery_runner": "scripts/qat_phase_b5/run_large_support_recovery_screen.py",
     "large_support_recovery_fast_screen": "results/qat_phase_b5_2fe2s/recovery/large_support_recovery_fast_screen.json",
     "measured_recovery_ordering_screen": "results/qat_phase_b5_2fe2s/recovery/measured_recovery_ordering_screen.json",
+    "large_support_recovery_deep_2500": "results/qat_phase_b5_2fe2s/recovery/large_support_recovery_deep_2500_v2.json",
+    "large_support_recovery_deep_5000": "results/qat_phase_b5_2fe2s/recovery/large_support_recovery_deep_5000.json",
+    "large_support_recovery_full_2500": "results/qat_phase_b5_2fe2s/recovery/large_support_recovery_full_measured_2500_one_iter.json",
+    "large_support_recovery_full_runtime_diagnostic": "results/qat_phase_b5_2fe2s/recovery/large_support_recovery_full_measured_runtime_diagnostic.json",
+    "guided_support_sampler_j8_l1": "results/qat_phase_b5_2fe2s/local_sampling/guided_support_sampler_J8_L1_S4_1k.json",
+    "mp2_initialized_lucj_screen": "results/qat_phase_b5_2fe2s/local_sampling/mp2_initialized_lucj_screen.json",
+    "mp2_jastrow_fixed_givens_screen": "results/qat_phase_b5_2fe2s/local_sampling/mp2_jastrow_fixed_givens_screen.json",
     "cross_spin_architecture_runtime_diagnostic": "results/qat_phase_b5_2fe2s/local_sampling/cross_spin_architecture_runtime_diagnostic.json",
     "cross_spin_architecture_runner": "scripts/qat_phase_b5/run_cross_spin_architecture_screen.py",
     "frozen_b4_disposition": "results/qat_phase_b4_2fe2s/final_programme_disposition.json",
-    "live_tracker_snapshot": "results/qat_phase_b5_2fe2s/reference/tracker_live_snapshot_2026-08-13.json",
+    "live_tracker_snapshot": "results/qat_phase_b5_2fe2s/reference/tracker_live_snapshot_2026-08-14.json",
     "support_gap_metrics": "results/qat_phase_b5_2fe2s/correlations/support_gap_metrics.json",
     "correlated_sampler_design_grid": "results/qat_phase_b5_2fe2s/sampler_design/correlated_sampler_design_grid.json",
     "frozen_recovery_audit": "results/qat_phase_b5_2fe2s/recovery/frozen_recovery_audit.json",
@@ -76,8 +83,8 @@
   },
   "next_gate": "LOCAL_CORRELATED_SAMPLER_GATE",
   "next_actions": [
-    "Use the corrected CUDA-Q cuTensorNet, measured-only recovery-order diagnostic, guided-support graph screens, and recovery-axis artifacts as the numerical baseline; the best valid local endpoint remains -116.36082921935247 Eh, still requiring sampler improvement toward the -116.58 Eh gate.",
-    "Do not treat the guided-support covariance graph or denser geometry-defined cross-spin architecture as successful: the completed guided variants remained support-short at K=100, and the denser architecture exceeded the bounded local simulator runtime without a scientific result.",
+    "Use the corrected CUDA-Q cuTensorNet and the certified measured-support recovery trajectories as the numerical baseline; the best valid local endpoint is -116.398650660827 Eh at a 4,099-determinant recovered basis, still requiring sampler/recovery improvement toward the -116.58 Eh gate.",
+    "Do not treat the MP2-initialized LUCJ or MP2-derived fixed-Givens Jastrow screens as successful: both were support-short at K=100, and the full measured-support recovery path is computationally expensive and weaker in its bounded comparison.",
     "Do not request emulator costing or submit emulator/physical jobs until the local correlated-sampler gate is met."
   ]
 }

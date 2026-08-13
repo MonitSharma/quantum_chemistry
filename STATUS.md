@@ -137,4 +137,9 @@ reduced-core selected-CI expansion reached `-116.35539948697607 Eh`, below
 the recovery-axis best, so recovery ordering is not the missing QAT ingredient.
 A denser geometry-defined 20-edge cross-spin architecture exceeded a 300-second
 local runtime before returning samples and is recorded only as a simulator-cost
-diagnostic.
+diagnostic. Corrected EN recovery from the 99-determinant measured anchor
+reached `-116.398650660827 Eh` at a 4,099-determinant returned basis, with
+residual `1.3167212429163494e-13 Eh`. The same one-iteration policy from all
+1,709 measured determinants reached `-116.37245741215915 Eh`, so more raw
+measured support did not improve the endpoint. MP2-initialized LUCJ and
+MP2-derived fixed-Givens Jastrow screens were also support-short at K=100.
