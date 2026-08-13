@@ -63,4 +63,27 @@ The machine-readable diagnostics are
 `results/qat_phase_b4_2fe2s/double_excitation_sampler_screen.json`, and
 `results/qat_phase_b4_2fe2s/double_gate_decomposition_estimate.json`.
 
-The larger-cap retry was also bounded and stopped after approximately nine minutes despite diagonal-energy caching. This remains a classical scaling limitation, not a quantum-resource event.
+## Layered Givens and marginal-trained variants
+
+At the more relevant K=500 endpoint, 10,000-shot local screens found the best
+untrained repeated-Givens candidate at two layers and angle scale 2:
+`-116.3192138699 Eh`, with 1,693 unique valid determinants. A three-layer
+variant increased support but did not improve the energy. A three-layer circuit
+whose angles were fitted to the independent target-manifold one-body marginal
+reached `-116.3318878984 Eh` at K=500 and `-116.2660763006 Eh` at K=100.
+These remain approximately 273 mHa above the live HCI reference.
+
+Local basis-gate transpilation gives 76 CX for one layer, 152 CX for two
+layers, and 228 CX for three layers. The K=1,000 trajectory did not complete
+within the bounded local run and is recorded as a resource boundary, so no
+claim is made from an uncompleted K=1,000 solve.
+
+Artifacts:
+
+- `results/qat_phase_b4_2fe2s/local_sampler_k500_screen.json`
+- `results/qat_phase_b4_2fe2s/layered_givens_k500_screen.json`
+- `results/qat_phase_b4_2fe2s/givens_target_marginal_optimization.json`
+- `results/qat_phase_b4_2fe2s/layered_givens_compilation.json`
+- `results/qat_phase_b4_2fe2s/layered_endpoint_trajectory_abort.json`
+
+The attempted layered `K=1,000` trajectory was bounded and stopped after approximately ten minutes despite diagonal-energy caching. This remains a classical scaling limitation, not a quantum-resource event.

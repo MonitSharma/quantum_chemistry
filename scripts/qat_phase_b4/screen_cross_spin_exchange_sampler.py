@@ -30,6 +30,7 @@ NORB = 20
 SHOTS = 2000
 NOISE_LEVELS = (0.0, 0.0025)
 HF_MASK = (1 << 15) - 1
+MAX_LOCAL_STATE = 2_000_000
 
 
 def pattern(row: dict) -> tuple[int, int, int, int] | None:
@@ -52,6 +53,8 @@ def flip(det: tuple[int, int], spin: int, orbital: int) -> tuple[int, int]:
 
 
 def apply_exchange(state: dict[tuple[int, int], complex], left: tuple[int, int], right: tuple[int, int], theta: float) -> dict[tuple[int, int], complex]:
+    if len(state) > MAX_LOCAL_STATE:
+        raise RuntimeError(f"local state exceeded safety bound: {len(state)}")
     c, s = math.cos(theta / 2.0), math.sin(theta / 2.0)
     out = dict(state)
     seen: set[tuple[int, int]] = set()
@@ -124,7 +127,9 @@ def main() -> int:
             seen.add(item)
             patterns.append(item)
     candidates = []
-    for count in (4, 8, 12, 20, 40, 80):
+    # Keep the screen within a bounded sparse-state envelope.  Larger counts
+    # were already shown to explode the intermediate spin-sector state space.
+    for count in (1, 2, 3, 4, 6, 8):
         gates = []
         for ah, ap, bh, bp in patterns[:count]:
             gates.extend([((0, ah), (1, bp)), ((1, bh), (0, ap))])
@@ -137,6 +142,7 @@ def main() -> int:
         "definition": "Two cross-spin XX+YY-style exchanges per rank-(1,1) target pattern; valid shots are sector-filtered after measurement.",
         "target_source": str(TARGET.relative_to(ROOT)),
         "unique_patterns_available": len(patterns),
+        "max_local_state_entries": MAX_LOCAL_STATE,
         "results": results,
         "new_hqc": 0,
         "new_physical_jobs": 0,

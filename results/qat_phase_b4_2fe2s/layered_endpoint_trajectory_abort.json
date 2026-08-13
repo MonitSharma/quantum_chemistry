@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "status": "LOCAL_RESOURCE_BOUNDARY_INTERRUPTED",
+  "candidates_attempted": ["g2_layers_2_scale_2", "g2_layers_3_scale_1.5"],
+  "requested_endpoints": [100, 500, 1000],
+  "completed_output": false,
+  "elapsed_wall_time_s_approx": 600,
+  "private_memory_bytes_observed_approx": 1688000000,
+  "reason": "The first K=1000 matrix-free endpoint did not complete within the bounded local run. K=500 trajectories are recorded in layered_givens_k500_screen.json; no provider call was made.",
+  "new_hqc": 0,
+  "provider_calls": 0,
+  "physical_jobs_submitted": 0
+}

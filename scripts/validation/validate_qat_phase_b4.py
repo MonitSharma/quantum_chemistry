@@ -35,6 +35,11 @@ def main() -> int:
     decomposition = read("results/qat_phase_b4_2fe2s/double_gate_decomposition_estimate.json")
     resource_boundary = read("results/qat_phase_b4_2fe2s/physical_seeded_sci_h2_v2_25_k2000_abort.json")
     cross_spin_boundary = read("results/qat_phase_b4_2fe2s/cross_spin_exchange_sampler_abort.json")
+    local_k500 = read("results/qat_phase_b4_2fe2s/local_sampler_k500_screen.json")
+    layered_k500 = read("results/qat_phase_b4_2fe2s/layered_givens_k500_screen.json")
+    marginal = read("results/qat_phase_b4_2fe2s/givens_target_marginal_optimization.json")
+    compilation = read("results/qat_phase_b4_2fe2s/layered_givens_compilation.json")
+    layered_boundary = read("results/qat_phase_b4_2fe2s/layered_endpoint_trajectory_abort.json")
     if manifest["status"] != "DICE_BUILT_PRODUCTION_CALIBRATION_COMPLETE":
         raise AssertionError("Dice production calibration is not recorded complete")
     if len(manifest["build_artifact_sha256"]) != 64 or len(manifest["canonical_fcidump_sha256"]) != 64:
@@ -69,7 +74,24 @@ def main() -> int:
         raise AssertionError("resource-boundary diagnostic has an invalid status")
     if cross_spin_boundary["status"] != "LOCAL_RESOURCE_BOUNDARY_INTERRUPTED" or cross_spin_boundary["completed_output"]:
         raise AssertionError("cross-spin resource-boundary diagnostic has an invalid status")
-    for payload in (manifest, result, decision, solver, sampler, pyscf, target, extension, gate, physical_seeded, sampler_redesign, double_screen, decomposition, resource_boundary, cross_spin_boundary):
+    if local_k500["status"] != "LOCAL_SCREEN_ONLY_NO_PROVIDER_CALLS" or len(local_k500["results"]) != 14:
+        raise AssertionError("local K=500 sampler screen is incomplete")
+    hci_energy = next(entry["energy_Eh"] for entry in tracker["entries"] if entry["method"] == "HCI")
+    if any(row.get("fixed_budget_K500_energy_Eh") is not None and row["fixed_budget_K500_energy_Eh"] <= hci_energy for row in local_k500["results"]):
+        raise AssertionError("local K=500 sampler screen reports an unexpected QAT crossing")
+    if layered_k500["status"] != "LOCAL_SCREEN_ONLY_NO_PROVIDER_CALLS" or len(layered_k500["results"]) != 24:
+        raise AssertionError("layered K=500 sampler screen is incomplete")
+    if any(row.get("fixed_budget_K500_energy_Eh") is not None and row["fixed_budget_K500_energy_Eh"] <= -116.605425 for row in layered_k500["results"]):
+        raise AssertionError("layered K=500 sampler screen reports an unexpected QAT crossing")
+    if marginal["status"] != "LOCAL_SCREEN_ONLY_NO_PROVIDER_CALLS" or marginal["endpoints"]["500"] is None:
+        raise AssertionError("target-marginal sampler screen is incomplete")
+    if marginal["endpoints"]["500"]["energy_Eh"] <= -116.605425:
+        raise AssertionError("target-marginal screen reports an unexpected QAT crossing")
+    if compilation["status"] != "LOCAL_TRANSPILE_ONLY" or len(compilation["results"]) != 3:
+        raise AssertionError("layered compilation diagnostic is incomplete")
+    if layered_boundary["status"] != "LOCAL_RESOURCE_BOUNDARY_INTERRUPTED" or layered_boundary["completed_output"]:
+        raise AssertionError("layered endpoint resource-boundary diagnostic has an invalid status")
+    for payload in (manifest, result, decision, solver, sampler, pyscf, target, extension, gate, physical_seeded, sampler_redesign, double_screen, decomposition, resource_boundary, cross_spin_boundary, local_k500, layered_k500, marginal, compilation, layered_boundary):
         if any(payload.get(key, 0) != 0 for key in ("new_hqc", "new_emulator_hqc", "new_physical_hqc", "new_physical_jobs", "physical_jobs_submitted", "provider_calls")):
             raise AssertionError("B4 zero-resource boundary was violated")
     if gate["physical_execution_allowed"] or gate["emulator_execution_allowed"]:

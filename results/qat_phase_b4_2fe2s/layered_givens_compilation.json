@@ -1,0 +1,66 @@
+{
+  "new_hqc": 0,
+  "new_physical_jobs": 0,
+  "provider_calls": 0,
+  "results": [
+    {
+      "basis_gates": [
+        "rz",
+        "sx",
+        "x",
+        "cx"
+      ],
+      "candidate_id": "generation_2_hybrid_angle_3_layers_1_scale_2",
+      "compiled_depth": 59,
+      "compiled_operations": {
+        "cx": 76,
+        "rz": 252,
+        "sx": 176,
+        "x": 26
+      },
+      "compiled_two_qubit_cx": 76,
+      "layers": 1,
+      "logical_two_qubit_givens": 38
+    },
+    {
+      "basis_gates": [
+        "rz",
+        "sx",
+        "x",
+        "cx"
+      ],
+      "candidate_id": "generation_2_hybrid_angle_3_layers_2_scale_2",
+      "compiled_depth": 110,
+      "compiled_operations": {
+        "cx": 152,
+        "rz": 390,
+        "sx": 272,
+        "x": 92
+      },
+      "compiled_two_qubit_cx": 152,
+      "layers": 2,
+      "logical_two_qubit_givens": 76
+    },
+    {
+      "basis_gates": [
+        "rz",
+        "sx",
+        "x",
+        "cx"
+      ],
+      "candidate_id": "generation_2_hybrid_angle_3_layers_3_scale_2",
+      "compiled_depth": 164,
+      "compiled_operations": {
+        "cx": 228,
+        "rz": 518,
+        "sx": 348,
+        "x": 168
+      },
+      "compiled_two_qubit_cx": 228,
+      "layers": 3,
+      "logical_two_qubit_givens": 114
+    }
+  ],
+  "schema_version": 1,
+  "status": "LOCAL_TRANSPILE_ONLY"
+}
