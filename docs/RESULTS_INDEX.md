@@ -4,6 +4,15 @@ This is the navigation page for the evidence on `main`. It separates scientific 
 
 ## 1. Executive conclusions
 
+### Active continuation: B4 mature-backend gate
+
+The current phase is a zero-HQC calibration and integration gate. Official Dice SHCI completed a bounded 715,288-determinant run on the canonical Tracker FCIDUMP at `-116.5173219984 Eh` variationally, versus the refreshed Tracker HCI reference `-116.605425 Eh`. No emulator or physical execution is authorized from this checkpoint.
+
+- [B4 calibration report](BUDGET_SQD_2FE2S_B4_BACKEND_CALIBRATION.md)
+- [B4 decision record](../results/qat_phase_b4_2fe2s/b4_decision_record.json)
+- [B4 backend result](../results/qat_phase_b4_2fe2s/dice/production_result.json)
+- [B4 sampler audit](../results/qat_phase_b4_2fe2s/sampler_audit.json)
+
 | Question | Answer | Evidence |
 |---|---|---|
 | Did the emulator produce a reproducible candidate-specific result? | Yes, with emulator-only qualifications | [`results/budget_sqd_2fe2s/FINAL_REPORT.md`](../results/budget_sqd_2fe2s/FINAL_REPORT.md), [`candidate_fixed_budget_summary.json`](../results/budget_sqd_2fe2s/candidate_fixed_budget_summary.json) |

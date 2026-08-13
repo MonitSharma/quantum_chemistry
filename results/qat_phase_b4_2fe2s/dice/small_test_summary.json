@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "status": "PARTIAL_WITH_EXPLICIT_LIMITATIONS",
+  "upstream_script": "tests/SHCI/runSmallTests.sh",
+  "build": {
+    "compiled": true,
+    "linked": true,
+    "binary": "/tmp/qat-dice-build/bin/Dice"
+  },
+  "passed_groups": [
+    "o2_stoc_energy_and_2rdm",
+    "o2_det_energy",
+    "o2_det_trev_energy",
+    "o2_det_trev_direct_energy",
+    "o2_det_direct_energy",
+    "restart_energy",
+    "restart_trev_energy",
+    "reference_determinant_energy_spin_0_to_3",
+    "spin1rdm",
+    "H2He_1rdm_2rdm_3rdm_and_electron_count",
+    "H2O_trev_direct_2rdm",
+    "H2CO_1rdm_2rdm_3rdm_and_electron_count",
+    "lowest_energy_determinant_spin_0_to_4"
+  ],
+  "failed_or_unavailable_groups": [
+    {
+      "group": "fullrestart_energy",
+      "reason": "upstream check exceeded 5e-5 Eh tolerance: difference approximately 6.523e-4 Eh"
+    },
+    {
+      "group": "hchain_transition_rdm",
+      "reason": "separate Python shci module unavailable in isolated environment; output files were not generated"
+    }
+  ],
+  "interpretation": "Dice is a functioning mature SHCI executable in WSL, but the upstream aggregate shell script is not a clean pass. The listed core checks pass and limitations are preserved rather than hidden.",
+  "new_provider_calls": 0,
+  "new_emulator_hqc": 0,
+  "new_physical_hqc": 0
+}

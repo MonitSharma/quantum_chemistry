@@ -1,0 +1,487 @@
+{
+  "group_summary": {
+    "generation_1_hf_mst": {
+      "max_unique_valid_determinants": 25,
+      "mean_particle_valid_rate": 0.8658333333333332,
+      "mean_unique_valid_determinants": 13.666666666666666,
+      "min_unique_valid_determinants": 1,
+      "streams": 6
+    },
+    "generation_2_hybrid_angle_3": {
+      "max_unique_valid_determinants": 29,
+      "mean_particle_valid_rate": 0.8985714285714286,
+      "mean_unique_valid_determinants": 18.571428571428573,
+      "min_unique_valid_determinants": 8,
+      "streams": 7
+    },
+    "phase3_ablation_random_matched_spanning_tree": {
+      "max_unique_valid_determinants": 15,
+      "mean_particle_valid_rate": 0.935,
+      "mean_unique_valid_determinants": 10.0,
+      "min_unique_valid_determinants": 5,
+      "streams": 2
+    },
+    "phase3_ablation_reversed_weight_angle_mapping": {
+      "max_unique_valid_determinants": 6,
+      "mean_particle_valid_rate": 0.96,
+      "mean_unique_valid_determinants": 6.0,
+      "min_unique_valid_determinants": 6,
+      "streams": 1
+    },
+    "phase3_ablation_shuffled_angles": {
+      "max_unique_valid_determinants": 29,
+      "mean_particle_valid_rate": 0.8899999999999999,
+      "mean_unique_valid_determinants": 18.5,
+      "min_unique_valid_determinants": 8,
+      "streams": 2
+    },
+    "phase3_ablation_uniform_angles": {
+      "max_unique_valid_determinants": 5,
+      "mean_particle_valid_rate": 0.96,
+      "mean_unique_valid_determinants": 5.0,
+      "min_unique_valid_determinants": 5,
+      "streams": 1
+    },
+    "phase3_control_hf_one_givens_layer": {
+      "max_unique_valid_determinants": 1,
+      "mean_particle_valid_rate": 0.98,
+      "mean_unique_valid_determinants": 1.0,
+      "min_unique_valid_determinants": 1,
+      "streams": 1
+    },
+    "phase3_control_hf_preparation_measurement": {
+      "max_unique_valid_determinants": 1,
+      "mean_particle_valid_rate": 0.96,
+      "mean_unique_valid_determinants": 1.0,
+      "min_unique_valid_determinants": 1,
+      "streams": 1
+    },
+    "phase3_control_near_zero_matched_depth": {
+      "max_unique_valid_determinants": 2,
+      "mean_particle_valid_rate": 0.9,
+      "mean_unique_valid_determinants": 2.0,
+      "min_unique_valid_determinants": 2,
+      "streams": 1
+    }
+  },
+  "interpretation": "The current fixed-budget ranker is deterministic and frequency-first, but the frozen streams have small valid unique support relative to production K. Any future quantum smoke must report support shortfall explicitly and must not silently pad or replace the measured support.",
+  "new_hqc": 0,
+  "new_physical_jobs": 0,
+  "phase": "B4_MATURE_BACKEND_CALIBRATION",
+  "provider_calls": 0,
+  "rows": [
+    {
+      "bits_per_shot": 40,
+      "candidate_id": "generation_1_hf_mst",
+      "excitation_rank_shot_distribution": {
+        "0": 137,
+        "1": 32,
+        "2": 4
+      },
+      "hf_observed": true,
+      "invalid_shots": 27,
+      "particle_valid_rate": 0.865,
+      "sample_path": "results/budget_sqd_2fe2s/helios_1e_phase2_raw_samples/457c83e4c93a796cc939b911ac5c74d90b33076ae3cd2d2a0c3af92618ba2ccd_samples.npz",
+      "shots": 200,
+      "source_manifest": "results/budget_sqd_2fe2s/helios_1e_phase2_jobs.json",
+      "support_ordering_rule": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+      "unique_valid_determinants": 25,
+      "valid_shots": 173,
+      "variant_id": null
+    },
+    {
+      "bits_per_shot": 40,
+      "candidate_id": "generation_2_hybrid_angle_3",
+      "excitation_rank_shot_distribution": {
+        "0": 62,
+        "1": 23,
+        "2": 6
+      },
+      "hf_observed": true,
+      "invalid_shots": 9,
+      "particle_valid_rate": 0.91,
+      "sample_path": "results/budget_sqd_2fe2s/helios_1e_phase2_raw_samples/4a8c0aa51b43a464ef71c5444a2571bb5fd295c2be8b9c2ed3cd6e4362ac554b_samples.npz",
+      "shots": 100,
+      "source_manifest": "results/budget_sqd_2fe2s/helios_1e_phase2_jobs.json",
+      "support_ordering_rule": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+      "unique_valid_determinants": 25,
+      "valid_shots": 91,
+      "variant_id": null
+    },
+    {
+      "bits_per_shot": 40,
+      "candidate_id": "generation_2_hybrid_angle_3",
+      "excitation_rank_shot_distribution": {
+        "0": 71,
+        "1": 22,
+        "2": 2
+      },
+      "hf_observed": true,
+      "invalid_shots": 5,
+      "particle_valid_rate": 0.95,
+      "sample_path": "results/budget_sqd_2fe2s/helios_1e_phase2_raw_samples/503e6d5f41e25c2163b123feeb305c3d70f30c157fa0d56b86367234195245e7_samples.npz",
+      "shots": 100,
+      "source_manifest": "results/budget_sqd_2fe2s/helios_1e_phase2_jobs.json",
+      "support_ordering_rule": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+      "unique_valid_determinants": 18,
+      "valid_shots": 95,
+      "variant_id": null
+    },
+    {
+      "bits_per_shot": 40,
+      "candidate_id": "generation_2_hybrid_angle_3",
+      "excitation_rank_shot_distribution": {
+        "0": 51,
+        "1": 33,
+        "2": 6,
+        "3": 1
+      },
+      "hf_observed": true,
+      "invalid_shots": 9,
+      "particle_valid_rate": 0.91,
+      "sample_path": "results/budget_sqd_2fe2s/helios_1e_phase2_raw_samples/577d7fb9b386ff65337e801fc365daffa342cda6cefefd54e1631ad17d2ee0ad_samples.npz",
+      "shots": 100,
+      "source_manifest": "results/budget_sqd_2fe2s/helios_1e_phase2_jobs.json",
+      "support_ordering_rule": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+      "unique_valid_determinants": 29,
+      "valid_shots": 91,
+      "variant_id": null
+    },
+    {
+      "bits_per_shot": 40,
+      "candidate_id": "generation_2_hybrid_angle_3",
+      "excitation_rank_shot_distribution": {
+        "0": 34,
+        "1": 9
+      },
+      "hf_observed": true,
+      "invalid_shots": 7,
+      "particle_valid_rate": 0.86,
+      "sample_path": "results/budget_sqd_2fe2s/helios_1e_phase2_raw_samples/d5ed8bdc067b4bd5e440cae82fff7081a73e37b96c78979e81d5c411fa24be5c_samples.npz",
+      "shots": 50,
+      "source_manifest": "results/budget_sqd_2fe2s/helios_1e_phase2_jobs.json",
+      "support_ordering_rule": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+      "unique_valid_determinants": 10,
+      "valid_shots": 43,
+      "variant_id": null
+    },
+    {
+      "bits_per_shot": 40,
+      "candidate_id": "generation_1_hf_mst",
+      "excitation_rank_shot_distribution": {
+        "0": 74,
+        "1": 17,
+        "2": 1
+      },
+      "hf_observed": true,
+      "invalid_shots": 8,
+      "particle_valid_rate": 0.92,
+      "sample_path": "results/budget_sqd_2fe2s/helios_1e_phase2_raw_samples/d865f1170a638d8671e64222e51d2bec0045015c36fa4fcd38fa103bb8c2ec75_samples.npz",
+      "shots": 100,
+      "source_manifest": "results/budget_sqd_2fe2s/helios_1e_phase2_jobs.json",
+      "support_ordering_rule": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+      "unique_valid_determinants": 15,
+      "valid_shots": 92,
+      "variant_id": null
+    },
+    {
+      "bits_per_shot": 40,
+      "candidate_id": "generation_2_hybrid_angle_3",
+      "excitation_rank_shot_distribution": {
+        "0": 60,
+        "1": 27,
+        "2": 3
+      },
+      "hf_observed": true,
+      "invalid_shots": 10,
+      "particle_valid_rate": 0.9,
+      "sample_path": "results/budget_sqd_2fe2s/helios_1e_phase2_raw_samples/dce3b29bdee9863f27cbf8c76087150d6cc8798ea53d7239985725d1b747090d_samples.npz",
+      "shots": 100,
+      "source_manifest": "results/budget_sqd_2fe2s/helios_1e_phase2_jobs.json",
+      "support_ordering_rule": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+      "unique_valid_determinants": 23,
+      "valid_shots": 90,
+      "variant_id": null
+    },
+    {
+      "bits_per_shot": 40,
+      "candidate_id": "phase3_ablation_shuffled_angles",
+      "excitation_rank_shot_distribution": {
+        "0": 13,
+        "1": 6,
+        "2": 2
+      },
+      "hf_observed": true,
+      "invalid_shots": 4,
+      "particle_valid_rate": 0.84,
+      "sample_path": "results/budget_sqd_2fe2s/helios_1e_phase3_raw_samples/0faeb214416648e041df4030c0a45f34eb0dbd61f277dc97d95faf43fb49c6d5_samples.npz",
+      "shots": 25,
+      "source_manifest": "results/budget_sqd_2fe2s/helios_1e_phase3_jobs.json",
+      "support_ordering_rule": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+      "unique_valid_determinants": 8,
+      "valid_shots": 21,
+      "variant_id": "phase3_ablation_shuffled_angles"
+    },
+    {
+      "bits_per_shot": 40,
+      "candidate_id": "phase3_ablation_reversed_weight_angle_mapping",
+      "excitation_rank_shot_distribution": {
+        "0": 19,
+        "1": 5
+      },
+      "hf_observed": true,
+      "invalid_shots": 1,
+      "particle_valid_rate": 0.96,
+      "sample_path": "results/budget_sqd_2fe2s/helios_1e_phase3_raw_samples/423a5f951a5ff78771d737907c9b0d235313e11031164296eda4f48b759314ba_samples.npz",
+      "shots": 25,
+      "source_manifest": "results/budget_sqd_2fe2s/helios_1e_phase3_jobs.json",
+      "support_ordering_rule": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+      "unique_valid_determinants": 6,
+      "valid_shots": 24,
+      "variant_id": "phase3_ablation_reversed_weight_angle_mapping"
+    },
+    {
+      "bits_per_shot": 40,
+      "candidate_id": "phase3_ablation_random_matched_spanning_tree",
+      "excitation_rank_shot_distribution": {
+        "0": 70,
+        "1": 21
+      },
+      "hf_observed": true,
+      "invalid_shots": 9,
+      "particle_valid_rate": 0.91,
+      "sample_path": "results/budget_sqd_2fe2s/helios_1e_phase3_raw_samples/50f2f1c6d7d2e1a0df9313231a592e4aec842b9141b5ca3707db07f4b68b295e_samples.npz",
+      "shots": 100,
+      "source_manifest": "results/budget_sqd_2fe2s/helios_1e_phase3_jobs.json",
+      "support_ordering_rule": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+      "unique_valid_determinants": 15,
+      "valid_shots": 91,
+      "variant_id": "phase3_ablation_random_matched_spanning_tree"
+    },
+    {
+      "bits_per_shot": 40,
+      "candidate_id": "generation_2_hybrid_angle_3",
+      "excitation_rank_shot_distribution": {
+        "0": 63,
+        "1": 18,
+        "2": 3
+      },
+      "hf_observed": true,
+      "invalid_shots": 16,
+      "particle_valid_rate": 0.84,
+      "sample_path": "results/budget_sqd_2fe2s/helios_1e_phase3_raw_samples/ac72de47a40e60a35bcb1ea5dc63f5185f5c7fd9de4397169f326333b6e40ab7_samples.npz",
+      "shots": 100,
+      "source_manifest": "results/budget_sqd_2fe2s/helios_1e_phase3_jobs.json",
+      "support_ordering_rule": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+      "unique_valid_determinants": 17,
+      "valid_shots": 84,
+      "variant_id": "generation_2_hybrid_angle_3"
+    },
+    {
+      "bits_per_shot": 40,
+      "candidate_id": "phase3_control_hf_one_givens_layer",
+      "excitation_rank_shot_distribution": {
+        "0": 98
+      },
+      "hf_observed": true,
+      "invalid_shots": 2,
+      "particle_valid_rate": 0.98,
+      "sample_path": "results/budget_sqd_2fe2s/helios_1e_phase3_raw_samples/ac9d1364f645103d42158a45d2bb610a7ca394ca70525a5681adda9851b28c1f_samples.npz",
+      "shots": 100,
+      "source_manifest": "results/budget_sqd_2fe2s/helios_1e_phase3_jobs.json",
+      "support_ordering_rule": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+      "unique_valid_determinants": 1,
+      "valid_shots": 98,
+      "variant_id": "phase3_control_hf_one_givens_layer"
+    },
+    {
+      "bits_per_shot": 40,
+      "candidate_id": "phase3_control_hf_preparation_measurement",
+      "excitation_rank_shot_distribution": {
+        "0": 96
+      },
+      "hf_observed": true,
+      "invalid_shots": 4,
+      "particle_valid_rate": 0.96,
+      "sample_path": "results/budget_sqd_2fe2s/helios_1e_phase3_raw_samples/b0f9e875b2daf65918227fa031fc0db3a0485d83501e415ece32f55be4c2d7f0_samples.npz",
+      "shots": 100,
+      "source_manifest": "results/budget_sqd_2fe2s/helios_1e_phase3_jobs.json",
+      "support_ordering_rule": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+      "unique_valid_determinants": 1,
+      "valid_shots": 96,
+      "variant_id": "phase3_control_hf_preparation_measurement"
+    },
+    {
+      "bits_per_shot": 40,
+      "candidate_id": "phase3_ablation_uniform_angles",
+      "excitation_rank_shot_distribution": {
+        "0": 20,
+        "1": 3,
+        "2": 1
+      },
+      "hf_observed": true,
+      "invalid_shots": 1,
+      "particle_valid_rate": 0.96,
+      "sample_path": "results/budget_sqd_2fe2s/helios_1e_phase3_raw_samples/bdb2ab618544e7ab89466e47ec98e406b7fc5311f94d2b003f925d2cff7d43de_samples.npz",
+      "shots": 25,
+      "source_manifest": "results/budget_sqd_2fe2s/helios_1e_phase3_jobs.json",
+      "support_ordering_rule": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+      "unique_valid_determinants": 5,
+      "valid_shots": 24,
+      "variant_id": "phase3_ablation_uniform_angles"
+    },
+    {
+      "bits_per_shot": 40,
+      "candidate_id": "phase3_ablation_shuffled_angles",
+      "excitation_rank_shot_distribution": {
+        "0": 60,
+        "1": 20,
+        "2": 13,
+        "3": 1
+      },
+      "hf_observed": true,
+      "invalid_shots": 6,
+      "particle_valid_rate": 0.94,
+      "sample_path": "results/budget_sqd_2fe2s/helios_1e_phase3_raw_samples/d412288d0875e9b937b57c39674624c28c4e2a158671181279531c04b3f406e7_samples.npz",
+      "shots": 100,
+      "source_manifest": "results/budget_sqd_2fe2s/helios_1e_phase3_jobs.json",
+      "support_ordering_rule": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+      "unique_valid_determinants": 29,
+      "valid_shots": 94,
+      "variant_id": "phase3_ablation_shuffled_angles"
+    },
+    {
+      "bits_per_shot": 40,
+      "candidate_id": "phase3_control_near_zero_matched_depth",
+      "excitation_rank_shot_distribution": {
+        "0": 89,
+        "1": 1
+      },
+      "hf_observed": true,
+      "invalid_shots": 10,
+      "particle_valid_rate": 0.9,
+      "sample_path": "results/budget_sqd_2fe2s/helios_1e_phase3_raw_samples/f12cb27e6452245f5d5e9e658bb0c0e57a40fb165a200dc4ff6a2279fbf78732_samples.npz",
+      "shots": 100,
+      "source_manifest": "results/budget_sqd_2fe2s/helios_1e_phase3_jobs.json",
+      "support_ordering_rule": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+      "unique_valid_determinants": 2,
+      "valid_shots": 90,
+      "variant_id": "phase3_control_near_zero_matched_depth"
+    },
+    {
+      "bits_per_shot": 40,
+      "candidate_id": "phase3_ablation_random_matched_spanning_tree",
+      "excitation_rank_shot_distribution": {
+        "0": 20,
+        "1": 4
+      },
+      "hf_observed": true,
+      "invalid_shots": 1,
+      "particle_valid_rate": 0.96,
+      "sample_path": "results/budget_sqd_2fe2s/helios_1e_phase3_raw_samples/f81c5a3a1321db73230b501228e3c296e9d124920301152777d95164919bdf89_samples.npz",
+      "shots": 25,
+      "source_manifest": "results/budget_sqd_2fe2s/helios_1e_phase3_jobs.json",
+      "support_ordering_rule": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+      "unique_valid_determinants": 5,
+      "valid_shots": 24,
+      "variant_id": "phase3_ablation_random_matched_spanning_tree"
+    },
+    {
+      "bits_per_shot": 40,
+      "candidate_id": "generation_1_hf_mst",
+      "excitation_rank_shot_distribution": {
+        "0": 17,
+        "1": 2,
+        "2": 1
+      },
+      "hf_observed": true,
+      "invalid_shots": 5,
+      "particle_valid_rate": 0.8,
+      "sample_path": "results/budget_sqd_2fe2s/helios_1e_raw_samples/generation_1_hf_mst_discovery_25_shots.npz",
+      "shots": 25,
+      "source_manifest": "results/budget_sqd_2fe2s/helios_1e_jobs.json",
+      "support_ordering_rule": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+      "unique_valid_determinants": 4,
+      "valid_shots": 20,
+      "variant_id": null
+    },
+    {
+      "bits_per_shot": 40,
+      "candidate_id": "generation_1_hf_mst",
+      "excitation_rank_shot_distribution": {
+        "0": 63,
+        "1": 26,
+        "2": 1
+      },
+      "hf_observed": true,
+      "invalid_shots": 10,
+      "particle_valid_rate": 0.9,
+      "sample_path": "results/budget_sqd_2fe2s/helios_1e_raw_samples/generation_1_hf_mst_finalist_validation_100_shots.npz",
+      "shots": 100,
+      "source_manifest": "results/budget_sqd_2fe2s/helios_1e_jobs.json",
+      "support_ordering_rule": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+      "unique_valid_determinants": 20,
+      "valid_shots": 90,
+      "variant_id": null
+    },
+    {
+      "bits_per_shot": 40,
+      "candidate_id": "generation_1_hf_mst",
+      "excitation_rank_shot_distribution": {
+        "0": 67,
+        "1": 21,
+        "2": 2,
+        "3": 1
+      },
+      "hf_observed": true,
+      "invalid_shots": 9,
+      "particle_valid_rate": 0.91,
+      "sample_path": "results/budget_sqd_2fe2s/helios_1e_raw_samples/generation_1_hf_mst_replication_100_shots.npz",
+      "shots": 100,
+      "source_manifest": "results/budget_sqd_2fe2s/helios_1e_jobs.json",
+      "support_ordering_rule": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+      "unique_valid_determinants": 17,
+      "valid_shots": 91,
+      "variant_id": null
+    },
+    {
+      "bits_per_shot": 40,
+      "candidate_id": "generation_1_hf_mst",
+      "excitation_rank_shot_distribution": {
+        "0": 8
+      },
+      "hf_observed": true,
+      "invalid_shots": 2,
+      "particle_valid_rate": 0.8,
+      "sample_path": "results/budget_sqd_2fe2s/helios_1e_raw_samples/generation_1_hf_mst_smoke_10_shots.npz",
+      "shots": 10,
+      "source_manifest": "results/budget_sqd_2fe2s/helios_1e_jobs.json",
+      "support_ordering_rule": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+      "unique_valid_determinants": 1,
+      "valid_shots": 8,
+      "variant_id": null
+    },
+    {
+      "bits_per_shot": 40,
+      "candidate_id": "generation_2_hybrid_angle_3",
+      "excitation_rank_shot_distribution": {
+        "0": 15,
+        "1": 6,
+        "2": 2
+      },
+      "hf_observed": true,
+      "invalid_shots": 2,
+      "particle_valid_rate": 0.92,
+      "sample_path": "results/budget_sqd_2fe2s/helios_1e_raw_samples/generation_2_hybrid_angle_3_discovery_25_shots.npz",
+      "shots": 25,
+      "source_manifest": "results/budget_sqd_2fe2s/helios_1e_jobs.json",
+      "support_ordering_rule": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+      "unique_valid_determinants": 8,
+      "valid_shots": 23,
+      "variant_id": null
+    }
+  ],
+  "schema_version": 1,
+  "scope": "historical_emulator_only_frozen_streams",
+  "source_manifest": "results/qat_phase_b3_2fe2s/emulator_existing/EXISTING_EMULATOR_MANIFEST.json"
+}

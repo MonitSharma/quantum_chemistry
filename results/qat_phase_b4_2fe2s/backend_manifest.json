@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "phase": "B4_LEVEL1_PRODUCTION_BACKEND",
+  "status": "DICE_BUILT_PRODUCTION_CALIBRATION_COMPLETE",
+  "upstream_url": "https://github.com/sanshar/Dice.git",
+  "upstream_commit": "f0f0850de73f2f02953ff6552315889d47255b6f",
+  "source_checkout": "scratch/qat_dice_build/source",
+  "build_artifact": "scratch/qat_dice_build/source/bin/Dice",
+  "build_artifact_sha256": "e71207035b32ac83b8bc63c24b876679e72cbcb160409b4c36da98ef095c3c45",
+  "environment": {
+    "os": "Ubuntu 22.04.5 LTS under WSL2",
+    "kernel": "6.18.33.2-microsoft-standard-WSL2",
+    "architecture": "x86_64",
+    "logical_cpus": 24,
+    "memory_visible": "approximately 25 GiB",
+    "compiler": "GCC/G++ 11.4.0",
+    "openmp": true,
+    "mpi": "OpenMPI 4.1.2",
+    "eigen": "3.4.0",
+    "boost": "1.74.0 locally extracted Debian packages",
+    "hdf5": "1.10.x system installation; not required for Dice target"
+  },
+  "build_command": "make -j8 Dice BOOST_ROOT=scratch/qat_dice_build/boost/usr EIGEN=/usr/include/eigen3 USE_MPI=yes HAS_AVX2=yes LFLAGS_BASE='-Lscratch/qat_dice_build/boost/usr/lib/x86_64-linux-gnu -lrt'",
+  "canonical_fcidump": "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump",
+  "canonical_fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+  "production_result": "results/qat_phase_b4_2fe2s/dice/production_result.json",
+  "production_mpi_ranks": 8,
+  "production_timeout_s": 1800,
+  "new_provider_calls": 0,
+  "new_emulator_hqc": 0,
+  "new_physical_hqc": 0,
+  "physical_jobs_submitted": 0
+}

@@ -1,0 +1,21 @@
+# Exact 2Fe-2S active-space Dice/SHCI variational sweep.
+# This lower-start control is needed because Dice exits a schedule when
+# no determinant is added at the current epsilon1.
+nocc 30
+0 2 4 6 8 10 12 14 16 18 20 22 24 26 28 1 3 5 7 9 11 13 15 17 19 21 23 25 27 29
+end
+
+schedule
+0 2e-3
+2 1e-3
+4 5e-4
+6 2e-4
+8 1e-4
+end
+
+davidsonTol 1e-7
+dE 1e-8
+maxiter 12
+deterministic
+epsilon2 1e-4
+sampleN 200

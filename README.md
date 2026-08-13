@@ -9,6 +9,14 @@ The branches are intentionally separate. This README describes the BUDGET-SQD br
 
 ## Current result
 
+The active scientific continuation is the zero-HQC B4 mature-backend gate. Official Dice SHCI completes a bounded 715,288-determinant calibration on the canonical Tracker Hamiltonian at `-116.5173219984 Eh` variationally and `-116.5178537976 Eh` with deterministic PT. The refreshed Tracker HCI reference is `-116.605425 Eh`, so no new emulator or physical job is authorized yet.
+
+- [B4 calibration checkpoint](docs/BUDGET_SQD_2FE2S_B4_BACKEND_CALIBRATION.md)
+- [B4 decision record](results/qat_phase_b4_2fe2s/b4_decision_record.json)
+- [Live Tracker snapshot](results/qat_phase_b4_2fe2s/tracker_live_snapshot.json)
+
+The earlier H2-1 and Helios-1E results below remain frozen evidence strata; they are not being regenerated or pooled with B4.
+
 The strongest supported conclusion is candidate-specific and endpoint-specific:
 
 > On physical H2-1, the frozen BUDGET-SQD circuit produced useful anchor-novel determinants and positive fixed-budget utility for the secondary `K=100, r=5` endpoint. The primary `K=100, r=10` endpoint remained support-limited, so no 100-shot replication was authorized.

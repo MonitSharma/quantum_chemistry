@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETED_VARIATIONAL_AND_DETERMINISTIC_PT",
+  "backend": "Dice SHCI",
+  "upstream_commit": "f0f0850de73f2f02953ff6552315889d47255b6f",
+  "canonical_fcidump": "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump",
+  "canonical_fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+  "mpi_ranks": 8,
+  "input": "results/qat_phase_b4_2fe2s/dice/input_epsilon1_low_start.dat",
+  "schedule": [
+    {"iteration": 0, "epsilon1": 0.002},
+    {"iteration": 2, "epsilon1": 0.001},
+    {"iteration": 4, "epsilon1": 0.0005},
+    {"iteration": 6, "epsilon1": 0.0002},
+    {"iteration": 8, "epsilon1": 0.0001}
+  ],
+  "reference_energy_Eh": -116.2058161184,
+  "variational_energy_Eh": -116.5173219984,
+  "variational_determinants": 715288,
+  "variational_iterations": 12,
+  "variational_runtime_s": 916.87,
+  "pt_energy_Eh": -116.5178537976,
+  "pt_runtime_s": 921.31,
+  "tracker_hci_energy_Eh": -116.605425,
+  "tracker_hi_vqe_energy_Eh": -116.6046821,
+  "variational_gap_to_tracker_hci_mHa": 88.1030016,
+  "pt_gap_to_tracker_hci_mHa": 87.5712024,
+  "provider_calls": 0,
+  "new_emulator_hqc": 0,
+  "new_physical_hqc": 0,
+  "physical_jobs_submitted": 0,
+  "capture_note": "Values transcribed from the completed terminal run; the run returned without error. The disposable scratch directory contains the MPI checkpoints and remains outside the tracked package."
+}

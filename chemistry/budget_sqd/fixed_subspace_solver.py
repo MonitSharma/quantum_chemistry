@@ -116,13 +116,9 @@ def solve_cartesian_sqd_subspace(
             h1e, 
             eri, 
             open_shell=True, 
-            spin_sq=spin_sq
-            # Note: solve_fermion currently might not accept tolerance in this version,
-            # We don't pass `tolerance` because the current qiskit_addon_sqd API might not expose it directly in solve_fermion.
+            spin_sq=spin_sq,
+            tol=tolerance,
         )
-        
-        convergence_verified = False
-        effective_tolerance = None
     finally:
         wall_end = time.time()
         cpu_end = time.process_time()
@@ -137,6 +133,28 @@ def solve_cartesian_sqd_subspace(
     
     n_alpha = len(sci_state.ci_strs_a)
     n_beta = len(sci_state.ci_strs_b)
+
+    cartesian_determinants = [
+        Determinant(int(alpha), int(beta))
+        for alpha in sci_state.ci_strs_a
+        for beta in sci_state.ci_strs_b
+    ]
+    coefficients = np.asarray(sci_state.amplitudes, dtype=float).reshape(-1)
+    if len(cartesian_determinants) != len(coefficients):
+        raise RuntimeError("SCI coefficient shape does not match Cartesian determinant space")
+    from .slater_condon import joint_hamiltonian_matvec
+    h_times_coeffs = joint_hamiltonian_matvec(
+        cartesian_determinants,
+        coefficients,
+        h1e.shape[0],
+        h1e,
+        eri,
+        ecore,
+        nelec,
+    )
+    residual_norm = float(np.linalg.norm(h_times_coeffs - total_energy * coefficients))
+    convergence_verified = bool(np.isfinite(residual_norm) and residual_norm <= tolerance)
+    effective_tolerance = float(tolerance)
     
     return CartesianSCIResult(
         variational_energy=total_energy,
@@ -151,7 +169,7 @@ def solve_cartesian_sqd_subspace(
         cpu_time_seconds=cpu_time,
         peak_rss_bytes=peak_rss,
         eigensolver_tolerance=tolerance,
-        residual_norm=None,
+        residual_norm=residual_norm,
         convergence_verified=convergence_verified,
         effective_tolerance=effective_tolerance
     )

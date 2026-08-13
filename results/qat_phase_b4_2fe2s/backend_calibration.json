@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "phase": "B4_MATURE_BACKEND_CALIBRATION",
+  "status": "PARTIAL_CERTIFIED_TRAJECTORY_WITH_LOCAL_RESOURCE_LIMIT",
+  "internal_method": "HCI_TOP_B",
+  "tracker_hci_Eh": -116.605425,
+  "certified_existing_checkpoints": [
+    {
+      "source": "results/qat_phase_b3_2fe2s/production_dynamic/dynamic_benchmark.json",
+      "label": "pure_hf",
+      "K": 250,
+      "energy_Eh": -116.31679675811928,
+      "residual_norm": 9.891822362036056e-14
+    },
+    {
+      "source": "results/qat_phase_b3_2fe2s/production_dynamic/en_k500_pure_hf.json",
+      "label": "pure_hf",
+      "method": "EN_TOP_B",
+      "K": 500,
+      "energy_Eh": -116.35786410296934,
+      "residual_norm": 1.18807470200877e-13
+    },
+    {
+      "source": "results/qat_phase_b3_2fe2s/production_dynamic/en_k500_H2_v3_confirm_03.json",
+      "label": "H2_v3_confirm_03",
+      "method": "EN_TOP_B",
+      "K": 500,
+      "energy_Eh": -116.35794169818924,
+      "residual_norm": 3.1392016233086235e-13
+    }
+  ],
+  "mature_backend_comparison": {
+    "dice_variational_determinants": 715288,
+    "dice_variational_energy_Eh": -116.5173219984,
+    "dice_variational_gap_to_tracker_hci_mHa": 88.1030016,
+    "interpretation": "The mature backend is substantially below the internal K=500 trajectory in energy, demonstrating that the earlier gap was not a simple arithmetic or residual-certification defect. The remaining question is algorithmic reach and sampler support, not whether the solver returns numerically converged eigenpairs in its selected spaces."
+  },
+  "larger_cap_attempt": {
+    "requested_caps": [250, 500, 1000, 2000],
+    "status": "STOPPED_AFTER_LOCAL_RUNTIME_BOUND",
+    "reason": "The stricter connected-neighbor implementation became CPU-bound during the larger-cap run without producing a package artifact; no quantum resource was used.",
+    "reproducible_script": "scripts/qat_phase_b4/run_backend_calibration.py"
+  },
+  "new_hqc": 0,
+  "new_physical_jobs": 0,
+  "provider_calls": 0
+}

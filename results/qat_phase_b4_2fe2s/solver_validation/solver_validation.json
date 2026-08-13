@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "phase": "B4_MATURE_BACKEND_CALIBRATION",
+  "status": "PASS_WITH_CALIBRATION_GAP_AND_RESOURCE_LIMIT",
+  "internal_regression": {
+    "command": "pytest -q",
+    "passed": 68,
+    "deselected": 19,
+    "failed": 0
+  },
+  "independent_oracle_integration": {
+    "command": "pytest -q -m integration",
+    "passed": 19,
+    "deselected": 68,
+    "failed": 0,
+    "purpose": "Independent PySCF/oracle and integration checks"
+  },
+  "mature_backend": {
+    "backend": "Dice SHCI",
+    "production_status": "COMPLETED_VARIATIONAL_AND_DETERMINISTIC_PT",
+    "result": "results/qat_phase_b4_2fe2s/dice/production_result.json"
+  },
+  "calibration": "results/qat_phase_b4_2fe2s/backend_calibration.json",
+  "remaining_gate": "Calibrate internal dynamic-SCI trajectory and SQD sampler against the mature-backend evidence before any new quantum execution",
+  "new_hqc": 0,
+  "new_physical_jobs": 0,
+  "provider_calls": 0
+}

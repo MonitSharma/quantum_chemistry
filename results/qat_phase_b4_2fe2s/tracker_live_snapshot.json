@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "retrieved_utc_date": "2026-08-13",
+  "source_url": "https://raw.githubusercontent.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/main/data/variational-problems/submissions.json",
+  "source_note": "Live Tracker source was refreshed before the B4 calibration decision.",
+  "problem": "2fe_2s_30e_20o",
+  "entries": [
+    {
+      "name": "[2Fe-2S] (30e, 20o) HI-VQE",
+      "method": "HI-VQE",
+      "createdAt": "2026-02-27T22:26:09Z",
+      "energy_Eh": -116.6046821,
+      "url": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/114"
+    },
+    {
+      "name": "[2Fe-2S] (30e, 20o) HCI",
+      "method": "HCI",
+      "createdAt": "2026-06-16T05:08:32Z",
+      "energy_Eh": -116.605425,
+      "url": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/187"
+    }
+  ]
+}

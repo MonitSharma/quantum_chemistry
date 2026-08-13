@@ -10,6 +10,7 @@ The repository contains two workflows and several generations of historical evid
 | `scripts/validation/` | Deterministic analyses, physical gates, recovery, and validators | Active tooling |
 | `results/budget_sqd_2fe2s/` | Frozen emulator package, figures, paper drafts, and ledgers | Primary evidence package |
 | `results/budget_sqd_2fe2s/physical_h2/` | H2-1 smoke, HF control, forensic audit, v2 discovery, and v3 confirmation | Historical v2 closeout plus current v3 package |
+| `results/qat_phase_b4_2fe2s/` | Mature Dice backend build/calibration, live Tracker snapshot, and sampler audit | Active zero-HQC B4 gate |
 | `results/budget_sqd_2fe2s/physical_phase4/` | Program manifests, costing, and Helios/H2 preflight/submission records | Historical/operational provenance |
 | `results/fe2s2_classical/` | Canonical `[2Fe-2S]` Hamiltonian and chemistry inputs | Frozen input data |
 | `docs/` | Current methods, protocols, results index, and run instructions | Navigation and interpretation |
@@ -27,7 +28,7 @@ The repository contains two workflows and several generations of historical evid
 
 When documents disagree, use this order:
 
-1. Machine-readable closeout and ledgers under `results/budget_sqd_2fe2s/`.
+1. The active B4 decision and machine-readable artifacts under `results/qat_phase_b4_2fe2s/`.
 2. The current results index and closeout reports under `docs/`.
 3. Validation output from the repository scripts.
 4. Older narrative reports and archived plans.

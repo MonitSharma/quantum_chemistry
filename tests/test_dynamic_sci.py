@@ -1,4 +1,5 @@
 import numpy as np
+import pytest
 
 from chemistry.budget_sqd.determinants import Determinant, get_hf_determinant
 from chemistry.budget_sqd.dynamic_sci import (
@@ -106,3 +107,21 @@ def test_explicit_joint_seed_cardinality_never_cartesian_expands():
     # A Cartesian alpha/beta expansion would exceed the explicit support; the
     # production seed is exactly the requested joint list.
     assert len(seed) != len({d.alpha for d in seed}) * len({d.beta for d in seed})
+
+
+def test_dynamic_sci_rejects_duplicate_and_oversized_initial_spaces():
+    hf = get_hf_determinant(2, 2)
+    with pytest.raises(ValueError, match="duplicates"):
+        run_dynamic_sci([hf, hf], np.eye(4), np.zeros((4, 4, 4, 4)), 0.0, (2, 2), max_determinants=2)
+    other = next(connected_determinants(hf, 4))
+    with pytest.raises(ValueError, match="exceeds"):
+        run_dynamic_sci([hf, other], np.eye(4), np.zeros((4, 4, 4, 4)), 0.0, (2, 2), max_determinants=1)
+
+
+def test_dynamic_sci_rejects_invalid_controls():
+    hf = get_hf_determinant(2, 2)
+    kwargs = dict(h1e=np.eye(4), eri=np.zeros((4, 4, 4, 4)), ecore=0.0, nelec=(2, 2))
+    with pytest.raises(ValueError, match="batch_size"):
+        run_dynamic_sci([hf], batch_size=0, **kwargs)
+    with pytest.raises(ValueError, match="max_iterations"):
+        run_dynamic_sci([hf], max_iterations=0, **kwargs)

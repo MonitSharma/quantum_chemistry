@@ -221,16 +221,32 @@ def _build_H_matrix_numba(
 
     return H
 
+def _validate_common_sector(
+    determinants: Sequence[Determinant],
+    norb: int,
+    nelec: tuple[int, int] | None,
+) -> tuple[int, int] | None:
+    """Validate that every determinant belongs to one common spin sector."""
+    if not determinants:
+        return nelec
+    sector = nelec or (determinants[0].alpha.bit_count(), determinants[0].beta.bit_count())
+    for determinant in determinants:
+        determinant.validate(norb, sector)
+    return sector
+
+
 def build_hamiltonian_matrix(
     determinants: Sequence[Determinant],
     norb: int,
     h1e: np.ndarray,
     eri: np.ndarray,
-    ecore: float
+    ecore: float,
+    nelec: tuple[int, int] | None = None,
 ) -> np.ndarray:
     """
     Builds the dense Hamiltonian matrix for the exact joint basis using Slater-Condon rules.
     """
+    _validate_common_sector(determinants, norb, nelec)
     K = len(determinants)
     alpha_ints = np.array([d.alpha for d in determinants], dtype=np.int64)
     beta_ints = np.array([d.beta for d in determinants], dtype=np.int64)
@@ -245,6 +261,7 @@ def joint_hamiltonian_matvec(
     h1e: np.ndarray,
     eri: np.ndarray,
     ecore: float,
+    nelec: tuple[int, int] | None = None,
 ) -> np.ndarray:
     """Apply the joint-determinant Hamiltonian without storing a KxK matrix.
 
@@ -260,12 +277,11 @@ def joint_hamiltonian_matvec(
         raise ValueError("vector length must equal the joint determinant count")
     if len(set(dets)) != len(dets):
         raise ValueError("duplicate determinants")
-    for determinant in dets:
-        determinant.validate(norb, (determinant.alpha.bit_count(), determinant.beta.bit_count()))
+    _validate_common_sector(dets, norb, nelec)
 
     y = np.zeros_like(x, dtype=float)
     for i, determinant in enumerate(dets):
-        y[i] += float(build_hamiltonian_matrix([determinant], norb, h1e, eri, ecore)[0, 0]) * x[i]
+        y[i] += float(build_hamiltonian_matrix([determinant], norb, h1e, eri, ecore, nelec)[0, 0]) * x[i]
         for j in range(i + 1, len(dets)):
             other = dets[j]
             alpha_diff = (determinant.alpha ^ other.alpha).bit_count()
@@ -278,7 +294,7 @@ def joint_hamiltonian_matvec(
                 continue
             if beta_diff == 4 and alpha_diff != 0:
                 continue
-            hij = float(build_hamiltonian_matrix([determinant, other], norb, h1e, eri, ecore)[0, 1])
+            hij = float(build_hamiltonian_matrix([determinant, other], norb, h1e, eri, ecore, nelec)[0, 1])
             y[i] += hij * x[j]
             y[j] += hij * x[i]
     return y

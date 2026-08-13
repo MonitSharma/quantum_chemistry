@@ -1,6 +1,6 @@
 # Current project status
 
-Updated: 2026-08-12
+Updated: 2026-08-13
 
 ## Scope
 
@@ -14,13 +14,23 @@ Protocol v2 is closed for the current physical discovery campaign at:
 
 The authoritative closeout is [`results/budget_sqd_2fe2s/physical_h2/v2/discovery_closeout.json`](results/budget_sqd_2fe2s/physical_h2/v2/discovery_closeout.json) and the explanatory report is [`docs/BUDGET_SQD_H2_PROTOCOL_V2_DISCOVERY_CLOSEOUT.md`](docs/BUDGET_SQD_H2_PROTOCOL_V2_DISCOVERY_CLOSEOUT.md).
 
-The current project disposition is:
+The historical physical-transfer disposition was:
 
 `V3_COMPLETE_MIXED_CLASSICAL_EXCESS`
 
-Protocol v3 is a separate prospective `K=100,r=5`, 50-shot H2-1 replication
+Protocol v3 was a separate prospective `K=100,r=5`, 50-shot H2-1 replication
 study. It does not redefine or rescue the historical v2 `r=10` primary
-endpoint. See [`docs/BUDGET_SQD_H2_PHYSICAL_PROTOCOL_V3_R5_CONFIRMATION.md`](docs/BUDGET_SQD_H2_PHYSICAL_PROTOCOL_V3_R5_CONFIRMATION.md) and the v3 ledger at [`results/budget_sqd_2fe2s/physical_h2/v3/hqc_ledger.json`](results/budget_sqd_2fe2s/physical_h2/v3/hqc_ledger.json).
+endpoint. See [`docs/BUDGET_SQD_H2_PHYSICAL_PROTOCOL_V3_R5_CONFIRMATION.md`](docs/BUDGET_SQD_H2_PHYSICAL_PROTOCOL_V3_R5_CONFIRMATION.md) and the v3 ledger at [`results/budget_sqd_2fe2s/physical_h2/v3/hqc_ledger.json`](results/budget_sqd_2fe2s/physical_h2/v3/hqc_ledger.json). It is closed and remains frozen.
+
+The current project disposition is:
+
+`B4_DICE_CALIBRATION_ACTIVE_NO_NEW_QUANTUM_EXECUTION`
+
+The active B4 gate builds and exercises a mature Dice SHCI backend, refreshes
+the live Tracker references, audits the frozen sampler streams, and calibrates
+the internal dynamic-SCI path. The 715,288-determinant Dice result remains
+88.1030016 mHa above the refreshed Tracker HCI reference, so no new emulator or
+physical job is authorized yet. See [`docs/BUDGET_SQD_2FE2S_B4_BACKEND_CALIBRATION.md`](docs/BUDGET_SQD_2FE2S_B4_BACKEND_CALIBRATION.md).
 
 ## What the evidence supports
 
@@ -65,11 +75,19 @@ r=5 determinants, positive `GQ`, and positive registered excess
 outcome is `R5_PHYSICAL_UTILITY_WITH_MIXED_CLASSICAL_EXCESS`; no fourth job is
 authorized.
 
-The separate Helios-1 physical smoke submission remains queued with no returned result as of this update. It is not pooled with H2-1 evidence.
+The separate Helios-1 physical smoke submission remains a historical pending
+stratum with no returned result as of this update. It is not pooled with H2-1 or
+B4 evidence and is not being pursued in the current gate.
 
-## Next decision
+## Historical v3 decision
 
 Close v3 without submitting another job. Do
 not submit a 100-shot H2-1 rescue, shuffled/random-tree controls, or any new
-Helios job. The optional near-zero control is not automatic and requires the
-v3 evidence gate after primary results.
+Helios job. The optional near-zero control is not automatic and remains outside
+the closed v3 package.
+
+## Next active decision
+
+Finish the B4 integration and validation gates. Only after the mature-backend,
+sampler, and provenance checks pass should a minimal emulator smoke be proposed;
+physical execution remains disabled until a complete QAT evidence package exists.

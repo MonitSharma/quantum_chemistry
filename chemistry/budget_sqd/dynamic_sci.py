@@ -281,6 +281,10 @@ class DynamicSCIRecord:
 
 
 def solve_sparse_ground_state(matrix: csr_matrix, tolerance: float = 1e-8) -> tuple[float, np.ndarray, float]:
+    if matrix.ndim != 2 or matrix.shape[0] != matrix.shape[1] or matrix.shape[0] == 0:
+        raise ValueError("matrix must be a non-empty square matrix")
+    if not np.isfinite(tolerance) or tolerance <= 0:
+        raise ValueError("tolerance must be a finite positive number")
     if matrix.shape[0] <= 4:
         values, vectors = np.linalg.eigh(matrix.toarray())
         energy = float(values[0])
@@ -293,6 +297,8 @@ def solve_sparse_ground_state(matrix: csr_matrix, tolerance: float = 1e-8) -> tu
     energy = float(values[0])
     vector = np.asarray(vectors[:, 0], dtype=float)
     residual = float(np.linalg.norm(matrix @ vector - energy * vector))
+    if not np.isfinite(residual):
+        raise RuntimeError("sparse eigensolver returned a non-finite residual")
     return energy, vector, residual
 
 
@@ -343,7 +349,25 @@ def run_dynamic_sci(
     trace: dict[Determinant, dict] | None = None,
 ) -> tuple[list[Determinant], list[DynamicSCIRecord], dict[Determinant, float]]:
     """Run a true coefficient-dependent selected-CI loop."""
-    dets = list(dict.fromkeys(initial_determinants))
+    if method not in {"HCI_THRESHOLD", "HCI_TOP_B", "EN_TOP_B", "ASCI_STYLE_TOP_B"}:
+        raise ValueError(f"unknown dynamic SCI method: {method}")
+    if not isinstance(max_determinants, int) or max_determinants <= 0:
+        raise ValueError("max_determinants must be a positive integer")
+    if not isinstance(batch_size, int) or batch_size <= 0:
+        raise ValueError("batch_size must be a positive integer")
+    if not isinstance(max_iterations, int) or max_iterations <= 0:
+        raise ValueError("max_iterations must be a positive integer")
+    if coefficient_core is not None and (not isinstance(coefficient_core, int) or coefficient_core <= 0):
+        raise ValueError("coefficient_core must be None or a positive integer")
+    if not np.isfinite(hci_threshold) or hci_threshold < 0:
+        raise ValueError("hci_threshold must be finite and non-negative")
+    dets = list(initial_determinants)
+    if not dets:
+        raise ValueError("initial_determinants must not be empty")
+    if len(set(dets)) != len(dets):
+        raise ValueError("initial_determinants contains duplicates")
+    if len(dets) > max_determinants:
+        raise ValueError("initial_determinants exceeds max_determinants")
     for det in dets:
         det.validate(h1e.shape[0], nelec)
     records: list[DynamicSCIRecord] = []
