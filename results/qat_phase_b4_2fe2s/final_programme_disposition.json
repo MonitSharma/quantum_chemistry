@@ -72,7 +72,7 @@
   "execution_gate": {
     "emulator_execution_allowed": false,
     "physical_execution_allowed": false,
-    "authorization_stage": "B4_ZERO_HQC_AUDIT_COMPLETE"
+    "authorization_stage": "B4_FINAL_RESOURCE_DISPOSITION"
   },
   "decision": "Do not submit an emulator or physical job from the current candidate set. A future QAT attempt requires a materially more expressive correlated sampler and a separately authorized resource extension; the present evidence is not QAT-submission-ready.",
   "future_extension_requirements": [
@@ -80,5 +80,13 @@
     "design a correlated sampler whose fixed-K utility is materially better than -116.319214 Eh before any provider call",
     "freeze a prospective emulator protocol and request a fresh cost only after the local utility and compilation gates pass",
     "retain the existing 80-HQC soft and 120-HQC hard emulator caps and 150-HQC physical automatic cap unless separately approved"
-  ]
+  ],
+  "prospective_resource_extension_request": {
+    "status": "NOT_REQUESTED_UNTIL_LOCAL_CORRELATED_SAMPLER_GATE_PASSES",
+    "experiment": "After a higher-memory target-state reference and local sampler gate pass, run at most two 50-shot emulator candidates plus one conditional third 50-shot discriminator, with complete analysis after each job.",
+    "requested_new_emulator_hqc_maximum": 120,
+    "requested_new_physical_hqc_now": 0,
+    "physical_campaign_cap_if_emulator_gate_later_passes": 150,
+    "reason": "The current candidates do not justify spending HQC; 120 HQC is the predeclared hard ceiling for a future emulator-only discrimination campaign, not authorization to submit it now."
+  }
 }

@@ -188,8 +188,11 @@ envelope.
     export or equivalent target-state reference beyond the 1,000-determinant
     diagnostic manifold; design a materially more expressive correlated
     number-preserving sampler; validate its fixed-K utility and local
-    compilation; then request a fresh, capped emulator estimate. Do not submit
-    another physical job from the present branch.
+    compilation; then request a fresh, capped emulator estimate. If that gate
+    passes, the predeclared future emulator request is at most 120 HQC for two
+    50-shot candidates plus one conditional discriminator; the physical request
+    at this point is exactly 0 HQC. Do not submit another physical job from the
+    present branch.
 
 ## Final resource disposition
 
