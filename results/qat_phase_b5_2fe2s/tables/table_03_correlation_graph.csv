@@ -1,7 +1,25 @@
-edge_count,edge_set
-8,8
-16,16
-24,24
-32,32
-48,48
-64,64
+design_mass_fraction,edge_count,edge_set,graph_source,validation_mass_fraction
+,8,8,partial DMRG covariance,
+,16,16,partial DMRG covariance,
+,24,24,partial DMRG covariance,
+,32,32,partial DMRG covariance,
+,48,48,partial DMRG covariance,
+,64,64,partial DMRG covariance,
+0.8750954084925447,8,guided_cross_spin_8,held-out guided-support covariance,0.12490459150745559
+0.8750954084925447,16,guided_cross_spin_16,held-out guided-support covariance,0.12490459150745559
+0.8750954084925447,24,guided_cross_spin_24,held-out guided-support covariance,0.12490459150745559
+0.8750954084925447,32,guided_cross_spin_32,held-out guided-support covariance,0.12490459150745559
+0.8750954084925447,48,guided_cross_spin_48,held-out guided-support covariance,0.12490459150745559
+0.8750954084925447,64,guided_cross_spin_64,held-out guided-support covariance,0.12490459150745559
+0.8750954084925447,8,guided_same_spin_8,held-out guided-support covariance,0.12490459150745559
+0.8750954084925447,16,guided_same_spin_16,held-out guided-support covariance,0.12490459150745559
+0.8750954084925447,24,guided_same_spin_24,held-out guided-support covariance,0.12490459150745559
+0.8750954084925447,32,guided_same_spin_32,held-out guided-support covariance,0.12490459150745559
+0.8750954084925447,48,guided_same_spin_48,held-out guided-support covariance,0.12490459150745559
+0.8750954084925447,64,guided_same_spin_64,held-out guided-support covariance,0.12490459150745559
+0.8750954084925447,8,guided_combined_8,held-out guided-support covariance,0.12490459150745559
+0.8750954084925447,16,guided_combined_16,held-out guided-support covariance,0.12490459150745559
+0.8750954084925447,24,guided_combined_24,held-out guided-support covariance,0.12490459150745559
+0.8750954084925447,32,guided_combined_32,held-out guided-support covariance,0.12490459150745559
+0.8750954084925447,48,guided_combined_48,held-out guided-support covariance,0.12490459150745559
+0.8750954084925447,64,guided_combined_64,held-out guided-support covariance,0.12490459150745559

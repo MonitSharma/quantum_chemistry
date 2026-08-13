@@ -12,6 +12,7 @@ FCIDUMP = ROOT / "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_
 EXPECTED_FCIDUMP = "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7"
 EXPECTED_CHECKPOINT = "aac0c8072f090fb27351ea617820d18b2d53aa8d"
 EXPECTED_OPTIMIZED_DAVIDSON_SHA = "1d9314c2c6e48fe82e45c932e8ca97f59d7156ec95ce7c19facad522f502a267"
+EXPECTED_GUIDED_SCREEN_STATUS = "LOCAL_ZERO_HQC_GUIDED_SUPPORT_SAMPLER_SCREEN"
 OUT = ROOT / "results/qat_phase_b5_2fe2s/validation/final_attack_validation.json"
 
 
@@ -59,6 +60,9 @@ def main() -> int:
     optimized_overlap = load(ROOT / "results/qat_phase_b5_2fe2s/davidson/optimized_512_local_overlap.json", errors)
     local_screen = load(ROOT / "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_local_screen.json", errors)
     local_best = load(ROOT / "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_best_10k.json", errors)
+    guided_graph = load(ROOT / "results/qat_phase_b5_2fe2s/correlations/guided_support_correlation_graph.json", errors)
+    guided_screen = load(ROOT / "results/qat_phase_b5_2fe2s/local_sampling/guided_support_sampler_screen.json", errors)
+    guided_runtime = load(ROOT / "results/qat_phase_b5_2fe2s/recovery/large_support_recovery_runtime_diagnostic.json", errors)
 
     if not FCIDUMP.exists() or sha256(FCIDUMP) != EXPECTED_FCIDUMP:
         errors.append("canonical FCIDUMP hash mismatch")
@@ -81,6 +85,18 @@ def main() -> int:
         errors.append("execution is enabled while the reference state is incomplete")
     if provider_calls != 0 or emulator_hqc != 0 or physical_hqc != 0:
         warnings.append("B5 contains provider activity; raw provider records must be audited before certification")
+    if guided_graph.get("status") != "ZERO_HQC_GUIDED_SUPPORT_CORRELATION_GRAPH" or guided_graph.get("source_csv_sha256") != EXPECTED_OPTIMIZED_DAVIDSON_SHA:
+        errors.append("guided-support correlation graph is missing or invalid")
+    if guided_screen.get("status") != EXPECTED_GUIDED_SCREEN_STATUS or guided_screen.get("guided_support_sha256") != EXPECTED_OPTIMIZED_DAVIDSON_SHA:
+        errors.append("guided-support sampler screen is missing or invalid")
+    if guided_screen.get("graph_sha256") != sha256(ROOT / "results/qat_phase_b5_2fe2s/correlations/guided_support_correlation_graph.json"):
+        errors.append("guided-support sampler screen is not linked to its graph")
+    if guided_screen.get("provider_calls") != 0 or guided_screen.get("new_emulator_hqc") != 0 or guided_screen.get("new_physical_hqc") != 0:
+        errors.append("guided-support sampler screen reports quantum/provider activity")
+    if "never appended" not in guided_screen.get("proposal_policy", ""):
+        errors.append("guided-support screen does not prohibit public-support injection")
+    if guided_runtime.get("status") != "LOCAL_ZERO_HQC_LARGE_MEASURED_SUPPORT_RECOVERY_RUNTIME_LIMIT":
+        errors.append("large measured-support recovery runtime diagnostic is missing")
 
     if support.get("target_size") != 1000:
         errors.append("support-gap target size is not the frozen 1,000-determinant proxy")

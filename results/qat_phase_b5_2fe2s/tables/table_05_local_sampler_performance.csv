@@ -1,10 +1,15 @@
-candidate,energy_Eh,status
-B5 correlated grid,not measured,runtime-limited
-B5 canonical LUCJ J8/L2 scale 4,not reached,completed zero-HQC screen; support-short at K=100/500; 99 unique valid; 40 mixed-spin shots
-"B5 canonical LUCJ J8/L2 scale 4, 2,000 shots",not reached,completed zero-HQC screen; support-short at K=500; 149 unique valid; 78 mixed-spin shots
-B5 canonical LUCJ J8/L2 scale 6,-116.23650546002649,K100 -116.23650546002649; K500 support-short
-B5 canonical LUCJ J8/L2 scale 8,-116.23756816083203,K100 -116.23756816083203; K500 support-short
-B5 canonical LUCJ J16/L2 scale 4,-116.22464571008484,K100 -116.22464571008484; K500 support-short
-B5 combined-spin J16/L2 scale 4,-116.22127130537257,K100 -116.22127130537257; K500 support-short; 118 unique valid; 43 target hits; 57 mixed-spin shots
-B5 same-spin J16/L2 scale 4,-116.22662653815055,K100 -116.22662653815055; K500 support-short; 164 unique valid; 39 target hits; 131 mixed-spin shots
-B4 best hardware-realistic sampler,-116.31921386990427,frozen
+candidate,energy_Eh,guided_support_weight,status,unique_valid
+B5 correlated grid,not measured,,runtime-limited,
+B5 canonical LUCJ J8/L2 scale 4,not reached,,completed zero-HQC screen; support-short at K=100/500; 99 unique valid; 40 mixed-spin shots,
+"B5 canonical LUCJ J8/L2 scale 4, 2,000 shots",not reached,,completed zero-HQC screen; support-short at K=500; 149 unique valid; 78 mixed-spin shots,
+B5 canonical LUCJ J8/L2 scale 6,-116.23650546002649,,K100 -116.23650546002649; K500 support-short,
+B5 canonical LUCJ J8/L2 scale 8,-116.23756816083203,,K100 -116.23756816083203; K500 support-short,
+B5 canonical LUCJ J16/L2 scale 4,-116.22464571008484,,K100 -116.22464571008484; K500 support-short,
+B5 combined-spin J16/L2 scale 4,-116.22127130537257,,K100 -116.22127130537257; K500 support-short; 118 unique valid; 43 target hits; 57 mixed-spin shots,
+B5 same-spin J16/L2 scale 4,-116.22662653815055,,K100 -116.22662653815055; K500 support-short; 164 unique valid; 39 target hits; 131 mixed-spin shots,
+B4 best hardware-realistic sampler,-116.31921386990427,,frozen,
+b5_guided_cross_spin_J8_L2_S4_LUCJ,not reached,0.7434220002325532,K100 support-shortfall,63
+b5_guided_cross_spin_J16_L2_S4_LUCJ,not reached,0.7090162260901177,K100 support-shortfall,44
+b5_guided_cross_spin_J8_L2_S0.5_LUCJ,not reached,0.6838694000269002,K100 support-shortfall,16
+b5_guided_cross_spin_J8_L2_S2_LUCJ,not reached,0.6937907892999041,K100 support-shortfall,53
+b5_guided_cross_spin_J8_L2_S1_LUCJ,not reached,0.7182868734936794,K100 support-shortfall,34

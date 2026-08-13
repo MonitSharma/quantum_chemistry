@@ -24,7 +24,7 @@ endpoint. See [`docs/BUDGET_SQD_H2_PHYSICAL_PROTOCOL_V3_R5_CONFIRMATION.md`](doc
 
 The current project disposition is:
 
-`2FE2S_QAT_PATH_VALID_HQC_EXTENSION_REQUIRED`
+`LOCAL_SAMPLER_WEAK`
 
 The zero-HQC B4 audit built and exercised a mature Dice SHCI backend, refreshed
 the live Tracker references, reanalysed all five frozen physical streams, and
@@ -124,3 +124,10 @@ the best 10,000-shot correlated archive overlaps 163 guided-support determinants
 and captures `0.9216281990078959` of its re-diagonalized coefficient weight.
 This remains a zero-HQC support diagnostic, not a full Davidson reconstruction
 or a QAT-target crossing.
+The subsequent determinant-hash held-out graph screens did not open the local
+gate: the best J8/L2/scale=4 1,000-shot run produced 63 unique determinants
+and 0.7434220002325532 guided-support weight, and all tested variants remained
+support-short at K=100. A larger measured-support recovery attempt was stopped
+after 276 seconds before producing a result because the first selected-CI
+expansion was CPU-bound. This is preserved as a runtime diagnostic, not an
+energy result.

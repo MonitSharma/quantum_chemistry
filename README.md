@@ -9,7 +9,7 @@ The branches are intentionally separate. This README describes the BUDGET-SQD br
 
 ## Current result
 
-The repository is now in the zero-HQC Phase B5 2Fe-2S QAT attack. The frozen B4 audit remains the current evidence baseline: official Dice SHCI reached 1,573,366 determinants on the canonical Tracker Hamiltonian, with a variational energy of `-116.5277641139 Eh` before the local memory limit stopped the next threshold. The refreshed Tracker HCI reference is `-116.605425 Eh`; no historical physical stream crossed it, and the best hardware-realistic local sampler reached only `-116.3192138699 Eh` at `K=500`. The formal disposition remains `2FE2S_QAT_PATH_VALID_HQC_EXTENSION_REQUIRED`; no new emulator or physical job is authorized until the Phase B5 local correlated-sampler gates pass.
+The repository is now in the zero-HQC Phase B5 2Fe-2S QAT attack. The frozen B4 audit remains the current evidence baseline: official Dice SHCI reached 1,573,366 determinants on the canonical Tracker Hamiltonian, with a variational energy of `-116.5277641139 Eh` before the local memory limit stopped the next threshold. The refreshed Tracker HCI reference is `-116.605425 Eh`; no historical physical stream crossed it, and the best hardware-realistic local sampler reached only `-116.3192138699 Eh` at `K=500`. The current B5 state is `LOCAL_SAMPLER_WEAK`: no new emulator or physical job is authorized until a local correlated-sampler/recovery trajectory reaches the `-116.58 Eh` gate.
 
 - [B4 calibration checkpoint](docs/BUDGET_SQD_2FE2S_B4_BACKEND_CALIBRATION.md)
 - [Final QAT campaign report](docs/BUDGET_SQD_2FE2S_FINAL_QAT_CAMPAIGN_REPORT.md)
@@ -60,6 +60,10 @@ partial reference: its projected energy is `-116.37046267584526 Eh`, and the
 best 10,000-shot correlated archive captures `0.9216281990078959` of its
 re-diagonalized coefficient weight. This does not imply full-state overlap or
 QAT-target recovery.
+The determinant-hash held-out graph follow-up was weaker: its best completed
+1,000-shot screen reached 63 unique determinants and 0.7434 guided-support
+weight, remaining support-short at K=100. The result is preserved as a
+zero-HQC negative design diagnostic.
 
 ## Current v3 confirmation gate
 

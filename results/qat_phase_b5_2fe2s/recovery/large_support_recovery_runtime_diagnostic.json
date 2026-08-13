@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "status": "LOCAL_ZERO_HQC_LARGE_MEASURED_SUPPORT_RECOVERY_RUNTIME_LIMIT",
+  "system": "2fe_2s_30e_20o",
+  "sample_source": "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_best_10k.npz",
+  "sample_source_sha256": "fc5bc9d489aea33435c15a9da9ee68f6a67dc3407ed93d1adcbdc01a45e23107",
+  "command": "scripts/qat_phase_b5/run_large_support_recovery_screen.py",
+  "planned_variants": {
+    "anchor_sizes": [50, 99, 150],
+    "methods": ["EN_TOP_B", "HCI_TOP_B"],
+    "target_size": 500,
+    "batch_size": 100,
+    "coefficient_core": 99
+  },
+  "runtime_limit_seconds": 300,
+  "observed_runtime_seconds": 276,
+  "completed_variants": 0,
+  "status_detail": "The first selected-CI expansion remained CPU-bound beyond the bounded five-minute diagnostic window. The process was stopped before writing a partial recovery result; no energy or residual is claimed.",
+  "new_hqc": 0,
+  "provider_calls": 0,
+  "scientific_interpretation": "The frozen direct K=500 result and prior canonical-LUCJ recovery remain the valid baselines. This is a runtime limitation of the larger measured-support recovery route, not a negative energy result."
+}

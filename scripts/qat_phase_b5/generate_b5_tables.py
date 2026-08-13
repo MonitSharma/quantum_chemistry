@@ -34,6 +34,26 @@ def main() -> int:
     ]
     recovery_followups = [json.loads(path.read_text()) for path in recovery_followup_paths if path.exists()]
     design = json.loads((ROOT / "results/qat_phase_b5_2fe2s/sampler_design/correlated_sampler_design_grid.json").read_text())
+    guided_graph = json.loads((ROOT / "results/qat_phase_b5_2fe2s/correlations/guided_support_correlation_graph.json").read_text())
+    guided_screen_paths = [
+        ROOT / "results/qat_phase_b5_2fe2s/local_sampling/guided_support_sampler_screen.json",
+        ROOT / "results/qat_phase_b5_2fe2s/local_sampling/guided_support_sampler_J16_1k.json",
+        ROOT / "results/qat_phase_b5_2fe2s/local_sampling/guided_support_sampler_J8_S0p5_1k.json",
+        ROOT / "results/qat_phase_b5_2fe2s/local_sampling/guided_support_sampler_J8_S2_1k.json",
+        ROOT / "results/qat_phase_b5_2fe2s/local_sampling/guided_support_sampler_J8_cov_1k.json",
+    ]
+    guided_screens = [json.loads(path.read_text()) for path in guided_screen_paths]
+    guided_performance = []
+    for artifact in guided_screens:
+        row = artifact["results"][0]
+        k100 = row["fixed_budget_variational"].get("100", {})
+        guided_performance.append({
+            "candidate": row["candidate"]["candidate_id"],
+            "status": "K100 support-shortfall" if "energy_Eh" not in k100 else f"K100 {k100['energy_Eh']}; K500 support-shortfall",
+            "energy_Eh": "not reached" if "energy_Eh" not in k100 else k100["energy_Eh"],
+            "unique_valid": row["unique_valid_determinants"],
+            "guided_support_weight": row["guided_support_weight_fraction"],
+        })
     table_rows = []
     table_rows.append({"table": 1, "name": "reference-state sources and energies", "artifact": write_csv("table_01_reference_sources.csv", [
         {"source": "Dice SHCI", "status": "energy-only", "energy_Eh": -116.5277641139, "determinants": 1573366},
@@ -43,9 +63,9 @@ def main() -> int:
         {"source": "Tracker HCI", "status": "live reference", "energy_Eh": -116.605425, "determinants": "Tracker record"},
     ]), "status": "generated"})
     table_rows.append({"table": 2, "name": "target rank and coefficient distribution", "artifact": write_csv("table_02_target_rank_mass.csv", [{"rank": rank, "count": support["rank_counts"][str(rank)], "mass_fraction": support["rank_coefficient_mass_fraction"][str(rank)]} for rank in range(1, 5)]), "status": "generated"})
-    table_rows.append({"table": 3, "name": "correlation graph statistics", "artifact": write_csv("table_03_correlation_graph.csv", [{"edge_set": key, "edge_count": len(json.loads((ROOT / "results/qat_phase_b5_2fe2s/correlations/dmrg_partial_correlation_diagnostic.json").read_text())["occupation"]["edge_sets"][key])} for key in ("8", "16", "24", "32", "48", "64")]), "status": "generated_diagnostic"})
+    table_rows.append({"table": 3, "name": "correlation graph statistics", "artifact": write_csv("table_03_correlation_graph.csv", [{"edge_set": key, "edge_count": len(json.loads((ROOT / "results/qat_phase_b5_2fe2s/correlations/dmrg_partial_correlation_diagnostic.json").read_text())["occupation"]["edge_sets"][key]), "graph_source": "partial DMRG covariance"} for key in ("8", "16", "24", "32", "48", "64")] + [{"edge_set": f"guided_{family}_{requested}", "edge_count": int(requested), "graph_source": "held-out guided-support covariance", "design_mass_fraction": guided_graph["design_coefficient_mass_fraction"], "validation_mass_fraction": guided_graph["validation_coefficient_mass_fraction"]} for family in ("cross_spin", "same_spin", "combined") for requested in ("8", "16", "24", "32", "48", "64")]), "status": "generated_diagnostic"})
     table_rows.append({"table": 4, "name": "sampler architecture and resource estimates", "artifact": write_csv("table_04_sampler_resources.csv", [{"candidate": row["spec"]["candidate_id"], "family": row["family"], "layers": row["correlated_layers"], "jastrow_edges": row["actual_jastrow_edges_per_layer"], "logical_two_qubit_interactions": row["resource_metrics"]["logical_two_qubit_interactions"]} for row in design["rows"]]), "status": "generated_design_only"})
-    table_rows.append({"table": 5, "name": "local sampler performance", "artifact": write_csv("table_05_local_sampler_performance.csv", [{"candidate": "B5 correlated grid", "status": "runtime-limited", "energy_Eh": "not measured"}, {"candidate": "B5 canonical LUCJ J8/L2 scale 4", "status": "completed zero-HQC screen; support-short at K=100/500; 99 unique valid; 40 mixed-spin shots", "energy_Eh": "not reached"}, {"candidate": "B5 canonical LUCJ J8/L2 scale 4, 2,000 shots", "status": "completed zero-HQC screen; support-short at K=500; 149 unique valid; 78 mixed-spin shots", "energy_Eh": "not reached"}, {"candidate": "B5 canonical LUCJ J8/L2 scale 6", "status": "K100 -116.23650546002649; K500 support-short", "energy_Eh": -116.23650546002649}, {"candidate": "B5 canonical LUCJ J8/L2 scale 8", "status": "K100 -116.23756816083203; K500 support-short", "energy_Eh": -116.23756816083203}, {"candidate": "B5 canonical LUCJ J16/L2 scale 4", "status": "K100 -116.22464571008484; K500 support-short", "energy_Eh": -116.22464571008484}, {"candidate": "B5 combined-spin J16/L2 scale 4", "status": "K100 -116.22127130537257; K500 support-short; 118 unique valid; 43 target hits; 57 mixed-spin shots", "energy_Eh": -116.22127130537257}, {"candidate": "B5 same-spin J16/L2 scale 4", "status": "K100 -116.22662653815055; K500 support-short; 164 unique valid; 39 target hits; 131 mixed-spin shots", "energy_Eh": -116.22662653815055}, {"candidate": "B4 best hardware-realistic sampler", "status": "frozen", "energy_Eh": -116.31921386990427}]), "status": "generated_with_gap"})
+    table_rows.append({"table": 5, "name": "local sampler performance", "artifact": write_csv("table_05_local_sampler_performance.csv", [{"candidate": "B5 correlated grid", "status": "runtime-limited", "energy_Eh": "not measured"}, {"candidate": "B5 canonical LUCJ J8/L2 scale 4", "status": "completed zero-HQC screen; support-short at K=100/500; 99 unique valid; 40 mixed-spin shots", "energy_Eh": "not reached"}, {"candidate": "B5 canonical LUCJ J8/L2 scale 4, 2,000 shots", "status": "completed zero-HQC screen; support-short at K=500; 149 unique valid; 78 mixed-spin shots", "energy_Eh": "not reached"}, {"candidate": "B5 canonical LUCJ J8/L2 scale 6", "status": "K100 -116.23650546002649; K500 support-short", "energy_Eh": -116.23650546002649}, {"candidate": "B5 canonical LUCJ J8/L2 scale 8", "status": "K100 -116.23756816083203; K500 support-short", "energy_Eh": -116.23756816083203}, {"candidate": "B5 canonical LUCJ J16/L2 scale 4", "status": "K100 -116.22464571008484; K500 support-short", "energy_Eh": -116.22464571008484}, {"candidate": "B5 combined-spin J16/L2 scale 4", "status": "K100 -116.22127130537257; K500 support-short; 118 unique valid; 43 target hits; 57 mixed-spin shots", "energy_Eh": -116.22127130537257}, {"candidate": "B5 same-spin J16/L2 scale 4", "status": "K100 -116.22662653815055; K500 support-short; 164 unique valid; 39 target hits; 131 mixed-spin shots", "energy_Eh": -116.22662653815055}, {"candidate": "B4 best hardware-realistic sampler", "status": "frozen", "energy_Eh": -116.31921386990427}] + guided_performance), "status": "generated_with_gap"})
     recovery_rows = [{"proposal": row["proposal"], "K": row["K"], "energy_Eh": row["recovery"]["terminal_energy_Eh"], "status": row["status"]} for row in recovery["rows"]]
     if structured is not None:
         recovery_rows.extend({"proposal": f"canonical_lucj_structured/{run['method']}", "K": run["target_size"], "energy_Eh": run["terminal_energy_Eh"], "status": run["status"]} for run in structured["runs"])

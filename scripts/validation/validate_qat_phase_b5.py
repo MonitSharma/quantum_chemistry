@@ -10,6 +10,8 @@ ROOT = Path(__file__).resolve().parents[2]
 EXPECTED_FCIDUMP_SHA = "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7"
 EXPECTED_CHECKPOINT = "aac0c8072f090fb27351ea617820d18b2d53aa8d"
 EXPECTED_OPTIMIZED_DAVIDSON_SHA = "1d9314c2c6e48fe82e45c932e8ca97f59d7156ec95ce7c19facad522f502a267"
+EXPECTED_GUIDED_GRAPH_STATUS = "ZERO_HQC_GUIDED_SUPPORT_CORRELATION_GRAPH"
+EXPECTED_GUIDED_SCREEN_STATUS = "LOCAL_ZERO_HQC_GUIDED_SUPPORT_SAMPLER_SCREEN"
 
 
 def read_json(path: Path, errors: list[str]) -> dict:
@@ -57,6 +59,15 @@ def main() -> int:
     recovery_axis_path = ROOT / "results/qat_phase_b5_2fe2s/recovery/canonical_lucj_structured_recovery_axis_screen.json"
     recovery_2k_path = ROOT / "results/qat_phase_b5_2fe2s/recovery/canonical_lucj_structured_recovery_2k_en_core149_batch100.json"
     sampler_2k_path = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_lucj_j8_L2_scale_4p0_2k.json"
+    guided_graph_path = ROOT / "results/qat_phase_b5_2fe2s/correlations/guided_support_correlation_graph.json"
+    guided_screen_paths = {
+        "main": ROOT / "results/qat_phase_b5_2fe2s/local_sampling/guided_support_sampler_screen.json",
+        "j16": ROOT / "results/qat_phase_b5_2fe2s/local_sampling/guided_support_sampler_J16_1k.json",
+        "s05": ROOT / "results/qat_phase_b5_2fe2s/local_sampling/guided_support_sampler_J8_S0p5_1k.json",
+        "s2": ROOT / "results/qat_phase_b5_2fe2s/local_sampling/guided_support_sampler_J8_S2_1k.json",
+        "covariance": ROOT / "results/qat_phase_b5_2fe2s/local_sampling/guided_support_sampler_J8_cov_1k.json",
+    }
+    guided_runtime_path = ROOT / "results/qat_phase_b5_2fe2s/recovery/large_support_recovery_runtime_diagnostic.json"
     recovery_followups = {
         "combined_j16": {
             "path": ROOT / "results/qat_phase_b5_2fe2s/recovery/canonical_lucj_structured_recovery_combined_j16_en_core118_batch100.json",
@@ -153,6 +164,9 @@ def main() -> int:
     recovery_axis = read_json(recovery_axis_path, errors)
     recovery_2k = read_json(recovery_2k_path, errors)
     sampler_2k = read_json(sampler_2k_path, errors)
+    guided_graph = read_json(guided_graph_path, errors)
+    guided_screens = {label: read_json(path, errors) for label, path in guided_screen_paths.items()}
+    guided_runtime = read_json(guided_runtime_path, errors)
 
     fcidump = ROOT / "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump"
     if not fcidump.exists() or sha256(fcidump) != EXPECTED_FCIDUMP_SHA:
@@ -164,6 +178,7 @@ def main() -> int:
 
     required_state = {
         "REFERENCE_INCOMPLETE",
+        "LOCAL_SAMPLER_WEAK",
         "CORRELATION_STRUCTURE_READY",
         "LOCAL_RECOVERY_READY",
         "EMULATOR_AUTHORIZED",
@@ -328,6 +343,42 @@ def main() -> int:
 
     if sampler_2k.get("status") != "LOCAL_ZERO_HQC_CORRELATED_SAMPLER_SCREEN" or sampler_2k.get("shots_per_candidate") != 2000:
         errors.append("2,000-shot canonical sampler artifact is missing or invalid")
+
+    if guided_graph.get("status") != EXPECTED_GUIDED_GRAPH_STATUS:
+        errors.append("guided-support correlation graph is missing or invalid")
+    if guided_graph.get("source_csv_sha256") != EXPECTED_OPTIMIZED_DAVIDSON_SHA:
+        errors.append("guided-support graph is not hash-linked to the imported public support")
+    if guided_graph.get("split_rule", "").startswith("sha256(") is not True:
+        errors.append("guided-support graph does not use a determinant-hash held-out split")
+    if guided_graph.get("design_rows", 0) <= 0 or guided_graph.get("validation_rows", 0) <= 0:
+        errors.append("guided-support graph has an empty design or validation split")
+    for family in ("cross_spin", "same_spin", "combined"):
+        for requested in ("8", "16", "24", "32", "48", "64"):
+            edges = guided_graph.get("edge_sets", {}).get(family, {}).get(requested, [])
+            if len(edges) != int(requested):
+                errors.append(f"guided-support graph {family} J{requested} edge count is invalid")
+    for label, artifact in guided_screens.items():
+        if artifact.get("status") != EXPECTED_GUIDED_SCREEN_STATUS:
+            errors.append(f"guided-support screen {label} has an unexpected status")
+        if artifact.get("guided_support_sha256") != EXPECTED_OPTIMIZED_DAVIDSON_SHA:
+            errors.append(f"guided-support screen {label} is not hash-linked to the public support")
+        if artifact.get("graph_sha256") != sha256(guided_graph_path):
+            errors.append(f"guided-support screen {label} is not hash-linked to its graph")
+        if any(artifact.get(key) != 0 for key in ("provider_calls", "new_emulator_hqc", "new_physical_hqc")):
+            errors.append(f"guided-support screen {label} reports quantum/provider activity")
+        if "never appended" not in artifact.get("proposal_policy", ""):
+            errors.append(f"guided-support screen {label} does not prohibit support injection")
+        for row in artifact.get("results", []):
+            sector = row.get("sector_metrics", {})
+            if sector.get("bits_per_shot") != 40 or sector.get("particle_sector_validity") != 1.0:
+                errors.append(f"guided-support screen {label} has invalid sector metrics")
+            fraction = row.get("guided_support_weight_fraction")
+            if not isinstance(fraction, (int, float)) or not 0.0 <= float(fraction) <= 1.0:
+                errors.append(f"guided-support screen {label} has invalid guided-support weight")
+    if guided_screens.get("main", {}).get("shots_per_candidate") != 1000 or len(guided_screens.get("main", {}).get("results", [])) != 1:
+        errors.append("guided-support main screen must contain one 1,000-shot candidate")
+    if guided_runtime.get("status") != "LOCAL_ZERO_HQC_LARGE_MEASURED_SUPPORT_RECOVERY_RUNTIME_LIMIT" or guided_runtime.get("completed_variants") != 0:
+        errors.append("large measured-support recovery runtime diagnostic is missing or inconsistent")
     if any(sampler_2k.get(key) != 0 for key in ("provider_calls", "new_emulator_hqc", "new_physical_hqc")):
         errors.append("2,000-shot canonical sampler artifact reports quantum/provider activity")
     sampler_2k_results = sampler_2k.get("results", [])
@@ -424,7 +475,7 @@ def main() -> int:
         "errors": errors,
         "warnings": [
             "A PASS here means the B5 package is internally consistent; it does not certify a QAT crossing.",
-            "Emulator and physical execution remain disabled while global_state.state is REFERENCE_INCOMPLETE.",
+            f"Emulator and physical execution remain disabled while global_state.state is {state.get('state')}.",
         ],
         "state": state.get("state"),
         "provider_calls": int(gate.get("provider_calls_phase_b5", 0)),

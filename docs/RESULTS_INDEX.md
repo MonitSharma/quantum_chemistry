@@ -13,6 +13,9 @@ The latest zero-HQC local result is canonical-LUCJ structured recovery:
 `-116.35698473913462 Eh` with ASCI. It improves the local baseline but does
 not open the `-116.58 Eh` gate. The best recovery-axis configuration is EN
 core 99/batch 100 at `-116.36082921935247 Eh`.
+The latest held-out guided-support graph screens were weaker: the best
+completed 1,000-shot variant reached 63 unique determinants and 0.7434 guided
+support weight, with no K=100 recovery because of support shortfall.
 
 - [B4 calibration report](BUDGET_SQD_2FE2S_B4_BACKEND_CALIBRATION.md)
 - [B4 decision record](../results/qat_phase_b4_2fe2s/b4_decision_record.json)
@@ -29,6 +32,10 @@ core 99/batch 100 at `-116.36082921935247 Eh`.
 - [guided Davidson 512 support manifest](../results/qat_phase_b5_2fe2s/davidson/optimized_512_support_manifest.json)
 - [guided Davidson 512 support analysis](../results/qat_phase_b5_2fe2s/davidson/optimized_512_support_analysis.json)
 - [local overlap with guided Davidson support](../results/qat_phase_b5_2fe2s/davidson/optimized_512_local_overlap.json)
+- [held-out guided-support correlation graph](../results/qat_phase_b5_2fe2s/correlations/guided_support_correlation_graph.json)
+- [guided-support J8/L2/scale=4 screen](../results/qat_phase_b5_2fe2s/local_sampling/guided_support_sampler_screen.json)
+- [guided-support angle/graph scan artifacts](../results/qat_phase_b5_2fe2s/local_sampling/)
+- [large-support recovery runtime diagnostic](../results/qat_phase_b5_2fe2s/recovery/large_support_recovery_runtime_diagnostic.json)
 - [B5 recovery table](../results/qat_phase_b5_2fe2s/tables/table_06_recovery.csv)
 
 | Question | Answer | Evidence |

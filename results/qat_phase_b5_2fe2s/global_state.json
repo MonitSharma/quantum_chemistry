@@ -5,9 +5,9 @@
   "branch": "main",
   "checkpoint": "aac0c8072f090fb27351ea617820d18b2d53aa8d",
   "canonical_fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
-  "state": "REFERENCE_INCOMPLETE",
-  "state_entered": "2026-08-13",
-  "last_decision": "The canonical LUCJ angle and graph follow-up screens were completed at zero HQC. J8/L2/scale=6 and scale=8, J16/L2/scale=4, and the combined-spin and same-spin J16 controls all produced finite direct K=100 endpoints but remained support-short at K=500. The imported guided Davidson 512 support provides a stronger partial target reference at projected energy -116.37046267584526 Eh, and the best 10,000-shot correlated archive captures 0.9216281990078959 of its re-diagonalized coefficient weight. Fixed EN recovery of the new controls reached -116.35630077469874 Eh and -116.35870802999936 Eh, below the recovery-axis best -116.36082921935247 Eh. No emulator or physical execution is authorized.",
+  "state": "LOCAL_SAMPLER_WEAK",
+  "state_entered": "2026-08-14",
+  "last_decision": "The guided Davidson 512 support is now a hash-linked partial reference, but a deterministic held-out covariance graph and bounded J8/J16 angle scans remained support-short at K=100. The best completed guided-graph screen had 63 unique valid determinants and 0.7434220002325532 guided-support weight at 1,000 shots; J16 and lower-angle variants were weaker. The larger measured-support recovery route was stopped after 276 seconds before producing a result because the first selected-CI expansion remained CPU-bound. The prior best valid recovery remains -116.36082921935247 Eh. No emulator or physical execution is authorized.",
   "live_qat_snapshot": {
     "artifact": "results/qat_phase_b5_2fe2s/reference/tracker_live_snapshot_2026-08-13.json",
     "best_live_quantum_hybrid_energy_Eh": -116.6046821,
@@ -31,6 +31,14 @@
     "davidson_optimized_512_analysis": "results/qat_phase_b5_2fe2s/davidson/optimized_512_support_analysis.json",
     "davidson_optimized_512_validation": "results/qat_phase_b5_2fe2s/davidson/optimized_512_validation.json",
     "davidson_optimized_512_local_overlap": "results/qat_phase_b5_2fe2s/davidson/optimized_512_local_overlap.json",
+    "guided_support_correlation_graph": "results/qat_phase_b5_2fe2s/correlations/guided_support_correlation_graph.json",
+    "guided_support_sampler_screen": "results/qat_phase_b5_2fe2s/local_sampling/guided_support_sampler_screen.json",
+    "guided_support_sampler_j16": "results/qat_phase_b5_2fe2s/local_sampling/guided_support_sampler_J16_1k.json",
+    "guided_support_sampler_s05": "results/qat_phase_b5_2fe2s/local_sampling/guided_support_sampler_J8_S0p5_1k.json",
+    "guided_support_sampler_s2": "results/qat_phase_b5_2fe2s/local_sampling/guided_support_sampler_J8_S2_1k.json",
+    "guided_support_sampler_covariance": "results/qat_phase_b5_2fe2s/local_sampling/guided_support_sampler_J8_cov_1k.json",
+    "large_support_recovery_runtime_diagnostic": "results/qat_phase_b5_2fe2s/recovery/large_support_recovery_runtime_diagnostic.json",
+    "large_support_recovery_runner": "scripts/qat_phase_b5/run_large_support_recovery_screen.py",
     "frozen_b4_disposition": "results/qat_phase_b4_2fe2s/final_programme_disposition.json",
     "live_tracker_snapshot": "results/qat_phase_b5_2fe2s/reference/tracker_live_snapshot_2026-08-13.json",
     "support_gap_metrics": "results/qat_phase_b5_2fe2s/correlations/support_gap_metrics.json",
@@ -64,8 +72,8 @@
   },
   "next_gate": "LOCAL_CORRELATED_SAMPLER_GATE",
   "next_actions": [
-    "Use the corrected CUDA-Q cuTensorNet and recovery-axis artifacts as the numerical baseline; the best local endpoint is -116.36082921935247 Eh, still requiring sampler improvement toward the -116.58 Eh gate.",
-    "Use the completed 36-candidate design grid and the corrected four-candidate/10,000-shot results to select the next prospective candidate only after a stronger local trajectory exists.",
+    "Use the corrected CUDA-Q cuTensorNet, guided-support graph screens, and recovery-axis artifacts as the numerical baseline; the best valid local endpoint is -116.36082921935247 Eh, still requiring sampler improvement toward the -116.58 Eh gate.",
+    "Do not treat the guided-support covariance graph as successful: its completed J8/J16 and angle variants remained support-short at K=100, and the larger measured-support recovery route was CPU-limited before producing a result.",
     "Do not request emulator costing or submit emulator/physical jobs until the local correlated-sampler gate is met."
   ]
 }
