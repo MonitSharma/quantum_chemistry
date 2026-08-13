@@ -24,6 +24,8 @@ core 99/batch 100 at `-116.36082921935247 Eh`.
 - [canonical angle/graph follow-up: scale 6](../results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_lucj_j8_L2_scale_6p0_1k.json)
 - [canonical angle/graph follow-up: scale 8](../results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_lucj_j8_L2_scale_8p0_1k.json)
 - [canonical angle/graph follow-up: J16](../results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_lucj_j16_L2_scale_4p0_1k.json)
+- [canonical combined-spin control: J16](../results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_lucj_combined_j16_L2_scale_4p0_1k.json)
+- [canonical same-spin control: J16](../results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_lucj_same_spin_j16_L2_scale_4p0_1k.json)
 - [B5 recovery table](../results/qat_phase_b5_2fe2s/tables/table_06_recovery.csv)
 
 | Question | Answer | Evidence |

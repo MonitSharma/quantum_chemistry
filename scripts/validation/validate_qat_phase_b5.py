@@ -51,10 +51,83 @@ def main() -> int:
     recovery_axis_path = ROOT / "results/qat_phase_b5_2fe2s/recovery/canonical_lucj_structured_recovery_axis_screen.json"
     recovery_2k_path = ROOT / "results/qat_phase_b5_2fe2s/recovery/canonical_lucj_structured_recovery_2k_en_core149_batch100.json"
     sampler_2k_path = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_lucj_j8_L2_scale_4p0_2k.json"
+    recovery_followups = {
+        "combined_j16": {
+            "path": ROOT / "results/qat_phase_b5_2fe2s/recovery/canonical_lucj_structured_recovery_combined_j16_en_core118_batch100.json",
+            "sample": "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_lucj_combined_j16_L2_scale_4p0_1k.npz",
+            "core": 118,
+            "energy": -116.35630077469874,
+            "residual": 1.4655823306723353e-13,
+        },
+        "same_spin_j16": {
+            "path": ROOT / "results/qat_phase_b5_2fe2s/recovery/canonical_lucj_structured_recovery_same_spin_j16_en_core164_batch100.json",
+            "sample": "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_lucj_same_spin_j16_L2_scale_4p0_1k.npz",
+            "core": 164,
+            "energy": -116.35870802999936,
+            "residual": 1.0396969694178977e-13,
+        },
+    }
     sampler_followups = {
-        "scale6": (ROOT / "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_lucj_j8_L2_scale_6p0_1k.json", 115, -116.23650546002649),
-        "scale8": (ROOT / "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_lucj_j8_L2_scale_8p0_1k.json", 141, -116.23756816083203),
-        "j16": (ROOT / "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_lucj_j16_L2_scale_4p0_1k.json", 120, -116.22464571008484),
+        "scale6": {
+            "path": ROOT / "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_lucj_j8_L2_scale_6p0_1k.json",
+            "candidate": "b5_cross_spin_jastrow_8_L2_S6_LUCJ",
+            "unique": 115,
+            "target_hits": 40,
+            "mixed_spin": 59,
+            "target_mass": 0.3747793026419712,
+            "k100": -116.23650546002649,
+            "cross_spin_edges": 8,
+            "same_spin_edges": 0,
+            "logical_two_qubit": 84,
+        },
+        "scale8": {
+            "path": ROOT / "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_lucj_j8_L2_scale_8p0_1k.json",
+            "candidate": "b5_cross_spin_jastrow_8_L2_S8_LUCJ",
+            "unique": 141,
+            "target_hits": 44,
+            "mixed_spin": 77,
+            "target_mass": 0.45442067019774623,
+            "k100": -116.23756816083203,
+            "cross_spin_edges": 8,
+            "same_spin_edges": 0,
+            "logical_two_qubit": 84,
+        },
+        "j16": {
+            "path": ROOT / "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_lucj_j16_L2_scale_4p0_1k.json",
+            "candidate": "b5_cross_spin_jastrow_16_L2_S4_LUCJ",
+            "unique": 120,
+            "target_hits": 42,
+            "mixed_spin": 65,
+            "target_mass": 0.3399755466980294,
+            "k100": -116.22464571008484,
+            "cross_spin_edges": 16,
+            "same_spin_edges": 0,
+            "logical_two_qubit": 92,
+        },
+        "combined_j16": {
+            "path": ROOT / "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_lucj_combined_j16_L2_scale_4p0_1k.json",
+            "candidate": "b5_combined_jastrow_16_L2_S4_LUCJ",
+            "unique": 118,
+            "target_hits": 43,
+            "mixed_spin": 57,
+            "target_mass": 0.36284686636656716,
+            "k100": -116.22127130537257,
+            "cross_spin_edges": 16,
+            "same_spin_edges": 16,
+            "logical_two_qubit": 108,
+        },
+        "same_spin_j16": {
+            "path": ROOT / "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_lucj_same_spin_j16_L2_scale_4p0_1k.json",
+            "candidate": "b5_same_spin_jastrow_16_L2_S4_LUCJ",
+            "unique": 164,
+            "target_hits": 39,
+            "mixed_spin": 131,
+            "target_mass": 0.39386889498938515,
+            "k100": -116.22662653815055,
+            "cross_spin_edges": 0,
+            "same_spin_edges": 32,
+            "logical_two_qubit": 108,
+        },
     }
     state = read_json(state_path, errors)
     env = read_json(env_path, errors)
@@ -229,17 +302,72 @@ def main() -> int:
         errors.append("2,000-shot structured recovery artifact is missing or invalid")
     elif recovery_2k_runs[0].get("terminal_energy_Eh") != -116.35861771083624:
         errors.append("2,000-shot structured recovery endpoint does not match the recorded result")
-    for label, (path, expected_unique, expected_k100) in sampler_followups.items():
+    for label, expected in sampler_followups.items():
+        path = expected["path"]
         artifact = read_json(path, errors)
         if artifact.get("status") != "LOCAL_ZERO_HQC_CORRELATED_SAMPLER_SCREEN" or artifact.get("shots_per_candidate") != 1000:
             errors.append(f"canonical follow-up sampler {label} is missing or invalid")
         if any(artifact.get(key) != 0 for key in ("provider_calls", "new_emulator_hqc", "new_physical_hqc")):
             errors.append(f"canonical follow-up sampler {label} reports quantum/provider activity")
+        archive_ref = artifact.get("raw_sample_archive")
+        archive = ROOT / Path(archive_ref) if isinstance(archive_ref, str) and archive_ref else None
+        if archive is None or not archive.is_file() or archive.stat().st_size == 0:
+            errors.append(f"canonical follow-up sampler {label} lacks a nonempty raw sample archive")
         rows = artifact.get("results", [])
         if len(rows) != 1:
             errors.append(f"canonical follow-up sampler {label} must contain one candidate")
-        elif rows[0].get("unique_valid_determinants") != expected_unique or rows[0].get("fixed_budget_variational", {}).get("100", {}).get("energy_Eh") != expected_k100:
+        elif (
+            rows[0].get("candidate", {}).get("candidate_id") != expected["candidate"]
+            or rows[0].get("unique_valid_determinants") != expected["unique"]
+            or rows[0].get("target_hits_unique") != expected["target_hits"]
+            or rows[0].get("mixed_spin_valid_shots") != expected["mixed_spin"]
+            or rows[0].get("captured_target_coefficient_mass_within_1000_proxy") != expected["target_mass"]
+            or rows[0].get("fixed_budget_variational", {}).get("100", {}).get("energy_Eh") != expected["k100"]
+            or rows[0].get("fixed_budget_variational", {}).get("500", {}).get("status") != "support_shortfall"
+            or rows[0].get("sector_metrics", {}).get("shots") != 1000
+            or rows[0].get("sector_metrics", {}).get("valid_particle_sector_shots") != 1000
+            or rows[0].get("sector_metrics", {}).get("invalid_particle_sector_shots") != 0
+            or rows[0].get("resource_metrics", {}).get("cross_spin_jastrow_interactions") != expected["cross_spin_edges"]
+            or rows[0].get("resource_metrics", {}).get("same_spin_jastrow_interactions") != expected["same_spin_edges"]
+            or rows[0].get("resource_metrics", {}).get("logical_two_qubit_interactions") != expected["logical_two_qubit"]
+        ):
             errors.append(f"canonical follow-up sampler {label} metrics do not match the recorded result")
+
+    for label, expected in recovery_followups.items():
+        artifact = read_json(expected["path"], errors)
+        if artifact.get("status") != "LOCAL_ZERO_HQC_STRUCTURED_RECOVERY_SCREEN":
+            errors.append(f"canonical follow-up recovery {label} is missing or invalid")
+        if any(artifact.get(key) != 0 for key in ("provider_calls", "new_emulator_hqc", "new_physical_hqc")):
+            errors.append(f"canonical follow-up recovery {label} reports quantum/provider activity")
+        if artifact.get("sample_source") != expected["sample"]:
+            errors.append(f"canonical follow-up recovery {label} points to the wrong sample archive")
+        sample_path = ROOT / expected["sample"]
+        if not sample_path.is_file() or sample_path.stat().st_size == 0:
+            errors.append(f"canonical follow-up recovery {label} lacks its sample archive")
+        runs = artifact.get("runs", [])
+        if len(runs) != 1:
+            errors.append(f"canonical follow-up recovery {label} must contain one fixed-policy run")
+        elif (
+            runs[0].get("method") != "EN_TOP_B"
+            or runs[0].get("target_size") != 500
+            or runs[0].get("batch_size") != 100
+            or runs[0].get("coefficient_core") != expected["core"]
+            or runs[0].get("max_iterations") != 9
+            or runs[0].get("status") != "RECOVERED"
+            or runs[0].get("returned_basis_size") != 500
+            or runs[0].get("terminal_energy_Eh") != expected["energy"]
+            or runs[0].get("terminal_residual_norm") != expected["residual"]
+        ):
+            errors.append(f"canonical follow-up recovery {label} metrics do not match the recorded result")
+        recorded_hash = artifact.get("output_sha256")
+        if artifact.get("output_hash_scope") != "canonical JSON payload with output_sha256=null" or not isinstance(recorded_hash, str):
+            errors.append(f"canonical follow-up recovery {label} lacks a scoped output hash")
+        else:
+            unhashed = dict(artifact)
+            unhashed["output_sha256"] = None
+            expected_hash = hashlib.sha256((json.dumps(unhashed, indent=2, sort_keys=True) + "\n").encode("utf-8")).hexdigest()
+            if recorded_hash != expected_hash:
+                errors.append(f"canonical follow-up recovery {label} output hash does not verify")
 
     sampler = ROOT / "chemistry/budget_sqd/correlated_sampler.py"
     if not sampler.exists() or sampler.stat().st_size == 0:

@@ -71,6 +71,11 @@ def main() -> int:
     structured = load(str(structured_path.relative_to(ROOT))) if structured_path.exists() else None
     axis_path = ROOT / "results/qat_phase_b5_2fe2s/recovery/canonical_lucj_structured_recovery_axis_screen.json"
     axis = load(str(axis_path.relative_to(ROOT))) if axis_path.exists() else None
+    recovery_followup_paths = [
+        ROOT / "results/qat_phase_b5_2fe2s/recovery/canonical_lucj_structured_recovery_combined_j16_en_core118_batch100.json",
+        ROOT / "results/qat_phase_b5_2fe2s/recovery/canonical_lucj_structured_recovery_same_spin_j16_en_core164_batch100.json",
+    ]
+    recovery_followups = [load(str(path.relative_to(ROOT))) for path in recovery_followup_paths if path.exists()]
     plt.figure(figsize=(8, 5))
     proposals = ["quantum_frequency", "asci", "hf_coupling", "diagonal_connected", "uniform"]
     colors = ["#b35c3a", "#315f8c", "#4f8a5b", "#777777", "#aaaaaa"]
@@ -87,6 +92,10 @@ def main() -> int:
     if axis is not None:
         best = axis["best_variant"]
         plt.scatter([best["target_size"]], [best["terminal_energy_Eh"]], marker="*", s=100, color="#111111", label="best recovery-axis variant")
+    for artifact, color in zip(recovery_followups, ("#9467bd", "#2ca02c")):
+        run = artifact["runs"][0]
+        label = "combined-spin J16 control" if "combined" in artifact["sample_source"] else "same-spin J16 control"
+        plt.scatter([run["target_size"]], [run["terminal_energy_Eh"]], marker="^", s=70, color=color, label=label)
     plt.legend(fontsize=8)
     path = save("06_frozen_recovery_energy.png", "Frozen Ext-SQD-style recovery audit", "fixed joint space K", "variational energy (Eh)")
     manifest.append({"figure": 6, "path": path, "status": "generated", "source": "frozen_recovery_audit.json and canonical_lucj_structured_recovery.json"})
@@ -107,11 +116,12 @@ def main() -> int:
     path = save("08_dice_convergence.png", "Dice SHCI calibration convergence", "determinants", "variational energy (Eh)")
     manifest.append({"figure": 8, "path": path, "status": "generated", "source": "production_extension_result.json"})
 
-    plt.figure(figsize=(7, 4))
     best_energy = -116.36082921935247 if axis is None else axis["best_variant"]["terminal_energy_Eh"]
-    names = ["HI-VQE", "HCI", "Davidson\n(public metadata)", "best H2 seeded", "B5 frozen\nrecovery", "canonical LUCJ\nHCI K=500", "best recovery\naxis"]
-    energies = [-116.6046821, -116.605425, -116.60560912042631, -116.3585710099624, -116.33847454387602, -116.35719210197172, best_energy]
-    plt.bar(names, energies, color=["#315f8c", "#315f8c", "#6a4c93", "#b35c3a", "#4f8a5b", "#d18b3b", "#111111"])
+    names = ["HI-VQE", "HCI", "Davidson\n(public metadata)", "best H2 seeded", "B5 frozen\nrecovery", "canonical LUCJ\nHCI K=500", "combined-spin\nJ16 control", "same-spin\nJ16 control", "best recovery\naxis"]
+    energies = [-116.6046821, -116.605425, -116.60560912042631, -116.3585710099624, -116.33847454387602, -116.35719210197172, -116.35630077469874, -116.35870802999936, best_energy]
+    plt.figure(figsize=(10, 4))
+    plt.bar(names, energies, color=["#315f8c", "#315f8c", "#6a4c93", "#b35c3a", "#4f8a5b", "#d18b3b", "#9467bd", "#2ca02c", "#111111"])
+    plt.xticks(rotation=18, ha="right")
     plt.ylim(-116.62, -116.30)
     path = save("09_qat_energy_comparison.png", "Current energy comparison", "reference or endpoint", "energy (Eh)")
     manifest.append({"figure": 9, "path": path, "status": "generated", "source": "live snapshot, B4 disposition, recovery audit, canonical structured recovery"})
@@ -148,6 +158,8 @@ def main() -> int:
     plt.scatter([0], [-116.3585710099624], color="#b35c3a", label="best H2 seeded")
     plt.scatter([0], [-116.33847454387602], color="#d18b3b", label="best B5 frozen recovery")
     plt.scatter([0], [-116.35719210197172], color="#8c564b", label="canonical LUCJ structured HCI K=500")
+    plt.scatter([0], [-116.35630077469874], color="#9467bd", label="combined-spin J16 control")
+    plt.scatter([0], [-116.35870802999936], color="#2ca02c", label="same-spin J16 control")
     plt.scatter([0], [best_energy], color="#111111", label="best recovery-axis EN core99 batch100")
     plt.xlim(-1, 1); plt.xticks([]); plt.legend(fontsize=8)
     path = save("14_final_qat_comparison.png", "Final QAT comparison: no crossing established", "", "energy (Eh)")

@@ -77,6 +77,20 @@ The screen therefore favors the original J8/L2/scale=4 proposal and does not
 justify further increase of Jastrow strength or graph size without a new
 correlation-structure design.
 
+The completed J16/L2 controls separate the graph families without changing the
+interpretation. The combined-spin control produced 118 unique valid
+determinants, 43 target hits, 57 mixed-spin shots, and a direct `K=100` energy
+of `-116.22127130537257 Eh`; the same-spin control produced 164 unique valid
+determinants, 39 target hits, 131 mixed-spin shots, and `-116.22662653815055
+Eh` at `K=100`. Both remained support-short at `K=500`, so neither control
+opens the local recovery gate.
+
+Applying the same fixed EN core/batch recovery policy to those controls gave
+`-116.35630077469874 Eh` for the combined-spin screen and
+`-116.35870802999936 Eh` for the same-spin screen at `K=500`. The latter is
+the stronger control recovery, but it remains below the recovery-axis best of
+`-116.36082921935247 Eh` and far above the `-116.58 Eh` local gate.
+
 An exact-FCIDUMP CCSD-seeded ffsim LUCJ construction was also attempted as a
 parameterized alternative. Its sparse one-layer circuit built successfully but
 required 2,152 pre-fusion CX gates and depth 305; the cuTensorNet two-shot

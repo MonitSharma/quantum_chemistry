@@ -112,4 +112,9 @@ Follow-up J8/L2 scale-6, J8/L2 scale-8, and J16/L2 scale-4 screens produced
 finite direct K=100 endpoints, but all remained support-short at K=500. Further
 work should change the correlation graph or sampler family rather than simply
 increasing these parameters.
-parameters.
+The completed combined-spin and same-spin J16/L2 scale-4 controls also remained
+support-short at K=500, with direct K=100 endpoints of `-116.22127130537257 Eh`
+and `-116.22662653815055 Eh`, respectively.
+Under the same fixed EN core/batch recovery policy, they reached
+`-116.35630077469874 Eh` and `-116.35870802999936 Eh`, respectively; neither
+improves the `-116.36082921935247 Eh` recovery-axis best.

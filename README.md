@@ -51,6 +51,9 @@ Follow-up canonical screens at J8/L2 scales 6 and 8 and J16/L2 scale 4
 produced finite direct K=100 endpoints, but all remained support-short at
 K=500. The bounded recovery-axis result therefore still favors
 J8/L2/scale=4.
+The combined-spin and same-spin J16 controls also remained support-short at
+K=500; fixed EN recovery reached `-116.35630077469874 Eh` and
+`-116.35870802999936 Eh`, respectively, below the recovery-axis best.
 
 ## Current v3 confirmation gate
 
