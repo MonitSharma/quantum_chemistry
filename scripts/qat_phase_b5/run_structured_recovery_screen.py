@@ -129,7 +129,7 @@ def main() -> int:
     parser.add_argument("--targets", nargs="+", type=int, default=[100, 500])
     parser.add_argument("--batch-size", type=int, default=50)
     parser.add_argument("--coefficient-core", type=int, default=50)
-    parser.add_argument("--max-iterations", type=int, default=4)
+    parser.add_argument("--max-iterations", type=int, default=9)
     args = parser.parse_args()
     if any(value <= 0 for value in args.targets) or args.batch_size <= 0 or args.max_iterations <= 0:
         parser.error("targets, batch-size, and max-iterations must be positive")
