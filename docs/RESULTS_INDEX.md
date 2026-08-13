@@ -11,13 +11,15 @@ The current phase is a zero-HQC correlated-support and QAT-readiness gate. The B
 The latest zero-HQC local result is canonical-LUCJ structured recovery:
 `-116.35719210197172 Eh` at `K=500` with HCI and
 `-116.35698473913462 Eh` with ASCI. It improves the local baseline but does
-not open the `-116.58 Eh` gate.
+not open the `-116.58 Eh` gate. The best recovery-axis configuration is EN
+core 99/batch 100 at `-116.36082921935247 Eh`.
 
 - [B4 calibration report](BUDGET_SQD_2FE2S_B4_BACKEND_CALIBRATION.md)
 - [B4 decision record](../results/qat_phase_b4_2fe2s/b4_decision_record.json)
 - [B4 backend result](../results/qat_phase_b4_2fe2s/dice/production_result.json)
 - [B4 sampler audit](../results/qat_phase_b4_2fe2s/sampler_audit.json)
 - [canonical LUCJ structured recovery](../results/qat_phase_b5_2fe2s/recovery/canonical_lucj_structured_recovery.json)
+- [structured recovery-axis screen](../results/qat_phase_b5_2fe2s/recovery/canonical_lucj_structured_recovery_axis_screen.json)
 - [B5 recovery table](../results/qat_phase_b5_2fe2s/tables/table_06_recovery.csv)
 
 | Question | Answer | Evidence |

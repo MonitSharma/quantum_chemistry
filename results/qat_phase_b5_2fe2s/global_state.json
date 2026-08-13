@@ -7,7 +7,7 @@
   "canonical_fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
   "state": "REFERENCE_INCOMPLETE",
   "state_entered": "2026-08-13",
-  "last_decision": "The canonical LUCJ J8/L2/scale-4 proposal was passed through the zero-HQC structured dynamic-SCI recovery screen. With the SQD beta-MSB/alpha-MSB decoder converted to canonical alpha/beta ordering, HCI_TOP_B reached -116.35719210197172 Eh at K=500 and ASCI_STYLE_TOP_B reached -116.35698473913462 Eh, both with residuals near 1e-13. This improves local recovery but remains far above the -116.58 Eh gate; no emulator or physical execution is authorized.",
+  "last_decision": "The canonical LUCJ J8/L2/scale-4 proposal was passed through a zero-HQC structured recovery-axis screen. The best bounded configuration was EN_TOP_B with coefficient_core=99 and batch_size=100, reaching -116.36082921935247 Eh at K=500 with residual 2.9973295715127135e-13. This improves local recovery but remains far above the -116.58 Eh gate; no emulator or physical execution is authorized.",
   "live_qat_snapshot": {
     "artifact": "results/qat_phase_b5_2fe2s/reference/tracker_live_snapshot_2026-08-13.json",
     "best_live_quantum_hybrid_energy_Eh": -116.6046821,
@@ -43,13 +43,14 @@
     "correlated_sampler_canonical_l2_focus": "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_lucj_j8_L2_scale_4p0_1k.json",
     "correlated_sampler_canonical_scale4_control": "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_lucj_j8_scale_4p0_1k.json",
     "canonical_lucj_structured_recovery": "results/qat_phase_b5_2fe2s/recovery/canonical_lucj_structured_recovery.json",
+    "canonical_lucj_structured_recovery_axis_screen": "results/qat_phase_b5_2fe2s/recovery/canonical_lucj_structured_recovery_axis_screen.json",
     "local_backend_repair": "results/qat_phase_b5_2fe2s/local_sampling/local_backend_repair.json",
     "final_attack_report": "docs/BUDGET_SQD_2FE2S_QAT_FINAL_ATTACK_REPORT.md",
     "final_attack_validation": "results/qat_phase_b5_2fe2s/validation/final_attack_validation.json"
   },
   "next_gate": "LOCAL_CORRELATED_SAMPLER_GATE",
   "next_actions": [
-    "Use the corrected CUDA-Q cuTensorNet and canonical structured-recovery artifacts as the numerical baseline and improve the correlated sampler/recovery locally toward the -116.58 Eh gate.",
+    "Use the corrected CUDA-Q cuTensorNet and recovery-axis artifacts as the numerical baseline; the best local endpoint is -116.36082921935247 Eh, still requiring sampler improvement toward the -116.58 Eh gate.",
     "Use the completed 36-candidate design grid and the corrected four-candidate/10,000-shot results to select the next prospective candidate only after a stronger local trajectory exists.",
     "Do not request emulator costing or submit emulator/physical jobs until the local correlated-sampler gate is met."
   ]

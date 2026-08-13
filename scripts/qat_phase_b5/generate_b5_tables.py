@@ -24,6 +24,8 @@ def main() -> int:
     recovery = json.loads((ROOT / "results/qat_phase_b5_2fe2s/recovery/frozen_recovery_audit.json").read_text())
     structured_path = ROOT / "results/qat_phase_b5_2fe2s/recovery/canonical_lucj_structured_recovery.json"
     structured = json.loads(structured_path.read_text()) if structured_path.exists() else None
+    axis_path = ROOT / "results/qat_phase_b5_2fe2s/recovery/canonical_lucj_structured_recovery_axis_screen.json"
+    axis = json.loads(axis_path.read_text()) if axis_path.exists() else None
     design = json.loads((ROOT / "results/qat_phase_b5_2fe2s/sampler_design/correlated_sampler_design_grid.json").read_text())
     table_rows = []
     table_rows.append({"table": 1, "name": "reference-state sources and energies", "artifact": write_csv("table_01_reference_sources.csv", [
@@ -39,6 +41,8 @@ def main() -> int:
     recovery_rows = [{"proposal": row["proposal"], "K": row["K"], "energy_Eh": row["recovery"]["terminal_energy_Eh"], "status": row["status"]} for row in recovery["rows"]]
     if structured is not None:
         recovery_rows.extend({"proposal": f"canonical_lucj_structured/{run['method']}", "K": run["target_size"], "energy_Eh": run["terminal_energy_Eh"], "status": run["status"]} for run in structured["runs"])
+    if axis is not None:
+        recovery_rows.extend({"proposal": f"recovery_axis/{run['method']}/core{run['coefficient_core']}/batch{run['batch_size']}", "K": run["target_size"], "energy_Eh": run["terminal_energy_Eh"], "status": run["status"]} for run in axis["variants"])
     table_rows.append({"table": 6, "name": "Ext-SQD recovery", "artifact": write_csv("table_06_recovery.csv", recovery_rows), "status": "generated"})
     table_rows.append({"table": 7, "name": "matched classical controls", "artifact": write_csv("table_07_classical_controls.csv", [{"proposal": row["proposal"], "K": row["K"], "mean_energy_Eh": row["recovery"]["terminal_energy_Eh"]} for row in recovery["rows"] if row["proposal"] != "quantum_frequency"]), "status": "generated"})
     table_rows.append({"table": 8, "name": "emulator results", "artifact": write_csv("table_08_emulator.csv", [{"jobs": 0, "new_hqc": 0, "status": "not_authorized"}]), "status": "generated_gate_status"})
@@ -46,6 +50,8 @@ def main() -> int:
     comparison_rows = [{"method": "HI-VQE", "energy_Eh": -116.6046821}, {"method": "HCI", "energy_Eh": -116.605425}, {"method": "public Davidson metadata", "energy_Eh": -116.60560912042631}, {"method": "best H2 seeded", "energy_Eh": -116.3585710099624}, {"method": "best B5 frozen recovery", "energy_Eh": -116.33847454387602}]
     if structured is not None:
         comparison_rows.extend({"method": f"canonical LUCJ structured/{run['method']} K={run['target_size']}", "energy_Eh": run["terminal_energy_Eh"]} for run in structured["runs"] if run["target_size"] == 500)
+    if axis is not None:
+        comparison_rows.append({"method": "best recovery-axis EN core99 batch100 K=500", "energy_Eh": axis["best_variant"]["terminal_energy_Eh"]})
     table_rows.append({"table": 10, "name": "final QAT comparison", "artifact": write_csv("table_10_final_comparison.csv", comparison_rows), "status": "generated_no_crossing"})
     table_rows.append({"table": 11, "name": "resource ledger", "artifact": write_csv("table_11_resource_ledger.csv", [{"phase": "B5 local", "provider_calls": 0, "emulator_hqc": 0, "physical_hqc": 0}, {"phase": "historical H2", "provider_calls": "frozen ledger", "emulator_hqc": 0, "physical_hqc": "see physical_h2/hqc_ledger.json"}]), "status": "generated"})
     table_rows.append({"table": 12, "name": "claim ledger", "artifact": write_csv("table_12_claim_ledger.csv", [{"claim": "correlated BUDGET-SQD implementation", "status": "implemented/tested"}, {"claim": "QAT target crossed", "status": "not established"}, {"claim": "quantum advantage", "status": "not warranted"}, {"claim": "submission ready", "status": "no"}]), "status": "generated"})

@@ -143,6 +143,19 @@
       "new_emulator_hqc": 0,
       "new_physical_hqc": 0,
       "scientific_interpretation": "Structured recovery improved the canonical LUCJ proposal to -116.35719210197172 Eh at K=500, but remains far above the -116.58 Eh local gate and did not authorize execution."
+    },
+    {
+      "candidate_count": 1,
+      "shots_per_candidate": 1000,
+      "execution_path": "structured_recovery_axis_screen",
+      "status": "COMPLETED_ZERO_HQC",
+      "source_artifact": "results/qat_phase_b5_2fe2s/recovery/canonical_lucj_structured_recovery_axis_screen.json",
+      "best_K500_energy_Eh": -116.36082921935247,
+      "best_configuration": "EN_TOP_B; coefficient_core=99; batch_size=100",
+      "provider_calls": 0,
+      "new_emulator_hqc": 0,
+      "new_physical_hqc": 0,
+      "scientific_interpretation": "Recovery-axis screening improved the structured canonical-LUCJ endpoint to -116.36082921935247 Eh at K=500. The result remains above the -116.58 Eh local gate."
     }
   ],
   "next_action": "Keep the emulator and physical gates closed; use the corrected cuTensorNet artifacts to guide local sampler/recovery improvements toward the -116.58 Eh gate."

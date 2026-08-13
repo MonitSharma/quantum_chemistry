@@ -69,6 +69,8 @@ def main() -> int:
     recovery = load("results/qat_phase_b5_2fe2s/recovery/frozen_recovery_audit.json")
     structured_path = ROOT / "results/qat_phase_b5_2fe2s/recovery/canonical_lucj_structured_recovery.json"
     structured = load(str(structured_path.relative_to(ROOT))) if structured_path.exists() else None
+    axis_path = ROOT / "results/qat_phase_b5_2fe2s/recovery/canonical_lucj_structured_recovery_axis_screen.json"
+    axis = load(str(axis_path.relative_to(ROOT))) if axis_path.exists() else None
     plt.figure(figsize=(8, 5))
     proposals = ["quantum_frequency", "asci", "hf_coupling", "diagonal_connected", "uniform"]
     colors = ["#b35c3a", "#315f8c", "#4f8a5b", "#777777", "#aaaaaa"]
@@ -82,6 +84,9 @@ def main() -> int:
         for method, color in (("HCI_TOP_B", "#d18b3b"), ("ASCI_STYLE_TOP_B", "#8c564b")):
             rows = [row for row in structured["runs"] if row["method"] == method]
             plt.plot([row["target_size"] for row in rows], [row["terminal_energy_Eh"] for row in rows], marker="s", linestyle="--", label=f"canonical LUCJ/{method}", color=color)
+    if axis is not None:
+        best = axis["best_variant"]
+        plt.scatter([best["target_size"]], [best["terminal_energy_Eh"]], marker="*", s=100, color="#111111", label="best recovery-axis variant")
     plt.legend(fontsize=8)
     path = save("06_frozen_recovery_energy.png", "Frozen Ext-SQD-style recovery audit", "fixed joint space K", "variational energy (Eh)")
     manifest.append({"figure": 6, "path": path, "status": "generated", "source": "frozen_recovery_audit.json and canonical_lucj_structured_recovery.json"})
@@ -103,9 +108,10 @@ def main() -> int:
     manifest.append({"figure": 8, "path": path, "status": "generated", "source": "production_extension_result.json"})
 
     plt.figure(figsize=(7, 4))
-    names = ["HI-VQE", "HCI", "Davidson\n(public metadata)", "best H2 seeded", "B5 frozen\nrecovery", "canonical LUCJ\nHCI K=500"]
-    energies = [-116.6046821, -116.605425, -116.60560912042631, -116.3585710099624, -116.33847454387602, -116.35719210197172]
-    plt.bar(names, energies, color=["#315f8c", "#315f8c", "#6a4c93", "#b35c3a", "#4f8a5b", "#d18b3b"])
+    best_energy = -116.36082921935247 if axis is None else axis["best_variant"]["terminal_energy_Eh"]
+    names = ["HI-VQE", "HCI", "Davidson\n(public metadata)", "best H2 seeded", "B5 frozen\nrecovery", "canonical LUCJ\nHCI K=500", "best recovery\naxis"]
+    energies = [-116.6046821, -116.605425, -116.60560912042631, -116.3585710099624, -116.33847454387602, -116.35719210197172, best_energy]
+    plt.bar(names, energies, color=["#315f8c", "#315f8c", "#6a4c93", "#b35c3a", "#4f8a5b", "#d18b3b", "#111111"])
     plt.ylim(-116.62, -116.30)
     path = save("09_qat_energy_comparison.png", "Current energy comparison", "reference or endpoint", "energy (Eh)")
     manifest.append({"figure": 9, "path": path, "status": "generated", "source": "live snapshot, B4 disposition, recovery audit, canonical structured recovery"})
@@ -142,6 +148,7 @@ def main() -> int:
     plt.scatter([0], [-116.3585710099624], color="#b35c3a", label="best H2 seeded")
     plt.scatter([0], [-116.33847454387602], color="#d18b3b", label="best B5 frozen recovery")
     plt.scatter([0], [-116.35719210197172], color="#8c564b", label="canonical LUCJ structured HCI K=500")
+    plt.scatter([0], [best_energy], color="#111111", label="best recovery-axis EN core99 batch100")
     plt.xlim(-1, 1); plt.xticks([]); plt.legend(fontsize=8)
     path = save("14_final_qat_comparison.png", "Final QAT comparison: no crossing established", "", "energy (Eh)")
     manifest.append({"figure": 14, "path": path, "status": "generated_no_crossing", "source": "live snapshot, B4 disposition, recovery audit, canonical structured recovery"})
