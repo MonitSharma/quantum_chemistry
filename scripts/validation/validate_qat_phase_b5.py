@@ -44,6 +44,8 @@ def main() -> int:
     davidson_manifest_path = ROOT / "results/qat_phase_b5_2fe2s/davidson/public_davidson_support_manifest.json"
     davidson_analysis_path = ROOT / "results/qat_phase_b5_2fe2s/davidson/top512_support_analysis.json"
     davidson_csv_path = ROOT / "results/qat_phase_b5_2fe2s/davidson/top512_support_rediagonalized.csv"
+    local_screen_path = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_local_screen.json"
+    local_best_path = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_best_10k.json"
     state = read_json(state_path, errors)
     env = read_json(env_path, errors)
     inventory = read_json(inventory_path, errors)
@@ -52,6 +54,8 @@ def main() -> int:
     extraction = read_json(extraction_path, errors)
     davidson_manifest = read_json(davidson_manifest_path, errors)
     davidson_analysis = read_json(davidson_analysis_path, errors)
+    local_screen = read_json(local_screen_path, errors)
+    local_best = read_json(local_best_path, errors)
 
     fcidump = ROOT / "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump"
     if not fcidump.exists() or sha256(fcidump) != EXPECTED_FCIDUMP_SHA:
@@ -113,6 +117,29 @@ def main() -> int:
         errors.append("public Davidson mixed-spin support weight is invalid")
     if support.get("davidson_top512_reference", {}).get("support_size") != 512:
         errors.append("support-gap metrics do not include the verified public Davidson support")
+
+    for label, artifact in (("local correlated screen", local_screen), ("local best-candidate screen", local_best)):
+        if artifact.get("status") != "LOCAL_ZERO_HQC_CORRELATED_SAMPLER_SCREEN":
+            errors.append(f"{label} has an unexpected status")
+        if artifact.get("provider_calls") != 0 or artifact.get("new_emulator_hqc") != 0 or artifact.get("new_physical_hqc") != 0:
+            errors.append(f"{label} reports nonzero quantum/provider activity")
+        if not artifact.get("results"):
+            errors.append(f"{label} has no candidate results")
+        provenance = artifact.get("provenance", {})
+        if provenance.get("decoder_status") != "corrected_cudaq_q0_first_count_order_with_asymmetric_test":
+            errors.append(f"{label} lacks corrected CUDA-Q decoder provenance")
+        if not provenance.get("raw_sample_archive_sha256") or not provenance.get("command"):
+            errors.append(f"{label} lacks raw-sample hash or command provenance")
+        for row in artifact.get("results", []):
+            sector = row.get("sector_metrics", {})
+            if sector.get("particle_sector_validity") != 1.0 or sector.get("bits_per_shot") != 40:
+                errors.append(f"{label} contains a sector-validity or bit-width failure")
+    if local_screen.get("shots_per_candidate") != 1000 or len(local_screen.get("results", [])) != 4:
+        errors.append("corrected local screen must contain four 1,000-shot candidates")
+    if local_best.get("shots_per_candidate") != 10000 or len(local_best.get("results", [])) != 1:
+        errors.append("corrected best-candidate screen must contain one 10,000-shot candidate")
+    if local_best.get("results", [{}])[0].get("fixed_budget_variational", {}).get("500", {}).get("converged") is not True:
+        errors.append("corrected best-candidate screen lacks a converged K=500 recovery")
 
     sampler = ROOT / "chemistry/budget_sqd/correlated_sampler.py"
     if not sampler.exists() or sampler.stat().st_size == 0:

@@ -28,12 +28,12 @@ that snapshot. See [the live snapshot](../results/qat_phase_b5_2fe2s/reference/t
 12. **Generation-2 captured target weight:** The union of the five frozen H2 streams captured `0.26596274348181065` of the B4 proxy coefficient mass and had no overlap with the public Davidson top-512 support. These are historical-support diagnostics, not a correlated-sampler result or a full-state overlap estimate.
 13. **Why generation 2 is limited:** It is principally separate alpha/beta Gaussian Givens evolution. The historical support is concentrated in rank-1 determinants and contains no mixed-spin target hits, while the public Davidson-derived support is dominated by rank-4 and mixed-spin determinants. The two target references are deliberately kept separate because the full Davidson vector is not locally available.
 14. **Correlated sampler families built:** A 36-candidate prospective G-J-G grid (same-spin, cross-spin, combined; 1–2 Jastrow layers; 8–64 edges) and a secondary paired-double comparator.
-15. **Best correlated family:** Not established. The local 40-qubit MPS screen did not finish within the workstation runtime budget, so no family is promoted.
+15. **Best correlated family:** Among the four bounded candidates screened, `b5_cross_spin_jastrow_8_L1` is best by the K=100 endpoint (`-116.24795647382213 Eh`) and by B4-proxy coefficient-mass coverage (`0.5030892638725625`). It is not promoted as QAT-ready: the K=500 10,000-shot recovery reached only `-116.30948786955302 Eh`.
 16. **Native two-qubit interactions:** Primary G-J-G logical interaction count is `76 + J_edges × layers` before provider compilation. A concrete cross-spin J8/L1 candidate therefore has 84 logical interactions; native Quantinuum counts remain unmeasured.
 17. **Cross-spin correlation edges:** The design grid explicitly includes 8, 16, 24, 32, 48, and 64 requested cross-spin/combined edges where the available graph supports them. Every cross-spin candidate contains explicit alpha-beta Jastrow terms.
-18. **Ideal local determinant support generated:** No completed B5 correlated-sampler numerical screen is available. The interrupted MPS attempts are recorded as runtime diagnostics, not support results.
-19. **Correlated target coefficient mass captured:** Not measured for B5; no numerical correlated screen result was produced.
-20. **Correlated fixed-K energy:** Not measured for B5. The frozen historical recovery audit reached best `-116.3131200229985 Eh` at K=100 and `-116.33847454387602 Eh` at K=500 for frequency-ranked H2 support.
+18. **Ideal local determinant support generated:** The corrected CUDA-Q cuTensorNet screen generated 374, 362, 386, and 368 unique valid determinants at 1,000 shots for the four candidates. The best candidate generated 1,709 unique valid determinants at 10,000 shots.
+19. **Correlated target coefficient mass captured:** The four-candidate 1,000-shot screen captured `0.4747469262685545`–`0.5030892638725625` of the B4 proxy mass. The best candidate captured `0.7030192691903145` at 10,000 shots. These are B4-proxy metrics, not full Davidson-state overlap estimates.
+20. **Correlated fixed-K energy:** The best candidate reached `-116.24795647382213 Eh` at K=100 and `-116.30948786955302 Eh` at K=500 in the 10,000-shot corrected local screen. The frozen historical recovery audit reached `-116.3131200229985 Eh` at K=100 and `-116.33847454387602 Eh` at K=500 for frequency-ranked H2 support.
 21. **Ext-SQD recovered energy:** The new frozen recovery audit uses exact joint variational recovery with fixed `K=100/500`, `r=5`, and no fallback. Its K=500 quantum-frequency mean is `-116.32946898965865 Eh`; this does not approach the QAT target.
 22. **Any local candidate reached -116.55:** No.
 23. **Any local candidate reached -116.58:** No.
@@ -63,15 +63,20 @@ that snapshot. See [the live snapshot](../results/qat_phase_b5_2fe2s/reference/t
 47. **QAT submission ready:** No.
 48. **Exact issue body to submit:** None should be submitted now. The required stopping state is `QAT_SUBMISSION_READY_FOR_HUMAN_REVIEW` only after a certified energy beats the refreshed live target; this condition is not met.
 49. **Strongest defensible publication claim:** “A reproducible fixed-budget BUDGET-SQD workflow generated useful determinant support on a frozen shallow circuit and showed candidate-specific fixed-budget utility on matched H2-1 evidence, while correlated-support limitations, QAT-target crossing, and chemistry-design attribution remain unresolved.”
-50. **Exact next action:** Keep execution at zero HQC; obtain a faster validated local 40-qubit tensor-network route or run one correlated candidate at a time under an explicit runtime budget, then complete the G-J-G local recovery gate before requesting any emulator costing or job.
+50. **Exact next action:** Keep execution at zero HQC; preserve the corrected cuTensorNet result, improve the correlated candidate or recovery protocol locally toward `-116.58 Eh`, and do not request emulator costing or submit a job until that gate is met.
 
 ## Current B5 gate
 
 The package validator passes integrity but reports `execution_authorized=false`.
-The correlated unit tests pass (`5 passed`). The 36-candidate design grid and
-the frozen recovery audit are complete. The four-candidate MPS screen and its
-10-shot smoke attempt were interrupted after prolonged CPU activity without
-writing numerical results; this is recorded in
+The correlated unit tests pass (`9 passed`). The 36-candidate design grid and
+the frozen recovery audit are complete. CPU Aer MPS was memory-limited, but the
+validated local CUDA-Q cuTensorNet route completed the corrected four-candidate
+screen and a 10,000-shot best-candidate recovery with zero provider calls. The
+pre-fix screen artifact is not scientific evidence because its CUDA-Q bit-order
+decoder was reversed; the corrected artifacts are
+[the four-candidate screen](../results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_local_screen.json)
+and [the 10,000-shot recovery](../results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_best_10k.json).
+The backend diagnosis and bounded attempts remain in
 [the runtime diagnostic](../results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_runtime_diagnostic.json).
 
 No emulator or physical execution is authorized from this state.

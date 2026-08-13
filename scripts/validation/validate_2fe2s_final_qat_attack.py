@@ -52,6 +52,8 @@ def main() -> int:
     backend_repair = load(ROOT / "results/qat_phase_b5_2fe2s/local_sampling/local_backend_repair.json", errors)
     davidson_manifest = load(ROOT / "results/qat_phase_b5_2fe2s/davidson/public_davidson_support_manifest.json", errors)
     davidson_analysis = load(ROOT / "results/qat_phase_b5_2fe2s/davidson/top512_support_analysis.json", errors)
+    local_screen = load(ROOT / "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_local_screen.json", errors)
+    local_best = load(ROOT / "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_best_10k.json", errors)
 
     if not FCIDUMP.exists() or sha256(FCIDUMP) != EXPECTED_FCIDUMP:
         errors.append("canonical FCIDUMP hash mismatch")
@@ -118,6 +120,19 @@ def main() -> int:
         errors.append("public Davidson support rank weights are not normalized")
     if support.get("davidson_top512_reference", {}).get("support_size") != 512:
         errors.append("support-gap metrics omit the public Davidson support")
+    for label, artifact in (("local correlated screen", local_screen), ("local best-candidate screen", local_best)):
+        if artifact.get("status") != "LOCAL_ZERO_HQC_CORRELATED_SAMPLER_SCREEN":
+            errors.append(f"{label} is missing or invalid")
+        if any(artifact.get(key) != 0 for key in ("provider_calls", "new_emulator_hqc", "new_physical_hqc")):
+            errors.append(f"{label} reports unexpected quantum/provider activity")
+        if artifact.get("provenance", {}).get("decoder_status") != "corrected_cudaq_q0_first_count_order_with_asymmetric_test":
+            errors.append(f"{label} lacks corrected decoder provenance")
+        for row in artifact.get("results", []):
+            sector = row.get("sector_metrics", {})
+            if sector.get("particle_sector_validity") != 1.0 or sector.get("bits_per_shot") != 40:
+                errors.append(f"{label} has invalid sector or bit-width metrics")
+    if local_best.get("results", [{}])[0].get("fixed_budget_variational", {}).get("500", {}).get("converged") is not True:
+        errors.append("best local correlated artifact lacks converged K=500 recovery")
 
     report_path = ROOT / "docs/BUDGET_SQD_2FE2S_QAT_FINAL_ATTACK_REPORT.md"
     if not report_path.exists() or report_path.stat().st_size < 5000:

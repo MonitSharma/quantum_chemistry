@@ -22,6 +22,7 @@ from chemistry.budget_sqd.correlated_sampler import (
     build_qiskit_circuit,
     resource_metrics,
     sample_with_aer_mps,
+    sample_with_cudaq_direct_tensornet,
     sector_counts,
 )
 from chemistry.budget_sqd.determinants import Determinant
@@ -155,6 +156,19 @@ def main() -> int:
     parser.add_argument("--shots", type=int, default=SHOTS, help="shots per candidate; use 1000 for the planned screen")
     parser.add_argument("--max-bond", type=int, default=256, help="CUDA-Q MPS maximum bond dimension")
     parser.add_argument("--candidate-limit", type=int, default=4, help="number of candidates to run")
+    parser.add_argument("--output", type=Path, default=OUT, help="JSON output path for this bounded screen")
+    parser.add_argument(
+        "--layout",
+        choices=("canonical", "interleaved_spin"),
+        default="interleaved_spin",
+        help="local tensor-network qubit ordering; logical measurement order is preserved",
+    )
+    parser.add_argument(
+        "--backend",
+        choices=("aer_mps", "cudaq_tensornet_direct"),
+        default="cudaq_tensornet_direct",
+        help="local zero-HQC simulator backend",
+    )
     args = parser.parse_args()
     if args.shots <= 0:
         parser.error("--shots must be positive")
@@ -171,10 +185,20 @@ def main() -> int:
     rows_by_candidate = {}
     results = []
     for index, spec in enumerate(specs):
-        rows = sample_with_aer_mps(spec, shots=args.shots, seed=20260813 + index, max_bond_dimension=args.max_bond)
+        if args.backend == "cudaq_tensornet_direct":
+            rows = sample_with_cudaq_direct_tensornet(spec, shots=args.shots, seed=20260813 + index)
+        else:
+            rows = sample_with_aer_mps(
+                spec,
+                shots=args.shots,
+                seed=20260813 + index,
+                max_bond_dimension=args.max_bond,
+                layout=args.layout,
+            )
         rows_by_candidate[spec.candidate_id] = rows
         results.append(analyze(spec, rows, target_weights, target_mass, h1e, eri, ecore))
-    sample_path = OUT.with_suffix(".npz")
+    output_path = args.output if args.output.is_absolute() else ROOT / args.output
+    sample_path = output_path.with_suffix(".npz")
     np.savez_compressed(sample_path, **{key: value.astype(np.uint8) for key, value in rows_by_candidate.items()})
     payload = {
         "schema_version": 1,
@@ -182,6 +206,8 @@ def main() -> int:
         "system": "2fe_2s_30e_20o",
         "shots_per_candidate": args.shots,
         "max_bond_dimension": args.max_bond,
+        "local_simulator_layout": args.layout,
+        "local_simulator_backend": args.backend,
         "target_source": str(TARGET.relative_to(ROOT)),
         "target_definition": "B4 independent selected-CI top-1000 proxy; coefficient mass is normalized within that proxy",
         "reference_correlation_source": str(CORRELATIONS.relative_to(ROOT)),
@@ -191,8 +217,8 @@ def main() -> int:
         "new_physical_hqc": 0,
         "results": results,
     }
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     best = sorted(
         results,
         key=lambda row: row["fixed_budget_variational"].get("500", {}).get("energy_Eh", 0.0),

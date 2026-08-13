@@ -1,18 +1,19 @@
 {
   "schema_version": 1,
-  "status": "INTERRUPTED_RUNTIME_LIMIT_NO_NUMERICAL_RESULT",
+  "status": "LOCAL_CUDAQ_TENSORNET_ROUTE_VALIDATED",
   "system": "2fe_2s_30e_20o",
-  "backend": "CUDA-Q tensornet-mps",
+  "backend": "CUDA-Q tensornet cuTensorNet direct kernel; CPU Aer MPS retained as failed fallback",
   "candidates_requested": 4,
   "planned_shots_per_candidate": 1000,
   "smoke_shots_per_candidate": 10,
-  "full_screen_output": null,
-  "smoke_output": null,
+  "full_screen_output": "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_local_screen.json",
+  "best_candidate_10k_output": "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_best_10k.json",
+  "smoke_output": "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_local_screen.json",
   "provider_calls": 0,
   "new_emulator_hqc": 0,
   "new_physical_hqc": 0,
-  "observation": "The four-candidate local MPS screen remained CPU-active for approximately 19 minutes without writing an artifact. A reduced four-candidate 10-shot smoke run was also CPU-active for approximately 10 minutes and was stopped before producing a numerical result.",
-  "interpretation": "The correlated sampler implementation and sector-preservation unit tests pass, but this workstation configuration is not a practical execution environment for the planned four-candidate 40-qubit MPS screen. No numerical screen result or gate decision is inferred from the interrupted processes.",
+  "observation": "CPU Aer MPS could not allocate the 40-qubit circuit under the available memory, but the repository CUDA-Q environment completed a direct cuTensorNet screen. The corrected four-candidate 1,000-shot screen and a 10,000-shot best-candidate recovery both returned numerical artifacts.",
+  "interpretation": "The CUDA-Q count-string decoder was corrected and covered by an asymmetric regression test before the numerical screen was accepted. The corrected local result is valid zero-HQC evidence; it does not meet the local recovery gate and does not authorize emulator or physical execution.",
   "bounded_attempts": [
     {
       "candidate_count": 4,
@@ -51,7 +52,34 @@
       "execution_path": "qiskit_bridge_pure_givens_control",
       "runtime_seconds": 82.91,
       "status": "COMPLETED_CONTROL"
+    },
+    {
+      "candidate_count": 1,
+      "shots_per_candidate": 10,
+      "max_bond_dimension": null,
+      "execution_path": "direct_cudaq_tensornet_corrected_decoder",
+      "status": "COMPLETED_SMOKE",
+      "particle_sector_validity": 1.0,
+      "target_hits_unique": 4
+    },
+    {
+      "candidate_count": 4,
+      "shots_per_candidate": 1000,
+      "execution_path": "direct_cudaq_tensornet_corrected_decoder",
+      "status": "COMPLETED",
+      "particle_sector_validity": 1.0,
+      "best_candidate": "b5_cross_spin_jastrow_8_L1",
+      "best_K100_energy_Eh": -116.24502034928399
+    },
+    {
+      "candidate_count": 1,
+      "shots_per_candidate": 10000,
+      "execution_path": "direct_cudaq_tensornet_corrected_decoder",
+      "status": "COMPLETED",
+      "candidate": "b5_cross_spin_jastrow_8_L1",
+      "particle_sector_validity": 1.0,
+      "K500_energy_Eh": -116.30948786955302
     }
   ],
-  "next_action": "Use a faster validated local backend or complete a one-candidate benchmark with explicit runtime accounting before considering any HQC request."
+  "next_action": "Keep the emulator and physical gates closed; use the corrected cuTensorNet artifacts to guide local sampler/recovery improvements toward the -116.58 Eh gate."
 }

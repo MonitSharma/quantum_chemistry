@@ -35,6 +35,7 @@ analysis_fe2s2/*
 !results/budget_sqd_2fe2s/helios_*_raw_samples/*.npz
 !results/budget_sqd_2fe2s/physical_h2/**/*.npz
 !results/budget_sqd_2fe2s/physical_phase4/jobs/H2/*.npz
+!results/qat_phase_b5_2fe2s/local_sampling/*.npz
 
 # Security and secrets
 .env

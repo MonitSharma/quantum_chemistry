@@ -5,7 +5,9 @@ from chemistry.budget_sqd.correlated_sampler import (
     build_qiskit_circuit,
     resource_metrics,
     sample_with_aer_mps,
+    sample_with_cudaq_direct_tensornet,
     sector_counts,
+    _rows_from_cudaq_counts,
 )
 from chemistry.budget_sqd.secondary_sampler import PairedDoubleSpec, fermionic_double_unitary, resource_metrics as paired_resource_metrics
 
@@ -38,6 +40,27 @@ def test_correlated_circuit_preserves_particle_sector_under_local_mps():
     assert rows.shape == (32, 40)
     assert sector_counts(rows)["bits_per_shot"] == 40
     assert sector_counts(rows)["valid_particle_sector_shots"] == 32
+
+
+def test_interleaved_local_layout_preserves_logical_measurement_order():
+    rows = sample_with_aer_mps(_small_spec(), shots=16, seed=23, layout="interleaved_spin")
+    assert rows.shape == (16, 40)
+    assert sector_counts(rows)["valid_particle_sector_shots"] == 16
+
+
+def test_cudaq_tensornet_direct_path_preserves_particle_sector():
+    rows = sample_with_cudaq_direct_tensornet(_small_spec(), shots=2, seed=29)
+    assert rows.shape == (2, 40)
+    assert sector_counts(rows)["valid_particle_sector_shots"] == 2
+
+
+def test_cudaq_count_conversion_uses_q0_first_order():
+    bitstring = "1" * 15 + "0" * 5 + "1" * 15 + "0" * 5
+    rows = _rows_from_cudaq_counts({bitstring: 1}, 1)
+    assert rows.shape == (1, 40)
+    # The q0-first CUDA-Q string represents the repository HF determinant.
+    assert not rows[0, :5].any() and rows[0, 5:20].all()
+    assert not rows[0, 20:25].any() and rows[0, 25:40].all()
 
 
 def test_two_jastrow_layers_are_explicitly_counted():
