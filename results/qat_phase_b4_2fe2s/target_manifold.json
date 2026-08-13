@@ -1,0 +1,7102 @@
+{
+  "canonical_fcidump": "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump",
+  "canonical_fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+  "definition": "Top 1000 non-HF absolute-coefficient determinants from an independent PySCF selected-CI variational state at select_cutoff=ci_coeff_cutoff=2e-3 on the canonical Tracker FCIDUMP. Quantum streams were not used to define the set; HF is excluded because repeated HF recovery is not correlated determinant support.",
+  "hf_excluded": {
+    "alpha": 32767,
+    "beta": 32767
+  },
+  "historical_physical_streams": [
+    {
+      "label": "H2_v2_25",
+      "shots": 25,
+      "target_hit_frequency": {
+        "159743:32767": 1,
+        "290815:32767": 1,
+        "32767:159743": 2,
+        "32767:65533": 1
+      },
+      "target_hit_rate_over_unique_valid": 0.6666666666666666,
+      "target_hit_rate_over_valid_shots": 0.2631578947368421,
+      "target_size": 1000,
+      "unique_target_hits": 4,
+      "unique_valid_determinants": 6,
+      "valid_shots": 19
+    },
+    {
+      "label": "H2_v2_50",
+      "shots": 50,
+      "target_hit_frequency": {
+        "32767:290815": 1,
+        "32767:65533": 1,
+        "557039:32767": 1
+      },
+      "target_hit_rate_over_unique_valid": 0.42857142857142855,
+      "target_hit_rate_over_valid_shots": 0.08823529411764706,
+      "target_size": 1000,
+      "unique_target_hits": 3,
+      "unique_valid_determinants": 7,
+      "valid_shots": 34
+    },
+    {
+      "label": "H2_v3_confirm_01",
+      "shots": 50,
+      "target_hit_frequency": {
+        "32767:556031": 1,
+        "556031:32767": 1,
+        "64511:32767": 1
+      },
+      "target_hit_rate_over_unique_valid": 0.3,
+      "target_hit_rate_over_valid_shots": 0.09090909090909091,
+      "target_size": 1000,
+      "unique_target_hits": 3,
+      "unique_valid_determinants": 10,
+      "valid_shots": 33
+    },
+    {
+      "label": "H2_v3_confirm_02",
+      "shots": 50,
+      "target_hit_frequency": {
+        "159743:32767": 1,
+        "290815:32767": 2,
+        "64511:32767": 3
+      },
+      "target_hit_rate_over_unique_valid": 0.375,
+      "target_hit_rate_over_valid_shots": 0.17142857142857143,
+      "target_size": 1000,
+      "unique_target_hits": 3,
+      "unique_valid_determinants": 8,
+      "valid_shots": 35
+    },
+    {
+      "label": "H2_v3_confirm_03",
+      "shots": 50,
+      "target_hit_frequency": {
+        "32767:130015": 1,
+        "32767:294399": 1,
+        "32767:61439": 1,
+        "32767:64511": 2,
+        "556031:32767": 1,
+        "65533:32767": 2
+      },
+      "target_hit_rate_over_unique_valid": 0.6,
+      "target_hit_rate_over_valid_shots": 0.20512820512820512,
+      "target_size": 1000,
+      "unique_target_hits": 6,
+      "unique_valid_determinants": 10,
+      "valid_shots": 39
+    }
+  ],
+  "new_hqc": 0,
+  "new_physical_jobs": 0,
+  "provider_calls": 0,
+  "reference_backend": "PySCF fci.selected_ci",
+  "reference_energy_Eh": -116.4049140570922,
+  "schema_version": 1,
+  "selected_ci_determinant_count": 51984,
+  "status": "TARGET_MANIFOLD_DEFINED_FROM_INDEPENDENT_CLASSICAL_REFERENCE",
+  "target_determinants": [
+    {
+      "absolute_coefficient": 0.18354969194863965,
+      "alpha": 65533,
+      "beta": 32767,
+      "coefficient": 0.18354969194863965,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "absolute_coefficient": 0.1835496919486396,
+      "alpha": 32767,
+      "beta": 65533,
+      "coefficient": 0.1835496919486396,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "absolute_coefficient": 0.12626346804505256,
+      "alpha": 49151,
+      "beta": 49151,
+      "coefficient": 0.12626346804505256,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.11526779410469086,
+      "alpha": 32767,
+      "beta": 159743,
+      "coefficient": 0.11526779410469086,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "absolute_coefficient": 0.1152677941046835,
+      "alpha": 159743,
+      "beta": 32767,
+      "coefficient": 0.1152677941046835,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "absolute_coefficient": 0.10818002868748346,
+      "alpha": 556031,
+      "beta": 32767,
+      "coefficient": 0.10818002868748346,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "absolute_coefficient": 0.10818002868747562,
+      "alpha": 32767,
+      "beta": 556031,
+      "coefficient": 0.10818002868747562,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "absolute_coefficient": 0.09976948802511816,
+      "alpha": 32767,
+      "beta": 96255,
+      "coefficient": -0.09976948802511816,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "absolute_coefficient": 0.09976948802504787,
+      "alpha": 96255,
+      "beta": 32767,
+      "coefficient": -0.09976948802504787,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "absolute_coefficient": 0.08195249280047566,
+      "alpha": 49151,
+      "beta": 65471,
+      "coefficient": -0.08195249280047566,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.0819524928004684,
+      "alpha": 65471,
+      "beta": 49151,
+      "coefficient": -0.0819524928004684,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.0808402479523842,
+      "alpha": 65533,
+      "beta": 159743,
+      "coefficient": -0.0808402479523842,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.0808402479523828,
+      "alpha": 159743,
+      "beta": 65533,
+      "coefficient": -0.0808402479523828,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.07891795283920011,
+      "alpha": 556031,
+      "beta": 65533,
+      "coefficient": -0.07891795283920011,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.07891795283919628,
+      "alpha": 65533,
+      "beta": 556031,
+      "coefficient": -0.07891795283919628,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.07809831439028728,
+      "alpha": 65471,
+      "beta": 65471,
+      "coefficient": 0.07809831439028728,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.07012577569439042,
+      "alpha": 32767,
+      "beta": 192509,
+      "coefficient": 0.07012577569439042,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.07012577569439035,
+      "alpha": 192509,
+      "beta": 32767,
+      "coefficient": 0.07012577569439035,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.06412639798186473,
+      "alpha": 49151,
+      "beta": 57343,
+      "coefficient": -0.06412639798186473,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.06412639798186001,
+      "alpha": 57343,
+      "beta": 49151,
+      "coefficient": -0.06412639798186001,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.06386043594707702,
+      "alpha": 588797,
+      "beta": 32767,
+      "coefficient": 0.06386043594707702,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.06386043594707276,
+      "alpha": 32767,
+      "beta": 588797,
+      "coefficient": 0.06386043594707276,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.061640883456353476,
+      "alpha": 49151,
+      "beta": 65503,
+      "coefficient": -0.061640883456353476,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.06164088345635095,
+      "alpha": 65503,
+      "beta": 49151,
+      "coefficient": -0.06164088345635095,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.059803624777482425,
+      "alpha": 97279,
+      "beta": 65471,
+      "coefficient": 0.059803624777482425,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.059803624777471906,
+      "alpha": 65471,
+      "beta": 97279,
+      "coefficient": 0.059803624777471906,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.05809399514777202,
+      "alpha": 65471,
+      "beta": 290815,
+      "coefficient": -0.05809399514777202,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.05809399514776702,
+      "alpha": 290815,
+      "beta": 65471,
+      "coefficient": -0.05809399514776702,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.05589579886674713,
+      "alpha": 65533,
+      "beta": 96255,
+      "coefficient": 0.05589579886674713,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.055895798866721996,
+      "alpha": 96255,
+      "beta": 65533,
+      "coefficient": 0.055895798866721996,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.05465794456869002,
+      "alpha": 98175,
+      "beta": 98175,
+      "coefficient": 0.05465794456869002,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.05166544411963281,
+      "alpha": 57343,
+      "beta": 65471,
+      "coefficient": 0.05166544411963281,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.051665444119628166,
+      "alpha": 65471,
+      "beta": 57343,
+      "coefficient": 0.051665444119628166,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.05057057289516026,
+      "alpha": 556927,
+      "beta": 32767,
+      "coefficient": 0.05057057289516026,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "absolute_coefficient": 0.050570572895131366,
+      "alpha": 32767,
+      "beta": 556927,
+      "coefficient": 0.050570572895131366,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "absolute_coefficient": 0.05030684460729305,
+      "alpha": 97279,
+      "beta": 49151,
+      "coefficient": -0.05030684460729305,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.05030684460728664,
+      "alpha": 49151,
+      "beta": 97279,
+      "coefficient": -0.05030684460728664,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.04755000299290982,
+      "alpha": 57343,
+      "beta": 57343,
+      "coefficient": 0.04755000299290982,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.047422722888058814,
+      "alpha": 290815,
+      "beta": 49151,
+      "coefficient": 0.047422722888058814,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.047422722888057184,
+      "alpha": 49151,
+      "beta": 290815,
+      "coefficient": 0.047422722888057184,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.04504334332759839,
+      "alpha": 65471,
+      "beta": 65503,
+      "coefficient": 0.04504334332759839,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.04504334332759442,
+      "alpha": 65503,
+      "beta": 65471,
+      "coefficient": 0.04504334332759442,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.04344634129937387,
+      "alpha": 32767,
+      "beta": 571391,
+      "coefficient": 0.04344634129937387,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.04344634129935581,
+      "alpha": 571391,
+      "beta": 32767,
+      "coefficient": 0.04344634129935581,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.04329406539087,
+      "alpha": 294399,
+      "beta": 32767,
+      "coefficient": -0.04329406539087,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "absolute_coefficient": 0.04329406539086708,
+      "alpha": 32767,
+      "beta": 294399,
+      "coefficient": -0.04329406539086708,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "absolute_coefficient": 0.0411114243052052,
+      "alpha": 32767,
+      "beta": 129021,
+      "coefficient": -0.0411114243052052,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.04111142430518753,
+      "alpha": 129021,
+      "beta": 32767,
+      "coefficient": -0.04111142430518753,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.04075848865591958,
+      "alpha": 97279,
+      "beta": 65503,
+      "coefficient": 0.04075848865591958,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.04075848865591665,
+      "alpha": 65503,
+      "beta": 97279,
+      "coefficient": 0.04075848865591665,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.04045853411344459,
+      "alpha": 65503,
+      "beta": 290815,
+      "coefficient": -0.04045853411344459,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.04045853411343949,
+      "alpha": 290815,
+      "beta": 65503,
+      "coefficient": -0.04045853411343949,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.03975615744525584,
+      "alpha": 129983,
+      "beta": 32767,
+      "coefficient": -0.03975615744525584,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.03975615744525017,
+      "alpha": 32767,
+      "beta": 129983,
+      "coefficient": -0.03975615744525017,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.03873927501073058,
+      "alpha": 65533,
+      "beta": 294399,
+      "coefficient": 0.03873927501073058,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.0387392750107302,
+      "alpha": 294399,
+      "beta": 65533,
+      "coefficient": 0.0387392750107302,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.038394022275081804,
+      "alpha": 49151,
+      "beta": 98175,
+      "coefficient": -0.038394022275081804,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.038394022275075504,
+      "alpha": 98175,
+      "beta": 49151,
+      "coefficient": -0.038394022275075504,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.03695176852976907,
+      "alpha": 32767,
+      "beta": 323519,
+      "coefficient": 0.03695176852976907,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.03695176852976857,
+      "alpha": 323519,
+      "beta": 32767,
+      "coefficient": 0.03695176852976857,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.036486947248803255,
+      "alpha": 290815,
+      "beta": 290815,
+      "coefficient": 0.036486947248803255,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.035740101748958496,
+      "alpha": 65471,
+      "beta": 555007,
+      "coefficient": -0.035740101748958496,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.03574010174894518,
+      "alpha": 555007,
+      "beta": 65471,
+      "coefficient": -0.03574010174894518,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.034942712916248876,
+      "alpha": 57343,
+      "beta": 65503,
+      "coefficient": 0.034942712916248876,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.034942712916244116,
+      "alpha": 65503,
+      "beta": 57343,
+      "coefficient": 0.034942712916244116,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.034888821532053964,
+      "alpha": 97279,
+      "beta": 97279,
+      "coefficient": 0.034888821532053964,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.03355640760112295,
+      "alpha": 65503,
+      "beta": 65503,
+      "coefficient": 0.03355640760112295,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.032869476395380084,
+      "alpha": 65471,
+      "beta": 98175,
+      "coefficient": 0.032869476395380084,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.03286947639537086,
+      "alpha": 98175,
+      "beta": 65471,
+      "coefficient": 0.03286947639537086,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.03202368378208101,
+      "alpha": 49151,
+      "beta": 555007,
+      "coefficient": 0.03202368378208101,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.03202368378206746,
+      "alpha": 555007,
+      "beta": 49151,
+      "coefficient": 0.03202368378206746,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.03179554418644711,
+      "alpha": 327165,
+      "beta": 32767,
+      "coefficient": -0.03179554418644711,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.03179554418644391,
+      "alpha": 32767,
+      "beta": 327165,
+      "coefficient": -0.03179554418644391,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.030847436873270958,
+      "alpha": 97279,
+      "beta": 57343,
+      "coefficient": 0.030847436873270958,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.030847436873270618,
+      "alpha": 57343,
+      "beta": 97279,
+      "coefficient": 0.030847436873270618,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.030419572665067784,
+      "alpha": 65471,
+      "beta": 163327,
+      "coefficient": 0.030419572665067784,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.030419572665064246,
+      "alpha": 163327,
+      "beta": 65471,
+      "coefficient": 0.030419572665064246,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.030328796459089265,
+      "alpha": 63487,
+      "beta": 65471,
+      "coefficient": -0.030328796459089265,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.03032879645908688,
+      "alpha": 65471,
+      "beta": 63487,
+      "coefficient": -0.03032879645908688,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.03024074526016706,
+      "alpha": 113663,
+      "beta": 32767,
+      "coefficient": -0.03024074526016706,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.030240745260165784,
+      "alpha": 32767,
+      "beta": 113663,
+      "coefficient": -0.030240745260165784,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.02965395493894161,
+      "alpha": 555007,
+      "beta": 555007,
+      "coefficient": 0.02965395493894161,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.029395126167094554,
+      "alpha": 63487,
+      "beta": 63487,
+      "coefficient": 0.029395126167094554,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.02917450054794112,
+      "alpha": 290815,
+      "beta": 98175,
+      "coefficient": -0.02917450054794112,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.029174500547939006,
+      "alpha": 98175,
+      "beta": 290815,
+      "coefficient": -0.029174500547939006,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.027892177571115503,
+      "alpha": 65503,
+      "beta": 555007,
+      "coefficient": -0.027892177571115503,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.02789217757110807,
+      "alpha": 555007,
+      "beta": 65503,
+      "coefficient": -0.02789217757110807,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.027292520999898952,
+      "alpha": 159743,
+      "beta": 159743,
+      "coefficient": 0.027292520999898952,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.02726727542875642,
+      "alpha": 57343,
+      "beta": 290815,
+      "coefficient": -0.02726727542875642,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.027267275428754106,
+      "alpha": 290815,
+      "beta": 57343,
+      "coefficient": -0.027267275428754106,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.027262356643623965,
+      "alpha": 97279,
+      "beta": 290815,
+      "coefficient": -0.027262356643623965,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.027262356643623482,
+      "alpha": 290815,
+      "beta": 97279,
+      "coefficient": -0.027262356643623482,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.02671416613640524,
+      "alpha": 97279,
+      "beta": 555007,
+      "coefficient": -0.02671416613640524,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.026714166136399105,
+      "alpha": 555007,
+      "beta": 97279,
+      "coefficient": -0.026714166136399105,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.0264061935372948,
+      "alpha": 65533,
+      "beta": 192509,
+      "coefficient": -0.0264061935372948,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.026406193537292743,
+      "alpha": 192509,
+      "beta": 65533,
+      "coefficient": -0.026406193537292743,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.025889125847664705,
+      "alpha": 65471,
+      "beta": 176127,
+      "coefficient": 0.025889125847664705,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.025889125847661943,
+      "alpha": 176127,
+      "beta": 65471,
+      "coefficient": 0.025889125847661943,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.02577223021908061,
+      "alpha": 307199,
+      "beta": 32767,
+      "coefficient": 0.02577223021908061,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.025772230219079522,
+      "alpha": 32767,
+      "beta": 307199,
+      "coefficient": 0.025772230219079522,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.025532928438940252,
+      "alpha": 130015,
+      "beta": 32767,
+      "coefficient": -0.025532928438940252,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.025532928438938944,
+      "alpha": 32767,
+      "beta": 130015,
+      "coefficient": -0.025532928438938944,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.025352812366453738,
+      "alpha": 192447,
+      "beta": 65471,
+      "coefficient": 0.025352812366453738,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.025352812366452284,
+      "alpha": 65471,
+      "beta": 192447,
+      "coefficient": 0.025352812366452284,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.025047642774287383,
+      "alpha": 556927,
+      "beta": 65533,
+      "coefficient": -0.025047642774287383,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.025047642774285388,
+      "alpha": 65533,
+      "beta": 556927,
+      "coefficient": -0.025047642774285388,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.02441152264588094,
+      "alpha": 49151,
+      "beta": 192447,
+      "coefficient": -0.02441152264588094,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.02441152264587894,
+      "alpha": 192447,
+      "beta": 49151,
+      "coefficient": -0.02441152264587894,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.02405365305649934,
+      "alpha": 65471,
+      "beta": 572415,
+      "coefficient": 0.02405365305649934,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.024053653056498925,
+      "alpha": 572415,
+      "beta": 65471,
+      "coefficient": 0.024053653056498925,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.02381732763287051,
+      "alpha": 65533,
+      "beta": 588797,
+      "coefficient": -0.02381732763287051,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.023817327632870075,
+      "alpha": 588797,
+      "beta": 65533,
+      "coefficient": -0.023817327632870075,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.023742262676798995,
+      "alpha": 163327,
+      "beta": 290815,
+      "coefficient": -0.023742262676798995,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.023742262676797972,
+      "alpha": 290815,
+      "beta": 163327,
+      "coefficient": -0.023742262676797972,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.02368661106440458,
+      "alpha": 556927,
+      "beta": 96255,
+      "coefficient": 0.02368661106440458,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.023686611064402546,
+      "alpha": 96255,
+      "beta": 556927,
+      "coefficient": 0.023686611064402546,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.023587421432810635,
+      "alpha": 32767,
+      "beta": 98271,
+      "coefficient": -0.023587421432810635,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "absolute_coefficient": 0.023587421432779185,
+      "alpha": 98271,
+      "beta": 32767,
+      "coefficient": -0.023587421432779185,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "absolute_coefficient": 0.023545733787036175,
+      "alpha": 49151,
+      "beta": 176127,
+      "coefficient": -0.023545733787036175,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.02354573378703315,
+      "alpha": 176127,
+      "beta": 49151,
+      "coefficient": -0.02354573378703315,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.023326289702520202,
+      "alpha": 159743,
+      "beta": 294399,
+      "coefficient": -0.023326289702520202,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.023326289702519452,
+      "alpha": 294399,
+      "beta": 159743,
+      "coefficient": -0.023326289702519452,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.023299116896683247,
+      "alpha": 323551,
+      "beta": 32767,
+      "coefficient": 0.023299116896683247,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.0232991168966828,
+      "alpha": 32767,
+      "beta": 323551,
+      "coefficient": 0.0232991168966828,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.022895609199534626,
+      "alpha": 65471,
+      "beta": 128959,
+      "coefficient": -0.022895609199534626,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.02289560919952716,
+      "alpha": 128959,
+      "beta": 65471,
+      "coefficient": -0.02289560919952716,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.022826846380944763,
+      "alpha": 65471,
+      "beta": 588735,
+      "coefficient": 0.022826846380944763,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.022826846380943525,
+      "alpha": 588735,
+      "beta": 65471,
+      "coefficient": 0.022826846380943525,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.022544057570245527,
+      "alpha": 556031,
+      "beta": 556031,
+      "coefficient": 0.022544057570245527,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.022466947323916686,
+      "alpha": 65503,
+      "beta": 98175,
+      "coefficient": 0.022466947323916686,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.022466947323913442,
+      "alpha": 98175,
+      "beta": 65503,
+      "coefficient": 0.022466947323913442,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.02243169151421315,
+      "alpha": 64511,
+      "beta": 32767,
+      "coefficient": -0.02243169151421315,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "absolute_coefficient": 0.02243169151420878,
+      "alpha": 32767,
+      "beta": 64511,
+      "coefficient": -0.02243169151420878,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "absolute_coefficient": 0.021883870517141864,
+      "alpha": 57343,
+      "beta": 98175,
+      "coefficient": 0.021883870517141864,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.02188387051714146,
+      "alpha": 98175,
+      "beta": 57343,
+      "coefficient": 0.02188387051714146,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.02176414378073039,
+      "alpha": 155647,
+      "beta": 155647,
+      "coefficient": 0.02176414378073039,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.021678862244604132,
+      "alpha": 97279,
+      "beta": 98175,
+      "coefficient": 0.021678862244604132,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.02167886224460396,
+      "alpha": 98175,
+      "beta": 97279,
+      "coefficient": 0.02167886224460396,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.021326545494454435,
+      "alpha": 294399,
+      "beta": 294399,
+      "coefficient": 0.021326545494454435,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.020860842863649046,
+      "alpha": 163327,
+      "beta": 65503,
+      "coefficient": 0.020860842863649046,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.02086084286364775,
+      "alpha": 65503,
+      "beta": 163327,
+      "coefficient": 0.02086084286364775,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.020475682616015286,
+      "alpha": 290815,
+      "beta": 555007,
+      "coefficient": 0.020475682616015286,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.02047568261601155,
+      "alpha": 555007,
+      "beta": 290815,
+      "coefficient": 0.02047568261601155,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.020380306399752742,
+      "alpha": 49151,
+      "beta": 588735,
+      "coefficient": -0.020380306399752742,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.020380306399750144,
+      "alpha": 588735,
+      "beta": 49151,
+      "coefficient": -0.020380306399750144,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.020330914064987778,
+      "alpha": 49151,
+      "beta": 163327,
+      "coefficient": -0.020330914064987778,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.020330914064987736,
+      "alpha": 163327,
+      "beta": 49151,
+      "coefficient": -0.020330914064987736,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.020231266764642444,
+      "alpha": 49151,
+      "beta": 572415,
+      "coefficient": -0.020231266764642444,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.020231266764640515,
+      "alpha": 572415,
+      "beta": 49151,
+      "coefficient": -0.020231266764640515,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.019703289316387287,
+      "alpha": 98287,
+      "beta": 98175,
+      "coefficient": -0.019703289316387287,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.019703289316387106,
+      "alpha": 98175,
+      "beta": 98287,
+      "coefficient": -0.019703289316387106,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.01967691202947724,
+      "alpha": 294903,
+      "beta": 294903,
+      "coefficient": 0.01967691202947724,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.01965391664597938,
+      "alpha": 32767,
+      "beta": 579583,
+      "coefficient": -0.01965391664597938,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.019653916645976054,
+      "alpha": 579583,
+      "beta": 32767,
+      "coefficient": -0.019653916645976054,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.01935963913761546,
+      "alpha": 32767,
+      "beta": 587711,
+      "coefficient": 0.01935963913761546,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.019359639137610626,
+      "alpha": 587711,
+      "beta": 32767,
+      "coefficient": 0.019359639137610626,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.019164337667152496,
+      "alpha": 32767,
+      "beta": 81919,
+      "coefficient": 0.019164337667152496,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "absolute_coefficient": 0.019164337667129445,
+      "alpha": 81919,
+      "beta": 32767,
+      "coefficient": 0.019164337667129445,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "absolute_coefficient": 0.019136572466249346,
+      "alpha": 176127,
+      "beta": 65503,
+      "coefficient": 0.019136572466249346,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.019136572466249314,
+      "alpha": 65503,
+      "beta": 176127,
+      "coefficient": 0.019136572466249314,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.01908807407726961,
+      "alpha": 196031,
+      "beta": 32767,
+      "coefficient": -0.01908807407726961,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.019088074077267488,
+      "alpha": 32767,
+      "beta": 196031,
+      "coefficient": -0.019088074077267488,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.01886864750452313,
+      "alpha": 323581,
+      "beta": 290815,
+      "coefficient": 0.01886864750452313,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.018868647504522048,
+      "alpha": 290815,
+      "beta": 323581,
+      "coefficient": 0.018868647504522048,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.01884639990796485,
+      "alpha": 63487,
+      "beta": 155647,
+      "coefficient": 0.01884639990796485,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.01884639990796255,
+      "alpha": 155647,
+      "beta": 63487,
+      "coefficient": 0.01884639990796255,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.01822252264609679,
+      "alpha": 163327,
+      "beta": 97279,
+      "coefficient": 0.01822252264609679,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.01822252264609529,
+      "alpha": 97279,
+      "beta": 163327,
+      "coefficient": 0.01822252264609529,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.01820189430230893,
+      "alpha": 49151,
+      "beta": 128959,
+      "coefficient": 0.01820189430230893,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.018201894302303467,
+      "alpha": 128959,
+      "beta": 49151,
+      "coefficient": 0.018201894302303467,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.01819524208940244,
+      "alpha": 57343,
+      "beta": 555007,
+      "coefficient": -0.01819524208940244,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.018195242089396275,
+      "alpha": 555007,
+      "beta": 57343,
+      "coefficient": -0.018195242089396275,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.01811523639753679,
+      "alpha": 163327,
+      "beta": 163327,
+      "coefficient": 0.01811523639753679,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.01809802535068561,
+      "alpha": 32767,
+      "beta": 98302,
+      "coefficient": -0.01809802535068561,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "absolute_coefficient": 0.01809802535066998,
+      "alpha": 98302,
+      "beta": 32767,
+      "coefficient": -0.01809802535066998,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "absolute_coefficient": 0.017951550626811016,
+      "alpha": 130045,
+      "beta": 97279,
+      "coefficient": 0.017951550626811016,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.017951550626809216,
+      "alpha": 97279,
+      "beta": 130045,
+      "coefficient": 0.017951550626809216,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.017534824335893904,
+      "alpha": 159743,
+      "beta": 98271,
+      "coefficient": 0.017534824335893904,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.017534824335887954,
+      "alpha": 98271,
+      "beta": 159743,
+      "coefficient": 0.017534824335887954,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.01746152150726201,
+      "alpha": 294399,
+      "beta": 556031,
+      "coefficient": -0.01746152150726201,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.017461521507261595,
+      "alpha": 556031,
+      "beta": 294399,
+      "coefficient": -0.017461521507261595,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.01719773822846911,
+      "alpha": 32767,
+      "beta": 587743,
+      "coefficient": 0.01719773822846911,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.017197738228462992,
+      "alpha": 587743,
+      "beta": 32767,
+      "coefficient": 0.017197738228462992,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.017182045973333383,
+      "alpha": 556031,
+      "beta": 159743,
+      "coefficient": 0.017182045973333383,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.017182045973332918,
+      "alpha": 159743,
+      "beta": 556031,
+      "coefficient": 0.017182045973332918,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.016936185987241354,
+      "alpha": 65503,
+      "beta": 572415,
+      "coefficient": 0.016936185987241354,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.016936185987241212,
+      "alpha": 572415,
+      "beta": 65503,
+      "coefficient": 0.016936185987241212,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.016896827016244464,
+      "alpha": 192447,
+      "beta": 65503,
+      "coefficient": 0.016896827016244464,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.01689682701624396,
+      "alpha": 65503,
+      "beta": 192447,
+      "coefficient": 0.01689682701624396,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.01683515833864791,
+      "alpha": 163835,
+      "beta": 294903,
+      "coefficient": 0.01683515833864791,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.01683515833864777,
+      "alpha": 294903,
+      "beta": 163835,
+      "coefficient": 0.01683515833864777,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.01655415716980708,
+      "alpha": 294907,
+      "beta": 294907,
+      "coefficient": 0.01655415716980708,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.016343621454585844,
+      "alpha": 98295,
+      "beta": 98295,
+      "coefficient": 0.016343621454585844,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.01624961015398105,
+      "alpha": 129983,
+      "beta": 129983,
+      "coefficient": -0.01624961015398105,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.01619976067171139,
+      "alpha": 163831,
+      "beta": 163831,
+      "coefficient": 0.01619976067171139,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.016086288031267958,
+      "alpha": 163831,
+      "beta": 294907,
+      "coefficient": 0.016086288031267958,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.016086288031267562,
+      "alpha": 294907,
+      "beta": 163831,
+      "coefficient": 0.016086288031267562,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.016078703315078536,
+      "alpha": 49151,
+      "beta": 192479,
+      "coefficient": -0.016078703315078536,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.01607870331507545,
+      "alpha": 192479,
+      "beta": 49151,
+      "coefficient": -0.01607870331507545,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.015957895220109576,
+      "alpha": 65471,
+      "beta": 192479,
+      "coefficient": 0.015957895220109576,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.015957895220107973,
+      "alpha": 192479,
+      "beta": 65471,
+      "coefficient": 0.015957895220107973,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.015922941383205016,
+      "alpha": 589758,
+      "beta": 32767,
+      "coefficient": -0.015922941383205016,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.015922941383202698,
+      "alpha": 32767,
+      "beta": 589758,
+      "coefficient": -0.015922941383202698,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.015850997607862828,
+      "alpha": 323519,
+      "beta": 323519,
+      "coefficient": -0.015850997607862828,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.015773515189822528,
+      "alpha": 556927,
+      "beta": 98271,
+      "coefficient": 0.015773515189822528,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.015773515189822375,
+      "alpha": 98271,
+      "beta": 556927,
+      "coefficient": 0.015773515189822375,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.015765634592010247,
+      "alpha": 589693,
+      "beta": 32767,
+      "coefficient": 0.015765634592010247,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.01576563459200673,
+      "alpha": 32767,
+      "beta": 589693,
+      "coefficient": 0.01576563459200673,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.015714621195317555,
+      "alpha": 65407,
+      "beta": 81919,
+      "coefficient": -0.015714621195317555,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.01571462119531408,
+      "alpha": 81919,
+      "beta": 65407,
+      "coefficient": -0.01571462119531408,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.015590367600783106,
+      "alpha": 65471,
+      "beta": 184319,
+      "coefficient": -0.015590367600783106,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.015590367600782922,
+      "alpha": 184319,
+      "beta": 65471,
+      "coefficient": -0.015590367600782922,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.015575712209736187,
+      "alpha": 113663,
+      "beta": 113663,
+      "coefficient": -0.015575712209736187,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.015546843212578858,
+      "alpha": 163835,
+      "beta": 163835,
+      "coefficient": 0.015546843212578858,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.015484743406749012,
+      "alpha": 121855,
+      "beta": 32767,
+      "coefficient": 0.015484743406749012,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.015484743406746016,
+      "alpha": 32767,
+      "beta": 121855,
+      "coefficient": 0.015484743406746016,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.015440974053707682,
+      "alpha": 113663,
+      "beta": 129983,
+      "coefficient": -0.015440974053707682,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.01544097405370678,
+      "alpha": 129983,
+      "beta": 113663,
+      "coefficient": -0.01544097405370678,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.01532072734526117,
+      "alpha": 310783,
+      "beta": 65471,
+      "coefficient": -0.01532072734526117,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.015320727345260979,
+      "alpha": 65471,
+      "beta": 310783,
+      "coefficient": -0.015320727345260979,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.015294732169051308,
+      "alpha": 355327,
+      "beta": 32767,
+      "coefficient": 0.015294732169051308,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.015294732169049405,
+      "alpha": 32767,
+      "beta": 355327,
+      "coefficient": 0.015294732169049405,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.01525587989064701,
+      "alpha": 129983,
+      "beta": 323519,
+      "coefficient": 0.01525587989064701,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.01525587989064596,
+      "alpha": 323519,
+      "beta": 129983,
+      "coefficient": 0.01525587989064596,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.015001450360252347,
+      "alpha": 32767,
+      "beta": 620415,
+      "coefficient": 0.015001450360252347,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.015001450360249791,
+      "alpha": 620415,
+      "beta": 32767,
+      "coefficient": 0.015001450360249791,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.014708665457954684,
+      "alpha": 327103,
+      "beta": 65471,
+      "coefficient": -0.014708665457954684,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.014708665457954124,
+      "alpha": 65471,
+      "beta": 327103,
+      "coefficient": -0.014708665457954124,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.01449894276295777,
+      "alpha": 57343,
+      "beta": 192447,
+      "coefficient": 0.01449894276295777,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.014498942762957111,
+      "alpha": 192447,
+      "beta": 57343,
+      "coefficient": 0.014498942762957111,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.01447099400160969,
+      "alpha": 65503,
+      "beta": 588735,
+      "coefficient": 0.01447099400160969,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.01447099400160891,
+      "alpha": 588735,
+      "beta": 65503,
+      "coefficient": 0.01447099400160891,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.014463117418568327,
+      "alpha": 307199,
+      "beta": 323519,
+      "coefficient": -0.014463117418568327,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.014463117418568318,
+      "alpha": 323519,
+      "beta": 307199,
+      "coefficient": -0.014463117418568318,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.014427734934318112,
+      "alpha": 65471,
+      "beta": 588767,
+      "coefficient": 0.014427734934318112,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.01442773493431808,
+      "alpha": 588767,
+      "beta": 65471,
+      "coefficient": 0.01442773493431808,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.014389063395853162,
+      "alpha": 113663,
+      "beta": 323519,
+      "coefficient": 0.014389063395853162,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.014389063395851776,
+      "alpha": 323519,
+      "beta": 113663,
+      "coefficient": 0.014389063395851776,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.014331637444723388,
+      "alpha": 327165,
+      "beta": 65533,
+      "coefficient": 0.014331637444723388,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.014331637444723334,
+      "alpha": 65533,
+      "beta": 327165,
+      "coefficient": 0.014331637444723334,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.014282394246446558,
+      "alpha": 97279,
+      "beta": 323581,
+      "coefficient": -0.014282394246446558,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.014282394246446357,
+      "alpha": 323581,
+      "beta": 97279,
+      "coefficient": -0.014282394246446357,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.014206526756008272,
+      "alpha": 65471,
+      "beta": 580607,
+      "coefficient": -0.014206526756008272,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.014206526756006132,
+      "alpha": 580607,
+      "beta": 65471,
+      "coefficient": -0.014206526756006132,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.01420200870105256,
+      "alpha": 556927,
+      "beta": 98302,
+      "coefficient": 0.01420200870105256,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.01420200870105216,
+      "alpha": 98302,
+      "beta": 556927,
+      "coefficient": 0.01420200870105216,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.014174101548482579,
+      "alpha": 307199,
+      "beta": 307199,
+      "coefficient": -0.014174101548482579,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.013960664337910905,
+      "alpha": 129983,
+      "beta": 307199,
+      "coefficient": 0.013960664337910905,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.013960664337909521,
+      "alpha": 307199,
+      "beta": 129983,
+      "coefficient": 0.013960664337909521,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.01395902412520087,
+      "alpha": 163327,
+      "beta": 555007,
+      "coefficient": -0.01395902412520087,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.01395902412519714,
+      "alpha": 555007,
+      "beta": 163327,
+      "coefficient": -0.01395902412519714,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.013906846383357471,
+      "alpha": 327103,
+      "beta": 49151,
+      "coefficient": 0.013906846383357471,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.013906846383356241,
+      "alpha": 49151,
+      "beta": 327103,
+      "coefficient": 0.013906846383356241,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.013880308134113744,
+      "alpha": 113663,
+      "beta": 307199,
+      "coefficient": 0.013880308134113744,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.013880308134113199,
+      "alpha": 307199,
+      "beta": 113663,
+      "coefficient": 0.013880308134113199,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.013861982821366107,
+      "alpha": 63487,
+      "beta": 57343,
+      "coefficient": -0.013861982821366107,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.013861982821364733,
+      "alpha": 57343,
+      "beta": 63487,
+      "coefficient": -0.013861982821364733,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.013774007334038517,
+      "alpha": 130045,
+      "beta": 290815,
+      "coefficient": -0.013774007334038517,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.013774007334037315,
+      "alpha": 290815,
+      "beta": 130045,
+      "coefficient": -0.013774007334037315,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.01369693680232216,
+      "alpha": 130941,
+      "beta": 98175,
+      "coefficient": 0.01369693680232216,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.013696936802321218,
+      "alpha": 98175,
+      "beta": 130941,
+      "coefficient": 0.013696936802321218,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.013592629879251436,
+      "alpha": 98299,
+      "beta": 557047,
+      "coefficient": -0.013592629879251436,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.013592629879250848,
+      "alpha": 557047,
+      "beta": 98299,
+      "coefficient": -0.013592629879250848,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.013567600764599466,
+      "alpha": 176127,
+      "beta": 57343,
+      "coefficient": 0.013567600764599466,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.013567600764599088,
+      "alpha": 57343,
+      "beta": 176127,
+      "coefficient": 0.013567600764599088,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.013550814032411807,
+      "alpha": 65471,
+      "beta": 540671,
+      "coefficient": 0.013550814032411807,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.013550814032407656,
+      "alpha": 540671,
+      "beta": 65471,
+      "coefficient": 0.013550814032407656,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.013342975166143469,
+      "alpha": 683007,
+      "beta": 32767,
+      "coefficient": 0.013342975166143469,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.013342975166142548,
+      "alpha": 32767,
+      "beta": 683007,
+      "coefficient": 0.013342975166142548,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.013331626170202348,
+      "alpha": 315391,
+      "beta": 32767,
+      "coefficient": -0.013331626170202348,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.013331626170202279,
+      "alpha": 32767,
+      "beta": 315391,
+      "coefficient": -0.013331626170202279,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.013245585642577504,
+      "alpha": 557047,
+      "beta": 557047,
+      "coefficient": 0.013245585642577504,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.013223324654691462,
+      "alpha": 65503,
+      "beta": 128959,
+      "coefficient": -0.013223324654691462,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.013223324654687587,
+      "alpha": 128959,
+      "beta": 65503,
+      "coefficient": -0.013223324654687587,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.01307423750015903,
+      "alpha": 49151,
+      "beta": 588767,
+      "coefficient": -0.01307423750015903,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.01307423750015803,
+      "alpha": 588767,
+      "beta": 49151,
+      "coefficient": -0.01307423750015803,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.012957268618633411,
+      "alpha": 98299,
+      "beta": 98299,
+      "coefficient": 0.012957268618633411,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.012840857867914493,
+      "alpha": 155647,
+      "beta": 65471,
+      "coefficient": -0.012840857867914493,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.012840857867914321,
+      "alpha": 65471,
+      "beta": 155647,
+      "coefficient": -0.012840857867914321,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.012831420566008112,
+      "alpha": 65471,
+      "beta": 128991,
+      "coefficient": -0.012831420566008112,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.012831420566004111,
+      "alpha": 128991,
+      "beta": 65471,
+      "coefficient": -0.012831420566004111,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.012769369560738365,
+      "alpha": 57343,
+      "beta": 163327,
+      "coefficient": 0.012769369560738365,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.012769369560737001,
+      "alpha": 163327,
+      "beta": 57343,
+      "coefficient": 0.012769369560737001,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.012735987097312808,
+      "alpha": 32767,
+      "beta": 163583,
+      "coefficient": 0.012735987097312808,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "absolute_coefficient": 0.012735987097311566,
+      "alpha": 163583,
+      "beta": 32767,
+      "coefficient": 0.012735987097311566,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "absolute_coefficient": 0.012734615793918972,
+      "alpha": 307199,
+      "beta": 65533,
+      "coefficient": 0.012734615793918972,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.012734615793918087,
+      "alpha": 65533,
+      "beta": 307199,
+      "coefficient": 0.012734615793918087,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.012705928819677758,
+      "alpha": 32767,
+      "beta": 356223,
+      "coefficient": 0.012705928819677758,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.012705928819673957,
+      "alpha": 356223,
+      "beta": 32767,
+      "coefficient": 0.012705928819673957,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.012690932713885002,
+      "alpha": 130045,
+      "beta": 555007,
+      "coefficient": -0.012690932713885002,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.01269093271388163,
+      "alpha": 555007,
+      "beta": 130045,
+      "coefficient": -0.01269093271388163,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.012610812444783489,
+      "alpha": 310783,
+      "beta": 49151,
+      "coefficient": 0.012610812444783489,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.01261081244478247,
+      "alpha": 49151,
+      "beta": 310783,
+      "coefficient": 0.01261081244478247,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.012604991862479464,
+      "alpha": 61439,
+      "beta": 32767,
+      "coefficient": 0.012604991862479464,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "absolute_coefficient": 0.012604991862478867,
+      "alpha": 32767,
+      "beta": 61439,
+      "coefficient": 0.012604991862478867,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "absolute_coefficient": 0.012576966765962334,
+      "alpha": 98295,
+      "beta": 557051,
+      "coefficient": -0.012576966765962334,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.012576966765961829,
+      "alpha": 557051,
+      "beta": 98295,
+      "coefficient": -0.012576966765961829,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.012493707306780146,
+      "alpha": 557051,
+      "beta": 557051,
+      "coefficient": 0.012493707306780146,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.012485385939675816,
+      "alpha": 49151,
+      "beta": 184319,
+      "coefficient": 0.012485385939675816,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.012485385939674614,
+      "alpha": 184319,
+      "beta": 49151,
+      "coefficient": 0.012485385939674614,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.012455739847905939,
+      "alpha": 113663,
+      "beta": 65533,
+      "coefficient": -0.012455739847905939,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.012455739847903855,
+      "alpha": 65533,
+      "beta": 113663,
+      "coefficient": -0.012455739847903855,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.012320624215403581,
+      "alpha": 557039,
+      "beta": 65533,
+      "coefficient": -0.012320624215403581,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.012320624215403215,
+      "alpha": 65533,
+      "beta": 557039,
+      "coefficient": -0.012320624215403215,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.012202383989413885,
+      "alpha": 65533,
+      "beta": 587711,
+      "coefficient": 0.012202383989413885,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.012202383989412554,
+      "alpha": 587711,
+      "beta": 65533,
+      "coefficient": 0.012202383989412554,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.012200151849817022,
+      "alpha": 192479,
+      "beta": 65503,
+      "coefficient": 0.012200151849817022,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.012200151849816808,
+      "alpha": 65503,
+      "beta": 192479,
+      "coefficient": 0.012200151849816808,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.012151124652149133,
+      "alpha": 57343,
+      "beta": 588735,
+      "coefficient": 0.012151124652149133,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.012151124652148853,
+      "alpha": 588735,
+      "beta": 57343,
+      "coefficient": 0.012151124652148853,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.012090835798817867,
+      "alpha": 32767,
+      "beta": 65531,
+      "coefficient": -0.012090835798817867,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "absolute_coefficient": 0.012090835798815296,
+      "alpha": 65531,
+      "beta": 32767,
+      "coefficient": -0.012090835798815296,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "absolute_coefficient": 0.012003313981650252,
+      "alpha": 572415,
+      "beta": 57343,
+      "coefficient": 0.012003313981650252,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.012003313981649975,
+      "alpha": 57343,
+      "beta": 572415,
+      "coefficient": 0.012003313981649975,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.01197171179957607,
+      "alpha": 130045,
+      "beta": 130045,
+      "coefficient": 0.01197171179957607,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.011883927924925625,
+      "alpha": 294847,
+      "beta": 61439,
+      "coefficient": -0.011883927924925625,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.011883927924925083,
+      "alpha": 61439,
+      "beta": 294847,
+      "coefficient": -0.011883927924925083,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.011815309553975972,
+      "alpha": 323581,
+      "beta": 98175,
+      "coefficient": -0.011815309553975972,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.011815309553974465,
+      "alpha": 98175,
+      "beta": 323581,
+      "coefficient": -0.011815309553974465,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.011808821782351726,
+      "alpha": 65533,
+      "beta": 65533,
+      "coefficient": -0.011808821782351726,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.01177456373599823,
+      "alpha": 817663,
+      "beta": 32767,
+      "coefficient": 0.01177456373599823,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.011774563735998212,
+      "alpha": 32767,
+      "beta": 817663,
+      "coefficient": 0.011774563735998212,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.011711806309486292,
+      "alpha": 49151,
+      "beta": 580607,
+      "coefficient": 0.011711806309486292,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.011711806309486138,
+      "alpha": 580607,
+      "beta": 49151,
+      "coefficient": 0.011711806309486138,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.011703998805186374,
+      "alpha": 98239,
+      "beta": 98239,
+      "coefficient": 0.011703998805186374,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.011670835094970444,
+      "alpha": 555007,
+      "beta": 557054,
+      "coefficient": 0.011670835094970444,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.011670835094970387,
+      "alpha": 557054,
+      "beta": 555007,
+      "coefficient": 0.011670835094970387,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.011668723974224757,
+      "alpha": 98239,
+      "beta": 81919,
+      "coefficient": -0.011668723974224757,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.01166872397422356,
+      "alpha": 81919,
+      "beta": 98239,
+      "coefficient": -0.01166872397422356,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.011547681789357502,
+      "alpha": 159743,
+      "beta": 98239,
+      "coefficient": -0.011547681789357502,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.01154768178935613,
+      "alpha": 98239,
+      "beta": 159743,
+      "coefficient": -0.01154768178935613,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.01152959416833657,
+      "alpha": 57343,
+      "beta": 128959,
+      "coefficient": -0.01152959416833657,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.011529594168332385,
+      "alpha": 128959,
+      "beta": 57343,
+      "coefficient": -0.011529594168332385,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.011518203478104052,
+      "alpha": 49151,
+      "beta": 63487,
+      "coefficient": 0.011518203478104052,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.011518203478103515,
+      "alpha": 63487,
+      "beta": 49151,
+      "coefficient": 0.011518203478103515,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.011514565823354033,
+      "alpha": 371711,
+      "beta": 65471,
+      "coefficient": 0.011514565823354033,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.011514565823353818,
+      "alpha": 65471,
+      "beta": 371711,
+      "coefficient": 0.011514565823353818,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.011510860402673235,
+      "alpha": 97279,
+      "beta": 63487,
+      "coefficient": -0.011510860402673235,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.011510860402669725,
+      "alpha": 63487,
+      "beta": 97279,
+      "coefficient": -0.011510860402669725,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.01146549450321616,
+      "alpha": 388031,
+      "beta": 65471,
+      "coefficient": -0.01146549450321616,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.011465494503215408,
+      "alpha": 65471,
+      "beta": 388031,
+      "coefficient": -0.011465494503215408,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.011437703591409264,
+      "alpha": 588797,
+      "beta": 192509,
+      "coefficient": -0.011437703591409264,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.011437703591408064,
+      "alpha": 192509,
+      "beta": 588797,
+      "coefficient": -0.011437703591408064,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.011419545163215042,
+      "alpha": 61439,
+      "beta": 278527,
+      "coefficient": 0.011419545163215042,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.01141954516321391,
+      "alpha": 278527,
+      "beta": 61439,
+      "coefficient": 0.01141954516321391,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.011251487831411713,
+      "alpha": 323581,
+      "beta": 323581,
+      "coefficient": 0.011251487831411713,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.011227181161233387,
+      "alpha": 557023,
+      "beta": 557023,
+      "coefficient": 0.011227181161233387,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.011220687250137376,
+      "alpha": 310783,
+      "beta": 65503,
+      "coefficient": -0.011220687250137376,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.01122068725013698,
+      "alpha": 65503,
+      "beta": 310783,
+      "coefficient": -0.01122068725013698,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.011183269997860977,
+      "alpha": 98271,
+      "beta": 98271,
+      "coefficient": 0.011183269997860977,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.011179300139202632,
+      "alpha": 196063,
+      "beta": 32767,
+      "coefficient": -0.011179300139202632,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.011179300139200826,
+      "alpha": 32767,
+      "beta": 196063,
+      "coefficient": -0.011179300139200826,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.011153506262081855,
+      "alpha": 371711,
+      "beta": 49151,
+      "coefficient": -0.011153506262081855,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.011153506262081201,
+      "alpha": 49151,
+      "beta": 371711,
+      "coefficient": -0.011153506262081201,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.01109429851496536,
+      "alpha": 556927,
+      "beta": 556031,
+      "coefficient": -0.01109429851496536,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.011094298514964896,
+      "alpha": 556031,
+      "beta": 556927,
+      "coefficient": -0.011094298514964896,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.011071786248184936,
+      "alpha": 323581,
+      "beta": 163327,
+      "coefficient": -0.011071786248184936,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.0110717862481848,
+      "alpha": 163327,
+      "beta": 323581,
+      "coefficient": -0.0110717862481848,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.011029376464574001,
+      "alpha": 196093,
+      "beta": 290815,
+      "coefficient": -0.011029376464574001,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.01102937646457242,
+      "alpha": 290815,
+      "beta": 196093,
+      "coefficient": -0.01102937646457242,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.01100364066686793,
+      "alpha": 556927,
+      "beta": 159743,
+      "coefficient": -0.01100364066686793,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.011003640666863762,
+      "alpha": 159743,
+      "beta": 556927,
+      "coefficient": -0.011003640666863762,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.010979357347418856,
+      "alpha": 163837,
+      "beta": 61439,
+      "coefficient": -0.010979357347418856,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.010979357347417609,
+      "alpha": 61439,
+      "beta": 163837,
+      "coefficient": -0.010979357347417609,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.010915265740705808,
+      "alpha": 290815,
+      "beta": 98287,
+      "coefficient": 0.010915265740705808,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.010915265740702444,
+      "alpha": 98287,
+      "beta": 290815,
+      "coefficient": 0.010915265740702444,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.010901957256201791,
+      "alpha": 129983,
+      "beta": 130015,
+      "coefficient": -0.010901957256201791,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.01090195725620178,
+      "alpha": 130015,
+      "beta": 129983,
+      "coefficient": -0.01090195725620178,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.010834215246676878,
+      "alpha": 147455,
+      "beta": 63487,
+      "coefficient": 0.010834215246676878,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.010834215246676271,
+      "alpha": 63487,
+      "beta": 147455,
+      "coefficient": 0.010834215246676271,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.010817090644775292,
+      "alpha": 556031,
+      "beta": 98271,
+      "coefficient": 0.010817090644775292,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.010817090644772471,
+      "alpha": 98271,
+      "beta": 556031,
+      "coefficient": 0.010817090644772471,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.010722887393189563,
+      "alpha": 32767,
+      "beta": 813055,
+      "coefficient": 0.010722887393189563,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.010722887393186787,
+      "alpha": 813055,
+      "beta": 32767,
+      "coefficient": 0.010722887393186787,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.010699671509127396,
+      "alpha": 294847,
+      "beta": 294847,
+      "coefficient": 0.010699671509127396,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.010690840744595639,
+      "alpha": 188413,
+      "beta": 155647,
+      "coefficient": 0.010690840744595639,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.010690840744595169,
+      "alpha": 155647,
+      "beta": 188413,
+      "coefficient": 0.010690840744595169,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.010685596780428073,
+      "alpha": 64511,
+      "beta": 98239,
+      "coefficient": 0.010685596780428073,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.010685596780425854,
+      "alpha": 98239,
+      "beta": 64511,
+      "coefficient": 0.010685596780425854,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.01068339537716191,
+      "alpha": 130015,
+      "beta": 113663,
+      "coefficient": -0.01068339537716191,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.010683395377161531,
+      "alpha": 113663,
+      "beta": 130015,
+      "coefficient": -0.010683395377161531,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.010599027823963244,
+      "alpha": 32767,
+      "beta": 573375,
+      "coefficient": -0.010599027823963244,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.010599027823958499,
+      "alpha": 573375,
+      "beta": 32767,
+      "coefficient": -0.010599027823958499,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.010579654985447001,
+      "alpha": 290815,
+      "beta": 63487,
+      "coefficient": 0.010579654985447001,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.010579654985446458,
+      "alpha": 63487,
+      "beta": 290815,
+      "coefficient": 0.010579654985446458,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.010559199226678048,
+      "alpha": 65534,
+      "beta": 63487,
+      "coefficient": -0.010559199226678048,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.01055919922667774,
+      "alpha": 63487,
+      "beta": 65534,
+      "coefficient": -0.01055919922667774,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.010552664747938176,
+      "alpha": 588797,
+      "beta": 588797,
+      "coefficient": -0.010552664747938176,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.010527397001120943,
+      "alpha": 184319,
+      "beta": 65503,
+      "coefficient": -0.010527397001120943,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.010527397001120466,
+      "alpha": 65503,
+      "beta": 184319,
+      "coefficient": -0.010527397001120466,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.01048336289332,
+      "alpha": 98287,
+      "beta": 98287,
+      "coefficient": 0.01048336289332,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.010483021868672627,
+      "alpha": 388031,
+      "beta": 49151,
+      "coefficient": 0.010483021868672627,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.010483021868672384,
+      "alpha": 49151,
+      "beta": 388031,
+      "coefficient": 0.010483021868672384,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.01047460448692117,
+      "alpha": 130941,
+      "beta": 290815,
+      "coefficient": -0.01047460448692117,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.010474604486921025,
+      "alpha": 290815,
+      "beta": 130941,
+      "coefficient": -0.010474604486921025,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.010474402800007419,
+      "alpha": 323519,
+      "beta": 323551,
+      "coefficient": -0.010474402800007419,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.01047440280000737,
+      "alpha": 323551,
+      "beta": 323519,
+      "coefficient": -0.01047440280000737,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.01047013602269893,
+      "alpha": 571391,
+      "beta": 571391,
+      "coefficient": -0.01047013602269893,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.010449231990095334,
+      "alpha": 163583,
+      "beta": 96255,
+      "coefficient": 0.010449231990095334,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.01044923199009327,
+      "alpha": 96255,
+      "beta": 163583,
+      "coefficient": 0.01044923199009327,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.010428936259832322,
+      "alpha": 130015,
+      "beta": 323519,
+      "coefficient": 0.010428936259832322,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.010428936259831626,
+      "alpha": 323519,
+      "beta": 130015,
+      "coefficient": 0.010428936259831626,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.010419659273568827,
+      "alpha": 65534,
+      "beta": 65534,
+      "coefficient": 0.010419659273568827,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.010393773837570886,
+      "alpha": 129983,
+      "beta": 571391,
+      "coefficient": 0.010393773837570886,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.01039377383756895,
+      "alpha": 571391,
+      "beta": 129983,
+      "coefficient": 0.01039377383756895,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.010376486761688787,
+      "alpha": 113663,
+      "beta": 571391,
+      "coefficient": 0.010376486761688787,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.01037648676168617,
+      "alpha": 571391,
+      "beta": 113663,
+      "coefficient": 0.01037648676168617,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.010369325017189067,
+      "alpha": 65503,
+      "beta": 588767,
+      "coefficient": 0.010369325017189067,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.010369325017188806,
+      "alpha": 588767,
+      "beta": 65503,
+      "coefficient": 0.010369325017188806,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.010306610211424847,
+      "alpha": 97279,
+      "beta": 587773,
+      "coefficient": -0.010306610211424847,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.010306610211422752,
+      "alpha": 587773,
+      "beta": 97279,
+      "coefficient": -0.010306610211422752,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.010271457874780914,
+      "alpha": 129983,
+      "beta": 587711,
+      "coefficient": 0.010271457874780914,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.0102714578747788,
+      "alpha": 587711,
+      "beta": 129983,
+      "coefficient": 0.0102714578747788,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.010179841023308638,
+      "alpha": 192509,
+      "beta": 192509,
+      "coefficient": -0.010179841023308638,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.010157883497322178,
+      "alpha": 129021,
+      "beta": 65533,
+      "coefficient": 0.010157883497322178,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.010157883497320348,
+      "alpha": 65533,
+      "beta": 129021,
+      "coefficient": 0.010157883497320348,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.010137719406689361,
+      "alpha": 227839,
+      "beta": 32767,
+      "coefficient": 0.010137719406689361,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.010137719406689083,
+      "alpha": 32767,
+      "beta": 227839,
+      "coefficient": 0.010137719406689083,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.010136319097952777,
+      "alpha": 130045,
+      "beta": 323581,
+      "coefficient": -0.010136319097952777,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.010136319097951834,
+      "alpha": 323581,
+      "beta": 130045,
+      "coefficient": -0.010136319097951834,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.010130570187282589,
+      "alpha": 129983,
+      "beta": 323551,
+      "coefficient": 0.010130570187282589,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.010130570187281753,
+      "alpha": 323551,
+      "beta": 129983,
+      "coefficient": 0.010130570187281753,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.010121556678177001,
+      "alpha": 32767,
+      "beta": 188351,
+      "coefficient": 0.010121556678177001,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.01012155667817512,
+      "alpha": 188351,
+      "beta": 32767,
+      "coefficient": 0.01012155667817512,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.01011616777517646,
+      "alpha": 65533,
+      "beta": 81919,
+      "coefficient": -0.01011616777517646,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.010116167775169018,
+      "alpha": 81919,
+      "beta": 65533,
+      "coefficient": -0.010116167775169018,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.010112779407529351,
+      "alpha": 65471,
+      "beta": 112639,
+      "coefficient": -0.010112779407529351,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.010112779407525684,
+      "alpha": 112639,
+      "beta": 65471,
+      "coefficient": -0.010112779407525684,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.010078037910373244,
+      "alpha": 179711,
+      "beta": 65533,
+      "coefficient": -0.010078037910373244,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.010078037910371575,
+      "alpha": 65533,
+      "beta": 179711,
+      "coefficient": -0.010078037910371575,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.010059060834397263,
+      "alpha": 163583,
+      "beta": 294399,
+      "coefficient": 0.010059060834397263,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.010059060834397216,
+      "alpha": 294399,
+      "beta": 163583,
+      "coefficient": 0.010059060834397216,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.010042805445817676,
+      "alpha": 323581,
+      "beta": 555007,
+      "coefficient": 0.010042805445817676,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.010042805445815308,
+      "alpha": 555007,
+      "beta": 323581,
+      "coefficient": 0.010042805445815308,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.009947017055360597,
+      "alpha": 323551,
+      "beta": 307199,
+      "coefficient": -0.009947017055360597,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.009947017055360314,
+      "alpha": 307199,
+      "beta": 323551,
+      "coefficient": -0.009947017055360314,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.00994142469231878,
+      "alpha": 64511,
+      "beta": 96255,
+      "coefficient": -0.00994142469231878,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.009941424692313858,
+      "alpha": 96255,
+      "beta": 64511,
+      "coefficient": -0.009941424692313858,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.009936665843891584,
+      "alpha": 49151,
+      "beta": 128991,
+      "coefficient": 0.009936665843891584,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.009936665843887787,
+      "alpha": 128991,
+      "beta": 49151,
+      "coefficient": 0.009936665843887787,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.009925367470121021,
+      "alpha": 163327,
+      "beta": 98175,
+      "coefficient": 0.009925367470121021,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.009925367470118938,
+      "alpha": 98175,
+      "beta": 163327,
+      "coefficient": 0.009925367470118938,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.009917975749924814,
+      "alpha": 81919,
+      "beta": 98271,
+      "coefficient": -0.009917975749924814,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.00991797574992451,
+      "alpha": 98271,
+      "beta": 81919,
+      "coefficient": -0.00991797574992451,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.009883125028461302,
+      "alpha": 32767,
+      "beta": 573407,
+      "coefficient": 0.009883125028461302,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.009883125028461014,
+      "alpha": 573407,
+      "beta": 32767,
+      "coefficient": 0.009883125028461014,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.009842226244969212,
+      "alpha": 81919,
+      "beta": 64511,
+      "coefficient": -0.009842226244969212,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.009842226244967878,
+      "alpha": 64511,
+      "beta": 81919,
+      "coefficient": -0.009842226244967878,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.00979851221588261,
+      "alpha": 327103,
+      "beta": 65503,
+      "coefficient": -0.00979851221588261,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.009798512215882321,
+      "alpha": 65503,
+      "beta": 327103,
+      "coefficient": -0.009798512215882321,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.009759516367262187,
+      "alpha": 65503,
+      "beta": 580607,
+      "coefficient": -0.009759516367262187,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.009759516367261847,
+      "alpha": 580607,
+      "beta": 65503,
+      "coefficient": -0.009759516367261847,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.009744458403038538,
+      "alpha": 113663,
+      "beta": 323551,
+      "coefficient": 0.009744458403038538,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.009744458403037958,
+      "alpha": 323551,
+      "beta": 113663,
+      "coefficient": 0.009744458403037958,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.009732481589240742,
+      "alpha": 323519,
+      "beta": 571391,
+      "coefficient": -0.009732481589240742,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.00973248158923872,
+      "alpha": 571391,
+      "beta": 323519,
+      "coefficient": -0.00973248158923872,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.009718736090287202,
+      "alpha": 130015,
+      "beta": 307199,
+      "coefficient": 0.009718736090287202,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.009718736090286915,
+      "alpha": 307199,
+      "beta": 130015,
+      "coefficient": 0.009718736090286915,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.00969247831957867,
+      "alpha": 49151,
+      "beta": 327135,
+      "coefficient": 0.00969247831957867,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.009692478319578141,
+      "alpha": 327135,
+      "beta": 49151,
+      "coefficient": 0.009692478319578141,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.009631367416167165,
+      "alpha": 65471,
+      "beta": 327135,
+      "coefficient": -0.009631367416167165,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.009631367416166537,
+      "alpha": 327135,
+      "beta": 65471,
+      "coefficient": -0.009631367416166537,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.009629875115700199,
+      "alpha": 715773,
+      "beta": 65533,
+      "coefficient": -0.009629875115700199,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.009629875115699911,
+      "alpha": 65533,
+      "beta": 715773,
+      "coefficient": -0.009629875115699911,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.00962661900493313,
+      "alpha": 96255,
+      "beta": 96255,
+      "coefficient": 0.00962661900493313,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.009608985753366328,
+      "alpha": 192479,
+      "beta": 57343,
+      "coefficient": 0.009608985753366328,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.009608985753366163,
+      "alpha": 57343,
+      "beta": 192479,
+      "coefficient": 0.009608985753366163,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.00960583753852858,
+      "alpha": 555007,
+      "beta": 557023,
+      "coefficient": 0.00960583753852858,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.009605837538526738,
+      "alpha": 557023,
+      "beta": 555007,
+      "coefficient": 0.009605837538526738,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.009602708794099976,
+      "alpha": 557054,
+      "beta": 65471,
+      "coefficient": -0.009602708794099976,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.009602708794098068,
+      "alpha": 65471,
+      "beta": 557054,
+      "coefficient": -0.009602708794098068,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.009550408358521856,
+      "alpha": 113663,
+      "beta": 587711,
+      "coefficient": 0.009550408358521856,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.009550408358519898,
+      "alpha": 587711,
+      "beta": 113663,
+      "coefficient": 0.009550408358519898,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.009533417792715116,
+      "alpha": 557023,
+      "beta": 98175,
+      "coefficient": 0.009533417792715116,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.009533417792714365,
+      "alpha": 98175,
+      "beta": 557023,
+      "coefficient": 0.009533417792714365,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.009464547994710071,
+      "alpha": 130941,
+      "beta": 97279,
+      "coefficient": 0.009464547994710071,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.009464547994710023,
+      "alpha": 97279,
+      "beta": 130941,
+      "coefficient": 0.009464547994710023,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.009372450491473772,
+      "alpha": 556031,
+      "beta": 64511,
+      "coefficient": 0.009372450491473772,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.009372450491473264,
+      "alpha": 64511,
+      "beta": 556031,
+      "coefficient": 0.009372450491473264,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.009362431765224123,
+      "alpha": 540671,
+      "beta": 155647,
+      "coefficient": -0.009362431765224123,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.00936243176522291,
+      "alpha": 155647,
+      "beta": 540671,
+      "coefficient": -0.00936243176522291,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.009342925465644596,
+      "alpha": 323519,
+      "beta": 587711,
+      "coefficient": -0.009342925465644596,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.009342925465643186,
+      "alpha": 587711,
+      "beta": 323519,
+      "coefficient": -0.009342925465643186,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.00932578819368429,
+      "alpha": 81919,
+      "beta": 81919,
+      "coefficient": 0.00932578819368429,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.009316270061549907,
+      "alpha": 96255,
+      "beta": 294399,
+      "coefficient": 0.009316270061549907,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.009316270061548847,
+      "alpha": 294399,
+      "beta": 96255,
+      "coefficient": 0.009316270061548847,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.009301733310813996,
+      "alpha": 587773,
+      "beta": 555007,
+      "coefficient": 0.009301733310813996,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.009301733310813708,
+      "alpha": 555007,
+      "beta": 587773,
+      "coefficient": 0.009301733310813708,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.009292300862574576,
+      "alpha": 121855,
+      "beta": 65533,
+      "coefficient": 0.009292300862574576,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.009292300862574186,
+      "alpha": 65533,
+      "beta": 121855,
+      "coefficient": 0.009292300862574186,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.009289190450824871,
+      "alpha": 121855,
+      "beta": 129983,
+      "coefficient": 0.009289190450824871,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.009289190450824332,
+      "alpha": 129983,
+      "beta": 121855,
+      "coefficient": 0.009289190450824332,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.009276430241521876,
+      "alpha": 65534,
+      "beta": 49151,
+      "coefficient": 0.009276430241521876,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.009276430241521475,
+      "alpha": 49151,
+      "beta": 65534,
+      "coefficient": 0.009276430241521475,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.0092738233383216,
+      "alpha": 98175,
+      "beta": 130045,
+      "coefficient": 0.0092738233383216,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.009273823338321175,
+      "alpha": 130045,
+      "beta": 98175,
+      "coefficient": 0.009273823338321175,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.009233631467399087,
+      "alpha": 32767,
+      "beta": 98239,
+      "coefficient": 0.009233631467399087,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "absolute_coefficient": 0.0092336314673845,
+      "alpha": 98239,
+      "beta": 32767,
+      "coefficient": 0.0092336314673845,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "absolute_coefficient": 0.009193311542189395,
+      "alpha": 315391,
+      "beta": 65533,
+      "coefficient": -0.009193311542189395,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.009193311542188307,
+      "alpha": 65533,
+      "beta": 315391,
+      "coefficient": -0.009193311542188307,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.009189674391886305,
+      "alpha": 65407,
+      "beta": 98239,
+      "coefficient": 0.009189674391886305,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.009189674391883545,
+      "alpha": 98239,
+      "beta": 65407,
+      "coefficient": 0.009189674391883545,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.009187779460088884,
+      "alpha": 32767,
+      "beta": 557039,
+      "coefficient": 0.009187779460088884,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "absolute_coefficient": 0.009187779460075342,
+      "alpha": 557039,
+      "beta": 32767,
+      "coefficient": 0.009187779460075342,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "absolute_coefficient": 0.009100910101958801,
+      "alpha": 179711,
+      "beta": 32767,
+      "coefficient": -0.009100910101958801,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.009100910101957975,
+      "alpha": 32767,
+      "beta": 179711,
+      "coefficient": -0.009100910101957975,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.009046846492782356,
+      "alpha": 196031,
+      "beta": 323519,
+      "coefficient": 0.009046846492782356,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.00904684649278198,
+      "alpha": 323519,
+      "beta": 196031,
+      "coefficient": 0.00904684649278198,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.009044029628051566,
+      "alpha": 294783,
+      "beta": 294783,
+      "coefficient": 0.009044029628051566,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.009028135525893618,
+      "alpha": 114559,
+      "beta": 114559,
+      "coefficient": -0.009028135525893618,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.00901674733707778,
+      "alpha": 589790,
+      "beta": 32767,
+      "coefficient": -0.00901674733707778,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.009016747337077292,
+      "alpha": 32767,
+      "beta": 589790,
+      "coefficient": -0.009016747337077292,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.00893031833890772,
+      "alpha": 307199,
+      "beta": 571391,
+      "coefficient": -0.00893031833890772,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.008930318338905485,
+      "alpha": 571391,
+      "beta": 307199,
+      "coefficient": -0.008930318338905485,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.008913516346274972,
+      "alpha": 113663,
+      "beta": 121855,
+      "coefficient": 0.008913516346274972,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.00891351634627458,
+      "alpha": 121855,
+      "beta": 113663,
+      "coefficient": 0.00891351634627458,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.008906923602556328,
+      "alpha": 64511,
+      "beta": 159743,
+      "coefficient": 0.008906923602556328,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.00890692360255554,
+      "alpha": 159743,
+      "beta": 64511,
+      "coefficient": 0.00890692360255554,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.0088692240412884,
+      "alpha": 294879,
+      "beta": 61439,
+      "coefficient": -0.0088692240412884,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.008869224041288346,
+      "alpha": 61439,
+      "beta": 294879,
+      "coefficient": -0.008869224041288346,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.008858640227824793,
+      "alpha": 184319,
+      "beta": 57343,
+      "coefficient": -0.008858640227824793,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.008858640227824335,
+      "alpha": 57343,
+      "beta": 184319,
+      "coefficient": -0.008858640227824335,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.008755477311269605,
+      "alpha": 159743,
+      "beta": 163583,
+      "coefficient": -0.008755477311269605,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.008755477311269112,
+      "alpha": 163583,
+      "beta": 159743,
+      "coefficient": -0.008755477311269112,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.008697340432754365,
+      "alpha": 556927,
+      "beta": 98239,
+      "coefficient": -0.008697340432754365,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.008697340432753256,
+      "alpha": 98239,
+      "beta": 556927,
+      "coefficient": -0.008697340432753256,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.00867048808055823,
+      "alpha": 315391,
+      "beta": 323519,
+      "coefficient": 0.00867048808055823,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.008670488080557702,
+      "alpha": 323519,
+      "beta": 315391,
+      "coefficient": 0.008670488080557702,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.008667727432161581,
+      "alpha": 96255,
+      "beta": 557039,
+      "coefficient": -0.008667727432161581,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.008667727432161045,
+      "alpha": 557039,
+      "beta": 96255,
+      "coefficient": -0.008667727432161045,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.008627872919957777,
+      "alpha": 32767,
+      "beta": 114671,
+      "coefficient": -0.008627872919957777,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.008627872919956628,
+      "alpha": 114671,
+      "beta": 32767,
+      "coefficient": -0.008627872919956628,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.008624517190920788,
+      "alpha": 192509,
+      "beta": 96255,
+      "coefficient": 0.008624517190920788,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.008624517190916175,
+      "alpha": 96255,
+      "beta": 192509,
+      "coefficient": 0.008624517190916175,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.008600167682456111,
+      "alpha": 121855,
+      "beta": 323519,
+      "coefficient": -0.008600167682456111,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.008600167682455138,
+      "alpha": 323519,
+      "beta": 121855,
+      "coefficient": -0.008600167682455138,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.008599197227598422,
+      "alpha": 65471,
+      "beta": 318975,
+      "coefficient": 0.008599197227598422,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.008599197227597777,
+      "alpha": 318975,
+      "beta": 65471,
+      "coefficient": 0.008599197227597777,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.008597880746183013,
+      "alpha": 64511,
+      "beta": 557053,
+      "coefficient": -0.008597880746183013,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.008597880746181251,
+      "alpha": 557053,
+      "beta": 64511,
+      "coefficient": -0.008597880746181251,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.008577494639380819,
+      "alpha": 65407,
+      "beta": 90111,
+      "coefficient": 0.008577494639380819,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.008577494639377197,
+      "alpha": 90111,
+      "beta": 65407,
+      "coefficient": 0.008577494639377197,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.008557788095400965,
+      "alpha": 32767,
+      "beta": 130879,
+      "coefficient": -0.008557788095400965,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.00855778809539794,
+      "alpha": 130879,
+      "beta": 32767,
+      "coefficient": -0.00855778809539794,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.008553803439031091,
+      "alpha": 65533,
+      "beta": 454141,
+      "coefficient": 0.008553803439031091,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.00855380343903074,
+      "alpha": 454141,
+      "beta": 65533,
+      "coefficient": 0.00855380343903074,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.008549536228883851,
+      "alpha": 294399,
+      "beta": 98271,
+      "coefficient": -0.008549536228883851,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.008549536228881409,
+      "alpha": 98271,
+      "beta": 294399,
+      "coefficient": -0.008549536228881409,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.00847410192664637,
+      "alpha": 294879,
+      "beta": 294879,
+      "coefficient": 0.00847410192664637,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.008427624515082418,
+      "alpha": 129983,
+      "beta": 315391,
+      "coefficient": -0.008427624515082418,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.0084276245150822,
+      "alpha": 315391,
+      "beta": 129983,
+      "coefficient": -0.0084276245150822,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.008343271388358319,
+      "alpha": 557039,
+      "beta": 556031,
+      "coefficient": 0.008343271388358319,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.00834327138835813,
+      "alpha": 556031,
+      "beta": 557039,
+      "coefficient": 0.00834327138835813,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.008333457077057915,
+      "alpha": 163711,
+      "beta": 163711,
+      "coefficient": 0.008333457077057915,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.0083251068339529,
+      "alpha": 196093,
+      "beta": 97279,
+      "coefficient": 0.0083251068339529,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.008325106833952092,
+      "alpha": 97279,
+      "beta": 196093,
+      "coefficient": 0.008325106833952092,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.008291405826859555,
+      "alpha": 129983,
+      "beta": 196031,
+      "coefficient": -0.008291405826859555,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.008291405826859102,
+      "alpha": 196031,
+      "beta": 129983,
+      "coefficient": -0.008291405826859102,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.008266119378868134,
+      "alpha": 307199,
+      "beta": 587711,
+      "coefficient": -0.008266119378868134,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.0082661193788665,
+      "alpha": 587711,
+      "beta": 307199,
+      "coefficient": -0.0082661193788665,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.008264788444398674,
+      "alpha": 63487,
+      "beta": 98175,
+      "coefficient": -0.008264788444398674,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.008264788444396313,
+      "alpha": 98175,
+      "beta": 63487,
+      "coefficient": -0.008264788444396313,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.00825018134862778,
+      "alpha": 179711,
+      "beta": 323519,
+      "coefficient": 0.00825018134862778,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.008250181348627636,
+      "alpha": 323519,
+      "beta": 179711,
+      "coefficient": 0.008250181348627636,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.008222138869404767,
+      "alpha": 556991,
+      "beta": 63487,
+      "coefficient": -0.008222138869404767,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.008222138869403057,
+      "alpha": 63487,
+      "beta": 556991,
+      "coefficient": -0.008222138869403057,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.00818966096775324,
+      "alpha": 63487,
+      "beta": 540671,
+      "coefficient": -0.00818966096775324,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.008189660967750003,
+      "alpha": 540671,
+      "beta": 63487,
+      "coefficient": -0.008189660967750003,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.008154771129166351,
+      "alpha": 65503,
+      "beta": 128991,
+      "coefficient": -0.008154771129166351,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.008154771129163107,
+      "alpha": 128991,
+      "beta": 65503,
+      "coefficient": -0.008154771129163107,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.00813045631729642,
+      "alpha": 65527,
+      "beta": 552959,
+      "coefficient": 0.00813045631729642,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.008130456317296215,
+      "alpha": 552959,
+      "beta": 65527,
+      "coefficient": 0.008130456317296215,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.008116955287449606,
+      "alpha": 90111,
+      "beta": 32767,
+      "coefficient": 0.008116955287449606,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "absolute_coefficient": 0.008116955287448808,
+      "alpha": 32767,
+      "beta": 90111,
+      "coefficient": 0.008116955287448808,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "absolute_coefficient": 0.008106736359233667,
+      "alpha": 63487,
+      "beta": 188413,
+      "coefficient": 0.008106736359233667,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.00810673635923352,
+      "alpha": 188413,
+      "beta": 63487,
+      "coefficient": 0.00810673635923352,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.008104919399437296,
+      "alpha": 192509,
+      "beta": 129021,
+      "coefficient": 0.008104919399437296,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.008104919399435072,
+      "alpha": 129021,
+      "beta": 192509,
+      "coefficient": 0.008104919399435072,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.008077078152531477,
+      "alpha": 327103,
+      "beta": 57343,
+      "coefficient": -0.008077078152531477,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.008077078152531177,
+      "alpha": 57343,
+      "beta": 327103,
+      "coefficient": -0.008077078152531177,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.008055753279711203,
+      "alpha": 286719,
+      "beta": 61439,
+      "coefficient": -0.008055753279711203,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.008055753279709107,
+      "alpha": 61439,
+      "beta": 286719,
+      "coefficient": -0.008055753279709107,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.008048642970889584,
+      "alpha": 179711,
+      "beta": 307199,
+      "coefficient": 0.008048642970889584,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.008048642970889372,
+      "alpha": 307199,
+      "beta": 179711,
+      "coefficient": 0.008048642970889372,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.008043601961602465,
+      "alpha": 192509,
+      "beta": 98271,
+      "coefficient": 0.008043601961602465,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.008043601961598828,
+      "alpha": 98271,
+      "beta": 192509,
+      "coefficient": 0.008043601961598828,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.00799185972780914,
+      "alpha": 130045,
+      "beta": 163327,
+      "coefficient": 0.00799185972780914,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.007991859727809091,
+      "alpha": 163327,
+      "beta": 130045,
+      "coefficient": 0.007991859727809091,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.007980955235595789,
+      "alpha": 32767,
+      "beta": 621535,
+      "coefficient": -0.007980955235595789,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.007980955235591525,
+      "alpha": 621535,
+      "beta": 32767,
+      "coefficient": -0.007980955235591525,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.007979315530486395,
+      "alpha": 307199,
+      "beta": 315391,
+      "coefficient": 0.007979315530486395,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.007979315530486211,
+      "alpha": 315391,
+      "beta": 307199,
+      "coefficient": 0.007979315530486211,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.00797729236904422,
+      "alpha": 371711,
+      "beta": 65503,
+      "coefficient": 0.00797729236904422,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.007977292369043954,
+      "alpha": 65503,
+      "beta": 371711,
+      "coefficient": 0.007977292369043954,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.007972440095675933,
+      "alpha": 196031,
+      "beta": 307199,
+      "coefficient": 0.007972440095675933,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.00797244009567503,
+      "alpha": 307199,
+      "beta": 196031,
+      "coefficient": 0.00797244009567503,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.007963602835373822,
+      "alpha": 556031,
+      "beta": 163583,
+      "coefficient": -0.007963602835373822,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.007963602835373446,
+      "alpha": 163583,
+      "beta": 556031,
+      "coefficient": -0.007963602835373446,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.007947025128656698,
+      "alpha": 121855,
+      "beta": 307199,
+      "coefficient": -0.007947025128656698,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.007947025128656592,
+      "alpha": 307199,
+      "beta": 121855,
+      "coefficient": -0.007947025128656592,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.007937837044672304,
+      "alpha": 113663,
+      "beta": 315391,
+      "coefficient": -0.007937837044672304,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.00793783704467153,
+      "alpha": 315391,
+      "beta": 113663,
+      "coefficient": -0.00793783704467153,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.007909050668330775,
+      "alpha": 155647,
+      "beta": 147455,
+      "coefficient": 0.007909050668330775,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.007909050668330525,
+      "alpha": 147455,
+      "beta": 155647,
+      "coefficient": 0.007909050668330525,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.00790751018480575,
+      "alpha": 163775,
+      "beta": 163775,
+      "coefficient": 0.00790751018480575,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.007898156852377979,
+      "alpha": 97279,
+      "beta": 98295,
+      "coefficient": 0.007898156852377979,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.007898156852376366,
+      "alpha": 98295,
+      "beta": 97279,
+      "coefficient": 0.007898156852376366,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.00787041991008138,
+      "alpha": 65533,
+      "beta": 98302,
+      "coefficient": 0.00787041991008138,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.007870419910080424,
+      "alpha": 98302,
+      "beta": 65533,
+      "coefficient": 0.007870419910080424,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.00786988520679535,
+      "alpha": 147455,
+      "beta": 147455,
+      "coefficient": 0.00786988520679535,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.007838942047702802,
+      "alpha": 155647,
+      "beta": 294903,
+      "coefficient": 0.007838942047702802,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.007838942047702333,
+      "alpha": 294903,
+      "beta": 155647,
+      "coefficient": 0.007838942047702333,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.007814633597240743,
+      "alpha": 57343,
+      "beta": 588767,
+      "coefficient": 0.007814633597240743,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.007814633597240618,
+      "alpha": 588767,
+      "beta": 57343,
+      "coefficient": 0.007814633597240618,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.007779983932872823,
+      "alpha": 388031,
+      "beta": 65503,
+      "coefficient": -0.007779983932872823,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.007779983932872709,
+      "alpha": 65503,
+      "beta": 388031,
+      "coefficient": -0.007779983932872709,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.007771603388317975,
+      "alpha": 196093,
+      "beta": 163327,
+      "coefficient": 0.007771603388317975,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.007771603388317127,
+      "alpha": 163327,
+      "beta": 196093,
+      "coefficient": 0.007771603388317127,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.007747014067706093,
+      "alpha": 65531,
+      "beta": 94207,
+      "coefficient": -0.007747014067706093,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.007747014067705067,
+      "alpha": 94207,
+      "beta": 65531,
+      "coefficient": -0.007747014067705067,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.007691282663215367,
+      "alpha": 571391,
+      "beta": 587711,
+      "coefficient": -0.007691282663215367,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.007691282663215311,
+      "alpha": 587711,
+      "beta": 571391,
+      "coefficient": -0.007691282663215311,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.007647211930539042,
+      "alpha": 63487,
+      "beta": 65503,
+      "coefficient": -0.007647211930539042,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.00764721193053822,
+      "alpha": 65503,
+      "beta": 63487,
+      "coefficient": -0.00764721193053822,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.007645051219875302,
+      "alpha": 557023,
+      "beta": 98287,
+      "coefficient": -0.007645051219875302,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.007645051219875188,
+      "alpha": 98287,
+      "beta": 557023,
+      "coefficient": -0.007645051219875188,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.00763923370285811,
+      "alpha": 357887,
+      "beta": 32767,
+      "coefficient": 0.00763923370285811,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.0076392337028578375,
+      "alpha": 32767,
+      "beta": 357887,
+      "coefficient": 0.0076392337028578375,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.00761180012230542,
+      "alpha": 163837,
+      "beta": 163837,
+      "coefficient": 0.00761180012230542,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.007584847141590144,
+      "alpha": 96255,
+      "beta": 556031,
+      "coefficient": -0.007584847141590144,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.007584847141588139,
+      "alpha": 556031,
+      "beta": 96255,
+      "coefficient": -0.007584847141588139,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.007571757565202456,
+      "alpha": 49151,
+      "beta": 548863,
+      "coefficient": -0.007571757565202456,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.0075717575652015515,
+      "alpha": 548863,
+      "beta": 49151,
+      "coefficient": -0.0075717575652015515,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.007565516992640485,
+      "alpha": 32767,
+      "beta": 552959,
+      "coefficient": 0.007565516992640485,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "absolute_coefficient": 0.00756551699264004,
+      "alpha": 552959,
+      "beta": 32767,
+      "coefficient": 0.00756551699264004,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "absolute_coefficient": 0.007564252222451209,
+      "alpha": 65533,
+      "beta": 90111,
+      "coefficient": -0.007564252222451209,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.007564252222449435,
+      "alpha": 90111,
+      "beta": 65533,
+      "coefficient": -0.007564252222449435,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.007561874594427022,
+      "alpha": 130015,
+      "beta": 130015,
+      "coefficient": -0.007561874594427022,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.0075278198914802055,
+      "alpha": 98271,
+      "beta": 64511,
+      "coefficient": 0.0075278198914802055,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.00752781989147938,
+      "alpha": 64511,
+      "beta": 98271,
+      "coefficient": 0.00752781989147938,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.007521268753516632,
+      "alpha": 57343,
+      "beta": 310783,
+      "coefficient": -0.007521268753516632,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.007521268753516234,
+      "alpha": 310783,
+      "beta": 57343,
+      "coefficient": -0.007521268753516234,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.007505414268977419,
+      "alpha": 129983,
+      "beta": 179711,
+      "coefficient": -0.007505414268977419,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.0075054142689773996,
+      "alpha": 179711,
+      "beta": 129983,
+      "coefficient": -0.0075054142689773996,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.007492767143119191,
+      "alpha": 555007,
+      "beta": 155647,
+      "coefficient": -0.007492767143119191,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.007492767143118179,
+      "alpha": 155647,
+      "beta": 555007,
+      "coefficient": -0.007492767143118179,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.007491371628637914,
+      "alpha": 556991,
+      "beta": 556991,
+      "coefficient": 0.007491371628637914,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.007490678111930925,
+      "alpha": 557053,
+      "beta": 557053,
+      "coefficient": 0.007490678111930925,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.007486410277885871,
+      "alpha": 65471,
+      "beta": 635903,
+      "coefficient": 0.007486410277885871,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.00748641027788416,
+      "alpha": 635903,
+      "beta": 65471,
+      "coefficient": 0.00748641027788416,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.007458927157587254,
+      "alpha": 290815,
+      "beta": 32767,
+      "coefficient": -0.007458927157587254,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "absolute_coefficient": 0.007458927157586966,
+      "alpha": 32767,
+      "beta": 290815,
+      "coefficient": -0.007458927157586966,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "absolute_coefficient": 0.007457113898982294,
+      "alpha": 323519,
+      "beta": 556927,
+      "coefficient": 0.007457113898982294,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.0074571138989787894,
+      "alpha": 556927,
+      "beta": 323519,
+      "coefficient": 0.0074571138989787894,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.007456348708891243,
+      "alpha": 113663,
+      "beta": 196031,
+      "coefficient": -0.007456348708891243,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.0074563487088906135,
+      "alpha": 196031,
+      "beta": 113663,
+      "coefficient": -0.0074563487088906135,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.007408139041854597,
+      "alpha": 32767,
+      "beta": 619519,
+      "coefficient": 0.007408139041854597,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.007408139041849708,
+      "alpha": 619519,
+      "beta": 32767,
+      "coefficient": 0.007408139041849708,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.007399448061338738,
+      "alpha": 65533,
+      "beta": 619519,
+      "coefficient": -0.007399448061338738,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.007399448061333094,
+      "alpha": 619519,
+      "beta": 65533,
+      "coefficient": -0.007399448061333094,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.007357583264078571,
+      "alpha": 179711,
+      "beta": 113663,
+      "coefficient": -0.007357583264078571,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.007357583264078498,
+      "alpha": 113663,
+      "beta": 179711,
+      "coefficient": -0.007357583264078498,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.007356512342646527,
+      "alpha": 65407,
+      "beta": 286719,
+      "coefficient": -0.007356512342646527,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.007356512342644613,
+      "alpha": 286719,
+      "beta": 65407,
+      "coefficient": -0.007356512342644613,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.007353493279219536,
+      "alpha": 557054,
+      "beta": 557054,
+      "coefficient": 0.007353493279219536,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.007319667080191296,
+      "alpha": 294909,
+      "beta": 163775,
+      "coefficient": 0.007319667080191296,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.007319667080191227,
+      "alpha": 163775,
+      "beta": 294909,
+      "coefficient": 0.007319667080191227,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.007310563420388413,
+      "alpha": 65023,
+      "beta": 163775,
+      "coefficient": 0.007310563420388413,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.007310563420387549,
+      "alpha": 163775,
+      "beta": 65023,
+      "coefficient": 0.007310563420387549,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.0073032945606816,
+      "alpha": 556031,
+      "beta": 98239,
+      "coefficient": -0.0073032945606816,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.00730329456067964,
+      "alpha": 98239,
+      "beta": 556031,
+      "coefficient": -0.00730329456067964,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.007292992685073018,
+      "alpha": 32767,
+      "beta": 292863,
+      "coefficient": 0.007292992685073018,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "absolute_coefficient": 0.007292992685069788,
+      "alpha": 292863,
+      "beta": 32767,
+      "coefficient": 0.007292992685069788,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "absolute_coefficient": 0.0072856666555664645,
+      "alpha": 323551,
+      "beta": 323551,
+      "coefficient": -0.0072856666555664645,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.007241034298803935,
+      "alpha": 65407,
+      "beta": 98271,
+      "coefficient": 0.007241034298803935,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.007241034298801915,
+      "alpha": 98271,
+      "beta": 65407,
+      "coefficient": 0.007241034298801915,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.007239877712540986,
+      "alpha": 130015,
+      "beta": 571391,
+      "coefficient": 0.007239877712540986,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.007239877712539617,
+      "alpha": 571391,
+      "beta": 130015,
+      "coefficient": 0.007239877712539617,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.007227155721435531,
+      "alpha": 588797,
+      "beta": 129021,
+      "coefficient": 0.007227155721435531,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.007227155721432592,
+      "alpha": 129021,
+      "beta": 588797,
+      "coefficient": 0.007227155721432592,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.007226064620688618,
+      "alpha": 32767,
+      "beta": 622462,
+      "coefficient": -0.007226064620688618,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.007226064620688241,
+      "alpha": 622462,
+      "beta": 32767,
+      "coefficient": -0.007226064620688241,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.007223204884959927,
+      "alpha": 98287,
+      "beta": 555007,
+      "coefficient": -0.007223204884959927,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.007223204884958834,
+      "alpha": 555007,
+      "beta": 98287,
+      "coefficient": -0.007223204884958834,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.007221680141041642,
+      "alpha": 290815,
+      "beta": 98295,
+      "coefficient": -0.007221680141041642,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.007221680141039502,
+      "alpha": 98295,
+      "beta": 290815,
+      "coefficient": -0.007221680141039502,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.007217128829530936,
+      "alpha": 580607,
+      "beta": 57343,
+      "coefficient": -0.007217128829530936,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.007217128829530929,
+      "alpha": 57343,
+      "beta": 580607,
+      "coefficient": -0.007217128829530929,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.007199064052641076,
+      "alpha": 49151,
+      "beta": 65023,
+      "coefficient": 0.007199064052641076,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.007199064052640618,
+      "alpha": 65023,
+      "beta": 49151,
+      "coefficient": 0.007199064052640618,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.0071976021826265085,
+      "alpha": 163807,
+      "beta": 163807,
+      "coefficient": 0.0071976021826265085,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.007194645018484247,
+      "alpha": 587711,
+      "beta": 587711,
+      "coefficient": -0.007194645018484247,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.007190288346742637,
+      "alpha": 159743,
+      "beta": 61439,
+      "coefficient": -0.007190288346742637,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.007190288346742417,
+      "alpha": 61439,
+      "beta": 159743,
+      "coefficient": -0.007190288346742417,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.0071575717757735545,
+      "alpha": 556991,
+      "beta": 98301,
+      "coefficient": -0.0071575717757735545,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.007157571775773004,
+      "alpha": 98301,
+      "beta": 556991,
+      "coefficient": -0.007157571775773004,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.007114889338923106,
+      "alpha": 290815,
+      "beta": 587773,
+      "coefficient": 0.007114889338923106,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.007114889338922678,
+      "alpha": 587773,
+      "beta": 290815,
+      "coefficient": 0.007114889338922678,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.00711398957942232,
+      "alpha": 32767,
+      "beta": 130911,
+      "coefficient": -0.00711398957942232,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.00711398957942152,
+      "alpha": 130911,
+      "beta": 32767,
+      "coefficient": -0.00711398957942152,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.007113188980021293,
+      "alpha": 323519,
+      "beta": 65533,
+      "coefficient": 0.007113188980021293,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.007113188980019739,
+      "alpha": 65533,
+      "beta": 323519,
+      "coefficient": 0.007113188980019739,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.007105835965770024,
+      "alpha": 63487,
+      "beta": 128959,
+      "coefficient": 0.007105835965770024,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.007105835965769044,
+      "alpha": 128959,
+      "beta": 63487,
+      "coefficient": 0.007105835965769044,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.0071026206708194005,
+      "alpha": 98295,
+      "beta": 98175,
+      "coefficient": 0.0071026206708194005,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.007102620670819092,
+      "alpha": 98175,
+      "beta": 98295,
+      "coefficient": 0.007102620670819092,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.007092766482426247,
+      "alpha": 65503,
+      "beta": 327135,
+      "coefficient": -0.007092766482426247,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.007092766482425533,
+      "alpha": 327135,
+      "beta": 65503,
+      "coefficient": -0.007092766482425533,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.0070863926788918286,
+      "alpha": 159743,
+      "beta": 129021,
+      "coefficient": 0.0070863926788918286,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.007086392678887333,
+      "alpha": 129021,
+      "beta": 159743,
+      "coefficient": 0.007086392678887333,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.007079925577240612,
+      "alpha": 318975,
+      "beta": 49151,
+      "coefficient": -0.007079925577240612,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.007079925577240145,
+      "alpha": 49151,
+      "beta": 318975,
+      "coefficient": -0.007079925577240145,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.0070539584736806025,
+      "alpha": 290815,
+      "beta": 557054,
+      "coefficient": 0.0070539584736806025,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.007053958473680229,
+      "alpha": 557054,
+      "beta": 290815,
+      "coefficient": 0.007053958473680229,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.007015604955555085,
+      "alpha": 65023,
+      "beta": 147455,
+      "coefficient": -0.007015604955555085,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.007015604955554459,
+      "alpha": 147455,
+      "beta": 65023,
+      "coefficient": -0.007015604955554459,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.007015008245555819,
+      "alpha": 130015,
+      "beta": 323551,
+      "coefficient": 0.007015008245555819,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.007015008245555327,
+      "alpha": 323551,
+      "beta": 130015,
+      "coefficient": 0.007015008245555327,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.006995153299906488,
+      "alpha": 327165,
+      "beta": 294399,
+      "coefficient": 0.006995153299906488,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.006995153299905713,
+      "alpha": 294399,
+      "beta": 327165,
+      "coefficient": 0.006995153299905713,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.00695961404468974,
+      "alpha": 98271,
+      "beta": 90111,
+      "coefficient": 0.00695961404468974,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.006959614044689679,
+      "alpha": 90111,
+      "beta": 98271,
+      "coefficient": 0.006959614044689679,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.00694048717924305,
+      "alpha": 65503,
+      "beta": 548863,
+      "coefficient": 0.00694048717924305,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.006940487179240606,
+      "alpha": 548863,
+      "beta": 65503,
+      "coefficient": 0.006940487179240606,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.006899825167138153,
+      "alpha": 307199,
+      "beta": 556927,
+      "coefficient": 0.006899825167138153,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.006899825167135178,
+      "alpha": 556927,
+      "beta": 307199,
+      "coefficient": 0.006899825167135178,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.006899017602007115,
+      "alpha": 294655,
+      "beta": 290815,
+      "coefficient": -0.006899017602007115,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.0068990176020069125,
+      "alpha": 290815,
+      "beta": 294655,
+      "coefficient": -0.0068990176020069125,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.006879682875185418,
+      "alpha": 683007,
+      "beta": 192509,
+      "coefficient": -0.006879682875185418,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.0068796828751853355,
+      "alpha": 192509,
+      "beta": 683007,
+      "coefficient": -0.0068796828751853355,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.006865088943995256,
+      "alpha": 163583,
+      "beta": 163583,
+      "coefficient": 0.006865088943995256,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.006853656236589627,
+      "alpha": 130015,
+      "beta": 587711,
+      "coefficient": 0.006853656236589627,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.0068536562365881445,
+      "alpha": 587711,
+      "beta": 130015,
+      "coefficient": 0.0068536562365881445,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.006852971066149344,
+      "alpha": 586751,
+      "beta": 65471,
+      "coefficient": 0.006852971066149344,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.006852971066148815,
+      "alpha": 65471,
+      "beta": 586751,
+      "coefficient": 0.006852971066148815,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.006836015451211389,
+      "alpha": 589693,
+      "beta": 96255,
+      "coefficient": 0.006836015451211389,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.006836015451209754,
+      "alpha": 96255,
+      "beta": 589693,
+      "coefficient": 0.006836015451209754,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.006829632805713718,
+      "alpha": 294847,
+      "beta": 163837,
+      "coefficient": 0.006829632805713718,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.0068296328057133645,
+      "alpha": 163837,
+      "beta": 294847,
+      "coefficient": 0.0068296328057133645,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.006766306026944393,
+      "alpha": 97279,
+      "beta": 557054,
+      "coefficient": -0.006766306026944393,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.006766306026942332,
+      "alpha": 557054,
+      "beta": 97279,
+      "coefficient": -0.006766306026942332,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.006738372829345287,
+      "alpha": 65407,
+      "beta": 557053,
+      "coefficient": -0.006738372829345287,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.006738372829343866,
+      "alpha": 557053,
+      "beta": 65407,
+      "coefficient": -0.006738372829343866,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.006724706954931491,
+      "alpha": 65471,
+      "beta": 454079,
+      "coefficient": -0.006724706954931491,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.00672470695493133,
+      "alpha": 454079,
+      "beta": 65471,
+      "coefficient": -0.00672470695493133,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.006724290910225769,
+      "alpha": 32767,
+      "beta": 557053,
+      "coefficient": 0.006724290910225769,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "absolute_coefficient": 0.006724290910224024,
+      "alpha": 557053,
+      "beta": 32767,
+      "coefficient": 0.006724290910224024,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "absolute_coefficient": 0.006711968527966987,
+      "alpha": 162815,
+      "beta": 32767,
+      "coefficient": -0.006711968527966987,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "absolute_coefficient": 0.0067119685279661695,
+      "alpha": 32767,
+      "beta": 162815,
+      "coefficient": -0.0067119685279661695,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "absolute_coefficient": 0.006690709113652824,
+      "alpha": 129983,
+      "beta": 587743,
+      "coefficient": 0.006690709113652824,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.006690709113651203,
+      "alpha": 587743,
+      "beta": 129983,
+      "coefficient": 0.006690709113651203,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.00664932066718802,
+      "alpha": 557054,
+      "beta": 98175,
+      "coefficient": 0.00664932066718802,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.0066493206671879804,
+      "alpha": 98175,
+      "beta": 557054,
+      "coefficient": 0.0066493206671879804,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.006632622622625464,
+      "alpha": 321535,
+      "beta": 32767,
+      "coefficient": -0.006632622622625464,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.006632622622625221,
+      "alpha": 32767,
+      "beta": 321535,
+      "coefficient": -0.006632622622625221,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.006623757460196426,
+      "alpha": 98301,
+      "beta": 540671,
+      "coefficient": 0.006623757460196426,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.006623757460195114,
+      "alpha": 540671,
+      "beta": 98301,
+      "coefficient": 0.006623757460195114,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.006614434222680666,
+      "alpha": 113663,
+      "beta": 587743,
+      "coefficient": 0.006614434222680666,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.006614434222678946,
+      "alpha": 587743,
+      "beta": 113663,
+      "coefficient": 0.006614434222678946,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.006608243251938491,
+      "alpha": 155647,
+      "beta": 163835,
+      "coefficient": 0.006608243251938491,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.006608243251938442,
+      "alpha": 163835,
+      "beta": 155647,
+      "coefficient": 0.006608243251938442,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.006606220405183621,
+      "alpha": 556991,
+      "beta": 98175,
+      "coefficient": -0.006606220405183621,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.006606220405183606,
+      "alpha": 98175,
+      "beta": 556991,
+      "coefficient": -0.006606220405183606,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.006603297558535376,
+      "alpha": 323551,
+      "beta": 571391,
+      "coefficient": -0.006603297558535376,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.00660329755853398,
+      "alpha": 571391,
+      "beta": 323551,
+      "coefficient": -0.00660329755853398,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.0065876433409142445,
+      "alpha": 556927,
+      "beta": 192509,
+      "coefficient": -0.0065876433409142445,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.006587643340911964,
+      "alpha": 192509,
+      "beta": 556927,
+      "coefficient": -0.006587643340911964,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.006587499726235834,
+      "alpha": 323519,
+      "beta": 130879,
+      "coefficient": 0.006587499726235834,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.006587499726235061,
+      "alpha": 130879,
+      "beta": 323519,
+      "coefficient": 0.006587499726235061,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.006572293235778358,
+      "alpha": 129983,
+      "beta": 65533,
+      "coefficient": -0.006572293235778358,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.006572293235778104,
+      "alpha": 65533,
+      "beta": 129983,
+      "coefficient": -0.006572293235778104,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.006567149307991926,
+      "alpha": 286719,
+      "beta": 163831,
+      "coefficient": 0.006567149307991926,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.00656714930799185,
+      "alpha": 163831,
+      "beta": 286719,
+      "coefficient": 0.00656714930799185,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.006565962726560104,
+      "alpha": 548863,
+      "beta": 155647,
+      "coefficient": 0.006565962726560104,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.006565962726559682,
+      "alpha": 155647,
+      "beta": 548863,
+      "coefficient": 0.006565962726559682,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.006563270187285146,
+      "alpha": 49151,
+      "beta": 635903,
+      "coefficient": -0.006563270187285146,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.006563270187283463,
+      "alpha": 635903,
+      "beta": 49151,
+      "coefficient": -0.006563270187283463,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.0065409491729802325,
+      "alpha": 57343,
+      "beta": 128991,
+      "coefficient": -0.0065409491729802325,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.006540949172977781,
+      "alpha": 128991,
+      "beta": 57343,
+      "coefficient": -0.006540949172977781,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.006516419910029747,
+      "alpha": 556031,
+      "beta": 65531,
+      "coefficient": 0.006516419910029747,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.0065164199100284015,
+      "alpha": 65531,
+      "beta": 556031,
+      "coefficient": 0.0065164199100284015,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.0065099299440590265,
+      "alpha": 65471,
+      "beta": 147455,
+      "coefficient": -0.0065099299440590265,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.006509929944058903,
+      "alpha": 147455,
+      "beta": 65471,
+      "coefficient": -0.006509929944058903,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.00650509556522753,
+      "alpha": 32767,
+      "beta": 685567,
+      "coefficient": 0.00650509556522753,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.006505095565225389,
+      "alpha": 685567,
+      "beta": 32767,
+      "coefficient": 0.006505095565225389,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.006495162562039732,
+      "alpha": 371711,
+      "beta": 57343,
+      "coefficient": 0.006495162562039732,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.006495162562039458,
+      "alpha": 57343,
+      "beta": 371711,
+      "coefficient": 0.006495162562039458,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.006489776863932882,
+      "alpha": 90111,
+      "beta": 64511,
+      "coefficient": 0.006489776863932882,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.006489776863932288,
+      "alpha": 64511,
+      "beta": 90111,
+      "coefficient": 0.006489776863932288,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.006478627420826683,
+      "alpha": 556927,
+      "beta": 129021,
+      "coefficient": 0.006478627420826683,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.006478627420825069,
+      "alpha": 129021,
+      "beta": 556927,
+      "coefficient": 0.006478627420825069,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.006477547936390495,
+      "alpha": 307199,
+      "beta": 130879,
+      "coefficient": 0.006477547936390495,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.00647754793639005,
+      "alpha": 130879,
+      "beta": 307199,
+      "coefficient": 0.00647754793639005,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.006471002812359347,
+      "alpha": 294655,
+      "beta": 163327,
+      "coefficient": 0.006471002812359347,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.006471002812359169,
+      "alpha": 163327,
+      "beta": 294655,
+      "coefficient": 0.006471002812359169,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.006470860580863722,
+      "alpha": 557039,
+      "beta": 557039,
+      "coefficient": 0.006470860580863722,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.0064671987379394235,
+      "alpha": 159743,
+      "beta": 65531,
+      "coefficient": 0.0064671987379394235,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.006467198737938173,
+      "alpha": 65531,
+      "beta": 159743,
+      "coefficient": 0.006467198737938173,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.006454963093735282,
+      "alpha": 65471,
+      "beta": 120831,
+      "coefficient": 0.006454963093735282,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.006454963093731326,
+      "alpha": 120831,
+      "beta": 65471,
+      "coefficient": 0.006454963093731326,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.006442572981154745,
+      "alpha": 130045,
+      "beta": 587773,
+      "coefficient": -0.006442572981154745,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.006442572981153918,
+      "alpha": 587773,
+      "beta": 130045,
+      "coefficient": -0.006442572981153918,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.00642031672181454,
+      "alpha": 556031,
+      "beta": 61439,
+      "coefficient": -0.00642031672181454,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.006420316721813909,
+      "alpha": 61439,
+      "beta": 556031,
+      "coefficient": -0.006420316721813909,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.006399437772366836,
+      "alpha": 129983,
+      "beta": 556927,
+      "coefficient": -0.006399437772366836,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.006399437772363424,
+      "alpha": 556927,
+      "beta": 129983,
+      "coefficient": -0.006399437772363424,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.006396023994716415,
+      "alpha": 65023,
+      "beta": 294909,
+      "coefficient": 0.006396023994716415,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.006396023994716212,
+      "alpha": 294909,
+      "beta": 65023,
+      "coefficient": 0.006396023994716212,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.006389887959603848,
+      "alpha": 557023,
+      "beta": 63487,
+      "coefficient": -0.006389887959603848,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.0063898879596011975,
+      "alpha": 63487,
+      "beta": 557023,
+      "coefficient": -0.0063898879596011975,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.00638465132472694,
+      "alpha": 294847,
+      "beta": 278527,
+      "coefficient": -0.00638465132472694,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.006384651324726333,
+      "alpha": 278527,
+      "beta": 294847,
+      "coefficient": -0.006384651324726333,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.006357745460026959,
+      "alpha": 98271,
+      "beta": 557039,
+      "coefficient": -0.006357745460026959,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.006357745460026591,
+      "alpha": 557039,
+      "beta": 98271,
+      "coefficient": -0.006357745460026591,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.006357529214208614,
+      "alpha": 122751,
+      "beta": 32767,
+      "coefficient": 0.006357529214208614,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.006357529214208596,
+      "alpha": 32767,
+      "beta": 122751,
+      "coefficient": 0.006357529214208596,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.006352073950269099,
+      "alpha": 294907,
+      "beta": 286719,
+      "coefficient": 0.006352073950269099,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.00635207395026901,
+      "alpha": 286719,
+      "beta": 294907,
+      "coefficient": 0.00635207395026901,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.006330112896588268,
+      "alpha": 588797,
+      "beta": 683007,
+      "coefficient": -0.006330112896588268,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.006330112896588152,
+      "alpha": 683007,
+      "beta": 588797,
+      "coefficient": -0.006330112896588152,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.006299967946204545,
+      "alpha": 159743,
+      "beta": 131037,
+      "coefficient": 0.006299967946204545,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.006299967946202168,
+      "alpha": 131037,
+      "beta": 159743,
+      "coefficient": 0.006299967946202168,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.006298895886420081,
+      "alpha": 121855,
+      "beta": 130015,
+      "coefficient": 0.006298895886420081,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.006298895886419957,
+      "alpha": 130015,
+      "beta": 121855,
+      "coefficient": 0.006298895886419957,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.006297928232299217,
+      "alpha": 323551,
+      "beta": 587711,
+      "coefficient": -0.006297928232299217,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.006297928232298336,
+      "alpha": 587711,
+      "beta": 323551,
+      "coefficient": -0.006297928232298336,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.006294130350062497,
+      "alpha": 57343,
+      "beta": 388031,
+      "coefficient": -0.006294130350062497,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.006294130350062178,
+      "alpha": 388031,
+      "beta": 57343,
+      "coefficient": -0.006294130350062178,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.006277082718839153,
+      "alpha": 65533,
+      "beta": 127999,
+      "coefficient": -0.006277082718839153,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.006277082718839144,
+      "alpha": 127999,
+      "beta": 65533,
+      "coefficient": -0.006277082718839144,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.006222913253862502,
+      "alpha": 49151,
+      "beta": 586751,
+      "coefficient": -0.006222913253862502,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.006222913253861829,
+      "alpha": 586751,
+      "beta": 49151,
+      "coefficient": -0.006222913253861829,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.006215500293924772,
+      "alpha": 49151,
+      "beta": 112639,
+      "coefficient": 0.006215500293924772,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.006215500293920934,
+      "alpha": 112639,
+      "beta": 49151,
+      "coefficient": 0.006215500293920934,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.006208831251264659,
+      "alpha": 65503,
+      "beta": 112639,
+      "coefficient": -0.006208831251264659,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.0062088312512615824,
+      "alpha": 112639,
+      "beta": 65503,
+      "coefficient": -0.0062088312512615824,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.006190862800509905,
+      "alpha": 540671,
+      "beta": 540671,
+      "coefficient": 0.006190862800509905,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.006155542207102241,
+      "alpha": 294907,
+      "beta": 98239,
+      "coefficient": -0.006155542207102241,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.00615554220710119,
+      "alpha": 98239,
+      "beta": 294907,
+      "coefficient": -0.00615554220710119,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.00615535760960517,
+      "alpha": 163711,
+      "beta": 292863,
+      "coefficient": -0.00615535760960517,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.00615535760960492,
+      "alpha": 292863,
+      "beta": 163711,
+      "coefficient": -0.00615535760960492,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.006154342354545062,
+      "alpha": 323519,
+      "beta": 587743,
+      "coefficient": -0.006154342354545062,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.006154342354543971,
+      "alpha": 587743,
+      "beta": 323519,
+      "coefficient": -0.006154342354543971,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.006137788495752463,
+      "alpha": 196093,
+      "beta": 323581,
+      "coefficient": -0.006137788495752463,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.0061377884957522204,
+      "alpha": 323581,
+      "beta": 196093,
+      "coefficient": -0.0061377884957522204,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.006102106385215222,
+      "alpha": 159743,
+      "beta": 715773,
+      "coefficient": 0.006102106385215222,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.006102106385215145,
+      "alpha": 715773,
+      "beta": 159743,
+      "coefficient": 0.006102106385215145,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.006088942065874829,
+      "alpha": 163831,
+      "beta": 98239,
+      "coefficient": -0.006088942065874829,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.006088942065873956,
+      "alpha": 98239,
+      "beta": 163831,
+      "coefficient": -0.006088942065873956,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.006075876735802029,
+      "alpha": 63487,
+      "beta": 163327,
+      "coefficient": -0.006075876735802029,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.006075876735800728,
+      "alpha": 163327,
+      "beta": 63487,
+      "coefficient": -0.006075876735800728,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.00607302416524781,
+      "alpha": 114559,
+      "beta": 307199,
+      "coefficient": 0.00607302416524781,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.0060730241652473226,
+      "alpha": 307199,
+      "beta": 114559,
+      "coefficient": 0.0060730241652473226,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.006040639235477676,
+      "alpha": 294783,
+      "beta": 294895,
+      "coefficient": -0.006040639235477676,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.006040639235477662,
+      "alpha": 294895,
+      "beta": 294783,
+      "coefficient": -0.006040639235477662,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.006030240135487611,
+      "alpha": 196031,
+      "beta": 323551,
+      "coefficient": 0.006030240135487611,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.006030240135486831,
+      "alpha": 323551,
+      "beta": 196031,
+      "coefficient": 0.006030240135486831,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.006025076565543157,
+      "alpha": 65503,
+      "beta": 318975,
+      "coefficient": 0.006025076565543157,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.006025076565542481,
+      "alpha": 318975,
+      "beta": 65503,
+      "coefficient": 0.006025076565542481,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.0060245227338649905,
+      "alpha": 161791,
+      "beta": 294783,
+      "coefficient": -0.0060245227338649905,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.006024522733864533,
+      "alpha": 294783,
+      "beta": 161791,
+      "coefficient": -0.006024522733864533,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.006006830660028796,
+      "alpha": 556927,
+      "beta": 294399,
+      "coefficient": 0.006006830660028796,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.006006830660028317,
+      "alpha": 294399,
+      "beta": 556927,
+      "coefficient": 0.006006830660028317,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.006005931669068897,
+      "alpha": 65534,
+      "beta": 556991,
+      "coefficient": 0.006005931669068897,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.006005931669067476,
+      "alpha": 556991,
+      "beta": 65534,
+      "coefficient": 0.006005931669067476,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.00599909731534241,
+      "alpha": 196093,
+      "beta": 555007,
+      "coefficient": -0.00599909731534241,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.005999097315340939,
+      "alpha": 555007,
+      "beta": 196093,
+      "coefficient": -0.005999097315340939,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.005995704283778664,
+      "alpha": 65533,
+      "beta": 587743,
+      "coefficient": 0.005995704283778664,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.005995704283777757,
+      "alpha": 587743,
+      "beta": 65533,
+      "coefficient": 0.005995704283777757,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.005975748025229248,
+      "alpha": 555007,
+      "beta": 65534,
+      "coefficient": 0.005975748025229248,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.005975748025229141,
+      "alpha": 65534,
+      "beta": 555007,
+      "coefficient": 0.005975748025229141,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.005968684738247969,
+      "alpha": 65471,
+      "beta": 829439,
+      "coefficient": 0.005968684738247969,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.005968684738246625,
+      "alpha": 829439,
+      "beta": 65471,
+      "coefficient": 0.005968684738246625,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.005964820507540257,
+      "alpha": 323551,
+      "beta": 65533,
+      "coefficient": 0.005964820507540257,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.005964820507540083,
+      "alpha": 65533,
+      "beta": 323551,
+      "coefficient": 0.005964820507540083,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.00596458179914562,
+      "alpha": 97279,
+      "beta": 65534,
+      "coefficient": -0.00596458179914562,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.005964581799144426,
+      "alpha": 65534,
+      "beta": 97279,
+      "coefficient": -0.005964581799144426,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.00596276543909188,
+      "alpha": 113663,
+      "beta": 556927,
+      "coefficient": -0.00596276543909188,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.005962765439089038,
+      "alpha": 556927,
+      "beta": 113663,
+      "coefficient": -0.005962765439089038,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.005961132501218089,
+      "alpha": 196063,
+      "beta": 323519,
+      "coefficient": 0.005961132501218089,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.005961132501217971,
+      "alpha": 323519,
+      "beta": 196063,
+      "coefficient": 0.005961132501217971,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.0059310917074888204,
+      "alpha": 571391,
+      "beta": 587743,
+      "coefficient": -0.0059310917074888204,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.005931091707488444,
+      "alpha": 587743,
+      "beta": 571391,
+      "coefficient": -0.005931091707488444,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.005929156345425422,
+      "alpha": 155647,
+      "beta": 65534,
+      "coefficient": -0.005929156345425422,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.005929156345424306,
+      "alpha": 65534,
+      "beta": 155647,
+      "coefficient": -0.005929156345424306,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.005923727504686777,
+      "alpha": 162815,
+      "beta": 65527,
+      "coefficient": 0.005923727504686777,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.005923727504686159,
+      "alpha": 65527,
+      "beta": 162815,
+      "coefficient": 0.005923727504686159,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.005923614608704066,
+      "alpha": 327165,
+      "beta": 159743,
+      "coefficient": -0.005923614608704066,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.005923614608703983,
+      "alpha": 159743,
+      "beta": 327165,
+      "coefficient": -0.005923614608703983,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.0059217505337491195,
+      "alpha": 147455,
+      "beta": 294909,
+      "coefficient": -0.0059217505337491195,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.005921750533748879,
+      "alpha": 294909,
+      "beta": 147455,
+      "coefficient": -0.005921750533748879,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.005901158812958421,
+      "alpha": 65407,
+      "beta": 163831,
+      "coefficient": -0.005901158812958421,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.005901158812957847,
+      "alpha": 163831,
+      "beta": 65407,
+      "coefficient": -0.005901158812957847,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.005896920281487903,
+      "alpha": 294909,
+      "beta": 294909,
+      "coefficient": 0.005896920281487903,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.005894111026385524,
+      "alpha": 293887,
+      "beta": 65531,
+      "coefficient": 0.005894111026385524,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.005894111026385363,
+      "alpha": 65531,
+      "beta": 293887,
+      "coefficient": 0.005894111026385363,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.005884717174189049,
+      "alpha": 188413,
+      "beta": 147455,
+      "coefficient": 0.005884717174189049,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.005884717174188692,
+      "alpha": 147455,
+      "beta": 188413,
+      "coefficient": 0.005884717174188692,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.005881110730626852,
+      "alpha": 32767,
+      "beta": 565247,
+      "coefficient": -0.005881110730626852,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.005881110730624659,
+      "alpha": 565247,
+      "beta": 32767,
+      "coefficient": -0.005881110730624659,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.005850986318433516,
+      "alpha": 49151,
+      "beta": 829439,
+      "coefficient": -0.005850986318433516,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.0058509863184323645,
+      "alpha": 829439,
+      "beta": 49151,
+      "coefficient": -0.0058509863184323645,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.0058493959743881555,
+      "alpha": 187903,
+      "beta": 65533,
+      "coefficient": 0.0058493959743881555,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.005849395974387823,
+      "alpha": 65533,
+      "beta": 187903,
+      "coefficient": 0.005849395974387823,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.005848734930628931,
+      "alpha": 172031,
+      "beta": 172031,
+      "coefficient": -0.005848734930628931,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.00584162195368618,
+      "alpha": 130015,
+      "beta": 65533,
+      "coefficient": -0.00584162195368618,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.005841621953685595,
+      "alpha": 65533,
+      "beta": 130015,
+      "coefficient": -0.005841621953685595,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.005838491149419411,
+      "alpha": 315391,
+      "beta": 323551,
+      "coefficient": 0.005838491149419411,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.00583849114941912,
+      "alpha": 323551,
+      "beta": 315391,
+      "coefficient": 0.00583849114941912,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.00583482243376841,
+      "alpha": 65471,
+      "beta": 621439,
+      "coefficient": 0.00583482243376841,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.005834822433763218,
+      "alpha": 621439,
+      "beta": 65471,
+      "coefficient": 0.005834822433763218,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.005824780499588395,
+      "alpha": 294895,
+      "beta": 294895,
+      "coefficient": 0.005824780499588395,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.00580566947356238,
+      "alpha": 192447,
+      "beta": 555007,
+      "coefficient": -0.00580566947356238,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.005805669473562082,
+      "alpha": 555007,
+      "beta": 192447,
+      "coefficient": -0.005805669473562082,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.005780677370950767,
+      "alpha": 540671,
+      "beta": 188413,
+      "coefficient": -0.005780677370950767,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.005780677370950707,
+      "alpha": 188413,
+      "beta": 540671,
+      "coefficient": -0.005780677370950707,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.005770462468682534,
+      "alpha": 65023,
+      "beta": 163807,
+      "coefficient": 0.005770462468682534,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.005770462468682399,
+      "alpha": 163807,
+      "beta": 65023,
+      "coefficient": 0.005770462468682399,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.005766158914210487,
+      "alpha": 556031,
+      "beta": 715773,
+      "coefficient": 0.005766158914210487,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.005766158914210317,
+      "alpha": 715773,
+      "beta": 556031,
+      "coefficient": 0.005766158914210317,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.005763290250539823,
+      "alpha": 179711,
+      "beta": 323551,
+      "coefficient": 0.005763290250539823,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.00576329025053927,
+      "alpha": 323551,
+      "beta": 179711,
+      "coefficient": 0.00576329025053927,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.005758554679514429,
+      "alpha": 130015,
+      "beta": 315391,
+      "coefficient": -0.005758554679514429,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.005758554679514249,
+      "alpha": 315391,
+      "beta": 130015,
+      "coefficient": -0.005758554679514249,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.0057565658463166825,
+      "alpha": 121855,
+      "beta": 323551,
+      "coefficient": -0.0057565658463166825,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.005756565846316098,
+      "alpha": 323551,
+      "beta": 121855,
+      "coefficient": -0.005756565846316098,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.005756546529362656,
+      "alpha": 192447,
+      "beta": 98175,
+      "coefficient": 0.005756546529362656,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.0057565465293616565,
+      "alpha": 98175,
+      "beta": 192447,
+      "coefficient": 0.0057565465293616565,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.005749534901368909,
+      "alpha": 32767,
+      "beta": 98299,
+      "coefficient": 0.005749534901368909,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "absolute_coefficient": 0.005749534901366515,
+      "alpha": 98299,
+      "beta": 32767,
+      "coefficient": 0.005749534901366515,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "absolute_coefficient": 0.0057489411234243485,
+      "alpha": 556031,
+      "beta": 619519,
+      "coefficient": 0.0057489411234243485,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.005748941123421553,
+      "alpha": 619519,
+      "beta": 556031,
+      "coefficient": 0.005748941123421553,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.005741626893065386,
+      "alpha": 290815,
+      "beta": 65533,
+      "coefficient": 0.005741626893065386,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.005741626893065296,
+      "alpha": 65533,
+      "beta": 290815,
+      "coefficient": 0.005741626893065296,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.005734522746485321,
+      "alpha": 307199,
+      "beta": 587743,
+      "coefficient": -0.005734522746485321,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.005734522746484132,
+      "alpha": 587743,
+      "beta": 307199,
+      "coefficient": -0.005734522746484132,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.00572825673476316,
+      "alpha": 573438,
+      "beta": 65533,
+      "coefficient": 0.00572825673476316,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.005728256734762606,
+      "alpha": 65533,
+      "beta": 573438,
+      "coefficient": 0.005728256734762606,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.0057281635578367955,
+      "alpha": 32767,
+      "beta": 286719,
+      "coefficient": 0.0057281635578367955,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "absolute_coefficient": 0.005728163557834185,
+      "alpha": 286719,
+      "beta": 32767,
+      "coefficient": 0.005728163557834185,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "absolute_coefficient": 0.005722614443492356,
+      "alpha": 163831,
+      "beta": 81919,
+      "coefficient": 0.005722614443492356,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.0057226144434920296,
+      "alpha": 81919,
+      "beta": 163831,
+      "coefficient": 0.0057226144434920296,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.0057145296319566045,
+      "alpha": 161791,
+      "beta": 161791,
+      "coefficient": 0.0057145296319566045,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.005708631101834118,
+      "alpha": 98239,
+      "beta": 286719,
+      "coefficient": -0.005708631101834118,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.00570863110183398,
+      "alpha": 286719,
+      "beta": 98239,
+      "coefficient": -0.00570863110183398,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.005697906398244059,
+      "alpha": 121855,
+      "beta": 571391,
+      "coefficient": -0.005697906398244059,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.005697906398242834,
+      "alpha": 571391,
+      "beta": 121855,
+      "coefficient": -0.005697906398242834,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.005695390327838945,
+      "alpha": 32767,
+      "beta": 227071,
+      "coefficient": 0.005695390327838945,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.005695390327837346,
+      "alpha": 227071,
+      "beta": 32767,
+      "coefficient": 0.005695390327837346,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.005687427607623973,
+      "alpha": 65527,
+      "beta": 292863,
+      "coefficient": 0.005687427607623973,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.005687427607622538,
+      "alpha": 292863,
+      "beta": 65527,
+      "coefficient": 0.005687427607622538,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.0056851738138011965,
+      "alpha": 130045,
+      "beta": 192447,
+      "coefficient": 0.0056851738138011965,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.005685173813800343,
+      "alpha": 192447,
+      "beta": 130045,
+      "coefficient": 0.005685173813800343,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.005677330515661338,
+      "alpha": 130015,
+      "beta": 196031,
+      "coefficient": -0.005677330515661338,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.005677330515661223,
+      "alpha": 196031,
+      "beta": 130015,
+      "coefficient": -0.005677330515661223,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.005668733459752569,
+      "alpha": 187903,
+      "beta": 32767,
+      "coefficient": 0.005668733459752569,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.005668733459751238,
+      "alpha": 32767,
+      "beta": 187903,
+      "coefficient": 0.005668733459751238,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.005644786353491713,
+      "alpha": 294399,
+      "beta": 98239,
+      "coefficient": 0.005644786353491713,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.005644786353490762,
+      "alpha": 98239,
+      "beta": 294399,
+      "coefficient": 0.005644786353490762,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.005628207431478542,
+      "alpha": 113663,
+      "beta": 130879,
+      "coefficient": -0.005628207431478542,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.005628207431478085,
+      "alpha": 130879,
+      "beta": 113663,
+      "coefficient": -0.005628207431478085,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.005625805055464163,
+      "alpha": 129983,
+      "beta": 579583,
+      "coefficient": -0.005625805055464163,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.0056258050554629955,
+      "alpha": 579583,
+      "beta": 129983,
+      "coefficient": -0.0056258050554629955,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.005616927262779517,
+      "alpha": 163327,
+      "beta": 32767,
+      "coefficient": -0.005616927262779517,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "absolute_coefficient": 0.0056169272627792375,
+      "alpha": 32767,
+      "beta": 163327,
+      "coefficient": -0.0056169272627792375,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "absolute_coefficient": 0.0056143852286893075,
+      "alpha": 683007,
+      "beta": 159743,
+      "coefficient": -0.0056143852286893075,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.005614385228689187,
+      "alpha": 159743,
+      "beta": 683007,
+      "coefficient": -0.005614385228689187,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.0056062123239029125,
+      "alpha": 557054,
+      "beta": 557023,
+      "coefficient": 0.0056062123239029125,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.0056062123239026766,
+      "alpha": 557023,
+      "beta": 557054,
+      "coefficient": 0.0056062123239026766,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.0056061519703928045,
+      "alpha": 196063,
+      "beta": 307199,
+      "coefficient": 0.0056061519703928045,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.005606151970392252,
+      "alpha": 307199,
+      "beta": 196063,
+      "coefficient": 0.005606151970392252,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.005604299664971972,
+      "alpha": 130879,
+      "beta": 130879,
+      "coefficient": -0.005604299664971972,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.005601053261061107,
+      "alpha": 65533,
+      "beta": 98271,
+      "coefficient": 0.005601053261061107,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.0056010532610550065,
+      "alpha": 98271,
+      "beta": 65533,
+      "coefficient": 0.0056010532610550065,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.005599888677336991,
+      "alpha": 121855,
+      "beta": 587711,
+      "coefficient": -0.005599888677336991,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.005599888677335346,
+      "alpha": 587711,
+      "beta": 121855,
+      "coefficient": -0.005599888677335346,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.005584021134790262,
+      "alpha": 155647,
+      "beta": 49151,
+      "coefficient": -0.005584021134790262,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.005584021134790236,
+      "alpha": 49151,
+      "beta": 155647,
+      "coefficient": -0.005584021134790236,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.005580144153255136,
+      "alpha": 327135,
+      "beta": 57343,
+      "coefficient": -0.005580144153255136,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.005580144153255025,
+      "alpha": 57343,
+      "beta": 327135,
+      "coefficient": -0.005580144153255025,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.005576956340849062,
+      "alpha": 65407,
+      "beta": 294907,
+      "coefficient": -0.005576956340849062,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.005576956340849058,
+      "alpha": 294907,
+      "beta": 65407,
+      "coefficient": -0.005576956340849058,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.005566187341538062,
+      "alpha": 63487,
+      "beta": 588735,
+      "coefficient": -0.005566187341538062,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.005566187341537312,
+      "alpha": 588735,
+      "beta": 63487,
+      "coefficient": -0.005566187341537312,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.005564332831346302,
+      "alpha": 557054,
+      "beta": 65503,
+      "coefficient": -0.005564332831346302,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.005564332831346102,
+      "alpha": 65503,
+      "beta": 557054,
+      "coefficient": -0.005564332831346102,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.005530506289932023,
+      "alpha": 32767,
+      "beta": 65527,
+      "coefficient": -0.005530506289932023,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "absolute_coefficient": 0.0055305062899306465,
+      "alpha": 65527,
+      "beta": 32767,
+      "coefficient": -0.0055305062899306465,
+      "excitation_rank_from_hf": 1
+    },
+    {
+      "absolute_coefficient": 0.005530145023569365,
+      "alpha": 159743,
+      "beta": 98302,
+      "coefficient": 0.005530145023569365,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.0055301450235655265,
+      "alpha": 98302,
+      "beta": 159743,
+      "coefficient": 0.0055301450235655265,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.005509653030091652,
+      "alpha": 556927,
+      "beta": 588797,
+      "coefficient": -0.005509653030091652,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.005509653030089869,
+      "alpha": 588797,
+      "beta": 556927,
+      "coefficient": -0.005509653030089869,
+      "excitation_rank_from_hf": 3
+    },
+    {
+      "absolute_coefficient": 0.005491103828307026,
+      "alpha": 32767,
+      "beta": 196349,
+      "coefficient": 0.005491103828307026,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.005491103828305795,
+      "alpha": 196349,
+      "beta": 32767,
+      "coefficient": 0.005491103828305795,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.005486001351722261,
+      "alpha": 172031,
+      "beta": 32767,
+      "coefficient": -0.005486001351722261,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.005486001351722085,
+      "alpha": 32767,
+      "beta": 172031,
+      "coefficient": -0.005486001351722085,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.005482641983104552,
+      "alpha": 557023,
+      "beta": 98301,
+      "coefficient": -0.005482641983104552,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.005482641983104408,
+      "alpha": 98301,
+      "beta": 557023,
+      "coefficient": -0.005482641983104408,
+      "excitation_rank_from_hf": 2
+    },
+    {
+      "absolute_coefficient": 0.005453040594092564,
+      "alpha": 129983,
+      "beta": 196063,
+      "coefficient": -0.005453040594092564,
+      "excitation_rank_from_hf": 4
+    },
+    {
+      "absolute_coefficient": 0.005453040594092342,
+      "alpha": 196063,
+      "beta": 129983,
+      "coefficient": -0.005453040594092342,
+      "excitation_rank_from_hf": 4
+    }
+  ],
+  "target_size": 1000,
+  "wall_time_s": 61.78688545999967
+}

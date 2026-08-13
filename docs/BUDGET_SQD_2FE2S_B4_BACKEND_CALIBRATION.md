@@ -23,7 +23,7 @@ Using the canonical Tracker FCIDUMP, eight MPI ranks, and the lower-start schedu
 | variational gap to HCI | 88.1030016 mHa |
 | PT gap to HCI | 87.5712024 mHa |
 
-The result is materially stronger than the earlier internal dynamic-SCI endpoint, so the mature backend gate is no longer “backend unavailable.” It does not yet establish the final QAT claim: the backend calibration and sampler comparison remain incomplete, and the result is still above the live HCI reference.
+The result is materially stronger than the earlier internal dynamic-SCI endpoint, so the mature backend gate is no longer “backend unavailable.” The independent PySCF selected-CI backend reaches `−116.4049140571 Eh` at a 51,984-determinant selected space, and the 676-determinant cross-backend replay agrees within `1.68×10⁻⁹ Eh`. Dice reaches `−116.5277641139 Eh` at 1,573,366 determinants before the next threshold is killed by the local memory limit. These are classical reference/calibration results, not the final QAT claim; the best classical variational result remains above the live HCI reference.
 
 The existing internal trajectory remains certified at K=250 and K=500 with residuals below `4×10⁻¹³`; a fresh larger-cap calibration attempt was stopped after a local runtime bound because the stricter connected-neighbor implementation became CPU-bound. This is recorded in `results/qat_phase_b4_2fe2s/backend_calibration.json` and is a classical resource limitation, not a quantum-resource event.
 
@@ -37,6 +37,8 @@ This checkpoint used no Quantinuum provider calls, no emulator HQC, and no physi
 2. Calibrate the internal dynamic-SCI solver against the Dice energy/determinant trajectory, including explicit residual and convergence certificates.
 3. Audit the SQD sampler integration and frozen primary circuit against the refreshed Tracker provenance.
 4. Only after those gates pass, prepare a minimal emulator smoke decision; physical execution remains disabled until the QAT evidence package is complete.
+
+The independent, HF-excluded target manifold and five-stream coverage audit are in `results/qat_phase_b4_2fe2s/target_manifold.json`. It shows that historical physical streams provide only 3–6 unique hits each in the top-1000 correlated target set, with approximately 9–26% of valid shots landing there. This is a support-limited diagnosis, not a claim that the final sampler redesign has been tested.
 
 The fail-closed machine gate is `results/qat_phase_b4_2fe2s/physical_transfer_gate.json`; validate it with `python scripts/validation/validate_qat_phase_b4.py`.
 

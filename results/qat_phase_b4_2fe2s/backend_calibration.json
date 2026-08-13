@@ -33,7 +33,10 @@
     "dice_variational_determinants": 715288,
     "dice_variational_energy_Eh": -116.5173219984,
     "dice_variational_gap_to_tracker_hci_mHa": 88.1030016,
-    "interpretation": "The mature backend is substantially below the internal K=500 trajectory in energy, demonstrating that the earlier gap was not a simple arithmetic or residual-certification defect. The remaining question is algorithmic reach and sampler support, not whether the solver returns numerically converged eigenpairs in its selected spaces."
+    "extension_variational_energy_Eh": -116.5277641139,
+    "extension_variational_determinants": 1573366,
+    "extension_gap_to_tracker_hci_mHa": 77.6608861,
+    "interpretation": "The mature backend is substantially below the internal K=500 trajectory in energy, demonstrating that the earlier gap was not a simple arithmetic or residual-certification defect. Extending Dice to 1,573,366 variational determinants improves the gap to 77.6608861 mHa, but the next threshold was killed by the local classical memory limit. The remaining question is algorithmic reach and sampler support, not whether the solver returns numerically converged eigenpairs in its selected spaces."
   },
   "larger_cap_attempt": {
     "requested_caps": [250, 500, 1000, 2000],

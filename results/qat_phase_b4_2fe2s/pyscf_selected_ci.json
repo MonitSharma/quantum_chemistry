@@ -1,0 +1,57 @@
+{
+  "backend": "PySCF fci.selected_ci",
+  "canonical_fcidump": "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump",
+  "canonical_fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+  "nelec": [
+    15,
+    15
+  ],
+  "new_hqc": 0,
+  "new_physical_jobs": 0,
+  "norb": 20,
+  "provider_calls": 0,
+  "pyscf_version": "2.14.0",
+  "results": [
+    {
+      "ci_string_count_alpha": 26,
+      "ci_string_count_beta": 26,
+      "coefficient_norm": 1.0000000000000002,
+      "energy_Eh": -116.33241555081615,
+      "internal_replay": {
+        "absolute_energy_difference_Eh": 1.6784298395577935e-09,
+        "determinant_count": 676,
+        "energy_Eh": -116.33241555249458,
+        "residual_norm": 1.333698138796747e-13
+      },
+      "select_cutoff": 0.01,
+      "selected_determinant_count": 676,
+      "wall_time_s": 0.4718451020003158
+    },
+    {
+      "ci_string_count_alpha": 72,
+      "ci_string_count_beta": 72,
+      "coefficient_norm": 0.9999999999999997,
+      "energy_Eh": -116.3695801765998,
+      "matrix_free_coefficient_replay": {
+        "interpretation": "The Rayleigh quotient agrees at machine precision; the nonzero residual is expected because PySCF selected-CI coefficients are optimized for its selected-CI truncation rather than re-diagonalized in the full joint determinant space.",
+        "rayleigh_difference_from_pyscf_Eh": 1.5631940186722204e-13,
+        "rayleigh_energy_Eh": -116.36958017659964,
+        "residual_norm_against_internal_H": 4.202848470086546e-05
+      },
+      "select_cutoff": 0.005,
+      "selected_determinant_count": 5184,
+      "wall_time_s": 7.074564906999967
+    },
+    {
+      "ci_string_count_alpha": 228,
+      "ci_string_count_beta": 228,
+      "coefficient_norm": 0.9999999999999998,
+      "energy_Eh": -116.4049140570922,
+      "select_cutoff": 0.002,
+      "selected_determinant_count": 51984,
+      "wall_time_s": 55.30260222200013
+    }
+  ],
+  "schema_version": 1,
+  "variational_definition": "Each selected-CI energy is the lowest eigenvalue in the explicitly selected determinant subspace; PT2 is not used."
+}

@@ -199,7 +199,8 @@ def solve_exact_joint_subspace(
     eri: np.ndarray,
     ecore: float,
     nelec: Tuple[int, int],
-    tolerance: float = 1e-8
+    tolerance: float = 1e-8,
+    dense_limit: int = 500,
 ) -> ExactJointSCIResult:
     """
     Primary matched solver.
@@ -207,6 +208,8 @@ def solve_exact_joint_subspace(
     """
     if not math.isfinite(float(tolerance)) or float(tolerance) <= 0.0:
         raise ValueError("tolerance must be a finite positive number")
+    if not isinstance(dense_limit, int) or dense_limit <= 0:
+        raise ValueError("dense_limit must be a positive integer")
     wall_start = time.time()
     cpu_start = time.process_time()
     rss_start = get_process_rss_bytes()
@@ -232,7 +235,7 @@ def solve_exact_joint_subspace(
 
         K = len(determinants)
         H_matrix = None
-        if K <= 500:
+        if K <= dense_limit:
             H_matrix = build_hamiltonian_matrix(determinants, norb, h1e, eri, ecore)
             if not np.allclose(H_matrix, H_matrix.T, atol=1e-12):
                 raise ValueError("Projected Hamiltonian is not Hermitian")
@@ -247,21 +250,23 @@ def solve_exact_joint_subspace(
             coeffs = np.array([1.0])
             residual_norm = 0.0
         else:
-            if K <= 500:
+            if K <= dense_limit:
                 assert H_matrix is not None
                 evals, evecs = eigh(H_matrix, subset_by_index=[0, 0], driver="evr")
                 e_val = evals[0]
                 coeffs = evecs[:, 0]
             else:
-                # Use the explicit-joint matrix-free path for larger spaces.
-                # The dense matrix is retained only for small-space oracle
-                # validation; production callers must not allocate K x K.
+                # Use connected-neighbor enumeration for larger spaces.  The
+                # dense matrix is retained only for small-space oracle
+                # validation; production callers must not allocate K x K or
+                # scan all determinant pairs on every Davidson matvec.
                 from scipy.sparse.linalg import LinearOperator
+                from .dynamic_sci import connected_joint_matvec
 
                 operator = LinearOperator(
                     (K, K),
-                    matvec=lambda vector: joint_hamiltonian_matvec(
-                        determinants, vector, norb, h1e, eri, ecore
+                    matvec=lambda vector: connected_joint_matvec(
+                        determinants, vector, norb, h1e, eri, ecore, nelec
                     ),
                     dtype=float,
                 )
@@ -277,11 +282,14 @@ def solve_exact_joint_subspace(
                 
             # Verify residual against the declared acceptance tolerance, not
             # a looser undocumented multiple of it.
-            if K <= 500:
+            if K <= dense_limit:
                 assert H_matrix is not None
                 h_times_coeffs = H_matrix @ coeffs
             else:
-                h_times_coeffs = joint_hamiltonian_matvec(determinants, coeffs, norb, h1e, eri, ecore)
+                from .dynamic_sci import connected_joint_matvec
+                h_times_coeffs = connected_joint_matvec(
+                    determinants, coeffs, norb, h1e, eri, ecore, nelec
+                )
             residual = h_times_coeffs - e_val * coeffs
             residual_norm = np.linalg.norm(residual)
             if residual_norm > tolerance:
@@ -306,7 +314,7 @@ def solve_exact_joint_subspace(
         effective_eigensolver_tolerance=effective_solver_tolerance,
         residual_norm=residual_norm,
         converged=converged,
-        nonzero_count=None if K > 500 else int(np.count_nonzero(H_matrix)),
+        nonzero_count=None if K > dense_limit else int(np.count_nonzero(H_matrix)),
         peak_python_allocated_bytes=int(peak_python_allocated),
         peak_rss_sampling_interval_ms=rss_sampler.interval_seconds * 1000.0,
         peak_rss_sampling_method="psutil_background_sampler" if rss_sampler.process is not None else "start_end_snapshot",

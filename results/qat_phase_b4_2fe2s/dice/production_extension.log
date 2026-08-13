@@ -1,0 +1,90 @@
+
+     ____  _
+    |  _ \(_) ___ ___
+    | | | | |/ __/ _ \
+    | |_| | | (_|  __/
+    |____/|_|\___\___|   v1.0
+
+
+**************************************************************
+Dice  Copyright (C) 2017  Sandeep Sharma
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+See the GNU General Public License for more details.
+
+Author:       Sandeep Sharma
+Contributors: James E Smith, Adam A Holmes, Bastien Mussard
+For detailed documentation on Dice please visit
+https://sanshar.github.io/Dice/
+and our group page for up to date information on other projects
+http://www.colorado.edu/lab/sharmagroup/
+**************************************************************
+
+User:             (null)
+Date:             Thu Aug 13 13:31:48 2026
+PID:              2385
+
+Path:             /mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/scratch/qat_dice_build/source/bin/Dice
+Commit:           f0f0850de73f2f02953ff6552315889d47255b6f
+Branch:           master
+Compilation Date: Aug 13 2026 11:38:32
+
+
+**************************************************************
+INPUT FILE
+**************************************************************
+# Exact 2Fe-2S active-space Dice/SHCI extension below the first B4 run.
+# The extension is variationally focused; PT2 remains diagnostic.
+nocc 30
+0 2 4 6 8 10 12 14 16 18 20 22 24 26 28 1 3 5 7 9 11 13 15 17 19 21 23 25 27 29 
+
+schedule
+0 2e-3
+2 1e-3
+4 5e-4
+6 2e-4
+8 1e-4
+12 5e-5
+14 2e-5
+end
+
+davidsonTol 1e-7
+dE 1e-8
+maxiter 16
+noio
+
+
+
+**************************************************************
+SELECTING REFERENCE DETERMINANT(S)
+**************************************************************
+2 2 2 2 2   2 2 2 2 2   2 2 2 2 2   0 0 0 0 0    Given Ref. Energy:       -116.2058161184
+
+
+**************************************************************
+VARIATIONAL STEP  
+**************************************************************
+Iter Root       Eps1   #Var. Det.               Energy   #Davidson     Time(s)
+   0    0    2.00e-03         936      -116.3287032466         16        0.09
+   1    0    2.00e-03        1471      -116.3712775028         20        0.10
+   2    0    1.00e-03        4783      -116.3960385872         26        0.14
+   3    0    1.00e-03        5815      -116.3999059090         22        0.16
+   4    0    5.00e-04       16179      -116.4145325173         30        0.29
+   5    0    5.00e-04       19084      -116.4166141749         26        0.37
+   6    0    2.00e-04       67113      -116.4291461167         54        1.30
+   7    0    2.00e-04       84562      -116.4318373358         56        2.19
+   8    0    1.00e-04      221571      -116.4409894175        167       10.30
+   9    0    1.00e-04      341257      -116.4858801677        154       22.70
+  10    0    1.00e-04      603970      -116.5119535763        108       44.17
+  11    0    1.00e-04      715288      -116.5173219891        110       67.49
+  12    0    5.00e-05     1372159      -116.5255595596        152      157.20
+  13    0    5.00e-05     1573366      -116.5277641139        144      255.19
+--------------------------------------------------------------------------
+Primary job  terminated normally, but 1 process returned
+a non-zero exit code. Per user-direction, the job has been aborted.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+mpirun noticed that process rank 0 with PID 0 on node quantumSMU exited on signal 9 (Killed).
+--------------------------------------------------------------------------

@@ -25,6 +25,9 @@ def main() -> int:
     decision = read("results/qat_phase_b4_2fe2s/b4_decision_record.json")
     solver = read("results/qat_phase_b4_2fe2s/solver_validation/solver_validation.json")
     sampler = read("results/qat_phase_b4_2fe2s/sampler_audit.json")
+    pyscf = read("results/qat_phase_b4_2fe2s/pyscf_selected_ci.json")
+    target = read("results/qat_phase_b4_2fe2s/target_manifold.json")
+    extension = read("results/qat_phase_b4_2fe2s/dice/production_extension_result.json")
     gate = read("results/qat_phase_b4_2fe2s/physical_transfer_gate.json")
     if manifest["status"] != "DICE_BUILT_PRODUCTION_CALIBRATION_COMPLETE":
         raise AssertionError("Dice production calibration is not recorded complete")
@@ -34,13 +37,21 @@ def main() -> int:
         raise AssertionError("production Dice determinant count is below the B4 calibration floor")
     if result["variational_energy_Eh"] <= result["tracker_hci_energy_Eh"] or result["variational_gap_to_tracker_hci_mHa"] <= 0:
         raise AssertionError("Dice/Tracker gap is invalid")
+    if extension["final_variational_determinants"] < 1_500_000 or extension["final_gap_to_tracker_hci_mHa"] <= 0:
+        raise AssertionError("Dice extension result is incomplete")
     if len(tracker["entries"]) < 2 or not any(entry["method"] == "HCI" for entry in tracker["entries"]):
         raise AssertionError("live Tracker snapshot lacks the HCI reference")
     if solver["internal_regression"]["failed"] or solver["independent_oracle_integration"]["failed"]:
         raise AssertionError("solver validation reports failures")
     if not sampler["rows"] or any(row["bits_per_shot"] != 40 for row in sampler["rows"]):
         raise AssertionError("sampler audit is empty or has a bit-width mismatch")
-    for payload in (manifest, result, decision, solver, sampler, gate):
+    if len(pyscf["results"]) != 3 or pyscf["results"][0]["internal_replay"]["absolute_energy_difference_Eh"] > 1e-8:
+        raise AssertionError("independent PySCF selected-CI replay gate failed")
+    if target["target_size"] != 1000 or target["hf_excluded"] != {"alpha": 32767, "beta": 32767}:
+        raise AssertionError("target manifold definition is not HF-excluded")
+    if len(target["historical_physical_streams"]) != 5:
+        raise AssertionError("target manifold does not cover all five historical physical streams")
+    for payload in (manifest, result, decision, solver, sampler, pyscf, target, extension, gate):
         if any(payload.get(key, 0) != 0 for key in ("new_hqc", "new_emulator_hqc", "new_physical_hqc", "new_physical_jobs", "physical_jobs_submitted", "provider_calls")):
             raise AssertionError("B4 zero-resource boundary was violated")
     if gate["physical_execution_allowed"] or gate["emulator_execution_allowed"]:
