@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "campaign": "FINAL_2FE2S_QUANTUM_ADVANTAGE_TRACKER_ATTACK",
+  "system": "2fe_2s_30e_20o",
+  "branch": "main",
+  "checkpoint": "aac0c8072f090fb27351ea617820d18b2d53aa8d",
+  "canonical_fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+  "state": "REFERENCE_INCOMPLETE",
+  "state_entered": "2026-08-13",
+  "last_decision": "B5 integrity, support-gap, design-grid, and frozen recovery audits passed; the local 40-qubit MPS screen was runtime-limited, so no emulator or physical execution is authorized.",
+  "live_qat_snapshot": {
+    "artifact": "results/qat_phase_b5_2fe2s/reference/tracker_live_snapshot_2026-08-13.json",
+    "best_live_quantum_hybrid_energy_Eh": -116.6046821,
+    "best_live_classical_energy_Eh": -116.605425,
+    "source_sha256": "639e7beade574e5e9a8ad259a93f30775021cb0950dd921c9b1d37199f837bcc"
+  },
+  "execution_gate": {
+    "emulator_execution_allowed": false,
+    "physical_execution_allowed": false,
+    "emulator_hqc_spent_phase_b5": 0,
+    "physical_hqc_spent_phase_b5": 0,
+    "provider_calls_phase_b5": 0
+  },
+  "evidence": {
+    "phase_a_environment": "results/qat_phase_b5_2fe2s/phase_a_environment.json",
+    "reference_inventory": "results/qat_phase_b5_2fe2s/reference/REFERENCE_INVENTORY.json",
+    "frozen_b4_disposition": "results/qat_phase_b4_2fe2s/final_programme_disposition.json",
+    "live_tracker_snapshot": "results/qat_phase_b5_2fe2s/reference/tracker_live_snapshot_2026-08-13.json",
+    "support_gap_metrics": "results/qat_phase_b5_2fe2s/correlations/support_gap_metrics.json",
+    "correlated_sampler_design_grid": "results/qat_phase_b5_2fe2s/sampler_design/correlated_sampler_design_grid.json",
+    "frozen_recovery_audit": "results/qat_phase_b5_2fe2s/recovery/frozen_recovery_audit.json",
+    "runtime_diagnostic": "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_runtime_diagnostic.json",
+    "final_attack_report": "docs/BUDGET_SQD_2FE2S_QAT_FINAL_ATTACK_REPORT.md",
+    "final_attack_validation": "results/qat_phase_b5_2fe2s/validation/final_attack_validation.json"
+  },
+  "next_gate": "LOCAL_CORRELATED_SAMPLER_GATE",
+  "next_actions": [
+    "Obtain a faster validated local 40-qubit tensor-network route or run one correlated candidate at a time under a fixed runtime budget.",
+    "Use the completed 36-candidate design grid and frozen Ext-SQD recovery audit to select a prospective candidate only after numerical local support and energy evidence exists.",
+    "Do not request emulator costing or submit emulator/physical jobs until the local correlated-sampler gate is met."
+  ]
+}

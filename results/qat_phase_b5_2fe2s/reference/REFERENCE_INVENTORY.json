@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "system": "2fe_2s_30e_20o",
+  "canonical_fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+  "status": "REFERENCE_INCOMPLETE",
+  "sources": [
+    {
+      "label": "Dice SHCI 1.57M calibration",
+      "status": "ENERGY_ONLY_NO_STATE_EXPORT",
+      "energy_Eh": -116.5277641139,
+      "determinants": 1573366,
+      "artifact": "results/qat_phase_b4_2fe2s/dice/production_extension_result.json",
+      "determinant_manifest": null,
+      "coefficient_vector": null,
+      "restart_or_checkpoint": null,
+      "note": "The tracked result is a transcribed terminal summary; the disposable MPI scratch/checkpoint was not packaged. Do not claim a Dice coefficient-weight analysis from this artifact."
+    },
+    {
+      "label": "block2 DMRG smoke MPS",
+      "status": "PARTIAL_MPS_ANALYSIS_COMPLETE",
+      "latest_variational_energy_Eh": -116.60306191814968,
+      "completed_bond_dimensions": [250, 500],
+      "requested_bond_dimensions": [250, 500],
+      "artifact": "results/fe2s2_classical/DMRG_SMOKE_RESULT.json",
+      "external_scratch": "/home/monitsharma/fe2s2_dmrg_smoke_goal_20260727/2fe_2s_30e_20o/smoke_fiedler_seed1234/scratch",
+      "mps_tag": "KET",
+      "ordering": "fiedler",
+      "analysis_files": {
+        "extraction_manifest": "results/qat_phase_b5_2fe2s/dmrg/dmrg_reference_extraction.json",
+        "one_pdm": "results/qat_phase_b5_2fe2s/dmrg/one_pdm.npy",
+        "two_pdm": "results/qat_phase_b5_2fe2s/dmrg/two_pdm.npy",
+        "csf_samples": "results/qat_phase_b5_2fe2s/dmrg/mps_csf_samples.npz",
+        "correlation_diagnostic": "results/qat_phase_b5_2fe2s/correlations/dmrg_partial_correlation_diagnostic.json"
+      },
+      "note": "This is a partial, non-converged MPS. Its exported RDMs and CSF samples are diagnostic only; the extraction does not establish a converged target-state coefficient distribution or spin-resolved rank distribution."
+    },
+    {
+      "label": "Davidson full-space vector",
+      "status": "PUBLIC_METADATA_VERIFIED_VECTOR_NOT_LOCAL",
+      "reported_energy_Eh": -116.60560912042631,
+      "reported_vector_sha256": "45e63bb63cd10e953260b6f5dabb8a1dda5518fbf5959002c23888dacb599945",
+      "reported_source": "https://github.com/Osgood001/2fe2s-variational-benchmark",
+      "vector_path": null,
+      "shape": [15504, 15504],
+      "dtype": "little-endian float64",
+      "bytes": 1922992256,
+      "residual_norm_Eh": 6.901557706123275e-7,
+      "source_commit": "22c3ff682752f49159d8c1a9bc305507857ec20c",
+      "note": "The public repository documents the vector identity, shape, residual, and variational status. The large vector is not present in this worktree, so local coefficient-weight and target-support calculations cannot use it until a separately transferred copy is hash-checked."
+    },
+    {
+      "label": "B4 selected-CI target manifold",
+      "status": "DIAGNOSTIC_1000_DETERMINANT_PROXY",
+      "artifact": "results/qat_phase_b4_2fe2s/target_manifold.json",
+      "determinants": 1000,
+      "note": "Useful for the frozen baseline audit, but not a substitute for a high-quality target-state coefficient distribution."
+    },
+    {
+      "label": "PySCF direct-FCI diagnostic",
+      "status": "UNCONVERGED_ORBITAL_SPACE_DIAGNOSTIC",
+      "energy_Eh": -116.60560149015248,
+      "determinant_dimension": 240374016,
+      "artifact": "results/production_fresh/2fe2s_fci_results_fresh.json",
+      "one_rdm": "results/production_fresh/2fe2s_fci_results_fresh_analysis/one_rdm.npy",
+      "coefficient_vector_sha256": "2b2aa097437507c254f0c28800616c43341117ced500cf1dfa97de4738353f83",
+      "note": "The saved diagnostic reports converged=false. It is retained for provenance and RDM context, not promoted to the certified target reference."
+    }
+  ],
+  "next_required_actions": [
+    "Use the extracted DMRG observables and CSF samples as diagnostics, while preserving the non-converged status.",
+    "Obtain a separately transferred Davidson vector only if coefficient-weight analysis requires it, then verify its SHA-256 before use.",
+    "Determine whether the Dice scratch can be recovered; otherwise record the export as unavailable without rerunning solely for the energy.",
+    "Build a consensus target only after orbital ordering and basis provenance are reconciled."
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "historical_streams": [
+    {
+      "artifact": "results/budget_sqd_2fe2s/physical_h2/v2/discovery/primary_25/samples.npz",
+      "label": "H2_v2_25",
+      "mixed_spin_hits": 0,
+      "rank_counts_in_unique_hits": {
+        "1": 4
+      },
+      "shots": 25,
+      "target_coefficient_mass_fraction_within_proxy": 0.13231400724054934,
+      "target_hits_unique": 4,
+      "unique_valid": 6,
+      "valid_shots": 19
+    },
+    {
+      "artifact": "results/budget_sqd_2fe2s/physical_h2/v2/discovery/primary_50/samples.npz",
+      "label": "H2_v2_50",
+      "mixed_spin_hits": 0,
+      "rank_counts_in_unique_hits": {
+        "1": 3
+      },
+      "shots": 50,
+      "target_coefficient_mass_fraction_within_proxy": 0.0742091328394678,
+      "target_hits_unique": 3,
+      "unique_valid": 7,
+      "valid_shots": 34
+    },
+    {
+      "artifact": "results/budget_sqd_2fe2s/physical_h2/v3/jobs/h2_v3_r5_confirm_01/samples.npz",
+      "label": "H2_v3_confirm_01",
+      "mixed_spin_hits": 0,
+      "rank_counts_in_unique_hits": {
+        "1": 3
+      },
+      "shots": 50,
+      "target_coefficient_mass_fraction_within_proxy": 0.05244573326110126,
+      "target_hits_unique": 3,
+      "unique_valid": 10,
+      "valid_shots": 33
+    },
+    {
+      "artifact": "results/budget_sqd_2fe2s/physical_h2/v3/jobs/h2_v3_r5_confirm_02/samples.npz",
+      "label": "H2_v3_confirm_02",
+      "mixed_spin_hits": 0,
+      "rank_counts_in_unique_hits": {
+        "1": 3
+      },
+      "shots": 50,
+      "target_coefficient_mass_fraction_within_proxy": 0.030370816134436096,
+      "target_hits_unique": 3,
+      "unique_valid": 8,
+      "valid_shots": 35
+    },
+    {
+      "artifact": "results/budget_sqd_2fe2s/physical_h2/v3/jobs/h2_v3_r5_confirm_03/samples.npz",
+      "label": "H2_v3_confirm_03",
+      "mixed_spin_hits": 0,
+      "rank_counts_in_unique_hits": {
+        "1": 5,
+        "2": 1
+      },
+      "shots": 50,
+      "target_coefficient_mass_fraction_within_proxy": 0.10656678313573982,
+      "target_hits_unique": 6,
+      "unique_valid": 10,
+      "valid_shots": 39
+    }
+  ],
+  "historical_union_mixed_spin_hits": 0,
+  "historical_union_rank_counts": {
+    "1": 13,
+    "2": 1
+  },
+  "historical_union_target_coefficient_mass_fraction": 0.26596274348181065,
+  "historical_union_unique_target_hits": 14,
+  "interpretation": "These are support and coefficient-mass diagnostics for the frozen B4 target proxy. They do not establish a converged target-state distribution or causal chemistry-design attribution.",
+  "mixed_spin_coefficient_mass_fraction": 0.5611924673792562,
+  "new_hqc": 0,
+  "provider_calls": 0,
+  "proxy_total_coefficient_mass": 0.4558810891022438,
+  "rank_4_plus_coefficient_mass_fraction": 0.03359942847642059,
+  "rank_coefficient_mass_fraction": {
+    "1": 0.33301364564646857,
+    "2": 0.5522125147598563,
+    "3": 0.08117441111725453,
+    "4": 0.03359942847642059
+  },
+  "rank_counts": {
+    "1": 50,
+    "2": 501,
+    "3": 250,
+    "4": 199
+  },
+  "schema_version": 1,
+  "status": "FROZEN_SUPPORT_GAP_METRICS",
+  "system": "2fe_2s_30e_20o",
+  "target_definition": "B4 top-1000 non-HF selected-CI proxy",
+  "target_size": 1000,
+  "target_source": "results/qat_phase_b4_2fe2s/target_manifold.json"
+}

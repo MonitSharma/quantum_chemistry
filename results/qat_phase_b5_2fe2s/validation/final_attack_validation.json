@@ -1,0 +1,19 @@
+{
+  "branch": "main",
+  "canonical_fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+  "commit": "aac0c8072f090fb27351ea617820d18b2d53aa8d",
+  "emulator_hqc_b5": 0,
+  "errors": [],
+  "execution_authorized": false,
+  "final_qat_submission_ready": false,
+  "integrity_pass": true,
+  "live_tracker_classical_reference_Eh": -116.605425,
+  "live_tracker_quantum_target_Eh": -116.6046821,
+  "physical_hqc_b5": 0,
+  "provider_calls_b5": 0,
+  "schema_version": 1,
+  "status": "PASS",
+  "warnings": [
+    "QAT submission is intentionally not ready: no certified energy beats the refreshed live target"
+  ]
+}

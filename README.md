@@ -9,10 +9,15 @@ The branches are intentionally separate. This README describes the BUDGET-SQD br
 
 ## Current result
 
-The current scientific disposition is the zero-HQC B4 audit plus sampler/resource closeout. Official Dice SHCI reached 1,573,366 determinants on the canonical Tracker Hamiltonian, with a variational energy of `-116.5277641139 Eh` before the local memory limit stopped the next threshold. The refreshed Tracker HCI reference is `-116.605425 Eh`; no historical physical stream crossed it, and the best hardware-realistic local sampler reached only `-116.3192138699 Eh` at `K=500`. The formal disposition is `2FE2S_QAT_PATH_VALID_HQC_EXTENSION_REQUIRED`; no new emulator or physical job is authorized.
+The repository is now in the zero-HQC Phase B5 2Fe-2S QAT attack. The frozen B4 audit remains the current evidence baseline: official Dice SHCI reached 1,573,366 determinants on the canonical Tracker Hamiltonian, with a variational energy of `-116.5277641139 Eh` before the local memory limit stopped the next threshold. The refreshed Tracker HCI reference is `-116.605425 Eh`; no historical physical stream crossed it, and the best hardware-realistic local sampler reached only `-116.3192138699 Eh` at `K=500`. The formal disposition remains `2FE2S_QAT_PATH_VALID_HQC_EXTENSION_REQUIRED`; no new emulator or physical job is authorized until the Phase B5 local correlated-sampler gates pass.
 
 - [B4 calibration checkpoint](docs/BUDGET_SQD_2FE2S_B4_BACKEND_CALIBRATION.md)
 - [Final QAT campaign report](docs/BUDGET_SQD_2FE2S_FINAL_QAT_CAMPAIGN_REPORT.md)
+- [B5 master protocol](docs/BUDGET_SQD_2FE2S_B5_MASTER_PROTOCOL.md)
+- [B5 target-support gap report](docs/BUDGET_SQD_2FE2S_B5_TARGET_SUPPORT_GAP_REPORT.md)
+- [B5 final attack report](docs/BUDGET_SQD_2FE2S_QAT_FINAL_ATTACK_REPORT.md)
+- [B5 validation result](results/qat_phase_b5_2fe2s/validation/b5_validation.json)
+- [B5 final validator result](results/qat_phase_b5_2fe2s/validation/final_attack_validation.json)
 - [Final programme disposition](results/qat_phase_b4_2fe2s/final_programme_disposition.json)
 - [B4 decision record](results/qat_phase_b4_2fe2s/b4_decision_record.json)
 - [Live Tracker snapshot](results/qat_phase_b4_2fe2s/tracker_live_snapshot.json)

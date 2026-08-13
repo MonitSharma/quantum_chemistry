@@ -1,0 +1,15 @@
+{
+  "emulator_hqc": 0,
+  "errors": [],
+  "execution_authorized": false,
+  "integrity_validated": true,
+  "physical_hqc": 0,
+  "provider_calls": 0,
+  "schema_version": 1,
+  "state": "REFERENCE_INCOMPLETE",
+  "status": "PASS",
+  "warnings": [
+    "A PASS here means the B5 package is internally consistent; it does not certify a QAT crossing.",
+    "Emulator and physical execution remain disabled while global_state.state is REFERENCE_INCOMPLETE."
+  ]
+}

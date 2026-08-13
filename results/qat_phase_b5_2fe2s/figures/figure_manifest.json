@@ -1,0 +1,93 @@
+{
+  "figure_count": 14,
+  "figures": [
+    {
+      "figure": 1,
+      "path": "results/qat_phase_b5_2fe2s/figures/01_reference_rank_mass.png",
+      "source": "support_gap_metrics.json",
+      "status": "generated"
+    },
+    {
+      "figure": 2,
+      "path": "results/qat_phase_b5_2fe2s/figures/02_partial_dmrg_covariance.png",
+      "source": "dmrg_partial_correlation_diagnostic.json",
+      "status": "generated_diagnostic"
+    },
+    {
+      "figure": 3,
+      "path": "results/qat_phase_b5_2fe2s/figures/03_historical_target_hits.png",
+      "source": "support_gap_metrics.json",
+      "status": "generated"
+    },
+    {
+      "figure": 4,
+      "path": "results/qat_phase_b5_2fe2s/figures/04_historical_target_mass.png",
+      "source": "support_gap_metrics.json",
+      "status": "generated"
+    },
+    {
+      "figure": 5,
+      "path": "results/qat_phase_b5_2fe2s/figures/05_historical_mixed_spin_hits.png",
+      "source": "support_gap_metrics.json",
+      "status": "generated"
+    },
+    {
+      "figure": 6,
+      "path": "results/qat_phase_b5_2fe2s/figures/06_frozen_recovery_energy.png",
+      "source": "frozen_recovery_audit.json",
+      "status": "generated"
+    },
+    {
+      "figure": 7,
+      "path": "results/qat_phase_b5_2fe2s/figures/07_sampler_resource_grid.png",
+      "source": "correlated_sampler_design_grid.json",
+      "status": "generated_design_only"
+    },
+    {
+      "figure": 8,
+      "path": "results/qat_phase_b5_2fe2s/figures/08_dice_convergence.png",
+      "source": "production_extension_result.json",
+      "status": "generated"
+    },
+    {
+      "figure": 9,
+      "path": "results/qat_phase_b5_2fe2s/figures/09_qat_energy_comparison.png",
+      "source": "live snapshot, B4 disposition, recovery audit",
+      "status": "generated"
+    },
+    {
+      "figure": 10,
+      "path": "results/qat_phase_b5_2fe2s/figures/10_b5_execution_gate.png",
+      "source": "global_state.json",
+      "status": "generated_gate_diagnostic"
+    },
+    {
+      "figure": 11,
+      "path": "results/qat_phase_b5_2fe2s/figures/11_physical_h2_gain_vs_hqc.png",
+      "source": "H2 v3 analysis artifacts",
+      "status": "generated"
+    },
+    {
+      "figure": 12,
+      "path": "results/qat_phase_b5_2fe2s/figures/12_physical_validity.png",
+      "source": "H2 v3 analysis artifacts",
+      "status": "generated"
+    },
+    {
+      "figure": 13,
+      "path": "results/qat_phase_b5_2fe2s/figures/13_transfer_status.png",
+      "source": "global_state.json",
+      "status": "generated_status_diagnostic"
+    },
+    {
+      "figure": 14,
+      "path": "results/qat_phase_b5_2fe2s/figures/14_final_qat_comparison.png",
+      "source": "live snapshot, B4 disposition, recovery audit",
+      "status": "generated_no_crossing"
+    }
+  ],
+  "new_hqc": 0,
+  "provider_calls": 0,
+  "schema_version": 1,
+  "status": "B5_FIGURE_SET_GENERATED"
+}

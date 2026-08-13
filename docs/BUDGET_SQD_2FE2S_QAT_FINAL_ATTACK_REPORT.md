@@ -1,0 +1,77 @@
+# BUDGET-SQD 2Fe-2S final attack report
+
+Status: `2FE2S_QAT_PATH_VALID_HQC_EXTENSION_REQUIRED`
+
+This is the current B5 closeout report. It is a machine- and evidence-backed
+status report, not a QAT submission. The canonical system is
+`2fe_2s_30e_20o`; the canonical FCIDUMP SHA-256 is
+`bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7`.
+
+The live Tracker snapshot was refreshed on 2026-08-13. It records HI-VQE at
+`-116.6046821 Eh` and HCI at `-116.605425 Eh`; the public Davidson reproduction
+is recorded separately and is not present as an accepted Tracker submission in
+that snapshot. See [the live snapshot](../results/qat_phase_b5_2fe2s/reference/tracker_live_snapshot_2026-08-13.json).
+
+## Answers to the 50 required questions
+
+1. **Current live QAT quantum target:** `-116.6046821 Eh` (HI-VQE, Tracker issue #114).
+2. **Current strongest live classical reference:** `-116.605425 Eh` (HCI, Tracker issue #187).
+3. **Davidson state obtained:** The public repository metadata was verified at commit `22c3ff682752f49159d8c1a9bc305507857ec20c`; the 1.79-GiB vector is not in this worktree. It reports `-116.60560912042631 Eh`, residual `6.901557706123275e-7 Eh`, and `converged=false`.
+4. **Dice 1.57M state exported:** No. The energy-only export is preserved at 1,573,366 determinants; no coefficient/determinant vector was retained.
+5. **DMRG state/RDM information:** A partial block2 MPS was read successfully. One- and two-RDMs and 1,148,189 diagnostic CSF samples were exported, but the MPS is non-converged and the SU(2) export does not support validated spin-resolved rank analysis.
+6. **Best target-state reference:** The B4 top-1,000 non-HF selected-CI proxy, supplemented by partial DMRG covariance/RDM diagnostics. This is not a converged full coefficient reference.
+7. **Rank-1 important coefficient weight:** `0.33301364564646857` of the B4 top-1,000 proxy mass.
+8. **Rank-2 weight:** `0.5522125147598563`.
+9. **Rank-3 weight:** `0.08117441111725453`.
+10. **Rank-4+ weight:** `0.03359942847642059` (rank 4 in this proxy).
+11. **Mixed-spin coefficient weight:** `0.5611924673792562` of the proxy mass; the historical physical union contained zero mixed-spin hits.
+12. **Generation-2 captured target weight:** The union of the five frozen H2 streams captured `0.26596274348181065` of the B4 proxy coefficient mass; this is a historical-support diagnostic, not a correlated-sampler result.
+13. **Why generation 2 is limited:** It is principally separate alpha/beta Gaussian Givens evolution. The historical support is concentrated in rank-1 determinants and contains no mixed-spin target hits despite mixed-spin targets carrying substantial proxy weight.
+14. **Correlated sampler families built:** A 36-candidate prospective G-J-G grid (same-spin, cross-spin, combined; 1–2 Jastrow layers; 8–64 edges) and a secondary paired-double comparator.
+15. **Best correlated family:** Not established. The local 40-qubit MPS screen did not finish within the workstation runtime budget, so no family is promoted.
+16. **Native two-qubit interactions:** Primary G-J-G logical interaction count is `76 + J_edges × layers` before provider compilation. A concrete cross-spin J8/L1 candidate therefore has 84 logical interactions; native Quantinuum counts remain unmeasured.
+17. **Cross-spin correlation edges:** The design grid explicitly includes 8, 16, 24, 32, 48, and 64 requested cross-spin/combined edges where the available graph supports them. Every cross-spin candidate contains explicit alpha-beta Jastrow terms.
+18. **Ideal local determinant support generated:** No completed B5 correlated-sampler numerical screen is available. The interrupted MPS attempts are recorded as runtime diagnostics, not support results.
+19. **Correlated target coefficient mass captured:** Not measured for B5; no numerical correlated screen result was produced.
+20. **Correlated fixed-K energy:** Not measured for B5. The frozen historical recovery audit reached best `-116.3131200229985 Eh` at K=100 and `-116.33847454387602 Eh` at K=500 for frequency-ranked H2 support.
+21. **Ext-SQD recovered energy:** The new frozen recovery audit uses exact joint variational recovery with fixed `K=100/500`, `r=5`, and no fallback. Its K=500 quantum-frequency mean is `-116.32946898965865 Eh`; this does not approach the QAT target.
+22. **Any local candidate reached -116.55:** No.
+23. **Any local candidate reached -116.58:** No.
+24. **Any local candidate reached -116.60:** No.
+25. **Classical controls:** ASCI, HF-coupling, diagonal-connected, uniform, and existing matched classical continuation controls.
+26. **Did existing emulator samples help:** They remain frozen historical evidence only; no B5 emulator sample was used to train the new sampler or authorize execution.
+27. **New emulator jobs:** No.
+28. **Number of new emulator jobs:** `0`.
+29. **New emulator HQC:** `0`.
+30. **Emulator recovery near/cross QAT:** Not tested in B5; the local gate was not opened.
+31. **Physical device selected:** The frozen prior physical-transfer stratum used H2-1. B5 did not select or submit a new physical job.
+32. **Why H2-1:** It was the active, previously validated transfer path while Helios was operationally unavailable/busy; H2 and Helios evidence remain separate strata.
+33. **Physical jobs in the frozen primary stratum:** Five analyzed H2 streams: one 25-shot and four 50-shot primary/confirmation streams; separate smoke and HF-control jobs are not pooled with the primary result.
+34. **Shots each:** 25, 50, 50, 50, and 50 for the five primary streams.
+35. **HQC each:** The 50-shot H2 primary jobs record approximately `19.93 HQC` each; exact per-job ledger values remain in the frozen physical ledger.
+36. **Physical determinants that mattered:** Across the five streams, 14 unique top-1,000 proxy targets were observed: 13 rank-1 and one rank-2; no rank-3, rank-4, or mixed-spin target was observed.
+37. **Best physical-seeded variational energy:** `-116.3585710099624 Eh` (`H2_v2_25_quantum_r5`).
+38. **Beat live HI-VQE:** No.
+39. **Beat live HCI:** No.
+40. **Beat Davidson reference:** No; the Davidson number is lower than both the live HI-VQE and HCI entries and is not locally reproduced.
+41. **Independent energy replay:** Existing fixed-subspace results include independent Hamiltonian/residual checks; no B5 final QAT energy certificate exists because no crossing result exists.
+42. **Residual:** No final B5 QAT residual. Individual exact-joint recovery rows record residuals in [the recovery audit](../results/qat_phase_b5_2fe2s/recovery/frozen_recovery_audit.json).
+43. **Quantum component materially involved:** Not established. The historical H2 confirmation set contains one positive confirmatory row, but the aggregate evidence and B5 controls do not establish a quantum-specific causal contribution.
+44. **Does matched classical recovery also cross:** No QAT crossing was obtained by the frozen matched controls or quantum-seeded recovery.
+45. **Evidence for quantum-seed acceleration:** Candidate-specific fixed-budget utility existed in earlier analyses, but there is no QAT-target crossing or independently certified acceleration at the QAT scale.
+46. **Is quantum advantage warranted:** No. The defensible wording is candidate-specific quantum-seeded determinant discovery with unresolved design attribution.
+47. **QAT submission ready:** No.
+48. **Exact issue body to submit:** None should be submitted now. The required stopping state is `QAT_SUBMISSION_READY_FOR_HUMAN_REVIEW` only after a certified energy beats the refreshed live target; this condition is not met.
+49. **Strongest defensible publication claim:** “A reproducible fixed-budget BUDGET-SQD workflow generated useful determinant support on a frozen shallow circuit and showed candidate-specific fixed-budget utility on matched H2-1 evidence, while correlated-support limitations, QAT-target crossing, and chemistry-design attribution remain unresolved.”
+50. **Exact next action:** Keep execution at zero HQC; obtain a faster validated local 40-qubit tensor-network route or run one correlated candidate at a time under an explicit runtime budget, then complete the G-J-G local recovery gate before requesting any emulator costing or job.
+
+## Current B5 gate
+
+The package validator passes integrity but reports `execution_authorized=false`.
+The correlated unit tests pass (`5 passed`). The 36-candidate design grid and
+the frozen recovery audit are complete. The four-candidate MPS screen and its
+10-shot smoke attempt were interrupted after prolonged CPU activity without
+writing numerical results; this is recorded in
+[the runtime diagnostic](../results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_runtime_diagnostic.json).
+
+No emulator or physical execution is authorized from this state.

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "status": "INTERRUPTED_RUNTIME_LIMIT_NO_NUMERICAL_RESULT",
+  "system": "2fe_2s_30e_20o",
+  "backend": "CUDA-Q tensornet-mps",
+  "candidates_requested": 4,
+  "planned_shots_per_candidate": 1000,
+  "smoke_shots_per_candidate": 10,
+  "full_screen_output": null,
+  "smoke_output": null,
+  "provider_calls": 0,
+  "new_emulator_hqc": 0,
+  "new_physical_hqc": 0,
+  "observation": "The four-candidate local MPS screen remained CPU-active for approximately 19 minutes without writing an artifact. A reduced four-candidate 10-shot smoke run was also CPU-active for approximately 10 minutes and was stopped before producing a numerical result.",
+  "interpretation": "The correlated sampler implementation and sector-preservation unit tests pass, but this workstation configuration is not a practical execution environment for the planned four-candidate 40-qubit MPS screen. No numerical screen result or gate decision is inferred from the interrupted processes.",
+  "next_action": "Use a faster validated local backend or reduce the prospective screen to one candidate at a time with an explicit runtime budget before considering any HQC request."
+}

@@ -1,0 +1,156 @@
+"""Fail-closed validation for the complete 2Fe-2S B5 QAT attack package."""
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import subprocess
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+FCIDUMP = ROOT / "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump"
+EXPECTED_FCIDUMP = "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7"
+EXPECTED_CHECKPOINT = "aac0c8072f090fb27351ea617820d18b2d53aa8d"
+OUT = ROOT / "results/qat_phase_b5_2fe2s/validation/final_attack_validation.json"
+
+
+def sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def load(path: Path, errors: list[str]) -> dict:
+    if not path.exists() or path.stat().st_size == 0:
+        errors.append(f"missing or empty artifact: {path.relative_to(ROOT)}")
+        return {}
+    try:
+        value = json.loads(path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        errors.append(f"invalid JSON {path.relative_to(ROOT)}: {exc}")
+        return {}
+    if not isinstance(value, dict):
+        errors.append(f"JSON object required: {path.relative_to(ROOT)}")
+        return {}
+    return value
+
+
+def main() -> int:
+    errors: list[str] = []
+    warnings: list[str] = []
+    state = load(ROOT / "results/qat_phase_b5_2fe2s/global_state.json", errors)
+    env = load(ROOT / "results/qat_phase_b5_2fe2s/phase_a_environment.json", errors)
+    support = load(ROOT / "results/qat_phase_b5_2fe2s/correlations/support_gap_metrics.json", errors)
+    recovery = load(ROOT / "results/qat_phase_b5_2fe2s/recovery/frozen_recovery_audit.json", errors)
+    design = load(ROOT / "results/qat_phase_b5_2fe2s/sampler_design/correlated_sampler_design_grid.json", errors)
+    figures = load(ROOT / "results/qat_phase_b5_2fe2s/figures/figure_manifest.json", errors)
+    tables = load(ROOT / "results/qat_phase_b5_2fe2s/tables/table_manifest.json", errors)
+    tracker = load(ROOT / "results/qat_phase_b5_2fe2s/reference/tracker_live_snapshot_2026-08-13.json", errors)
+    b5_validation = load(ROOT / "results/qat_phase_b5_2fe2s/validation/b5_validation.json", errors)
+
+    if not FCIDUMP.exists() or sha256(FCIDUMP) != EXPECTED_FCIDUMP:
+        errors.append("canonical FCIDUMP hash mismatch")
+    if state.get("checkpoint") != EXPECTED_CHECKPOINT:
+        errors.append("global state is not anchored to the frozen B4 checkpoint")
+    if state.get("canonical_fcidump_sha256") != EXPECTED_FCIDUMP:
+        errors.append("global state canonical FCIDUMP hash mismatch")
+    if env.get("canonical_fcidump_sha256") != EXPECTED_FCIDUMP:
+        errors.append("environment record canonical FCIDUMP hash mismatch")
+
+    gate = state.get("execution_gate", {})
+    emulator_hqc = int(gate.get("emulator_hqc_spent_phase_b5", 0))
+    physical_hqc = int(gate.get("physical_hqc_spent_phase_b5", 0))
+    provider_calls = int(gate.get("provider_calls_phase_b5", 0))
+    if emulator_hqc > 120:
+        errors.append("emulator HQC exceeds 120-HQC hard cap")
+    if physical_hqc > 150:
+        errors.append("physical HQC exceeds 150-HQC automatic cap")
+    if state.get("state") == "REFERENCE_INCOMPLETE" and (gate.get("emulator_execution_allowed") or gate.get("physical_execution_allowed")):
+        errors.append("execution is enabled while the reference state is incomplete")
+    if provider_calls != 0 or emulator_hqc != 0 or physical_hqc != 0:
+        warnings.append("B5 contains provider activity; raw provider records must be audited before certification")
+
+    if support.get("target_size") != 1000:
+        errors.append("support-gap target size is not the frozen 1,000-determinant proxy")
+    if len(recovery.get("rows", [])) != 50:
+        errors.append("frozen recovery audit does not contain the expected 50 rows")
+    if recovery.get("recovery_policy", {}).get("no_fallback_padding") is not True:
+        errors.append("recovery policy does not explicitly prohibit fallback padding")
+    if design.get("candidate_count") != 36:
+        errors.append("correlated sampler grid does not contain the expected 36 design candidates")
+    if design.get("new_emulator_hqc") != 0 or design.get("new_physical_hqc") != 0:
+        errors.append("design-only grid reports nonzero quantum resource use")
+    if figures.get("figure_count") != 14:
+        errors.append("figure manifest does not contain the required 14 entries")
+    if tables.get("table_count") != 12:
+        errors.append("table manifest does not contain the required 12 entries")
+    for entry in figures.get("figures", []):
+        path = ROOT / entry.get("path", "")
+        if entry.get("status", "").startswith("generated") and (not path.exists() or path.stat().st_size == 0):
+            errors.append(f"generated figure is missing or empty: {entry.get('path')}")
+    if b5_validation.get("status") != "PASS":
+        errors.append("B5 package validator is not PASS")
+
+    report_path = ROOT / "docs/BUDGET_SQD_2FE2S_QAT_FINAL_ATTACK_REPORT.md"
+    if not report_path.exists() or report_path.stat().st_size < 5000:
+        errors.append("final attack report is missing or incomplete")
+    report_text = report_path.read_text(encoding="utf-8", errors="replace") if report_path.exists() else ""
+    required_questions = [f"{number}." for number in range(1, 51)]
+    if any(marker not in report_text for marker in required_questions):
+        errors.append("final attack report does not answer all 50 required questions")
+
+    # Only reject unsupported language in the active final report, not in the
+    # protocol's quoted claim policy.  The current report intentionally says
+    # that quantum advantage is not warranted.
+    if re.search(r"\b(practical quantum advantage|quantum speedup)\b", report_text, flags=re.IGNORECASE):
+        errors.append("unsupported advantage/speedup wording appears in the final attack report")
+
+    if tracker.get("best_live_quantum_hybrid_energy_Eh") != state.get("live_qat_snapshot", {}).get("best_live_quantum_hybrid_energy_Eh"):
+        errors.append("live Tracker target is inconsistent between state and snapshot")
+    if tracker.get("best_live_classical_energy_Eh") != state.get("live_qat_snapshot", {}).get("best_live_classical_energy_Eh"):
+        errors.append("live Tracker classical reference is inconsistent between state and snapshot")
+
+    # A QAT submission package is valid only after a certified crossing and a
+    # separate protocol.  The current state must therefore fail closed rather
+    # than manufacture submission artifacts.
+    submission = ROOT / "results/qat_final_2fe2s_submission"
+    final_ready = state.get("state") == "QAT_SUBMISSION_READY_FOR_HUMAN_REVIEW"
+    if final_ready and not submission.exists():
+        errors.append("global state claims final readiness but submission package is missing")
+    if not final_ready:
+        warnings.append("QAT submission is intentionally not ready: no certified energy beats the refreshed live target")
+
+    try:
+        commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
+        branch = subprocess.run(["git", "branch", "--show-current"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
+    except Exception:
+        commit, branch = None, None
+        warnings.append("could not read git branch/commit")
+
+    result = {
+        "schema_version": 1,
+        "status": "PASS" if not errors else "FAIL",
+        "integrity_pass": not errors,
+        "final_qat_submission_ready": final_ready and not errors,
+        "execution_authorized": bool(gate.get("emulator_execution_allowed") or gate.get("physical_execution_allowed")) and not errors,
+        "branch": branch,
+        "commit": commit,
+        "canonical_fcidump_sha256": sha256(FCIDUMP) if FCIDUMP.exists() else None,
+        "errors": errors,
+        "warnings": warnings,
+        "provider_calls_b5": provider_calls,
+        "emulator_hqc_b5": emulator_hqc,
+        "physical_hqc_b5": physical_hqc,
+        "live_tracker_quantum_target_Eh": tracker.get("best_live_quantum_hybrid_energy_Eh"),
+        "live_tracker_classical_reference_Eh": tracker.get("best_live_classical_energy_Eh"),
+    }
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    print(json.dumps(result, indent=2, sort_keys=True))
+    return 0 if not errors else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

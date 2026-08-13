@@ -1,0 +1,3443 @@
+{
+  "frozen_stream_count": 5,
+  "hamiltonian_source": "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump",
+  "new_hqc": 0,
+  "proposal_source": "results/budget_sqd_2fe2s/proposal_supports.json",
+  "provider_calls": 0,
+  "recovery_policy": {
+    "batch_size": 5,
+    "max_iterations": 1,
+    "no_fallback_padding": true,
+    "no_hamiltonian_reranking_of_quantum_order": true,
+    "r": 5,
+    "target_sizes": [
+      100,
+      500
+    ]
+  },
+  "rows": [
+    {
+      "K": 100,
+      "anchor_policy": "common frozen ASCI prefix",
+      "new_hqc": 0,
+      "proposal": "quantum_frequency",
+      "provider_calls": 0,
+      "r": 5,
+      "recovery": {
+        "basis_hash": "62fed8a3352f836fced0e1ceb91609e1dc79527118794df87a335af1c7396cb7",
+        "batch_size": 5,
+        "max_iterations": 1,
+        "proposal_ordering_policy": "frozen caller-provided order; no post-measurement Hamiltonian reranking",
+        "returned_basis_size": 100,
+        "schema_version": 1,
+        "status": "RECOVERED",
+        "steps": [
+          {
+            "added": 5,
+            "basis_hash": "62fed8a3352f836fced0e1ceb91609e1dc79527118794df87a335af1c7396cb7",
+            "basis_size": 100,
+            "energy_Eh": -116.3131200229985,
+            "iteration": 1,
+            "residual_norm": 4.0579071583518865e-14,
+            "status": "ok"
+          }
+        ],
+        "target_size": 100,
+        "terminal_energy_Eh": -116.3131200229985,
+        "terminal_residual_norm": 4.0579071583518865e-14
+      },
+      "sample_artifact": "results/budget_sqd_2fe2s/physical_h2/v2/discovery/primary_25/samples.npz",
+      "status": "RECOVERED",
+      "stream": "H2_v2_25",
+      "stream_metadata": {
+        "invalid_shots": 6,
+        "rank_metadata": {
+          "first_seen_shot": {
+            "159743:32767": 8,
+            "290815:32767": 13,
+            "32767:159743": 5,
+            "32767:32767": 1,
+            "32767:65533": 6,
+            "32767:98175": 22
+          },
+          "frequency": {
+            "159743:32767": 1,
+            "290815:32767": 1,
+            "32767:159743": 2,
+            "32767:32767": 13,
+            "32767:65533": 1,
+            "32767:98175": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 6,
+          "observed_shots": 25,
+          "particle_valid_rate": 0.76,
+          "valid_shots": 19
+        },
+        "sample_sha256": "6a43d2da6d694b2d68fdde44fa58456afddb5c514faeeaee4f599293bccc348f",
+        "shots": 25,
+        "unique_valid": 6,
+        "valid_shots": 19
+      }
+    },
+    {
+      "K": 100,
+      "anchor_policy": "common frozen ASCI prefix",
+      "new_hqc": 0,
+      "proposal": "asci",
+      "provider_calls": 0,
+      "r": 5,
+      "recovery": {
+        "basis_hash": "827f46a95e2812642e2dbd93540ad92434a92bb458583e8bbbc38a27f0c21a97",
+        "batch_size": 5,
+        "max_iterations": 1,
+        "proposal_ordering_policy": "frozen caller-provided order; no post-measurement Hamiltonian reranking",
+        "returned_basis_size": 100,
+        "schema_version": 1,
+        "status": "RECOVERED",
+        "steps": [
+          {
+            "added": 5,
+            "basis_hash": "827f46a95e2812642e2dbd93540ad92434a92bb458583e8bbbc38a27f0c21a97",
+            "basis_size": 100,
+            "energy_Eh": -116.30137281751358,
+            "iteration": 1,
+            "residual_norm": 3.087637818642654e-14,
+            "status": "ok"
+          }
+        ],
+        "target_size": 100,
+        "terminal_energy_Eh": -116.30137281751358,
+        "terminal_residual_norm": 3.087637818642654e-14
+      },
+      "sample_artifact": "results/budget_sqd_2fe2s/physical_h2/v2/discovery/primary_25/samples.npz",
+      "status": "RECOVERED",
+      "stream": "H2_v2_25",
+      "stream_metadata": {
+        "invalid_shots": 6,
+        "rank_metadata": {
+          "first_seen_shot": {
+            "159743:32767": 8,
+            "290815:32767": 13,
+            "32767:159743": 5,
+            "32767:32767": 1,
+            "32767:65533": 6,
+            "32767:98175": 22
+          },
+          "frequency": {
+            "159743:32767": 1,
+            "290815:32767": 1,
+            "32767:159743": 2,
+            "32767:32767": 13,
+            "32767:65533": 1,
+            "32767:98175": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 6,
+          "observed_shots": 25,
+          "particle_valid_rate": 0.76,
+          "valid_shots": 19
+        },
+        "sample_sha256": "6a43d2da6d694b2d68fdde44fa58456afddb5c514faeeaee4f599293bccc348f",
+        "shots": 25,
+        "unique_valid": 6,
+        "valid_shots": 19
+      }
+    },
+    {
+      "K": 100,
+      "anchor_policy": "common frozen ASCI prefix",
+      "new_hqc": 0,
+      "proposal": "hf_coupling",
+      "provider_calls": 0,
+      "r": 5,
+      "recovery": {
+        "basis_hash": "1f34e4ba29994a81d7d9681e3a2a3a1f47b75d1e26764c848abca5d2cca8b35e",
+        "batch_size": 5,
+        "max_iterations": 1,
+        "proposal_ordering_policy": "frozen caller-provided order; no post-measurement Hamiltonian reranking",
+        "returned_basis_size": 100,
+        "schema_version": 1,
+        "status": "RECOVERED",
+        "steps": [
+          {
+            "added": 5,
+            "basis_hash": "1f34e4ba29994a81d7d9681e3a2a3a1f47b75d1e26764c848abca5d2cca8b35e",
+            "basis_size": 100,
+            "energy_Eh": -116.30124927785366,
+            "iteration": 1,
+            "residual_norm": 1.9093253934970332e-14,
+            "status": "ok"
+          }
+        ],
+        "target_size": 100,
+        "terminal_energy_Eh": -116.30124927785366,
+        "terminal_residual_norm": 1.9093253934970332e-14
+      },
+      "sample_artifact": "results/budget_sqd_2fe2s/physical_h2/v2/discovery/primary_25/samples.npz",
+      "status": "RECOVERED",
+      "stream": "H2_v2_25",
+      "stream_metadata": {
+        "invalid_shots": 6,
+        "rank_metadata": {
+          "first_seen_shot": {
+            "159743:32767": 8,
+            "290815:32767": 13,
+            "32767:159743": 5,
+            "32767:32767": 1,
+            "32767:65533": 6,
+            "32767:98175": 22
+          },
+          "frequency": {
+            "159743:32767": 1,
+            "290815:32767": 1,
+            "32767:159743": 2,
+            "32767:32767": 13,
+            "32767:65533": 1,
+            "32767:98175": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 6,
+          "observed_shots": 25,
+          "particle_valid_rate": 0.76,
+          "valid_shots": 19
+        },
+        "sample_sha256": "6a43d2da6d694b2d68fdde44fa58456afddb5c514faeeaee4f599293bccc348f",
+        "shots": 25,
+        "unique_valid": 6,
+        "valid_shots": 19
+      }
+    },
+    {
+      "K": 100,
+      "anchor_policy": "common frozen ASCI prefix",
+      "new_hqc": 0,
+      "proposal": "diagonal_connected",
+      "provider_calls": 0,
+      "r": 5,
+      "recovery": {
+        "basis_hash": "8d1507e1f8737b1a9357323cca484c589c51367084aa934be8422fbb23be685f",
+        "batch_size": 5,
+        "max_iterations": 1,
+        "proposal_ordering_policy": "frozen caller-provided order; no post-measurement Hamiltonian reranking",
+        "returned_basis_size": 100,
+        "schema_version": 1,
+        "status": "RECOVERED",
+        "steps": [
+          {
+            "added": 5,
+            "basis_hash": "8d1507e1f8737b1a9357323cca484c589c51367084aa934be8422fbb23be685f",
+            "basis_size": 100,
+            "energy_Eh": -116.29988155435134,
+            "iteration": 1,
+            "residual_norm": 1.7888032779412473e-14,
+            "status": "ok"
+          }
+        ],
+        "target_size": 100,
+        "terminal_energy_Eh": -116.29988155435134,
+        "terminal_residual_norm": 1.7888032779412473e-14
+      },
+      "sample_artifact": "results/budget_sqd_2fe2s/physical_h2/v2/discovery/primary_25/samples.npz",
+      "status": "RECOVERED",
+      "stream": "H2_v2_25",
+      "stream_metadata": {
+        "invalid_shots": 6,
+        "rank_metadata": {
+          "first_seen_shot": {
+            "159743:32767": 8,
+            "290815:32767": 13,
+            "32767:159743": 5,
+            "32767:32767": 1,
+            "32767:65533": 6,
+            "32767:98175": 22
+          },
+          "frequency": {
+            "159743:32767": 1,
+            "290815:32767": 1,
+            "32767:159743": 2,
+            "32767:32767": 13,
+            "32767:65533": 1,
+            "32767:98175": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 6,
+          "observed_shots": 25,
+          "particle_valid_rate": 0.76,
+          "valid_shots": 19
+        },
+        "sample_sha256": "6a43d2da6d694b2d68fdde44fa58456afddb5c514faeeaee4f599293bccc348f",
+        "shots": 25,
+        "unique_valid": 6,
+        "valid_shots": 19
+      }
+    },
+    {
+      "K": 100,
+      "anchor_policy": "common frozen ASCI prefix",
+      "new_hqc": 0,
+      "proposal": "uniform",
+      "provider_calls": 0,
+      "r": 5,
+      "recovery": {
+        "basis_hash": "a42fe3e3178de0ad144a6c059f4820a099e410293b959eb4423ad84907467ec7",
+        "batch_size": 5,
+        "max_iterations": 1,
+        "proposal_ordering_policy": "frozen caller-provided order; no post-measurement Hamiltonian reranking",
+        "returned_basis_size": 100,
+        "schema_version": 1,
+        "status": "RECOVERED",
+        "steps": [
+          {
+            "added": 5,
+            "basis_hash": "a42fe3e3178de0ad144a6c059f4820a099e410293b959eb4423ad84907467ec7",
+            "basis_size": 100,
+            "energy_Eh": -116.29986050216263,
+            "iteration": 1,
+            "residual_norm": 2.102869090511707e-14,
+            "status": "ok"
+          }
+        ],
+        "target_size": 100,
+        "terminal_energy_Eh": -116.29986050216263,
+        "terminal_residual_norm": 2.102869090511707e-14
+      },
+      "sample_artifact": "results/budget_sqd_2fe2s/physical_h2/v2/discovery/primary_25/samples.npz",
+      "status": "RECOVERED",
+      "stream": "H2_v2_25",
+      "stream_metadata": {
+        "invalid_shots": 6,
+        "rank_metadata": {
+          "first_seen_shot": {
+            "159743:32767": 8,
+            "290815:32767": 13,
+            "32767:159743": 5,
+            "32767:32767": 1,
+            "32767:65533": 6,
+            "32767:98175": 22
+          },
+          "frequency": {
+            "159743:32767": 1,
+            "290815:32767": 1,
+            "32767:159743": 2,
+            "32767:32767": 13,
+            "32767:65533": 1,
+            "32767:98175": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 6,
+          "observed_shots": 25,
+          "particle_valid_rate": 0.76,
+          "valid_shots": 19
+        },
+        "sample_sha256": "6a43d2da6d694b2d68fdde44fa58456afddb5c514faeeaee4f599293bccc348f",
+        "shots": 25,
+        "unique_valid": 6,
+        "valid_shots": 19
+      }
+    },
+    {
+      "K": 500,
+      "anchor_policy": "common frozen ASCI prefix",
+      "new_hqc": 0,
+      "proposal": "quantum_frequency",
+      "provider_calls": 0,
+      "r": 5,
+      "recovery": {
+        "basis_hash": "36ab45fe480fc272bbd551d0c321630cfb1b810588dd10a8c22791124c651852",
+        "batch_size": 5,
+        "max_iterations": 1,
+        "proposal_ordering_policy": "frozen caller-provided order; no post-measurement Hamiltonian reranking",
+        "returned_basis_size": 500,
+        "schema_version": 1,
+        "status": "RECOVERED",
+        "steps": [
+          {
+            "added": 5,
+            "basis_hash": "36ab45fe480fc272bbd551d0c321630cfb1b810588dd10a8c22791124c651852",
+            "basis_size": 500,
+            "energy_Eh": -116.33847454387602,
+            "iteration": 1,
+            "residual_norm": 8.730583357486847e-14,
+            "status": "ok"
+          }
+        ],
+        "target_size": 500,
+        "terminal_energy_Eh": -116.33847454387602,
+        "terminal_residual_norm": 8.730583357486847e-14
+      },
+      "sample_artifact": "results/budget_sqd_2fe2s/physical_h2/v2/discovery/primary_25/samples.npz",
+      "status": "RECOVERED",
+      "stream": "H2_v2_25",
+      "stream_metadata": {
+        "invalid_shots": 6,
+        "rank_metadata": {
+          "first_seen_shot": {
+            "159743:32767": 8,
+            "290815:32767": 13,
+            "32767:159743": 5,
+            "32767:32767": 1,
+            "32767:65533": 6,
+            "32767:98175": 22
+          },
+          "frequency": {
+            "159743:32767": 1,
+            "290815:32767": 1,
+            "32767:159743": 2,
+            "32767:32767": 13,
+            "32767:65533": 1,
+            "32767:98175": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 6,
+          "observed_shots": 25,
+          "particle_valid_rate": 0.76,
+          "valid_shots": 19
+        },
+        "sample_sha256": "6a43d2da6d694b2d68fdde44fa58456afddb5c514faeeaee4f599293bccc348f",
+        "shots": 25,
+        "unique_valid": 6,
+        "valid_shots": 19
+      }
+    },
+    {
+      "K": 500,
+      "anchor_policy": "common frozen ASCI prefix",
+      "new_hqc": 0,
+      "proposal": "asci",
+      "provider_calls": 0,
+      "r": 5,
+      "recovery": {
+        "basis_hash": "0dcb5bc10bae49112887d7476e7f0cf16a64ac15a060ba5204f822e775416b46",
+        "batch_size": 5,
+        "max_iterations": 1,
+        "proposal_ordering_policy": "frozen caller-provided order; no post-measurement Hamiltonian reranking",
+        "returned_basis_size": 500,
+        "schema_version": 1,
+        "status": "RECOVERED",
+        "steps": [
+          {
+            "added": 5,
+            "basis_hash": "0dcb5bc10bae49112887d7476e7f0cf16a64ac15a060ba5204f822e775416b46",
+            "basis_size": 500,
+            "energy_Eh": -116.32308986994428,
+            "iteration": 1,
+            "residual_norm": 6.448647425744733e-14,
+            "status": "ok"
+          }
+        ],
+        "target_size": 500,
+        "terminal_energy_Eh": -116.32308986994428,
+        "terminal_residual_norm": 6.448647425744733e-14
+      },
+      "sample_artifact": "results/budget_sqd_2fe2s/physical_h2/v2/discovery/primary_25/samples.npz",
+      "status": "RECOVERED",
+      "stream": "H2_v2_25",
+      "stream_metadata": {
+        "invalid_shots": 6,
+        "rank_metadata": {
+          "first_seen_shot": {
+            "159743:32767": 8,
+            "290815:32767": 13,
+            "32767:159743": 5,
+            "32767:32767": 1,
+            "32767:65533": 6,
+            "32767:98175": 22
+          },
+          "frequency": {
+            "159743:32767": 1,
+            "290815:32767": 1,
+            "32767:159743": 2,
+            "32767:32767": 13,
+            "32767:65533": 1,
+            "32767:98175": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 6,
+          "observed_shots": 25,
+          "particle_valid_rate": 0.76,
+          "valid_shots": 19
+        },
+        "sample_sha256": "6a43d2da6d694b2d68fdde44fa58456afddb5c514faeeaee4f599293bccc348f",
+        "shots": 25,
+        "unique_valid": 6,
+        "valid_shots": 19
+      }
+    },
+    {
+      "K": 500,
+      "anchor_policy": "common frozen ASCI prefix",
+      "new_hqc": 0,
+      "proposal": "hf_coupling",
+      "provider_calls": 0,
+      "r": 5,
+      "recovery": {
+        "basis_hash": "d8fba6744845e1d3a3510b604a253a50a2de3bc0eb951ee817c944750d4019fe",
+        "batch_size": 5,
+        "max_iterations": 1,
+        "proposal_ordering_policy": "frozen caller-provided order; no post-measurement Hamiltonian reranking",
+        "returned_basis_size": 500,
+        "schema_version": 1,
+        "status": "RECOVERED",
+        "steps": [
+          {
+            "added": 5,
+            "basis_hash": "d8fba6744845e1d3a3510b604a253a50a2de3bc0eb951ee817c944750d4019fe",
+            "basis_size": 500,
+            "energy_Eh": -116.3229645819788,
+            "iteration": 1,
+            "residual_norm": 2.2160196645550378e-14,
+            "status": "ok"
+          }
+        ],
+        "target_size": 500,
+        "terminal_energy_Eh": -116.3229645819788,
+        "terminal_residual_norm": 2.2160196645550378e-14
+      },
+      "sample_artifact": "results/budget_sqd_2fe2s/physical_h2/v2/discovery/primary_25/samples.npz",
+      "status": "RECOVERED",
+      "stream": "H2_v2_25",
+      "stream_metadata": {
+        "invalid_shots": 6,
+        "rank_metadata": {
+          "first_seen_shot": {
+            "159743:32767": 8,
+            "290815:32767": 13,
+            "32767:159743": 5,
+            "32767:32767": 1,
+            "32767:65533": 6,
+            "32767:98175": 22
+          },
+          "frequency": {
+            "159743:32767": 1,
+            "290815:32767": 1,
+            "32767:159743": 2,
+            "32767:32767": 13,
+            "32767:65533": 1,
+            "32767:98175": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 6,
+          "observed_shots": 25,
+          "particle_valid_rate": 0.76,
+          "valid_shots": 19
+        },
+        "sample_sha256": "6a43d2da6d694b2d68fdde44fa58456afddb5c514faeeaee4f599293bccc348f",
+        "shots": 25,
+        "unique_valid": 6,
+        "valid_shots": 19
+      }
+    },
+    {
+      "K": 500,
+      "anchor_policy": "common frozen ASCI prefix",
+      "new_hqc": 0,
+      "proposal": "diagonal_connected",
+      "provider_calls": 0,
+      "r": 5,
+      "recovery": {
+        "basis_hash": "a1d630a1d860c5c45c18a4f4b938b0d044530749f8ff486d6361720245c40b8a",
+        "batch_size": 5,
+        "max_iterations": 1,
+        "proposal_ordering_policy": "frozen caller-provided order; no post-measurement Hamiltonian reranking",
+        "returned_basis_size": 500,
+        "schema_version": 1,
+        "status": "RECOVERED",
+        "steps": [
+          {
+            "added": 5,
+            "basis_hash": "a1d630a1d860c5c45c18a4f4b938b0d044530749f8ff486d6361720245c40b8a",
+            "basis_size": 500,
+            "energy_Eh": -116.32290260710313,
+            "iteration": 1,
+            "residual_norm": 2.229463874666502e-14,
+            "status": "ok"
+          }
+        ],
+        "target_size": 500,
+        "terminal_energy_Eh": -116.32290260710313,
+        "terminal_residual_norm": 2.229463874666502e-14
+      },
+      "sample_artifact": "results/budget_sqd_2fe2s/physical_h2/v2/discovery/primary_25/samples.npz",
+      "status": "RECOVERED",
+      "stream": "H2_v2_25",
+      "stream_metadata": {
+        "invalid_shots": 6,
+        "rank_metadata": {
+          "first_seen_shot": {
+            "159743:32767": 8,
+            "290815:32767": 13,
+            "32767:159743": 5,
+            "32767:32767": 1,
+            "32767:65533": 6,
+            "32767:98175": 22
+          },
+          "frequency": {
+            "159743:32767": 1,
+            "290815:32767": 1,
+            "32767:159743": 2,
+            "32767:32767": 13,
+            "32767:65533": 1,
+            "32767:98175": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 6,
+          "observed_shots": 25,
+          "particle_valid_rate": 0.76,
+          "valid_shots": 19
+        },
+        "sample_sha256": "6a43d2da6d694b2d68fdde44fa58456afddb5c514faeeaee4f599293bccc348f",
+        "shots": 25,
+        "unique_valid": 6,
+        "valid_shots": 19
+      }
+    },
+    {
+      "K": 500,
+      "anchor_policy": "common frozen ASCI prefix",
+      "new_hqc": 0,
+      "proposal": "uniform",
+      "provider_calls": 0,
+      "r": 5,
+      "recovery": {
+        "basis_hash": "73f4e85e8da64f6a5c85987616b2fd0521f99da7b37cbb9fe1af52bab6f87ef5",
+        "batch_size": 5,
+        "max_iterations": 1,
+        "proposal_ordering_policy": "frozen caller-provided order; no post-measurement Hamiltonian reranking",
+        "returned_basis_size": 500,
+        "schema_version": 1,
+        "status": "RECOVERED",
+        "steps": [
+          {
+            "added": 5,
+            "basis_hash": "73f4e85e8da64f6a5c85987616b2fd0521f99da7b37cbb9fe1af52bab6f87ef5",
+            "basis_size": 500,
+            "energy_Eh": -116.32289830672538,
+            "iteration": 1,
+            "residual_norm": 1.9811053771711753e-14,
+            "status": "ok"
+          }
+        ],
+        "target_size": 500,
+        "terminal_energy_Eh": -116.32289830672538,
+        "terminal_residual_norm": 1.9811053771711753e-14
+      },
+      "sample_artifact": "results/budget_sqd_2fe2s/physical_h2/v2/discovery/primary_25/samples.npz",
+      "status": "RECOVERED",
+      "stream": "H2_v2_25",
+      "stream_metadata": {
+        "invalid_shots": 6,
+        "rank_metadata": {
+          "first_seen_shot": {
+            "159743:32767": 8,
+            "290815:32767": 13,
+            "32767:159743": 5,
+            "32767:32767": 1,
+            "32767:65533": 6,
+            "32767:98175": 22
+          },
+          "frequency": {
+            "159743:32767": 1,
+            "290815:32767": 1,
+            "32767:159743": 2,
+            "32767:32767": 13,
+            "32767:65533": 1,
+            "32767:98175": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 6,
+          "observed_shots": 25,
+          "particle_valid_rate": 0.76,
+          "valid_shots": 19
+        },
+        "sample_sha256": "6a43d2da6d694b2d68fdde44fa58456afddb5c514faeeaee4f599293bccc348f",
+        "shots": 25,
+        "unique_valid": 6,
+        "valid_shots": 19
+      }
+    },
+    {
+      "K": 100,
+      "anchor_policy": "common frozen ASCI prefix",
+      "new_hqc": 0,
+      "proposal": "quantum_frequency",
+      "provider_calls": 0,
+      "r": 5,
+      "recovery": {
+        "basis_hash": "8714ee1d9be1cf25ab2175e52501c61c19f64bf9f4977b6f6db3a28f788d4b82",
+        "batch_size": 5,
+        "max_iterations": 1,
+        "proposal_ordering_policy": "frozen caller-provided order; no post-measurement Hamiltonian reranking",
+        "returned_basis_size": 100,
+        "schema_version": 1,
+        "status": "RECOVERED",
+        "steps": [
+          {
+            "added": 5,
+            "basis_hash": "8714ee1d9be1cf25ab2175e52501c61c19f64bf9f4977b6f6db3a28f788d4b82",
+            "basis_size": 100,
+            "energy_Eh": -116.30566084277564,
+            "iteration": 1,
+            "residual_norm": 4.568308123254321e-14,
+            "status": "ok"
+          }
+        ],
+        "target_size": 100,
+        "terminal_energy_Eh": -116.30566084277564,
+        "terminal_residual_norm": 4.568308123254321e-14
+      },
+      "sample_artifact": "results/budget_sqd_2fe2s/physical_h2/v2/discovery/primary_50/samples.npz",
+      "status": "RECOVERED",
+      "stream": "H2_v2_50",
+      "stream_metadata": {
+        "invalid_shots": 16,
+        "rank_metadata": {
+          "first_seen_shot": {
+            "130045:32767": 32,
+            "32767:290815": 40,
+            "32767:32767": 0,
+            "32767:65533": 4,
+            "557039:32767": 14,
+            "557054:32767": 1,
+            "98287:32767": 18
+          },
+          "frequency": {
+            "130045:32767": 1,
+            "32767:290815": 1,
+            "32767:32767": 27,
+            "32767:65533": 1,
+            "557039:32767": 1,
+            "557054:32767": 2,
+            "98287:32767": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 16,
+          "observed_shots": 50,
+          "particle_valid_rate": 0.68,
+          "valid_shots": 34
+        },
+        "sample_sha256": "fc61965d19cae9315e99bbb1b4200cd7119d16841f42cbe678e813299c4a74cd",
+        "shots": 50,
+        "unique_valid": 7,
+        "valid_shots": 34
+      }
+    },
+    {
+      "K": 100,
+      "anchor_policy": "common frozen ASCI prefix",
+      "new_hqc": 0,
+      "proposal": "asci",
+      "provider_calls": 0,
+      "r": 5,
+      "recovery": {
+        "basis_hash": "827f46a95e2812642e2dbd93540ad92434a92bb458583e8bbbc38a27f0c21a97",
+        "batch_size": 5,
+        "max_iterations": 1,
+        "proposal_ordering_policy": "frozen caller-provided order; no post-measurement Hamiltonian reranking",
+        "returned_basis_size": 100,
+        "schema_version": 1,
+        "status": "RECOVERED",
+        "steps": [
+          {
+            "added": 5,
+            "basis_hash": "827f46a95e2812642e2dbd93540ad92434a92bb458583e8bbbc38a27f0c21a97",
+            "basis_size": 100,
+            "energy_Eh": -116.30137281751358,
+            "iteration": 1,
+            "residual_norm": 3.087637818642654e-14,
+            "status": "ok"
+          }
+        ],
+        "target_size": 100,
+        "terminal_energy_Eh": -116.30137281751358,
+        "terminal_residual_norm": 3.087637818642654e-14
+      },
+      "sample_artifact": "results/budget_sqd_2fe2s/physical_h2/v2/discovery/primary_50/samples.npz",
+      "status": "RECOVERED",
+      "stream": "H2_v2_50",
+      "stream_metadata": {
+        "invalid_shots": 16,
+        "rank_metadata": {
+          "first_seen_shot": {
+            "130045:32767": 32,
+            "32767:290815": 40,
+            "32767:32767": 0,
+            "32767:65533": 4,
+            "557039:32767": 14,
+            "557054:32767": 1,
+            "98287:32767": 18
+          },
+          "frequency": {
+            "130045:32767": 1,
+            "32767:290815": 1,
+            "32767:32767": 27,
+            "32767:65533": 1,
+            "557039:32767": 1,
+            "557054:32767": 2,
+            "98287:32767": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 16,
+          "observed_shots": 50,
+          "particle_valid_rate": 0.68,
+          "valid_shots": 34
+        },
+        "sample_sha256": "fc61965d19cae9315e99bbb1b4200cd7119d16841f42cbe678e813299c4a74cd",
+        "shots": 50,
+        "unique_valid": 7,
+        "valid_shots": 34
+      }
+    },
+    {
+      "K": 100,
+      "anchor_policy": "common frozen ASCI prefix",
+      "new_hqc": 0,
+      "proposal": "hf_coupling",
+      "provider_calls": 0,
+      "r": 5,
+      "recovery": {
+        "basis_hash": "1f34e4ba29994a81d7d9681e3a2a3a1f47b75d1e26764c848abca5d2cca8b35e",
+        "batch_size": 5,
+        "max_iterations": 1,
+        "proposal_ordering_policy": "frozen caller-provided order; no post-measurement Hamiltonian reranking",
+        "returned_basis_size": 100,
+        "schema_version": 1,
+        "status": "RECOVERED",
+        "steps": [
+          {
+            "added": 5,
+            "basis_hash": "1f34e4ba29994a81d7d9681e3a2a3a1f47b75d1e26764c848abca5d2cca8b35e",
+            "basis_size": 100,
+            "energy_Eh": -116.30124927785366,
+            "iteration": 1,
+            "residual_norm": 1.9093253934970332e-14,
+            "status": "ok"
+          }
+        ],
+        "target_size": 100,
+        "terminal_energy_Eh": -116.30124927785366,
+        "terminal_residual_norm": 1.9093253934970332e-14
+      },
+      "sample_artifact": "results/budget_sqd_2fe2s/physical_h2/v2/discovery/primary_50/samples.npz",
+      "status": "RECOVERED",
+      "stream": "H2_v2_50",
+      "stream_metadata": {
+        "invalid_shots": 16,
+        "rank_metadata": {
+          "first_seen_shot": {
+            "130045:32767": 32,
+            "32767:290815": 40,
+            "32767:32767": 0,
+            "32767:65533": 4,
+            "557039:32767": 14,
+            "557054:32767": 1,
+            "98287:32767": 18
+          },
+          "frequency": {
+            "130045:32767": 1,
+            "32767:290815": 1,
+            "32767:32767": 27,
+            "32767:65533": 1,
+            "557039:32767": 1,
+            "557054:32767": 2,
+            "98287:32767": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 16,
+          "observed_shots": 50,
+          "particle_valid_rate": 0.68,
+          "valid_shots": 34
+        },
+        "sample_sha256": "fc61965d19cae9315e99bbb1b4200cd7119d16841f42cbe678e813299c4a74cd",
+        "shots": 50,
+        "unique_valid": 7,
+        "valid_shots": 34
+      }
+    },
+    {
+      "K": 100,
+      "anchor_policy": "common frozen ASCI prefix",
+      "new_hqc": 0,
+      "proposal": "diagonal_connected",
+      "provider_calls": 0,
+      "r": 5,
+      "recovery": {
+        "basis_hash": "8d1507e1f8737b1a9357323cca484c589c51367084aa934be8422fbb23be685f",
+        "batch_size": 5,
+        "max_iterations": 1,
+        "proposal_ordering_policy": "frozen caller-provided order; no post-measurement Hamiltonian reranking",
+        "returned_basis_size": 100,
+        "schema_version": 1,
+        "status": "RECOVERED",
+        "steps": [
+          {
+            "added": 5,
+            "basis_hash": "8d1507e1f8737b1a9357323cca484c589c51367084aa934be8422fbb23be685f",
+            "basis_size": 100,
+            "energy_Eh": -116.29988155435134,
+            "iteration": 1,
+            "residual_norm": 1.7888032779412473e-14,
+            "status": "ok"
+          }
+        ],
+        "target_size": 100,
+        "terminal_energy_Eh": -116.29988155435134,
+        "terminal_residual_norm": 1.7888032779412473e-14
+      },
+      "sample_artifact": "results/budget_sqd_2fe2s/physical_h2/v2/discovery/primary_50/samples.npz",
+      "status": "RECOVERED",
+      "stream": "H2_v2_50",
+      "stream_metadata": {
+        "invalid_shots": 16,
+        "rank_metadata": {
+          "first_seen_shot": {
+            "130045:32767": 32,
+            "32767:290815": 40,
+            "32767:32767": 0,
+            "32767:65533": 4,
+            "557039:32767": 14,
+            "557054:32767": 1,
+            "98287:32767": 18
+          },
+          "frequency": {
+            "130045:32767": 1,
+            "32767:290815": 1,
+            "32767:32767": 27,
+            "32767:65533": 1,
+            "557039:32767": 1,
+            "557054:32767": 2,
+            "98287:32767": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 16,
+          "observed_shots": 50,
+          "particle_valid_rate": 0.68,
+          "valid_shots": 34
+        },
+        "sample_sha256": "fc61965d19cae9315e99bbb1b4200cd7119d16841f42cbe678e813299c4a74cd",
+        "shots": 50,
+        "unique_valid": 7,
+        "valid_shots": 34
+      }
+    },
+    {
+      "K": 100,
+      "anchor_policy": "common frozen ASCI prefix",
+      "new_hqc": 0,
+      "proposal": "uniform",
+      "provider_calls": 0,
+      "r": 5,
+      "recovery": {
+        "basis_hash": "a42fe3e3178de0ad144a6c059f4820a099e410293b959eb4423ad84907467ec7",
+        "batch_size": 5,
+        "max_iterations": 1,
+        "proposal_ordering_policy": "frozen caller-provided order; no post-measurement Hamiltonian reranking",
+        "returned_basis_size": 100,
+        "schema_version": 1,
+        "status": "RECOVERED",
+        "steps": [
+          {
+            "added": 5,
+            "basis_hash": "a42fe3e3178de0ad144a6c059f4820a099e410293b959eb4423ad84907467ec7",
+            "basis_size": 100,
+            "energy_Eh": -116.29986050216263,
+            "iteration": 1,
+            "residual_norm": 2.102869090511707e-14,
+            "status": "ok"
+          }
+        ],
+        "target_size": 100,
+        "terminal_energy_Eh": -116.29986050216263,
+        "terminal_residual_norm": 2.102869090511707e-14
+      },
+      "sample_artifact": "results/budget_sqd_2fe2s/physical_h2/v2/discovery/primary_50/samples.npz",
+      "status": "RECOVERED",
+      "stream": "H2_v2_50",
+      "stream_metadata": {
+        "invalid_shots": 16,
+        "rank_metadata": {
+          "first_seen_shot": {
+            "130045:32767": 32,
+            "32767:290815": 40,
+            "32767:32767": 0,
+            "32767:65533": 4,
+            "557039:32767": 14,
+            "557054:32767": 1,
+            "98287:32767": 18
+          },
+          "frequency": {
+            "130045:32767": 1,
+            "32767:290815": 1,
+            "32767:32767": 27,
+            "32767:65533": 1,
+            "557039:32767": 1,
+            "557054:32767": 2,
+            "98287:32767": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 16,
+          "observed_shots": 50,
+          "particle_valid_rate": 0.68,
+          "valid_shots": 34
+        },
+        "sample_sha256": "fc61965d19cae9315e99bbb1b4200cd7119d16841f42cbe678e813299c4a74cd",
+        "shots": 50,
+        "unique_valid": 7,
+        "valid_shots": 34
+      }
+    },
+    {
+      "K": 500,
+      "anchor_policy": "common frozen ASCI prefix",
+      "new_hqc": 0,
+      "proposal": "quantum_frequency",
+      "provider_calls": 0,
+      "r": 5,
+      "recovery": {
+        "basis_hash": "503a4d76d8f32b9adfd41cb78555346e3327a2f9d722588089b2fca1e964b5bd",
+        "batch_size": 5,
+        "max_iterations": 1,
+        "proposal_ordering_policy": "frozen caller-provided order; no post-measurement Hamiltonian reranking",
+        "returned_basis_size": 500,
+        "schema_version": 1,
+        "status": "RECOVERED",
+        "steps": [
+          {
+            "added": 5,
+            "basis_hash": "503a4d76d8f32b9adfd41cb78555346e3327a2f9d722588089b2fca1e964b5bd",
+            "basis_size": 500,
+            "energy_Eh": -116.32874982154544,
+            "iteration": 1,
+            "residual_norm": 2.5697723060822397e-14,
+            "status": "ok"
+          }
+        ],
+        "target_size": 500,
+        "terminal_energy_Eh": -116.32874982154544,
+        "terminal_residual_norm": 2.5697723060822397e-14
+      },
+      "sample_artifact": "results/budget_sqd_2fe2s/physical_h2/v2/discovery/primary_50/samples.npz",
+      "status": "RECOVERED",
+      "stream": "H2_v2_50",
+      "stream_metadata": {
+        "invalid_shots": 16,
+        "rank_metadata": {
+          "first_seen_shot": {
+            "130045:32767": 32,
+            "32767:290815": 40,
+            "32767:32767": 0,
+            "32767:65533": 4,
+            "557039:32767": 14,
+            "557054:32767": 1,
+            "98287:32767": 18
+          },
+          "frequency": {
+            "130045:32767": 1,
+            "32767:290815": 1,
+            "32767:32767": 27,
+            "32767:65533": 1,
+            "557039:32767": 1,
+            "557054:32767": 2,
+            "98287:32767": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 16,
+          "observed_shots": 50,
+          "particle_valid_rate": 0.68,
+          "valid_shots": 34
+        },
+        "sample_sha256": "fc61965d19cae9315e99bbb1b4200cd7119d16841f42cbe678e813299c4a74cd",
+        "shots": 50,
+        "unique_valid": 7,
+        "valid_shots": 34
+      }
+    },
+    {
+      "K": 500,
+      "anchor_policy": "common frozen ASCI prefix",
+      "new_hqc": 0,
+      "proposal": "asci",
+      "provider_calls": 0,
+      "r": 5,
+      "recovery": {
+        "basis_hash": "0dcb5bc10bae49112887d7476e7f0cf16a64ac15a060ba5204f822e775416b46",
+        "batch_size": 5,
+        "max_iterations": 1,
+        "proposal_ordering_policy": "frozen caller-provided order; no post-measurement Hamiltonian reranking",
+        "returned_basis_size": 500,
+        "schema_version": 1,
+        "status": "RECOVERED",
+        "steps": [
+          {
+            "added": 5,
+            "basis_hash": "0dcb5bc10bae49112887d7476e7f0cf16a64ac15a060ba5204f822e775416b46",
+            "basis_size": 500,
+            "energy_Eh": -116.32308986994428,
+            "iteration": 1,
+            "residual_norm": 6.448647425744733e-14,
+            "status": "ok"
+          }
+        ],
+        "target_size": 500,
+        "terminal_energy_Eh": -116.32308986994428,
+        "terminal_residual_norm": 6.448647425744733e-14
+      },
+      "sample_artifact": "results/budget_sqd_2fe2s/physical_h2/v2/discovery/primary_50/samples.npz",
+      "status": "RECOVERED",
+      "stream": "H2_v2_50",
+      "stream_metadata": {
+        "invalid_shots": 16,
+        "rank_metadata": {
+          "first_seen_shot": {
+            "130045:32767": 32,
+            "32767:290815": 40,
+            "32767:32767": 0,
+            "32767:65533": 4,
+            "557039:32767": 14,
+            "557054:32767": 1,
+            "98287:32767": 18
+          },
+          "frequency": {
+            "130045:32767": 1,
+            "32767:290815": 1,
+            "32767:32767": 27,
+            "32767:65533": 1,
+            "557039:32767": 1,
+            "557054:32767": 2,
+            "98287:32767": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 16,
+          "observed_shots": 50,
+          "particle_valid_rate": 0.68,
+          "valid_shots": 34
+        },
+        "sample_sha256": "fc61965d19cae9315e99bbb1b4200cd7119d16841f42cbe678e813299c4a74cd",
+        "shots": 50,
+        "unique_valid": 7,
+        "valid_shots": 34
+      }
+    },
+    {
+      "K": 500,
+      "anchor_policy": "common frozen ASCI prefix",
+      "new_hqc": 0,
+      "proposal": "hf_coupling",
+      "provider_calls": 0,
+      "r": 5,
+      "recovery": {
+        "basis_hash": "d8fba6744845e1d3a3510b604a253a50a2de3bc0eb951ee817c944750d4019fe",
+        "batch_size": 5,
+        "max_iterations": 1,
+        "proposal_ordering_policy": "frozen caller-provided order; no post-measurement Hamiltonian reranking",
+        "returned_basis_size": 500,
+        "schema_version": 1,
+        "status": "RECOVERED",
+        "steps": [
+          {
+            "added": 5,
+            "basis_hash": "d8fba6744845e1d3a3510b604a253a50a2de3bc0eb951ee817c944750d4019fe",
+            "basis_size": 500,
+            "energy_Eh": -116.3229645819788,
+            "iteration": 1,
+            "residual_norm": 2.2160196645550378e-14,
+            "status": "ok"
+          }
+        ],
+        "target_size": 500,
+        "terminal_energy_Eh": -116.3229645819788,
+        "terminal_residual_norm": 2.2160196645550378e-14
+      },
+      "sample_artifact": "results/budget_sqd_2fe2s/physical_h2/v2/discovery/primary_50/samples.npz",
+      "status": "RECOVERED",
+      "stream": "H2_v2_50",
+      "stream_metadata": {
+        "invalid_shots": 16,
+        "rank_metadata": {
+          "first_seen_shot": {
+            "130045:32767": 32,
+            "32767:290815": 40,
+            "32767:32767": 0,
+            "32767:65533": 4,
+            "557039:32767": 14,
+            "557054:32767": 1,
+            "98287:32767": 18
+          },
+          "frequency": {
+            "130045:32767": 1,
+            "32767:290815": 1,
+            "32767:32767": 27,
+            "32767:65533": 1,
+            "557039:32767": 1,
+            "557054:32767": 2,
+            "98287:32767": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 16,
+          "observed_shots": 50,
+          "particle_valid_rate": 0.68,
+          "valid_shots": 34
+        },
+        "sample_sha256": "fc61965d19cae9315e99bbb1b4200cd7119d16841f42cbe678e813299c4a74cd",
+        "shots": 50,
+        "unique_valid": 7,
+        "valid_shots": 34
+      }
+    },
+    {
+      "K": 500,
+      "anchor_policy": "common frozen ASCI prefix",
+      "new_hqc": 0,
+      "proposal": "diagonal_connected",
+      "provider_calls": 0,
+      "r": 5,
+      "recovery": {
+        "basis_hash": "a1d630a1d860c5c45c18a4f4b938b0d044530749f8ff486d6361720245c40b8a",
+        "batch_size": 5,
+        "max_iterations": 1,
+        "proposal_ordering_policy": "frozen caller-provided order; no post-measurement Hamiltonian reranking",
+        "returned_basis_size": 500,
+        "schema_version": 1,
+        "status": "RECOVERED",
+        "steps": [
+          {
+            "added": 5,
+            "basis_hash": "a1d630a1d860c5c45c18a4f4b938b0d044530749f8ff486d6361720245c40b8a",
+            "basis_size": 500,
+            "energy_Eh": -116.32290260710313,
+            "iteration": 1,
+            "residual_norm": 2.229463874666502e-14,
+            "status": "ok"
+          }
+        ],
+        "target_size": 500,
+        "terminal_energy_Eh": -116.32290260710313,
+        "terminal_residual_norm": 2.229463874666502e-14
+      },
+      "sample_artifact": "results/budget_sqd_2fe2s/physical_h2/v2/discovery/primary_50/samples.npz",
+      "status": "RECOVERED",
+      "stream": "H2_v2_50",
+      "stream_metadata": {
+        "invalid_shots": 16,
+        "rank_metadata": {
+          "first_seen_shot": {
+            "130045:32767": 32,
+            "32767:290815": 40,
+            "32767:32767": 0,
+            "32767:65533": 4,
+            "557039:32767": 14,
+            "557054:32767": 1,
+            "98287:32767": 18
+          },
+          "frequency": {
+            "130045:32767": 1,
+            "32767:290815": 1,
+            "32767:32767": 27,
+            "32767:65533": 1,
+            "557039:32767": 1,
+            "557054:32767": 2,
+            "98287:32767": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 16,
+          "observed_shots": 50,
+          "particle_valid_rate": 0.68,
+          "valid_shots": 34
+        },
+        "sample_sha256": "fc61965d19cae9315e99bbb1b4200cd7119d16841f42cbe678e813299c4a74cd",
+        "shots": 50,
+        "unique_valid": 7,
+        "valid_shots": 34
+      }
+    },
+    {
+      "K": 500,
+      "anchor_policy": "common frozen ASCI prefix",
+      "new_hqc": 0,
+      "proposal": "uniform",
+      "provider_calls": 0,
+      "r": 5,
+      "recovery": {
+        "basis_hash": "73f4e85e8da64f6a5c85987616b2fd0521f99da7b37cbb9fe1af52bab6f87ef5",
+        "batch_size": 5,
+        "max_iterations": 1,
+        "proposal_ordering_policy": "frozen caller-provided order; no post-measurement Hamiltonian reranking",
+        "returned_basis_size": 500,
+        "schema_version": 1,
+        "status": "RECOVERED",
+        "steps": [
+          {
+            "added": 5,
+            "basis_hash": "73f4e85e8da64f6a5c85987616b2fd0521f99da7b37cbb9fe1af52bab6f87ef5",
+            "basis_size": 500,
+            "energy_Eh": -116.32289830672538,
+            "iteration": 1,
+            "residual_norm": 1.9811053771711753e-14,
+            "status": "ok"
+          }
+        ],
+        "target_size": 500,
+        "terminal_energy_Eh": -116.32289830672538,
+        "terminal_residual_norm": 1.9811053771711753e-14
+      },
+      "sample_artifact": "results/budget_sqd_2fe2s/physical_h2/v2/discovery/primary_50/samples.npz",
+      "status": "RECOVERED",
+      "stream": "H2_v2_50",
+      "stream_metadata": {
+        "invalid_shots": 16,
+        "rank_metadata": {
+          "first_seen_shot": {
+            "130045:32767": 32,
+            "32767:290815": 40,
+            "32767:32767": 0,
+            "32767:65533": 4,
+            "557039:32767": 14,
+            "557054:32767": 1,
+            "98287:32767": 18
+          },
+          "frequency": {
+            "130045:32767": 1,
+            "32767:290815": 1,
+            "32767:32767": 27,
+            "32767:65533": 1,
+            "557039:32767": 1,
+            "557054:32767": 2,
+            "98287:32767": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 16,
+          "observed_shots": 50,
+          "particle_valid_rate": 0.68,
+          "valid_shots": 34
+        },
+        "sample_sha256": "fc61965d19cae9315e99bbb1b4200cd7119d16841f42cbe678e813299c4a74cd",
+        "shots": 50,
+        "unique_valid": 7,
+        "valid_shots": 34
+      }
+    },
+    {
+      "K": 100,
+      "anchor_policy": "common frozen ASCI prefix",
+      "new_hqc": 0,
+      "proposal": "quantum_frequency",
+      "provider_calls": 0,
+      "r": 5,
+      "recovery": {
+        "basis_hash": "0770a1de264bff3ac24cd25775ff25a4fabc1ff2813e5b5a2c893885165cedf4",
+        "batch_size": 5,
+        "max_iterations": 1,
+        "proposal_ordering_policy": "frozen caller-provided order; no post-measurement Hamiltonian reranking",
+        "returned_basis_size": 100,
+        "schema_version": 1,
+        "status": "RECOVERED",
+        "steps": [
+          {
+            "added": 5,
+            "basis_hash": "0770a1de264bff3ac24cd25775ff25a4fabc1ff2813e5b5a2c893885165cedf4",
+            "basis_size": 100,
+            "energy_Eh": -116.29986205769406,
+            "iteration": 1,
+            "residual_norm": 3.144594204143158e-14,
+            "status": "ok"
+          }
+        ],
+        "target_size": 100,
+        "terminal_energy_Eh": -116.29986205769406,
+        "terminal_residual_norm": 3.144594204143158e-14
+      },
+      "sample_artifact": "results/budget_sqd_2fe2s/physical_h2/v3/jobs/h2_v3_r5_confirm_01/samples.npz",
+      "status": "RECOVERED",
+      "stream": "H2_v3_confirm_01",
+      "stream_metadata": {
+        "invalid_shots": 17,
+        "rank_metadata": {
+          "first_seen_shot": {
+            "290815:64511": 2,
+            "32767:32767": 0,
+            "32767:556031": 30,
+            "32767:65471": 1,
+            "360435:621559": 6,
+            "556031:32767": 31,
+            "64511:32767": 38,
+            "65471:32767": 29,
+            "65533:65503": 12,
+            "98295:32767": 14
+          },
+          "frequency": {
+            "290815:64511": 1,
+            "32767:32767": 22,
+            "32767:556031": 1,
+            "32767:65471": 3,
+            "360435:621559": 1,
+            "556031:32767": 1,
+            "64511:32767": 1,
+            "65471:32767": 1,
+            "65533:65503": 1,
+            "98295:32767": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 17,
+          "observed_shots": 50,
+          "particle_valid_rate": 0.66,
+          "valid_shots": 33
+        },
+        "sample_sha256": "6b18f6f3ed9a9acfc4479f5c49f78bdfaae4eb4c54c94129382d83dcda53c376",
+        "shots": 50,
+        "unique_valid": 10,
+        "valid_shots": 33
+      }
+    },
+    {
+      "K": 100,
+      "anchor_policy": "common frozen ASCI prefix",
+      "new_hqc": 0,
+      "proposal": "asci",
+      "provider_calls": 0,
+      "r": 5,
+      "recovery": {
+        "basis_hash": "827f46a95e2812642e2dbd93540ad92434a92bb458583e8bbbc38a27f0c21a97",
+        "batch_size": 5,
+        "max_iterations": 1,
+        "proposal_ordering_policy": "frozen caller-provided order; no post-measurement Hamiltonian reranking",
+        "returned_basis_size": 100,
+        "schema_version": 1,
+        "status": "RECOVERED",
+        "steps": [
+          {
+            "added": 5,
+            "basis_hash": "827f46a95e2812642e2dbd93540ad92434a92bb458583e8bbbc38a27f0c21a97",
+            "basis_size": 100,
+            "energy_Eh": -116.30137281751358,
+            "iteration": 1,
+            "residual_norm": 3.087637818642654e-14,
+            "status": "ok"
+          }
+        ],
+        "target_size": 100,
+        "terminal_energy_Eh": -116.30137281751358,
+        "terminal_residual_norm": 3.087637818642654e-14
+      },
+      "sample_artifact": "results/budget_sqd_2fe2s/physical_h2/v3/jobs/h2_v3_r5_confirm_01/samples.npz",
+      "status": "RECOVERED",
+      "stream": "H2_v3_confirm_01",
+      "stream_metadata": {
+        "invalid_shots": 17,
+        "rank_metadata": {
+          "first_seen_shot": {
+            "290815:64511": 2,
+            "32767:32767": 0,
+            "32767:556031": 30,
+            "32767:65471": 1,
+            "360435:621559": 6,
+            "556031:32767": 31,
+            "64511:32767": 38,
+            "65471:32767": 29,
+            "65533:65503": 12,
+            "98295:32767": 14
+          },
+          "frequency": {
+            "290815:64511": 1,
+            "32767:32767": 22,
+            "32767:556031": 1,
+            "32767:65471": 3,
+            "360435:621559": 1,
+            "556031:32767": 1,
+            "64511:32767": 1,
+            "65471:32767": 1,
+            "65533:65503": 1,
+            "98295:32767": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 17,
+          "observed_shots": 50,
+          "particle_valid_rate": 0.66,
+          "valid_shots": 33
+        },
+        "sample_sha256": "6b18f6f3ed9a9acfc4479f5c49f78bdfaae4eb4c54c94129382d83dcda53c376",
+        "shots": 50,
+        "unique_valid": 10,
+        "valid_shots": 33
+      }
+    },
+    {
+      "K": 100,
+      "anchor_policy": "common frozen ASCI prefix",
+      "new_hqc": 0,
+      "proposal": "hf_coupling",
+      "provider_calls": 0,
+      "r": 5,
+      "recovery": {
+        "basis_hash": "1f34e4ba29994a81d7d9681e3a2a3a1f47b75d1e26764c848abca5d2cca8b35e",
+        "batch_size": 5,
+        "max_iterations": 1,
+        "proposal_ordering_policy": "frozen caller-provided order; no post-measurement Hamiltonian reranking",
+        "returned_basis_size": 100,
+        "schema_version": 1,
+        "status": "RECOVERED",
+        "steps": [
+          {
+            "added": 5,
+            "basis_hash": "1f34e4ba29994a81d7d9681e3a2a3a1f47b75d1e26764c848abca5d2cca8b35e",
+            "basis_size": 100,
+            "energy_Eh": -116.30124927785366,
+            "iteration": 1,
+            "residual_norm": 1.9093253934970332e-14,
+            "status": "ok"
+          }
+        ],
+        "target_size": 100,
+        "terminal_energy_Eh": -116.30124927785366,
+        "terminal_residual_norm": 1.9093253934970332e-14
+      },
+      "sample_artifact": "results/budget_sqd_2fe2s/physical_h2/v3/jobs/h2_v3_r5_confirm_01/samples.npz",
+      "status": "RECOVERED",
+      "stream": "H2_v3_confirm_01",
+      "stream_metadata": {
+        "invalid_shots": 17,
+        "rank_metadata": {
+          "first_seen_shot": {
+            "290815:64511": 2,
+            "32767:32767": 0,
+            "32767:556031": 30,
+            "32767:65471": 1,
+            "360435:621559": 6,
+            "556031:32767": 31,
+            "64511:32767": 38,
+            "65471:32767": 29,
+            "65533:65503": 12,
+            "98295:32767": 14
+          },
+          "frequency": {
+            "290815:64511": 1,
+            "32767:32767": 22,
+            "32767:556031": 1,
+            "32767:65471": 3,
+            "360435:621559": 1,
+            "556031:32767": 1,
+            "64511:32767": 1,
+            "65471:32767": 1,
+            "65533:65503": 1,
+            "98295:32767": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 17,
+          "observed_shots": 50,
+          "particle_valid_rate": 0.66,
+          "valid_shots": 33
+        },
+        "sample_sha256": "6b18f6f3ed9a9acfc4479f5c49f78bdfaae4eb4c54c94129382d83dcda53c376",
+        "shots": 50,
+        "unique_valid": 10,
+        "valid_shots": 33
+      }
+    },
+    {
+      "K": 100,
+      "anchor_policy": "common frozen ASCI prefix",
+      "new_hqc": 0,
+      "proposal": "diagonal_connected",
+      "provider_calls": 0,
+      "r": 5,
+      "recovery": {
+        "basis_hash": "8d1507e1f8737b1a9357323cca484c589c51367084aa934be8422fbb23be685f",
+        "batch_size": 5,
+        "max_iterations": 1,
+        "proposal_ordering_policy": "frozen caller-provided order; no post-measurement Hamiltonian reranking",
+        "returned_basis_size": 100,
+        "schema_version": 1,
+        "status": "RECOVERED",
+        "steps": [
+          {
+            "added": 5,
+            "basis_hash": "8d1507e1f8737b1a9357323cca484c589c51367084aa934be8422fbb23be685f",
+            "basis_size": 100,
+            "energy_Eh": -116.29988155435134,
+            "iteration": 1,
+            "residual_norm": 1.7888032779412473e-14,
+            "status": "ok"
+          }
+        ],
+        "target_size": 100,
+        "terminal_energy_Eh": -116.29988155435134,
+        "terminal_residual_norm": 1.7888032779412473e-14
+      },
+      "sample_artifact": "results/budget_sqd_2fe2s/physical_h2/v3/jobs/h2_v3_r5_confirm_01/samples.npz",
+      "status": "RECOVERED",
+      "stream": "H2_v3_confirm_01",
+      "stream_metadata": {
+        "invalid_shots": 17,
+        "rank_metadata": {
+          "first_seen_shot": {
+            "290815:64511": 2,
+            "32767:32767": 0,
+            "32767:556031": 30,
+            "32767:65471": 1,
+            "360435:621559": 6,
+            "556031:32767": 31,
+            "64511:32767": 38,
+            "65471:32767": 29,
+            "65533:65503": 12,
+            "98295:32767": 14
+          },
+          "frequency": {
+            "290815:64511": 1,
+            "32767:32767": 22,
+            "32767:556031": 1,
+            "32767:65471": 3,
+            "360435:621559": 1,
+            "556031:32767": 1,
+            "64511:32767": 1,
+            "65471:32767": 1,
+            "65533:65503": 1,
+            "98295:32767": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 17,
+          "observed_shots": 50,
+          "particle_valid_rate": 0.66,
+          "valid_shots": 33
+        },
+        "sample_sha256": "6b18f6f3ed9a9acfc4479f5c49f78bdfaae4eb4c54c94129382d83dcda53c376",
+        "shots": 50,
+        "unique_valid": 10,
+        "valid_shots": 33
+      }
+    },
+    {
+      "K": 100,
+      "anchor_policy": "common frozen ASCI prefix",
+      "new_hqc": 0,
+      "proposal": "uniform",
+      "provider_calls": 0,
+      "r": 5,
+      "recovery": {
+        "basis_hash": "a42fe3e3178de0ad144a6c059f4820a099e410293b959eb4423ad84907467ec7",
+        "batch_size": 5,
+        "max_iterations": 1,
+        "proposal_ordering_policy": "frozen caller-provided order; no post-measurement Hamiltonian reranking",
+        "returned_basis_size": 100,
+        "schema_version": 1,
+        "status": "RECOVERED",
+        "steps": [
+          {
+            "added": 5,
+            "basis_hash": "a42fe3e3178de0ad144a6c059f4820a099e410293b959eb4423ad84907467ec7",
+            "basis_size": 100,
+            "energy_Eh": -116.29986050216263,
+            "iteration": 1,
+            "residual_norm": 2.102869090511707e-14,
+            "status": "ok"
+          }
+        ],
+        "target_size": 100,
+        "terminal_energy_Eh": -116.29986050216263,
+        "terminal_residual_norm": 2.102869090511707e-14
+      },
+      "sample_artifact": "results/budget_sqd_2fe2s/physical_h2/v3/jobs/h2_v3_r5_confirm_01/samples.npz",
+      "status": "RECOVERED",
+      "stream": "H2_v3_confirm_01",
+      "stream_metadata": {
+        "invalid_shots": 17,
+        "rank_metadata": {
+          "first_seen_shot": {
+            "290815:64511": 2,
+            "32767:32767": 0,
+            "32767:556031": 30,
+            "32767:65471": 1,
+            "360435:621559": 6,
+            "556031:32767": 31,
+            "64511:32767": 38,
+            "65471:32767": 29,
+            "65533:65503": 12,
+            "98295:32767": 14
+          },
+          "frequency": {
+            "290815:64511": 1,
+            "32767:32767": 22,
+            "32767:556031": 1,
+            "32767:65471": 3,
+            "360435:621559": 1,
+            "556031:32767": 1,
+            "64511:32767": 1,
+            "65471:32767": 1,
+            "65533:65503": 1,
+            "98295:32767": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 17,
+          "observed_shots": 50,
+          "particle_valid_rate": 0.66,
+          "valid_shots": 33
+        },
+        "sample_sha256": "6b18f6f3ed9a9acfc4479f5c49f78bdfaae4eb4c54c94129382d83dcda53c376",
+        "shots": 50,
+        "unique_valid": 10,
+        "valid_shots": 33
+      }
+    },
+    {
+      "K": 500,
+      "anchor_policy": "common frozen ASCI prefix",
+      "new_hqc": 0,
+      "proposal": "quantum_frequency",
+      "provider_calls": 0,
+      "r": 5,
+      "recovery": {
+        "basis_hash": "b0780247d8bbeb300ff3dd8b8c9277c48c3ce3cbef320d2937a1cd1a7a691285",
+        "batch_size": 5,
+        "max_iterations": 1,
+        "proposal_ordering_policy": "frozen caller-provided order; no post-measurement Hamiltonian reranking",
+        "returned_basis_size": 500,
+        "schema_version": 1,
+        "status": "RECOVERED",
+        "steps": [
+          {
+            "added": 5,
+            "basis_hash": "b0780247d8bbeb300ff3dd8b8c9277c48c3ce3cbef320d2937a1cd1a7a691285",
+            "basis_size": 500,
+            "energy_Eh": -116.32289937799281,
+            "iteration": 1,
+            "residual_norm": 7.45201588147389e-14,
+            "status": "ok"
+          }
+        ],
+        "target_size": 500,
+        "terminal_energy_Eh": -116.32289937799281,
+        "terminal_residual_norm": 7.45201588147389e-14
+      },
+      "sample_artifact": "results/budget_sqd_2fe2s/physical_h2/v3/jobs/h2_v3_r5_confirm_01/samples.npz",
+      "status": "RECOVERED",
+      "stream": "H2_v3_confirm_01",
+      "stream_metadata": {
+        "invalid_shots": 17,
+        "rank_metadata": {
+          "first_seen_shot": {
+            "290815:64511": 2,
+            "32767:32767": 0,
+            "32767:556031": 30,
+            "32767:65471": 1,
+            "360435:621559": 6,
+            "556031:32767": 31,
+            "64511:32767": 38,
+            "65471:32767": 29,
+            "65533:65503": 12,
+            "98295:32767": 14
+          },
+          "frequency": {
+            "290815:64511": 1,
+            "32767:32767": 22,
+            "32767:556031": 1,
+            "32767:65471": 3,
+            "360435:621559": 1,
+            "556031:32767": 1,
+            "64511:32767": 1,
+            "65471:32767": 1,
+            "65533:65503": 1,
+            "98295:32767": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 17,
+          "observed_shots": 50,
+          "particle_valid_rate": 0.66,
+          "valid_shots": 33
+        },
+        "sample_sha256": "6b18f6f3ed9a9acfc4479f5c49f78bdfaae4eb4c54c94129382d83dcda53c376",
+        "shots": 50,
+        "unique_valid": 10,
+        "valid_shots": 33
+      }
+    },
+    {
+      "K": 500,
+      "anchor_policy": "common frozen ASCI prefix",
+      "new_hqc": 0,
+      "proposal": "asci",
+      "provider_calls": 0,
+      "r": 5,
+      "recovery": {
+        "basis_hash": "0dcb5bc10bae49112887d7476e7f0cf16a64ac15a060ba5204f822e775416b46",
+        "batch_size": 5,
+        "max_iterations": 1,
+        "proposal_ordering_policy": "frozen caller-provided order; no post-measurement Hamiltonian reranking",
+        "returned_basis_size": 500,
+        "schema_version": 1,
+        "status": "RECOVERED",
+        "steps": [
+          {
+            "added": 5,
+            "basis_hash": "0dcb5bc10bae49112887d7476e7f0cf16a64ac15a060ba5204f822e775416b46",
+            "basis_size": 500,
+            "energy_Eh": -116.32308986994428,
+            "iteration": 1,
+            "residual_norm": 6.448647425744733e-14,
+            "status": "ok"
+          }
+        ],
+        "target_size": 500,
+        "terminal_energy_Eh": -116.32308986994428,
+        "terminal_residual_norm": 6.448647425744733e-14
+      },
+      "sample_artifact": "results/budget_sqd_2fe2s/physical_h2/v3/jobs/h2_v3_r5_confirm_01/samples.npz",
+      "status": "RECOVERED",
+      "stream": "H2_v3_confirm_01",
+      "stream_metadata": {
+        "invalid_shots": 17,
+        "rank_metadata": {
+          "first_seen_shot": {
+            "290815:64511": 2,
+            "32767:32767": 0,
+            "32767:556031": 30,
+            "32767:65471": 1,
+            "360435:621559": 6,
+            "556031:32767": 31,
+            "64511:32767": 38,
+            "65471:32767": 29,
+            "65533:65503": 12,
+            "98295:32767": 14
+          },
+          "frequency": {
+            "290815:64511": 1,
+            "32767:32767": 22,
+            "32767:556031": 1,
+            "32767:65471": 3,
+            "360435:621559": 1,
+            "556031:32767": 1,
+            "64511:32767": 1,
+            "65471:32767": 1,
+            "65533:65503": 1,
+            "98295:32767": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 17,
+          "observed_shots": 50,
+          "particle_valid_rate": 0.66,
+          "valid_shots": 33
+        },
+        "sample_sha256": "6b18f6f3ed9a9acfc4479f5c49f78bdfaae4eb4c54c94129382d83dcda53c376",
+        "shots": 50,
+        "unique_valid": 10,
+        "valid_shots": 33
+      }
+    },
+    {
+      "K": 500,
+      "anchor_policy": "common frozen ASCI prefix",
+      "new_hqc": 0,
+      "proposal": "hf_coupling",
+      "provider_calls": 0,
+      "r": 5,
+      "recovery": {
+        "basis_hash": "d8fba6744845e1d3a3510b604a253a50a2de3bc0eb951ee817c944750d4019fe",
+        "batch_size": 5,
+        "max_iterations": 1,
+        "proposal_ordering_policy": "frozen caller-provided order; no post-measurement Hamiltonian reranking",
+        "returned_basis_size": 500,
+        "schema_version": 1,
+        "status": "RECOVERED",
+        "steps": [
+          {
+            "added": 5,
+            "basis_hash": "d8fba6744845e1d3a3510b604a253a50a2de3bc0eb951ee817c944750d4019fe",
+            "basis_size": 500,
+            "energy_Eh": -116.3229645819788,
+            "iteration": 1,
+            "residual_norm": 2.2160196645550378e-14,
+            "status": "ok"
+          }
+        ],
+        "target_size": 500,
+        "terminal_energy_Eh": -116.3229645819788,
+        "terminal_residual_norm": 2.2160196645550378e-14
+      },
+      "sample_artifact": "results/budget_sqd_2fe2s/physical_h2/v3/jobs/h2_v3_r5_confirm_01/samples.npz",
+      "status": "RECOVERED",
+      "stream": "H2_v3_confirm_01",
+      "stream_metadata": {
+        "invalid_shots": 17,
+        "rank_metadata": {
+          "first_seen_shot": {
+            "290815:64511": 2,
+            "32767:32767": 0,
+            "32767:556031": 30,
+            "32767:65471": 1,
+            "360435:621559": 6,
+            "556031:32767": 31,
+            "64511:32767": 38,
+            "65471:32767": 29,
+            "65533:65503": 12,
+            "98295:32767": 14
+          },
+          "frequency": {
+            "290815:64511": 1,
+            "32767:32767": 22,
+            "32767:556031": 1,
+            "32767:65471": 3,
+            "360435:621559": 1,
+            "556031:32767": 1,
+            "64511:32767": 1,
+            "65471:32767": 1,
+            "65533:65503": 1,
+            "98295:32767": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 17,
+          "observed_shots": 50,
+          "particle_valid_rate": 0.66,
+          "valid_shots": 33
+        },
+        "sample_sha256": "6b18f6f3ed9a9acfc4479f5c49f78bdfaae4eb4c54c94129382d83dcda53c376",
+        "shots": 50,
+        "unique_valid": 10,
+        "valid_shots": 33
+      }
+    },
+    {
+      "K": 500,
+      "anchor_policy": "common frozen ASCI prefix",
+      "new_hqc": 0,
+      "proposal": "diagonal_connected",
+      "provider_calls": 0,
+      "r": 5,
+      "recovery": {
+        "basis_hash": "a1d630a1d860c5c45c18a4f4b938b0d044530749f8ff486d6361720245c40b8a",
+        "batch_size": 5,
+        "max_iterations": 1,
+        "proposal_ordering_policy": "frozen caller-provided order; no post-measurement Hamiltonian reranking",
+        "returned_basis_size": 500,
+        "schema_version": 1,
+        "status": "RECOVERED",
+        "steps": [
+          {
+            "added": 5,
+            "basis_hash": "a1d630a1d860c5c45c18a4f4b938b0d044530749f8ff486d6361720245c40b8a",
+            "basis_size": 500,
+            "energy_Eh": -116.32290260710313,
+            "iteration": 1,
+            "residual_norm": 2.229463874666502e-14,
+            "status": "ok"
+          }
+        ],
+        "target_size": 500,
+        "terminal_energy_Eh": -116.32290260710313,
+        "terminal_residual_norm": 2.229463874666502e-14
+      },
+      "sample_artifact": "results/budget_sqd_2fe2s/physical_h2/v3/jobs/h2_v3_r5_confirm_01/samples.npz",
+      "status": "RECOVERED",
+      "stream": "H2_v3_confirm_01",
+      "stream_metadata": {
+        "invalid_shots": 17,
+        "rank_metadata": {
+          "first_seen_shot": {
+            "290815:64511": 2,
+            "32767:32767": 0,
+            "32767:556031": 30,
+            "32767:65471": 1,
+            "360435:621559": 6,
+            "556031:32767": 31,
+            "64511:32767": 38,
+            "65471:32767": 29,
+            "65533:65503": 12,
+            "98295:32767": 14
+          },
+          "frequency": {
+            "290815:64511": 1,
+            "32767:32767": 22,
+            "32767:556031": 1,
+            "32767:65471": 3,
+            "360435:621559": 1,
+            "556031:32767": 1,
+            "64511:32767": 1,
+            "65471:32767": 1,
+            "65533:65503": 1,
+            "98295:32767": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 17,
+          "observed_shots": 50,
+          "particle_valid_rate": 0.66,
+          "valid_shots": 33
+        },
+        "sample_sha256": "6b18f6f3ed9a9acfc4479f5c49f78bdfaae4eb4c54c94129382d83dcda53c376",
+        "shots": 50,
+        "unique_valid": 10,
+        "valid_shots": 33
+      }
+    },
+    {
+      "K": 500,
+      "anchor_policy": "common frozen ASCI prefix",
+      "new_hqc": 0,
+      "proposal": "uniform",
+      "provider_calls": 0,
+      "r": 5,
+      "recovery": {
+        "basis_hash": "73f4e85e8da64f6a5c85987616b2fd0521f99da7b37cbb9fe1af52bab6f87ef5",
+        "batch_size": 5,
+        "max_iterations": 1,
+        "proposal_ordering_policy": "frozen caller-provided order; no post-measurement Hamiltonian reranking",
+        "returned_basis_size": 500,
+        "schema_version": 1,
+        "status": "RECOVERED",
+        "steps": [
+          {
+            "added": 5,
+            "basis_hash": "73f4e85e8da64f6a5c85987616b2fd0521f99da7b37cbb9fe1af52bab6f87ef5",
+            "basis_size": 500,
+            "energy_Eh": -116.32289830672538,
+            "iteration": 1,
+            "residual_norm": 1.9811053771711753e-14,
+            "status": "ok"
+          }
+        ],
+        "target_size": 500,
+        "terminal_energy_Eh": -116.32289830672538,
+        "terminal_residual_norm": 1.9811053771711753e-14
+      },
+      "sample_artifact": "results/budget_sqd_2fe2s/physical_h2/v3/jobs/h2_v3_r5_confirm_01/samples.npz",
+      "status": "RECOVERED",
+      "stream": "H2_v3_confirm_01",
+      "stream_metadata": {
+        "invalid_shots": 17,
+        "rank_metadata": {
+          "first_seen_shot": {
+            "290815:64511": 2,
+            "32767:32767": 0,
+            "32767:556031": 30,
+            "32767:65471": 1,
+            "360435:621559": 6,
+            "556031:32767": 31,
+            "64511:32767": 38,
+            "65471:32767": 29,
+            "65533:65503": 12,
+            "98295:32767": 14
+          },
+          "frequency": {
+            "290815:64511": 1,
+            "32767:32767": 22,
+            "32767:556031": 1,
+            "32767:65471": 3,
+            "360435:621559": 1,
+            "556031:32767": 1,
+            "64511:32767": 1,
+            "65471:32767": 1,
+            "65533:65503": 1,
+            "98295:32767": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 17,
+          "observed_shots": 50,
+          "particle_valid_rate": 0.66,
+          "valid_shots": 33
+        },
+        "sample_sha256": "6b18f6f3ed9a9acfc4479f5c49f78bdfaae4eb4c54c94129382d83dcda53c376",
+        "shots": 50,
+        "unique_valid": 10,
+        "valid_shots": 33
+      }
+    },
+    {
+      "K": 100,
+      "anchor_policy": "common frozen ASCI prefix",
+      "new_hqc": 0,
+      "proposal": "quantum_frequency",
+      "provider_calls": 0,
+      "r": 5,
+      "recovery": {
+        "basis_hash": "b2019989b69340ca7f89af43e71a6cf0a8024cf3e239bff1c963411e4d0d1d54",
+        "batch_size": 5,
+        "max_iterations": 1,
+        "proposal_ordering_policy": "frozen caller-provided order; no post-measurement Hamiltonian reranking",
+        "returned_basis_size": 100,
+        "schema_version": 1,
+        "status": "RECOVERED",
+        "steps": [
+          {
+            "added": 5,
+            "basis_hash": "b2019989b69340ca7f89af43e71a6cf0a8024cf3e239bff1c963411e4d0d1d54",
+            "basis_size": 100,
+            "energy_Eh": -116.29993708399502,
+            "iteration": 1,
+            "residual_norm": 3.674712494315415e-14,
+            "status": "ok"
+          }
+        ],
+        "target_size": 100,
+        "terminal_energy_Eh": -116.29993708399502,
+        "terminal_residual_norm": 3.674712494315415e-14
+      },
+      "sample_artifact": "results/budget_sqd_2fe2s/physical_h2/v3/jobs/h2_v3_r5_confirm_02/samples.npz",
+      "status": "RECOVERED",
+      "stream": "H2_v3_confirm_02",
+      "stream_metadata": {
+        "invalid_shots": 15,
+        "rank_metadata": {
+          "first_seen_shot": {
+            "159743:32767": 20,
+            "290815:32767": 4,
+            "290815:64511": 5,
+            "32767:32767": 1,
+            "32767:65471": 12,
+            "32767:98287": 7,
+            "64511:32767": 15,
+            "98287:32767": 17
+          },
+          "frequency": {
+            "159743:32767": 1,
+            "290815:32767": 2,
+            "290815:64511": 1,
+            "32767:32767": 24,
+            "32767:65471": 1,
+            "32767:98287": 2,
+            "64511:32767": 3,
+            "98287:32767": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 15,
+          "observed_shots": 50,
+          "particle_valid_rate": 0.7,
+          "valid_shots": 35
+        },
+        "sample_sha256": "3a111bd1f70a8a5e8d71c786a28501d61661a9c9fd7fde1027a028ac33f86819",
+        "shots": 50,
+        "unique_valid": 8,
+        "valid_shots": 35
+      }
+    },
+    {
+      "K": 100,
+      "anchor_policy": "common frozen ASCI prefix",
+      "new_hqc": 0,
+      "proposal": "asci",
+      "provider_calls": 0,
+      "r": 5,
+      "recovery": {
+        "basis_hash": "827f46a95e2812642e2dbd93540ad92434a92bb458583e8bbbc38a27f0c21a97",
+        "batch_size": 5,
+        "max_iterations": 1,
+        "proposal_ordering_policy": "frozen caller-provided order; no post-measurement Hamiltonian reranking",
+        "returned_basis_size": 100,
+        "schema_version": 1,
+        "status": "RECOVERED",
+        "steps": [
+          {
+            "added": 5,
+            "basis_hash": "827f46a95e2812642e2dbd93540ad92434a92bb458583e8bbbc38a27f0c21a97",
+            "basis_size": 100,
+            "energy_Eh": -116.30137281751358,
+            "iteration": 1,
+            "residual_norm": 3.087637818642654e-14,
+            "status": "ok"
+          }
+        ],
+        "target_size": 100,
+        "terminal_energy_Eh": -116.30137281751358,
+        "terminal_residual_norm": 3.087637818642654e-14
+      },
+      "sample_artifact": "results/budget_sqd_2fe2s/physical_h2/v3/jobs/h2_v3_r5_confirm_02/samples.npz",
+      "status": "RECOVERED",
+      "stream": "H2_v3_confirm_02",
+      "stream_metadata": {
+        "invalid_shots": 15,
+        "rank_metadata": {
+          "first_seen_shot": {
+            "159743:32767": 20,
+            "290815:32767": 4,
+            "290815:64511": 5,
+            "32767:32767": 1,
+            "32767:65471": 12,
+            "32767:98287": 7,
+            "64511:32767": 15,
+            "98287:32767": 17
+          },
+          "frequency": {
+            "159743:32767": 1,
+            "290815:32767": 2,
+            "290815:64511": 1,
+            "32767:32767": 24,
+            "32767:65471": 1,
+            "32767:98287": 2,
+            "64511:32767": 3,
+            "98287:32767": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 15,
+          "observed_shots": 50,
+          "particle_valid_rate": 0.7,
+          "valid_shots": 35
+        },
+        "sample_sha256": "3a111bd1f70a8a5e8d71c786a28501d61661a9c9fd7fde1027a028ac33f86819",
+        "shots": 50,
+        "unique_valid": 8,
+        "valid_shots": 35
+      }
+    },
+    {
+      "K": 100,
+      "anchor_policy": "common frozen ASCI prefix",
+      "new_hqc": 0,
+      "proposal": "hf_coupling",
+      "provider_calls": 0,
+      "r": 5,
+      "recovery": {
+        "basis_hash": "1f34e4ba29994a81d7d9681e3a2a3a1f47b75d1e26764c848abca5d2cca8b35e",
+        "batch_size": 5,
+        "max_iterations": 1,
+        "proposal_ordering_policy": "frozen caller-provided order; no post-measurement Hamiltonian reranking",
+        "returned_basis_size": 100,
+        "schema_version": 1,
+        "status": "RECOVERED",
+        "steps": [
+          {
+            "added": 5,
+            "basis_hash": "1f34e4ba29994a81d7d9681e3a2a3a1f47b75d1e26764c848abca5d2cca8b35e",
+            "basis_size": 100,
+            "energy_Eh": -116.30124927785366,
+            "iteration": 1,
+            "residual_norm": 1.9093253934970332e-14,
+            "status": "ok"
+          }
+        ],
+        "target_size": 100,
+        "terminal_energy_Eh": -116.30124927785366,
+        "terminal_residual_norm": 1.9093253934970332e-14
+      },
+      "sample_artifact": "results/budget_sqd_2fe2s/physical_h2/v3/jobs/h2_v3_r5_confirm_02/samples.npz",
+      "status": "RECOVERED",
+      "stream": "H2_v3_confirm_02",
+      "stream_metadata": {
+        "invalid_shots": 15,
+        "rank_metadata": {
+          "first_seen_shot": {
+            "159743:32767": 20,
+            "290815:32767": 4,
+            "290815:64511": 5,
+            "32767:32767": 1,
+            "32767:65471": 12,
+            "32767:98287": 7,
+            "64511:32767": 15,
+            "98287:32767": 17
+          },
+          "frequency": {
+            "159743:32767": 1,
+            "290815:32767": 2,
+            "290815:64511": 1,
+            "32767:32767": 24,
+            "32767:65471": 1,
+            "32767:98287": 2,
+            "64511:32767": 3,
+            "98287:32767": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 15,
+          "observed_shots": 50,
+          "particle_valid_rate": 0.7,
+          "valid_shots": 35
+        },
+        "sample_sha256": "3a111bd1f70a8a5e8d71c786a28501d61661a9c9fd7fde1027a028ac33f86819",
+        "shots": 50,
+        "unique_valid": 8,
+        "valid_shots": 35
+      }
+    },
+    {
+      "K": 100,
+      "anchor_policy": "common frozen ASCI prefix",
+      "new_hqc": 0,
+      "proposal": "diagonal_connected",
+      "provider_calls": 0,
+      "r": 5,
+      "recovery": {
+        "basis_hash": "8d1507e1f8737b1a9357323cca484c589c51367084aa934be8422fbb23be685f",
+        "batch_size": 5,
+        "max_iterations": 1,
+        "proposal_ordering_policy": "frozen caller-provided order; no post-measurement Hamiltonian reranking",
+        "returned_basis_size": 100,
+        "schema_version": 1,
+        "status": "RECOVERED",
+        "steps": [
+          {
+            "added": 5,
+            "basis_hash": "8d1507e1f8737b1a9357323cca484c589c51367084aa934be8422fbb23be685f",
+            "basis_size": 100,
+            "energy_Eh": -116.29988155435134,
+            "iteration": 1,
+            "residual_norm": 1.7888032779412473e-14,
+            "status": "ok"
+          }
+        ],
+        "target_size": 100,
+        "terminal_energy_Eh": -116.29988155435134,
+        "terminal_residual_norm": 1.7888032779412473e-14
+      },
+      "sample_artifact": "results/budget_sqd_2fe2s/physical_h2/v3/jobs/h2_v3_r5_confirm_02/samples.npz",
+      "status": "RECOVERED",
+      "stream": "H2_v3_confirm_02",
+      "stream_metadata": {
+        "invalid_shots": 15,
+        "rank_metadata": {
+          "first_seen_shot": {
+            "159743:32767": 20,
+            "290815:32767": 4,
+            "290815:64511": 5,
+            "32767:32767": 1,
+            "32767:65471": 12,
+            "32767:98287": 7,
+            "64511:32767": 15,
+            "98287:32767": 17
+          },
+          "frequency": {
+            "159743:32767": 1,
+            "290815:32767": 2,
+            "290815:64511": 1,
+            "32767:32767": 24,
+            "32767:65471": 1,
+            "32767:98287": 2,
+            "64511:32767": 3,
+            "98287:32767": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 15,
+          "observed_shots": 50,
+          "particle_valid_rate": 0.7,
+          "valid_shots": 35
+        },
+        "sample_sha256": "3a111bd1f70a8a5e8d71c786a28501d61661a9c9fd7fde1027a028ac33f86819",
+        "shots": 50,
+        "unique_valid": 8,
+        "valid_shots": 35
+      }
+    },
+    {
+      "K": 100,
+      "anchor_policy": "common frozen ASCI prefix",
+      "new_hqc": 0,
+      "proposal": "uniform",
+      "provider_calls": 0,
+      "r": 5,
+      "recovery": {
+        "basis_hash": "a42fe3e3178de0ad144a6c059f4820a099e410293b959eb4423ad84907467ec7",
+        "batch_size": 5,
+        "max_iterations": 1,
+        "proposal_ordering_policy": "frozen caller-provided order; no post-measurement Hamiltonian reranking",
+        "returned_basis_size": 100,
+        "schema_version": 1,
+        "status": "RECOVERED",
+        "steps": [
+          {
+            "added": 5,
+            "basis_hash": "a42fe3e3178de0ad144a6c059f4820a099e410293b959eb4423ad84907467ec7",
+            "basis_size": 100,
+            "energy_Eh": -116.29986050216263,
+            "iteration": 1,
+            "residual_norm": 2.102869090511707e-14,
+            "status": "ok"
+          }
+        ],
+        "target_size": 100,
+        "terminal_energy_Eh": -116.29986050216263,
+        "terminal_residual_norm": 2.102869090511707e-14
+      },
+      "sample_artifact": "results/budget_sqd_2fe2s/physical_h2/v3/jobs/h2_v3_r5_confirm_02/samples.npz",
+      "status": "RECOVERED",
+      "stream": "H2_v3_confirm_02",
+      "stream_metadata": {
+        "invalid_shots": 15,
+        "rank_metadata": {
+          "first_seen_shot": {
+            "159743:32767": 20,
+            "290815:32767": 4,
+            "290815:64511": 5,
+            "32767:32767": 1,
+            "32767:65471": 12,
+            "32767:98287": 7,
+            "64511:32767": 15,
+            "98287:32767": 17
+          },
+          "frequency": {
+            "159743:32767": 1,
+            "290815:32767": 2,
+            "290815:64511": 1,
+            "32767:32767": 24,
+            "32767:65471": 1,
+            "32767:98287": 2,
+            "64511:32767": 3,
+            "98287:32767": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 15,
+          "observed_shots": 50,
+          "particle_valid_rate": 0.7,
+          "valid_shots": 35
+        },
+        "sample_sha256": "3a111bd1f70a8a5e8d71c786a28501d61661a9c9fd7fde1027a028ac33f86819",
+        "shots": 50,
+        "unique_valid": 8,
+        "valid_shots": 35
+      }
+    },
+    {
+      "K": 500,
+      "anchor_policy": "common frozen ASCI prefix",
+      "new_hqc": 0,
+      "proposal": "quantum_frequency",
+      "provider_calls": 0,
+      "r": 5,
+      "recovery": {
+        "basis_hash": "a8d42a5e2248fdfcdd0d4f2be301a0e1cd5977d9e867bd2df4b36a8742065102",
+        "batch_size": 5,
+        "max_iterations": 1,
+        "proposal_ordering_policy": "frozen caller-provided order; no post-measurement Hamiltonian reranking",
+        "returned_basis_size": 500,
+        "schema_version": 1,
+        "status": "RECOVERED",
+        "steps": [
+          {
+            "added": 5,
+            "basis_hash": "a8d42a5e2248fdfcdd0d4f2be301a0e1cd5977d9e867bd2df4b36a8742065102",
+            "basis_size": 500,
+            "energy_Eh": -116.32294397333389,
+            "iteration": 1,
+            "residual_norm": 2.8689163604180844e-14,
+            "status": "ok"
+          }
+        ],
+        "target_size": 500,
+        "terminal_energy_Eh": -116.32294397333389,
+        "terminal_residual_norm": 2.8689163604180844e-14
+      },
+      "sample_artifact": "results/budget_sqd_2fe2s/physical_h2/v3/jobs/h2_v3_r5_confirm_02/samples.npz",
+      "status": "RECOVERED",
+      "stream": "H2_v3_confirm_02",
+      "stream_metadata": {
+        "invalid_shots": 15,
+        "rank_metadata": {
+          "first_seen_shot": {
+            "159743:32767": 20,
+            "290815:32767": 4,
+            "290815:64511": 5,
+            "32767:32767": 1,
+            "32767:65471": 12,
+            "32767:98287": 7,
+            "64511:32767": 15,
+            "98287:32767": 17
+          },
+          "frequency": {
+            "159743:32767": 1,
+            "290815:32767": 2,
+            "290815:64511": 1,
+            "32767:32767": 24,
+            "32767:65471": 1,
+            "32767:98287": 2,
+            "64511:32767": 3,
+            "98287:32767": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 15,
+          "observed_shots": 50,
+          "particle_valid_rate": 0.7,
+          "valid_shots": 35
+        },
+        "sample_sha256": "3a111bd1f70a8a5e8d71c786a28501d61661a9c9fd7fde1027a028ac33f86819",
+        "shots": 50,
+        "unique_valid": 8,
+        "valid_shots": 35
+      }
+    },
+    {
+      "K": 500,
+      "anchor_policy": "common frozen ASCI prefix",
+      "new_hqc": 0,
+      "proposal": "asci",
+      "provider_calls": 0,
+      "r": 5,
+      "recovery": {
+        "basis_hash": "0dcb5bc10bae49112887d7476e7f0cf16a64ac15a060ba5204f822e775416b46",
+        "batch_size": 5,
+        "max_iterations": 1,
+        "proposal_ordering_policy": "frozen caller-provided order; no post-measurement Hamiltonian reranking",
+        "returned_basis_size": 500,
+        "schema_version": 1,
+        "status": "RECOVERED",
+        "steps": [
+          {
+            "added": 5,
+            "basis_hash": "0dcb5bc10bae49112887d7476e7f0cf16a64ac15a060ba5204f822e775416b46",
+            "basis_size": 500,
+            "energy_Eh": -116.32308986994428,
+            "iteration": 1,
+            "residual_norm": 6.448647425744733e-14,
+            "status": "ok"
+          }
+        ],
+        "target_size": 500,
+        "terminal_energy_Eh": -116.32308986994428,
+        "terminal_residual_norm": 6.448647425744733e-14
+      },
+      "sample_artifact": "results/budget_sqd_2fe2s/physical_h2/v3/jobs/h2_v3_r5_confirm_02/samples.npz",
+      "status": "RECOVERED",
+      "stream": "H2_v3_confirm_02",
+      "stream_metadata": {
+        "invalid_shots": 15,
+        "rank_metadata": {
+          "first_seen_shot": {
+            "159743:32767": 20,
+            "290815:32767": 4,
+            "290815:64511": 5,
+            "32767:32767": 1,
+            "32767:65471": 12,
+            "32767:98287": 7,
+            "64511:32767": 15,
+            "98287:32767": 17
+          },
+          "frequency": {
+            "159743:32767": 1,
+            "290815:32767": 2,
+            "290815:64511": 1,
+            "32767:32767": 24,
+            "32767:65471": 1,
+            "32767:98287": 2,
+            "64511:32767": 3,
+            "98287:32767": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 15,
+          "observed_shots": 50,
+          "particle_valid_rate": 0.7,
+          "valid_shots": 35
+        },
+        "sample_sha256": "3a111bd1f70a8a5e8d71c786a28501d61661a9c9fd7fde1027a028ac33f86819",
+        "shots": 50,
+        "unique_valid": 8,
+        "valid_shots": 35
+      }
+    },
+    {
+      "K": 500,
+      "anchor_policy": "common frozen ASCI prefix",
+      "new_hqc": 0,
+      "proposal": "hf_coupling",
+      "provider_calls": 0,
+      "r": 5,
+      "recovery": {
+        "basis_hash": "d8fba6744845e1d3a3510b604a253a50a2de3bc0eb951ee817c944750d4019fe",
+        "batch_size": 5,
+        "max_iterations": 1,
+        "proposal_ordering_policy": "frozen caller-provided order; no post-measurement Hamiltonian reranking",
+        "returned_basis_size": 500,
+        "schema_version": 1,
+        "status": "RECOVERED",
+        "steps": [
+          {
+            "added": 5,
+            "basis_hash": "d8fba6744845e1d3a3510b604a253a50a2de3bc0eb951ee817c944750d4019fe",
+            "basis_size": 500,
+            "energy_Eh": -116.3229645819788,
+            "iteration": 1,
+            "residual_norm": 2.2160196645550378e-14,
+            "status": "ok"
+          }
+        ],
+        "target_size": 500,
+        "terminal_energy_Eh": -116.3229645819788,
+        "terminal_residual_norm": 2.2160196645550378e-14
+      },
+      "sample_artifact": "results/budget_sqd_2fe2s/physical_h2/v3/jobs/h2_v3_r5_confirm_02/samples.npz",
+      "status": "RECOVERED",
+      "stream": "H2_v3_confirm_02",
+      "stream_metadata": {
+        "invalid_shots": 15,
+        "rank_metadata": {
+          "first_seen_shot": {
+            "159743:32767": 20,
+            "290815:32767": 4,
+            "290815:64511": 5,
+            "32767:32767": 1,
+            "32767:65471": 12,
+            "32767:98287": 7,
+            "64511:32767": 15,
+            "98287:32767": 17
+          },
+          "frequency": {
+            "159743:32767": 1,
+            "290815:32767": 2,
+            "290815:64511": 1,
+            "32767:32767": 24,
+            "32767:65471": 1,
+            "32767:98287": 2,
+            "64511:32767": 3,
+            "98287:32767": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 15,
+          "observed_shots": 50,
+          "particle_valid_rate": 0.7,
+          "valid_shots": 35
+        },
+        "sample_sha256": "3a111bd1f70a8a5e8d71c786a28501d61661a9c9fd7fde1027a028ac33f86819",
+        "shots": 50,
+        "unique_valid": 8,
+        "valid_shots": 35
+      }
+    },
+    {
+      "K": 500,
+      "anchor_policy": "common frozen ASCI prefix",
+      "new_hqc": 0,
+      "proposal": "diagonal_connected",
+      "provider_calls": 0,
+      "r": 5,
+      "recovery": {
+        "basis_hash": "a1d630a1d860c5c45c18a4f4b938b0d044530749f8ff486d6361720245c40b8a",
+        "batch_size": 5,
+        "max_iterations": 1,
+        "proposal_ordering_policy": "frozen caller-provided order; no post-measurement Hamiltonian reranking",
+        "returned_basis_size": 500,
+        "schema_version": 1,
+        "status": "RECOVERED",
+        "steps": [
+          {
+            "added": 5,
+            "basis_hash": "a1d630a1d860c5c45c18a4f4b938b0d044530749f8ff486d6361720245c40b8a",
+            "basis_size": 500,
+            "energy_Eh": -116.32290260710313,
+            "iteration": 1,
+            "residual_norm": 2.229463874666502e-14,
+            "status": "ok"
+          }
+        ],
+        "target_size": 500,
+        "terminal_energy_Eh": -116.32290260710313,
+        "terminal_residual_norm": 2.229463874666502e-14
+      },
+      "sample_artifact": "results/budget_sqd_2fe2s/physical_h2/v3/jobs/h2_v3_r5_confirm_02/samples.npz",
+      "status": "RECOVERED",
+      "stream": "H2_v3_confirm_02",
+      "stream_metadata": {
+        "invalid_shots": 15,
+        "rank_metadata": {
+          "first_seen_shot": {
+            "159743:32767": 20,
+            "290815:32767": 4,
+            "290815:64511": 5,
+            "32767:32767": 1,
+            "32767:65471": 12,
+            "32767:98287": 7,
+            "64511:32767": 15,
+            "98287:32767": 17
+          },
+          "frequency": {
+            "159743:32767": 1,
+            "290815:32767": 2,
+            "290815:64511": 1,
+            "32767:32767": 24,
+            "32767:65471": 1,
+            "32767:98287": 2,
+            "64511:32767": 3,
+            "98287:32767": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 15,
+          "observed_shots": 50,
+          "particle_valid_rate": 0.7,
+          "valid_shots": 35
+        },
+        "sample_sha256": "3a111bd1f70a8a5e8d71c786a28501d61661a9c9fd7fde1027a028ac33f86819",
+        "shots": 50,
+        "unique_valid": 8,
+        "valid_shots": 35
+      }
+    },
+    {
+      "K": 500,
+      "anchor_policy": "common frozen ASCI prefix",
+      "new_hqc": 0,
+      "proposal": "uniform",
+      "provider_calls": 0,
+      "r": 5,
+      "recovery": {
+        "basis_hash": "73f4e85e8da64f6a5c85987616b2fd0521f99da7b37cbb9fe1af52bab6f87ef5",
+        "batch_size": 5,
+        "max_iterations": 1,
+        "proposal_ordering_policy": "frozen caller-provided order; no post-measurement Hamiltonian reranking",
+        "returned_basis_size": 500,
+        "schema_version": 1,
+        "status": "RECOVERED",
+        "steps": [
+          {
+            "added": 5,
+            "basis_hash": "73f4e85e8da64f6a5c85987616b2fd0521f99da7b37cbb9fe1af52bab6f87ef5",
+            "basis_size": 500,
+            "energy_Eh": -116.32289830672538,
+            "iteration": 1,
+            "residual_norm": 1.9811053771711753e-14,
+            "status": "ok"
+          }
+        ],
+        "target_size": 500,
+        "terminal_energy_Eh": -116.32289830672538,
+        "terminal_residual_norm": 1.9811053771711753e-14
+      },
+      "sample_artifact": "results/budget_sqd_2fe2s/physical_h2/v3/jobs/h2_v3_r5_confirm_02/samples.npz",
+      "status": "RECOVERED",
+      "stream": "H2_v3_confirm_02",
+      "stream_metadata": {
+        "invalid_shots": 15,
+        "rank_metadata": {
+          "first_seen_shot": {
+            "159743:32767": 20,
+            "290815:32767": 4,
+            "290815:64511": 5,
+            "32767:32767": 1,
+            "32767:65471": 12,
+            "32767:98287": 7,
+            "64511:32767": 15,
+            "98287:32767": 17
+          },
+          "frequency": {
+            "159743:32767": 1,
+            "290815:32767": 2,
+            "290815:64511": 1,
+            "32767:32767": 24,
+            "32767:65471": 1,
+            "32767:98287": 2,
+            "64511:32767": 3,
+            "98287:32767": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 15,
+          "observed_shots": 50,
+          "particle_valid_rate": 0.7,
+          "valid_shots": 35
+        },
+        "sample_sha256": "3a111bd1f70a8a5e8d71c786a28501d61661a9c9fd7fde1027a028ac33f86819",
+        "shots": 50,
+        "unique_valid": 8,
+        "valid_shots": 35
+      }
+    },
+    {
+      "K": 100,
+      "anchor_policy": "common frozen ASCI prefix",
+      "new_hqc": 0,
+      "proposal": "quantum_frequency",
+      "provider_calls": 0,
+      "r": 5,
+      "recovery": {
+        "basis_hash": "52b18ce82efacf0ddc1e5df18ab49f2266b97d28cbd51c88dda6deb83ff202a6",
+        "batch_size": 5,
+        "max_iterations": 1,
+        "proposal_ordering_policy": "frozen caller-provided order; no post-measurement Hamiltonian reranking",
+        "returned_basis_size": 100,
+        "schema_version": 1,
+        "status": "RECOVERED",
+        "steps": [
+          {
+            "added": 5,
+            "basis_hash": "52b18ce82efacf0ddc1e5df18ab49f2266b97d28cbd51c88dda6deb83ff202a6",
+            "basis_size": 100,
+            "energy_Eh": -116.31008099461188,
+            "iteration": 1,
+            "residual_norm": 2.6546173631592086e-14,
+            "status": "ok"
+          }
+        ],
+        "target_size": 100,
+        "terminal_energy_Eh": -116.31008099461188,
+        "terminal_residual_norm": 2.6546173631592086e-14
+      },
+      "sample_artifact": "results/budget_sqd_2fe2s/physical_h2/v3/jobs/h2_v3_r5_confirm_03/samples.npz",
+      "status": "RECOVERED",
+      "stream": "H2_v3_confirm_03",
+      "stream_metadata": {
+        "invalid_shots": 11,
+        "rank_metadata": {
+          "first_seen_shot": {
+            "32767:130015": 37,
+            "32767:294399": 21,
+            "32767:32767": 6,
+            "32767:61439": 30,
+            "32767:64511": 7,
+            "556031:32767": 13,
+            "557054:32767": 20,
+            "65471:32767": 3,
+            "65503:32767": 33,
+            "65533:32767": 5
+          },
+          "frequency": {
+            "32767:130015": 1,
+            "32767:294399": 1,
+            "32767:32767": 27,
+            "32767:61439": 1,
+            "32767:64511": 2,
+            "556031:32767": 1,
+            "557054:32767": 1,
+            "65471:32767": 2,
+            "65503:32767": 1,
+            "65533:32767": 2
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 11,
+          "observed_shots": 50,
+          "particle_valid_rate": 0.78,
+          "valid_shots": 39
+        },
+        "sample_sha256": "406b48be8cf0cc4c2fcd69aed5d7eb023e96bbe169b56650f77a133792c021cc",
+        "shots": 50,
+        "unique_valid": 10,
+        "valid_shots": 39
+      }
+    },
+    {
+      "K": 100,
+      "anchor_policy": "common frozen ASCI prefix",
+      "new_hqc": 0,
+      "proposal": "asci",
+      "provider_calls": 0,
+      "r": 5,
+      "recovery": {
+        "basis_hash": "827f46a95e2812642e2dbd93540ad92434a92bb458583e8bbbc38a27f0c21a97",
+        "batch_size": 5,
+        "max_iterations": 1,
+        "proposal_ordering_policy": "frozen caller-provided order; no post-measurement Hamiltonian reranking",
+        "returned_basis_size": 100,
+        "schema_version": 1,
+        "status": "RECOVERED",
+        "steps": [
+          {
+            "added": 5,
+            "basis_hash": "827f46a95e2812642e2dbd93540ad92434a92bb458583e8bbbc38a27f0c21a97",
+            "basis_size": 100,
+            "energy_Eh": -116.30137281751358,
+            "iteration": 1,
+            "residual_norm": 3.087637818642654e-14,
+            "status": "ok"
+          }
+        ],
+        "target_size": 100,
+        "terminal_energy_Eh": -116.30137281751358,
+        "terminal_residual_norm": 3.087637818642654e-14
+      },
+      "sample_artifact": "results/budget_sqd_2fe2s/physical_h2/v3/jobs/h2_v3_r5_confirm_03/samples.npz",
+      "status": "RECOVERED",
+      "stream": "H2_v3_confirm_03",
+      "stream_metadata": {
+        "invalid_shots": 11,
+        "rank_metadata": {
+          "first_seen_shot": {
+            "32767:130015": 37,
+            "32767:294399": 21,
+            "32767:32767": 6,
+            "32767:61439": 30,
+            "32767:64511": 7,
+            "556031:32767": 13,
+            "557054:32767": 20,
+            "65471:32767": 3,
+            "65503:32767": 33,
+            "65533:32767": 5
+          },
+          "frequency": {
+            "32767:130015": 1,
+            "32767:294399": 1,
+            "32767:32767": 27,
+            "32767:61439": 1,
+            "32767:64511": 2,
+            "556031:32767": 1,
+            "557054:32767": 1,
+            "65471:32767": 2,
+            "65503:32767": 1,
+            "65533:32767": 2
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 11,
+          "observed_shots": 50,
+          "particle_valid_rate": 0.78,
+          "valid_shots": 39
+        },
+        "sample_sha256": "406b48be8cf0cc4c2fcd69aed5d7eb023e96bbe169b56650f77a133792c021cc",
+        "shots": 50,
+        "unique_valid": 10,
+        "valid_shots": 39
+      }
+    },
+    {
+      "K": 100,
+      "anchor_policy": "common frozen ASCI prefix",
+      "new_hqc": 0,
+      "proposal": "hf_coupling",
+      "provider_calls": 0,
+      "r": 5,
+      "recovery": {
+        "basis_hash": "1f34e4ba29994a81d7d9681e3a2a3a1f47b75d1e26764c848abca5d2cca8b35e",
+        "batch_size": 5,
+        "max_iterations": 1,
+        "proposal_ordering_policy": "frozen caller-provided order; no post-measurement Hamiltonian reranking",
+        "returned_basis_size": 100,
+        "schema_version": 1,
+        "status": "RECOVERED",
+        "steps": [
+          {
+            "added": 5,
+            "basis_hash": "1f34e4ba29994a81d7d9681e3a2a3a1f47b75d1e26764c848abca5d2cca8b35e",
+            "basis_size": 100,
+            "energy_Eh": -116.30124927785366,
+            "iteration": 1,
+            "residual_norm": 1.9093253934970332e-14,
+            "status": "ok"
+          }
+        ],
+        "target_size": 100,
+        "terminal_energy_Eh": -116.30124927785366,
+        "terminal_residual_norm": 1.9093253934970332e-14
+      },
+      "sample_artifact": "results/budget_sqd_2fe2s/physical_h2/v3/jobs/h2_v3_r5_confirm_03/samples.npz",
+      "status": "RECOVERED",
+      "stream": "H2_v3_confirm_03",
+      "stream_metadata": {
+        "invalid_shots": 11,
+        "rank_metadata": {
+          "first_seen_shot": {
+            "32767:130015": 37,
+            "32767:294399": 21,
+            "32767:32767": 6,
+            "32767:61439": 30,
+            "32767:64511": 7,
+            "556031:32767": 13,
+            "557054:32767": 20,
+            "65471:32767": 3,
+            "65503:32767": 33,
+            "65533:32767": 5
+          },
+          "frequency": {
+            "32767:130015": 1,
+            "32767:294399": 1,
+            "32767:32767": 27,
+            "32767:61439": 1,
+            "32767:64511": 2,
+            "556031:32767": 1,
+            "557054:32767": 1,
+            "65471:32767": 2,
+            "65503:32767": 1,
+            "65533:32767": 2
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 11,
+          "observed_shots": 50,
+          "particle_valid_rate": 0.78,
+          "valid_shots": 39
+        },
+        "sample_sha256": "406b48be8cf0cc4c2fcd69aed5d7eb023e96bbe169b56650f77a133792c021cc",
+        "shots": 50,
+        "unique_valid": 10,
+        "valid_shots": 39
+      }
+    },
+    {
+      "K": 100,
+      "anchor_policy": "common frozen ASCI prefix",
+      "new_hqc": 0,
+      "proposal": "diagonal_connected",
+      "provider_calls": 0,
+      "r": 5,
+      "recovery": {
+        "basis_hash": "8d1507e1f8737b1a9357323cca484c589c51367084aa934be8422fbb23be685f",
+        "batch_size": 5,
+        "max_iterations": 1,
+        "proposal_ordering_policy": "frozen caller-provided order; no post-measurement Hamiltonian reranking",
+        "returned_basis_size": 100,
+        "schema_version": 1,
+        "status": "RECOVERED",
+        "steps": [
+          {
+            "added": 5,
+            "basis_hash": "8d1507e1f8737b1a9357323cca484c589c51367084aa934be8422fbb23be685f",
+            "basis_size": 100,
+            "energy_Eh": -116.29988155435134,
+            "iteration": 1,
+            "residual_norm": 1.7888032779412473e-14,
+            "status": "ok"
+          }
+        ],
+        "target_size": 100,
+        "terminal_energy_Eh": -116.29988155435134,
+        "terminal_residual_norm": 1.7888032779412473e-14
+      },
+      "sample_artifact": "results/budget_sqd_2fe2s/physical_h2/v3/jobs/h2_v3_r5_confirm_03/samples.npz",
+      "status": "RECOVERED",
+      "stream": "H2_v3_confirm_03",
+      "stream_metadata": {
+        "invalid_shots": 11,
+        "rank_metadata": {
+          "first_seen_shot": {
+            "32767:130015": 37,
+            "32767:294399": 21,
+            "32767:32767": 6,
+            "32767:61439": 30,
+            "32767:64511": 7,
+            "556031:32767": 13,
+            "557054:32767": 20,
+            "65471:32767": 3,
+            "65503:32767": 33,
+            "65533:32767": 5
+          },
+          "frequency": {
+            "32767:130015": 1,
+            "32767:294399": 1,
+            "32767:32767": 27,
+            "32767:61439": 1,
+            "32767:64511": 2,
+            "556031:32767": 1,
+            "557054:32767": 1,
+            "65471:32767": 2,
+            "65503:32767": 1,
+            "65533:32767": 2
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 11,
+          "observed_shots": 50,
+          "particle_valid_rate": 0.78,
+          "valid_shots": 39
+        },
+        "sample_sha256": "406b48be8cf0cc4c2fcd69aed5d7eb023e96bbe169b56650f77a133792c021cc",
+        "shots": 50,
+        "unique_valid": 10,
+        "valid_shots": 39
+      }
+    },
+    {
+      "K": 100,
+      "anchor_policy": "common frozen ASCI prefix",
+      "new_hqc": 0,
+      "proposal": "uniform",
+      "provider_calls": 0,
+      "r": 5,
+      "recovery": {
+        "basis_hash": "a42fe3e3178de0ad144a6c059f4820a099e410293b959eb4423ad84907467ec7",
+        "batch_size": 5,
+        "max_iterations": 1,
+        "proposal_ordering_policy": "frozen caller-provided order; no post-measurement Hamiltonian reranking",
+        "returned_basis_size": 100,
+        "schema_version": 1,
+        "status": "RECOVERED",
+        "steps": [
+          {
+            "added": 5,
+            "basis_hash": "a42fe3e3178de0ad144a6c059f4820a099e410293b959eb4423ad84907467ec7",
+            "basis_size": 100,
+            "energy_Eh": -116.29986050216263,
+            "iteration": 1,
+            "residual_norm": 2.102869090511707e-14,
+            "status": "ok"
+          }
+        ],
+        "target_size": 100,
+        "terminal_energy_Eh": -116.29986050216263,
+        "terminal_residual_norm": 2.102869090511707e-14
+      },
+      "sample_artifact": "results/budget_sqd_2fe2s/physical_h2/v3/jobs/h2_v3_r5_confirm_03/samples.npz",
+      "status": "RECOVERED",
+      "stream": "H2_v3_confirm_03",
+      "stream_metadata": {
+        "invalid_shots": 11,
+        "rank_metadata": {
+          "first_seen_shot": {
+            "32767:130015": 37,
+            "32767:294399": 21,
+            "32767:32767": 6,
+            "32767:61439": 30,
+            "32767:64511": 7,
+            "556031:32767": 13,
+            "557054:32767": 20,
+            "65471:32767": 3,
+            "65503:32767": 33,
+            "65533:32767": 5
+          },
+          "frequency": {
+            "32767:130015": 1,
+            "32767:294399": 1,
+            "32767:32767": 27,
+            "32767:61439": 1,
+            "32767:64511": 2,
+            "556031:32767": 1,
+            "557054:32767": 1,
+            "65471:32767": 2,
+            "65503:32767": 1,
+            "65533:32767": 2
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 11,
+          "observed_shots": 50,
+          "particle_valid_rate": 0.78,
+          "valid_shots": 39
+        },
+        "sample_sha256": "406b48be8cf0cc4c2fcd69aed5d7eb023e96bbe169b56650f77a133792c021cc",
+        "shots": 50,
+        "unique_valid": 10,
+        "valid_shots": 39
+      }
+    },
+    {
+      "K": 500,
+      "anchor_policy": "common frozen ASCI prefix",
+      "new_hqc": 0,
+      "proposal": "quantum_frequency",
+      "provider_calls": 0,
+      "r": 5,
+      "recovery": {
+        "basis_hash": "f9e0d6022f096d8da5276b2bec0143b7cdc48a4f4823a3ba9bcd7689a5f1a57b",
+        "batch_size": 5,
+        "max_iterations": 1,
+        "proposal_ordering_policy": "frozen caller-provided order; no post-measurement Hamiltonian reranking",
+        "returned_basis_size": 500,
+        "schema_version": 1,
+        "status": "RECOVERED",
+        "steps": [
+          {
+            "added": 5,
+            "basis_hash": "f9e0d6022f096d8da5276b2bec0143b7cdc48a4f4823a3ba9bcd7689a5f1a57b",
+            "basis_size": 500,
+            "energy_Eh": -116.334277231545,
+            "iteration": 1,
+            "residual_norm": 5.503135888329388e-14,
+            "status": "ok"
+          }
+        ],
+        "target_size": 500,
+        "terminal_energy_Eh": -116.334277231545,
+        "terminal_residual_norm": 5.503135888329388e-14
+      },
+      "sample_artifact": "results/budget_sqd_2fe2s/physical_h2/v3/jobs/h2_v3_r5_confirm_03/samples.npz",
+      "status": "RECOVERED",
+      "stream": "H2_v3_confirm_03",
+      "stream_metadata": {
+        "invalid_shots": 11,
+        "rank_metadata": {
+          "first_seen_shot": {
+            "32767:130015": 37,
+            "32767:294399": 21,
+            "32767:32767": 6,
+            "32767:61439": 30,
+            "32767:64511": 7,
+            "556031:32767": 13,
+            "557054:32767": 20,
+            "65471:32767": 3,
+            "65503:32767": 33,
+            "65533:32767": 5
+          },
+          "frequency": {
+            "32767:130015": 1,
+            "32767:294399": 1,
+            "32767:32767": 27,
+            "32767:61439": 1,
+            "32767:64511": 2,
+            "556031:32767": 1,
+            "557054:32767": 1,
+            "65471:32767": 2,
+            "65503:32767": 1,
+            "65533:32767": 2
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 11,
+          "observed_shots": 50,
+          "particle_valid_rate": 0.78,
+          "valid_shots": 39
+        },
+        "sample_sha256": "406b48be8cf0cc4c2fcd69aed5d7eb023e96bbe169b56650f77a133792c021cc",
+        "shots": 50,
+        "unique_valid": 10,
+        "valid_shots": 39
+      }
+    },
+    {
+      "K": 500,
+      "anchor_policy": "common frozen ASCI prefix",
+      "new_hqc": 0,
+      "proposal": "asci",
+      "provider_calls": 0,
+      "r": 5,
+      "recovery": {
+        "basis_hash": "0dcb5bc10bae49112887d7476e7f0cf16a64ac15a060ba5204f822e775416b46",
+        "batch_size": 5,
+        "max_iterations": 1,
+        "proposal_ordering_policy": "frozen caller-provided order; no post-measurement Hamiltonian reranking",
+        "returned_basis_size": 500,
+        "schema_version": 1,
+        "status": "RECOVERED",
+        "steps": [
+          {
+            "added": 5,
+            "basis_hash": "0dcb5bc10bae49112887d7476e7f0cf16a64ac15a060ba5204f822e775416b46",
+            "basis_size": 500,
+            "energy_Eh": -116.32308986994428,
+            "iteration": 1,
+            "residual_norm": 6.448647425744733e-14,
+            "status": "ok"
+          }
+        ],
+        "target_size": 500,
+        "terminal_energy_Eh": -116.32308986994428,
+        "terminal_residual_norm": 6.448647425744733e-14
+      },
+      "sample_artifact": "results/budget_sqd_2fe2s/physical_h2/v3/jobs/h2_v3_r5_confirm_03/samples.npz",
+      "status": "RECOVERED",
+      "stream": "H2_v3_confirm_03",
+      "stream_metadata": {
+        "invalid_shots": 11,
+        "rank_metadata": {
+          "first_seen_shot": {
+            "32767:130015": 37,
+            "32767:294399": 21,
+            "32767:32767": 6,
+            "32767:61439": 30,
+            "32767:64511": 7,
+            "556031:32767": 13,
+            "557054:32767": 20,
+            "65471:32767": 3,
+            "65503:32767": 33,
+            "65533:32767": 5
+          },
+          "frequency": {
+            "32767:130015": 1,
+            "32767:294399": 1,
+            "32767:32767": 27,
+            "32767:61439": 1,
+            "32767:64511": 2,
+            "556031:32767": 1,
+            "557054:32767": 1,
+            "65471:32767": 2,
+            "65503:32767": 1,
+            "65533:32767": 2
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 11,
+          "observed_shots": 50,
+          "particle_valid_rate": 0.78,
+          "valid_shots": 39
+        },
+        "sample_sha256": "406b48be8cf0cc4c2fcd69aed5d7eb023e96bbe169b56650f77a133792c021cc",
+        "shots": 50,
+        "unique_valid": 10,
+        "valid_shots": 39
+      }
+    },
+    {
+      "K": 500,
+      "anchor_policy": "common frozen ASCI prefix",
+      "new_hqc": 0,
+      "proposal": "hf_coupling",
+      "provider_calls": 0,
+      "r": 5,
+      "recovery": {
+        "basis_hash": "d8fba6744845e1d3a3510b604a253a50a2de3bc0eb951ee817c944750d4019fe",
+        "batch_size": 5,
+        "max_iterations": 1,
+        "proposal_ordering_policy": "frozen caller-provided order; no post-measurement Hamiltonian reranking",
+        "returned_basis_size": 500,
+        "schema_version": 1,
+        "status": "RECOVERED",
+        "steps": [
+          {
+            "added": 5,
+            "basis_hash": "d8fba6744845e1d3a3510b604a253a50a2de3bc0eb951ee817c944750d4019fe",
+            "basis_size": 500,
+            "energy_Eh": -116.3229645819788,
+            "iteration": 1,
+            "residual_norm": 2.2160196645550378e-14,
+            "status": "ok"
+          }
+        ],
+        "target_size": 500,
+        "terminal_energy_Eh": -116.3229645819788,
+        "terminal_residual_norm": 2.2160196645550378e-14
+      },
+      "sample_artifact": "results/budget_sqd_2fe2s/physical_h2/v3/jobs/h2_v3_r5_confirm_03/samples.npz",
+      "status": "RECOVERED",
+      "stream": "H2_v3_confirm_03",
+      "stream_metadata": {
+        "invalid_shots": 11,
+        "rank_metadata": {
+          "first_seen_shot": {
+            "32767:130015": 37,
+            "32767:294399": 21,
+            "32767:32767": 6,
+            "32767:61439": 30,
+            "32767:64511": 7,
+            "556031:32767": 13,
+            "557054:32767": 20,
+            "65471:32767": 3,
+            "65503:32767": 33,
+            "65533:32767": 5
+          },
+          "frequency": {
+            "32767:130015": 1,
+            "32767:294399": 1,
+            "32767:32767": 27,
+            "32767:61439": 1,
+            "32767:64511": 2,
+            "556031:32767": 1,
+            "557054:32767": 1,
+            "65471:32767": 2,
+            "65503:32767": 1,
+            "65533:32767": 2
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 11,
+          "observed_shots": 50,
+          "particle_valid_rate": 0.78,
+          "valid_shots": 39
+        },
+        "sample_sha256": "406b48be8cf0cc4c2fcd69aed5d7eb023e96bbe169b56650f77a133792c021cc",
+        "shots": 50,
+        "unique_valid": 10,
+        "valid_shots": 39
+      }
+    },
+    {
+      "K": 500,
+      "anchor_policy": "common frozen ASCI prefix",
+      "new_hqc": 0,
+      "proposal": "diagonal_connected",
+      "provider_calls": 0,
+      "r": 5,
+      "recovery": {
+        "basis_hash": "a1d630a1d860c5c45c18a4f4b938b0d044530749f8ff486d6361720245c40b8a",
+        "batch_size": 5,
+        "max_iterations": 1,
+        "proposal_ordering_policy": "frozen caller-provided order; no post-measurement Hamiltonian reranking",
+        "returned_basis_size": 500,
+        "schema_version": 1,
+        "status": "RECOVERED",
+        "steps": [
+          {
+            "added": 5,
+            "basis_hash": "a1d630a1d860c5c45c18a4f4b938b0d044530749f8ff486d6361720245c40b8a",
+            "basis_size": 500,
+            "energy_Eh": -116.32290260710313,
+            "iteration": 1,
+            "residual_norm": 2.229463874666502e-14,
+            "status": "ok"
+          }
+        ],
+        "target_size": 500,
+        "terminal_energy_Eh": -116.32290260710313,
+        "terminal_residual_norm": 2.229463874666502e-14
+      },
+      "sample_artifact": "results/budget_sqd_2fe2s/physical_h2/v3/jobs/h2_v3_r5_confirm_03/samples.npz",
+      "status": "RECOVERED",
+      "stream": "H2_v3_confirm_03",
+      "stream_metadata": {
+        "invalid_shots": 11,
+        "rank_metadata": {
+          "first_seen_shot": {
+            "32767:130015": 37,
+            "32767:294399": 21,
+            "32767:32767": 6,
+            "32767:61439": 30,
+            "32767:64511": 7,
+            "556031:32767": 13,
+            "557054:32767": 20,
+            "65471:32767": 3,
+            "65503:32767": 33,
+            "65533:32767": 5
+          },
+          "frequency": {
+            "32767:130015": 1,
+            "32767:294399": 1,
+            "32767:32767": 27,
+            "32767:61439": 1,
+            "32767:64511": 2,
+            "556031:32767": 1,
+            "557054:32767": 1,
+            "65471:32767": 2,
+            "65503:32767": 1,
+            "65533:32767": 2
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 11,
+          "observed_shots": 50,
+          "particle_valid_rate": 0.78,
+          "valid_shots": 39
+        },
+        "sample_sha256": "406b48be8cf0cc4c2fcd69aed5d7eb023e96bbe169b56650f77a133792c021cc",
+        "shots": 50,
+        "unique_valid": 10,
+        "valid_shots": 39
+      }
+    },
+    {
+      "K": 500,
+      "anchor_policy": "common frozen ASCI prefix",
+      "new_hqc": 0,
+      "proposal": "uniform",
+      "provider_calls": 0,
+      "r": 5,
+      "recovery": {
+        "basis_hash": "73f4e85e8da64f6a5c85987616b2fd0521f99da7b37cbb9fe1af52bab6f87ef5",
+        "batch_size": 5,
+        "max_iterations": 1,
+        "proposal_ordering_policy": "frozen caller-provided order; no post-measurement Hamiltonian reranking",
+        "returned_basis_size": 500,
+        "schema_version": 1,
+        "status": "RECOVERED",
+        "steps": [
+          {
+            "added": 5,
+            "basis_hash": "73f4e85e8da64f6a5c85987616b2fd0521f99da7b37cbb9fe1af52bab6f87ef5",
+            "basis_size": 500,
+            "energy_Eh": -116.32289830672538,
+            "iteration": 1,
+            "residual_norm": 1.9811053771711753e-14,
+            "status": "ok"
+          }
+        ],
+        "target_size": 500,
+        "terminal_energy_Eh": -116.32289830672538,
+        "terminal_residual_norm": 1.9811053771711753e-14
+      },
+      "sample_artifact": "results/budget_sqd_2fe2s/physical_h2/v3/jobs/h2_v3_r5_confirm_03/samples.npz",
+      "status": "RECOVERED",
+      "stream": "H2_v3_confirm_03",
+      "stream_metadata": {
+        "invalid_shots": 11,
+        "rank_metadata": {
+          "first_seen_shot": {
+            "32767:130015": 37,
+            "32767:294399": 21,
+            "32767:32767": 6,
+            "32767:61439": 30,
+            "32767:64511": 7,
+            "556031:32767": 13,
+            "557054:32767": 20,
+            "65471:32767": 3,
+            "65503:32767": 33,
+            "65533:32767": 5
+          },
+          "frequency": {
+            "32767:130015": 1,
+            "32767:294399": 1,
+            "32767:32767": 27,
+            "32767:61439": 1,
+            "32767:64511": 2,
+            "556031:32767": 1,
+            "557054:32767": 1,
+            "65471:32767": 2,
+            "65503:32767": 1,
+            "65533:32767": 2
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 11,
+          "observed_shots": 50,
+          "particle_valid_rate": 0.78,
+          "valid_shots": 39
+        },
+        "sample_sha256": "406b48be8cf0cc4c2fcd69aed5d7eb023e96bbe169b56650f77a133792c021cc",
+        "shots": 50,
+        "unique_valid": 10,
+        "valid_shots": 39
+      }
+    }
+  ],
+  "schema_version": 1,
+  "status": "FROZEN_ZERO_HQC_EXT_SQD_RECOVERY_AUDIT",
+  "system": "2fe_2s_30e_20o"
+}

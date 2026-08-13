@@ -1,0 +1,149 @@
+"""Generate honest B5 diagnostic figures from frozen and B5 artifacts."""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "results/qat_phase_b5_2fe2s/figures"
+
+
+def load(relative: str) -> dict:
+    return json.loads((ROOT / relative).read_text(encoding="utf-8"))
+
+
+def save(name: str, title: str, xlabel: str, ylabel: str) -> str:
+    plt.title(title)
+    plt.xlabel(xlabel)
+    plt.ylabel(ylabel)
+    plt.tight_layout()
+    path = OUT / name
+    plt.savefig(path, dpi=180)
+    plt.close()
+    return str(path.relative_to(ROOT))
+
+
+def main() -> int:
+    OUT.mkdir(parents=True, exist_ok=True)
+    manifest = []
+
+    support = load("results/qat_phase_b5_2fe2s/correlations/support_gap_metrics.json")
+    ranks = support["rank_coefficient_mass_fraction"]
+    plt.figure(figsize=(6, 4))
+    plt.bar(list(ranks), [ranks[key] for key in ranks], color="#315f8c")
+    plt.ylim(0, 0.65)
+    path = save("01_reference_rank_mass.png", "B4 target-proxy coefficient mass by excitation rank", "excitation rank", "fraction of proxy coefficient mass")
+    manifest.append({"figure": 1, "path": path, "status": "generated", "source": "support_gap_metrics.json"})
+
+    corr = load("results/qat_phase_b5_2fe2s/correlations/dmrg_partial_correlation_diagnostic.json")
+    matrix = np.asarray(corr["occupation"]["density_covariance"], dtype=float)
+    plt.figure(figsize=(6, 5))
+    plt.imshow(matrix, cmap="coolwarm", aspect="auto", vmin=-np.max(np.abs(matrix)), vmax=np.max(np.abs(matrix)))
+    plt.colorbar(label="connected occupation covariance")
+    path = save("02_partial_dmrg_covariance.png", "Partial DMRG spin-summed occupation covariance", "spatial orbital", "spatial orbital")
+    manifest.append({"figure": 2, "path": path, "status": "generated_diagnostic", "source": "dmrg_partial_correlation_diagnostic.json"})
+
+    streams = support["historical_streams"]
+    labels = [row["label"].replace("H2_", "") for row in streams]
+    plt.figure(figsize=(7, 4))
+    plt.bar(labels, [row["target_hits_unique"] for row in streams], color="#b35c3a")
+    path = save("03_historical_target_hits.png", "Historical H2 support in the top-1000 target proxy", "frozen stream", "unique target hits")
+    manifest.append({"figure": 3, "path": path, "status": "generated", "source": "support_gap_metrics.json"})
+
+    plt.figure(figsize=(7, 4))
+    plt.bar(labels, [row["target_coefficient_mass_fraction_within_proxy"] for row in streams], color="#b35c3a")
+    path = save("04_historical_target_mass.png", "Historical captured target coefficient mass", "frozen stream", "captured proxy mass")
+    manifest.append({"figure": 4, "path": path, "status": "generated", "source": "support_gap_metrics.json"})
+
+    plt.figure(figsize=(7, 4))
+    plt.bar(labels, [row["mixed_spin_hits"] for row in streams], color="#6a4c93")
+    path = save("05_historical_mixed_spin_hits.png", "Historical mixed-spin target support", "frozen stream", "unique mixed-spin hits")
+    manifest.append({"figure": 5, "path": path, "status": "generated", "source": "support_gap_metrics.json"})
+
+    recovery = load("results/qat_phase_b5_2fe2s/recovery/frozen_recovery_audit.json")
+    plt.figure(figsize=(8, 5))
+    proposals = ["quantum_frequency", "asci", "hf_coupling", "diagonal_connected", "uniform"]
+    colors = ["#b35c3a", "#315f8c", "#4f8a5b", "#777777", "#aaaaaa"]
+    for proposal, color in zip(proposals, colors):
+        xs, ys = [], []
+        for K in (100, 500):
+            vals = [row["recovery"]["terminal_energy_Eh"] for row in recovery["rows"] if row["proposal"] == proposal and row["K"] == K]
+            xs.append(K); ys.append(float(np.mean(vals)))
+        plt.plot(xs, ys, marker="o", label=proposal, color=color)
+    plt.legend(fontsize=8)
+    path = save("06_frozen_recovery_energy.png", "Frozen Ext-SQD-style recovery audit", "fixed joint space K", "variational energy (Eh)")
+    manifest.append({"figure": 6, "path": path, "status": "generated", "source": "frozen_recovery_audit.json"})
+
+    design = load("results/qat_phase_b5_2fe2s/sampler_design/correlated_sampler_design_grid.json")
+    rows = design["rows"]
+    plt.figure(figsize=(7, 4))
+    for family in ("same_spin", "cross_spin", "combined"):
+        subset = [row for row in rows if row["family"] == family and row["correlated_layers"] == 1]
+        plt.plot([row["requested_jastrow_edges_per_layer"] for row in subset], [row["resource_metrics"]["logical_two_qubit_interactions"] for row in subset], marker="o", label=family)
+    plt.legend()
+    path = save("07_sampler_resource_grid.png", "Prospective correlated-sampler logical resource grid", "Jastrow edges per layer", "logical two-qubit interactions")
+    manifest.append({"figure": 7, "path": path, "status": "generated_design_only", "source": "correlated_sampler_design_grid.json"})
+
+    dice = load("results/qat_phase_b4_2fe2s/dice/production_extension_result.json")
+    plt.figure(figsize=(7, 4))
+    plt.plot([row["determinants"] for row in dice["threshold_schedule"]], [row["energy_Eh"] for row in dice["threshold_schedule"]], marker="o", ms=3)
+    path = save("08_dice_convergence.png", "Dice SHCI calibration convergence", "determinants", "variational energy (Eh)")
+    manifest.append({"figure": 8, "path": path, "status": "generated", "source": "production_extension_result.json"})
+
+    plt.figure(figsize=(7, 4))
+    names = ["HI-VQE", "HCI", "Davidson\n(public metadata)", "best H2 seeded", "best B5 frozen\nrecovery"]
+    energies = [-116.6046821, -116.605425, -116.60560912042631, -116.3585710099624, -116.33847454387602]
+    plt.bar(names, energies, color=["#315f8c", "#315f8c", "#6a4c93", "#b35c3a", "#4f8a5b"])
+    plt.ylim(-116.62, -116.30)
+    path = save("09_qat_energy_comparison.png", "Current energy comparison", "reference or endpoint", "energy (Eh)")
+    manifest.append({"figure": 9, "path": path, "status": "generated", "source": "live snapshot, B4 disposition, recovery audit"})
+
+    plt.figure(figsize=(6, 4))
+    plt.bar(["B5 emulator jobs", "B5 physical jobs"], [0, 0], color="#777777")
+    plt.ylim(0, 1)
+    path = save("10_b5_execution_gate.png", "B5 execution gate remains closed", "execution class", "new jobs")
+    manifest.append({"figure": 10, "path": path, "status": "generated_gate_diagnostic", "source": "global_state.json"})
+
+    physical = []
+    for label in ("h2_v3_r5_confirm_01", "h2_v3_r5_confirm_02", "h2_v3_r5_confirm_03"):
+        physical.append(load(f"results/budget_sqd_2fe2s/physical_h2/v3/jobs/{label}/analysis.json"))
+    plt.figure(figsize=(7, 4))
+    plt.plot([row["actual_HQC"] for row in physical], [row["GQ_r5"] for row in physical], marker="o", color="#b35c3a")
+    path = save("11_physical_h2_gain_vs_hqc.png", "Frozen H2 transfer gain versus HQC", "actual HQC", "GQ fixed-budget gain (Eh)")
+    manifest.append({"figure": 11, "path": path, "status": "generated", "source": "H2 v3 analysis artifacts"})
+
+    plt.figure(figsize=(7, 4))
+    plt.bar([row["experiment_id"] for row in physical], [row["particle_valid_fraction"] for row in physical], color="#b35c3a")
+    path = save("12_physical_validity.png", "Frozen H2 particle-sector validity", "physical stream", "valid fraction")
+    manifest.append({"figure": 12, "path": path, "status": "generated", "source": "H2 v3 analysis artifacts"})
+
+    plt.figure(figsize=(7, 4))
+    plt.bar(["emulator", "physical"], [0, 0], color="#777777")
+    plt.ylim(0, 1)
+    path = save("13_transfer_status.png", "B5 emulator and physical transfer status", "transfer stage", "new jobs")
+    manifest.append({"figure": 13, "path": path, "status": "generated_status_diagnostic", "source": "global_state.json"})
+
+    plt.figure(figsize=(7, 4))
+    plt.axhline(-116.6046821, color="#315f8c", label="live HI-VQE")
+    plt.axhline(-116.605425, color="#4f8a5b", label="live HCI")
+    plt.axhline(-116.60560912042631, color="#6a4c93", label="public Davidson metadata")
+    plt.scatter([0], [-116.3585710099624], color="#b35c3a", label="best H2 seeded")
+    plt.scatter([0], [-116.33847454387602], color="#d18b3b", label="best B5 frozen recovery")
+    plt.xlim(-1, 1); plt.xticks([]); plt.legend(fontsize=8)
+    path = save("14_final_qat_comparison.png", "Final QAT comparison: no crossing established", "", "energy (Eh)")
+    manifest.append({"figure": 14, "path": path, "status": "generated_no_crossing", "source": "live snapshot, B4 disposition, recovery audit"})
+
+    payload = {"schema_version": 1, "status": "B5_FIGURE_SET_GENERATED", "figure_count": len(manifest), "figures": manifest, "new_hqc": 0, "provider_calls": 0}
+    (OUT / "figure_manifest.json").write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    print(json.dumps({"status": payload["status"], "figure_count": len(manifest)}, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

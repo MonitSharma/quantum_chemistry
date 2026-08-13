@@ -1,0 +1,73 @@
+import numpy as np
+
+from chemistry.budget_sqd.correlated_sampler import (
+    CorrelatedSamplerSpec,
+    build_qiskit_circuit,
+    resource_metrics,
+    sample_with_aer_mps,
+    sector_counts,
+)
+from chemistry.budget_sqd.secondary_sampler import PairedDoubleSpec, fermionic_double_unitary, resource_metrics as paired_resource_metrics
+
+
+def _small_spec() -> CorrelatedSamplerSpec:
+    g = ((0, 15), (20, 35))
+    return CorrelatedSamplerSpec(
+        candidate_id="test_g_j_g",
+        g1_edges=g,
+        g1_angles=(0.17, -0.11),
+        jastrow_edges=((0, 20), (15, 35), (0, 1)),
+        jastrow_angles=(0.23, -0.19, 0.07),
+        g2_edges=g,
+        g2_angles=(-0.09, 0.13),
+        seed=7,
+    )
+
+
+def test_correlated_spec_has_explicit_cross_spin_terms():
+    spec = _small_spec()
+    assert spec.cross_spin_jastrow_count == 2
+    assert spec.same_spin_jastrow_count == 1
+    metrics = resource_metrics(spec)
+    assert metrics["native_zzphase_interaction_proxy"] == 3
+    assert metrics["cross_spin_jastrow_interactions"] == 2
+
+
+def test_correlated_circuit_preserves_particle_sector_under_local_mps():
+    rows = sample_with_aer_mps(_small_spec(), shots=32, seed=19)
+    assert rows.shape == (32, 40)
+    assert sector_counts(rows)["bits_per_shot"] == 40
+    assert sector_counts(rows)["valid_particle_sector_shots"] == 32
+
+
+def test_two_jastrow_layers_are_explicitly_counted():
+    spec = CorrelatedSamplerSpec(
+        candidate_id="two-layer",
+        g1_edges=((0, 1),),
+        g1_angles=(0.1,),
+        jastrow_edges=((0, 20),),
+        jastrow_angles=(0.2,),
+        g2_edges=((0, 1),),
+        g2_angles=(0.1,),
+        seed=3,
+        jastrow_layers=2,
+    )
+    metrics = resource_metrics(spec)
+    assert metrics["jastrow_layers"] == 2
+    assert metrics["cross_spin_jastrow_interactions"] == 2
+    assert metrics["native_zzphase_interaction_proxy"] == 2
+
+
+def test_unmeasured_circuit_contains_givens_and_controlled_phases():
+    ops = resource_metrics(_small_spec(), build_qiskit_circuit(_small_spec(), measure=False))["qiskit_operation_counts"]
+    assert ops.get("xx_plus_yy", 0) == 4
+    assert ops.get("cp", 0) == 3
+
+
+def test_secondary_paired_double_is_unitary_and_number_preserving():
+    unitary = fermionic_double_unitary(0.17)
+    number = np.diag([state.bit_count() for state in range(16)])
+    assert np.allclose(unitary.conj().T @ unitary, np.eye(16), atol=1e-12)
+    assert np.allclose(unitary @ number, number @ unitary, atol=1e-12)
+    spec = PairedDoubleSpec("pair", ((0, 1, 2, 3),), (0.17,), 4)
+    assert paired_resource_metrics(spec)["native_decomposition_status"] == "NOT_MEASURED_DENSE_UNITARY_GATE"

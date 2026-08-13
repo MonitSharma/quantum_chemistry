@@ -1,0 +1,51 @@
+"""Generate compact B5 table artifacts and a source manifest."""
+from __future__ import annotations
+
+import csv
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "results/qat_phase_b5_2fe2s/tables"
+
+
+def write_csv(name: str, rows: list[dict]) -> str:
+    path = OUT / name
+    keys = sorted({key for row in rows for key in row})
+    with path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=keys)
+        writer.writeheader(); writer.writerows(rows)
+    return str(path.relative_to(ROOT))
+
+
+def main() -> int:
+    OUT.mkdir(parents=True, exist_ok=True)
+    support = json.loads((ROOT / "results/qat_phase_b5_2fe2s/correlations/support_gap_metrics.json").read_text())
+    recovery = json.loads((ROOT / "results/qat_phase_b5_2fe2s/recovery/frozen_recovery_audit.json").read_text())
+    design = json.loads((ROOT / "results/qat_phase_b5_2fe2s/sampler_design/correlated_sampler_design_grid.json").read_text())
+    table_rows = []
+    table_rows.append({"table": 1, "name": "reference-state sources and energies", "artifact": write_csv("table_01_reference_sources.csv", [
+        {"source": "Dice SHCI", "status": "energy-only", "energy_Eh": -116.5277641139, "determinants": 1573366},
+        {"source": "partial block2 DMRG", "status": "diagnostic non-converged", "energy_Eh": -116.60306191814968, "determinants": "not applicable"},
+        {"source": "public Davidson metadata", "status": "vector not local", "energy_Eh": -116.60560912042631, "determinants": 240374016},
+        {"source": "Tracker HCI", "status": "live reference", "energy_Eh": -116.605425, "determinants": "Tracker record"},
+    ]), "status": "generated"})
+    table_rows.append({"table": 2, "name": "target rank and coefficient distribution", "artifact": write_csv("table_02_target_rank_mass.csv", [{"rank": rank, "count": support["rank_counts"][str(rank)], "mass_fraction": support["rank_coefficient_mass_fraction"][str(rank)]} for rank in range(1, 5)]), "status": "generated"})
+    table_rows.append({"table": 3, "name": "correlation graph statistics", "artifact": write_csv("table_03_correlation_graph.csv", [{"edge_set": key, "edge_count": len(json.loads((ROOT / "results/qat_phase_b5_2fe2s/correlations/dmrg_partial_correlation_diagnostic.json").read_text())["occupation"]["edge_sets"][key])} for key in ("8", "16", "24", "32", "48", "64")]), "status": "generated_diagnostic"})
+    table_rows.append({"table": 4, "name": "sampler architecture and resource estimates", "artifact": write_csv("table_04_sampler_resources.csv", [{"candidate": row["spec"]["candidate_id"], "family": row["family"], "layers": row["correlated_layers"], "jastrow_edges": row["actual_jastrow_edges_per_layer"], "logical_two_qubit_interactions": row["resource_metrics"]["logical_two_qubit_interactions"]} for row in design["rows"]]), "status": "generated_design_only"})
+    table_rows.append({"table": 5, "name": "local sampler performance", "artifact": write_csv("table_05_local_sampler_performance.csv", [{"candidate": "B5 correlated grid", "status": "runtime-limited", "energy_Eh": "not measured"}, {"candidate": "B4 best hardware-realistic sampler", "status": "frozen", "energy_Eh": -116.31921386990427}]), "status": "generated_with_gap"})
+    table_rows.append({"table": 6, "name": "Ext-SQD recovery", "artifact": write_csv("table_06_recovery.csv", [{"proposal": row["proposal"], "K": row["K"], "energy_Eh": row["recovery"]["terminal_energy_Eh"], "status": row["status"]} for row in recovery["rows"]]), "status": "generated"})
+    table_rows.append({"table": 7, "name": "matched classical controls", "artifact": write_csv("table_07_classical_controls.csv", [{"proposal": row["proposal"], "K": row["K"], "mean_energy_Eh": row["recovery"]["terminal_energy_Eh"]} for row in recovery["rows"] if row["proposal"] != "quantum_frequency"]), "status": "generated"})
+    table_rows.append({"table": 8, "name": "emulator results", "artifact": write_csv("table_08_emulator.csv", [{"jobs": 0, "new_hqc": 0, "status": "not_authorized"}]), "status": "generated_gate_status"})
+    table_rows.append({"table": 9, "name": "physical results", "artifact": write_csv("table_09_physical.csv", [{"stream": row["label"], "shots": row["shots"], "valid_shots": row["valid_shots"], "target_hits": row["target_hits_unique"], "target_mass_fraction": row["target_coefficient_mass_fraction_within_proxy"]} for row in support["historical_streams"]]), "status": "generated_frozen"})
+    table_rows.append({"table": 10, "name": "final QAT comparison", "artifact": write_csv("table_10_final_comparison.csv", [{"method": "HI-VQE", "energy_Eh": -116.6046821}, {"method": "HCI", "energy_Eh": -116.605425}, {"method": "public Davidson metadata", "energy_Eh": -116.60560912042631}, {"method": "best H2 seeded", "energy_Eh": -116.3585710099624}, {"method": "best B5 frozen recovery", "energy_Eh": -116.33847454387602}]), "status": "generated_no_crossing"})
+    table_rows.append({"table": 11, "name": "resource ledger", "artifact": write_csv("table_11_resource_ledger.csv", [{"phase": "B5 local", "provider_calls": 0, "emulator_hqc": 0, "physical_hqc": 0}, {"phase": "historical H2", "provider_calls": "frozen ledger", "emulator_hqc": 0, "physical_hqc": "see physical_h2/hqc_ledger.json"}]), "status": "generated"})
+    table_rows.append({"table": 12, "name": "claim ledger", "artifact": write_csv("table_12_claim_ledger.csv", [{"claim": "correlated BUDGET-SQD implementation", "status": "implemented/tested"}, {"claim": "QAT target crossed", "status": "not established"}, {"claim": "quantum advantage", "status": "not warranted"}, {"claim": "submission ready", "status": "no"}]), "status": "generated"})
+    payload = {"schema_version": 1, "status": "B5_TABLE_SET_GENERATED", "table_count": len(table_rows), "tables": table_rows, "new_hqc": 0, "provider_calls": 0}
+    (OUT / "table_manifest.json").write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    print(json.dumps({"status": payload["status"], "table_count": len(table_rows)}, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

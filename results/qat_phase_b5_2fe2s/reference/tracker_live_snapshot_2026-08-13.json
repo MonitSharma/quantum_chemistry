@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "retrieved_at_utc": "2026-08-13T11:21:57.5894831Z",
+  "source_url": "https://raw.githubusercontent.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/main/data/variational-problems/submissions.json",
+  "source_sha256_utf8": "639e7beade574e5e9a8ad259a93f30775021cb0950dd921c9b1d37199f837bcc",
+  "system": "2fe_2s_30e_20o",
+  "entries": [
+    {
+      "issue": 114,
+      "name": "[2Fe-2S] (30e, 20o) HI-VQE",
+      "method": "HI-VQE",
+      "energy_Eh": -116.6046821,
+      "created_at": "2026-02-27T22:26:09Z"
+    },
+    {
+      "issue": 187,
+      "name": "[2Fe-2S] (30e, 20o) HCI",
+      "method": "HCI",
+      "energy_Eh": -116.605425,
+      "created_at": "2026-06-16T05:08:32Z"
+    }
+  ],
+  "best_live_quantum_hybrid_energy_Eh": -116.6046821,
+  "best_live_classical_energy_Eh": -116.605425,
+  "davidson_issue_present_in_snapshot": false,
+  "note": "The public Davidson repository is recorded separately; this Tracker submissions snapshot contains no Davidson entry for this Hamiltonian."
+}

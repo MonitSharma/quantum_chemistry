@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "phase": "B5_PHASE_A_FREEZE_AND_AUDIT",
+  "recorded_date": "2026-08-13",
+  "repository": "https://github.com/MonitSharma/quantinuum-challenge",
+  "branch": "main",
+  "head": "aac0c8072f090fb27351ea617820d18b2d53aa8d",
+  "origin_main": "aac0c8072f090fb27351ea617820d18b2d53aa8d",
+  "autosqd_branch_policy": "isolated; no imports made in Phase B5",
+  "canonical_system": "2fe_2s_30e_20o",
+  "canonical_fcidump": "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump",
+  "canonical_fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+  "host": {
+    "windows_product": "Windows 10 Pro",
+    "windows_build": "26200",
+    "architecture": "64-bit",
+    "cpu": "12th Gen Intel(R) Core(TM) i9-12900K",
+    "logical_cpus": 24,
+    "physical_memory_bytes": 34070515712,
+    "gpu": "NVIDIA GeForce RTX 3070",
+    "gpu_memory_bytes_reported": 4293918720,
+    "c_drive_bytes": 999094743040,
+    "c_drive_free_bytes": 262190497792
+  },
+  "wsl": {
+    "wsl_version": "2.7.11.0",
+    "distribution": "Ubuntu",
+    "kernel": "6.18.33.2-microsoft-standard-WSL2",
+    "visible_memory_kib": 26670776,
+    "cpu_count": 24
+  },
+  "software": {
+    "python_qtm": "3.11.13",
+    "numpy_qtm": "2.4.6",
+    "scipy_qtm": "1.17.1",
+    "pyscf": "2.14.0",
+    "qiskit": "2.5.1",
+    "qiskit_aer": "0.17.2",
+    "qiskit_addon_sqd": "0.12.1",
+    "pytket": "2.18.1",
+    "pytket_quantinuum": "0.59.1",
+    "qnexus": "0.46.0",
+    "ffsim": "0.0.83",
+    "guppylang": "0.21.16",
+    "cuda_quantum": "0.15.0",
+    "block2": "0.5.3 in .venv-block2",
+    "dice": "upstream f0f0850de73f2f02953ff6552315889d47255b6f; binary manifest in B4",
+    "gcc": "11.4.0",
+    "openmpi": "4.1.2",
+    "openmp": true
+  },
+  "validation": {
+    "b4_validator_command": "python scripts/validation/validate_qat_phase_b4.py",
+    "b4_validator_result": "PASS",
+    "pytest_command": "wsl.exe .venv-qtm/bin/python -m pytest -q",
+    "pytest_result": "68 passed, 19 deselected in 18.80s",
+    "new_provider_calls": 0,
+    "new_emulator_hqc": 0,
+    "new_physical_hqc": 0,
+    "physical_jobs_submitted": 0
+  },
+  "phase_a_disposition": "REFERENCE_INCOMPLETE",
+  "execution_gate": {
+    "emulator_execution_allowed": false,
+    "physical_execution_allowed": false,
+    "reason": "Phase B5 requires a stronger target-state/correlation reference and a passing local correlated-sampler gate before any new HQC."
+  }
+}
