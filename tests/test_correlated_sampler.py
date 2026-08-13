@@ -71,3 +71,25 @@ def test_secondary_paired_double_is_unitary_and_number_preserving():
     assert np.allclose(unitary @ number, number @ unitary, atol=1e-12)
     spec = PairedDoubleSpec("pair", ((0, 1, 2, 3),), (0.17,), 4)
     assert paired_resource_metrics(spec)["native_decomposition_status"] == "NOT_MEASURED_DENSE_UNITARY_GATE"
+
+
+def test_direct_cudaq_givens_convention_matches_qiskit_small_oracle():
+    import cudaq
+    from qiskit import QuantumCircuit
+    from qiskit.circuit.library import XXPlusYYGate
+    from qiskit.quantum_info import Statevector
+
+    theta = 0.17
+    cudaq.set_target("qpp-cpu")
+    kernel = cudaq.make_kernel()
+    qubits = kernel.qalloc(2)
+    kernel.x(qubits[0])
+    kernel.exp_pauli(-theta / 2.0, qubits, "XX")
+    kernel.exp_pauli(-theta / 2.0, qubits, "YY")
+    direct = np.asarray(cudaq.get_state(kernel))
+
+    reference = QuantumCircuit(2)
+    reference.x(0)
+    reference.append(XXPlusYYGate(2.0 * theta, 0.0), [0, 1])
+    oracle = Statevector.from_instruction(reference).data
+    assert np.allclose(direct, oracle, atol=1e-10)

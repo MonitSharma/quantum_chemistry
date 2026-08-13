@@ -153,6 +153,8 @@ def analyze(spec: CorrelatedSamplerSpec, rows: np.ndarray, target_weights: dict[
 def main() -> int:
     parser = argparse.ArgumentParser(description="Run the zero-HQC local correlated-sampler screen.")
     parser.add_argument("--shots", type=int, default=SHOTS, help="shots per candidate; use 1000 for the planned screen")
+    parser.add_argument("--max-bond", type=int, default=256, help="CUDA-Q MPS maximum bond dimension")
+    parser.add_argument("--candidate-limit", type=int, default=4, help="number of candidates to run")
     args = parser.parse_args()
     if args.shots <= 0:
         parser.error("--shots must be positive")
@@ -165,11 +167,11 @@ def main() -> int:
         build_spec(base, corr, "cross_spin", 16),
         build_spec(base, corr, "cross_spin", 24),
         build_spec(base, corr, "combined", 16),
-    ]
+    ][:args.candidate_limit]
     rows_by_candidate = {}
     results = []
     for index, spec in enumerate(specs):
-        rows = sample_with_aer_mps(spec, shots=args.shots, seed=20260813 + index)
+        rows = sample_with_aer_mps(spec, shots=args.shots, seed=20260813 + index, max_bond_dimension=args.max_bond)
         rows_by_candidate[spec.candidate_id] = rows
         results.append(analyze(spec, rows, target_weights, target_mass, h1e, eri, ecore))
     sample_path = OUT.with_suffix(".npz")
@@ -179,6 +181,7 @@ def main() -> int:
         "status": "LOCAL_ZERO_HQC_CORRELATED_SAMPLER_SCREEN",
         "system": "2fe_2s_30e_20o",
         "shots_per_candidate": args.shots,
+        "max_bond_dimension": args.max_bond,
         "target_source": str(TARGET.relative_to(ROOT)),
         "target_definition": "B4 independent selected-CI top-1000 proxy; coefficient mass is normalized within that proxy",
         "reference_correlation_source": str(CORRELATIONS.relative_to(ROOT)),

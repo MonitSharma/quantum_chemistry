@@ -49,6 +49,7 @@ def main() -> int:
     tables = load(ROOT / "results/qat_phase_b5_2fe2s/tables/table_manifest.json", errors)
     tracker = load(ROOT / "results/qat_phase_b5_2fe2s/reference/tracker_live_snapshot_2026-08-13.json", errors)
     b5_validation = load(ROOT / "results/qat_phase_b5_2fe2s/validation/b5_validation.json", errors)
+    backend_repair = load(ROOT / "results/qat_phase_b5_2fe2s/local_sampling/local_backend_repair.json", errors)
 
     if not FCIDUMP.exists() or sha256(FCIDUMP) != EXPECTED_FCIDUMP:
         errors.append("canonical FCIDUMP hash mismatch")
@@ -92,6 +93,8 @@ def main() -> int:
             errors.append(f"generated figure is missing or empty: {entry.get('path')}")
     if b5_validation.get("status") != "PASS":
         errors.append("B5 package validator is not PASS")
+    if backend_repair.get("import_check") != "PASS":
+        errors.append("local Aer backend repair was not verified")
 
     report_path = ROOT / "docs/BUDGET_SQD_2FE2S_QAT_FINAL_ATTACK_REPORT.md"
     if not report_path.exists() or report_path.stat().st_size < 5000:

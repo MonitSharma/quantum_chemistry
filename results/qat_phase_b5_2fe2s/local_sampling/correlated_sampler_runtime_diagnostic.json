@@ -13,5 +13,45 @@
   "new_physical_hqc": 0,
   "observation": "The four-candidate local MPS screen remained CPU-active for approximately 19 minutes without writing an artifact. A reduced four-candidate 10-shot smoke run was also CPU-active for approximately 10 minutes and was stopped before producing a numerical result.",
   "interpretation": "The correlated sampler implementation and sector-preservation unit tests pass, but this workstation configuration is not a practical execution environment for the planned four-candidate 40-qubit MPS screen. No numerical screen result or gate decision is inferred from the interrupted processes.",
-  "next_action": "Use a faster validated local backend or reduce the prospective screen to one candidate at a time with an explicit runtime budget before considering any HQC request."
+  "bounded_attempts": [
+    {
+      "candidate_count": 4,
+      "shots_per_candidate": 1000,
+      "max_bond_dimension": 256,
+      "runtime_limit_seconds": 1140,
+      "status": "INTERRUPTED_NO_ARTIFACT"
+    },
+    {
+      "candidate_count": 4,
+      "shots_per_candidate": 10,
+      "max_bond_dimension": 256,
+      "runtime_limit_seconds": 600,
+      "status": "INTERRUPTED_NO_ARTIFACT"
+    },
+    {
+      "candidate_count": 1,
+      "shots_per_candidate": 1,
+      "max_bond_dimension": 32,
+      "runtime_limit_seconds": 180,
+      "status": "TIMEOUT_NO_ARTIFACT"
+    },
+    {
+      "candidate_count": 1,
+      "shots_per_candidate": 1,
+      "max_bond_dimension": 32,
+      "runtime_limit_seconds": 120,
+      "execution_path": "direct_cudaq_pauli_expansion",
+      "status": "TIMEOUT_NO_ARTIFACT"
+    },
+    {
+      "candidate_count": 1,
+      "shots_per_candidate": 1,
+      "max_bond_dimension": 32,
+      "jastrow_edges": 0,
+      "execution_path": "qiskit_bridge_pure_givens_control",
+      "runtime_seconds": 82.91,
+      "status": "COMPLETED_CONTROL"
+    }
+  ],
+  "next_action": "Use a faster validated local backend or complete a one-candidate benchmark with explicit runtime accounting before considering any HQC request."
 }

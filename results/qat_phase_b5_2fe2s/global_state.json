@@ -30,6 +30,7 @@
     "correlated_sampler_design_grid": "results/qat_phase_b5_2fe2s/sampler_design/correlated_sampler_design_grid.json",
     "frozen_recovery_audit": "results/qat_phase_b5_2fe2s/recovery/frozen_recovery_audit.json",
     "runtime_diagnostic": "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_runtime_diagnostic.json",
+    "local_backend_repair": "results/qat_phase_b5_2fe2s/local_sampling/local_backend_repair.json",
     "final_attack_report": "docs/BUDGET_SQD_2FE2S_QAT_FINAL_ATTACK_REPORT.md",
     "final_attack_validation": "results/qat_phase_b5_2fe2s/validation/final_attack_validation.json"
   },

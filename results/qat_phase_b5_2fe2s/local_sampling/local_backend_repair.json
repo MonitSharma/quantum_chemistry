@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "status": "LOCAL_AER_PACKAGE_REPAIRED_BUT_40Q_SCREEN_RUNTIME_LIMITED",
+  "backend": "qiskit-aer",
+  "version": "0.17.2",
+  "installation": "pip3 install --force-reinstall --no-deps qiskit-aer==0.17.2",
+  "import_check": "PASS",
+  "aer_native_circuit_check": {
+    "native_instructions": ["rxx", "ryy", "cp", "x", "measure"],
+    "shots": 10,
+    "runtime_limit_seconds": 120,
+    "status": "TIMEOUT_NO_NUMERICAL_RESULT"
+  },
+  "provider_calls": 0,
+  "new_emulator_hqc": 0,
+  "new_physical_hqc": 0,
+  "interpretation": "Aer is now available as a local backend, but the planned 40-qubit correlated G-J-G screen remains computationally runtime-limited on this workstation. No scientific gate is inferred from the timeout."
+}

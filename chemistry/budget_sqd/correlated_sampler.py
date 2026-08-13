@@ -241,7 +241,76 @@ def sample_with_cudaq_mps(
     return _rows_from_cudaq_counts(counts, shots)
 
 
-def sample_with_aer_mps(spec: CorrelatedSamplerSpec, shots: int, seed: int = 0) -> np.ndarray:
+def build_cudaq_direct_kernel(spec: CorrelatedSamplerSpec):
+    """Build the G-J-G kernel directly, avoiding Qiskit transpilation.
+
+    The Givens operation is expanded into two commuting ``XX``/``YY`` Pauli
+    exponentials so its phase convention matches Qiskit's
+    ``XXPlusYYGate(2*theta, 0)``. The controlled phase is decomposed as
+    ``RZ(phi/2)-CX-RZ(-phi/2)-CX-RZ(phi/2)`` (up to global phase), which is
+    exactly ``CP(phi)``.  The bridge-based path remains the reference path;
+    this direct path exists to measure whether transpilation is the runtime
+    bottleneck.
+    """
+    try:
+        import cudaq
+    except ImportError as exc:  # pragma: no cover
+        raise RuntimeError("CUDA-Q is required for direct local MPS sampling") from exc
+    kernel = cudaq.make_kernel()
+    qubits = kernel.qalloc(N_QUBITS)
+    for q in list(range(NELEC[0])) + list(range(NORB, NORB + NELEC[1])):
+        kernel.x(qubits[q])
+
+    def add_givens(edges, angles):
+        for (left, right), theta in zip(edges, angles):
+            # Qiskit's XXPlusYYGate(2*theta, 0) is
+            # exp[-i*theta*(XX+YY)/2].  CUDA-Q's exp_pauli uses
+            # exp[-i*angle*P], so two commuting terms use angle theta/2.
+            x_string = ["I"] * N_QUBITS
+            y_string = ["I"] * N_QUBITS
+            x_string[left] = x_string[right] = "X"
+            y_string[left] = y_string[right] = "Y"
+            kernel.exp_pauli(-float(theta) / 2.0, qubits, "".join(x_string))
+            kernel.exp_pauli(-float(theta) / 2.0, qubits, "".join(y_string))
+
+    add_givens(spec.g1_edges, spec.g1_angles)
+    for _ in range(spec.jastrow_layers):
+        for (left, right), theta in zip(spec.jastrow_edges, spec.jastrow_angles):
+            phi = -float(theta)
+            half = phi / 2.0
+            kernel.rz(half, qubits[right])
+            kernel.cx(qubits[left], qubits[right])
+            kernel.rz(-half, qubits[right])
+            kernel.cx(qubits[left], qubits[right])
+            kernel.rz(half, qubits[left])
+    add_givens(spec.g2_edges, spec.g2_angles)
+    return kernel
+
+
+def sample_with_cudaq_direct_mps(
+    spec: CorrelatedSamplerSpec,
+    shots: int,
+    seed: int = 0,
+    max_bond_dimension: int = 256,
+) -> np.ndarray:
+    """Sample the direct CUDA-Q kernel on the local tensor-network target."""
+    if shots <= 0:
+        raise ValueError("shots must be positive")
+    import cudaq
+    kernel = build_cudaq_direct_kernel(spec)
+    cudaq.set_target("tensornet-mps", max_bond_dimension=int(max_bond_dimension))
+    if seed is not None and hasattr(cudaq, "set_random_seed"):
+        cudaq.set_random_seed(int(seed))
+    counts = cudaq.sample(kernel, shots_count=int(shots))
+    return _rows_from_cudaq_counts(counts, shots)
+
+
+def sample_with_aer_mps(
+    spec: CorrelatedSamplerSpec,
+    shots: int,
+    seed: int = 0,
+    max_bond_dimension: int = 256,
+) -> np.ndarray:
     """Sample locally with Aer MPS or the validated CUDA-Q MPS fallback."""
     if shots <= 0:
         raise ValueError("shots must be positive")
@@ -249,7 +318,7 @@ def sample_with_aer_mps(spec: CorrelatedSamplerSpec, shots: int, seed: int = 0) 
         from qiskit import transpile
         from qiskit_aer import AerSimulator
     except ImportError:
-        return sample_with_cudaq_mps(spec, shots=shots, seed=seed)
+        return sample_with_cudaq_mps(spec, shots=shots, seed=seed, max_bond_dimension=max_bond_dimension)
 
     circuit = build_qiskit_circuit(spec, measure=True)
     backend = AerSimulator(method="matrix_product_state", device="CPU")
