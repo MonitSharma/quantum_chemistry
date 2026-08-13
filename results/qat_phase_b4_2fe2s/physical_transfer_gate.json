@@ -3,10 +3,11 @@
   "phase": "B4_MATURE_BACKEND_CALIBRATION",
   "physical_execution_allowed": false,
   "emulator_execution_allowed": false,
-  "authorization_stage": "B4_ZERO_HQC_AUDIT_COMPLETE",
-  "blocking_reason": "The mature-backend and provenance audits are complete, but Dice remains above the refreshed Tracker HCI reference, the internal large-cap path is locally resource-limited, and no tested sampler redesign is both low-energy at fixed K and hardware-realistic.",
+  "authorization_stage": "B4_FINAL_RESOURCE_DISPOSITION",
+  "blocking_reason": "The exact Hamiltonian, mature-backend, provenance, physical-seed, and zero-HQC sampler audits are complete, but no tested sampler is both materially competitive at fixed K and hardware-realistic; the remaining path requires a more expressive correlated sampler and a higher-memory target-state reference.",
   "required_before_next_stage": [
-    "hardware-realistic sampler redesign with fixed-K utility evidence",
+    "higher-memory selected-CI/SHCI target-state reference beyond the 1000-determinant diagnostic manifold",
+    "more expressive correlated sampler with materially better fixed-K utility than -116.3192138699 Eh",
     "local compilation and resource preflight for the frozen candidate",
     "prospective emulator smoke authorization with a fixed budget",
     "physical-transfer authorization only after emulator smoke passes"

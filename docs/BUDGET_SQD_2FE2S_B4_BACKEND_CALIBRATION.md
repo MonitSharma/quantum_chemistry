@@ -2,7 +2,7 @@
 
 Date: 2026-08-13
 Branch: `main`
-Status: active continuation; no hardware or emulator jobs were submitted.
+Status: final zero-HQC resource disposition; no hardware or emulator jobs were submitted.
 
 ## What was completed
 
@@ -87,3 +87,21 @@ Artifacts:
 - `results/qat_phase_b4_2fe2s/layered_endpoint_trajectory_abort.json`
 
 The attempted layered `K=1,000` trajectory was bounded and stopped after approximately ten minutes despite diagonal-energy caching. This remains a classical scaling limitation, not a quantum-resource event.
+
+## Final zero-HQC sampler disposition
+
+The follow-up screens tested the remaining low-cost hypotheses before opening
+an emulator gate. Independent alpha/beta angle scaling did not improve the
+best symmetric two-layer result. Four compact mixed-spin partitions recovered
+only 73 ideal / 78 noisy ranked determinants; adding the best Givens stream
+reached `-116.3128091953 Eh` at `K=500`. Signed coefficient-weighted doubles
+improved the direct `K=100` endpoint only to `-116.2858010031 Eh` at an
+estimated 1,280 two-qubit gates. Multi-reference starts were also weaker than
+the HF baseline.
+
+These results close the current zero-HQC sampler redesign gate. The formal
+disposition is
+`results/qat_phase_b4_2fe2s/final_programme_disposition.json`:
+`2FE2S_QAT_PATH_VALID_HQC_EXTENSION_REQUIRED`. The full requirement audit is
+in `docs/BUDGET_SQD_2FE2S_FINAL_QAT_CAMPAIGN_REPORT.md`. No emulator or
+physical job is authorized from the current candidate set.

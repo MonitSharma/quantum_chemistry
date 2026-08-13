@@ -40,6 +40,11 @@ def main() -> int:
     marginal = read("results/qat_phase_b4_2fe2s/givens_target_marginal_optimization.json")
     compilation = read("results/qat_phase_b4_2fe2s/layered_givens_compilation.json")
     layered_boundary = read("results/qat_phase_b4_2fe2s/layered_endpoint_trajectory_abort.json")
+    asymmetric = read("results/qat_phase_b4_2fe2s/spin_asymmetric_givens_k500_screen.json")
+    partitioned = read("results/qat_phase_b4_2fe2s/partitioned_mixed_spin_union.json")
+    weighted_doubles = read("results/qat_phase_b4_2fe2s/weighted_mixed_spin_doubles_screen.json")
+    multireference = read("results/qat_phase_b4_2fe2s/multireference_givens_starts.json")
+    final_disposition = read("results/qat_phase_b4_2fe2s/final_programme_disposition.json")
     if manifest["status"] != "DICE_BUILT_PRODUCTION_CALIBRATION_COMPLETE":
         raise AssertionError("Dice production calibration is not recorded complete")
     if len(manifest["build_artifact_sha256"]) != 64 or len(manifest["canonical_fcidump_sha256"]) != 64:
@@ -91,7 +96,29 @@ def main() -> int:
         raise AssertionError("layered compilation diagnostic is incomplete")
     if layered_boundary["status"] != "LOCAL_RESOURCE_BOUNDARY_INTERRUPTED" or layered_boundary["completed_output"]:
         raise AssertionError("layered endpoint resource-boundary diagnostic has an invalid status")
-    for payload in (manifest, result, decision, solver, sampler, pyscf, target, extension, gate, physical_seeded, sampler_redesign, double_screen, decomposition, resource_boundary, cross_spin_boundary, local_k500, layered_k500, marginal, compilation, layered_boundary):
+    for name, payload, expected_rows in (
+        ("spin-asymmetric", asymmetric, 50),
+        ("partitioned mixed-spin", partitioned, 12),
+        ("weighted mixed-spin", weighted_doubles, 36),
+        ("multi-reference", multireference, 54),
+    ):
+        if payload["status"] != "LOCAL_SCREEN_ONLY_NO_PROVIDER_CALLS" or len(payload["results"]) != expected_rows:
+            raise AssertionError(f"{name} local screen is incomplete")
+    if any(row.get("fixed_budget_K500_energy_Eh") is not None and row["fixed_budget_K500_energy_Eh"] <= hci_energy for row in asymmetric["results"] + multireference["results"]):
+        raise AssertionError("new Givens screen reports an unexpected QAT crossing")
+    if any(row.get("fixed_budget_K100_energy_Eh") is not None and row["fixed_budget_K100_energy_Eh"] <= hci_energy for row in weighted_doubles["results"]):
+        raise AssertionError("weighted mixed-spin screen reports an unexpected QAT crossing")
+    for row in partitioned["results"]:
+        for endpoint in row.get("energy_endpoints", {}).values():
+            if endpoint is not None and endpoint["energy_Eh"] <= hci_energy:
+                raise AssertionError("partitioned union screen reports an unexpected QAT crossing")
+    if final_disposition["status"] != "2FE2S_QAT_PATH_VALID_HQC_EXTENSION_REQUIRED":
+        raise AssertionError("final programme disposition is invalid")
+    if decision["status"] != final_disposition["status"]:
+        raise AssertionError("B4 decision record is not synchronized with final disposition")
+    if gate["authorization_stage"] != "B4_FINAL_RESOURCE_DISPOSITION":
+        raise AssertionError("transfer gate is not synchronized with final disposition")
+    for payload in (manifest, result, decision, solver, sampler, pyscf, target, extension, gate, physical_seeded, sampler_redesign, double_screen, decomposition, resource_boundary, cross_spin_boundary, local_k500, layered_k500, marginal, compilation, layered_boundary, asymmetric, partitioned, weighted_doubles, multireference, final_disposition):
         if any(payload.get(key, 0) != 0 for key in ("new_hqc", "new_emulator_hqc", "new_physical_hqc", "new_physical_jobs", "physical_jobs_submitted", "provider_calls")):
             raise AssertionError("B4 zero-resource boundary was violated")
     if gate["physical_execution_allowed"] or gate["emulator_execution_allowed"]:

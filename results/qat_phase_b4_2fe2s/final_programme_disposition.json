@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "status": "2FE2S_QAT_PATH_VALID_HQC_EXTENSION_REQUIRED",
+  "completion_basis": "The exact Hamiltonian and classical/seeded-SCI workflow are reproducible, but the current zero-HQC and authorized transfer envelope has not produced a QAT-record-improving quantum-assisted energy.",
+  "system": "2fe_2s_30e_20o",
+  "canonical_fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+  "live_tracker_snapshot": "results/qat_phase_b4_2fe2s/tracker_live_snapshot.json",
+  "live_tracker_snapshot_sha256": "9E58236B39B5F84608838471AEAE547F29162D0A410DED7F57F8ECF2EE3BED5C",
+  "live_targets_Eh": {
+    "HI-VQE": -116.6046821,
+    "HCI": -116.605425
+  },
+  "best_results": {
+    "dice_variational_energy_Eh": -116.5277641139,
+    "dice_variational_determinants": 1573366,
+    "dice_gap_to_hci_mHa": 77.6608861,
+    "best_historical_quantum_seeded_sci_energy_Eh": -116.3585710099624,
+    "best_historical_quantum_seeded_sci_label": "H2_v2_25_quantum_r5",
+    "best_committed_hardware_realistic_local_sampler_K500_Eh": -116.31921386990427,
+    "best_committed_hardware_realistic_local_sampler": "generation_2_hybrid_angle_3_layers_2_scale_2"
+  },
+  "support_diagnosis": {
+    "historical_physical_stream_count": 5,
+    "target_manifold_size": 1000,
+    "historical_unique_target_hits_across_streams": 14,
+    "rank_1_hits": 13,
+    "rank_2_hits": 1,
+    "rank_3_hits": 0,
+    "rank_4_hits": 0,
+    "mixed_spin_hits": 0
+  },
+  "new_zero_hqc_screens": {
+    "spin_asymmetric_givens": {
+      "artifact": "results/qat_phase_b4_2fe2s/spin_asymmetric_givens_k500_screen.json",
+      "best_K500_Eh": -116.3077844439401,
+      "best_candidate": "generation_2_spin_asymmetric_layers_2_alpha_2.5_beta_2",
+      "two_qubit_gate_proxy": 76
+    },
+    "partitioned_mixed_spin_union": {
+      "artifact": "results/qat_phase_b4_2fe2s/partitioned_mixed_spin_union.json",
+      "ideal_union_support": 73,
+      "noisy_union_support": 78,
+      "per_partition_structured_cx_estimate": 250,
+      "hybrid_with_givens_K500_ideal_Eh": -116.31280919530434
+    },
+    "weighted_mixed_spin_doubles": {
+      "artifact": "results/qat_phase_b4_2fe2s/weighted_mixed_spin_doubles_screen.json",
+      "best_K100_ideal_Eh": -116.28580100310684,
+      "best_candidate": "weighted_mixed_double_80_scale_2",
+      "two_qubit_gate_proxy": 1280
+    },
+    "multireference_givens_starts": {
+      "artifact": "results/qat_phase_b4_2fe2s/multireference_givens_starts.json",
+      "best_K500_Eh": -116.30595174635386,
+      "best_start": "HF",
+      "best_scale": 2.0
+    }
+  },
+  "resource_boundaries": [
+    "layered K=1000 matrix-free trajectory stopped after approximately 600 seconds and 1.688 GB observed private memory",
+    "single-stream seeded SCI K=2000 retry stopped after approximately 5586 seconds and 3.234 GB observed RSS",
+    "larger cross-spin exploratory sparse-state screen exceeded its bounded local state envelope"
+  ],
+  "new_resource_use": {
+    "new_hqc": 0,
+    "new_emulator_hqc": 0,
+    "new_physical_hqc": 0,
+    "new_emulator_jobs": 0,
+    "new_physical_jobs": 0,
+    "provider_calls": 0
+  },
+  "execution_gate": {
+    "emulator_execution_allowed": false,
+    "physical_execution_allowed": false,
+    "authorization_stage": "B4_ZERO_HQC_AUDIT_COMPLETE"
+  },
+  "decision": "Do not submit an emulator or physical job from the current candidate set. A future QAT attempt requires a materially more expressive correlated sampler and a separately authorized resource extension; the present evidence is not QAT-submission-ready.",
+  "future_extension_requirements": [
+    "obtain a high-memory selected-CI/SHCI determinant export or equivalent target-state reference beyond the 1000-determinant diagnostic manifold",
+    "design a correlated sampler whose fixed-K utility is materially better than -116.319214 Eh before any provider call",
+    "freeze a prospective emulator protocol and request a fresh cost only after the local utility and compilation gates pass",
+    "retain the existing 80-HQC soft and 120-HQC hard emulator caps and 150-HQC physical automatic cap unless separately approved"
+  ]
+}

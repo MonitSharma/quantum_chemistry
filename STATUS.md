@@ -24,7 +24,7 @@ endpoint. See [`docs/BUDGET_SQD_H2_PHYSICAL_PROTOCOL_V3_R5_CONFIRMATION.md`](doc
 
 The current project disposition is:
 
-`B4_ZERO_HQC_AUDIT_COMPLETE_NO_NEW_QUANTUM_EXECUTION`
+`2FE2S_QAT_PATH_VALID_HQC_EXTENSION_REQUIRED`
 
 The zero-HQC B4 audit built and exercised a mature Dice SHCI backend, refreshed
 the live Tracker references, reanalysed all five frozen physical streams, and
@@ -32,9 +32,12 @@ screened hardware-realistic sampler directions. Dice reached 1,573,366
 determinants before the local memory limit stopped the next threshold; its
 variational result remained 77.6608861 mHa above the refreshed Tracker HCI
 reference. No historical physical stream crossed HCI, and the tested sampler
-redesigns were either energetically weak at K=100 or too deep for a credible
+redesigns were either energetically weak at fixed K or too deep for a credible
 hardware transfer. No new emulator or physical job is authorized yet. See
 [`docs/BUDGET_SQD_2FE2S_B4_BACKEND_CALIBRATION.md`](docs/BUDGET_SQD_2FE2S_B4_BACKEND_CALIBRATION.md).
+The complete requirement-by-requirement closeout is
+[`docs/BUDGET_SQD_2FE2S_FINAL_QAT_CAMPAIGN_REPORT.md`](docs/BUDGET_SQD_2FE2S_FINAL_QAT_CAMPAIGN_REPORT.md), and the machine-readable disposition is
+[`results/qat_phase_b4_2fe2s/final_programme_disposition.json`](results/qat_phase_b4_2fe2s/final_programme_disposition.json).
 
 ## What the evidence supports
 
@@ -92,8 +95,9 @@ the closed v3 package.
 
 ## Next active decision
 
-The B4 zero-HQC integration and validation gates are complete. The next
-scientific step is a new hardware-realistic sampler design, followed by local
+The B4 zero-HQC integration, validation, and current sampler redesign gates are
+complete. The next scientific step is a materially more expressive correlated
+sampler backed by a higher-memory target-state reference, followed by local
 utility and compilation checks. A minimal emulator smoke may be proposed only
 after a candidate passes those checks; physical execution remains disabled until
 the complete QAT evidence package exists.

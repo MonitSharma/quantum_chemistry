@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "phase": "B4_MATURE_BACKEND_CALIBRATION",
-  "status": "ZERO_HQC_AUDIT_COMPLETE_NO_NEW_QUANTUM_EXECUTION",
-  "decision": "SAMPLER_REDESIGN_REQUIRED_BEFORE_EMULATOR_OR_PHYSICAL_EXECUTION",
+  "status": "2FE2S_QAT_PATH_VALID_HQC_EXTENSION_REQUIRED",
+  "decision": "CORRELATED_SAMPLER_AND_HIGH_MEMORY_REFERENCE_REQUIRED_BEFORE_EMULATOR_OR_PHYSICAL_EXECUTION",
   "scientific_target": "2Fe-2S 30-electron, 20-orbital active space",
   "mature_backend": "Dice SHCI",
   "mature_backend_result": "results/qat_phase_b4_2fe2s/dice/production_result.json",
   "live_reference": "results/qat_phase_b4_2fe2s/tracker_live_snapshot.json",
-  "interpretation": "The production SHCI backend completed successfully and improved substantially over the internal dynamic-SCI endpoint. Its zero-HQC extension reached 1573366 determinants before the local memory limit stopped the next threshold, but the variational result remains 77.6608861 mHa above the refreshed Tracker HCI value. The five-stream physical reanalysis found no QAT crossing, and local sampler redesign screens did not produce a hardware-realistic candidate. This is an audited checkpoint, not a QAT success or a fundamental-method failure.",
+  "interpretation": "The production SHCI backend completed successfully and improved substantially over the internal dynamic-SCI endpoint. Its zero-HQC extension reached 1573366 determinants before the local memory limit stopped the next threshold, but the variational result remains 77.6608861 mHa above the refreshed Tracker HCI value. The five-stream physical reanalysis found no QAT crossing, and the expanded zero-HQC sampler redesign screens did not produce a materially competitive hardware-realistic candidate. The valid path remains open only through a separately authorized correlated-sampler and higher-memory reference extension; this is not a QAT success or a fundamental-method failure.",
   "physical_execution_allowed": false,
   "new_emulator_jobs": 0,
   "new_physical_jobs": 0,
   "new_provider_calls": 0,
-  "next_gate": "Hardware-realistic sampler redesign and local utility/compilation audit before any emulator or physical submission"
+  "next_gate": "Higher-memory target-state reference, materially more expressive correlated sampler, and local utility/compilation audit before any emulator or physical submission"
 }

@@ -9,9 +9,11 @@ The branches are intentionally separate. This README describes the BUDGET-SQD br
 
 ## Current result
 
-The active scientific continuation is the zero-HQC B4 audit. Official Dice SHCI reached 1,573,366 determinants on the canonical Tracker Hamiltonian, with a variational energy of `-116.5277641139 Eh` before the local memory limit stopped the next threshold. The refreshed Tracker HCI reference is `-116.605425 Eh`; no historical physical stream crossed it, and the tested sampler redesigns did not yet produce a hardware-realistic candidate. No new emulator or physical job is authorized yet.
+The current scientific disposition is the zero-HQC B4 audit plus sampler/resource closeout. Official Dice SHCI reached 1,573,366 determinants on the canonical Tracker Hamiltonian, with a variational energy of `-116.5277641139 Eh` before the local memory limit stopped the next threshold. The refreshed Tracker HCI reference is `-116.605425 Eh`; no historical physical stream crossed it, and the best hardware-realistic local sampler reached only `-116.3192138699 Eh` at `K=500`. The formal disposition is `2FE2S_QAT_PATH_VALID_HQC_EXTENSION_REQUIRED`; no new emulator or physical job is authorized.
 
 - [B4 calibration checkpoint](docs/BUDGET_SQD_2FE2S_B4_BACKEND_CALIBRATION.md)
+- [Final QAT campaign report](docs/BUDGET_SQD_2FE2S_FINAL_QAT_CAMPAIGN_REPORT.md)
+- [Final programme disposition](results/qat_phase_b4_2fe2s/final_programme_disposition.json)
 - [B4 decision record](results/qat_phase_b4_2fe2s/b4_decision_record.json)
 - [Live Tracker snapshot](results/qat_phase_b4_2fe2s/tracker_live_snapshot.json)
 
