@@ -17,6 +17,7 @@ VARIANTS = (
     "canonical_lucj_structured_recovery_en_core99_batch25.json",
     "canonical_lucj_structured_recovery_en_core99_batch100.json",
     "canonical_lucj_structured_recovery_en_core99_batch200.json",
+    "canonical_lucj_structured_recovery_2k_en_core149_batch100.json",
 )
 
 

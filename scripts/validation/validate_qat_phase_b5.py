@@ -49,6 +49,8 @@ def main() -> int:
     local_best_path = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_best_10k.json"
     structured_recovery_path = ROOT / "results/qat_phase_b5_2fe2s/recovery/canonical_lucj_structured_recovery.json"
     recovery_axis_path = ROOT / "results/qat_phase_b5_2fe2s/recovery/canonical_lucj_structured_recovery_axis_screen.json"
+    recovery_2k_path = ROOT / "results/qat_phase_b5_2fe2s/recovery/canonical_lucj_structured_recovery_2k_en_core149_batch100.json"
+    sampler_2k_path = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_lucj_j8_L2_scale_4p0_2k.json"
     state = read_json(state_path, errors)
     env = read_json(env_path, errors)
     inventory = read_json(inventory_path, errors)
@@ -61,6 +63,8 @@ def main() -> int:
     local_best = read_json(local_best_path, errors)
     structured_recovery = read_json(structured_recovery_path, errors)
     recovery_axis = read_json(recovery_axis_path, errors)
+    recovery_2k = read_json(recovery_2k_path, errors)
+    sampler_2k = read_json(sampler_2k_path, errors)
 
     fcidump = ROOT / "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump"
     if not fcidump.exists() or sha256(fcidump) != EXPECTED_FCIDUMP_SHA:
@@ -205,6 +209,21 @@ def main() -> int:
         complete_axis = [row for row in axis_variants if row.get("status") == "RECOVERED" and row.get("returned_basis_size") == row.get("target_size")]
         if best not in complete_axis or best.get("terminal_energy_Eh") != min(row.get("terminal_energy_Eh") for row in complete_axis):
             errors.append("structured recovery axis best-variant selection is inconsistent")
+
+    if sampler_2k.get("status") != "LOCAL_ZERO_HQC_CORRELATED_SAMPLER_SCREEN" or sampler_2k.get("shots_per_candidate") != 2000:
+        errors.append("2,000-shot canonical sampler artifact is missing or invalid")
+    if any(sampler_2k.get(key) != 0 for key in ("provider_calls", "new_emulator_hqc", "new_physical_hqc")):
+        errors.append("2,000-shot canonical sampler artifact reports quantum/provider activity")
+    sampler_2k_results = sampler_2k.get("results", [])
+    if len(sampler_2k_results) != 1:
+        errors.append("2,000-shot canonical sampler artifact must contain one candidate")
+    elif sampler_2k_results[0].get("sector_metrics", {}).get("particle_sector_validity") != 1.0:
+        errors.append("2,000-shot canonical sampler is not fully particle-sector valid")
+    recovery_2k_runs = recovery_2k.get("runs", [])
+    if recovery_2k.get("status") != "LOCAL_ZERO_HQC_STRUCTURED_RECOVERY_SCREEN" or len(recovery_2k_runs) != 1:
+        errors.append("2,000-shot structured recovery artifact is missing or invalid")
+    elif recovery_2k_runs[0].get("terminal_energy_Eh") != -116.35861771083624:
+        errors.append("2,000-shot structured recovery endpoint does not match the recorded result")
 
     sampler = ROOT / "chemistry/budget_sqd/correlated_sampler.py"
     if not sampler.exists() or sampler.stat().st_size == 0:
