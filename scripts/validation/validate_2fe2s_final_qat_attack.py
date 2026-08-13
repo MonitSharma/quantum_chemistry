@@ -131,6 +131,8 @@ def main() -> int:
             sector = row.get("sector_metrics", {})
             if sector.get("particle_sector_validity") != 1.0 or sector.get("bits_per_shot") != 40:
                 errors.append(f"{label} has invalid sector or bit-width metrics")
+            if row.get("davidson_top512_support", {}).get("support_size") != 512:
+                errors.append(f"{label} lacks Davidson top-512 support metrics")
     if local_best.get("results", [{}])[0].get("fixed_budget_variational", {}).get("500", {}).get("converged") is not True:
         errors.append("best local correlated artifact lacks converged K=500 recovery")
 

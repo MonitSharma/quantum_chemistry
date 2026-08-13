@@ -134,6 +134,12 @@ def main() -> int:
             sector = row.get("sector_metrics", {})
             if sector.get("particle_sector_validity") != 1.0 or sector.get("bits_per_shot") != 40:
                 errors.append(f"{label} contains a sector-validity or bit-width failure")
+            davidson_metrics = row.get("davidson_top512_support", {})
+            if davidson_metrics.get("support_size") != 512 or not isinstance(
+                davidson_metrics.get("target_coefficient_weight_fraction_within_rediagonalized_support"),
+                (int, float),
+            ):
+                errors.append(f"{label} lacks separate Davidson top-512 support metrics")
     if local_screen.get("shots_per_candidate") != 1000 or len(local_screen.get("results", [])) != 4:
         errors.append("corrected local screen must contain four 1,000-shot candidates")
     if local_best.get("shots_per_candidate") != 10000 or len(local_best.get("results", [])) != 1:

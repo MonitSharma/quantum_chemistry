@@ -1,4 +1,10 @@
 {
+  "davidson_support_analysis": {
+    "source": "results/qat_phase_b5_2fe2s/davidson/top512_support_rediagonalized.csv",
+    "source_sha256": "27f1f47cdfb626060762ccf575b8f99ac81fea0d8de234d89ef48cb56bb1e4a8",
+    "support_size": 512,
+    "weights_normalized_within_support": true
+  },
   "local_simulator_backend": "cudaq_tensornet_direct",
   "local_simulator_layout": "interleaved_spin",
   "max_bond_dimension": 256,
@@ -17,11 +23,11 @@
     },
     "new_emulator_hqc": 0,
     "new_physical_hqc": 0,
-    "pre_enrichment_artifact_sha256": "197caa9b8b62d3fbf2216a94f7fd726e1a8845b4d771f028f480b403fbe8789d",
+    "pre_enrichment_artifact_sha256": "de253c98d26053cac5b35b5ccb6e28fdd556c81721364b19aaccea0db4e009e5",
     "provider_calls": 0,
     "raw_sample_archive": "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_local_screen.npz",
     "raw_sample_archive_sha256": "b4fd52bd6dcdafb1399880495a956e09cd9e927f4f78a4078b7a375f13129444",
-    "source_commit_at_enrichment": "68f622fb0ac4a04bd976f1c5eb365435b6d093b0"
+    "source_commit_at_enrichment": "70e62a193f988ef73c7087d9e6485a7ee235f07c"
   },
   "provider_calls": 0,
   "raw_sample_archive": "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_local_screen.npz",
@@ -480,6 +486,14 @@
         "source_hash": "7ac3a0dba9dc3c6c20f8ef937e4866b9d6ec1f04e09879dee9907fa153d33ba0"
       },
       "captured_target_coefficient_mass_within_1000_proxy": 0.5030892638725625,
+      "davidson_top512_support": {
+        "interpretation": "Separate public Davidson top-512 support; not full-vector overlap or B4 proxy mass.",
+        "mixed_spin_hits": 0,
+        "rank_counts_in_unique_hits": {},
+        "support_size": 512,
+        "target_coefficient_weight_fraction_within_rediagonalized_support": 0,
+        "target_hits_unique": 0
+      },
       "excitation_rank_counts_over_valid": {
         "0": 214,
         "1": 371,
@@ -1781,6 +1795,14 @@
         "source_hash": "e2a92a1414915d0a34a080f4816db6701301470b34e9be18f9fd2997570911ca"
       },
       "captured_target_coefficient_mass_within_1000_proxy": 0.4898638962244047,
+      "davidson_top512_support": {
+        "interpretation": "Separate public Davidson top-512 support; not full-vector overlap or B4 proxy mass.",
+        "mixed_spin_hits": 0,
+        "rank_counts_in_unique_hits": {},
+        "support_size": 512,
+        "target_coefficient_weight_fraction_within_rediagonalized_support": 0,
+        "target_hits_unique": 0
+      },
       "excitation_rank_counts_over_valid": {
         "0": 216,
         "1": 368,
@@ -3098,6 +3120,14 @@
         "source_hash": "81cfc3374428855d7e4cf8e9fd99e6c0dca9ec45a542bcc2e511f68b0a91eb05"
       },
       "captured_target_coefficient_mass_within_1000_proxy": 0.4781193618780069,
+      "davidson_top512_support": {
+        "interpretation": "Separate public Davidson top-512 support; not full-vector overlap or B4 proxy mass.",
+        "mixed_spin_hits": 0,
+        "rank_counts_in_unique_hits": {},
+        "support_size": 512,
+        "target_coefficient_weight_fraction_within_rediagonalized_support": 0,
+        "target_hits_unique": 0
+      },
       "excitation_rank_counts_over_valid": {
         "0": 179,
         "1": 392,
@@ -4503,6 +4533,14 @@
         "source_hash": "09197e20077fe71efe41809b819c340e94631d78658d5597fb8d1ccf1d2c981c"
       },
       "captured_target_coefficient_mass_within_1000_proxy": 0.4747469262685545,
+      "davidson_top512_support": {
+        "interpretation": "Separate public Davidson top-512 support; not full-vector overlap or B4 proxy mass.",
+        "mixed_spin_hits": 0,
+        "rank_counts_in_unique_hits": {},
+        "support_size": 512,
+        "target_coefficient_weight_fraction_within_rediagonalized_support": 0,
+        "target_hits_unique": 0
+      },
       "excitation_rank_counts_over_valid": {
         "0": 200,
         "1": 397,

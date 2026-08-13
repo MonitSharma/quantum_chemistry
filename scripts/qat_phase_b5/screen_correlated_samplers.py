@@ -63,7 +63,14 @@ def covariance_edges() -> list[tuple[int, int]]:
     return edges
 
 
-def build_spec(base: dict, corr: list[tuple[int, int]], family: str, count: int, layer: int = 1) -> CorrelatedSamplerSpec:
+def build_spec(
+    base: dict,
+    corr: list[tuple[int, int]],
+    family: str,
+    count: int,
+    layer: int = 1,
+    jastrow_scale: float = 1.0,
+) -> CorrelatedSamplerSpec:
     g_edges = tuple(tuple(int(x) for x in edge) for edge in base["graph_edges"])
     g_angles = tuple(float(x) for x in base["parameters"])
     # Explicit cross-spin interactions: on-site terms first, then covariance
@@ -74,21 +81,22 @@ def build_spec(base: dict, corr: list[tuple[int, int]], family: str, count: int,
     j_angles: list[float] = []
     for left, right in cross_spatial:
         j_edges.append((int(left), int(NORB + right)))
-        strength = 0.12 if left == right else 0.18
+        strength = (0.12 if left == right else 0.18) * float(jastrow_scale)
         j_angles.append(float(strength))
     if family == "combined":
         # Add same-spin copies of the strongest covariance edges, while keeping
         # the cross-spin component explicit and dominant.
         for left, right in corr[: max(1, count // 2)]:
             j_edges.extend([(int(left), int(right)), (int(NORB + left), int(NORB + right))])
-            j_angles.extend([0.08, 0.08])
+            j_angles.extend([0.08 * float(jastrow_scale), 0.08 * float(jastrow_scale)])
     if family == "same_spin":
         j_edges = []
         j_angles = []
         for left, right in corr[:count]:
             j_edges.extend([(int(left), int(right)), (int(NORB + left), int(NORB + right))])
-            j_angles.extend([0.08, 0.08])
-    candidate_id = f"b5_{family}_jastrow_{count}_L{layer}"
+            j_angles.extend([0.08 * float(jastrow_scale), 0.08 * float(jastrow_scale)])
+    scale_suffix = "" if float(jastrow_scale) == 1.0 else f"_S{float(jastrow_scale):g}"
+    candidate_id = f"b5_{family}_jastrow_{count}_L{layer}{scale_suffix}"
     return CorrelatedSamplerSpec(
         candidate_id=candidate_id,
         g1_edges=g_edges,
@@ -156,6 +164,7 @@ def main() -> int:
     parser.add_argument("--shots", type=int, default=SHOTS, help="shots per candidate; use 1000 for the planned screen")
     parser.add_argument("--max-bond", type=int, default=256, help="CUDA-Q MPS maximum bond dimension")
     parser.add_argument("--candidate-limit", type=int, default=4, help="number of candidates to run")
+    parser.add_argument("--jastrow-scale", type=float, default=1.0, help="scale for Jastrow angles in this bounded screen")
     parser.add_argument("--output", type=Path, default=OUT, help="JSON output path for this bounded screen")
     parser.add_argument(
         "--layout",
@@ -177,10 +186,10 @@ def main() -> int:
     target_weights, target_mass = target_map()
     h1e, eri, ecore = load_integrals()
     specs = [
-        build_spec(base, corr, "cross_spin", 8),
-        build_spec(base, corr, "cross_spin", 16),
-        build_spec(base, corr, "cross_spin", 24),
-        build_spec(base, corr, "combined", 16),
+        build_spec(base, corr, "cross_spin", 8, jastrow_scale=args.jastrow_scale),
+        build_spec(base, corr, "cross_spin", 16, jastrow_scale=args.jastrow_scale),
+        build_spec(base, corr, "cross_spin", 24, jastrow_scale=args.jastrow_scale),
+        build_spec(base, corr, "combined", 16, jastrow_scale=args.jastrow_scale),
     ][:args.candidate_limit]
     rows_by_candidate = {}
     results = []
@@ -208,6 +217,7 @@ def main() -> int:
         "max_bond_dimension": args.max_bond,
         "local_simulator_layout": args.layout,
         "local_simulator_backend": args.backend,
+        "jastrow_scale": args.jastrow_scale,
         "target_source": str(TARGET.relative_to(ROOT)),
         "target_definition": "B4 independent selected-CI top-1000 proxy; coefficient mass is normalized within that proxy",
         "reference_correlation_source": str(CORRELATIONS.relative_to(ROOT)),

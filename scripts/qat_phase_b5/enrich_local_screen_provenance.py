@@ -9,9 +9,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-ARTIFACTS = (
-    ROOT / "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_local_screen.json",
-    ROOT / "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_best_10k.json",
+ARTIFACTS = tuple(
+    path for path in sorted((ROOT / "results/qat_phase_b5_2fe2s/local_sampling").glob("correlated_sampler_*.json"))
+    if path.name != "correlated_sampler_runtime_diagnostic.json"
 )
 
 

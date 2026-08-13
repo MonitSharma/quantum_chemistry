@@ -35,6 +35,10 @@
     "runtime_diagnostic": "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_runtime_diagnostic.json",
     "correlated_sampler_local_screen": "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_local_screen.json",
     "correlated_sampler_best_10k": "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_best_10k.json",
+    "correlated_sampler_jastrow_angle_scan": [
+      "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_j8_scale_0p5.json",
+      "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_j8_scale_2p0.json"
+    ],
     "local_backend_repair": "results/qat_phase_b5_2fe2s/local_sampling/local_backend_repair.json",
     "final_attack_report": "docs/BUDGET_SQD_2FE2S_QAT_FINAL_ATTACK_REPORT.md",
     "final_attack_validation": "results/qat_phase_b5_2fe2s/validation/final_attack_validation.json"
