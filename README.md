@@ -47,6 +47,9 @@ and [runtime diagnostic](results/qat_phase_b5_2fe2s/local_sampling/correlated_sa
 The bounded 2,000-shot continuation produced more support but a weaker
 `-116.35861771083624 Eh` K=500 recovery, so more shots alone did not open the
 gate.
+Follow-up canonical screens at J8/L2 scales 6 and 8 and J16/L2 scale 4 all
+regressed at direct K=100 or remained support-short at K=500, so the current
+preferred proposal remains J8/L2/scale=4.
 
 ## Current v3 confirmation gate
 

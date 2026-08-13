@@ -21,6 +21,9 @@ core 99/batch 100 at `-116.36082921935247 Eh`.
 - [canonical LUCJ structured recovery](../results/qat_phase_b5_2fe2s/recovery/canonical_lucj_structured_recovery.json)
 - [structured recovery-axis screen](../results/qat_phase_b5_2fe2s/recovery/canonical_lucj_structured_recovery_axis_screen.json)
 - [2,000-shot canonical-LUCJ continuation](../results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_lucj_j8_L2_scale_4p0_2k.json)
+- [canonical angle/graph follow-up: scale 6](../results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_lucj_j8_L2_scale_6p0_1k.json)
+- [canonical angle/graph follow-up: scale 8](../results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_lucj_j8_L2_scale_8p0_1k.json)
+- [canonical angle/graph follow-up: J16](../results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_lucj_j16_L2_scale_4p0_1k.json)
 - [B5 recovery table](../results/qat_phase_b5_2fe2s/tables/table_06_recovery.csv)
 
 | Question | Answer | Evidence |

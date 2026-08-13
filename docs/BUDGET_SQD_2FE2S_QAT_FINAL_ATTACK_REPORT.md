@@ -69,6 +69,14 @@ same EN core-149/batch-100 recovery reached only `-116.35861771083624 Eh` at
 `K=500`. Thus increased sampling diversity did not improve the fixed-budget
 endpoint in this continuation.
 
+The follow-up angle/graph screen tested canonical J8/L2 at scales 6 and 8,
+and canonical J16/L2 at scale 4. Their direct K=100 endpoints were
+`-116.23650546002649 Eh`, `-116.23756816083203 Eh`, and
+`-116.22464571008484 Eh`, respectively; all remained support-short at K=500.
+The screen therefore favors the original J8/L2/scale=4 proposal and does not
+justify further increase of Jastrow strength or graph size without a new
+correlation-structure design.
+
 An exact-FCIDUMP CCSD-seeded ffsim LUCJ construction was also attempted as a
 parameterized alternative. Its sparse one-layer circuit built successfully but
 required 2,152 pre-fusion CX gates and depth 305; the cuTensorNet two-shot
