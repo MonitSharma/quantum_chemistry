@@ -51,6 +51,11 @@ def main() -> int:
     recovery_axis_path = ROOT / "results/qat_phase_b5_2fe2s/recovery/canonical_lucj_structured_recovery_axis_screen.json"
     recovery_2k_path = ROOT / "results/qat_phase_b5_2fe2s/recovery/canonical_lucj_structured_recovery_2k_en_core149_batch100.json"
     sampler_2k_path = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_lucj_j8_L2_scale_4p0_2k.json"
+    sampler_followups = {
+        "scale6": (ROOT / "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_lucj_j8_L2_scale_6p0_1k.json", 115, -116.23650546002649),
+        "scale8": (ROOT / "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_lucj_j8_L2_scale_8p0_1k.json", 141, -116.23756816083203),
+        "j16": (ROOT / "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_lucj_j16_L2_scale_4p0_1k.json", 120, -116.22464571008484),
+    }
     state = read_json(state_path, errors)
     env = read_json(env_path, errors)
     inventory = read_json(inventory_path, errors)
@@ -224,6 +229,17 @@ def main() -> int:
         errors.append("2,000-shot structured recovery artifact is missing or invalid")
     elif recovery_2k_runs[0].get("terminal_energy_Eh") != -116.35861771083624:
         errors.append("2,000-shot structured recovery endpoint does not match the recorded result")
+    for label, (path, expected_unique, expected_k100) in sampler_followups.items():
+        artifact = read_json(path, errors)
+        if artifact.get("status") != "LOCAL_ZERO_HQC_CORRELATED_SAMPLER_SCREEN" or artifact.get("shots_per_candidate") != 1000:
+            errors.append(f"canonical follow-up sampler {label} is missing or invalid")
+        if any(artifact.get(key) != 0 for key in ("provider_calls", "new_emulator_hqc", "new_physical_hqc")):
+            errors.append(f"canonical follow-up sampler {label} reports quantum/provider activity")
+        rows = artifact.get("results", [])
+        if len(rows) != 1:
+            errors.append(f"canonical follow-up sampler {label} must contain one candidate")
+        elif rows[0].get("unique_valid_determinants") != expected_unique or rows[0].get("fixed_budget_variational", {}).get("100", {}).get("energy_Eh") != expected_k100:
+            errors.append(f"canonical follow-up sampler {label} metrics do not match the recorded result")
 
     sampler = ROOT / "chemistry/budget_sqd/correlated_sampler.py"
     if not sampler.exists() or sampler.stat().st_size == 0:
