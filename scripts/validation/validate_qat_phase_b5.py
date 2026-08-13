@@ -48,6 +48,7 @@ def main() -> int:
     local_screen_path = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_local_screen.json"
     local_best_path = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_best_10k.json"
     structured_recovery_path = ROOT / "results/qat_phase_b5_2fe2s/recovery/canonical_lucj_structured_recovery.json"
+    recovery_axis_path = ROOT / "results/qat_phase_b5_2fe2s/recovery/canonical_lucj_structured_recovery_axis_screen.json"
     state = read_json(state_path, errors)
     env = read_json(env_path, errors)
     inventory = read_json(inventory_path, errors)
@@ -59,6 +60,7 @@ def main() -> int:
     local_screen = read_json(local_screen_path, errors)
     local_best = read_json(local_best_path, errors)
     structured_recovery = read_json(structured_recovery_path, errors)
+    recovery_axis = read_json(recovery_axis_path, errors)
 
     fcidump = ROOT / "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump"
     if not fcidump.exists() or sha256(fcidump) != EXPECTED_FCIDUMP_SHA:
@@ -181,6 +183,28 @@ def main() -> int:
             errors.append("structured recovery contains a non-numeric energy")
         if not isinstance(residual, (int, float)) or not math.isfinite(float(residual)):
             errors.append("structured recovery contains a non-numeric residual")
+
+    if recovery_axis.get("status") != "LOCAL_ZERO_HQC_STRUCTURED_RECOVERY_AXIS_SCREEN":
+        errors.append("structured recovery axis screen has an unexpected status")
+    if any(recovery_axis.get(key) != 0 for key in ("provider_calls", "new_emulator_hqc", "new_physical_hqc")):
+        errors.append("structured recovery axis screen reports unexpected quantum/provider activity")
+    axis_hash = recovery_axis.get("output_sha256")
+    if recovery_axis.get("output_hash_scope") != "canonical JSON payload with output_sha256=null" or not isinstance(axis_hash, str):
+        errors.append("structured recovery axis screen lacks a scoped payload hash")
+    else:
+        unhashed_axis = dict(recovery_axis)
+        unhashed_axis["output_sha256"] = None
+        expected_axis_hash = hashlib.sha256((json.dumps(unhashed_axis, indent=2, sort_keys=True) + "\n").encode("utf-8")).hexdigest()
+        if axis_hash != expected_axis_hash:
+            errors.append("structured recovery axis payload hash does not verify")
+    axis_variants = recovery_axis.get("variants", [])
+    if len(axis_variants) < 6 or not recovery_axis.get("best_variant"):
+        errors.append("structured recovery axis screen lacks the bounded variant comparison")
+    else:
+        best = recovery_axis["best_variant"]
+        complete_axis = [row for row in axis_variants if row.get("status") == "RECOVERED" and row.get("returned_basis_size") == row.get("target_size")]
+        if best not in complete_axis or best.get("terminal_energy_Eh") != min(row.get("terminal_energy_Eh") for row in complete_axis):
+            errors.append("structured recovery axis best-variant selection is inconsistent")
 
     sampler = ROOT / "chemistry/budget_sqd/correlated_sampler.py"
     if not sampler.exists() or sampler.stat().st_size == 0:
