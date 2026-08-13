@@ -70,6 +70,7 @@ def build_spec(
     count: int,
     layer: int = 1,
     jastrow_scale: float = 1.0,
+    ordering: str = "g_j_g",
 ) -> CorrelatedSamplerSpec:
     g_edges = tuple(tuple(int(x) for x in edge) for edge in base["graph_edges"])
     g_angles = tuple(float(x) for x in base["parameters"])
@@ -96,7 +97,8 @@ def build_spec(
             j_edges.extend([(int(left), int(right)), (int(NORB + left), int(NORB + right))])
             j_angles.extend([0.08 * float(jastrow_scale), 0.08 * float(jastrow_scale)])
     scale_suffix = "" if float(jastrow_scale) == 1.0 else f"_S{float(jastrow_scale):g}"
-    candidate_id = f"b5_{family}_jastrow_{count}_L{layer}{scale_suffix}"
+    ordering_suffix = "" if ordering == "g_j_g" else "_LUCJ"
+    candidate_id = f"b5_{family}_jastrow_{count}_L{layer}{scale_suffix}{ordering_suffix}"
     return CorrelatedSamplerSpec(
         candidate_id=candidate_id,
         g1_edges=g_edges,
@@ -106,8 +108,9 @@ def build_spec(
         g2_edges=g_edges,
         g2_angles=tuple(float(layer) * x for x in g_angles),
         seed=20260813,
+        ordering=ordering,
         source_artifacts=(str(BASE.relative_to(ROOT)), str(CORRELATIONS.relative_to(ROOT))),
-        rationale=f"generation-2 G-J-G local screen; {family} Jastrow edges from partial block2 density covariance",
+        rationale=f"generation-2 {ordering} local screen; {family} Jastrow edges from partial block2 density covariance",
     )
 
 
@@ -168,6 +171,7 @@ def main() -> int:
     parser.add_argument("--family", choices=("cross_spin", "same_spin", "combined"), default=None, help="screen one explicit family")
     parser.add_argument("--jastrow-count", type=int, default=None, help="screen one explicit Jastrow-edge count")
     parser.add_argument("--jastrow-layers", type=int, default=1, help="number of Jastrow layers for an explicit candidate")
+    parser.add_argument("--ordering", choices=("g_j_g", "lucj_u_j_u_dagger"), default="g_j_g", help="ansatz ordering; canonical LUCJ uses U J U-dagger")
     parser.add_argument("--output", type=Path, default=OUT, help="JSON output path for this bounded screen")
     parser.add_argument(
         "--layout",
@@ -198,13 +202,14 @@ def main() -> int:
             args.jastrow_count,
             layer=args.jastrow_layers,
             jastrow_scale=args.jastrow_scale,
+            ordering=args.ordering,
         )]
     else:
         specs = [
-            build_spec(base, corr, "cross_spin", 8, jastrow_scale=args.jastrow_scale),
-            build_spec(base, corr, "cross_spin", 16, jastrow_scale=args.jastrow_scale),
-            build_spec(base, corr, "cross_spin", 24, jastrow_scale=args.jastrow_scale),
-            build_spec(base, corr, "combined", 16, jastrow_scale=args.jastrow_scale),
+            build_spec(base, corr, "cross_spin", 8, jastrow_scale=args.jastrow_scale, ordering=args.ordering),
+            build_spec(base, corr, "cross_spin", 16, jastrow_scale=args.jastrow_scale, ordering=args.ordering),
+            build_spec(base, corr, "cross_spin", 24, jastrow_scale=args.jastrow_scale, ordering=args.ordering),
+            build_spec(base, corr, "combined", 16, jastrow_scale=args.jastrow_scale, ordering=args.ordering),
         ][:args.candidate_limit]
     rows_by_candidate = {}
     results = []
@@ -233,6 +238,7 @@ def main() -> int:
         "local_simulator_layout": args.layout,
         "local_simulator_backend": args.backend,
         "jastrow_scale": args.jastrow_scale,
+        "ansatz_ordering": args.ordering,
         "target_source": str(TARGET.relative_to(ROOT)),
         "target_definition": "B4 independent selected-CI top-1000 proxy; coefficient mass is normalized within that proxy",
         "reference_correlation_source": str(CORRELATIONS.relative_to(ROOT)),

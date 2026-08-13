@@ -103,13 +103,17 @@ Fe/S orbital labels must not be invented without provenance.
 
 The generation-2 separate alpha/beta Givens circuit is the baseline, not the
 main research direction. The primary family is a sparse, number-preserving
-non-Gaussian Givens/Jastrow/LUCJ-like circuit:
+non-Gaussian LUCJ circuit:
 
 ```
-|psi> = G2 J G1 |HF>
+|psi> = (U exp(iJ) U^dagger) |HF>
 ```
 
-or the validated ordering used by the primary LUCJ literature and implementation.
+with the explicitly labeled `G-J-G` ordering retained only as a historical
+exploratory baseline. The canonical local implementation uses the circuit
+order `U^dagger`, `J`, `U`; this is equivalent to the validated LUCJ operator
+ordering when operators act right-to-left. See the primary LUCJ paper and the
+ffsim/Qiskit implementation linked below.
 The J layer must contain genuine number-number terms, including same-spin and
 cross-spin terms such as `exp(-i theta[p,q] n[p,alpha] n[q,beta])`.
 The existing `chemistry/sqd/lucj.py` and `chemistry/sqd/lucj_to_guppy.py` are

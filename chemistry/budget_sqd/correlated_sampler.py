@@ -1,4 +1,4 @@
-"""Sparse number-preserving G-J-G/LUCJ-like sampler utilities.
+"""Sparse number-preserving G-J-G and canonical-LUCJ sampler utilities.
 
 The existing ``local_sampling`` module factorizes alpha and beta sectors and is
 therefore exact only for the Gaussian Givens pool.  This module keeps the two
@@ -93,6 +93,7 @@ class CorrelatedSamplerSpec:
     g2_angles: tuple[float, ...]
     seed: int
     jastrow_layers: int = 1
+    ordering: str = "g_j_g"
     source_artifacts: tuple[str, ...] = ()
     rationale: str = ""
 
@@ -111,6 +112,8 @@ class CorrelatedSamplerSpec:
         _validate_jastrow_edges(self.jastrow_edges)
         if not isinstance(self.jastrow_layers, int) or self.jastrow_layers < 1:
             raise ValueError("jastrow_layers must be a positive integer")
+        if self.ordering not in {"g_j_g", "lucj_u_j_u_dagger"}:
+            raise ValueError("ordering must be 'g_j_g' or 'lucj_u_j_u_dagger'")
 
     @property
     def same_spin_jastrow_count(self) -> int:
@@ -132,12 +135,26 @@ class CorrelatedSamplerSpec:
                 "nelec": list(NELEC),
                 "angle_unit": "radians",
                 "qubit_convention": "alpha[0:20] then beta[20:40]",
-                "source_hash": _canonical_hash({k: payload[k] for k in ("candidate_id", "g1_edges", "jastrow_edges", "g2_edges", "source_artifacts", "jastrow_layers")}),
-                "parameter_hash": _canonical_hash({k: payload[k] for k in ("g1_angles", "jastrow_angles", "g2_angles", "jastrow_layers")}),
+                "source_hash": _canonical_hash({k: payload[k] for k in ("candidate_id", "g1_edges", "jastrow_edges", "g2_edges", "source_artifacts", "jastrow_layers", "ordering")}),
+                "parameter_hash": _canonical_hash({k: payload[k] for k in ("g1_angles", "jastrow_angles", "g2_angles", "jastrow_layers", "ordering")}),
                 "jastrow_layers": int(self.jastrow_layers),
             }
         )
         return payload
+
+
+def _ordered_givens(spec: CorrelatedSamplerSpec) -> tuple[tuple[float, ...], tuple[float, ...]]:
+    """Return first and final Givens angles for the selected ansatz ordering.
+
+    The historical ``g_j_g`` exploratory baseline applies both rotations in
+    their supplied direction. The canonical LUCJ layer is
+    ``U exp(iJ) U^dagger`` as an operator, so its circuit order is
+    ``U^dagger, J, U``; a real Givens inverse is obtained by negating its
+    angle.
+    """
+    if spec.ordering == "g_j_g":
+        return spec.g1_angles, spec.g2_angles
+    return tuple(-float(angle) for angle in spec.g1_angles), spec.g2_angles
 
 
 def _layout_map(layout: str) -> dict[int, int]:
@@ -172,12 +189,13 @@ def build_qiskit_circuit(spec: CorrelatedSamplerSpec, measure: bool = True, layo
         for (left, right), theta in zip(edges, angles):
             qc.append(XXPlusYYGate(2.0 * float(theta), 0.0), [mapping[left], mapping[right]])
 
-    add_givens(spec.g1_edges, spec.g1_angles)
+    first_angles, final_angles = _ordered_givens(spec)
+    add_givens(spec.g1_edges, first_angles)
     for _ in range(spec.jastrow_layers):
         for (left, right), theta in zip(spec.jastrow_edges, spec.jastrow_angles):
             # CP(-theta) = diag(1,1,1,exp(-i theta)) = exp(-i theta n_l n_r).
             qc.cp(-float(theta), mapping[left], mapping[right])
-    add_givens(spec.g2_edges, spec.g2_angles)
+    add_givens(spec.g2_edges, final_angles)
     if measure:
         for q in range(N_QUBITS):
             qc.measure(mapping[q], q)
@@ -198,6 +216,7 @@ def resource_metrics(spec: CorrelatedSamplerSpec, circuit: Any | None = None) ->
         "same_spin_jastrow_interactions": spec.same_spin_jastrow_count * spec.jastrow_layers,
         "cross_spin_jastrow_interactions": spec.cross_spin_jastrow_count * spec.jastrow_layers,
         "logical_two_qubit_interactions": len(spec.g1_edges) + len(spec.g2_edges) + len(spec.jastrow_edges) * spec.jastrow_layers,
+        "ansatz_ordering": spec.ordering,
         "native_givens_interaction_proxy": len(spec.g1_edges) + len(spec.g2_edges),
         "native_zzphase_interaction_proxy": len(spec.jastrow_edges) * spec.jastrow_layers,
         "qiskit_operation_counts": {str(k): int(v) for k, v in counts.items()},
@@ -293,7 +312,8 @@ def build_cudaq_direct_kernel(spec: CorrelatedSamplerSpec):
             kernel.exp_pauli(-float(theta) / 2.0, qubits, "".join(x_string))
             kernel.exp_pauli(-float(theta) / 2.0, qubits, "".join(y_string))
 
-    add_givens(spec.g1_edges, spec.g1_angles)
+    first_angles, final_angles = _ordered_givens(spec)
+    add_givens(spec.g1_edges, first_angles)
     for _ in range(spec.jastrow_layers):
         for (left, right), theta in zip(spec.jastrow_edges, spec.jastrow_angles):
             phi = -float(theta)
@@ -303,7 +323,7 @@ def build_cudaq_direct_kernel(spec: CorrelatedSamplerSpec):
             kernel.rz(-half, qubits[right])
             kernel.cx(qubits[left], qubits[right])
             kernel.rz(half, qubits[left])
-    add_givens(spec.g2_edges, spec.g2_angles)
+    add_givens(spec.g2_edges, final_angles)
     return kernel
 
 
