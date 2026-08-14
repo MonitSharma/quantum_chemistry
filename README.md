@@ -28,7 +28,7 @@ The earlier H2-1 and Helios-1E results below remain frozen evidence strata; they
 
 The strongest supported conclusion is candidate-specific and endpoint-specific:
 
-> On physical H2-1, the frozen BUDGET-SQD circuit produced useful anchor-novel determinants and positive fixed-budget utility for the secondary `K=100, r=5` endpoint. The primary `K=100, r=10` endpoint remained support-limited, so no 100-shot replication was authorized.
+> On physical H2-1, the frozen BUDGET-SQD circuit produced useful anchor-novel determinants and positive fixed-budget utility for the secondary `K=100, r=5` endpoint. The primary `K=100, r=10` endpoint remained support-limited, so no 100-shot replication of the primary discovery circuit was authorized.
 
 The result is not a quantum-advantage claim, an emulator-to-hardware prediction, or a causal attribution of the gain to chemistry-informed circuit design.
 
