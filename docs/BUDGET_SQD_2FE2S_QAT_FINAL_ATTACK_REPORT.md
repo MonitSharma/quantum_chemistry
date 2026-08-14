@@ -221,6 +221,33 @@ more raw measured support can dilute the useful seed. The attempted full
 5,000-determinant comparison was stopped during initial sparse-matrix
 construction and is preserved as a runtime diagnostic.
 
+### Expanded partial-MPS and measured-anchor follow-ups
+
+The partial SU(2)-MPS archive was expanded coherently into Sz determinants as
+a diagnostic only. The Clebsch–Gordan expansion preserved
+`0.9913991935979412` of the determinant probability weight across
+12,581,555 unique determinants, but the source MPS is non-converged and the
+occupation validation error was `0.005666494341422412`. It is therefore not a
+reference state and contributes no determinants to quantum recovery. A
+probability-weighted spin graph derived from this expansion was used only to
+choose sampler edges. The completed CUDA-Q MPS J8 graph candidate produced 259
+unique valid determinants and reached `-116.23501765254633 Eh` at `K=100`,
+with 237 mixed-spin determinants. This is a negative sampler ablation.
+
+The measured-only anchor sweep tested whether more of the frozen measured
+archive improved a fixed `K=2500` recovery. With coefficient core 99, the
+energies were `-116.38962690304429 Eh` for the 99-anchor,
+`-116.38886356615593 Eh` for the 500-anchor,
+`-116.38660958798525 Eh` for the 1,000-anchor, and
+`-116.38048264373879 Eh` for the full 1,709-anchor. Broader measured anchors
+therefore weakened this fixed-budget trajectory. The matched HCI_TOP_B
+core-500 recovery reached `-116.38198929483468 Eh` at `K=2500`, below the EN
+core-500 result. The larger core-500 anchor sweep was stopped before writing a
+result after approximately 30 minutes and is recorded only as a runtime
+diagnostic. The direct cuTensorNet graph screen and the dense 20-edge
+cross-spin screen likewise returned no archive within their local runtime
+limits.
+
 ### Two-stratum sampler-ensemble ablation
 
 To test whether the broad covariance sampler and the held-out guided-support

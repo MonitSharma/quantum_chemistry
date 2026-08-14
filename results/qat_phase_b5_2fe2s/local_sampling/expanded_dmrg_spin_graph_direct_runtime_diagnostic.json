@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "status": "LOCAL_ZERO_HQC_EXPANDED_DMRG_GRAPH_RUNTIME_LIMIT",
+  "system": "2fe_2s_30e_20o",
+  "experiment": "expanded partial-MPS DMRG spin-graph G-J-G screen",
+  "command": "scripts/qat_phase_b5/run_expanded_dmrg_spin_graph_screen.py --shots 1000 --counts 8 16 24 32 --scale 1.0 --angle-mode signed_covariance --ordering g_j_g --backend cudaq_tensornet",
+  "completed_candidates": 0,
+  "observed_runtime_bound_seconds": 585,
+  "raw_sample_archive_written": false,
+  "new_emulator_hqc": 0,
+  "new_physical_hqc": 0,
+  "provider_calls": 0,
+  "interpretation": "The direct cuTensorNet screen remained CPU-bound and was stopped before any sample archive was written. The separate CUDA-Q MPS J8 candidate completed and is the only scientific result for this graph design; this direct attempt is a runtime diagnostic."
+}

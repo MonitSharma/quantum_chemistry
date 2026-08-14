@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "status": "LOCAL_ZERO_HQC_MEASURED_ANCHOR_SWEEP_RUNTIME_LIMIT",
+  "system": "2fe_2s_30e_20o",
+  "sample_source": "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_best_10k.npz",
+  "command": "scripts/qat_phase_b5/run_large_support_recovery_screen.py --samples correlated_sampler_best_10k.npz --anchor-sizes 99 500 1000 1709 --methods EN_TOP_B --target-size 2500 --batch-size 500 --coefficient-core 500 --max-iterations 8 --output measured_anchor_sweep_en_k2500.json",
+  "planned_variants": {
+    "anchor_sizes": [99, 500, 1000, 1709],
+    "method": "EN_TOP_B",
+    "target_size": 2500,
+    "batch_size": 500,
+    "coefficient_core": 500,
+    "max_iterations": 8
+  },
+  "completed_variants": 0,
+  "observed_runtime_bound_seconds": 1800,
+  "raw_result_written": false,
+  "new_emulator_hqc": 0,
+  "new_physical_hqc": 0,
+  "provider_calls": 0,
+  "interpretation": "The first large-core anchor-sweep process remained CPU-bound during dynamic-SCI scoring and was stopped after approximately 30 minutes before writing a scientific result. No energy, residual, or partial basis is claimed. The completed coefficient-core-99 anchor sweep is the authoritative comparison for this question."
+}

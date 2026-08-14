@@ -128,6 +128,18 @@ recovery it reached `-116.39614431688385 Eh`, weaker than the certified
 single-stratum `-116.398650660827 Eh` endpoint. The ensemble is not promoted,
 and emulator/physical execution remains disabled.
 
+The final zero-HQC follow-ups did not change that gate. The partial-MPS
+SU(2)-to-Sz expansion preserved probability mass but failed the strict
+occupation check expected of a converged reference, so it was used only for
+spin-graph diagnostics. Its measured-only graph sampler reached
+`-116.23501765254633 Eh` at K=100 and is a negative ablation. At K=2,500,
+expanding the measured anchor from 99 to 500, 1,000, and all 1,709 determinants
+gave progressively weaker EN results; the HCI core-500 control reached
+`-116.38198929483468 Eh`, also below the EN core-500 trajectory. The direct
+cuTensorNet and dense cross-spin attempts are runtime diagnostics without
+returned samples. These results reinforce `LOCAL_SAMPLER_WEAK`; no emulator or
+physical job is authorized.
+
 The subsequent higher-rank recovery screen kept the same frozen 99-determinant
 measured anchor and broadened the selected-CI coefficient core to 500. EN
 recovery reached `-116.39617096126682 Eh` at `K=2500`,
