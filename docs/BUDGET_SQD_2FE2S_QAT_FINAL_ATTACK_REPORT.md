@@ -279,6 +279,15 @@ The artifact is
 [`locally_optimized_double_sparse_g8_5k.json`](../results/qat_phase_b5_2fe2s/local_sampling/locally_optimized_double_sparse_g8_5k.json).
 Neither diagnostic opens the local correlated-sampler gate.
 
+A spin-balanced singles-plus-doubles optimizer was then screened with four
+orbital-rotation pairs and four mixed-spin doubles. It produced 50 unique
+determinants and an optimized energy of `-115.83406444852253 Eh`, with both
+`K=100` and `K=500` support-shortfall. An 8+8 continuation became CPU-bound
+inside the support-restricted objective and was stopped after the bounded local
+time limit without writing samples. Its diagnostic is
+[`locally_optimized_singles_doubles_8x8_5k_runtime_diagnostic.json`](../results/qat_phase_b5_2fe2s/local_sampling/locally_optimized_singles_doubles_8x8_5k_runtime_diagnostic.json).
+This closes the bounded local-optimization family; no HQC gate is opened.
+
 The retained M=1000 DMRG scratch was reopened read-only for CSF export. Both a
 `1e-4` cutoff/10,000-CSF attempt and a `1e-2` cutoff/5,000-CSF attempt were
 CPU-bound for approximately nine and five minutes, respectively, without

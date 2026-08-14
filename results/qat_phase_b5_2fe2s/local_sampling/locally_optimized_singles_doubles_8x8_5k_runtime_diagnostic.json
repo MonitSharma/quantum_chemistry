@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "status": "LOCAL_ZERO_HQC_LOCALLY_OPTIMIZED_SINGLES_DOUBLES_RUNTIME_DIAGNOSTIC",
+  "system": "2fe_2s_30e_20o",
+  "source_commit": "875ddcae2dc30f8b31a002963da34887f144e64c",
+  "command": "run_locally_optimized_singles_doubles_screen.py --shots 5000 --single-count 8 --double-count 8 --max-iterations 10 --output locally_optimized_singles_doubles_8x8_5k.json",
+  "shots_requested": 5000,
+  "single_count": 8,
+  "double_count": 8,
+  "backend": "exact sparse fixed-sector determinant rotation with support-restricted local objective",
+  "observed_runtime_bound_s": 165,
+  "raw_result_written": false,
+  "new_emulator_hqc": 0,
+  "new_physical_hqc": 0,
+  "provider_calls": 0,
+  "stop_reason": "The 8-plus-8 local angle optimization remained CPU-bound for approximately three minutes without returning samples or writing an archive, so the exact process was stopped at the bounded diagnostic limit.",
+  "interpretation": "No scientific energy, support, or validity result is claimed. The larger optimized singles-plus-doubles family is not currently a practical local-gate path under this objective implementation; it does not authorize emulator or physical execution."
+}

@@ -284,6 +284,14 @@ produced only 31 unique determinants and was support-short at `K=100` and
 [`locally_optimized_double_sparse_g8_5k.json`](results/qat_phase_b5_2fe2s/local_sampling/locally_optimized_double_sparse_g8_5k.json)
 and does not authorize execution.
 
+A spin-balanced singles-plus-doubles optimizer was also screened. The bounded
+4+4 candidate produced 50 unique determinants and an optimized energy of
+`-115.83406444852253 Eh`, remaining support-short at `K=100` and `K=500`.
+The 8+8 continuation became CPU-bound during its support-restricted objective
+and was stopped without an archive; it is recorded as a runtime diagnostic in
+[`locally_optimized_singles_doubles_8x8_5k_runtime_diagnostic.json`](results/qat_phase_b5_2fe2s/local_sampling/locally_optimized_singles_doubles_8x8_5k_runtime_diagnostic.json).
+This closes the bounded local-optimization family without opening an HQC gate.
+
 ## Current v3 confirmation gate
 
 Protocol v3 is a new prospective study, not a rewrite of v2. It tests only the
