@@ -106,6 +106,8 @@ support weight, with no K=100 recovery because of support shortfall.
 - [K=15,000 ordered determinant manifest](../results/qat_phase_b5_2fe2s/recovery/higher_rank_recovery_core500_15000_determinants.json)
 - [incremental higher-rank EN recovery, K=25,000](../results/qat_phase_b5_2fe2s/recovery/incremental_higher_rank_recovery_25000.json)
 - [K=25,000 ordered determinant manifest](../results/qat_phase_b5_2fe2s/recovery/incremental_higher_rank_recovery_25000_determinants.json)
+- [incremental higher-rank EN recovery, core=1,000, K=15,000](../results/qat_phase_b5_2fe2s/recovery/incremental_higher_rank_recovery_core1000_15000.json)
+- [core=1,000 ordered determinant manifest](../results/qat_phase_b5_2fe2s/recovery/incremental_higher_rank_recovery_core1000_15000_determinants.json)
 - [density-assisted hopping screen](../results/qat_phase_b5_2fe2s/local_sampling/density_assisted_hopping_screen.json)
 - [density-assisted hopping, 20,000-shot replay](../results/qat_phase_b5_2fe2s/local_sampling/density_assisted_hopping_s045_20k.json)
 - [rank-4 pair-transfer screen](../results/qat_phase_b5_2fe2s/local_sampling/rank4_pair_transfer_hamiltonian_core8_screen.json)

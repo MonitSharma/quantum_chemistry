@@ -216,6 +216,11 @@ policy to K=25,000 reached `-116.4199865975137 Eh` with residual
 `4.4072957475207976e-13` in 1,887.9 seconds, still 160.013 mHa above the
 local gate. No new emulator or physical execution is authorized.
 
+A matched coefficient-core-1,000 incremental recovery at K=15,000 reached
+`-116.41699031674086 Eh` with residual `5.189193469473973e-13` in 1,813.7
+seconds. It improves the core-500 K=15,000 result by 1.578 mHa, but remains
+far above the local gate and is slower than the core-500 trajectory.
+
 The heterogeneous G-J-G follow-up reordered, blocked, or angle-rolled the
 second Givens layer and used covariance-ranked cross-spin Jastrow edges. The
 full 38-pair variants hit the explicit sparse-state bound; the reduced

@@ -220,6 +220,11 @@ above the `-116.58 Eh` local gate. See
 [`incremental_higher_rank_recovery_25000.json`](results/qat_phase_b5_2fe2s/recovery/incremental_higher_rank_recovery_25000.json)
 and its ordered determinant manifest.
 
+A matched coefficient-core-1,000 recovery at `K=15000` reached
+`-116.41699031674086 Eh` with residual `5.189193469473973e-13` in 1,813.7
+seconds. It improves the core-500 `K=15000` result by 1.578 mHa, but remains
+well above the local gate and is slower than the core-500 trajectory.
+
 Two additional zero-HQC architecture diagnostics were completed. A
 density-assisted hopping layer, in which opposite-spin occupation controls a
 same-spin hop, produced 430 unique determinants at 20,000 shots but remained

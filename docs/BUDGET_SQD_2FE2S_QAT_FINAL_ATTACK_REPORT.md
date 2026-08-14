@@ -462,10 +462,17 @@ at 5,000 shots; it reached only 320--329 unique determinants and remained
 support-short at `K=500`. Spin-asymmetric scheduling is therefore not
 promoted.
 
-The attempted core-1,000 continuation to `K=15000` was stopped at a
-90-minute zero-HQC local bound without writing an archive. It is recorded only
-as a runtime diagnostic; no energy, determinant basis, or gate evidence is
-claimed from that attempt. The diagnostic is preserved in
+The coefficient-core-1,000 continuation at `K=15000` completed at
+`-116.41699031674086 Eh` with residual `5.189193469473973e-13` in 1,813.7 s.
+It improves the core-500 `K=15000` endpoint by 1.578 mHa, but remains far
+above the local gate and is slower than the core-500 trajectory. Its ordered
+determinant manifest is preserved in
+[`incremental_higher_rank_recovery_core1000_15000_determinants.json`](../results/qat_phase_b5_2fe2s/recovery/incremental_higher_rank_recovery_core1000_15000_determinants.json).
+
+The earlier attempted core-1,000 continuation to `K=15000` was stopped at a
+90-minute zero-HQC local bound without writing an archive. It remains recorded
+only as a runtime diagnostic; it is distinct from the completed incremental
+run above. The diagnostic is preserved in
 [`higher_rank_recovery_runtime_diagnostics.json`](../results/qat_phase_b5_2fe2s/recovery/higher_rank_recovery_runtime_diagnostics.json).
 
 ### Held-out guided-support graph follow-up
