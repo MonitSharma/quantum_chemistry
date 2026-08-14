@@ -199,6 +199,14 @@ does not authorize emulator or physical execution. The full provenance is in
 and
 [`canonical_givens_double_sparse_g8_d32_recovery_5000.json`](../results/qat_phase_b5_2fe2s/recovery/canonical_givens_double_sparse_g8_d32_recovery_5000.json).
 
+The archived CCSD `t2` amplitudes were also tested as an initialization-only
+alternative in a sparse paired-double sampler. The source CCSD calculation is
+unconverged and is not used as a reference. The best 5,000-shot candidate
+reached only `-116.27790115508122 Eh` at `K=500`; a 10,000-shot confirmation
+reached `-116.2776628037418 Eh` with 1,520 unique determinants. This family is
+support/energy-limited and is not QAT-ready. Its runner is
+[`run_ccsd_seeded_double_sparse_screen.py`](../scripts/qat_phase_b5/run_ccsd_seeded_double_sparse_screen.py).
+
 A 20,000-shot replay of the frozen best LUCJ candidate was also attempted with
 the direct tensor-network backend. It remained CPU-bound for more than 20
 minutes without writing an archive and was terminated; the completed 10,000-

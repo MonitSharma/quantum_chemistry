@@ -205,6 +205,15 @@ results, not QAT crossings; see
 and
 [`canonical_givens_double_sparse_g8_d32_recovery_5000.json`](results/qat_phase_b5_2fe2s/recovery/canonical_givens_double_sparse_g8_d32_recovery_5000.json).
 
+As a separate alternative, the archived unconverged CCSD `t2` amplitudes were
+used only to initialize a sparse paired-double sampler. The best 5,000-shot
+candidate reached `-116.27790115508122 Eh` at `K=500`; its 10,000-shot
+confirmation reached `-116.2776628037418 Eh` with 1,520 unique determinants.
+Because the CCSD calculation is unconverged and the sampler remains far below
+the local gate, this is a diagnostic only. See
+[`run_ccsd_seeded_double_sparse_screen.py`](scripts/qat_phase_b5/run_ccsd_seeded_double_sparse_screen.py)
+and the corresponding local-sampling artifacts.
+
 ## Current v3 confirmation gate
 
 Protocol v3 is a new prospective study, not a rewrite of v2. It tests only the
