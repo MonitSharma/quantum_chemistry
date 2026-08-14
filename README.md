@@ -228,6 +228,12 @@ screen and its factorized pair-rotation control reached at most 48 unique
 determinants at 1,000 shots. These families are preserved as negative
 diagnostics and do not open the emulator or physical gates.
 
+A heterogeneous G-J-G follow-up changed the second Givens-layer ordering and
+used covariance-ranked cross-spin Jastrow edges. The full 38-pair variants hit
+the explicit sparse-state bound. A reduced eight-pair scale-2, 5,000-shot
+confirmation reached 704--805 unique determinants but only
+`-116.2252363481581 Eh` at `K=500`; this family is also negative.
+
 To test coefficient-core sensitivity, the same 99-determinant measured anchor
 was recovered with core 1,000. It reached `-116.39786273830678 Eh` at
 `K=2500` and `-116.40578366968167 Eh` at `K=5000`, with residual

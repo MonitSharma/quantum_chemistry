@@ -28,7 +28,7 @@ that snapshot. See [the live snapshot](../results/qat_phase_b5_2fe2s/reference/t
 11. **Mixed-spin coefficient weight:** The B4 proxy carries `0.5611924673792562`; the exported Dice state carries `0.9823544196856023` mixed-spin coefficient mass. The historical physical union contained zero mixed-spin hits.
 12. **Generation-2 captured target weight:** The union of the five frozen H2 streams captured `0.26596274348181065` of the B4 proxy coefficient mass and had no overlap with the public Davidson top-512 support. These are historical-support diagnostics, not a correlated-sampler result or a full-state overlap estimate.
 13. **Why generation 2 is limited:** It is principally separate alpha/beta Gaussian Givens evolution. The exported Dice reference shows coefficient mass concentrated in rank 2-6 and `98.235%` mixed-spin support, while the historical physical support contained no mixed-spin target hits. Dice-guided path and transition-edge screens remained support-short, so the export diagnoses the missing structure but does not by itself solve circuit reachability.
-14. **Correlated sampler families built:** A 36-candidate prospective G-J-G grid (same-spin, cross-spin, combined; 1–2 Jastrow layers; 8–64 edges) and a secondary paired-double comparator.
+14. **Correlated sampler families built:** A 36-candidate prospective G-J-G grid (same-spin, cross-spin, combined; 1–2 Jastrow layers; 8–64 edges), a secondary paired-double comparator, density-assisted hopping, rank-4 pair transfer, and a heterogeneous G-J-G ordering diagnostic.
 15. **Best correlated family:** Among the four bounded candidates screened, `b5_cross_spin_jastrow_8_L1` is best by the K=100 endpoint (`-116.24795647382213 Eh`) and by B4-proxy coefficient-mass coverage (`0.5030892638725625`). A focused J8 angle scan at scales 0.5 and 2.0 did not improve the endpoint. It is not promoted as QAT-ready: the K=500 10,000-shot recovery reached only `-116.30948786955302 Eh`.
 16. **Native two-qubit interactions:** Primary G-J-G logical interaction count is `76 + J_edges × layers` before provider compilation. A concrete cross-spin J8/L1 candidate therefore has 84 logical interactions; native Quantinuum counts remain unmeasured.
 17. **Cross-spin correlation edges:** The design grid explicitly includes 8, 16, 24, 32, 48, and 64 requested cross-spin/combined edges where the available graph supports them. Every cross-spin candidate contains explicit alpha-beta Jastrow terms.
@@ -449,6 +449,14 @@ at most 48 unique determinants at 1,000 shots. These tests used canonical
 FCIDUMP-derived angles and did not inject Dice, Davidson, or DMRG determinants
 into the measured proposal space.
 
+The heterogeneous G-J-G follow-up retained the same generation-2 rotation
+budget where feasible but reordered, blocked, or angle-rolled the second
+Givens layer. It used the spatial covariance diagnostic only to rank explicit
+alpha-beta Jastrow edges. The full 38-pair variants hit the 2,000,000-state
+sparse bound. The reduced eight-pair scale-2, 5,000-shot confirmation reached
+704--805 unique determinants and at best `-116.2252363481581 Eh` at `K=500`.
+This is a negative architecture/resource diagnostic, not a QAT candidate.
+
 The attempted core-1,000 continuation to `K=15000` was stopped at a
 90-minute zero-HQC local bound without writing an archive. It is recorded only
 as a runtime diagnostic; no energy, determinant basis, or gate evidence is
@@ -527,6 +535,13 @@ scale 1.0 gave `-116.23803361302143 Eh` and `-116.23084616338173 Eh` at
 K=100, with 183 and 138 unique determinants respectively; both were still
 support-short at K=500. The J16 point is the best K100 result in this bounded
 density screen, but the shrinking support makes it unsuitable for promotion.
+
+Because the export carries an internal Fiedler ordering, a separate mapping
+diagnostic compared the sampled strings before and after the recorded
+site-to-canonical permutation. The canonical-order mapped result reached only
+`-115.1570342082545 Eh` at `K=500`; the better raw internal-order value is not a
+valid comparison to the canonical FCIDUMP Hamiltonian. This closes the
+ordering concern without promoting the partial DMRG export to a recovery source.
 
 The measured-only anchor sweep tested whether more of the frozen measured
 archive improved a fixed `K=2500` recovery. With coefficient core 99, the
@@ -680,7 +695,7 @@ execution.
 47. **QAT submission ready:** No.
 48. **Exact issue body to submit:** None should be submitted now. The required stopping state is `QAT_SUBMISSION_READY_FOR_HUMAN_REVIEW` only after a certified energy beats the refreshed live target; this condition is not met.
 49. **Strongest defensible publication claim:** “A reproducible fixed-budget BUDGET-SQD workflow generated useful determinant support on a frozen shallow circuit and showed candidate-specific fixed-budget utility on matched H2-1 evidence, while correlated-support limitations, QAT-target crossing, and chemistry-design attribution remain unresolved.”
-50. **Exact next action:** Keep execution at zero HQC; retain the corrected cuTensorNet and higher-rank measured-support recovery trajectories, and do not promote the negative J-scale, graph-size, Hamiltonian-ranked sparse-double, DMRG-informed, density-assisted-hopping, rank-4 pair-transfer, or two-stratum ensemble screens. The K=25,000 trajectory reached `-116.4199865975137 Eh` in 1,887.9 seconds but still leaves a 160.013 mHa gap to `-116.58 Eh`; the next priority is a materially better prospective correlated sampler or a demonstrably faster recovery method, not routine HQC execution. Do not request emulator costing or submit a physical job until the local gate is met.
+50. **Exact next action:** Keep execution at zero HQC; retain the corrected cuTensorNet and higher-rank measured-support recovery trajectories, and do not promote the negative J-scale, graph-size, Hamiltonian-ranked sparse-double, DMRG-informed, density-assisted-hopping, rank-4 pair-transfer, heterogeneous G-J-G, or two-stratum ensemble screens. The K=25,000 trajectory reached `-116.4199865975137 Eh` in 1,887.9 seconds but still leaves a 160.013 mHa gap to `-116.58 Eh`; the next priority is a materially better prospective correlated sampler or a demonstrably faster recovery method, not routine HQC execution. Do not request emulator costing or submit a physical job until the local gate is met.
 
 ## Current B5 gate
 

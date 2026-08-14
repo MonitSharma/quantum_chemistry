@@ -1,0 +1,80 @@
+{
+  "command": "scripts/qat_phase_b5/run_dmrg_expanded_support_diagnostic.py",
+  "environment": {
+    "numpy": "2.4.6",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "python": "3.11.13 (main, Jun  4 2025, 08:57:29) [GCC 11.4.0]"
+  },
+  "hamiltonian_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+  "interpretation": "partial/non-converged DMRG reference diagnostic; no DMRG determinant is inserted into quantum proposals or production recovery",
+  "mapped_canonical_fcidump_order": {
+    "fixed_budget_variational": {
+      "100": {
+        "converged": true,
+        "energy_Eh": -114.6384471293335,
+        "residual_norm": 4.806381911804811e-14
+      },
+      "500": {
+        "converged": true,
+        "energy_Eh": -115.1570342082545,
+        "residual_norm": 7.632017292853791e-14
+      }
+    },
+    "invalid_shots": 0,
+    "shots": 100000,
+    "unique_valid_determinants": 51851,
+    "valid_shots": 100000
+  },
+  "new_emulator_hqc": 0,
+  "new_physical_hqc": 0,
+  "ordering_indices_site_to_canonical": [
+    3,
+    2,
+    18,
+    17,
+    19,
+    16,
+    12,
+    13,
+    9,
+    10,
+    8,
+    5,
+    4,
+    6,
+    7,
+    1,
+    14,
+    11,
+    0,
+    15
+  ],
+  "provider_calls": 0,
+  "raw_internal_site_order": {
+    "fixed_budget_variational": {
+      "100": {
+        "converged": true,
+        "energy_Eh": -116.00199587624235,
+        "residual_norm": 4.871868122688675e-14
+      },
+      "500": {
+        "converged": true,
+        "energy_Eh": -116.14263047327829,
+        "residual_norm": 7.537954647016006e-14
+      }
+    },
+    "invalid_shots": 0,
+    "shots": 100000,
+    "unique_valid_determinants": 51851,
+    "valid_shots": 100000
+  },
+  "sample_count": 100000,
+  "schema_version": 1,
+  "source_commit": "ad63d4b234f70be64fe1f4f6a5e0cd2ffb2b2e04",
+  "source_extraction": "results/qat_phase_b5_2fe2s/dmrg/dmrg_reference_extraction.json",
+  "source_extraction_sha256": "ffd16e6a0bf4536910dde5b643da890a01488717ffeba0604289cf1a7e1ebd46",
+  "source_samples": "results/qat_phase_b5_2fe2s/dmrg/su2_sz_determinant_expansion_partial.npz",
+  "source_samples_sha256": "893d2bae8ab33316a9ec743b71775f73fdb9a3a08b3dcfcbcef705b7b8f27f7c",
+  "status": "LOCAL_ZERO_HQC_DMRG_EXPANDED_SUPPORT_MAPPING_DIAGNOSTIC",
+  "system": "2fe_2s_30e_20o"
+}

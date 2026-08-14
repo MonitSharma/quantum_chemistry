@@ -216,6 +216,13 @@ policy to K=25,000 reached `-116.4199865975137 Eh` with residual
 `4.4072957475207976e-13` in 1,887.9 seconds, still 160.013 mHa above the
 local gate. No new emulator or physical execution is authorized.
 
+The heterogeneous G-J-G follow-up reordered, blocked, or angle-rolled the
+second Givens layer and used covariance-ranked cross-spin Jastrow edges. The
+full 38-pair variants hit the explicit sparse-state bound; the reduced
+eight-pair scale-2, 5,000-shot confirmation reached 704--805 unique
+determinants but only `-116.2252363481581 Eh` at K=500. This family is also a
+negative zero-HQC diagnostic.
+
 Two further zero-HQC architecture diagnostics were completed. Density-assisted
 opposite-spin-controlled hopping reached 430 unique determinants at 20,000
 shots but remained K=500 support-short. Direct and factorized rank-4
