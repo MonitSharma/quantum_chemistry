@@ -162,6 +162,15 @@ genuine non-Gaussian family is therefore a negative canonical-basis sampler
 screen, not a QAT-ready result. Its full provenance is in
 [`canonical_hamiltonian_double_sparse_screen.json`](../results/qat_phase_b5_2fe2s/local_sampling/canonical_hamiltonian_double_sparse_screen.json).
 
+Combining that family with a bounded generation-2 Givens scaffold produced a
+canonical G-D-G screen. The best completed candidate was eight spatial Givens
+pairs with 32 Hamiltonian-ranked mixed-spin doubles, reaching
+`-116.27591975414113 Eh` at `K=100` from 327 unique determinants; all nine
+bounded candidates were support-short at `K=500`. Extending the scaffold to
+12 Givens pairs exceeded the explicit two-million-state local limit before
+sampling and is preserved as a runtime/state diagnostic. This secondary family
+does not open the local gate.
+
 A 20,000-shot replay of the frozen best LUCJ candidate was also attempted with
 the direct tensor-network backend. It remained CPU-bound for more than 20
 minutes without writing an archive and was terminated; the completed 10,000-
