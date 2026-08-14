@@ -58,6 +58,33 @@ edges produced no K=500 gate candidate; its best finite K=100 result was
 `-115.97361948327284 Eh`. These are zero-HQC negative design diagnostics,
 not QAT-ready circuits.
 
+The two-layer cross-spin `J8` follow-up was tested with the repository's exact
+sparse joint-state fallback after the optional CUDA-Q Python module was
+unavailable in the local environment and Aer MPS could not allocate the
+40-qubit circuit. The sparse state exceeded its explicit 2,000,000-determinant
+bound before sampling. This is a simulator/runtime diagnostic only; no energy,
+support, or gate evidence is claimed. The corrected layer-count plumbing and
+diagnostic are preserved in
+[`run_sparse_correlated_sampler_screen.py`](../scripts/qat_phase_b5/run_sparse_correlated_sampler_screen.py)
+and
+[`correlated_sampler_sparse_gjg_L2_2k.json`](../results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_sparse_gjg_L2_2k.json).
+
+After restoring the pinned CUDA-Q 0.15.0 environment, the same `J8` architecture
+was evaluated in a matched 2,000-shot depth comparison. The one-layer control
+produced 601 unique determinants and `-116.29541020609098 Eh` at `K=500`; the
+two-layer candidate produced 1,366 unique determinants but only
+`-116.28618558483937 Eh`. Matched `K=2,500` EN recovery reached
+`-116.39612357383308 Eh` for one layer and `-116.39596855859679 Eh` for two
+layers. Thus the added layer increased support but worsened the downstream
+recovery by `0.155 mHa`, and the two-layer family is not promoted. The paired
+sampler and recovery artifacts are preserved under
+`results/qat_phase_b5_2fe2s/local_sampling/` and
+`results/qat_phase_b5_2fe2s/recovery/`.
+
+A one-layer angle-scale `1.5` control produced 598 unique determinants and
+`-116.29483349643947 Eh` at `K=500`, which is `0.577 mHa` weaker than the
+matched scale-1.0 control. It was not promoted to recovery.
+
 ### Canonical-LUCJ local addendum
 
 The canonical ordering `U exp(iJ) U^dagger` is implemented explicitly and

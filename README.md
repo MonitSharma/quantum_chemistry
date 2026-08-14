@@ -70,6 +70,29 @@ were weaker. A bounded one-iteration reduced-core recovery reached
 `-116.35539948697607 Eh`, below the existing recovery-axis best, while a denser
 20-edge cross-spin architecture exceeded the local 300-second simulator limit
 without returning a sample. These diagnostics do not open the local gate.
+
+The two-layer cross-spin `J8` follow-up was also tested with the repository's
+exact sparse joint-state fallback. The state exceeded the explicit 2,000,000
+determinant simulator bound before sampling, so no energy or support claim is
+made. The corrected layer-count plumbing and runtime diagnostic are preserved
+in [`run_sparse_correlated_sampler_screen.py`](scripts/qat_phase_b5/run_sparse_correlated_sampler_screen.py)
+and [`correlated_sampler_sparse_gjg_L2_2k.json`](results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_sparse_gjg_L2_2k.json).
+
+With CUDA-Q restored, the same `J8` architecture was evaluated at 2,000 shots
+using the corrected layer count. The one-layer control produced 601 unique
+determinants and a `K=500` energy of `-116.29541020609098 Eh`; the two-layer
+candidate produced 1,366 unique determinants but a weaker `K=500` energy of
+`-116.28618558483937 Eh`. Matched `K=2,500` EN recovery gave
+`-116.39612357383308 Eh` for one layer and `-116.39596855859679 Eh` for two
+layers, so the extra layer worsened recovery by `0.155 mHa`. The two-layer
+family is not promoted. See the paired sampler and recovery artifacts in
+`results/qat_phase_b5_2fe2s/local_sampling/` and
+`results/qat_phase_b5_2fe2s/recovery/`.
+
+A one-layer angle-scale `1.5` control produced 598 unique determinants and
+`-116.29483349643947 Eh` at `K=500`, slightly weaker than the matched scale-1.0
+control by `0.577 mHa`; it was not sent to recovery.
+
 The corrected sparse EN recovery implementation was then extended beyond
 `K=500`: from a 99-determinant measured anchor it reached
 `-116.38962690304429 Eh` at 2,099 determinants and

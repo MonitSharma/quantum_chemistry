@@ -108,6 +108,7 @@ def build_spec(
         g2_edges=g_edges,
         g2_angles=tuple(float(layer) * x for x in g_angles),
         seed=20260813,
+        jastrow_layers=int(layer),
         ordering=ordering,
         source_artifacts=(str(BASE.relative_to(ROOT)), str(CORRELATIONS.relative_to(ROOT))),
         rationale=f"generation-2 {ordering} local screen; {family} Jastrow edges from partial block2 density covariance",

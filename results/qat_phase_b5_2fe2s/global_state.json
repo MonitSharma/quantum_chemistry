@@ -182,6 +182,13 @@
     "higher_rank_recovery_en_core1000_10000": "results/qat_phase_b5_2fe2s/recovery/higher_rank_recovery_core1000_10000.json",
     "higher_rank_recovery_en_core1000_10000_manifest": "results/qat_phase_b5_2fe2s/recovery/higher_rank_recovery_core1000_10000_determinants.json",
     "higher_rank_recovery_core1000_15000_runtime_diagnostic": "results/qat_phase_b5_2fe2s/recovery/higher_rank_recovery_runtime_diagnostics.json",
+    "sparse_correlated_sampler_gjg_l2_runtime_diagnostic": "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_sparse_gjg_L2_2k.json",
+    "sparse_correlated_sampler_runner": "scripts/qat_phase_b5/run_sparse_correlated_sampler_screen.py",
+    "correlated_sampler_cross8_l1_2k": "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_cross8_L1_2k.json",
+    "correlated_sampler_cross8_l2_2k": "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_cross8_L2_2k.json",
+    "correlated_sampler_cross8_l1_s1p5_2k": "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_cross8_L1_S1p5_2k.json",
+    "higher_rank_recovery_cross8_l1_2k_2500": "results/qat_phase_b5_2fe2s/recovery/higher_rank_recovery_cross8_L1_2k_2500.json",
+    "higher_rank_recovery_cross8_l2_2k_2500": "results/qat_phase_b5_2fe2s/recovery/higher_rank_recovery_cross8_L2_2k_2500.json",
     "higher_rank_recovery_runner_manifest_enabled": "scripts/qat_phase_b5/run_higher_rank_recovery_screen.py",
     "higher_rank_recovery_hci_core500_2500": "results/qat_phase_b5_2fe2s/recovery/higher_rank_recovery_core500_hci_2500.json",
     "measured_anchor_sweep_en_core99_k2500": "results/qat_phase_b5_2fe2s/recovery/measured_anchor_sweep_en_core99_k2500.json",
@@ -224,6 +231,8 @@
       ,"The matched HCI_TOP_B core-500 recovery reached -116.38198929483468 Eh at K=2500 with 2092 mixed-spin and 1363 rank-3-plus determinants. It is weaker than the EN core-500 trajectory and does not open the local gate."
       ,"The manifest-enabled EN continuation from the same 99-determinant measured anchor reached -116.41541275883344 Eh at K=15000 with residual 2.1725441789031477e-13, 12381 rank-3-plus determinants, and 13744 mixed-spin determinants. It improved K=10000 by 4.296 mHa but required 4935.5 seconds and remains 164.587 mHa above the local gate; future work should prioritize sampler quality or recovery scalability over routine HQC execution."
       ,"A core-1000 continuation to K=15000 was stopped at the explicit 90-minute zero-HQC local bound without writing an archive. It is recorded in higher_rank_recovery_runtime_diagnostics.json only; no energy or determinant basis is claimed, and the completed core-1000 K=10000 endpoint remains authoritative."
+      ,"The two-layer cross-spin J8 sampler follow-up was rerun through the corrected layer-count path using the exact sparse joint-state fallback. Its state exceeded the explicit 2,000,000-determinant bound before sampling, so it is a runtime diagnostic only and does not open the local gate."
+      ,"After restoring the pinned CUDA-Q 0.15.0 environment, matched 2,000-shot J8 depth screens produced 601 versus 1366 unique determinants for L1 versus L2. Matched EN K=2500 recovery reached -116.39612357383308 Eh for L1 and -116.39596855859679 Eh for L2; the extra layer worsened the downstream endpoint by 0.155 mHa, so L2 is not promoted."
       ,"The expanded-DMRG graph angle/ordering screen remained negative: g_j_g at scales 0.25, 1.0, and 2.0 reached K=100 energies -116.23195093825761 Eh, -116.23501765254633 Eh, and -116.22778012720282 Eh, all support-short at K=500; canonical LUCJ ordering produced only seven unique determinants. No HQC or provider calls were used."
       ,"The expanded-DMRG graph density continuation reached -116.23803361302143 Eh at K=100 for J16 and -116.23084616338173 Eh for J24, with 183 and 138 unique valid determinants; both remained support-short at K=500. The J16 point is the best K100 result in this bounded density screen, but support contracts as edge count grows and the family remains negative."
       ,"The canonical-FCIDUMP Hamiltonian-ranked mixed-spin double screen reached at best -116.27011764443014 Eh at K=100 with J32 and angle scale 0.30; all candidates were support-short at K=500. This genuine non-Gaussian family is a negative canonical-basis sampler result and does not open the local gate."
