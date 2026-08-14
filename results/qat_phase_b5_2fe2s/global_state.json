@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "latest_experiment": {
-    "name": "double_jastrow_double_sparse_screen",
+    "name": "spin_complete_double_M32_S32",
     "status": "COMPLETED_BELOW_LOCAL_GATE",
     "shots_per_candidate": 5000,
-    "candidate_count": 4,
-    "completed_candidates": 4,
+    "candidate_count": 1,
+    "completed_candidates": 1,
     "state_bound_exceeded_candidates": 0,
     "gate_decision": "KEEP_LOCAL_CORRELATED_SAMPLER_GATE_CLOSED",
-    "artifact": "results/qat_phase_b5_2fe2s/local_sampling/double_jastrow_double_sparse_screen.json",
-    "runner": "scripts/qat_phase_b5/run_double_jastrow_double_sparse_screen.py",
-    "previous_experiment": "results/qat_phase_b5_2fe2s/recovery/repeated_double_sparse_J256_weighted_recovery_2500.json",
+    "artifact": "results/qat_phase_b5_2fe2s/local_sampling/spin_complete_double_M32_S32.json",
+    "runner": "scripts/qat_phase_b5/run_spin_complete_double_sparse_screen.py",
+    "previous_experiment": "results/qat_phase_b5_2fe2s/recovery/spin_complete_double_recovery_2500.json",
     "factorized_lucj_g20_runtime_diagnostic": "results/qat_phase_b5_2fe2s/local_sampling/ccsd_factorized_lucj_g20_1k_runtime_diagnostic.json",
     "singles_doubles_8x8_runtime_diagnostic": "results/qat_phase_b5_2fe2s/local_sampling/locally_optimized_singles_doubles_8x8_5k_runtime_diagnostic.json",
     "utility_recovery": "results/qat_phase_b5_2fe2s/recovery/sampler_utility_optimization_g16_20k_recovery_2500.json",
@@ -18,19 +18,22 @@
     "balanced_ensemble_branch": "results/qat_phase_b5_2fe2s/recovery/balanced_sampler_ensemble_recovery.json",
     "rotated_measurement_branch": "results/qat_phase_b5_2fe2s/local_sampling/rotated_measurement_sparse_screen.json",
     "repeated_double_branch": "results/qat_phase_b5_2fe2s/local_sampling/repeated_double_sparse_J256_weighted.json",
-    "double_jastrow_double_branch": "results/qat_phase_b5_2fe2s/local_sampling/double_jastrow_double_sparse_screen.json"
+    "double_jastrow_double_branch": "results/qat_phase_b5_2fe2s/local_sampling/double_jastrow_double_sparse_screen.json",
+    "spin_complete_double_branch": "results/qat_phase_b5_2fe2s/local_sampling/spin_complete_double_sparse_screen.json",
+    "spin_complete_double_M32_S32": "results/qat_phase_b5_2fe2s/local_sampling/spin_complete_double_M32_S32.json",
+    "spin_complete_double_recovery": "results/qat_phase_b5_2fe2s/recovery/spin_complete_double_recovery_2500.json"
   },
   "latest_recovery_experiment": {
-    "name": "repeated_double_sparse_J256_weighted_recovery",
+    "name": "spin_complete_double_recovery",
     "status": "COMPLETED_BELOW_LOCAL_GATE",
     "anchor_size": 99,
     "coefficient_core": 500,
     "target_size": 2500,
-    "energy_Eh": -116.39582474739487,
-    "residual_norm": 2.06888647326261e-13,
-    "wall_time_s": 550.275205582,
-    "gap_to_local_gate_mHa": 184.17525260513,
-    "artifact": "results/qat_phase_b5_2fe2s/recovery/repeated_double_sparse_J256_weighted_recovery_2500.json",
+    "energy_Eh": -116.39588487217546,
+    "residual_norm": 1.2865914563637e-13,
+    "wall_time_s": 534.189826501,
+    "gap_to_local_gate_mHa": 184.11512782454,
+    "artifact": "results/qat_phase_b5_2fe2s/recovery/spin_complete_double_recovery_2500.json",
     "source_samples": "results/qat_phase_b5_2fe2s/local_sampling/repeated_double_sparse_J256_weighted.npz",
     "gate_decision": "KEEP_LOCAL_CORRELATED_SAMPLER_GATE_CLOSED"
   },
@@ -42,7 +45,7 @@
   "state": "LOCAL_SAMPLER_WEAK",
   "state_entered": "2026-08-14",
   "last_decision": "The refreshed live Tracker snapshot still records HI-VQE -116.6046821 Eh and HCI -116.605425 Eh. The public Davidson full vector remains unavailable locally, but its hash-linked natural-orbital FCIDUMP and top-512 support are now archived; the public natural top-512 projected energy is -116.48626027879892 Eh. Zero-HQC natural-basis LUCJ screens produced only 9-12 determinants. The completed target-graph G-J-G scans remained weak: the original J8 sweep reached -116.11234298462492 Eh at K=500, while J=0.30 and J=1.00 checks reached -116.08317410533223 Eh and -116.02993109268293 Eh. The 32-generator Pauli double screen hit its bounded runtime without a result. Hamiltonian-ranked sparse mixed-spin doubles were feasible but reached only -116.04562150918551 Eh when combined with the target-graph scaffold; sparse J8-J64 graph-size scans also remained support-short or below -116.0 Eh at K=500. DMRG-CSF transition-derived G-J-G and double screens remained below -116.21 Eh at K=100, and a DMRG one-RDM natural-orbital screen reached only -116.08140072685875 Eh at K=500. Natural-basis measured-only Ext-SQD recovery reached -116.31546282792279 Eh at 2,099 returned determinants. A zero-HQC union of the 10,000-shot covariance sampler and held-out guided-support sampler reached -116.37919522804992 Eh at K=2,500, 1.287 mHa weaker than its single-stratum control at -116.38048264373879 Eh; under the matched 99-anchor, eight-iteration recovery it reached -116.39614431688385 Eh at 4,099 returned determinants, weaker than the certified single-stratum endpoint -116.398650660827 Eh. The ensemble is therefore a negative ablation and is not promoted. Corrected measured-support EN recovery remains the strongest zero-HQC endpoint at -116.398650660827 Eh in a 4,099-determinant returned basis with residual 1.3167212429163494e-13 Eh. No emulator or physical execution is authorized.",
-  "latest_decision": "The repeated mixed-spin double screen reached 1,946 unique determinants at J256 and its coefficient-weighted measured-only EN recovery reached -116.39582474739487 Eh at K=2500 with residual 2.06888647326261e-13, leaving a 184.17525260513 mHa gap to the -116.58 Eh local gate. Repeating eight generators did not enlarge support beyond 20 states. A noncommuting D-J-D screen completed four candidates with 1.77-1.81 million sparse states, but the best K=500 energy was -116.19250444130799 Eh. The CUDA-Q repeated-double smoke hit the explicit 600-second local runtime bound without an archive. These are negative local diagnostics; no emulator or physical execution is authorized.",
+  "latest_decision": "The spin-complete canonical double screen added same-spin alpha-alpha and beta-beta generators to the mixed-spin pool. The 32-mixed/16-same-per-spin candidate reached -116.40411219026453 Eh at K=500 with 531 unique determinants, but matched measured-only EN recovery reached -116.39588487217546 Eh at K=2500, leaving a 184.11512782454 mHa gap to the -116.58 Eh local gate. Increasing same-spin diversity to 32 per spin worsened K=500 to -116.39367520989445 Eh. This family is negative; no emulator or physical execution is authorized.",
   "live_qat_snapshot": {
     "artifact": "results/qat_phase_b5_2fe2s/reference/tracker_live_snapshot_2026-08-14.json",
     "best_live_quantum_hybrid_energy_Eh": -116.6046821,
@@ -238,6 +241,10 @@
     "target_double_excitation_repeated_runtime_diagnostic": "results/qat_phase_b5_2fe2s/local_sampling/target_double_excitation_repeated_r2_runtime_diagnostic.json",
     "double_jastrow_double_runner": "scripts/qat_phase_b5/run_double_jastrow_double_sparse_screen.py",
     "double_jastrow_double_screen": "results/qat_phase_b5_2fe2s/local_sampling/double_jastrow_double_sparse_screen.json",
+    "spin_complete_double_runner": "scripts/qat_phase_b5/run_spin_complete_double_sparse_screen.py",
+    "spin_complete_double_screen": "results/qat_phase_b5_2fe2s/local_sampling/spin_complete_double_sparse_screen.json",
+    "spin_complete_double_M32_S32_screen": "results/qat_phase_b5_2fe2s/local_sampling/spin_complete_double_M32_S32.json",
+    "spin_complete_double_recovery_2500": "results/qat_phase_b5_2fe2s/recovery/spin_complete_double_recovery_2500.json",
     "correlated_sampler_cross8_angle_sweep_summary": "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_cross8_angle_sweep_summary.json",
     "correlated_sampler_cross8_angle_sweep_artifacts": [
       "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_cross8_scale_0p25.json",
@@ -283,6 +290,7 @@
       ,"The repeated mixed-spin double layer was screened with exact sparse fixed-sector simulation. Repeating eight selected generators did not enlarge support beyond 20 states; expanding to 256 generators reached 1,946 unique 10,000-shot determinants, but the best uniform/weighted K=500 screens were -116.20767009946118 Eh and -116.3069929957288 Eh. Measured-only EN recovery from the weighted J256 archive reached -116.39582474739487 Eh at K=2500, so this non-Gaussian family remains below the local gate."
       ,"A CUDA-Q repeated-double r2 smoke was stopped at the explicit 600-second local runtime bound without an archive; it is recorded as a runtime diagnostic only."
       ,"A noncommuting double-Jastrow-double sparse sandwich completed four 5,000-shot candidates with 1.77-1.81 million exact sparse states, but the best K=500 energy was -116.19250444130799 Eh. The added Jastrow phase did not improve downstream support utility and the branch remains negative."
+      ,"A spin-complete canonical double screen added same-spin alpha-alpha and beta-beta generators to the mixed-spin pool. The 32-mixed/16-same-per-spin candidate reached -116.40411219026453 Eh at K=500 with 531 unique determinants, but measured-only EN recovery reached -116.39588487217546 Eh at K=2500. Increasing same-spin diversity to 32 per spin worsened K=500 to -116.39367520989445 Eh, so the family remains below the local gate."
       ,"The two-layer cross-spin J8 sampler follow-up was rerun through the corrected layer-count path using the exact sparse joint-state fallback. Its state exceeded the explicit 2,000,000-determinant bound before sampling, so it is a runtime diagnostic only and does not open the local gate."
       ,"After restoring the pinned CUDA-Q 0.15.0 environment, matched 2,000-shot J8 depth screens produced 601 versus 1366 unique determinants for L1 versus L2. Matched EN K=2500 recovery reached -116.39612357383308 Eh for L1 and -116.39596855859679 Eh for L2; the extra layer worsened the downstream endpoint by 0.155 mHa, so L2 is not promoted."
       ,"The expanded-DMRG graph angle/ordering screen remained negative: g_j_g at scales 0.25, 1.0, and 2.0 reached K=100 energies -116.23195093825761 Eh, -116.23501765254633 Eh, and -116.22778012720282 Eh, all support-short at K=500; canonical LUCJ ordering produced only seven unique determinants. No HQC or provider calls were used."

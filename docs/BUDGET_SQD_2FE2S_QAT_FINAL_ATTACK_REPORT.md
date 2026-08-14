@@ -370,6 +370,18 @@ with 1.77--1.81 million exact sparse states; the best `K=500` energy was only
 fixed-budget utility, so this branch remains negative; see
 [`double_jastrow_double_sparse_screen.json`](../results/qat_phase_b5_2fe2s/local_sampling/double_jastrow_double_sparse_screen.json).
 
+Spin completeness was then tested with canonical-FCIDUMP-ranked alpha-alpha,
+beta-beta, and mixed-spin double rotations. The 32-mixed/16-same-per-spin
+candidate reached `-116.40411219026453 Eh` at `K=500` with 531 unique
+determinants, but fixed EN recovery reached only `-116.39588487217546 Eh` at
+`K=2500`. Increasing same-spin diversity to 32 per spin worsened the shallow
+screen to `-116.39367520989445 Eh`; this family is closed as negative. The
+artifacts are
+[`spin_complete_double_sparse_screen.json`](../results/qat_phase_b5_2fe2s/local_sampling/spin_complete_double_sparse_screen.json),
+[`spin_complete_double_M32_S32.json`](../results/qat_phase_b5_2fe2s/local_sampling/spin_complete_double_M32_S32.json),
+and
+[`spin_complete_double_recovery_2500.json`](../results/qat_phase_b5_2fe2s/recovery/spin_complete_double_recovery_2500.json).
+
 The retained M=1000 DMRG scratch was reopened read-only for CSF export. Both a
 `1e-4` cutoff/10,000-CSF attempt and a `1e-2` cutoff/5,000-CSF attempt were
 CPU-bound for approximately nine and five minutes, respectively, without

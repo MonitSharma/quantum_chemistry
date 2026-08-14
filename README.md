@@ -372,6 +372,17 @@ utility, so this branch also remains closed.
 [`double_jastrow_double_sparse_screen.json`](results/qat_phase_b5_2fe2s/local_sampling/double_jastrow_double_sparse_screen.json)
 records the result.
 
+Spin completeness was then tested with canonical-FCIDUMP-ranked alpha-alpha,
+beta-beta, and mixed-spin double rotations. The 32-mixed/16-same-per-spin
+candidate reached `-116.40411219026453 Eh` at `K=500` with 531 unique
+determinants, but fixed EN recovery reached only `-116.39588487217546 Eh` at
+`K=2500`. Increasing same-spin diversity to 32 per spin worsened the shallow
+screen to `-116.39367520989445 Eh`; this family is closed as negative. See
+[`spin_complete_double_sparse_screen.json`](results/qat_phase_b5_2fe2s/local_sampling/spin_complete_double_sparse_screen.json),
+[`spin_complete_double_M32_S32.json`](results/qat_phase_b5_2fe2s/local_sampling/spin_complete_double_M32_S32.json),
+and
+[`spin_complete_double_recovery_2500.json`](results/qat_phase_b5_2fe2s/recovery/spin_complete_double_recovery_2500.json).
+
 ## Current v3 confirmation gate
 
 Protocol v3 is a new prospective study, not a rewrite of v2. It tests only the
