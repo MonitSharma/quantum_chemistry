@@ -140,6 +140,11 @@ cuTensorNet and dense cross-spin attempts are runtime diagnostics without
 returned samples. These results reinforce `LOCAL_SAMPLER_WEAK`; no emulator or
 physical job is authorized.
 
+The held-out adaptive-Jastrow CUDA-Q cuTensorNet smoke also failed before
+sampling with `CUTENSORNET_STATUS_INSUFFICIENT_WORKSPACE` followed by a process
+segmentation fault. It is recorded as a runtime diagnostic only and used zero
+HQC.
+
 The subsequent higher-rank recovery screen kept the same frozen 99-determinant
 measured anchor and broadened the selected-CI coefficient core to 500. EN
 recovery reached `-116.39617096126682 Eh` at `K=2500`,
@@ -173,6 +178,13 @@ held-out adaptive Jastrow-angle runner was also added, but its two-candidate
 direct-MPS smoke exceeded 15 minutes without a completed archive. These are
 runtime/provenance diagnostics only; no emulator or physical execution is
 authorized. See [`adaptive_jastrow_runtime_diagnostic.json`](results/qat_phase_b5_2fe2s/local_sampling/adaptive_jastrow_runtime_diagnostic.json).
+
+A zero-HQC 10,000-shot continuation of the best canonical G8--D32 candidate
+produced 1,357 unique valid determinants and 6,953 mixed-spin valid shots, but
+reached only `-116.27652453047635 Eh` at `K=100` and
+`-116.28398945845589 Eh` at `K=500`. The family remains support/energy-limited;
+the shot increase did not open the local gate. See
+[`canonical_givens_double_sparse_g8_d32_10k.json`](results/qat_phase_b5_2fe2s/local_sampling/canonical_givens_double_sparse_g8_d32_10k.json).
 
 ## Current v3 confirmation gate
 

@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "status": "LOCAL_ZERO_HQC_ADAPTIVE_JASTROW_TENSORNET_WORKSPACE_FAILURE",
+  "system": "2fe_2s_30e_20o",
+  "edge_count": 8,
+  "candidate_limit": 1,
+  "design_shots": 5,
+  "confirmation_shots": 5,
+  "backend": "cudaq_tensornet",
+  "max_bond_dimension": 64,
+  "graph_source": "results/qat_phase_b5_2fe2s/correlations/expanded_dmrg_spin_graph.json",
+  "selection_policy": "held-out expanded-DMRG covariance angle family; independent design and confirmation shots",
+  "sample_archive_written": false,
+  "stop_reason": "cuTensorNet returned CUTENSORNET_STATUS_INSUFFICIENT_WORKSPACE and the process subsequently exited with a segmentation fault.",
+  "interpretation": "This is a simulator/runtime failure, not a scientific sampler result. No adaptive candidate is promoted and no recovery energy is claimed.",
+  "new_emulator_hqc": 0,
+  "new_physical_hqc": 0,
+  "provider_calls": 0,
+  "source_commit": "520e67557daae582f3cf28d904f1b2162efd3967",
+  "environment": {
+    "cudaq": "0.7.0",
+    "runtime_library_path_repaired": true,
+    "failure_code": "CUTENSORNET_STATUS_INSUFFICIENT_WORKSPACE",
+    "process_exit": "segmentation fault"
+  }
+}

@@ -171,6 +171,14 @@ bounded candidates were support-short at `K=500`. Extending the scaffold to
 sampling and is preserved as a runtime/state diagnostic. This secondary family
 does not open the local gate.
 
+A zero-HQC 10,000-shot continuation of the same G8/D32 candidate produced
+1,357 unique valid determinants and 6,953 mixed-spin valid shots. Its fixed
+subspace energies were only `-116.27652453047635 Eh` at `K=100` and
+`-116.28398945845589 Eh` at `K=500`, so the prior support shortage was not
+merely a 1,000-shot artifact. The continuation remains a negative secondary
+sampler result and is archived at
+[`canonical_givens_double_sparse_g8_d32_10k.json`](../results/qat_phase_b5_2fe2s/local_sampling/canonical_givens_double_sparse_g8_d32_10k.json).
+
 A 20,000-shot replay of the frozen best LUCJ candidate was also attempted with
 the direct tensor-network backend. It remained CPU-bound for more than 20
 minutes without writing an archive and was terminated; the completed 10,000-
@@ -326,6 +334,11 @@ HQC gate. See
 [`adaptive_jastrow_runtime_diagnostic.json`](../results/qat_phase_b5_2fe2s/local_sampling/adaptive_jastrow_runtime_diagnostic.json)
 and the runner
 [`run_adaptive_jastrow_screen.py`](../scripts/qat_phase_b5/run_adaptive_jastrow_screen.py).
+
+A separate one-candidate CUDA-Q cuTensorNet smoke failed before sampling with
+`CUTENSORNET_STATUS_INSUFFICIENT_WORKSPACE` and then a segmentation fault. It
+is preserved as a runtime diagnostic with zero HQC and no scientific result in
+[`adaptive_jastrow_tensornet_runtime_diagnostic.json`](../results/qat_phase_b5_2fe2s/local_sampling/adaptive_jastrow_tensornet_runtime_diagnostic.json).
 22. **Any local candidate reached -116.55:** No.
 23. **Any local candidate reached -116.58:** No.
 24. **Any local candidate reached -116.60:** No.
