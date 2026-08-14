@@ -598,6 +598,32 @@ same state bound before sampling. These are bounded zero-HQC diagnostics, not
 energy or recovery results, and the `LOCAL_CORRELATED_SAMPLER_GATE` remains
 closed.
 
+### Complete Dice transition and fitted-angle follow-up
+
+The earlier Dice path decomposition was followed by a complete transition
+graph: every admissible mixed-spin and same-spin double transition from each
+training determinant contributed to the scored generator pool. The best
+mixed-only screen produced 307 unique determinants and one held-out hit. The
+all-spin `G64/L1/0.30` screen produced 853 unique determinants and a K=500
+energy of `-116.2079116683 Eh`; its `G64/L2/0.15` continuation produced 896
+unique determinants and `-116.2079118632 Eh`. Both had zero held-out hits.
+
+Wrapping the same graph in four- and eight-edge prefixes of the frozen
+generation-2 Givens scaffold produced about 925 unique determinants but no
+better K=500 energy. The full 38-edge wrapper exceeded the explicit
+two-million-state bound. Measured-only EN recovery from the best Dice archive
+reached `-116.3919827980 Eh` at K=2500, while a measured union with the
+strongest existing sampler reached `-116.3911245675 Eh`; neither improves the
+certified `-116.4154127588 Eh` endpoint.
+
+Finally, Powell fitting of transition angles against the Dice training
+coefficients was tested with alternating held-out validation. Double-only and
+four-edge cases had essentially zero training overlap and only 3--30 sampled
+determinants; the full one-sided 38-edge fit exceeded a 60-second per-candidate
+bound. These results close this particular Dice-transition design family as a
+negative zero-HQC diagnostic. They do not authorize emulator or physical
+execution.
+
 22. **Any local candidate reached -116.55:** No.
 23. **Any local candidate reached -116.58:** No.
 24. **Any local candidate reached -116.60:** No.

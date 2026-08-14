@@ -66,6 +66,13 @@ one held-out hit at scale 0.15 and hit the explicit two-million-state bound at
 scale 0.20; an exact-sparse Dice covariance G-J-G continuation hit that bound
 for all 12 candidates before sampling. These remain zero-HQC diagnostics and
 do not open the local sampler gate.
+The complete Dice transition follow-up (all admissible same-/mixed-spin
+doubles, reduced Givens wrappers, measured-only recovery, and training-angle
+fitting) was also negative. The best screen reached 896 unique determinants
+and `-116.2079118632 Eh` at K=500; recovery reached `-116.3919827980 Eh`,
+below the certified `-116.4154127588 Eh` endpoint. The full Givens wrapper and
+full angle fit were runtime-limited. No emulator or physical execution is
+authorized.
 Follow-up canonical screens at J8/L2 scales 6 and 8 and J16/L2 scale 4
 produced finite direct K=100 endpoints, but all remained support-short at
 K=500. The bounded recovery-axis result therefore still favors

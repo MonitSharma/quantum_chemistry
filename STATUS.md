@@ -227,3 +227,11 @@ and one held-out hit at scale 0.15, remained support-short at K=500, and hit
 the two-million-state bound at scale 0.20. The exact-sparse Dice covariance
 G-J-G continuation hit the same bound for all 12 candidates before sampling.
 Both are recorded as bounded zero-HQC runtime/support diagnostics only.
+
+The subsequent complete Dice transition graph was also screened. Its best
+all-spin candidate reached 853--896 unique determinants but only about
+`-116.207912 Eh` at K=500 and zero held-out hits; measured-only recovery
+reached `-116.3919827980 Eh`, below the certified `-116.4154127588 Eh`
+endpoint. Reduced Givens wrappers did not improve it, the full wrapper hit the
+two-million-state bound, and training-angle fitting was either near-zero
+overlap or runtime-limited. This family is closed as a negative diagnostic.
