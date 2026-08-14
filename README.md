@@ -160,6 +160,15 @@ attempts were preserved as runtime diagnostics; none used HQC or provider
 calls. See
 [`higher_rank_recovery_summary.json`](results/qat_phase_b5_2fe2s/recovery/higher_rank_recovery_summary.json).
 
+To test coefficient-core sensitivity, the same 99-determinant measured anchor
+was recovered with core 1,000. It reached `-116.39786273830678 Eh` at
+`K=2500` and `-116.40578366968167 Eh` at `K=5000`, with residual
+`1.1967546338832335e-13`, 3,569 rank-3-plus determinants, and 4,468 mixed-spin
+determinants in the latter basis. The core-1,000 `K=5000` point improves the
+matched core-500 endpoint by 1.703 mHa but remains 174.216 mHa above the local
+gate after 1,055.6 seconds. See
+[`higher_rank_recovery_core1000_5000.json`](results/qat_phase_b5_2fe2s/recovery/higher_rank_recovery_core1000_5000.json).
+
 The bounded cross-spin Jastrow angle sweep at scales 0.25, 0.75, 1.5, and 3.0
 also remained negative: all four 1,000-shot candidates were sector-valid, but
 all were support-short at `K=500`, and their fixed `K=100` energies ranged from
@@ -178,6 +187,13 @@ held-out adaptive Jastrow-angle runner was also added, but its two-candidate
 direct-MPS smoke exceeded 15 minutes without a completed archive. These are
 runtime/provenance diagnostics only; no emulator or physical execution is
 authorized. See [`adaptive_jastrow_runtime_diagnostic.json`](results/qat_phase_b5_2fe2s/local_sampling/adaptive_jastrow_runtime_diagnostic.json).
+
+The retained M=1000 DMRG scratch was also reopened read-only for CSF export.
+Both a `1e-4` cutoff/10,000-CSF attempt and a `1e-2` cutoff/5,000-CSF attempt
+were CPU-bound for approximately nine and five minutes, respectively, without
+writing an archive. The M=1000 state therefore remains an energy-only partial
+reference; no coefficient distribution is claimed. See
+[`production_m1000_csf_export_runtime_diagnostic.json`](results/qat_phase_b5_2fe2s/dmrg/production_m1000_csf_export_runtime_diagnostic.json).
 
 A zero-HQC 10,000-shot continuation of the best canonical G8--D32 candidate
 produced 1,357 unique valid determinants and 6,953 mixed-spin valid shots, but

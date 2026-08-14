@@ -52,6 +52,12 @@ def main() -> int:
     parser.add_argument("--mps-tag", default="KET")
     parser.add_argument("--symmetry", choices=("SU2", "SZ"), default="SU2")
     parser.add_argument("--max-csf", type=int, default=10000)
+    parser.add_argument(
+        "--csf-cutoff",
+        type=float,
+        default=1e-4,
+        help="Absolute CSF coefficient cutoff passed to block2 (default: 1e-4).",
+    )
     parser.add_argument("--threads", type=int, default=8)
     parser.add_argument("--stack-mem-gb", type=float, default=8.0)
     parser.add_argument(
@@ -171,7 +177,7 @@ def main() -> int:
                 raise RuntimeError("installed block2 driver lacks get_csf_coefficients")
             configurations, coefficients = driver.get_csf_coefficients(
                 ket,
-                cutoff=1e-4,
+                cutoff=float(args.csf_cutoff),
                 max_print=int(args.max_csf),
                 fci_conv=True,
                 iprint=0,
@@ -194,7 +200,7 @@ def main() -> int:
                 "coefficient_dtype": str(coefficients.dtype),
                 "coefficient_norm_squared": float(np.sum(np.abs(coefficients) ** 2)),
                 "sha256": sha256_file(sample_path),
-                "cutoff": 1e-4,
+                "cutoff": float(args.csf_cutoff),
             }
         except Exception as exc:  # pragma: no cover - depends on block2 version
             report["warnings"].append(f"CSF coefficient extraction failed: {exc!r}")

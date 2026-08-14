@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "status": "LOCAL_ZERO_HQC_M1000_CSF_EXPORT_RUNTIME_LIMIT",
+  "system": "2fe_2s_30e_20o",
+  "source_mps": "results/qat_phase_b5_2fe2s/dmrg/production_fiedler_seed1234/2fe_2s_30e_20o/laptop_fiedler_seed1234/scratch",
+  "source_result": "results/qat_phase_b5_2fe2s/dmrg/production_fiedler_seed1234/2fe_2s_30e_20o/laptop_fiedler_seed1234/result.json",
+  "source_result_sha256": "251b6627be4ec0bfab862d6b497395b0f755c5f6666167d81bcf7cb17aca7610",
+  "canonical_fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+  "attempts": [
+    {
+      "max_csf": 10000,
+      "csf_cutoff": 0.0001,
+      "observables_skipped": true,
+      "runtime_observed_s": 540,
+      "output_written": false,
+      "termination": "Stopped after approximately nine minutes of CPU-bound extraction with no output artifact."
+    },
+    {
+      "max_csf": 5000,
+      "csf_cutoff": 0.01,
+      "observables_skipped": true,
+      "runtime_observed_s": 325,
+      "output_written": false,
+      "termination": "Stopped after approximately five minutes of CPU-bound extraction with no output artifact; higher cutoff did not remove the bottleneck."
+    }
+  ],
+  "interpretation": "The saved M=1000 DMRG MPS remains a stronger variational energy diagnostic, but coefficient export is not currently practical through the installed block2 binding. No coefficient distribution is claimed from this source.",
+  "new_emulator_hqc": 0,
+  "new_physical_hqc": 0,
+  "provider_calls": 0
+}

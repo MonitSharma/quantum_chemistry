@@ -11,6 +11,21 @@
     "artifact": "results/qat_phase_b5_2fe2s/local_sampling/ccsd_factorized_lucj_screen.json",
     "runner": "scripts/qat_phase_b5/run_ccsd_factorized_lucj_screen.py"
   },
+  "latest_recovery_experiment": {
+    "name": "higher_rank_recovery_core1000",
+    "status": "COMPLETED_BELOW_LOCAL_GATE",
+    "anchor_size": 99,
+    "coefficient_core": 1000,
+    "target_size": 5000,
+    "energy_Eh": -116.40578366968167,
+    "residual_norm": 1.1967546338832335e-13,
+    "rank_3_plus_count": 3569,
+    "mixed_spin_count": 4468,
+    "wall_time_s": 1055.5985123590003,
+    "gap_to_local_gate_mHa": 174.21633031833,
+    "artifact": "results/qat_phase_b5_2fe2s/recovery/higher_rank_recovery_core1000_5000.json",
+    "gate_decision": "KEEP_LOCAL_CORRELATED_SAMPLER_GATE_CLOSED"
+  },
   "campaign": "FINAL_2FE2S_QUANTUM_ADVANTAGE_TRACKER_ATTACK",
   "system": "2fe_2s_30e_20o",
   "branch": "main",
@@ -161,6 +176,9 @@
     "higher_rank_recovery_en_core500_10000": "results/qat_phase_b5_2fe2s/recovery/higher_rank_recovery_core500_batch1000_10000.json",
     "higher_rank_recovery_en_core500_15000": "results/qat_phase_b5_2fe2s/recovery/higher_rank_recovery_core500_15000.json",
     "higher_rank_recovery_en_core500_15000_manifest": "results/qat_phase_b5_2fe2s/recovery/higher_rank_recovery_core500_15000_determinants.json",
+    "higher_rank_recovery_en_core1000_2500": "results/qat_phase_b5_2fe2s/recovery/higher_rank_recovery_core1000_2500.json",
+    "higher_rank_recovery_en_core1000_5000": "results/qat_phase_b5_2fe2s/recovery/higher_rank_recovery_core1000_5000.json",
+    "higher_rank_recovery_en_core1000_5000_manifest": "results/qat_phase_b5_2fe2s/recovery/higher_rank_recovery_core1000_5000_determinants.json",
     "higher_rank_recovery_runner_manifest_enabled": "scripts/qat_phase_b5/run_higher_rank_recovery_screen.py",
     "higher_rank_recovery_hci_core500_2500": "results/qat_phase_b5_2fe2s/recovery/higher_rank_recovery_core500_hci_2500.json",
     "measured_anchor_sweep_en_core99_k2500": "results/qat_phase_b5_2fe2s/recovery/measured_anchor_sweep_en_core99_k2500.json",
@@ -180,7 +198,8 @@
     "adaptive_jastrow_runtime_diagnostic": "results/qat_phase_b5_2fe2s/local_sampling/adaptive_jastrow_runtime_diagnostic.json",
     "adaptive_jastrow_tensornet_runtime_diagnostic": "results/qat_phase_b5_2fe2s/local_sampling/adaptive_jastrow_tensornet_runtime_diagnostic.json",
     "production_m1000_extraction_runner": "scripts/qat_phase_b5/extract_saved_dmrg_reference.py",
-    "production_m1000_extraction_runtime_diagnostic": "results/qat_phase_b5_2fe2s/dmrg/production_m1000_extraction_runtime_diagnostic.json"
+    "production_m1000_extraction_runtime_diagnostic": "results/qat_phase_b5_2fe2s/dmrg/production_m1000_extraction_runtime_diagnostic.json",
+    "production_m1000_csf_export_runtime_diagnostic": "results/qat_phase_b5_2fe2s/dmrg/production_m1000_csf_export_runtime_diagnostic.json"
   },
   "next_gate": "LOCAL_CORRELATED_SAMPLER_GATE",
   "next_actions": [

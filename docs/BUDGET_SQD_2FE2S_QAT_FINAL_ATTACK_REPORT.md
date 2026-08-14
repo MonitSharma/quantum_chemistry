@@ -238,6 +238,24 @@ The runner and raw archive are
 and
 [`ccsd_factorized_lucj_screen.json`](../results/qat_phase_b5_2fe2s/local_sampling/ccsd_factorized_lucj_screen.json).
 
+The retained M=1000 DMRG scratch was reopened read-only for CSF export. Both a
+`1e-4` cutoff/10,000-CSF attempt and a `1e-2` cutoff/5,000-CSF attempt were
+CPU-bound for approximately nine and five minutes, respectively, without
+writing an archive. The M=1000 state remains an energy-only partial reference;
+no coefficient distribution is claimed. This runtime limitation is recorded
+in
+[`production_m1000_csf_export_runtime_diagnostic.json`](../results/qat_phase_b5_2fe2s/dmrg/production_m1000_csf_export_runtime_diagnostic.json).
+
+The frozen measured anchor was also recovered with a larger coefficient core
+of 1,000. EN_TOP_B reached `-116.39786273830678 Eh` at `K=2500` and
+`-116.40578366968167 Eh` at `K=5000`, with residual
+`1.1967546338832335e-13`. The `K=5000` basis contained 3,569 rank-3-plus and
+4,468 mixed-spin determinants and required 1,055.6 seconds. It improves the
+matched core-500 `K=5000` result by 1.703 mHa, but remains 174.216 mHa above
+the `-116.58 Eh` local gate. This is a recovery-scaling result, not a QAT
+crossing; its provenance is in
+[`higher_rank_recovery_core1000_5000.json`](../results/qat_phase_b5_2fe2s/recovery/higher_rank_recovery_core1000_5000.json).
+
 ### Held-out guided-support graph follow-up
 
 The imported 512-determinant support was split by a deterministic hash of each
