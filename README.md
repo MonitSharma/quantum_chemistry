@@ -315,6 +315,17 @@ bottleneck; see
 and
 [`sampler_utility_optimization_g16_20k_recovery_2500.json`](results/qat_phase_b5_2fe2s/recovery/sampler_utility_optimization_g16_20k_recovery_2500.json).
 
+Direct higher-rank support was tested separately with a diverse triple layer.
+Removing duplicate alpha/beta hole-particle identities increased the reachable
+support relative to the historical triple screen, but the 16- and 32-generator
+families produced only 19–50 unique determinants per 2,000-shot candidate.
+Every candidate remained support-short at `K=100` and `K=500`; no recovery was
+eligible. The zero-HQC artifact is
+[`diverse_triple_sparse_screen.json`](results/qat_phase_b5_2fe2s/local_sampling/diverse_triple_sparse_screen.json),
+with runner
+[`run_diverse_triple_sparse_screen.py`](scripts/qat_phase_b5/run_diverse_triple_sparse_screen.py).
+This closes the direct-triple proposal branch.
+
 ## Current v3 confirmation gate
 
 Protocol v3 is a new prospective study, not a rewrite of v2. It tests only the

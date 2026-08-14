@@ -314,6 +314,17 @@ artifacts are
 and
 [`sampler_utility_optimization_g16_20k_recovery_2500.json`](../results/qat_phase_b5_2fe2s/recovery/sampler_utility_optimization_g16_20k_recovery_2500.json).
 
+Direct higher-rank support was tested separately with a diverse triple layer.
+Removing duplicate alpha/beta hole-particle identities increased the reachable
+support relative to the historical triple screen, but the 16- and 32-generator
+families produced only 19–50 unique determinants per 2,000-shot candidate.
+All four candidates remained support-short at `K=100` and `K=500`, so no
+recovery was eligible. The result is preserved in
+[`diverse_triple_sparse_screen.json`](../results/qat_phase_b5_2fe2s/local_sampling/diverse_triple_sparse_screen.json)
+and its runner
+[`run_diverse_triple_sparse_screen.py`](../scripts/qat_phase_b5/run_diverse_triple_sparse_screen.py).
+This closes the direct-triple proposal branch.
+
 The retained M=1000 DMRG scratch was reopened read-only for CSF export. Both a
 `1e-4` cutoff/10,000-CSF attempt and a `1e-2` cutoff/5,000-CSF attempt were
 CPU-bound for approximately nine and five minutes, respectively, without
