@@ -163,11 +163,13 @@ calls. See
 To test coefficient-core sensitivity, the same 99-determinant measured anchor
 was recovered with core 1,000. It reached `-116.39786273830678 Eh` at
 `K=2500` and `-116.40578366968167 Eh` at `K=5000`, with residual
-`1.1967546338832335e-13`, 3,569 rank-3-plus determinants, and 4,468 mixed-spin
-determinants in the latter basis. The core-1,000 `K=5000` point improves the
-matched core-500 endpoint by 1.703 mHa but remains 174.216 mHa above the local
-gate after 1,055.6 seconds. See
-[`higher_rank_recovery_core1000_5000.json`](results/qat_phase_b5_2fe2s/recovery/higher_rank_recovery_core1000_5000.json).
+`1.1967546338832335e-13`. Extending the same run reached
+`-116.41298046540783 Eh` at `K=10000`, with residual
+`1.4840895304588785e-13`, 7,978 rank-3-plus determinants, and 9,083 mixed-spin
+determinants. The `K=10000` point improves the matched core-500 endpoint by
+1.863 mHa but remains 167.020 mHa above the local gate after 3,081.7 seconds.
+See
+[`higher_rank_recovery_core1000_10000.json`](results/qat_phase_b5_2fe2s/recovery/higher_rank_recovery_core1000_10000.json).
 
 The bounded cross-spin Jastrow angle sweep at scales 0.25, 0.75, 1.5, and 3.0
 also remained negative: all four 1,000-shot candidates were sector-valid, but

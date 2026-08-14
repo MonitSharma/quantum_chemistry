@@ -249,12 +249,13 @@ in
 The frozen measured anchor was also recovered with a larger coefficient core
 of 1,000. EN_TOP_B reached `-116.39786273830678 Eh` at `K=2500` and
 `-116.40578366968167 Eh` at `K=5000`, with residual
-`1.1967546338832335e-13`. The `K=5000` basis contained 3,569 rank-3-plus and
-4,468 mixed-spin determinants and required 1,055.6 seconds. It improves the
-matched core-500 `K=5000` result by 1.703 mHa, but remains 174.216 mHa above
-the `-116.58 Eh` local gate. This is a recovery-scaling result, not a QAT
-crossing; its provenance is in
-[`higher_rank_recovery_core1000_5000.json`](../results/qat_phase_b5_2fe2s/recovery/higher_rank_recovery_core1000_5000.json).
+`1.1967546338832335e-13`. Extending the same run reached
+`-116.41298046540783 Eh` at `K=10000`, with residual
+`1.4840895304588785e-13`, 7,978 rank-3-plus and 9,083 mixed-spin determinants
+after 3,081.7 seconds. It improves the matched core-500 `K=10000` result by
+1.863 mHa, but remains 167.020 mHa above the `-116.58 Eh` local gate. This is
+a recovery-scaling result, not a QAT crossing; its provenance is in
+[`higher_rank_recovery_core1000_10000.json`](../results/qat_phase_b5_2fe2s/recovery/higher_rank_recovery_core1000_10000.json).
 
 ### Held-out guided-support graph follow-up
 
