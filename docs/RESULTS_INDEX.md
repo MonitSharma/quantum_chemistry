@@ -106,6 +106,10 @@ support weight, with no K=100 recovery because of support shortfall.
 - [higher-rank semantic replay diagnostic](../results/qat_phase_b5_2fe2s/recovery/higher_rank_recovery_core500_batch1000_5000_optimized.json)
 - [CCSD-seeded LUCJ local runtime diagnostic](../results/qat_phase_b5_2fe2s/local_sampling/ccsd_seeded_lucj_runtime_diagnostic.json)
 - [cross-spin Jastrow angle-sweep summary](../results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_cross8_angle_sweep_summary.json)
+- [adaptive Jastrow-angle runner](../scripts/qat_phase_b5/run_adaptive_jastrow_screen.py)
+- [adaptive Jastrow runtime diagnostic](../results/qat_phase_b5_2fe2s/local_sampling/adaptive_jastrow_runtime_diagnostic.json)
+- [production M=1000 MPS extraction runner](../scripts/qat_phase_b5/extract_saved_dmrg_reference.py)
+- [production M=1000 MPS extraction runtime diagnostic](../results/qat_phase_b5_2fe2s/dmrg/production_m1000_extraction_runtime_diagnostic.json)
 - [B5 recovery table](../results/qat_phase_b5_2fe2s/tables/table_06_recovery.csv)
 
 | Question | Answer | Evidence |

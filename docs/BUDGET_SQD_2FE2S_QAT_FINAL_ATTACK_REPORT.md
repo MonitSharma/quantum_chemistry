@@ -301,6 +301,31 @@ double-factorization was restricted to the held-out cross-spin graph. The
 principled LUCJ screen was support-short at K=100, and the corresponding MP2
 phases on the fixed generation-2 Givens scaffold produced only two unique
 determinants. Neither direction opens the local gate.
+
+### Production-MPS extraction and adaptive-angle runtime diagnostics
+
+The completed production block2 M=1000 MPS was reopened in a separate output
+directory so the original scratch state remained untouched. The first export
+raised a block2 assertion in the SU(2) one-RDM path. The extractor was repaired
+to record optional observable failures and to support `--skip-observables`, but
+the optional-RDM retry exceeded 17 minutes and the CSF-only retry exceeded a
+15-minute local bound without writing an archive. Consequently, no production
+M=1000 coefficient or RDM artifact is claimed; the existing partial-MPS
+diagnostics remain the authoritative correlation source. The attempt ledger is
+preserved in
+[`production_m1000_extraction_runtime_diagnostic.json`](../results/qat_phase_b5_2fe2s/dmrg/production_m1000_extraction_runtime_diagnostic.json).
+
+A new adaptive cross-spin Jastrow runner was implemented using only the
+held-out covariance graph. It freezes the edge set, screens a prospectively
+seeded angle family on design shots, and reserves independent confirmation
+shots; it never injects public, DMRG, or measured determinants. Its two-
+candidate direct-MPS smoke remained CPU-bound for approximately 15 minutes
+without a completed sample archive. This is a simulator runtime diagnostic,
+not a sampler result, and it does not change `LOCAL_SAMPLER_WEAK` or open any
+HQC gate. See
+[`adaptive_jastrow_runtime_diagnostic.json`](../results/qat_phase_b5_2fe2s/local_sampling/adaptive_jastrow_runtime_diagnostic.json)
+and the runner
+[`run_adaptive_jastrow_screen.py`](../scripts/qat_phase_b5/run_adaptive_jastrow_screen.py).
 22. **Any local candidate reached -116.55:** No.
 23. **Any local candidate reached -116.58:** No.
 24. **Any local candidate reached -116.60:** No.

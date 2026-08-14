@@ -155,7 +155,11 @@
       "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_cross8_scale_0p75.json",
       "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_cross8_scale_1p5.json",
       "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_cross8_scale_3p0.json"
-    ]
+    ],
+    "adaptive_jastrow_runner": "scripts/qat_phase_b5/run_adaptive_jastrow_screen.py",
+    "adaptive_jastrow_runtime_diagnostic": "results/qat_phase_b5_2fe2s/local_sampling/adaptive_jastrow_runtime_diagnostic.json",
+    "production_m1000_extraction_runner": "scripts/qat_phase_b5/extract_saved_dmrg_reference.py",
+    "production_m1000_extraction_runtime_diagnostic": "results/qat_phase_b5_2fe2s/dmrg/production_m1000_extraction_runtime_diagnostic.json"
   },
   "next_gate": "LOCAL_CORRELATED_SAMPLER_GATE",
   "next_actions": [
@@ -180,5 +184,7 @@
       ,"The expanded-DMRG graph density continuation reached -116.23803361302143 Eh at K=100 for J16 and -116.23084616338173 Eh for J24, with 183 and 138 unique valid determinants; both remained support-short at K=500. The J16 point is the best K100 result in this bounded density screen, but support contracts as edge count grows and the family remains negative."
       ,"The canonical-FCIDUMP Hamiltonian-ranked mixed-spin double screen reached at best -116.27011764443014 Eh at K=100 with J32 and angle scale 0.30; all candidates were support-short at K=500. This genuine non-Gaussian family is a negative canonical-basis sampler result and does not open the local gate."
       ,"The canonical Givens-double-Givens secondary family reached at best -116.27591975414113 Eh at K=100 for eight spatial Givens pairs and 32 Hamiltonian-ranked doubles, with 327 unique determinants; all nine candidates were support-short at K=500. A 12-pair continuation exceeded the explicit two-million-state local limit and produced no samples. This family is not promoted."
+      ,"The production M=1000 MPS export was attempted in a separate diagnostic directory. Block2 raised an assertion on the SU(2) 1-RDM path and the optional-RDM retry exceeded 17 minutes; a CSF-only retry also exceeded a 15-minute bound without an archive. The extractor was repaired to record optional-observable failures and support CSF-only mode, but no production-MPS coefficient or RDM artifact is claimed."
+      ,"A held-out adaptive cross-spin Jastrow-angle runner was added with independent design and confirmation shots and no determinant injection. Its two-candidate CUDA-Q direct-MPS smoke remained CPU-bound for approximately 15 minutes without a completed archive, so this is recorded as a runtime diagnostic and does not open the local gate."
    ]
 }

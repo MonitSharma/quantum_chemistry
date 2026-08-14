@@ -162,6 +162,18 @@ all were support-short at `K=500`, and their fixed `K=100` energies ranged from
 and is recorded in
 [`correlated_sampler_cross8_angle_sweep_summary.json`](results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_cross8_angle_sweep_summary.json).
 
+The canonical Hamiltonian-ranked Givens--double--Givens follow-up reached
+`-116.27591975414113 Eh` at `K=100` with 327 unique determinants; all nine
+bounded candidates were support-short at `K=500`, and a 12-pair continuation
+hit its explicit two-million-state limit. The production M=1000 block2 MPS
+was reopened in a separate diagnostic directory, but its optional RDM export
+and CSF-only retry exceeded bounded local limits without an archive. The
+extractor now records those failures and supports CSF-only mode. A new
+held-out adaptive Jastrow-angle runner was also added, but its two-candidate
+direct-MPS smoke exceeded 15 minutes without a completed archive. These are
+runtime/provenance diagnostics only; no emulator or physical execution is
+authorized. See [`adaptive_jastrow_runtime_diagnostic.json`](results/qat_phase_b5_2fe2s/local_sampling/adaptive_jastrow_runtime_diagnostic.json).
+
 ## Current v3 confirmation gate
 
 Protocol v3 is a new prospective study, not a rewrite of v2. It tests only the

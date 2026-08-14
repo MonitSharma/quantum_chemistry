@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "status": "LOCAL_ZERO_HQC_ADAPTIVE_JASTROW_RUNTIME_LIMIT",
+  "system": "2fe_2s_30e_20o",
+  "edge_count": 8,
+  "candidate_limit": 2,
+  "design_shots": 10,
+  "confirmation_shots": 10,
+  "backend": "cudaq_direct_mps",
+  "max_bond_dimension": 64,
+  "graph_source": "results/qat_phase_b5_2fe2s/correlations/expanded_dmrg_spin_graph.json",
+  "selection_policy": "held-out expanded-DMRG covariance angle family; independent design and confirmation shots",
+  "sample_archive_written": false,
+  "stop_reason": "The two-candidate smoke remained CPU-bound for approximately 15 minutes without returning a completed archive. The process was stopped at the local diagnostic bound.",
+  "interpretation": "This is a simulator/runtime limitation, not a scientific sampler result. No adaptive candidate is promoted and no recovery energy is claimed.",
+  "new_emulator_hqc": 0,
+  "new_physical_hqc": 0,
+  "provider_calls": 0,
+  "source_commit": "8d13afaf94f1c05608a0cd65e029f836594044b7",
+  "environment": {
+    "cudaq": "0.7.0",
+    "runtime_library_path_repaired": true,
+    "qiskit_free_direct_kernel": true
+  }
+}

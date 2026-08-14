@@ -54,6 +54,22 @@ def main() -> int:
     parser.add_argument("--max-csf", type=int, default=10000)
     parser.add_argument("--threads", type=int, default=8)
     parser.add_argument("--stack-mem-gb", type=float, default=8.0)
+    parser.add_argument(
+        "--source-status",
+        default="PARTIAL_NON_CONVERGED_MPS",
+        help="Recorded convergence status of the source MPS; this tool never promotes it to a converged reference.",
+    )
+    parser.add_argument(
+        "--source-warning",
+        action="append",
+        default=[],
+        help="Additional provenance warning to preserve in the extraction report.",
+    )
+    parser.add_argument(
+        "--skip-observables",
+        action="store_true",
+        help="Skip one-/two-RDM and optional orbital diagnostics when only CSF coefficients are needed.",
+    )
     args = parser.parse_args()
 
     fcidump = args.fcidump.expanduser().resolve()
@@ -97,6 +113,7 @@ def main() -> int:
         "scratch": str(scratch),
         "mps_tag": args.mps_tag,
         "symmetry": args.symmetry,
+        "source_status": args.source_status,
         "n_sites": n_sites,
         "n_electrons": int(driver.n_elec),
         "two_s": int(driver.spin),
@@ -111,36 +128,42 @@ def main() -> int:
         "observables": {},
         "optional_diagnostics": {},
         "warnings": [
-            "The source MPS was recorded as partial/non-converged at bond dimensions 250 and 500.",
+            "The source MPS is retained as a diagnostic and is not promoted to a converged target-state reference.",
             "Observables from this MPS are diagnostic and must not be promoted to a converged reference energy.",
-        ],
+        ] + [str(item) for item in args.source_warning],
     }
 
-    one_pdm = np.asarray(driver.get_1pdm(ket, iprint=0))
-    report["observables"]["one_pdm"] = write_array(out / "one_pdm.npy", one_pdm)
-    try:
-        two_pdm = np.asarray(driver.get_2pdm(ket, iprint=0))
-        report["observables"]["two_pdm"] = write_array(out / "two_pdm.npy", two_pdm)
-    except Exception as exc:  # pragma: no cover - depends on block2 build
-        report["warnings"].append(f"two_pdm extraction failed: {exc!r}")
+    if args.skip_observables:
+        report["warnings"].append("RDM and optional orbital diagnostics were explicitly skipped.")
+    else:
+        try:
+            one_pdm = np.asarray(driver.get_1pdm(ket, iprint=0))
+            report["observables"]["one_pdm"] = write_array(out / "one_pdm.npy", one_pdm)
+        except Exception as exc:  # pragma: no cover - depends on block2 symmetry bindings
+            report["warnings"].append(f"one_pdm extraction failed: {exc!r}")
+        try:
+            two_pdm = np.asarray(driver.get_2pdm(ket, iprint=0))
+            report["observables"]["two_pdm"] = write_array(out / "two_pdm.npy", two_pdm)
+        except Exception as exc:  # pragma: no cover - depends on block2 build
+            report["warnings"].append(f"two_pdm extraction failed: {exc!r}")
 
-    try:
-        entropies = np.asarray(driver.get_orbital_entropies_use_npdm(ket, orb_type=1, iprint=0))
-        report["optional_diagnostics"]["single_orbital_entropies"] = write_array(
-            out / "single_orbital_entropies.npy", entropies
-        )
-    except Exception as exc:  # pragma: no cover - depends on block2 pybind
-        report["warnings"].append(f"single-orbital entropy extraction failed: {exc!r}")
+        try:
+            entropies = np.asarray(driver.get_orbital_entropies_use_npdm(ket, orb_type=1, iprint=0))
+            report["optional_diagnostics"]["single_orbital_entropies"] = write_array(
+                out / "single_orbital_entropies.npy", entropies
+            )
+        except Exception as exc:  # pragma: no cover - depends on block2 pybind
+            report["warnings"].append(f"single-orbital entropy extraction failed: {exc!r}")
 
-    try:
-        interaction = np.asarray(
-            driver.get_orbital_interaction_matrix(ket, use_npdm=True, iprint=0)
-        )
-        report["optional_diagnostics"]["orbital_interaction_matrix"] = write_array(
-            out / "orbital_interaction_matrix.npy", interaction
-        )
-    except Exception as exc:  # pragma: no cover - depends on block2 pybind
-        report["warnings"].append(f"orbital interaction extraction failed: {exc!r}")
+        try:
+            interaction = np.asarray(
+                driver.get_orbital_interaction_matrix(ket, use_npdm=True, iprint=0)
+            )
+            report["optional_diagnostics"]["orbital_interaction_matrix"] = write_array(
+                out / "orbital_interaction_matrix.npy", interaction
+            )
+        except Exception as exc:  # pragma: no cover - depends on block2 pybind
+            report["warnings"].append(f"orbital interaction extraction failed: {exc!r}")
 
     if args.max_csf > 0:
         try:
