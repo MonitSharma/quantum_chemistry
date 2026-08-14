@@ -153,6 +153,15 @@ energy was available. The layer used no public/DMRG support and spent zero
 HQC; it is recorded as a negative architecture ablation in
 [`hamiltonian_triple_sparse_screen.json`](../results/qat_phase_b5_2fe2s/local_sampling/hamiltonian_triple_sparse_screen.json).
 
+The secondary mixed-spin double-rotation family was also rerun against the
+canonical Tracker FCIDUMP rather than the separate natural-orbital diagnostic
+basis. The J32 candidates produced at most 180 unique measured determinants;
+the best fixed-budget value was `-116.27011764443014 Eh` at `K=100` for
+angle scale 0.30, and all candidates were support-short at `K=500`. This
+genuine non-Gaussian family is therefore a negative canonical-basis sampler
+screen, not a QAT-ready result. Its full provenance is in
+[`canonical_hamiltonian_double_sparse_screen.json`](../results/qat_phase_b5_2fe2s/local_sampling/canonical_hamiltonian_double_sparse_screen.json).
+
 A 20,000-shot replay of the frozen best LUCJ candidate was also attempted with
 the direct tensor-network backend. It remained CPU-bound for more than 20
 minutes without writing an archive and was terminated; the completed 10,000-
