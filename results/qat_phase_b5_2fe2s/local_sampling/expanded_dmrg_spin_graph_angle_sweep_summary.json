@@ -46,7 +46,27 @@
       "mixed_spin_valid_shots": 0,
       "K100_energy_Eh": null,
       "K500_status": "support_shortfall"
+    },
+    {
+      "artifact": "results/qat_phase_b5_2fe2s/local_sampling/expanded_dmrg_spin_graph_signed_j16_mps64.json",
+      "ordering": "g_j_g",
+      "jastrow_scale": 1.0,
+      "jastrow_edges": 16,
+      "unique_valid_determinants": 183,
+      "mixed_spin_valid_shots": 141,
+      "K100_energy_Eh": -116.23803361302143,
+      "K500_status": "support_shortfall"
+    },
+    {
+      "artifact": "results/qat_phase_b5_2fe2s/local_sampling/expanded_dmrg_spin_graph_signed_j24_mps64.json",
+      "ordering": "g_j_g",
+      "jastrow_scale": 1.0,
+      "jastrow_edges": 24,
+      "unique_valid_determinants": 138,
+      "mixed_spin_valid_shots": 102,
+      "K100_energy_Eh": -116.23084616338173,
+      "K500_status": "support_shortfall"
     }
   ],
-  "interpretation": "The partial-MPS graph's g_j_g scale-1 point is the best of this bounded axis, but all candidates remain support-short at K=500. Canonical LUCJ ordering collapses to seven unique determinants in this screen. This is a negative local sampler ablation and does not open the local gate."
+  "interpretation": "The partial-MPS graph's g_j_g J16 point is the best K100 result in this bounded density/angle/ordering screen, but its support contracts from 284 unique determinants at J8 scale 0.25 to 138 at J24 and every candidate remains support-short at K=500. Canonical LUCJ ordering collapses to seven unique determinants in this screen. This is a negative local sampler ablation and does not open the local gate."
 }

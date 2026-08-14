@@ -89,6 +89,8 @@
     "expanded_dmrg_spin_graph_scale025": "results/qat_phase_b5_2fe2s/local_sampling/expanded_dmrg_spin_graph_signed_j8_mps64_s025.json",
     "expanded_dmrg_spin_graph_scale2": "results/qat_phase_b5_2fe2s/local_sampling/expanded_dmrg_spin_graph_signed_j8_mps64_s2.json",
     "expanded_dmrg_spin_graph_lucj_ordering": "results/qat_phase_b5_2fe2s/local_sampling/expanded_dmrg_spin_graph_signed_j8_mps64_lucj.json",
+    "expanded_dmrg_spin_graph_j16": "results/qat_phase_b5_2fe2s/local_sampling/expanded_dmrg_spin_graph_signed_j16_mps64.json",
+    "expanded_dmrg_spin_graph_j24": "results/qat_phase_b5_2fe2s/local_sampling/expanded_dmrg_spin_graph_signed_j24_mps64.json",
     "expanded_dmrg_spin_graph_direct_runtime_diagnostic": "results/qat_phase_b5_2fe2s/local_sampling/expanded_dmrg_spin_graph_direct_runtime_diagnostic.json",
     "su2_sz_expansion_partial": "results/qat_phase_b5_2fe2s/dmrg/su2_sz_determinant_expansion_partial.json",
     "cross_spin_architecture_runner": "scripts/qat_phase_b5/run_cross_spin_architecture_screen.py",
@@ -170,5 +172,6 @@
       ,"The matched HCI_TOP_B core-500 recovery reached -116.38198929483468 Eh at K=2500 with 2092 mixed-spin and 1363 rank-3-plus determinants. It is weaker than the EN core-500 trajectory and does not open the local gate."
       ,"The manifest-enabled EN continuation from the same 99-determinant measured anchor reached -116.41541275883344 Eh at K=15000 with residual 2.1725441789031477e-13, 12381 rank-3-plus determinants, and 13744 mixed-spin determinants. It improved K=10000 by 4.296 mHa but required 4935.5 seconds and remains 164.587 mHa above the local gate; future work should prioritize sampler quality or recovery scalability over routine HQC execution."
       ,"The expanded-DMRG graph angle/ordering screen remained negative: g_j_g at scales 0.25, 1.0, and 2.0 reached K=100 energies -116.23195093825761 Eh, -116.23501765254633 Eh, and -116.22778012720282 Eh, all support-short at K=500; canonical LUCJ ordering produced only seven unique determinants. No HQC or provider calls were used."
+      ,"The expanded-DMRG graph density continuation reached -116.23803361302143 Eh at K=100 for J16 and -116.23084616338173 Eh for J24, with 183 and 138 unique valid determinants; both remained support-short at K=500. The J16 point is the best K100 result in this bounded density screen, but support contracts as edge count grows and the family remains negative."
    ]
 }

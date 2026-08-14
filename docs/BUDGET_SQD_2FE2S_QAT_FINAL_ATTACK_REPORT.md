@@ -238,7 +238,11 @@ The bounded `g_j_g` scale checks at `0.25` and `2.0` reached
 remained support-short at `K=500`. The canonical LUCJ ordering on the same
 J8 graph produced only seven unique determinants and no mixed-spin shots.
 The scale-1 `g_j_g` point remains the best of this axis, but the complete
-angle/ordering screen is negative.
+angle/ordering screen is negative. Increasing the graph to J16 and J24 at
+scale 1.0 gave `-116.23803361302143 Eh` and `-116.23084616338173 Eh` at
+K=100, with 183 and 138 unique determinants respectively; both were still
+support-short at K=500. The J16 point is the best K100 result in this bounded
+density screen, but the shrinking support makes it unsuitable for promotion.
 
 The measured-only anchor sweep tested whether more of the frozen measured
 archive improved a fixed `K=2500` recovery. With coefficient core 99, the

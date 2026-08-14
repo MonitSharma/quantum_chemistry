@@ -76,6 +76,8 @@ support weight, with no K=100 recovery because of support shortfall.
 - [expanded-DMRG graph angle/ordering summary](../results/qat_phase_b5_2fe2s/local_sampling/expanded_dmrg_spin_graph_angle_sweep_summary.json)
 - [expanded-DMRG graph scale 0.25](../results/qat_phase_b5_2fe2s/local_sampling/expanded_dmrg_spin_graph_signed_j8_mps64_s025.json)
 - [expanded-DMRG graph scale 2](../results/qat_phase_b5_2fe2s/local_sampling/expanded_dmrg_spin_graph_signed_j8_mps64_s2.json)
+- [expanded-DMRG graph J16](../results/qat_phase_b5_2fe2s/local_sampling/expanded_dmrg_spin_graph_signed_j16_mps64.json)
+- [expanded-DMRG graph J24](../results/qat_phase_b5_2fe2s/local_sampling/expanded_dmrg_spin_graph_signed_j24_mps64.json)
 - [expanded-DMRG graph canonical-LUCJ ordering](../results/qat_phase_b5_2fe2s/local_sampling/expanded_dmrg_spin_graph_signed_j8_mps64_lucj.json)
 - [expanded-DMRG direct runtime diagnostic](../results/qat_phase_b5_2fe2s/local_sampling/expanded_dmrg_spin_graph_direct_runtime_diagnostic.json)
 - [dense cross-spin scale-1 runtime diagnostic](../results/qat_phase_b5_2fe2s/local_sampling/cross_spin_architecture_scale1_runtime_diagnostic.json)
