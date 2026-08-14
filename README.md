@@ -305,6 +305,15 @@ artifacts are
 and
 [`sampler_utility_optimization_g16_recovery_2500.json`](results/qat_phase_b5_2fe2s/recovery/sampler_utility_optimization_g16_recovery_2500.json).
 This closes the bounded utility-objective test without opening the local gate.
+A 20,000-shot confirmation of the same optimized state produced 92 unique
+determinants. Recovery from those 92 measured anchors reached
+`-116.39192684877905 Eh` at `K=2500` with residual `3.046630568885e-13`, only
+0.361 mHa better than the 5,000-shot confirmation and still 188.073 mHa above
+the local gate. The larger shot count therefore does not solve the support
+bottleneck; see
+[`sampler_utility_optimization_g16_20k.json`](results/qat_phase_b5_2fe2s/local_sampling/sampler_utility_optimization_g16_20k.json)
+and
+[`sampler_utility_optimization_g16_20k_recovery_2500.json`](results/qat_phase_b5_2fe2s/recovery/sampler_utility_optimization_g16_20k_recovery_2500.json).
 
 ## Current v3 confirmation gate
 

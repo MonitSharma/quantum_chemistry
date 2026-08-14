@@ -303,6 +303,16 @@ gate. The full provenance is in
 and
 [`sampler_utility_optimization_g16_recovery_2500.json`](../results/qat_phase_b5_2fe2s/recovery/sampler_utility_optimization_g16_recovery_2500.json).
 This utility-objective family is not promoted.
+A 20,000-shot confirmation of the same optimized state produced 92 unique
+determinants. Recovery from those measured anchors reached
+`-116.39192684877905 Eh` at `K=2500`, with residual
+`3.046630568885e-13`, an improvement of only 0.361 mHa over the 5,000-shot
+confirmation and a remaining 188.073 mHa gap to the local gate. The increase in
+shots therefore does not resolve the support bottleneck. The confirmation
+artifacts are
+[`sampler_utility_optimization_g16_20k.json`](../results/qat_phase_b5_2fe2s/local_sampling/sampler_utility_optimization_g16_20k.json)
+and
+[`sampler_utility_optimization_g16_20k_recovery_2500.json`](../results/qat_phase_b5_2fe2s/recovery/sampler_utility_optimization_g16_20k_recovery_2500.json).
 
 The retained M=1000 DMRG scratch was reopened read-only for CSF export. Both a
 `1e-4` cutoff/10,000-CSF attempt and a `1e-2` cutoff/5,000-CSF attempt were
