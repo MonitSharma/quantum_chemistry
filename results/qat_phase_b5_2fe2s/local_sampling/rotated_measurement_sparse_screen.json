@@ -1,0 +1,442 @@
+{
+  "base_candidate": "generation_2_hybrid_angle_3",
+  "command": "/mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/scripts/qat_phase_b5/run_rotated_measurement_sparse_screen.py --shots 2000 --jastrow-counts 8 --jastrow-layers 1 2 --measurement-counts 8 12 --angle-scales 0.15 0.30 --max-states 2000000 --output results/qat_phase_b5_2fe2s/local_sampling/rotated_measurement_sparse_screen.json",
+  "environment": {
+    "numpy": "2.4.6",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "python": "3.11.13 (main, Jun  4 2025, 08:57:29) [GCC 11.4.0]"
+  },
+  "fcidump_sha256": "adb401872023da5b0345ac473a121961d0553f9ddaaa808072423b0a6b24b2aa",
+  "fcidump_source": "results/qat_phase_b5_2fe2s/reference/public_natural_orbital.fcidump",
+  "max_states": 2000000,
+  "new_emulator_hqc": 0,
+  "new_physical_hqc": 0,
+  "provider_calls": 0,
+  "raw_sample_archive": "results/qat_phase_b5_2fe2s/local_sampling/rotated_measurement_sparse_screen.npz",
+  "recovery_policy": "frequency-ranked measured support only; no public determinant padding",
+  "results": [
+    {
+      "candidate_id": "rotated_measurement_cross8_L1_M8_S0.15",
+      "error": "sparse state exceeded max_states=2000000 (2125290)",
+      "jastrow_count": 8,
+      "jastrow_layers": 1,
+      "measurement_angle_scale": 0.15,
+      "measurement_edge_count": 8,
+      "measurement_spatial_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "status": "state_bound_exceeded",
+      "wall_time_s": 10.726054379
+    },
+    {
+      "candidate_id": "rotated_measurement_cross8_L1_M8_S0.3",
+      "error": "sparse state exceeded max_states=2000000 (2125290)",
+      "jastrow_count": 8,
+      "jastrow_layers": 1,
+      "measurement_angle_scale": 0.3,
+      "measurement_edge_count": 8,
+      "measurement_spatial_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "status": "state_bound_exceeded",
+      "wall_time_s": 10.457286778
+    },
+    {
+      "candidate_id": "rotated_measurement_cross8_L1_M12_S0.15",
+      "error": "sparse state exceeded max_states=2000000 (2125290)",
+      "jastrow_count": 8,
+      "jastrow_layers": 1,
+      "measurement_angle_scale": 0.15,
+      "measurement_edge_count": 12,
+      "measurement_spatial_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ]
+      ],
+      "status": "state_bound_exceeded",
+      "wall_time_s": 10.470454593000003
+    },
+    {
+      "candidate_id": "rotated_measurement_cross8_L1_M12_S0.3",
+      "error": "sparse state exceeded max_states=2000000 (2125290)",
+      "jastrow_count": 8,
+      "jastrow_layers": 1,
+      "measurement_angle_scale": 0.3,
+      "measurement_edge_count": 12,
+      "measurement_spatial_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ]
+      ],
+      "status": "state_bound_exceeded",
+      "wall_time_s": 10.377771771000006
+    },
+    {
+      "candidate_id": "rotated_measurement_cross8_L2_M8_S0.15",
+      "error": "sparse state exceeded max_states=2000000 (2125290)",
+      "jastrow_count": 8,
+      "jastrow_layers": 2,
+      "measurement_angle_scale": 0.15,
+      "measurement_edge_count": 8,
+      "measurement_spatial_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "status": "state_bound_exceeded",
+      "wall_time_s": 10.342782648000004
+    },
+    {
+      "candidate_id": "rotated_measurement_cross8_L2_M8_S0.3",
+      "error": "sparse state exceeded max_states=2000000 (2125290)",
+      "jastrow_count": 8,
+      "jastrow_layers": 2,
+      "measurement_angle_scale": 0.3,
+      "measurement_edge_count": 8,
+      "measurement_spatial_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "status": "state_bound_exceeded",
+      "wall_time_s": 10.542823606999995
+    },
+    {
+      "candidate_id": "rotated_measurement_cross8_L2_M12_S0.15",
+      "error": "sparse state exceeded max_states=2000000 (2125290)",
+      "jastrow_count": 8,
+      "jastrow_layers": 2,
+      "measurement_angle_scale": 0.15,
+      "measurement_edge_count": 12,
+      "measurement_spatial_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ]
+      ],
+      "status": "state_bound_exceeded",
+      "wall_time_s": 10.541543314999998
+    },
+    {
+      "candidate_id": "rotated_measurement_cross8_L2_M12_S0.3",
+      "error": "sparse state exceeded max_states=2000000 (2125290)",
+      "jastrow_count": 8,
+      "jastrow_layers": 2,
+      "measurement_angle_scale": 0.3,
+      "measurement_edge_count": 12,
+      "measurement_spatial_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ]
+      ],
+      "status": "state_bound_exceeded",
+      "wall_time_s": 10.548987566999998
+    }
+  ],
+  "schema_version": 1,
+  "selection_policy": "frozen G-J-G scaffold followed by a deterministic spin-balanced orbital measurement-basis rotation",
+  "shots_per_candidate": 2000,
+  "source_commit": "a597a0891eb7e8c409ee51bdb44f205c78f31732",
+  "status": "LOCAL_ZERO_HQC_ROTATED_MEASUREMENT_SPARSE_SCREEN",
+  "system": "2fe_2s_30e_20o",
+  "wall_time_s": 84.077060043
+}

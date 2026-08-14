@@ -1,0 +1,98 @@
+{
+  "base_candidate": "generation_2_hybrid_angle_3",
+  "command": "/mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/scripts/qat_phase_b5/run_rotated_measurement_sparse_screen.py --shots 2000 --jastrow-counts 8 --jastrow-layers 1 --measurement-counts 1 2 --angle-scales 0.05 0.10 --max-states 2000000 --output results/qat_phase_b5_2fe2s/local_sampling/rotated_measurement_sparse_screen_shallow.json",
+  "environment": {
+    "numpy": "2.4.6",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "python": "3.11.13 (main, Jun  4 2025, 08:57:29) [GCC 11.4.0]"
+  },
+  "fcidump_sha256": "adb401872023da5b0345ac473a121961d0553f9ddaaa808072423b0a6b24b2aa",
+  "fcidump_source": "results/qat_phase_b5_2fe2s/reference/public_natural_orbital.fcidump",
+  "max_states": 2000000,
+  "new_emulator_hqc": 0,
+  "new_physical_hqc": 0,
+  "provider_calls": 0,
+  "raw_sample_archive": "results/qat_phase_b5_2fe2s/local_sampling/rotated_measurement_sparse_screen_shallow.npz",
+  "recovery_policy": "frequency-ranked measured support only; no public determinant padding",
+  "results": [
+    {
+      "candidate_id": "rotated_measurement_cross8_L1_M1_S0.05",
+      "error": "sparse state exceeded max_states=2000000 (2125290)",
+      "jastrow_count": 8,
+      "jastrow_layers": 1,
+      "measurement_angle_scale": 0.05,
+      "measurement_edge_count": 1,
+      "measurement_spatial_edges": [
+        [
+          0,
+          1
+        ]
+      ],
+      "status": "state_bound_exceeded",
+      "wall_time_s": 10.276531094999996
+    },
+    {
+      "candidate_id": "rotated_measurement_cross8_L1_M1_S0.1",
+      "error": "sparse state exceeded max_states=2000000 (2125290)",
+      "jastrow_count": 8,
+      "jastrow_layers": 1,
+      "measurement_angle_scale": 0.1,
+      "measurement_edge_count": 1,
+      "measurement_spatial_edges": [
+        [
+          0,
+          1
+        ]
+      ],
+      "status": "state_bound_exceeded",
+      "wall_time_s": 10.419948368000007
+    },
+    {
+      "candidate_id": "rotated_measurement_cross8_L1_M2_S0.05",
+      "error": "sparse state exceeded max_states=2000000 (2125290)",
+      "jastrow_count": 8,
+      "jastrow_layers": 1,
+      "measurement_angle_scale": 0.05,
+      "measurement_edge_count": 2,
+      "measurement_spatial_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "status": "state_bound_exceeded",
+      "wall_time_s": 10.39630841600001
+    },
+    {
+      "candidate_id": "rotated_measurement_cross8_L1_M2_S0.1",
+      "error": "sparse state exceeded max_states=2000000 (2125290)",
+      "jastrow_count": 8,
+      "jastrow_layers": 1,
+      "measurement_angle_scale": 0.1,
+      "measurement_edge_count": 2,
+      "measurement_spatial_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "status": "state_bound_exceeded",
+      "wall_time_s": 10.484649872999995
+    }
+  ],
+  "schema_version": 1,
+  "selection_policy": "frozen G-J-G scaffold followed by a deterministic spin-balanced orbital measurement-basis rotation",
+  "shots_per_candidate": 2000,
+  "source_commit": "a597a0891eb7e8c409ee51bdb44f205c78f31732",
+  "status": "LOCAL_ZERO_HQC_ROTATED_MEASUREMENT_SPARSE_SCREEN",
+  "system": "2fe_2s_30e_20o",
+  "wall_time_s": 41.622181663999996
+}

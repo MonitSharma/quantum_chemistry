@@ -337,6 +337,18 @@ and
 [`balanced_sampler_ensemble_recovery.json`](../results/qat_phase_b5_2fe2s/recovery/balanced_sampler_ensemble_recovery.json).
 This closes the balanced-ensemble branch.
 
+A final zero-HQC measurement-basis rotation diagnostic appended a
+spin-balanced orbital-rotation layer to the frozen cross-spin G-J-G scaffold.
+The 8/12-edge sweep and a shallow 1/2-edge confirmation all exceeded the
+explicit 2,000,000-state sparse bound at 2,125,290 determinants before the
+added layer could be applied. No samples, recovery, or energy claim is made.
+This closes the rotated-measurement branch as a computationally infeasible
+negative diagnostic; the artifacts are
+[`rotated_measurement_sparse_screen.json`](../results/qat_phase_b5_2fe2s/local_sampling/rotated_measurement_sparse_screen.json),
+[`rotated_measurement_sparse_screen_shallow.json`](../results/qat_phase_b5_2fe2s/local_sampling/rotated_measurement_sparse_screen_shallow.json),
+and
+[`run_rotated_measurement_sparse_screen.py`](../scripts/qat_phase_b5/run_rotated_measurement_sparse_screen.py).
+
 The retained M=1000 DMRG scratch was reopened read-only for CSF export. Both a
 `1e-4` cutoff/10,000-CSF attempt and a `1e-2` cutoff/5,000-CSF attempt were
 CPU-bound for approximately nine and five minutes, respectively, without
