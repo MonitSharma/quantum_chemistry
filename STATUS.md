@@ -82,8 +82,8 @@ r=5 determinants, positive `GQ`, and positive registered excess
 outcome is `R5_PHYSICAL_UTILITY_WITH_MIXED_CLASSICAL_EXCESS`; no fourth job is
 authorized.
 
-The separate Helios-1 physical smoke submission remains a historical pending
-stratum with no returned result as of this update. It is not pooled with H2-1 or
+The separate Helios-1 physical smoke submission remains pending with no returned
+result as of 2026-08-14. It is not pooled with H2-1 or
 B4 evidence and is not being pursued in the current gate.
 
 ## Historical v3 decision

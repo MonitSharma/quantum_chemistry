@@ -196,7 +196,7 @@ not being rescued.
 | H2-1 smoke | 10 shots, 7/10 sector-valid, 2 unique valid determinants; 7.98 HQC | Engineering transfer only |
 | H2-1 HF control | 100 shots, 90/100 sector-valid and 90/100 exact HF; intermediate Wilson gate | Baseline/diagnostic, not a passed v1 gate |
 | H2-1 v2 discovery | 25 and 50 shots analyzed independently; 5 and 6 anchor-novel determinants; positive `r=5` utility in both | Closed before `r=10` replication |
-| Helios-1 physical smoke | One 10-shot job remains queued with no returned result as of 2026-08-12 | Separate pending stratum; not pooled with H2-1 |
+| Helios-1 physical smoke | One 10-shot job remains pending with no returned result as of 2026-08-14 | Separate pending stratum; not pooled with H2-1 |
 | H2-1 v3 confirmation | Three independent jobs completed: 3/3 support-feasible, 3/3 positive GQ, 1/3 registered-classical wins; v3 spend 59.79 HQC. | `R5_PHYSICAL_UTILITY_WITH_MIXED_CLASSICAL_EXCESS`; no fourth job or near-zero control |
 
 Physical H2-1 finalized spend is 113.77 HQC, including 53.98 HQC for protocol v2 and 59.79 HQC for v3 confirm-01/02/03. A duplicate 50-shot submission was cancelled while queued at 0 HQC and is documented rather than hidden.
