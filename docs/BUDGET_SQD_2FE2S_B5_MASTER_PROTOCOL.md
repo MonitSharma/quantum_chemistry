@@ -24,8 +24,11 @@ The frozen B4 evidence remains the baseline:
   `results/qat_phase_b5_2fe2s/dice/dice_export_manifest.json`.
 - The strongest historical quantum-seeded SCI result is
   `-116.3585710099624 Eh`.
-- The best committed hardware-realistic local Givens sampler reached
-  `-116.31921386990427 Eh` at `K=500`.
+- As the historical B4 baseline, the best committed hardware-realistic local
+  Givens sampler reached `-116.31921386990427 Eh` at `K=500`. The strongest
+  current zero-HQC recovery endpoint is the later K=25,000 measured-support
+  trajectory at `-116.4199865975137 Eh`; it remains above the local gate and is
+  not an emulator or physical result.
 - The B4 disposition is
   `2FE2S_QAT_PATH_VALID_HQC_EXTENSION_REQUIRED`.
 

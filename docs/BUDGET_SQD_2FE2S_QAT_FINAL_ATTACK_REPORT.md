@@ -37,6 +37,20 @@ that snapshot. See [the live snapshot](../results/qat_phase_b5_2fe2s/reference/t
 20. **Correlated fixed-K energy:** The best canonical candidate reached `-116.24795647382213 Eh` at K=100 and `-116.30948786955302 Eh` at K=500 in the 10,000-shot corrected local screen. The imported guided Davidson 512 support projects to `-116.37046267584526 Eh`, while the public natural top-512 support projects to `-116.48626027879892 Eh` in its own basis. The natural target-graph G-J-G angle sweep reached only `-116.11234298462492 Eh` at K=500; J=0.30 and J=1.00 checks reached `-116.08317410533223 Eh` and `-116.02993109268293 Eh`. The larger sparse J8--J64 graph-size screen remained support-short at K=500, and the Hamiltonian-ranked sparse correlated screen reached only `-116.04562150918551 Eh` at K=500.
 21. **Ext-SQD recovered energy:** The frozen exact-joint recovery audit has a K=500 quantum-frequency mean of `-116.32946898965865 Eh`. Structured recovery from the canonical LUCJ `J8/L2/scale=4` sample archive reached `-116.35719210197172 Eh` with `HCI_TOP_B` and `-116.35939924234454 Eh` with `ASCI_STYLE_TOP_B` at `K=500` when all 99 sampled determinants were used as the coefficient core. The corrected measured-support EN trajectory reached `-116.398650660827 Eh` at 4,099 returned determinants, with residual `1.3167212429163494e-13`. A zero-HQC higher-rank screen using the same 99-determinant measured anchor and coefficient core 500 reached `-116.39617096126682 Eh` at K=2,500, `-116.4040807707839 Eh` at K=5,000, `-116.41111702877984 Eh` at K=10,000, `-116.41541275883344 Eh` at K=15,000, and `-116.4199865975137 Eh` at K=25,000. The K=25,000 result has residual `4.4072957475207976e-13`, 21,681 rank-3-plus and 23,252 mixed-spin determinants, and a separately hashed ordered determinant manifest. The incremental CSR runner reproduced the K=5,000 and K=15,000 ordered bases exactly and completed K=25,000 in 1,887.9 seconds. ASCI-style scoring reached `-116.39581816745559 Eh` at K=2,500. The K=25,000 result is the strongest current local endpoint, improves the K=15,000 result by 4.574 mHa, and remains 160.013 mHa above the `-116.58 Eh` local gate and the live QAT target.
 
+A zero-HQC measured-anchor audit then held the incremental EN_TOP_B recovery
+fixed while comparing three 99-determinant anchors drawn from the same frozen
+10,000-shot archive. The frequency top-99 anchor reached
+`-116.39617096126682 Eh` at `K=2500`; rank/spin round-robin reached
+`-116.39604327160525 Eh`, and the rank/spin-constrained farthest-point policy
+reached `-116.39588703995692 Eh`. Anchor diversification therefore did not
+improve the endpoint and is not promoted as a prospective recovery policy.
+
+A separate low-rank factorized pair screen compressed the complete canonical
+occupied-to-virtual opposite-spin pair-amplitude matrix to ranks 1 and 2
+inside the frozen Givens scaffold. The two 1,000-shot candidates produced 38
+and 47 unique valid determinants and were support-short at both `K=100` and
+`K=500`; this secondary family is not promoted.
+
 The natural-orbital reference audit added a public top-512 projected-energy
 reference at `-116.48626027879892 Eh`, but the full vector remains unavailable.
 Natural-basis LUCJ, a held-out target-graph G-J-G sweep, and an explicit

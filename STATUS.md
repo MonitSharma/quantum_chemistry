@@ -259,3 +259,21 @@ reached `-116.3919827980 Eh`, below the certified `-116.4154127588 Eh`
 endpoint. Reduced Givens wrappers did not improve it, the full wrapper hit the
 two-million-state bound, and training-angle fitting was either near-zero
 overlap or runtime-limited. This family is closed as a negative diagnostic.
+
+A new zero-HQC measured-anchor recovery audit tested the same incremental
+EN_TOP_B recovery from three 99-determinant anchors. The frozen frequency
+top-99 anchor remained best at `-116.39617096126682 Eh` at `K=2500`; a
+rank/spin round-robin anchor reached `-116.39604327160525 Eh`, and a
+rank/spin-constrained farthest-point anchor reached `-116.39588703995692 Eh`.
+Anchor diversification therefore did not improve the measured-support
+endpoint, and the local gate remains closed. See
+`results/qat_phase_b5_2fe2s/recovery/diverse_anchor_recovery_screen.json`.
+
+A separate zero-HQC low-rank factorized pair screen then applied rank-1 and
+rank-2 SVD approximations of the complete canonical occupied-to-virtual
+opposite-spin pair-amplitude matrix inside the frozen Givens scaffold. The
+rank-1 and rank-2 candidates produced only 38 and 47 unique valid determinants
+in 1,000 shots and were both support-short at `K=100` and `K=500`. This
+compressed pair-excitation family is negative and does not open the local
+gate. See
+`results/qat_phase_b5_2fe2s/local_sampling/low_rank_pair_factorized_screen.json`.

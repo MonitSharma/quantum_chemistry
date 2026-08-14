@@ -49,6 +49,21 @@ The bounded 2,000-shot continuation produced more support but a weaker
 `-116.35861771083624 Eh` K=500 recovery, so more shots alone did not open the
 gate.
 
+A measured-only anchor-selection audit then held the incremental EN recovery
+fixed and compared frequency top-99, rank/spin round-robin, and
+rank/spin-constrained farthest-point anchors. At `K=2500`, the frequency
+anchor remained best at `-116.39617096126682 Eh`; the two diversified anchors
+were weaker at `-116.39604327160525 Eh` and `-116.39588703995692 Eh`.
+Diversifying the measured anchor therefore did not improve the local endpoint.
+See [`diverse_anchor_recovery_screen.json`](results/qat_phase_b5_2fe2s/recovery/diverse_anchor_recovery_screen.json).
+
+A separate low-rank factorized pair screen compressed the complete canonical
+occupied-to-virtual opposite-spin pair-amplitude matrix to rank 1 and rank 2
+inside the frozen Givens scaffold. The two candidates produced only 38 and 47
+unique valid determinants in 1,000 shots and were support-short at `K=100` and
+`K=500`; this family is not promoted. See
+[`low_rank_pair_factorized_screen.json`](results/qat_phase_b5_2fe2s/local_sampling/low_rank_pair_factorized_screen.json).
+
 ### B5 Dice reference export
 
 The retained Dice checkpoint is now available as a verified ranked determinant
