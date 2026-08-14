@@ -225,6 +225,19 @@ without returning counts and was interrupted. That result is preserved in
 [`ccsd_seeded_lucj_runtime_diagnostic.json`](../results/qat_phase_b5_2fe2s/local_sampling/ccsd_seeded_lucj_runtime_diagnostic.json)
 and likewise is not scientific sampler evidence.
 
+A bounded factorized follow-up then used the same unconverged CCSD `t1/t2`
+amplitudes with three compact pair policies: sparse-topology `J8`, ranked `J8`,
+and ranked `J16` with two repetitions. The local Qiskit Aer MPS fallback
+completed 500 shots for each candidate. Every shot was in the `(15,15)` sector,
+but every candidate returned exactly one determinant, the Hartree--Fock
+determinant, leaving both `K=100` and `K=500` support-short. Compiled depths
+were 47, 66, and 161 with 120, 136, and 352 CX gates, respectively. This is a
+support-collapse diagnostic and does not open `LOCAL_CORRELATED_SAMPLER_GATE`.
+The runner and raw archive are
+[`run_ccsd_factorized_lucj_screen.py`](../scripts/qat_phase_b5/run_ccsd_factorized_lucj_screen.py)
+and
+[`ccsd_factorized_lucj_screen.json`](../results/qat_phase_b5_2fe2s/local_sampling/ccsd_factorized_lucj_screen.json).
+
 ### Held-out guided-support graph follow-up
 
 The imported 512-determinant support was split by a deterministic hash of each

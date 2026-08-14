@@ -1,0 +1,639 @@
+{
+  "backend": "cudaq_tensornet_direct_with_qiskit_aer_mps_fallback",
+  "ccsd_converged": false,
+  "ccsd_energy_Eh_diagnostic_only": -116.40570934074651,
+  "command": "/mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/scripts/qat_phase_b5/run_ccsd_factorized_lucj_screen.py --shots 500 --max-givens 4",
+  "environment": {
+    "numpy": "2.4.6",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "python": "3.11.13 (main, Jun  4 2025, 08:57:29) [GCC 11.4.0]"
+  },
+  "initialization": "archived canonical-basis CCSD t1/t2 amplitudes; unconverged CCSD is initialization-only",
+  "new_emulator_hqc": 0,
+  "new_physical_hqc": 0,
+  "pair_policy": "bounded sparse topology and amplitude-ranked LUCJ pairs; no public or DMRG determinants used",
+  "provider_calls": 0,
+  "raw_sample_archive": "results/qat_phase_b5_2fe2s/local_sampling/ccsd_factorized_lucj_screen.npz",
+  "recovery_policy": "frequency-ranked measured support only; no external determinant padding",
+  "results": [
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 500,
+        "ranking": {
+          "first_seen_shot": {
+            "1048544:1048544": 0
+          },
+          "frequency": {
+            "1048544:1048544": 500
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 500,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 500
+        },
+        "unique_valid_determinants": 1,
+        "valid_shots": 500
+      },
+      "backend": "qiskit_aer_mps_fallback",
+      "candidate_id": "lucj_sparse8_r1",
+      "cross_spin_pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          14,
+          14
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          18,
+          18
+        ],
+        [
+          19,
+          19
+        ]
+      ],
+      "diagnostic": "All measured support was the Hartree-Fock determinant; candidate is not eligible for the local correlated-sampler gate.",
+      "logical_depth": 3,
+      "logical_operation_counts": {
+        "measure": 40,
+        "ucj_balanced_jw": 1,
+        "x": 30
+      },
+      "operator_parameters": 1220,
+      "orb_rot_max_givens_per_layer": 4,
+      "repetitions": 1,
+      "same_spin_pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "sector_metrics": {
+        "bits_per_shot": 40,
+        "invalid_particle_sector_shots": 0,
+        "particle_sector_validity": 1.0,
+        "shots": 500,
+        "valid_particle_sector_shots": 500
+      },
+      "status": "COMPLETED_SUPPORT_COLLAPSE",
+      "transpiled_depth": 47,
+      "transpiled_operation_counts": {
+        "cx": 120,
+        "measure": 40,
+        "rx": 48,
+        "ry": 48,
+        "rz": 420,
+        "x": 30
+      },
+      "wall_time_s": 1.2971312500000067
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 500,
+        "ranking": {
+          "first_seen_shot": {
+            "1048544:1048544": 0
+          },
+          "frequency": {
+            "1048544:1048544": 500
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 500,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 500
+        },
+        "unique_valid_determinants": 1,
+        "valid_shots": 500
+      },
+      "backend": "qiskit_aer_mps_fallback",
+      "candidate_id": "lucj_ranked8_r1",
+      "cross_spin_pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          14,
+          14
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          18,
+          18
+        ],
+        [
+          19,
+          19
+        ],
+        [
+          0,
+          19
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          1,
+          19
+        ],
+        [
+          0,
+          18
+        ]
+      ],
+      "diagnostic": "All measured support was the Hartree-Fock determinant; candidate is not eligible for the local correlated-sampler gate.",
+      "logical_depth": 3,
+      "logical_operation_counts": {
+        "measure": 40,
+        "ucj_balanced_jw": 1,
+        "x": 30
+      },
+      "operator_parameters": 1220,
+      "orb_rot_max_givens_per_layer": 4,
+      "repetitions": 1,
+      "same_spin_pairs": [
+        [
+          0,
+          19
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          1,
+          19
+        ],
+        [
+          0,
+          18
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          17,
+          19
+        ],
+        [
+          2,
+          19
+        ],
+        [
+          0,
+          17
+        ]
+      ],
+      "sector_metrics": {
+        "bits_per_shot": 40,
+        "invalid_particle_sector_shots": 0,
+        "particle_sector_validity": 1.0,
+        "shots": 500,
+        "valid_particle_sector_shots": 500
+      },
+      "status": "COMPLETED_SUPPORT_COLLAPSE",
+      "transpiled_depth": 66,
+      "transpiled_operation_counts": {
+        "cx": 136,
+        "measure": 40,
+        "rx": 48,
+        "ry": 48,
+        "rz": 444,
+        "x": 30
+      },
+      "wall_time_s": 0.11650924799999984
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 500,
+        "ranking": {
+          "first_seen_shot": {
+            "1048544:1048544": 0
+          },
+          "frequency": {
+            "1048544:1048544": 500
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 500,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 500
+        },
+        "unique_valid_determinants": 1,
+        "valid_shots": 500
+      },
+      "backend": "qiskit_aer_mps_fallback",
+      "candidate_id": "lucj_ranked16_r2",
+      "cross_spin_pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          14,
+          14
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          18,
+          18
+        ],
+        [
+          19,
+          19
+        ],
+        [
+          0,
+          19
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          1,
+          19
+        ],
+        [
+          0,
+          18
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          17,
+          19
+        ],
+        [
+          2,
+          19
+        ],
+        [
+          0,
+          17
+        ]
+      ],
+      "diagnostic": "All measured support was the Hartree-Fock determinant; candidate is not eligible for the local correlated-sampler gate.",
+      "logical_depth": 3,
+      "logical_operation_counts": {
+        "measure": 40,
+        "ucj_balanced_jw": 1,
+        "x": 30
+      },
+      "operator_parameters": 2040,
+      "orb_rot_max_givens_per_layer": 4,
+      "repetitions": 2,
+      "same_spin_pairs": [
+        [
+          0,
+          19
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          1,
+          19
+        ],
+        [
+          0,
+          18
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          17,
+          19
+        ],
+        [
+          2,
+          19
+        ],
+        [
+          0,
+          17
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          16,
+          19
+        ],
+        [
+          0,
+          16
+        ],
+        [
+          3,
+          19
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          18
+        ],
+        [
+          2,
+          18
+        ],
+        [
+          17,
+          18
+        ]
+      ],
+      "sector_metrics": {
+        "bits_per_shot": 40,
+        "invalid_particle_sector_shots": 0,
+        "particle_sector_validity": 1.0,
+        "shots": 500,
+        "valid_particle_sector_shots": 500
+      },
+      "status": "COMPLETED_SUPPORT_COLLAPSE",
+      "transpiled_depth": 161,
+      "transpiled_operation_counts": {
+        "cx": 352,
+        "measure": 40,
+        "rx": 80,
+        "ry": 80,
+        "rz": 928,
+        "x": 30
+      },
+      "wall_time_s": 0.1536570979999965
+    }
+  ],
+  "schema_version": 1,
+  "seed": 20260840,
+  "shots_per_candidate": 500,
+  "source_artifacts": [
+    "results/budget_sqd_2fe2s/circuit_generations.json",
+    "results/fe2s2_classical/fe2s2_ccsd_seed.npz",
+    "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump"
+  ],
+  "source_commit": "cad0110cf64bb56b217d27c1c3a2a3a75207e55e",
+  "source_hashes": {
+    "results/budget_sqd_2fe2s/circuit_generations.json": "51a4a5d083bd66f1f8555b677d6addf6d835fbe93d9aed61a31f3a4dc3411547",
+    "results/fe2s2_classical/fe2s2_ccsd_seed.npz": "2a55dd7598195c9fd8756e8f7eb812f5f271ecfcd2799e371bdfe42bc7184b56",
+    "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7"
+  },
+  "status": "LOCAL_ZERO_HQC_CCSD_FACTORIZED_LUCJ_SCREEN_SUPPORT_COLLAPSE",
+  "system": "2fe_2s_30e_20o",
+  "wall_time_s": 1.6823338550000244
+}

@@ -1,5 +1,16 @@
 {
   "schema_version": 1,
+  "latest_experiment": {
+    "name": "ccsd_factorized_lucj_screen",
+    "status": "SUPPORT_COLLAPSE",
+    "shots_per_candidate": 500,
+    "candidate_count": 3,
+    "particle_sector_valid_shots_per_candidate": 500,
+    "unique_valid_determinants_per_candidate": 1,
+    "gate_decision": "KEEP_LOCAL_CORRELATED_SAMPLER_GATE_CLOSED",
+    "artifact": "results/qat_phase_b5_2fe2s/local_sampling/ccsd_factorized_lucj_screen.json",
+    "runner": "scripts/qat_phase_b5/run_ccsd_factorized_lucj_screen.py"
+  },
   "campaign": "FINAL_2FE2S_QUANTUM_ADVANTAGE_TRACKER_ATTACK",
   "system": "2fe_2s_30e_20o",
   "branch": "main",
@@ -156,6 +167,8 @@
     "measured_anchor_sweep_en_core500_runtime_diagnostic": "results/qat_phase_b5_2fe2s/recovery/measured_anchor_sweep_en_k2500_runtime_diagnostic.json",
     "higher_rank_recovery_semantic_replay": "results/qat_phase_b5_2fe2s/recovery/higher_rank_recovery_core500_batch1000_5000_optimized.json",
     "ccsd_seeded_lucj_runtime_diagnostic": "results/qat_phase_b5_2fe2s/local_sampling/ccsd_seeded_lucj_runtime_diagnostic.json",
+    "ccsd_factorized_lucj_runner": "scripts/qat_phase_b5/run_ccsd_factorized_lucj_screen.py",
+    "ccsd_factorized_lucj_screen": "results/qat_phase_b5_2fe2s/local_sampling/ccsd_factorized_lucj_screen.json",
     "correlated_sampler_cross8_angle_sweep_summary": "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_cross8_angle_sweep_summary.json",
     "correlated_sampler_cross8_angle_sweep_artifacts": [
       "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_cross8_scale_0p25.json",

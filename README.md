@@ -214,6 +214,17 @@ the local gate, this is a diagnostic only. See
 [`run_ccsd_seeded_double_sparse_screen.py`](scripts/qat_phase_b5/run_ccsd_seeded_double_sparse_screen.py)
 and the corresponding local-sampling artifacts.
 
+A bounded factorized LUCJ follow-up used the same unconverged CCSD amplitudes
+with sparse topology and amplitude-ranked pair sets. All three 500-shot
+Qiskit Aer MPS candidates returned only the Hartree--Fock determinant: 500/500
+shots were particle-sector valid, but each candidate had one unique determinant
+and was support-short at both `K=100` and `K=500`. The compiled circuits were
+47--161 layers deep with 120--352 CX gates. This is a zero-HQC support-collapse
+diagnostic, not a QAT-ready result. See
+[`run_ccsd_factorized_lucj_screen.py`](scripts/qat_phase_b5/run_ccsd_factorized_lucj_screen.py)
+and
+[`ccsd_factorized_lucj_screen.json`](results/qat_phase_b5_2fe2s/local_sampling/ccsd_factorized_lucj_screen.json).
+
 ## Current v3 confirmation gate
 
 Protocol v3 is a new prospective study, not a rewrite of v2. It tests only the
