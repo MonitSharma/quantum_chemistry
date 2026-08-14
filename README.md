@@ -383,6 +383,24 @@ screen to `-116.39367520989445 Eh`; this family is closed as negative. See
 and
 [`spin_complete_double_recovery_2500.json`](results/qat_phase_b5_2fe2s/recovery/spin_complete_double_recovery_2500.json).
 
+Two final zero-HQC sampler diagnostics were then completed. A coupling-driven
+Hamiltonian excitation walk reached `-116.40469077437815 Eh` at `K=500` and,
+after fixed measured-support EN recovery, `-116.3960424187196 Eh` at `K=2500`.
+This remains `183.958 mHa` above the `-116.58 Eh` local gate. A separate
+training-path sampler used the public top-512 support only to construct a
+training schedule and validated transfer on held-out determinants: 12/256
+held-out hits before optimization and 18/256 after layer-scale optimization.
+However, recovery reached only `-116.3958201310652 Eh`; the optimized exact
+top-`K=500` proxy (`-116.22808112377382 Eh`) also failed to predict its final
+measured `K=500` utility (`-116.1394536343748 Eh`). These diagnostics are
+negative and do not open an emulator or hardware gate. See
+[`hamiltonian_excitation_walk_screen.json`](results/qat_phase_b5_2fe2s/local_sampling/hamiltonian_excitation_walk_screen.json),
+[`hamiltonian_excitation_walk_recovery_2500.json`](results/qat_phase_b5_2fe2s/recovery/hamiltonian_excitation_walk_recovery_2500.json),
+[`training_path_excitation_screen.json`](results/qat_phase_b5_2fe2s/local_sampling/training_path_excitation_screen.json),
+[`training_path_utility_optimization.json`](results/qat_phase_b5_2fe2s/local_sampling/training_path_utility_optimization.json),
+and
+[`training_path_excitation_recovery_2500.json`](results/qat_phase_b5_2fe2s/recovery/training_path_excitation_recovery_2500.json).
+
 ## Current v3 confirmation gate
 
 Protocol v3 is a new prospective study, not a rewrite of v2. It tests only the

@@ -382,6 +382,26 @@ artifacts are
 and
 [`spin_complete_double_recovery_2500.json`](../results/qat_phase_b5_2fe2s/recovery/spin_complete_double_recovery_2500.json).
 
+The final local sampler diagnostics tested two structurally different paths.
+The Hamiltonian excitation walk used signed FCIDUMP couplings to drive
+same- and mixed-spin excitation rotations. Its best shallow result was
+`-116.40469077437815 Eh` at `K=500`; fixed measured-support EN recovery reached
+`-116.3960424187196 Eh` at `K=2500`, leaving a `183.958 mHa` gap to the local
+gate. The training-path sampler constructed a schedule from the training half
+of the public top-512 support and measured held-out transfer without injecting
+held-out determinants. It produced 12/256 held-out hits before layer-scale
+optimization and 18/256 afterward, but recovery reached only
+`-116.3958201310652 Eh`. Moreover, the optimized exact top-`K=500` proxy was
+`-116.22808112377382 Eh`, while the final measured `K=500` utility was only
+`-116.1394536343748 Eh`; this is a negative utility-prediction diagnostic.
+Neither branch opens the local correlated-sampler gate. The provenance is in
+[`hamiltonian_excitation_walk_screen.json`](../results/qat_phase_b5_2fe2s/local_sampling/hamiltonian_excitation_walk_screen.json),
+[`hamiltonian_excitation_walk_recovery_2500.json`](../results/qat_phase_b5_2fe2s/recovery/hamiltonian_excitation_walk_recovery_2500.json),
+[`training_path_excitation_screen.json`](../results/qat_phase_b5_2fe2s/local_sampling/training_path_excitation_screen.json),
+[`training_path_utility_optimization.json`](../results/qat_phase_b5_2fe2s/local_sampling/training_path_utility_optimization.json),
+and
+[`training_path_excitation_recovery_2500.json`](../results/qat_phase_b5_2fe2s/recovery/training_path_excitation_recovery_2500.json).
+
 The retained M=1000 DMRG scratch was reopened read-only for CSF export. Both a
 `1e-4` cutoff/10,000-CSF attempt and a `1e-2` cutoff/5,000-CSF attempt were
 CPU-bound for approximately nine and five minutes, respectively, without
