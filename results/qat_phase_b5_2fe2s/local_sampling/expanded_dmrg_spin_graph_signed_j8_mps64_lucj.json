@@ -1,0 +1,556 @@
+{
+  "angle_mode": "signed_covariance",
+  "backend": "cudaq_mps",
+  "counts": [
+    8
+  ],
+  "environment": {
+    "numpy": "2.4.6",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "python": "3.11.13 (main, Jun  4 2025, 08:57:29) [GCC 11.4.0]"
+  },
+  "graph_sha256": "58b10ded9ceff5635f1dffb79bebde9699feb8895e139d0386c0693cca3591b0",
+  "graph_source": "results/qat_phase_b5_2fe2s/correlations/expanded_dmrg_spin_graph.json",
+  "jastrow_scale": 1.0,
+  "max_bond_dimension": 64,
+  "new_emulator_hqc": 0,
+  "new_physical_hqc": 0,
+  "ordering": "lucj_u_j_u_dagger",
+  "proposal_policy": "expanded-DMRG graph determines edges only; measured valid ordering is the only recovery input",
+  "provider_calls": 0,
+  "raw_sample_archive": "results/qat_phase_b5_2fe2s/local_sampling/expanded_dmrg_spin_graph_signed_j8_mps64_lucj.npz",
+  "results": [
+    {
+      "candidate": {
+        "angle_unit": "radians",
+        "candidate_id": "b5_expanded_dmrg_cross_spin_J8_S1_signed_covariance_lucj_u_j_u_dagger",
+        "g1_angles": [
+          0.07217791661034051,
+          0.07217791661034051,
+          0.13642663708954614,
+          0.13642663708954614,
+          0.0668353337810504,
+          0.0668353337810504,
+          0.08915932531983012,
+          0.08915932531983012,
+          0.08825278381213762,
+          0.08825278381213762,
+          0.08490074538244435,
+          0.08490074538244435,
+          0.10331890456671046,
+          0.10331890456671046,
+          0.1015931192481224,
+          0.1015931192481224,
+          0.035,
+          0.035,
+          0.09991666543989437,
+          0.09991666543989437,
+          0.13405294653859393,
+          0.13405294653859393,
+          0.09131210225178221,
+          0.09131210225178221,
+          0.12893091114293564,
+          0.12893091114293564,
+          0.1154150594349791,
+          0.1154150594349791,
+          0.0921753634960746,
+          0.0921753634960746,
+          0.12168057846515648,
+          0.12168057846515648,
+          0.0782634472726427,
+          0.0782634472726427,
+          0.050896148729949194,
+          0.050896148729949194,
+          0.14,
+          0.14
+        ],
+        "g1_edges": [
+          [
+            0,
+            19
+          ],
+          [
+            20,
+            39
+          ],
+          [
+            1,
+            15
+          ],
+          [
+            21,
+            35
+          ],
+          [
+            2,
+            18
+          ],
+          [
+            22,
+            38
+          ],
+          [
+            3,
+            16
+          ],
+          [
+            23,
+            36
+          ],
+          [
+            4,
+            16
+          ],
+          [
+            24,
+            36
+          ],
+          [
+            5,
+            15
+          ],
+          [
+            25,
+            35
+          ],
+          [
+            6,
+            15
+          ],
+          [
+            26,
+            35
+          ],
+          [
+            7,
+            16
+          ],
+          [
+            27,
+            36
+          ],
+          [
+            8,
+            17
+          ],
+          [
+            28,
+            37
+          ],
+          [
+            9,
+            18
+          ],
+          [
+            29,
+            38
+          ],
+          [
+            10,
+            15
+          ],
+          [
+            30,
+            35
+          ],
+          [
+            10,
+            16
+          ],
+          [
+            30,
+            36
+          ],
+          [
+            10,
+            19
+          ],
+          [
+            30,
+            39
+          ],
+          [
+            11,
+            15
+          ],
+          [
+            31,
+            35
+          ],
+          [
+            12,
+            15
+          ],
+          [
+            32,
+            35
+          ],
+          [
+            12,
+            17
+          ],
+          [
+            32,
+            37
+          ],
+          [
+            12,
+            18
+          ],
+          [
+            32,
+            38
+          ],
+          [
+            13,
+            15
+          ],
+          [
+            33,
+            35
+          ],
+          [
+            14,
+            15
+          ],
+          [
+            34,
+            35
+          ]
+        ],
+        "g2_angles": [
+          0.07217791661034051,
+          0.07217791661034051,
+          0.13642663708954614,
+          0.13642663708954614,
+          0.0668353337810504,
+          0.0668353337810504,
+          0.08915932531983012,
+          0.08915932531983012,
+          0.08825278381213762,
+          0.08825278381213762,
+          0.08490074538244435,
+          0.08490074538244435,
+          0.10331890456671046,
+          0.10331890456671046,
+          0.1015931192481224,
+          0.1015931192481224,
+          0.035,
+          0.035,
+          0.09991666543989437,
+          0.09991666543989437,
+          0.13405294653859393,
+          0.13405294653859393,
+          0.09131210225178221,
+          0.09131210225178221,
+          0.12893091114293564,
+          0.12893091114293564,
+          0.1154150594349791,
+          0.1154150594349791,
+          0.0921753634960746,
+          0.0921753634960746,
+          0.12168057846515648,
+          0.12168057846515648,
+          0.0782634472726427,
+          0.0782634472726427,
+          0.050896148729949194,
+          0.050896148729949194,
+          0.14,
+          0.14
+        ],
+        "g2_edges": [
+          [
+            0,
+            19
+          ],
+          [
+            20,
+            39
+          ],
+          [
+            1,
+            15
+          ],
+          [
+            21,
+            35
+          ],
+          [
+            2,
+            18
+          ],
+          [
+            22,
+            38
+          ],
+          [
+            3,
+            16
+          ],
+          [
+            23,
+            36
+          ],
+          [
+            4,
+            16
+          ],
+          [
+            24,
+            36
+          ],
+          [
+            5,
+            15
+          ],
+          [
+            25,
+            35
+          ],
+          [
+            6,
+            15
+          ],
+          [
+            26,
+            35
+          ],
+          [
+            7,
+            16
+          ],
+          [
+            27,
+            36
+          ],
+          [
+            8,
+            17
+          ],
+          [
+            28,
+            37
+          ],
+          [
+            9,
+            18
+          ],
+          [
+            29,
+            38
+          ],
+          [
+            10,
+            15
+          ],
+          [
+            30,
+            35
+          ],
+          [
+            10,
+            16
+          ],
+          [
+            30,
+            36
+          ],
+          [
+            10,
+            19
+          ],
+          [
+            30,
+            39
+          ],
+          [
+            11,
+            15
+          ],
+          [
+            31,
+            35
+          ],
+          [
+            12,
+            15
+          ],
+          [
+            32,
+            35
+          ],
+          [
+            12,
+            17
+          ],
+          [
+            32,
+            37
+          ],
+          [
+            12,
+            18
+          ],
+          [
+            32,
+            38
+          ],
+          [
+            13,
+            15
+          ],
+          [
+            33,
+            35
+          ],
+          [
+            14,
+            15
+          ],
+          [
+            34,
+            35
+          ]
+        ],
+        "jastrow_angles": [
+          -0.4,
+          -0.39973330442320865,
+          -0.35388964979544213,
+          -0.35304927007434306,
+          -0.3067777310965768,
+          -0.30510696193251013,
+          -0.25692214150463255,
+          -0.2554758866612172
+        ],
+        "jastrow_edges": [
+          [
+            18,
+            37
+          ],
+          [
+            17,
+            38
+          ],
+          [
+            16,
+            39
+          ],
+          [
+            19,
+            36
+          ],
+          [
+            2,
+            23
+          ],
+          [
+            3,
+            22
+          ],
+          [
+            11,
+            27
+          ],
+          [
+            7,
+            31
+          ]
+        ],
+        "jastrow_layers": 1,
+        "n_qubits": 40,
+        "nelec": [
+          15,
+          15
+        ],
+        "ordering": "lucj_u_j_u_dagger",
+        "parameter_hash": "17ee386c82178d3d2f2001caf3c49f99699367875676b56be0b76f5128a0f2ea",
+        "qubit_convention": "alpha[0:20] then beta[20:40]",
+        "rationale": "expanded partial-DMRG SU(2)->Sz probability covariance graph; graph-only design, measured support-only recovery",
+        "seed": 20260814,
+        "source_artifacts": [
+          "results/budget_sqd_2fe2s/circuit_generations.json",
+          "results/qat_phase_b5_2fe2s/correlations/expanded_dmrg_spin_graph.json"
+        ],
+        "source_hash": "4954b4f2edca8229971f1c9fda687594f7d3f9a296b57caf6274e5ee2fc33575"
+      },
+      "captured_target_coefficient_mass_within_1000_proxy": 0.0,
+      "excitation_rank_counts_over_valid": {
+        "0": 983,
+        "1": 7,
+        "2": 1,
+        "3": 0,
+        "4": 0
+      },
+      "fixed_budget_variational": {
+        "100": {
+          "status": "support_shortfall"
+        },
+        "500": {
+          "status": "support_shortfall"
+        }
+      },
+      "mixed_spin_valid_shots": 0,
+      "ranking": {
+        "first_seen_shot": {
+          "32767:32767": 4,
+          "32767:63487": 987,
+          "32767:98175": 0,
+          "49151:32767": 1,
+          "556543:32767": 990,
+          "586751:32767": 2,
+          "97279:32767": 3
+        },
+        "frequency": {
+          "32767:32767": 983,
+          "32767:63487": 3,
+          "32767:98175": 1,
+          "49151:32767": 1,
+          "556543:32767": 1,
+          "586751:32767": 1,
+          "97279:32767": 1
+        },
+        "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+        "invalid_shots": 0,
+        "observed_shots": 991,
+        "particle_valid_rate": 1.0,
+        "valid_shots": 991
+      },
+      "resource_metrics": {
+        "ansatz_ordering": "lucj_u_j_u_dagger",
+        "compiled_depth_not_yet_measured": true,
+        "cost_status": "local_logical_native_proxy_only",
+        "cross_spin_jastrow_interactions": 8,
+        "g1_givens_interactions": 38,
+        "g2_givens_interactions": 38,
+        "jastrow_layers": 1,
+        "jastrow_phase_interactions": 8,
+        "jastrow_phase_interactions_per_layer": 8,
+        "logical_two_qubit_interactions": 84,
+        "native_givens_interaction_proxy": 76,
+        "native_zzphase_interaction_proxy": 8,
+        "qiskit_operation_counts": {
+          "cp": 8,
+          "x": 30,
+          "xx_plus_yy": 76
+        },
+        "same_spin_jastrow_interactions": 0,
+        "uncompiled_depth": 17
+      },
+      "sector_metrics": {
+        "bits_per_shot": 40,
+        "invalid_particle_sector_shots": 9,
+        "particle_sector_validity": 0.991,
+        "shots": 1000,
+        "valid_particle_sector_shots": 991
+      },
+      "target_hit_rate_over_valid": 0.0,
+      "target_hits_unique": 0,
+      "unique_valid_determinants": 7
+    }
+  ],
+  "schema_version": 1,
+  "shots_per_candidate": 1000,
+  "source_commit": "42eeda60444a453c03572223178574d4c857e779",
+  "status": "LOCAL_ZERO_HQC_EXPANDED_DMRG_SPIN_GRAPH_SCREEN",
+  "system": "2fe_2s_30e_20o"
+}

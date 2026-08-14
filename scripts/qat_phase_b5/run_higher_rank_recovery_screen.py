@@ -149,6 +149,7 @@ def run_one(
         "records": records_to_dict(records),
         "stored_space_edges": int(sparse_stats.stored_off_diagonal_elements),
         "wall_time_s": float(time.perf_counter() - started),
+        "_basis": basis,
     }
 
 
@@ -190,6 +191,24 @@ def main() -> int:
         max_iterations=args.max_iterations,
         collect_trace=args.trace,
     )
+    basis = result.pop("_basis")
+    manifest_path = output.with_name(output.stem + "_determinants.json")
+    manifest = {
+        "schema_version": 1,
+        "status": "LOCAL_ZERO_HQC_RECOVERY_DETERMINANT_MANIFEST",
+        "system": "2fe_2s_30e_20o",
+        "canonical_fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+        "ordering": "final selected-CI basis order returned by run_dynamic_sci",
+        "determinant_count": len(basis),
+        "determinants": [{"alpha": int(det.alpha), "beta": int(det.beta)} for det in basis],
+        "source_commit": subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip(),
+        "command": " ".join(sys.argv),
+    }
+    manifest_path.parent.mkdir(parents=True, exist_ok=True)
+    manifest_path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    result["determinant_manifest"] = str(manifest_path.relative_to(ROOT))
+    result["determinant_manifest_sha256"] = sha256(manifest_path)
+    result["determinant_manifest_count"] = len(basis)
     payload = {
         "schema_version": 1,
         "status": "LOCAL_ZERO_HQC_HIGHER_RANK_RECOVERY_SCREEN",

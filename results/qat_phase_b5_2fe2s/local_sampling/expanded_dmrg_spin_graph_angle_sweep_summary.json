@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "status": "LOCAL_ZERO_HQC_EXPANDED_DMRG_GRAPH_ANGLE_ORDERING_SUMMARY",
+  "system": "2fe_2s_30e_20o",
+  "graph_source": "results/qat_phase_b5_2fe2s/correlations/expanded_dmrg_spin_graph.json",
+  "proposal_policy": "partial-MPS-derived graph determines edges only; measured valid samples are the only recovery input",
+  "backend": "cudaq_mps",
+  "max_bond_dimension": 64,
+  "shots_per_candidate": 1000,
+  "new_emulator_hqc": 0,
+  "new_physical_hqc": 0,
+  "provider_calls": 0,
+  "results": [
+    {
+      "artifact": "results/qat_phase_b5_2fe2s/local_sampling/expanded_dmrg_spin_graph_signed_j8_mps64_s025.json",
+      "ordering": "g_j_g",
+      "jastrow_scale": 0.25,
+      "unique_valid_determinants": 284,
+      "mixed_spin_valid_shots": 256,
+      "K100_energy_Eh": -116.23195093825761,
+      "K500_status": "support_shortfall"
+    },
+    {
+      "artifact": "results/qat_phase_b5_2fe2s/local_sampling/expanded_dmrg_spin_graph_signed_j8_mps64.json",
+      "ordering": "g_j_g",
+      "jastrow_scale": 1.0,
+      "unique_valid_determinants": 259,
+      "mixed_spin_valid_shots": 237,
+      "K100_energy_Eh": -116.23501765254633,
+      "K500_status": "support_shortfall"
+    },
+    {
+      "artifact": "results/qat_phase_b5_2fe2s/local_sampling/expanded_dmrg_spin_graph_signed_j8_mps64_s2.json",
+      "ordering": "g_j_g",
+      "jastrow_scale": 2.0,
+      "unique_valid_determinants": 236,
+      "mixed_spin_valid_shots": 223,
+      "K100_energy_Eh": -116.22778012720282,
+      "K500_status": "support_shortfall"
+    },
+    {
+      "artifact": "results/qat_phase_b5_2fe2s/local_sampling/expanded_dmrg_spin_graph_signed_j8_mps64_lucj.json",
+      "ordering": "lucj_u_j_u_dagger",
+      "jastrow_scale": 1.0,
+      "unique_valid_determinants": 7,
+      "mixed_spin_valid_shots": 0,
+      "K100_energy_Eh": null,
+      "K500_status": "support_shortfall"
+    }
+  ],
+  "interpretation": "The partial-MPS graph's g_j_g scale-1 point is the best of this bounded axis, but all candidates remain support-short at K=500. Canonical LUCJ ordering collapses to seven unique determinants in this screen. This is a negative local sampler ablation and does not open the local gate."
+}

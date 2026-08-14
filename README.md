@@ -9,7 +9,7 @@ The branches are intentionally separate. This README describes the BUDGET-SQD br
 
 ## Current result
 
-The repository is now in the zero-HQC Phase B5 2Fe-2S QAT-readiness gate. The frozen B4 audit remains the classical evidence baseline: official Dice SHCI reached 1,573,366 determinants on the canonical Tracker Hamiltonian, with a variational energy of `-116.5277641139 Eh` before the local memory limit stopped the next threshold. The refreshed Tracker HCI reference is `-116.605425 Eh`; no historical physical stream crossed it, and the strongest current zero-HQC local recovery reached `-116.41111702877984 Eh` at `K=10000`, still `168.883 mHa` above the `-116.58 Eh` gate. The current B5 state is `LOCAL_SAMPLER_WEAK`: no new emulator or physical job is authorized until a local correlated-sampler/recovery trajectory reaches the gate.
+The repository is now in the zero-HQC Phase B5 2Fe-2S QAT-readiness gate. The frozen B4 audit remains the classical evidence baseline: official Dice SHCI reached 1,573,366 determinants on the canonical Tracker Hamiltonian, with a variational energy of `-116.5277641139 Eh` before the local memory limit stopped the next threshold. The refreshed Tracker HCI reference is `-116.605425 Eh`; no historical physical stream crossed it, and the strongest current zero-HQC local recovery reached `-116.41541275883344 Eh` at `K=15000`, still `164.587 mHa` above the `-116.58 Eh` gate. The current B5 state is `LOCAL_SAMPLER_WEAK`: no new emulator or physical job is authorized until a local correlated-sampler/recovery trajectory reaches the gate.
 
 - [B4 calibration checkpoint](docs/BUDGET_SQD_2FE2S_B4_BACKEND_CALIBRATION.md)
 - [Final QAT campaign report](docs/BUDGET_SQD_2FE2S_FINAL_QAT_CAMPAIGN_REPORT.md)
@@ -145,12 +145,14 @@ measured anchor and broadened the selected-CI coefficient core to 500. EN
 recovery reached `-116.39617096126682 Eh` at `K=2500`,
 `-116.4040807707839 Eh` at `K=5000`, and `-116.41111702877984 Eh` at
 `K=10000`, with 7,837 rank-3-plus and 9,009 mixed-spin determinants in the
-latter basis. ASCI-style ranking reached `-116.39581816745559 Eh` at `K=2500`.
-The `K=10000` result improves the certified endpoint by 12.466 mHa and the
-previous higher-rank endpoint by 7.036 mHa, but remains 168.883 mHa above the
-`-116.58 Eh` local gate. Its 2,643-second runtime is a local scalability
-limitation. Full-core and batch-500 `K=5000` attempts were preserved as runtime
-diagnostics; none used HQC or provider calls. See
+latter basis. A manifest-enabled continuation reached `-116.41541275883344 Eh`
+at `K=15000`, with 12,381 rank-3-plus and 13,744 mixed-spin determinants and a
+separately hashed ordered determinant manifest. ASCI-style ranking reached
+`-116.39581816745559 Eh` at `K=2500`. The `K=15000` result improves the
+`K=10000` endpoint by 4.296 mHa but remains 164.587 mHa above the `-116.58 Eh`
+local gate and required 4,935.5 seconds. Full-core and batch-500 `K=5000`
+attempts were preserved as runtime diagnostics; none used HQC or provider
+calls. See
 [`higher_rank_recovery_summary.json`](results/qat_phase_b5_2fe2s/recovery/higher_rank_recovery_summary.json).
 
 The bounded cross-spin Jastrow angle sweep at scales 0.25, 0.75, 1.5, and 3.0
