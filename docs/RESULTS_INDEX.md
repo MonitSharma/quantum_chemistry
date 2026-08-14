@@ -113,6 +113,7 @@ support weight, with no K=100 recovery because of support shortfall.
 - [heterogeneous G-J-G runner](../scripts/qat_phase_b5/run_heterogeneous_gjg_screen.py)
 - [heterogeneous G-J-G full-scaffold runtime diagnostic](../results/qat_phase_b5_2fe2s/local_sampling/heterogeneous_gjg_screen.json)
 - [heterogeneous G-J-G eight-pair scale-2 confirmation](../results/qat_phase_b5_2fe2s/local_sampling/heterogeneous_gjg_8pair_s2_5k_screen.json)
+- [heterogeneous G-J-G spin-asymmetric confirmation](../results/qat_phase_b5_2fe2s/local_sampling/heterogeneous_gjg_8pair_spin_asym_5k_screen.json)
 - [higher-rank HCI control, K=2,500](../results/qat_phase_b5_2fe2s/recovery/higher_rank_recovery_core500_hci_2500.json)
 - [measured-anchor sweep, EN core 99](../results/qat_phase_b5_2fe2s/recovery/measured_anchor_sweep_en_core99_k2500.json)
 - [measured-anchor sweep, EN core 500 runtime diagnostic](../results/qat_phase_b5_2fe2s/recovery/measured_anchor_sweep_en_k2500_runtime_diagnostic.json)

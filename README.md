@@ -233,6 +233,9 @@ used covariance-ranked cross-spin Jastrow edges. The full 38-pair variants hit
 the explicit sparse-state bound. A reduced eight-pair scale-2, 5,000-shot
 confirmation reached 704--805 unique determinants but only
 `-116.2252363481581 Eh` at `K=500`; this family is also negative.
+Changing the beta-layer angles by factors `1.5` and `0.5` did not help: the
+spin-asymmetric confirmation reached only 320--329 unique determinants and
+remained support-short at `K=500`.
 
 To test coefficient-core sensitivity, the same 99-determinant measured anchor
 was recovered with core 1,000. It reached `-116.39786273830678 Eh` at

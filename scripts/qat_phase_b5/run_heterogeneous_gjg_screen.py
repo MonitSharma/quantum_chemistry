@@ -180,6 +180,8 @@ def main() -> int:
     parser.add_argument("--jastrow-count", type=int, default=8)
     parser.add_argument("--g1-scale", type=float, default=1.0)
     parser.add_argument("--g2-scale", type=float, default=1.0)
+    parser.add_argument("--g1-beta-factor", type=float, default=1.0)
+    parser.add_argument("--g2-beta-factor", type=float, default=1.0)
     parser.add_argument("--jastrow-scale", type=float, default=1.0)
     parser.add_argument("--spatial-pairs", type=int, default=8)
     parser.add_argument("--max-states", type=int, default=2_000_000)
@@ -195,11 +197,17 @@ def main() -> int:
     rows_by_candidate: dict[str, np.ndarray] = {}
     modes = ("reverse_order", "blocked_spin_order", "rolled_angle_schedule")
     for index, mode in enumerate(modes):
-        g1_angles = [args.g1_scale * value for value in scaffold_angles]
+        g1_angles = [
+            args.g1_scale * value * (args.g1_beta_factor if edge[0] >= NORB else 1.0)
+            for edge, value in zip(scaffold_edges, scaffold_angles)
+        ]
         raw_g2_edges, raw_g2_angles = second_layer(scaffold_edges, scaffold_angles, mode)
-        g2_angles = [args.g2_scale * value for value in raw_g2_angles]
+        g2_angles = [
+            args.g2_scale * value * (args.g2_beta_factor if edge[0] >= NORB else 1.0)
+            for edge, value in zip(raw_g2_edges, raw_g2_angles)
+        ]
         j_angles = [args.jastrow_scale * value for value in j_covariance_angles]
-        candidate_id = f"heterogeneous_gjg_{mode}_J{args.jastrow_count}_G{args.g1_scale:g}_{args.g2_scale:g}_S{args.jastrow_scale:g}"
+        candidate_id = f"heterogeneous_gjg_{mode}_J{args.jastrow_count}_G{args.g1_scale:g}_{args.g2_scale:g}_B{args.g1_beta_factor:g}_{args.g2_beta_factor:g}_S{args.jastrow_scale:g}"
         started = time.perf_counter()
         try:
             rows, state_metrics = sample_candidate(scaffold_edges, g1_angles, raw_g2_edges, g2_angles, j_edges, j_angles, args.shots, 20260830 + index, args.max_states)
@@ -217,6 +225,8 @@ def main() -> int:
             "second_layer_mode": mode,
             "g1_scale": float(args.g1_scale),
             "g2_scale": float(args.g2_scale),
+            "g1_beta_factor": float(args.g1_beta_factor),
+            "g2_beta_factor": float(args.g2_beta_factor),
             "jastrow_scale": float(args.jastrow_scale),
             "g1_edges": [list(edge) for edge in scaffold_edges],
             "g2_edges": [list(edge) for edge in raw_g2_edges],

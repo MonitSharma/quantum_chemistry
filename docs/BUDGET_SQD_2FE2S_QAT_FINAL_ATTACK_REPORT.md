@@ -457,6 +457,11 @@ sparse bound. The reduced eight-pair scale-2, 5,000-shot confirmation reached
 704--805 unique determinants and at best `-116.2252363481581 Eh` at `K=500`.
 This is a negative architecture/resource diagnostic, not a QAT candidate.
 
+Changing the beta-layer angles by factors `1.5` and `0.5` was also screened
+at 5,000 shots; it reached only 320--329 unique determinants and remained
+support-short at `K=500`. Spin-asymmetric scheduling is therefore not
+promoted.
+
 The attempted core-1,000 continuation to `K=15000` was stopped at a
 90-minute zero-HQC local bound without writing an archive. It is recorded only
 as a runtime diagnostic; no energy, determinant basis, or gate evidence is
