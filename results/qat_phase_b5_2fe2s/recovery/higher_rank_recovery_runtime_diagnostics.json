@@ -45,7 +45,15 @@
       "same_record_energies": true,
       "raw_result_written": true,
       "stop_reason": "The replay exactly matched the published endpoint but was slower end-to-end; the optimization is not promoted."
+    },
+    {
+      "configuration": "coefficient_core=1000, anchor=99, target=15000, batch=1000, max_iterations=15, EN_TOP_B",
+      "status": "RUNTIME_LIMIT_NO_RESULT",
+      "observed_runtime_bound_s": 5426,
+      "peak_rss_observed_gib_approx": 2.9,
+      "raw_result_written": false,
+      "stop_reason": "The exact local process remained CPU-bound for 90 minutes without writing an archive; it was interrupted at the explicit local bound. No energy, determinant basis, or gate evidence is claimed."
     }
   ],
-  "interpretation": "The first two attempts are computational diagnostics only and do not imply negative scientific energy results. The completed K=10000 endpoint is included in the higher-rank recovery summary; its approximately 44-minute runtime limits practical use of this recovery policy without further algorithmic optimization."
+  "interpretation": "The runtime-limited attempts are computational diagnostics only and do not imply negative scientific energy results. The completed K=10000 endpoint is included in the higher-rank recovery summary; its approximately 44-minute runtime limits practical use of this recovery policy without further algorithmic optimization. The core-1000 K=15000 continuation exceeded the 90-minute local bound without an archive and is not a scientific result."
 }

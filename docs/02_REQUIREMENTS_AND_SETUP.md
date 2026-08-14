@@ -82,4 +82,4 @@ If you are running the `run_fe2s2_hardware.py` or similar scripts that target th
    ```bash
    qnexus login
    ```
-3. Ensure your project has sufficient HQC (Hardware Quantum Credits) before running `run_fe2s2_hardware.py` (which targets Helios-1E and Helios-1SC).
+3. Ensure your project has sufficient HQC (Hardware Quantum Credits) before running `run_fe2s2_hardware.py` (which targets Helios-1 for execution; Helios-1SC is used for costing and syntax checks).

@@ -257,6 +257,12 @@ after 3,081.7 seconds. It improves the matched core-500 `K=10000` result by
 a recovery-scaling result, not a QAT crossing; its provenance is in
 [`higher_rank_recovery_core1000_10000.json`](../results/qat_phase_b5_2fe2s/recovery/higher_rank_recovery_core1000_10000.json).
 
+The attempted core-1,000 continuation to `K=15000` was stopped at a
+90-minute zero-HQC local bound without writing an archive. It is recorded only
+as a runtime diagnostic; no energy, determinant basis, or gate evidence is
+claimed from that attempt. The diagnostic is preserved in
+[`higher_rank_recovery_runtime_diagnostics.json`](../results/qat_phase_b5_2fe2s/recovery/higher_rank_recovery_runtime_diagnostics.json).
+
 ### Held-out guided-support graph follow-up
 
 The imported 512-determinant support was split by a deterministic hash of each

@@ -171,6 +171,12 @@ determinants. The `K=10000` point improves the matched core-500 endpoint by
 See
 [`higher_rank_recovery_core1000_10000.json`](results/qat_phase_b5_2fe2s/recovery/higher_rank_recovery_core1000_10000.json).
 
+An attempted core-1,000 continuation to `K=15000` was stopped at a 90-minute
+zero-HQC local bound without writing an archive. It is recorded only as a
+runtime diagnostic; no energy or determinant basis is claimed from that
+attempt. See
+[`higher_rank_recovery_runtime_diagnostics.json`](results/qat_phase_b5_2fe2s/recovery/higher_rank_recovery_runtime_diagnostics.json).
+
 The bounded cross-spin Jastrow angle sweep at scales 0.25, 0.75, 1.5, and 3.0
 also remained negative: all four 1,000-shot candidates were sector-valid, but
 all were support-short at `K=500`, and their fixed `K=100` energies ranged from
