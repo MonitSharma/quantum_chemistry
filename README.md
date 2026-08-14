@@ -186,6 +186,14 @@ reached only `-116.27652453047635 Eh` at `K=100` and
 the shot increase did not open the local gate. See
 [`canonical_givens_double_sparse_g8_d32_10k.json`](results/qat_phase_b5_2fe2s/local_sampling/canonical_givens_double_sparse_g8_d32_10k.json).
 
+A bounded double-scale sensitivity screen tested scales 0.15, 0.45, 0.60,
+and 0.90 at 5,000 shots, then confirmed only the best 0.15 point at 10,000
+shots. The confirmed scale-0.15 result reached `-116.28949628836266 Eh` at
+`K=500`, weaker than the prior scale-0.30 result at
+`-116.28398945845589 Eh`; scale tuning does not open the local gate. The
+summary and raw archives are in
+[`canonical_givens_double_sparse_scale_sweep_summary.json`](results/qat_phase_b5_2fe2s/local_sampling/canonical_givens_double_sparse_scale_sweep_summary.json).
+
 ## Current v3 confirmation gate
 
 Protocol v3 is a new prospective study, not a rewrite of v2. It tests only the

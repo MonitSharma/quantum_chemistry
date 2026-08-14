@@ -95,6 +95,7 @@
     "canonical_hamiltonian_double_sparse_screen": "results/qat_phase_b5_2fe2s/local_sampling/canonical_hamiltonian_double_sparse_screen.json",
     "canonical_givens_double_sparse_screen": "results/qat_phase_b5_2fe2s/local_sampling/canonical_givens_double_sparse_screen.json",
     "canonical_givens_double_sparse_g8_d32_10k": "results/qat_phase_b5_2fe2s/local_sampling/canonical_givens_double_sparse_g8_d32_10k.json",
+    "canonical_givens_double_sparse_scale_sweep_summary": "results/qat_phase_b5_2fe2s/local_sampling/canonical_givens_double_sparse_scale_sweep_summary.json",
     "canonical_givens_double_sparse_g12_runtime": "results/qat_phase_b5_2fe2s/local_sampling/canonical_givens_double_sparse_g12_d32.json",
     "canonical_givens_double_sparse_runner": "scripts/qat_phase_b5/run_canonical_givens_double_sparse_screen.py",
     "expanded_dmrg_spin_graph_direct_runtime_diagnostic": "results/qat_phase_b5_2fe2s/local_sampling/expanded_dmrg_spin_graph_direct_runtime_diagnostic.json",
@@ -190,5 +191,6 @@
      ,"A held-out adaptive cross-spin Jastrow-angle runner was added with independent design and confirmation shots and no determinant injection. Its two-candidate CUDA-Q direct-MPS smoke remained CPU-bound for approximately 15 minutes without a completed archive, so this is recorded as a runtime diagnostic and does not open the local gate."
      ,"A one-candidate CUDA-Q cuTensorNet adaptive-Jastrow smoke failed with CUTENSORNET_STATUS_INSUFFICIENT_WORKSPACE followed by a segmentation fault before writing samples. It used zero HQC and is recorded only as a simulator/runtime diagnostic; no adaptive candidate is promoted."
      ,"A zero-HQC 10,000-shot continuation of the strongest canonical G8-D32 Givens-double-Givens candidate produced 1,357 unique valid determinants and 6,953 mixed-spin valid shots, but only -116.27652453047635 Eh at K=100 and -116.28398945845589 Eh at K=500. The support shortage was therefore not merely a 1,000-shot artifact; this secondary family remains negative and does not open the local gate."
+     ,"The bounded canonical G8-D32 double-scale screen tested 0.15, 0.45, 0.60, and 0.90 at 5,000 shots, then confirmed only the best 0.15 point at 10,000 shots. The confirmed 0.15 result reached -116.28949628836266 Eh at K=500, weaker than the prior 0.30 result at -116.28398945845589 Eh; scale sensitivity does not open the local gate."
    ]
 }

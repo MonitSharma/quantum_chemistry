@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "status": "LOCAL_ZERO_HQC_CANONICAL_GIVENS_DOUBLE_SCALE_SENSITIVITY",
+  "system": "2fe_2s_30e_20o",
+  "architecture": "generation-2 Givens scaffold plus 32 canonical Hamiltonian-ranked mixed-spin doubles",
+  "shots": {
+    "screen": 5000,
+    "confirmation": 10000
+  },
+  "scale_policy": "Four bounded prospective scales around the prior 0.30 setting; confirm only the best 5,000-shot K=500 point at 10,000 shots.",
+  "new_emulator_hqc": 0,
+  "new_physical_hqc": 0,
+  "provider_calls": 0,
+  "rows": [
+    {
+      "scale": 0.15,
+      "shots": 5000,
+      "unique_valid_determinants": 524,
+      "mixed_spin_valid_shots": 1452,
+      "K100_energy_Eh": -116.27618702343779,
+      "K500_energy_Eh": -116.2929614114739,
+      "artifact": "canonical_givens_double_sparse_g8_d32_s0p15_5k.json",
+      "npz_artifact": "canonical_givens_double_sparse_g8_d32_s0p15_5k.npz"
+    },
+    {
+      "scale": 0.45,
+      "shots": 5000,
+      "unique_valid_determinants": 1102,
+      "mixed_spin_valid_shots": 4581,
+      "K100_energy_Eh": -116.27208352784378,
+      "K500_energy_Eh": -116.290671788648,
+      "artifact": "canonical_givens_double_sparse_g8_d32_s0p45_5k.json",
+      "npz_artifact": "canonical_givens_double_sparse_g8_d32_s0p45_5k.npz"
+    },
+    {
+      "scale": 0.60,
+      "shots": 5000,
+      "unique_valid_determinants": 1056,
+      "mixed_spin_valid_shots": 4918,
+      "K100_energy_Eh": -116.26130025518077,
+      "K500_energy_Eh": -116.2757997674032,
+      "artifact": "canonical_givens_double_sparse_g8_d32_s0p60_5k.json",
+      "npz_artifact": "canonical_givens_double_sparse_g8_d32_s0p60_5k.npz"
+    },
+    {
+      "scale": 0.90,
+      "shots": 5000,
+      "unique_valid_determinants": 553,
+      "mixed_spin_valid_shots": 4998,
+      "K100_energy_Eh": -116.09339585525541,
+      "K500_energy_Eh": -116.0998829885804,
+      "artifact": "canonical_givens_double_sparse_g8_d32_s0p90_5k.json",
+      "npz_artifact": "canonical_givens_double_sparse_g8_d32_s0p90_5k.npz"
+    },
+    {
+      "scale": 0.30,
+      "shots": 10000,
+      "unique_valid_determinants": 1357,
+      "mixed_spin_valid_shots": 6953,
+      "K100_energy_Eh": -116.27652453047635,
+      "K500_energy_Eh": -116.28398945845589,
+      "artifact": "canonical_givens_double_sparse_g8_d32_10k.json",
+      "npz_artifact": "canonical_givens_double_sparse_g8_d32_10k.npz"
+    },
+    {
+      "scale": 0.15,
+      "shots": 10000,
+      "unique_valid_determinants": 741,
+      "mixed_spin_valid_shots": 2902,
+      "K100_energy_Eh": -116.27641894883925,
+      "K500_energy_Eh": -116.28949628836266,
+      "artifact": "canonical_givens_double_sparse_g8_d32_s0p15_10k.json",
+      "npz_artifact": "canonical_givens_double_sparse_g8_d32_s0p15_10k.npz"
+    }
+  ],
+  "conclusion": "The confirmed 0.15 point did not improve the prior 0.30 point. The bounded scale sensitivity screen does not open the local correlated-sampler gate.",
+  "source_commit": "0050c63efec10f1db456d1e7f2a44b2bf0dd76e2"
+}

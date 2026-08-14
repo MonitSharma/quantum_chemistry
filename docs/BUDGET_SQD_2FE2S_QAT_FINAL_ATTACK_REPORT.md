@@ -179,6 +179,14 @@ merely a 1,000-shot artifact. The continuation remains a negative secondary
 sampler result and is archived at
 [`canonical_givens_double_sparse_g8_d32_10k.json`](../results/qat_phase_b5_2fe2s/local_sampling/canonical_givens_double_sparse_g8_d32_10k.json).
 
+A bounded sensitivity screen tested double-layer scales 0.15, 0.45, 0.60,
+and 0.90 at 5,000 shots. The best 5,000-shot point was scale 0.15, so it was
+confirmed at 10,000 shots; it reached `-116.28949628836266 Eh` at `K=500`,
+weaker than the prior scale-0.30 result at `-116.28398945845589 Eh`. The
+scale sweep therefore does not open the local gate; all raw archives and the
+selection policy are summarized in
+[`canonical_givens_double_sparse_scale_sweep_summary.json`](../results/qat_phase_b5_2fe2s/local_sampling/canonical_givens_double_sparse_scale_sweep_summary.json).
+
 A 20,000-shot replay of the frozen best LUCJ candidate was also attempted with
 the direct tensor-network backend. It remained CPU-bound for more than 20
 minutes without writing an archive and was terminated; the completed 10,000-
