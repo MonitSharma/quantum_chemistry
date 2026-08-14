@@ -9,7 +9,7 @@ The branches are intentionally separate. This README describes the BUDGET-SQD br
 
 ## Current result
 
-The repository is now in the zero-HQC Phase B5 2Fe-2S QAT-readiness gate. The frozen B4 audit remains the classical evidence baseline: official Dice SHCI reached 1,573,366 determinants on the canonical Tracker Hamiltonian, and the retained checkpoint has now been exported and independently decoded at `-116.5277641310 Eh`. The refreshed Tracker HCI reference is `-116.605425 Eh`; no historical physical stream crossed it, and the strongest current zero-HQC local recovery reached `-116.41541275883344 Eh` at `K=15000`, still `164.587 mHa` above the `-116.58 Eh` gate. The current B5 state is `LOCAL_SAMPLER_WEAK`: no new emulator or physical job is authorized until a local correlated-sampler/recovery trajectory reaches the gate.
+The repository is now in the zero-HQC Phase B5 2Fe-2S QAT-readiness gate. The frozen B4 audit remains the classical evidence baseline: official Dice SHCI reached 1,573,366 determinants on the canonical Tracker Hamiltonian, and the retained checkpoint has now been exported and independently decoded at `-116.5277641310 Eh`. The refreshed Tracker HCI reference is `-116.605425 Eh`; no historical physical stream crossed it, and the strongest current zero-HQC local recovery reached `-116.4199865975137 Eh` at `K=25000`, still `160.013 mHa` above the `-116.58 Eh` gate. The current B5 state is `LOCAL_SAMPLER_WEAK`: no new emulator or physical job is authorized until a local correlated-sampler/recovery trajectory reaches the gate.
 
 - [B4 calibration checkpoint](docs/BUDGET_SQD_2FE2S_B4_BACKEND_CALIBRATION.md)
 - [Final QAT campaign report](docs/BUDGET_SQD_2FE2S_FINAL_QAT_CAMPAIGN_REPORT.md)
@@ -211,6 +211,23 @@ local gate remains closed. Full-core and batch-500 `K=5000` attempts were
 preserved as runtime diagnostics; none used HQC or provider calls. See
 [`higher_rank_recovery_summary.json`](results/qat_phase_b5_2fe2s/recovery/higher_rank_recovery_summary.json).
 
+The same incremental EN policy was extended to `K=25000` using the frozen
+99-determinant measured anchor and coefficient core 500. It reached
+`-116.4199865975137 Eh` with residual `4.4072957475207976e-13`,
+23,252 mixed-spin and 21,681 rank-3-plus determinants, in 1,887.9 seconds.
+This improves the `K=15000` endpoint by 4.574 mHa but remains 160.013 mHa
+above the `-116.58 Eh` local gate. See
+[`incremental_higher_rank_recovery_25000.json`](results/qat_phase_b5_2fe2s/recovery/incremental_higher_rank_recovery_25000.json)
+and its ordered determinant manifest.
+
+Two additional zero-HQC architecture diagnostics were completed. A
+density-assisted hopping layer, in which opposite-spin occupation controls a
+same-spin hop, produced 430 unique determinants at 20,000 shots but remained
+support-short at `K=500`. A direct spin-balanced rank-4 double-pair-transfer
+screen and its factorized pair-rotation control reached at most 48 unique
+determinants at 1,000 shots. These families are preserved as negative
+diagnostics and do not open the emulator or physical gates.
+
 To test coefficient-core sensitivity, the same 99-determinant measured anchor
 was recovered with core 1,000. It reached `-116.39786273830678 Eh` at
 `K=2500` and `-116.40578366968167 Eh` at `K=5000`, with residual
@@ -327,7 +344,7 @@ optimized the exact top-100 proxy to `-116.22836588845523 Eh` with 122 reachable
 determinants, but 5,000 sampled shots yielded only 77 unique determinants. A
 measured-only K=2,500 EN recovery from those 77 anchors reached
 `-116.39156606485898 Eh` with residual `1.44318754440731e-13`; it is weaker
-than the certified `-116.41541275883344 Eh` endpoint. The sampler and recovery
+than the current `-116.4199865975137 Eh` endpoint. The sampler and recovery
 artifacts are
 [`sampler_utility_optimization_g16_5k.json`](results/qat_phase_b5_2fe2s/local_sampling/sampler_utility_optimization_g16_5k.json)
 and

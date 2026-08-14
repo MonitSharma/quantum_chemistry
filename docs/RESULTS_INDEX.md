@@ -9,11 +9,10 @@ This is the navigation page for the evidence on `main`. It separates scientific 
 The current phase is a zero-HQC correlated-support and QAT-readiness gate. The B4 backend audit and the frozen H2-1 physical-transfer strata are complete; the corrected B5 local screens remain well above the QAT thresholds, so no emulator or physical execution is authorized from this checkpoint.
 
 The latest zero-HQC local result is the higher-rank EN selected-space recovery:
-`-116.41111702877984 Eh` at a 10,000-determinant returned basis, with explicit
-Rayleigh and residual checks. It improves the prior 4,099-determinant endpoint
-by 12.466 mHa and the previous K=5,000 endpoint by 7.036 mHa, but remains
-168.883 mHa above the `-116.58 Eh` gate. Its 2,643-second runtime is recorded
-as a local scalability limitation. The
+`-116.4199865975137 Eh` at a 25,000-determinant returned basis, with explicit
+Rayleigh and residual checks. It improves the previous K=15,000 endpoint by
+4.574 mHa, but remains 160.013 mHa above the `-116.58 Eh` gate. Its
+1,887.9-second runtime is recorded as a local scalability limitation. The
 public Davidson natural top-512 support is a separate classical reference at
 `-116.48626027879892 Eh`; its full vector is not locally available and is not
 inserted into quantum proposals or recovery.
@@ -105,6 +104,11 @@ support weight, with no K=100 recovery because of support shortfall.
 - [higher-rank EN recovery, K=10,000](../results/qat_phase_b5_2fe2s/recovery/higher_rank_recovery_core500_batch1000_10000.json)
 - [higher-rank EN recovery, K=15,000](../results/qat_phase_b5_2fe2s/recovery/higher_rank_recovery_core500_15000.json)
 - [K=15,000 ordered determinant manifest](../results/qat_phase_b5_2fe2s/recovery/higher_rank_recovery_core500_15000_determinants.json)
+- [incremental higher-rank EN recovery, K=25,000](../results/qat_phase_b5_2fe2s/recovery/incremental_higher_rank_recovery_25000.json)
+- [K=25,000 ordered determinant manifest](../results/qat_phase_b5_2fe2s/recovery/incremental_higher_rank_recovery_25000_determinants.json)
+- [density-assisted hopping screen](../results/qat_phase_b5_2fe2s/local_sampling/density_assisted_hopping_screen.json)
+- [density-assisted hopping, 20,000-shot replay](../results/qat_phase_b5_2fe2s/local_sampling/density_assisted_hopping_s045_20k.json)
+- [rank-4 pair-transfer screen](../results/qat_phase_b5_2fe2s/local_sampling/rank4_pair_transfer_hamiltonian_core8_screen.json)
 - [higher-rank HCI control, K=2,500](../results/qat_phase_b5_2fe2s/recovery/higher_rank_recovery_core500_hci_2500.json)
 - [measured-anchor sweep, EN core 99](../results/qat_phase_b5_2fe2s/recovery/measured_anchor_sweep_en_core99_k2500.json)
 - [measured-anchor sweep, EN core 500 runtime diagnostic](../results/qat_phase_b5_2fe2s/recovery/measured_anchor_sweep_en_k2500_runtime_diagnostic.json)

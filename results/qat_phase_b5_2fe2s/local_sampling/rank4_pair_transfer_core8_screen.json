@@ -1,0 +1,1250 @@
+{
+  "angle_scales": [
+    0.3,
+    0.45
+  ],
+  "backend": "exact sparse fixed-sector rank-4 determinant rotations",
+  "command": "scripts/qat_phase_b5/run_rank4_pair_transfer_screen.py --shots 1000 --givens-pairs 8 --motif-core core8 --angle-scales 0.30 0.45 --max-states 2000000 --output results/qat_phase_b5_2fe2s/local_sampling/rank4_pair_transfer_core8_screen.json",
+  "environment": {
+    "numpy": "2.4.6",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "python": "3.11.13 (main, Jun  4 2025, 08:57:29) [GCC 11.4.0]"
+  },
+  "fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+  "fcidump_source": "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump",
+  "givens_pairs": 8,
+  "givens_source": "results/budget_sqd_2fe2s/circuit_generations.json",
+  "givens_source_sha256": "51a4a5d083bd66f1f8555b677d6addf6d835fbe93d9aed61a31f3a4dc3411547",
+  "max_states": 2000000,
+  "modes": [
+    "direct_rank4",
+    "factorized_pair_rotations",
+    "random_Q4"
+  ],
+  "motif_amplitudes": {
+    "2:11:16:17": -8.481559890241748e-05,
+    "2:11:16:18": -9.158000529103027e-05,
+    "2:7:16:17": -8.021551619025554e-05,
+    "2:7:16:18": -8.35983244526055e-05,
+    "3:11:16:17": -8.525785073466116e-05,
+    "3:11:16:18": -9.955368762513019e-05,
+    "3:7:16:17": -8.030961292473044e-05,
+    "3:7:16:18": -9.0724734445102e-05
+  },
+  "motif_core": "core8",
+  "motifs": [
+    [
+      2,
+      7,
+      16,
+      17
+    ],
+    [
+      2,
+      7,
+      16,
+      18
+    ],
+    [
+      3,
+      7,
+      16,
+      17
+    ],
+    [
+      3,
+      7,
+      16,
+      18
+    ],
+    [
+      2,
+      11,
+      16,
+      17
+    ],
+    [
+      2,
+      11,
+      16,
+      18
+    ],
+    [
+      3,
+      11,
+      16,
+      17
+    ],
+    [
+      3,
+      11,
+      16,
+      18
+    ]
+  ],
+  "new_emulator_hqc": 0,
+  "new_physical_hqc": 0,
+  "operator_definition": "direct simultaneous transfer of two opposite-spin spatial electron pairs",
+  "provider_calls": 0,
+  "raw_sample_archive": "results/qat_phase_b5_2fe2s/local_sampling/rank4_pair_transfer_core8_screen.npz",
+  "recovery_policy": "frequency-ranked measured support only; no Hamiltonian-ranked padding",
+  "results": [
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 396,
+        "ranking": {
+          "first_seen_shot": {
+            "163831:229239": 10,
+            "163835:229243": 767,
+            "227319:227319": 7,
+            "227323:227323": 39,
+            "229239:229239": 4,
+            "229243:229243": 17,
+            "292863:358391": 62,
+            "294903:360311": 382,
+            "294907:360315": 554,
+            "32767:32767": 1,
+            "358391:292863": 160,
+            "358391:358391": 51,
+            "358395:358395": 0,
+            "358395:96255": 385,
+            "360311:294783": 265,
+            "360311:360311": 16,
+            "360315:360315": 29,
+            "360315:98175": 521,
+            "98175:32767": 215,
+            "98287:32767": 228
+          },
+          "frequency": {
+            "163831:229239": 1,
+            "163835:229243": 1,
+            "227319:227319": 35,
+            "227323:227323": 43,
+            "229239:229239": 43,
+            "229243:229243": 56,
+            "292863:358391": 2,
+            "294903:360311": 1,
+            "294907:360315": 1,
+            "32767:32767": 602,
+            "358391:292863": 1,
+            "358391:358391": 48,
+            "358395:358395": 55,
+            "358395:96255": 2,
+            "360311:294783": 1,
+            "360311:360311": 56,
+            "360315:360315": 49,
+            "360315:98175": 1,
+            "98175:32767": 1,
+            "98287:32767": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 1000,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 1000
+        },
+        "unique_valid_determinants": 20,
+        "valid_shots": 1000
+      },
+      "angle_scale": 0.3,
+      "candidate_id": "rank4_core8_g8_direct_rank4_s0.3",
+      "givens_pairs": 8,
+      "mode": "direct_rank4",
+      "motif_core": "core8",
+      "state_metrics": {
+        "givens_interactions": 32,
+        "max_probability": 0.5928836131755052,
+        "mode": "direct_rank4",
+        "operator_count": 8,
+        "schedule": [
+          {
+            "motif": [
+              2,
+              7,
+              16,
+              17
+            ],
+            "operator": "direct_rank4",
+            "theta": -0.24172539893943673
+          },
+          {
+            "motif": [
+              2,
+              7,
+              16,
+              18
+            ],
+            "operator": "direct_rank4",
+            "theta": -0.25191932045971616
+          },
+          {
+            "motif": [
+              3,
+              7,
+              16,
+              17
+            ],
+            "operator": "direct_rank4",
+            "theta": -0.24200895468725359
+          },
+          {
+            "motif": [
+              3,
+              7,
+              16,
+              18
+            ],
+            "operator": "direct_rank4",
+            "theta": -0.2733943963584544
+          },
+          {
+            "motif": [
+              2,
+              11,
+              16,
+              17
+            ],
+            "operator": "direct_rank4",
+            "theta": -0.2555875154171816
+          },
+          {
+            "motif": [
+              2,
+              11,
+              16,
+              18
+            ],
+            "operator": "direct_rank4",
+            "theta": -0.27597171177387764
+          },
+          {
+            "motif": [
+              3,
+              11,
+              16,
+              17
+            ],
+            "operator": "direct_rank4",
+            "theta": -0.25692021893463135
+          },
+          {
+            "motif": [
+              3,
+              11,
+              16,
+              18
+            ],
+            "operator": "direct_rank4",
+            "theta": -0.3
+          }
+        ],
+        "state_count": 230,
+        "state_norm": 1.0000000000000007
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 0.14716713900000045
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 557,
+        "ranking": {
+          "first_seen_shot": {
+            "161791:161791": 16,
+            "163711:163711": 6,
+            "227319:227319": 23,
+            "227323:227323": 7,
+            "229239:229239": 52,
+            "229243:229243": 126,
+            "292863:292863": 76,
+            "294783:294783": 60,
+            "32767:32767": 0,
+            "32767:98287": 142,
+            "358391:358391": 95,
+            "358395:358395": 81,
+            "360311:360311": 79,
+            "360315:360315": 233,
+            "423807:423807": 214,
+            "423931:489339": 347,
+            "489335:489335": 301,
+            "489339:489339": 330,
+            "98295:98295": 14,
+            "98299:98299": 9
+          },
+          "frequency": {
+            "161791:161791": 30,
+            "163711:163711": 29,
+            "227319:227319": 12,
+            "227323:227323": 16,
+            "229239:229239": 10,
+            "229243:229243": 4,
+            "292863:292863": 28,
+            "294783:294783": 30,
+            "32767:32767": 442,
+            "32767:98287": 1,
+            "358391:358391": 13,
+            "358395:358395": 23,
+            "360311:360311": 14,
+            "360315:360315": 11,
+            "423807:423807": 17,
+            "423931:489339": 1,
+            "489335:489335": 3,
+            "489339:489339": 4,
+            "98295:98295": 153,
+            "98299:98299": 159
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 1000,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 1000
+        },
+        "unique_valid_determinants": 20,
+        "valid_shots": 1000
+      },
+      "angle_scale": 0.3,
+      "candidate_id": "rank4_core8_g8_factorized_pair_rotations_s0.3",
+      "givens_pairs": 8,
+      "mode": "factorized_pair_rotations",
+      "motif_core": "core8",
+      "state_metrics": {
+        "givens_interactions": 32,
+        "max_probability": 0.43198009409103694,
+        "mode": "factorized_pair_rotations",
+        "operator_count": 8,
+        "schedule": [
+          {
+            "generator": [
+              2,
+              16,
+              2,
+              16
+            ],
+            "operator": "pair_rotation",
+            "theta": -0.12086269946971837
+          },
+          {
+            "generator": [
+              7,
+              17,
+              7,
+              17
+            ],
+            "operator": "pair_rotation",
+            "theta": -0.12086269946971837
+          },
+          {
+            "generator": [
+              2,
+              16,
+              2,
+              16
+            ],
+            "operator": "pair_rotation",
+            "theta": -0.12595966022985808
+          },
+          {
+            "generator": [
+              7,
+              18,
+              7,
+              18
+            ],
+            "operator": "pair_rotation",
+            "theta": -0.12595966022985808
+          },
+          {
+            "generator": [
+              3,
+              16,
+              3,
+              16
+            ],
+            "operator": "pair_rotation",
+            "theta": -0.12100447734362679
+          },
+          {
+            "generator": [
+              7,
+              17,
+              7,
+              17
+            ],
+            "operator": "pair_rotation",
+            "theta": -0.12100447734362679
+          },
+          {
+            "generator": [
+              3,
+              16,
+              3,
+              16
+            ],
+            "operator": "pair_rotation",
+            "theta": -0.1366971981792272
+          },
+          {
+            "generator": [
+              7,
+              18,
+              7,
+              18
+            ],
+            "operator": "pair_rotation",
+            "theta": -0.1366971981792272
+          },
+          {
+            "generator": [
+              2,
+              16,
+              2,
+              16
+            ],
+            "operator": "pair_rotation",
+            "theta": -0.1277937577085908
+          },
+          {
+            "generator": [
+              11,
+              17,
+              11,
+              17
+            ],
+            "operator": "pair_rotation",
+            "theta": -0.1277937577085908
+          },
+          {
+            "generator": [
+              2,
+              16,
+              2,
+              16
+            ],
+            "operator": "pair_rotation",
+            "theta": -0.13798585588693882
+          },
+          {
+            "generator": [
+              11,
+              18,
+              11,
+              18
+            ],
+            "operator": "pair_rotation",
+            "theta": -0.13798585588693882
+          },
+          {
+            "generator": [
+              3,
+              16,
+              3,
+              16
+            ],
+            "operator": "pair_rotation",
+            "theta": -0.12846010946731568
+          },
+          {
+            "generator": [
+              11,
+              17,
+              11,
+              17
+            ],
+            "operator": "pair_rotation",
+            "theta": -0.12846010946731568
+          },
+          {
+            "generator": [
+              3,
+              16,
+              3,
+              16
+            ],
+            "operator": "pair_rotation",
+            "theta": -0.15
+          },
+          {
+            "generator": [
+              11,
+              18,
+              11,
+              18
+            ],
+            "operator": "pair_rotation",
+            "theta": -0.15
+          }
+        ],
+        "state_count": 398,
+        "state_norm": 1.0000000000000007
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 0.4844467769999987
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 431,
+        "ranking": {
+          "first_seen_shot": {
+            "196343:196343": 101,
+            "196535:163831": 955,
+            "196535:196535": 17,
+            "212959:212959": 14,
+            "220671:220671": 13,
+            "220927:220927": 6,
+            "32767:32767": 0,
+            "425439:425439": 21,
+            "605695:605695": 15,
+            "671735:671735": 25,
+            "769271:769271": 442,
+            "769463:769463": 386,
+            "98295:32767": 629
+          },
+          "frequency": {
+            "196343:196343": 55,
+            "196535:163831": 1,
+            "196535:196535": 40,
+            "212959:212959": 49,
+            "220671:220671": 56,
+            "220927:220927": 47,
+            "32767:32767": 568,
+            "425439:425439": 49,
+            "605695:605695": 52,
+            "671735:671735": 75,
+            "769271:769271": 3,
+            "769463:769463": 4,
+            "98295:32767": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 1000,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 1000
+        },
+        "unique_valid_determinants": 13,
+        "valid_shots": 1000
+      },
+      "angle_scale": 0.3,
+      "candidate_id": "rank4_core8_g8_random_Q4_s0.3",
+      "givens_pairs": 8,
+      "mode": "random_Q4",
+      "motif_core": "core8",
+      "state_metrics": {
+        "givens_interactions": 32,
+        "max_probability": 0.5909099923870811,
+        "mode": "random_Q4",
+        "operator_count": 8,
+        "schedule": [
+          {
+            "motif": [
+              9,
+              14,
+              16,
+              19
+            ],
+            "operator": "direct_rank4",
+            "theta": 0.24172539893943673
+          },
+          {
+            "motif": [
+              3,
+              14,
+              17,
+              19
+            ],
+            "operator": "direct_rank4",
+            "theta": 0.25191932045971616
+          },
+          {
+            "motif": [
+              9,
+              13,
+              16,
+              17
+            ],
+            "operator": "direct_rank4",
+            "theta": 0.24200895468725359
+          },
+          {
+            "motif": [
+              8,
+              13,
+              16,
+              17
+            ],
+            "operator": "direct_rank4",
+            "theta": 0.2733943963584544
+          },
+          {
+            "motif": [
+              3,
+              8,
+              15,
+              17
+            ],
+            "operator": "direct_rank4",
+            "theta": 0.2555875154171816
+          },
+          {
+            "motif": [
+              5,
+              9,
+              17,
+              18
+            ],
+            "operator": "direct_rank4",
+            "theta": 0.27597171177387764
+          },
+          {
+            "motif": [
+              3,
+              6,
+              15,
+              17
+            ],
+            "operator": "direct_rank4",
+            "theta": 0.25692021893463135
+          },
+          {
+            "motif": [
+              5,
+              14,
+              16,
+              17
+            ],
+            "operator": "direct_rank4",
+            "theta": 0.3
+          }
+        ],
+        "state_count": 13325,
+        "state_norm": 1.000000000000001
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 0.2800880680000013
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 714,
+        "ranking": {
+          "first_seen_shot": {
+            "163711:229239": 342,
+            "163831:229239": 96,
+            "163835:229243": 200,
+            "227319:161791": 296,
+            "227319:227319": 6,
+            "227323:227323": 13,
+            "229239:163711": 360,
+            "229239:163831": 23,
+            "229239:229239": 1,
+            "229243:229243": 0,
+            "292863:358391": 458,
+            "294903:360311": 808,
+            "294907:32767": 470,
+            "294907:360315": 175,
+            "32767:32767": 2,
+            "32767:98287": 136,
+            "32767:98295": 506,
+            "358391:358391": 4,
+            "358395:358395": 43,
+            "360311:294783": 739,
+            "360311:360311": 7,
+            "360315:294907": 569,
+            "360315:360315": 9,
+            "96255:358395": 385,
+            "98287:32767": 155,
+            "98295:32767": 110
+          },
+          "frequency": {
+            "163711:229239": 2,
+            "163831:229239": 1,
+            "163835:229243": 1,
+            "227319:161791": 1,
+            "227319:227319": 62,
+            "227323:227323": 62,
+            "229239:163711": 1,
+            "229239:163831": 3,
+            "229239:229239": 108,
+            "229243:229243": 119,
+            "292863:358391": 1,
+            "294903:360311": 1,
+            "294907:32767": 1,
+            "294907:360315": 2,
+            "32767:32767": 276,
+            "32767:98287": 3,
+            "32767:98295": 2,
+            "358391:358391": 63,
+            "358395:358395": 70,
+            "360311:294783": 1,
+            "360311:360311": 113,
+            "360315:294907": 2,
+            "360315:360315": 99,
+            "96255:358395": 2,
+            "98287:32767": 2,
+            "98295:32767": 2
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 1000,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 1000
+        },
+        "unique_valid_determinants": 26,
+        "valid_shots": 1000
+      },
+      "angle_scale": 0.45,
+      "candidate_id": "rank4_core8_g8_direct_rank4_s0.45",
+      "givens_pairs": 8,
+      "mode": "direct_rank4",
+      "motif_core": "core8",
+      "state_metrics": {
+        "givens_interactions": 32,
+        "max_probability": 0.3076868535116304,
+        "mode": "direct_rank4",
+        "operator_count": 8,
+        "schedule": [
+          {
+            "motif": [
+              2,
+              7,
+              16,
+              17
+            ],
+            "operator": "direct_rank4",
+            "theta": -0.3625880984091552
+          },
+          {
+            "motif": [
+              2,
+              7,
+              16,
+              18
+            ],
+            "operator": "direct_rank4",
+            "theta": -0.37787898068957426
+          },
+          {
+            "motif": [
+              3,
+              7,
+              16,
+              17
+            ],
+            "operator": "direct_rank4",
+            "theta": -0.3630134320308804
+          },
+          {
+            "motif": [
+              3,
+              7,
+              16,
+              18
+            ],
+            "operator": "direct_rank4",
+            "theta": -0.4100915945376816
+          },
+          {
+            "motif": [
+              2,
+              11,
+              16,
+              17
+            ],
+            "operator": "direct_rank4",
+            "theta": -0.3833812731257724
+          },
+          {
+            "motif": [
+              2,
+              11,
+              16,
+              18
+            ],
+            "operator": "direct_rank4",
+            "theta": -0.4139575676608165
+          },
+          {
+            "motif": [
+              3,
+              11,
+              16,
+              17
+            ],
+            "operator": "direct_rank4",
+            "theta": -0.38538032840194697
+          },
+          {
+            "motif": [
+              3,
+              11,
+              16,
+              18
+            ],
+            "operator": "direct_rank4",
+            "theta": -0.45
+          }
+        ],
+        "state_count": 230,
+        "state_norm": 1.0000000000000007
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 0.13961893599999797
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 876,
+        "ranking": {
+          "first_seen_shot": {
+            "161791:161791": 9,
+            "163711:163711": 29,
+            "163711:229231": 463,
+            "227199:161791": 35,
+            "227311:161791": 383,
+            "227319:227319": 62,
+            "227323:227323": 8,
+            "229239:229239": 33,
+            "229243:229243": 41,
+            "292863:292863": 4,
+            "292863:358271": 232,
+            "294783:294783": 21,
+            "294903:360311": 181,
+            "294907:32767": 628,
+            "32767:32767": 12,
+            "32767:98175": 732,
+            "32767:98287": 58,
+            "358391:358391": 25,
+            "358395:358395": 16,
+            "360303:294783": 554,
+            "360311:360311": 3,
+            "360315:294907": 605,
+            "360315:360315": 15,
+            "360435:98295": 427,
+            "423807:423807": 48,
+            "489327:423807": 498,
+            "489335:423927": 893,
+            "489335:489335": 11,
+            "489339:489339": 75,
+            "98175:32767": 243,
+            "98287:32767": 377,
+            "98295:98295": 2,
+            "98299:98299": 0
+          },
+          "frequency": {
+            "161791:161791": 27,
+            "163711:163711": 21,
+            "163711:229231": 2,
+            "227199:161791": 1,
+            "227311:161791": 2,
+            "227319:227319": 36,
+            "227323:227323": 39,
+            "229239:229239": 32,
+            "229243:229243": 31,
+            "292863:292863": 25,
+            "292863:358271": 1,
+            "294783:294783": 20,
+            "294903:360311": 1,
+            "294907:32767": 1,
+            "32767:32767": 116,
+            "32767:98175": 1,
+            "32767:98287": 2,
+            "358391:358391": 36,
+            "358395:358395": 53,
+            "360303:294783": 2,
+            "360311:360311": 37,
+            "360315:294907": 2,
+            "360315:360315": 49,
+            "360435:98295": 1,
+            "423807:423807": 13,
+            "489327:423807": 1,
+            "489335:423927": 1,
+            "489335:489335": 22,
+            "489339:489339": 24,
+            "98175:32767": 2,
+            "98287:32767": 2,
+            "98295:98295": 170,
+            "98299:98299": 227
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 1000,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 1000
+        },
+        "unique_valid_determinants": 33,
+        "valid_shots": 1000
+      },
+      "angle_scale": 0.45,
+      "candidate_id": "rank4_core8_g8_factorized_pair_rotations_s0.45",
+      "givens_pairs": 8,
+      "mode": "factorized_pair_rotations",
+      "motif_core": "core8",
+      "state_metrics": {
+        "givens_interactions": 32,
+        "max_probability": 0.219958092633796,
+        "mode": "factorized_pair_rotations",
+        "operator_count": 8,
+        "schedule": [
+          {
+            "generator": [
+              2,
+              16,
+              2,
+              16
+            ],
+            "operator": "pair_rotation",
+            "theta": -0.1812940492045776
+          },
+          {
+            "generator": [
+              7,
+              17,
+              7,
+              17
+            ],
+            "operator": "pair_rotation",
+            "theta": -0.1812940492045776
+          },
+          {
+            "generator": [
+              2,
+              16,
+              2,
+              16
+            ],
+            "operator": "pair_rotation",
+            "theta": -0.18893949034478713
+          },
+          {
+            "generator": [
+              7,
+              18,
+              7,
+              18
+            ],
+            "operator": "pair_rotation",
+            "theta": -0.18893949034478713
+          },
+          {
+            "generator": [
+              3,
+              16,
+              3,
+              16
+            ],
+            "operator": "pair_rotation",
+            "theta": -0.1815067160154402
+          },
+          {
+            "generator": [
+              7,
+              17,
+              7,
+              17
+            ],
+            "operator": "pair_rotation",
+            "theta": -0.1815067160154402
+          },
+          {
+            "generator": [
+              3,
+              16,
+              3,
+              16
+            ],
+            "operator": "pair_rotation",
+            "theta": -0.2050457972688408
+          },
+          {
+            "generator": [
+              7,
+              18,
+              7,
+              18
+            ],
+            "operator": "pair_rotation",
+            "theta": -0.2050457972688408
+          },
+          {
+            "generator": [
+              2,
+              16,
+              2,
+              16
+            ],
+            "operator": "pair_rotation",
+            "theta": -0.1916906365628862
+          },
+          {
+            "generator": [
+              11,
+              17,
+              11,
+              17
+            ],
+            "operator": "pair_rotation",
+            "theta": -0.1916906365628862
+          },
+          {
+            "generator": [
+              2,
+              16,
+              2,
+              16
+            ],
+            "operator": "pair_rotation",
+            "theta": -0.20697878383040824
+          },
+          {
+            "generator": [
+              11,
+              18,
+              11,
+              18
+            ],
+            "operator": "pair_rotation",
+            "theta": -0.20697878383040824
+          },
+          {
+            "generator": [
+              3,
+              16,
+              3,
+              16
+            ],
+            "operator": "pair_rotation",
+            "theta": -0.19269016420097348
+          },
+          {
+            "generator": [
+              11,
+              17,
+              11,
+              17
+            ],
+            "operator": "pair_rotation",
+            "theta": -0.19269016420097348
+          },
+          {
+            "generator": [
+              3,
+              16,
+              3,
+              16
+            ],
+            "operator": "pair_rotation",
+            "theta": -0.225
+          },
+          {
+            "generator": [
+              11,
+              18,
+              11,
+              18
+            ],
+            "operator": "pair_rotation",
+            "theta": -0.225
+          }
+        ],
+        "state_count": 398,
+        "state_norm": 1.0000000000000007
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 0.4823166279999995
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 677,
+        "ranking": {
+          "first_seen_shot": {
+            "163831:196535": 244,
+            "196343:196343": 6,
+            "196535:196535": 0,
+            "212959:212959": 28,
+            "220671:220671": 7,
+            "220927:220927": 1,
+            "32767:32767": 14,
+            "425439:425439": 10,
+            "425439:490967": 788,
+            "605695:605695": 31,
+            "671735:671735": 3,
+            "769271:769271": 64,
+            "769463:769463": 27,
+            "98295:32767": 446
+          },
+          "frequency": {
+            "163831:196535": 1,
+            "196343:196343": 77,
+            "196535:196535": 49,
+            "212959:212959": 53,
+            "220671:220671": 85,
+            "220927:220927": 98,
+            "32767:32767": 322,
+            "425439:425439": 88,
+            "425439:490967": 1,
+            "605695:605695": 85,
+            "671735:671735": 114,
+            "769271:769271": 12,
+            "769463:769463": 14,
+            "98295:32767": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 1000,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 1000
+        },
+        "unique_valid_determinants": 14,
+        "valid_shots": 1000
+      },
+      "angle_scale": 0.45,
+      "candidate_id": "rank4_core8_g8_random_Q4_s0.45",
+      "givens_pairs": 8,
+      "mode": "random_Q4",
+      "motif_core": "core8",
+      "state_metrics": {
+        "givens_interactions": 32,
+        "max_probability": 0.30275007043251767,
+        "mode": "random_Q4",
+        "operator_count": 8,
+        "schedule": [
+          {
+            "motif": [
+              9,
+              14,
+              16,
+              19
+            ],
+            "operator": "direct_rank4",
+            "theta": 0.3625880984091552
+          },
+          {
+            "motif": [
+              3,
+              14,
+              17,
+              19
+            ],
+            "operator": "direct_rank4",
+            "theta": 0.37787898068957426
+          },
+          {
+            "motif": [
+              9,
+              13,
+              16,
+              17
+            ],
+            "operator": "direct_rank4",
+            "theta": 0.3630134320308804
+          },
+          {
+            "motif": [
+              8,
+              13,
+              16,
+              17
+            ],
+            "operator": "direct_rank4",
+            "theta": 0.4100915945376816
+          },
+          {
+            "motif": [
+              3,
+              8,
+              15,
+              17
+            ],
+            "operator": "direct_rank4",
+            "theta": 0.3833812731257724
+          },
+          {
+            "motif": [
+              5,
+              9,
+              17,
+              18
+            ],
+            "operator": "direct_rank4",
+            "theta": 0.4139575676608165
+          },
+          {
+            "motif": [
+              3,
+              6,
+              15,
+              17
+            ],
+            "operator": "direct_rank4",
+            "theta": 0.38538032840194697
+          },
+          {
+            "motif": [
+              5,
+              14,
+              16,
+              17
+            ],
+            "operator": "direct_rank4",
+            "theta": 0.45
+          }
+        ],
+        "state_count": 13628,
+        "state_norm": 1.0000000000000009
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 0.27599901399999993
+    }
+  ],
+  "schema_version": 1,
+  "selection_policy": "fixed rank-4 motifs from the frozen correlation audit; angles derived only from canonical-FCIDUMP MP2 pair amplitudes",
+  "shots_per_candidate": 1000,
+  "source_commit": "6f91ea93e1e4a540268a36b080195f96777a44ca",
+  "status": "LOCAL_ZERO_HQC_RANK4_PAIR_TRANSFER_SCREEN",
+  "system": "2fe_2s_30e_20o",
+  "wall_time_s": 1.876000507999997
+}

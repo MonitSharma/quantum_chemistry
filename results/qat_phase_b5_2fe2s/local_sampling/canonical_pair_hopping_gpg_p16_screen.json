@@ -1,0 +1,718 @@
+{
+  "backend": "exact sparse fixed-sector determinant rotation",
+  "command": "scripts/qat_phase_b5/run_canonical_pair_hopping_gpg_screen.py --shots 1000 --givens-pairs 8 --pair-count 16 --pair-scale 0.30 --include-baseline --include-random-control --max-states 2000000 --output results/qat_phase_b5_2fe2s/local_sampling/canonical_pair_hopping_gpg_p16_screen.json",
+  "environment": {
+    "numpy": "2.4.6",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "python": "3.11.13 (main, Jun  4 2025, 08:57:29) [GCC 11.4.0]"
+  },
+  "fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+  "fcidump_source": "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump",
+  "givens_pairs": 8,
+  "givens_source": "results/budget_sqd_2fe2s/circuit_generations.json",
+  "givens_source_sha256": "51a4a5d083bd66f1f8555b677d6addf6d835fbe93d9aed61a31f3a4dc3411547",
+  "max_states": 2000000,
+  "new_emulator_hqc": 0,
+  "new_physical_hqc": 0,
+  "ordering": "U_dagger_pair_layer_U",
+  "pair_count": 16,
+  "pair_records": [
+    {
+      "coupling": 0.04721663021935796,
+      "denominator": -0.5319773613655006,
+      "generator": [
+        14,
+        15,
+        14,
+        15
+      ],
+      "mp2_amplitude": -0.08875684126512534,
+      "score": 0.08875684126512534
+    },
+    {
+      "coupling": 0.07301878330527926,
+      "denominator": -1.0700640531149919,
+      "generator": [
+        1,
+        15,
+        1,
+        15
+      ],
+      "mp2_amplitude": -0.06823776865760435,
+      "score": 0.06823776865760435
+    },
+    {
+      "coupling": 0.05330043490901862,
+      "denominator": -0.8759780385784062,
+      "generator": [
+        6,
+        15,
+        6,
+        15
+      ],
+      "mp2_amplitude": -0.060846770765529704,
+      "score": 0.060846770765529704
+    },
+    {
+      "coupling": 0.02592658542475092,
+      "denominator": -0.6364617623267108,
+      "generator": [
+        11,
+        15,
+        11,
+        15
+      ],
+      "mp2_amplitude": -0.040735495766424684,
+      "score": 0.040735495766424684
+    },
+    {
+      "coupling": 0.02038631436760003,
+      "denominator": -0.5389812923933537,
+      "generator": [
+        13,
+        15,
+        13,
+        15
+      ],
+      "mp2_amplitude": -0.03782378842329448,
+      "score": 0.03782378842329448
+    },
+    {
+      "coupling": 0.03461839550439177,
+      "denominator": -1.0355212066780286,
+      "generator": [
+        12,
+        17,
+        12,
+        17
+      ],
+      "mp2_amplitude": -0.033430889952942855,
+      "score": 0.033430889952942855
+    },
+    {
+      "coupling": 0.03273333311081787,
+      "denominator": -1.048491376279788,
+      "generator": [
+        10,
+        16,
+        10,
+        16
+      ],
+      "mp2_amplitude": -0.03121945859675153,
+      "score": 0.03121945859675153
+    },
+    {
+      "coupling": 0.03195394831562943,
+      "denominator": -1.0688271389798825,
+      "generator": [
+        12,
+        18,
+        12,
+        18
+      ],
+      "mp2_amplitude": -0.02989627335448007,
+      "score": 0.02989627335448007
+    },
+    {
+      "coupling": 0.03607182107842292,
+      "denominator": -1.2150500104803736,
+      "generator": [
+        0,
+        15,
+        0,
+        15
+      ],
+      "mp2_amplitude": -0.029687519663624228,
+      "score": 0.029687519663624228
+    },
+    {
+      "coupling": 0.03360924051252281,
+      "denominator": -1.183432568643667,
+      "generator": [
+        10,
+        19,
+        10,
+        19
+      ],
+      "mp2_amplitude": -0.02839979345087856,
+      "score": 0.02839979345087856
+    },
+    {
+      "coupling": 0.02286645636392183,
+      "denominator": -0.9133703022082251,
+      "generator": [
+        5,
+        15,
+        5,
+        15
+      ],
+      "mp2_amplitude": -0.025035252743206515,
+      "score": 0.025035252743206515
+    },
+    {
+      "coupling": 0.02815064564729583,
+      "denominator": -1.139060813158494,
+      "generator": [
+        9,
+        18,
+        9,
+        18
+      ],
+      "mp2_amplitude": -0.024713909320817642,
+      "score": 0.024713909320817642
+    },
+    {
+      "coupling": 0.02387411310901819,
+      "denominator": -1.1057548808566402,
+      "generator": [
+        9,
+        17,
+        9,
+        17
+      ],
+      "mp2_amplitude": -0.021590782480220803,
+      "score": 0.021590782480220803
+    },
+    {
+      "coupling": 0.01747816609749521,
+      "denominator": -1.15398937620097,
+      "generator": [
+        11,
+        19,
+        11,
+        19
+      ],
+      "mp2_amplitude": -0.015145863955034665,
+      "score": 0.015145863955034665
+    },
+    {
+      "coupling": 0.01305647017752518,
+      "denominator": -1.019048183837091,
+      "generator": [
+        11,
+        16,
+        11,
+        16
+      ],
+      "mp2_amplitude": -0.012812416904922757,
+      "score": 0.012812416904922757
+    },
+    {
+      "coupling": 0.0150748956377939,
+      "denominator": -1.1983550860805394,
+      "generator": [
+        7,
+        16,
+        7,
+        16
+      ],
+      "mp2_amplitude": -0.01257965674189223,
+      "score": 0.01257965674189223
+    }
+  ],
+  "pair_scale": 0.3,
+  "provider_calls": 0,
+  "raw_sample_archive": "results/qat_phase_b5_2fe2s/local_sampling/canonical_pair_hopping_gpg_p16_screen.npz",
+  "recovery_policy": "frequency-ranked measured support only; no Hamiltonian-ranked padding",
+  "resource_policy": {
+    "givens_interactions": 32,
+    "logical_qubits": 40,
+    "native_decomposition_status": "NOT_MEASURED_PROVIDER_NATIVE",
+    "pair_rotations": 16
+  },
+  "results": [
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 0,
+        "ranking": {
+          "first_seen_shot": {
+            "32767:32767": 0
+          },
+          "frequency": {
+            "32767:32767": 1000
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 1000,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 1000
+        },
+        "unique_valid_determinants": 1,
+        "valid_shots": 1000
+      },
+      "candidate_id": "canonical_pair_hopping_g8_p16_baseline",
+      "givens_pairs": 8,
+      "label": "baseline",
+      "pair_count": 16,
+      "pair_scale": 0.3,
+      "state_metrics": {
+        "givens_interactions": 32,
+        "max_probability": 1.0,
+        "pair_angles": [],
+        "pair_generators": [],
+        "pair_rotations": 0,
+        "state_count": 1,
+        "state_norm": 1.0000000000000004
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 0.04698512800000021
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 238,
+        "ranking": {
+          "first_seen_shot": {
+            "130045:130045": 741,
+            "159743:159743": 153,
+            "163327:163327": 25,
+            "176127:176127": 51,
+            "179711:179711": 143,
+            "192447:192447": 828,
+            "290815:290815": 445,
+            "294399:294399": 16,
+            "307199:307199": 783,
+            "310783:310783": 638,
+            "327165:327165": 590,
+            "32767:32767": 0,
+            "32767:65533": 642,
+            "49151:49151": 9,
+            "555007:555007": 56,
+            "556031:556031": 3,
+            "57343:57343": 248,
+            "587743:587743": 865,
+            "588797:588797": 122,
+            "63487:63487": 1,
+            "65471:65471": 17,
+            "65503:65503": 159,
+            "65533:32767": 182,
+            "65533:65533": 10,
+            "65534:65534": 129,
+            "96255:96255": 231,
+            "97279:97279": 81
+          },
+          "frequency": {
+            "130045:130045": 1,
+            "159743:159743": 9,
+            "163327:163327": 4,
+            "176127:176127": 2,
+            "179711:179711": 1,
+            "192447:192447": 1,
+            "290815:290815": 4,
+            "294399:294399": 4,
+            "307199:307199": 1,
+            "310783:310783": 1,
+            "327165:327165": 1,
+            "32767:32767": 760,
+            "32767:65533": 1,
+            "49151:49151": 77,
+            "555007:555007": 4,
+            "556031:556031": 11,
+            "57343:57343": 10,
+            "587743:587743": 1,
+            "588797:588797": 1,
+            "63487:63487": 15,
+            "65471:65471": 34,
+            "65503:65503": 3,
+            "65533:32767": 1,
+            "65533:65533": 35,
+            "65534:65534": 8,
+            "96255:96255": 1,
+            "97279:97279": 9
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 1000,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 1000
+        },
+        "unique_valid_determinants": 27,
+        "valid_shots": 1000
+      },
+      "candidate_id": "canonical_pair_hopping_g8_p16_pair_hopping",
+      "givens_pairs": 8,
+      "label": "pair_hopping",
+      "pair_count": 16,
+      "pair_scale": 0.3,
+      "state_metrics": {
+        "givens_interactions": 32,
+        "max_probability": 0.7535087659588052,
+        "pair_angles": [
+          -0.3,
+          -0.2306451007661645,
+          -0.20566337162824821,
+          -0.13768683693263864,
+          -0.12784520455266474,
+          -0.11299711484689341,
+          -0.10552243010821878,
+          -0.10105003601416027,
+          -0.10034444412553409,
+          -0.0959919023009582,
+          -0.08461968357489347,
+          -0.08353353601327963,
+          -0.07297730126197381,
+          -0.05119334038643565,
+          -0.043306240022616904,
+          -0.04251950575048824
+        ],
+        "pair_generators": [
+          [
+            14,
+            15,
+            14,
+            15
+          ],
+          [
+            1,
+            15,
+            1,
+            15
+          ],
+          [
+            6,
+            15,
+            6,
+            15
+          ],
+          [
+            11,
+            15,
+            11,
+            15
+          ],
+          [
+            13,
+            15,
+            13,
+            15
+          ],
+          [
+            12,
+            17,
+            12,
+            17
+          ],
+          [
+            10,
+            16,
+            10,
+            16
+          ],
+          [
+            12,
+            18,
+            12,
+            18
+          ],
+          [
+            0,
+            15,
+            0,
+            15
+          ],
+          [
+            10,
+            19,
+            10,
+            19
+          ],
+          [
+            5,
+            15,
+            5,
+            15
+          ],
+          [
+            9,
+            18,
+            9,
+            18
+          ],
+          [
+            9,
+            17,
+            9,
+            17
+          ],
+          [
+            11,
+            19,
+            11,
+            19
+          ],
+          [
+            11,
+            16,
+            11,
+            16
+          ],
+          [
+            7,
+            16,
+            7,
+            16
+          ]
+        ],
+        "pair_rotations": 16,
+        "state_count": 60376,
+        "state_norm": 1.0000000000000002
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 1.7084532609999998
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 259,
+        "ranking": {
+          "first_seen_shot": {
+            "130495:130495": 388,
+            "130555:130555": 317,
+            "130557:130557": 307,
+            "155647:155647": 156,
+            "161791:161791": 53,
+            "162815:162815": 67,
+            "163823:163823": 50,
+            "187903:187903": 261,
+            "194047:194047": 840,
+            "196079:196079": 777,
+            "196590:196590": 185,
+            "286719:286719": 599,
+            "290815:290815": 691,
+            "32767:32767": 0,
+            "556031:556031": 124,
+            "556991:556991": 141,
+            "557023:557023": 44,
+            "557053:557053": 6,
+            "588287:588287": 398,
+            "589247:589247": 468,
+            "589279:589279": 512,
+            "589751:589751": 565,
+            "589783:589783": 102,
+            "589790:589790": 935,
+            "622557:622557": 379,
+            "65023:65023": 26,
+            "65527:65527": 27,
+            "65534:65534": 20,
+            "679903:679903": 144,
+            "679933:679933": 649,
+            "685055:685055": 330,
+            "686015:686015": 522,
+            "686047:686047": 282,
+            "712159:712159": 763,
+            "810943:810943": 60,
+            "98239:98239": 32,
+            "98299:98299": 597,
+            "98301:98301": 441
+          },
+          "frequency": {
+            "130495:130495": 1,
+            "130555:130555": 1,
+            "130557:130557": 1,
+            "155647:155647": 11,
+            "161791:161791": 47,
+            "162815:162815": 2,
+            "163823:163823": 15,
+            "187903:187903": 4,
+            "194047:194047": 2,
+            "196079:196079": 2,
+            "196590:196590": 1,
+            "286719:286719": 4,
+            "290815:290815": 1,
+            "32767:32767": 741,
+            "556031:556031": 7,
+            "556991:556991": 5,
+            "557023:557023": 42,
+            "557053:557053": 6,
+            "588287:588287": 2,
+            "589247:589247": 1,
+            "589279:589279": 3,
+            "589751:589751": 1,
+            "589783:589783": 1,
+            "589790:589790": 1,
+            "622557:622557": 1,
+            "65023:65023": 53,
+            "65527:65527": 8,
+            "65534:65534": 14,
+            "679903:679903": 1,
+            "679933:679933": 1,
+            "685055:685055": 1,
+            "686015:686015": 1,
+            "686047:686047": 2,
+            "712159:712159": 1,
+            "810943:810943": 1,
+            "98239:98239": 12,
+            "98299:98299": 1,
+            "98301:98301": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 1000,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 1000
+        },
+        "unique_valid_determinants": 38,
+        "valid_shots": 1000
+      },
+      "candidate_id": "canonical_pair_hopping_g8_p16_random_pair_control",
+      "givens_pairs": 8,
+      "label": "random_pair_control",
+      "pair_count": 16,
+      "pair_scale": 0.3,
+      "state_metrics": {
+        "givens_interactions": 32,
+        "max_probability": 0.7484950333343166,
+        "pair_angles": [
+          -0.3,
+          0.2306451007661645,
+          -0.20566337162824821,
+          -0.13768683693263864,
+          0.12784520455266474,
+          0.1129971148468934,
+          -0.10552243010821878,
+          -0.10105003601416027,
+          -0.10034444412553407,
+          -0.0959919023009582,
+          0.08461968357489347,
+          0.08353353601327963,
+          0.07297730126197381,
+          0.051193340386435644,
+          -0.043306240022616904,
+          -0.04251950575048823
+        ],
+        "pair_generators": [
+          [
+            9,
+            15,
+            9,
+            15
+          ],
+          [
+            5,
+            19,
+            5,
+            19
+          ],
+          [
+            11,
+            17,
+            11,
+            17
+          ],
+          [
+            13,
+            17,
+            13,
+            17
+          ],
+          [
+            0,
+            15,
+            0,
+            15
+          ],
+          [
+            6,
+            16,
+            6,
+            16
+          ],
+          [
+            10,
+            19,
+            10,
+            19
+          ],
+          [
+            3,
+            15,
+            3,
+            15
+          ],
+          [
+            4,
+            17,
+            4,
+            17
+          ],
+          [
+            1,
+            19,
+            1,
+            19
+          ],
+          [
+            6,
+            19,
+            6,
+            19
+          ],
+          [
+            13,
+            18,
+            13,
+            18
+          ],
+          [
+            2,
+            16,
+            2,
+            16
+          ],
+          [
+            1,
+            16,
+            1,
+            16
+          ],
+          [
+            12,
+            18,
+            12,
+            18
+          ],
+          [
+            10,
+            17,
+            10,
+            17
+          ]
+        ],
+        "pair_rotations": 16,
+        "state_count": 200404,
+        "state_norm": 0.9999999999999997
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 5.077069639
+    }
+  ],
+  "schema_version": 1,
+  "selection_policy": "opposite-spin same-spatial-orbital pair transfers ranked by canonical FCIDUMP MP2 amplitude; matched random pair control uses identical angle magnitudes",
+  "shots_per_candidate": 1000,
+  "source_commit": "6f91ea93e1e4a540268a36b080195f96777a44ca",
+  "status": "LOCAL_ZERO_HQC_CANONICAL_PAIR_HOPPING_GPG_SCREEN",
+  "system": "2fe_2s_30e_20o",
+  "wall_time_s": 6.938518131
+}

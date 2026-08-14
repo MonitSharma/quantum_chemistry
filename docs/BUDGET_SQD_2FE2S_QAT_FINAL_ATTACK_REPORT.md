@@ -35,7 +35,7 @@ that snapshot. See [the live snapshot](../results/qat_phase_b5_2fe2s/reference/t
 18. **Ideal local determinant support generated:** The corrected CUDA-Q cuTensorNet screen generated 374, 362, 386, and 368 unique valid determinants at 1,000 shots for the four candidates. The best canonical candidate generated 1,709 unique valid determinants at 10,000 shots. The natural target-graph G-J-G diagnostic generated 643 unique determinants with 589 mixed-spin shots; the compressed double screen generated only 14--19.
 19. **Correlated target coefficient mass captured:** The four-candidate 1,000-shot screen captured `0.4747469262685545`–`0.5030892638725625` of the B4 proxy mass. The best candidate captured `0.7030192691903145` at 10,000 shots and overlapped the separately imported guided Davidson 512 support in 163 unique determinants, carrying `0.9216281990078959` of that support's re-diagonalized coefficient weight. The canonical J8/L2/scale=4 1,000-shot archive carried `0.7790594136744355` of the guided support weight. A new determinant-hash held-out guided-support graph screen reached `0.7434220002325532` guided-support weight at 1,000 shots for J8/L2/scale=4; J16 and the tested angle variants were lower. These are support diagnostics, not full Davidson-state overlap estimates.
 20. **Correlated fixed-K energy:** The best canonical candidate reached `-116.24795647382213 Eh` at K=100 and `-116.30948786955302 Eh` at K=500 in the 10,000-shot corrected local screen. The imported guided Davidson 512 support projects to `-116.37046267584526 Eh`, while the public natural top-512 support projects to `-116.48626027879892 Eh` in its own basis. The natural target-graph G-J-G angle sweep reached only `-116.11234298462492 Eh` at K=500; J=0.30 and J=1.00 checks reached `-116.08317410533223 Eh` and `-116.02993109268293 Eh`. The larger sparse J8--J64 graph-size screen remained support-short at K=500, and the Hamiltonian-ranked sparse correlated screen reached only `-116.04562150918551 Eh` at K=500.
-21. **Ext-SQD recovered energy:** The frozen exact-joint recovery audit has a K=500 quantum-frequency mean of `-116.32946898965865 Eh`. Structured recovery from the canonical LUCJ `J8/L2/scale=4` sample archive reached `-116.35719210197172 Eh` with `HCI_TOP_B` and `-116.35939924234454 Eh` with `ASCI_STYLE_TOP_B` at `K=500` when all 99 sampled determinants were used as the coefficient core. The corrected measured-support EN trajectory reached `-116.398650660827 Eh` at 4,099 returned determinants, with residual `1.3167212429163494e-13`. A zero-HQC higher-rank screen using the same 99-determinant measured anchor and coefficient core 500 reached `-116.39617096126682 Eh` at K=2,500, `-116.4040807707839 Eh` at K=5,000, `-116.41111702877984 Eh` at K=10,000, and `-116.41541275883344 Eh` at K=15,000. The K=15,000 result has residual `2.7701307384806043e-13`, 12,381 rank-3-plus and 13,744 mixed-spin determinants, and a separately hashed ordered determinant manifest. The incremental CSR runner reproduced the K=5,000 and K=15,000 ordered bases exactly while reducing wall time to 381.0 and 1,122.4 seconds, respectively. ASCI-style scoring reached `-116.39581816745559 Eh` at K=2,500. The K=15,000 result is the strongest current local endpoint, improves the K=10,000 result by 4.296 mHa, and remains 164.587 mHa above the `-116.58 Eh` local gate and the live QAT target.
+21. **Ext-SQD recovered energy:** The frozen exact-joint recovery audit has a K=500 quantum-frequency mean of `-116.32946898965865 Eh`. Structured recovery from the canonical LUCJ `J8/L2/scale=4` sample archive reached `-116.35719210197172 Eh` with `HCI_TOP_B` and `-116.35939924234454 Eh` with `ASCI_STYLE_TOP_B` at `K=500` when all 99 sampled determinants were used as the coefficient core. The corrected measured-support EN trajectory reached `-116.398650660827 Eh` at 4,099 returned determinants, with residual `1.3167212429163494e-13`. A zero-HQC higher-rank screen using the same 99-determinant measured anchor and coefficient core 500 reached `-116.39617096126682 Eh` at K=2,500, `-116.4040807707839 Eh` at K=5,000, `-116.41111702877984 Eh` at K=10,000, `-116.41541275883344 Eh` at K=15,000, and `-116.4199865975137 Eh` at K=25,000. The K=25,000 result has residual `4.4072957475207976e-13`, 21,681 rank-3-plus and 23,252 mixed-spin determinants, and a separately hashed ordered determinant manifest. The incremental CSR runner reproduced the K=5,000 and K=15,000 ordered bases exactly and completed K=25,000 in 1,887.9 seconds. ASCI-style scoring reached `-116.39581816745559 Eh` at K=2,500. The K=25,000 result is the strongest current local endpoint, improves the K=15,000 result by 4.574 mHa, and remains 160.013 mHa above the `-116.58 Eh` local gate and the live QAT target.
 
 The natural-orbital reference audit added a public top-512 projected-energy
 reference at `-116.48626027879892 Eh`, but the full vector remains unavailable.
@@ -433,6 +433,22 @@ with separate determinant manifests. The measured wall times were 381.0 s and
 This is a zero-HQC engineering improvement; it does not change the sampler
 quality, the local energy endpoint, or the closed execution gate.
 
+The same implementation was extended to `K=25000` without changing any
+scientific input. It reached `-116.4199865975137 Eh` with residual
+`4.4072957475207976e-13`, 23,252 mixed-spin and 21,681 rank-3-plus
+determinants, in 1,887.9 s. This is 4.574 mHa below the `K=15000` endpoint
+but still 160.013 mHa above the `-116.58 Eh` local gate. The ordered
+determinant manifest is preserved alongside
+[`incremental_higher_rank_recovery_25000.json`](../results/qat_phase_b5_2fe2s/recovery/incremental_higher_rank_recovery_25000.json).
+
+Two additional zero-HQC sampler diagnostics are closed as negative. The
+density-assisted hopping layer reached 430 unique determinants at 20,000
+shots but remained `K=500` support-short. Direct rank-4 double-pair transfer,
+its factorized pair-rotation control, and a Hamiltonian-ranked variant reached
+at most 48 unique determinants at 1,000 shots. These tests used canonical
+FCIDUMP-derived angles and did not inject Dice, Davidson, or DMRG determinants
+into the measured proposal space.
+
 The attempted core-1,000 continuation to `K=15000` was stopped at a
 90-minute zero-HQC local bound without writing an archive. It is recorded only
 as a runtime diagnostic; no energy, determinant basis, or gate evidence is
@@ -664,7 +680,7 @@ execution.
 47. **QAT submission ready:** No.
 48. **Exact issue body to submit:** None should be submitted now. The required stopping state is `QAT_SUBMISSION_READY_FOR_HUMAN_REVIEW` only after a certified energy beats the refreshed live target; this condition is not met.
 49. **Strongest defensible publication claim:** “A reproducible fixed-budget BUDGET-SQD workflow generated useful determinant support on a frozen shallow circuit and showed candidate-specific fixed-budget utility on matched H2-1 evidence, while correlated-support limitations, QAT-target crossing, and chemistry-design attribution remain unresolved.”
-50. **Exact next action:** Keep execution at zero HQC; retain the corrected cuTensorNet and higher-rank measured-support recovery trajectories, and do not promote the negative J-scale, graph-size, Hamiltonian-ranked sparse-double, DMRG-informed, or two-stratum ensemble screens. The K=15,000 trajectory improved the endpoint but required 4,935.5 seconds and still leaves a 164.587 mHa gap to `-116.58 Eh`; the next priority is a materially better prospective correlated sampler or a demonstrably faster recovery implementation, not routine HQC execution. Do not request emulator costing or submit a physical job until the local gate is met.
+50. **Exact next action:** Keep execution at zero HQC; retain the corrected cuTensorNet and higher-rank measured-support recovery trajectories, and do not promote the negative J-scale, graph-size, Hamiltonian-ranked sparse-double, DMRG-informed, density-assisted-hopping, rank-4 pair-transfer, or two-stratum ensemble screens. The K=25,000 trajectory reached `-116.4199865975137 Eh` in 1,887.9 seconds but still leaves a 160.013 mHa gap to `-116.58 Eh`; the next priority is a materially better prospective correlated sampler or a demonstrably faster recovery method, not routine HQC execution. Do not request emulator costing or submit a physical job until the local gate is met.
 
 ## Current B5 gate
 
@@ -685,11 +701,11 @@ the updated recovery/comparison figures. The best recovery-axis result remains
 zero-HQC local evidence and does not authorize emulator or physical execution.
 
 The manifest-enabled higher-rank EN continuation reached
-`-116.41541275883344 Eh` at `K=15000` from the same 99-determinant measured
-anchor, with residual `2.1725441789031477e-13` and a separately hashed ordered
-determinant manifest. It improved the `K=10000` endpoint by 4.296 mHa but took
-4,935.5 seconds locally, so recovery scalability is now a first-order
-limitation. The result remains far above the local gate and does not authorize
-emulator or physical execution.
+`-116.4199865975137 Eh` at `K=25000` from the same 99-determinant measured
+anchor, with residual `4.4072957475207976e-13` and a separately hashed ordered
+determinant manifest. It improved the `K=15000` endpoint by 4.574 mHa but took
+1,887.9 seconds locally, so recovery scalability remains a first-order
+limitation. The result remains 160.013 mHa above the local gate and does not
+authorize emulator or physical execution.
 
 No emulator or physical execution is authorized from this state.
