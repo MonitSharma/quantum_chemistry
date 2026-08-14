@@ -2,7 +2,7 @@
   "schema_version": 1,
   "status": "LOCAL_ZERO_HQC_HIGHER_RANK_RECOVERY_RUNTIME_DIAGNOSTICS",
   "system": "2fe_2s_30e_20o",
-  "source_commit": "38d3862d247ac3a006144e8b7ae97ebbbbd4da90",
+  "source_commit": "cd0a378112d29f0f7fe3c957f164cbb60c4ed189",
   "resources": {
     "new_emulator_hqc": 0,
     "new_physical_hqc": 0,
@@ -24,7 +24,17 @@
       "peak_rss_observed_gib_approx": 1.5,
       "raw_result_written": false,
       "stop_reason": "External candidate sorting remained CPU-bound beyond the twenty-minute local bound; the process was interrupted and no energy was used."
+    },
+    {
+      "configuration": "coefficient_core=500, anchor=99, target=10000, batch=1000, max_iterations=10, EN_TOP_B",
+      "status": "COMPLETED",
+      "observed_runtime_s": 2643.102807583,
+      "peak_rss_observed_gib_approx": 1.6,
+      "raw_result_written": true,
+      "energy_Eh": -116.41111702877984,
+      "returned_basis_size": 10000,
+      "stop_reason": "Completed with explicit Rayleigh replay and residual; runtime is recorded as a local scalability limitation."
     }
   ],
-  "interpretation": "These attempts are computational diagnostics only. They do not imply a negative scientific energy result and are not included in the completed-run comparison."
+  "interpretation": "The first two attempts are computational diagnostics only and do not imply negative scientific energy results. The completed K=10000 endpoint is included in the higher-rank recovery summary; its approximately 44-minute runtime limits practical use of this recovery policy without further algorithmic optimization."
 }

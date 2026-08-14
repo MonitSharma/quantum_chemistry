@@ -9,9 +9,11 @@ This is the navigation page for the evidence on `main`. It separates scientific 
 The current phase is a zero-HQC correlated-support and QAT-readiness gate. The B4 backend audit and the frozen H2-1 physical-transfer strata are complete; the corrected B5 local screens remain well above the QAT thresholds, so no emulator or physical execution is authorized from this checkpoint.
 
 The latest zero-HQC local result is the higher-rank EN selected-space recovery:
-`-116.4040807707839 Eh` at a 5,000-determinant returned basis, with explicit
+`-116.41111702877984 Eh` at a 10,000-determinant returned basis, with explicit
 Rayleigh and residual checks. It improves the prior 4,099-determinant endpoint
-by 5.430 mHa but remains above the `-116.58 Eh` gate. The
+by 12.466 mHa and the previous K=5,000 endpoint by 7.036 mHa, but remains
+168.883 mHa above the `-116.58 Eh` gate. Its 2,643-second runtime is recorded
+as a local scalability limitation. The
 public Davidson natural top-512 support is a separate classical reference at
 `-116.48626027879892 Eh`; its full vector is not locally available and is not
 inserted into quantum proposals or recovery.
@@ -79,6 +81,7 @@ support weight, with no K=100 recovery because of support shortfall.
 - [higher-rank EN recovery, K=2,500](../results/qat_phase_b5_2fe2s/recovery/higher_rank_recovery_core500_2500.json)
 - [higher-rank ASCI recovery, K=2,500](../results/qat_phase_b5_2fe2s/recovery/higher_rank_recovery_core500_asci_2500.json)
 - [higher-rank EN recovery, K=5,000](../results/qat_phase_b5_2fe2s/recovery/higher_rank_recovery_core500_batch1000_5000.json)
+- [higher-rank EN recovery, K=10,000](../results/qat_phase_b5_2fe2s/recovery/higher_rank_recovery_core500_batch1000_10000.json)
 - [B5 recovery table](../results/qat_phase_b5_2fe2s/tables/table_06_recovery.csv)
 
 | Question | Answer | Evidence |

@@ -130,13 +130,15 @@ and emulator/physical execution remains disabled.
 
 The subsequent higher-rank recovery screen kept the same frozen 99-determinant
 measured anchor and broadened the selected-CI coefficient core to 500. EN
-recovery reached `-116.39617096126682 Eh` at `K=2500` and
-`-116.4040807707839 Eh` at `K=5000`, with 3,472 rank-3-plus and 4,423
-mixed-spin determinants in the latter basis. ASCI-style ranking reached
-`-116.39581816745559 Eh` at `K=2500`. The `K=5000` result improves the prior
-certified endpoint by 5.430 mHa, but remains 175.919 mHa above the
-`-116.58 Eh` local gate. Full-core and batch-500 `K=5000` attempts were
-preserved as runtime diagnostics; none used HQC or provider calls. See
+recovery reached `-116.39617096126682 Eh` at `K=2500`,
+`-116.4040807707839 Eh` at `K=5000`, and `-116.41111702877984 Eh` at
+`K=10000`, with 7,837 rank-3-plus and 9,009 mixed-spin determinants in the
+latter basis. ASCI-style ranking reached `-116.39581816745559 Eh` at `K=2500`.
+The `K=10000` result improves the certified endpoint by 12.466 mHa and the
+previous higher-rank endpoint by 7.036 mHa, but remains 168.883 mHa above the
+`-116.58 Eh` local gate. Its 2,643-second runtime is a local scalability
+limitation. Full-core and batch-500 `K=5000` attempts were preserved as runtime
+diagnostics; none used HQC or provider calls. See
 [`higher_rank_recovery_summary.json`](results/qat_phase_b5_2fe2s/recovery/higher_rank_recovery_summary.json).
 
 ## Current v3 confirmation gate

@@ -201,10 +201,12 @@ not pool the same streams. The local gate remains closed.
 
 The higher-rank recovery follow-up kept the frozen 99-determinant measured
 anchor and expanded the selected-CI coefficient core to 500. EN recovery
-reached `-116.39617096126682 Eh` at K=2,500 and
-`-116.4040807707839 Eh` at K=5,000, with 3,472 rank-3-plus and 4,423
-mixed-spin determinants in the K=5,000 basis. ASCI-style ranking reached
+reached `-116.39617096126682 Eh` at K=2,500,
+`-116.4040807707839 Eh` at K=5,000, and
+`-116.41111702877984 Eh` at K=10,000, with 7,837 rank-3-plus and 9,009
+mixed-spin determinants in the K=10,000 basis. ASCI-style ranking reached
 `-116.39581816745559 Eh` at K=2,500. This is the strongest current local
-endpoint, but it remains 175.919 mHa above the `-116.58 Eh` gate. The
-full-core and slower K=5,000 attempts are runtime diagnostics only; no new
-emulator or physical execution is authorized.
+endpoint, but it remains 168.883 mHa above the `-116.58 Eh` gate. The
+K=10,000 endpoint required 2,643 seconds locally, so recovery scalability is
+now an explicit engineering limitation. No new emulator or physical execution
+is authorized.
