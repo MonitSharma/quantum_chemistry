@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "status": "LOCAL_ZERO_HQC_HIGHER_RANK_RECOVERY_SUMMARY",
+  "system": "2fe_2s_30e_20o",
+  "canonical_fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+  "source_commit": "38d3862d247ac3a006144e8b7ae97ebbbbd4da90",
+  "sample_source": "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_best_10k.npz",
+  "sample_policy": "frozen measured frequency/first-seen ordering; 99-determinant anchor; no classical determinant injection",
+  "recovery_policy": "connected singles/doubles selected over successive Hamiltonian shells with EN or ASCI-style scoring; rank-3-plus descendants are recorded explicitly",
+  "certified_single_stratum_baseline": {
+    "energy_Eh": -116.398650660827,
+    "returned_basis_size": 4099,
+    "residual_norm": 1.3167212429163494e-13
+  },
+  "completed_runs": [
+    {
+      "artifact": "results/qat_phase_b5_2fe2s/recovery/higher_rank_recovery_core500_2500.json",
+      "artifact_sha256": "04d53b95a3fe015faaa7629bbe36b11de96f476bc673d4ab6c153d9b87bd9816",
+      "method": "EN_TOP_B",
+      "coefficient_core": 500,
+      "target_size": 2500,
+      "energy_Eh": -116.39617096126682,
+      "residual_norm": 1.38536352910873e-13,
+      "rank_3_plus_count": 1503,
+      "mixed_spin_count": 2151
+    },
+    {
+      "artifact": "results/qat_phase_b5_2fe2s/recovery/higher_rank_recovery_core500_asci_2500.json",
+      "artifact_sha256": "f39a62da5996ebcd5d917de7290160ca8196b41018a0a61dacf4822535dbe876",
+      "method": "ASCI_STYLE_TOP_B",
+      "coefficient_core": 500,
+      "target_size": 2500,
+      "energy_Eh": -116.39581816745559,
+      "residual_norm": 1.41821675648331e-13,
+      "rank_3_plus_count": 1338,
+      "mixed_spin_count": 2104
+    },
+    {
+      "artifact": "results/qat_phase_b5_2fe2s/recovery/higher_rank_recovery_core500_batch1000_5000.json",
+      "artifact_sha256": "cf555ead6868fb49c34b6bac12cb1f162b184e67ca54acf8c836cf909f08bd6f",
+      "method": "EN_TOP_B",
+      "coefficient_core": 500,
+      "target_size": 5000,
+      "batch_size": 1000,
+      "energy_Eh": -116.4040807707839,
+      "residual_norm": 1.31174620255065e-13,
+      "rank_3_plus_count": 3472,
+      "mixed_spin_count": 4423
+    }
+  ],
+  "best_completed": {
+    "energy_Eh": -116.4040807707839,
+    "returned_basis_size": 5000,
+    "improvement_over_certified_baseline_mHa": 5.4301099569,
+    "gap_to_local_gate_mHa": 175.9192292161,
+    "gap_to_live_quantum_target_mHa": 200.6013292161,
+    "local_gate_passed": false
+  },
+  "resources": {
+    "new_emulator_hqc": 0,
+    "new_physical_hqc": 0,
+    "provider_calls": 0
+  },
+  "interpretation": "The broader coefficient core materially increases mixed-spin and rank-3-plus support and improves the prior local endpoint by 5.430 mHa, but remains far above the -116.58 Eh local gate. The result does not authorize emulator or physical execution."
+}

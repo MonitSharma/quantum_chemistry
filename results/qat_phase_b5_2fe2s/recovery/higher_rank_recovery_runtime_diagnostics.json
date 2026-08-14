@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "status": "LOCAL_ZERO_HQC_HIGHER_RANK_RECOVERY_RUNTIME_DIAGNOSTICS",
+  "system": "2fe_2s_30e_20o",
+  "source_commit": "38d3862d247ac3a006144e8b7ae97ebbbbd4da90",
+  "resources": {
+    "new_emulator_hqc": 0,
+    "new_physical_hqc": 0,
+    "provider_calls": 0
+  },
+  "attempts": [
+    {
+      "configuration": "coefficient_core=all, anchor=99, target=2500, batch=500, max_iterations=8, EN_TOP_B",
+      "status": "RUNTIME_LIMIT_NO_RESULT",
+      "observed_runtime_bound_s": 630,
+      "peak_rss_observed_gib_approx": 3.0,
+      "raw_result_written": false,
+      "stop_reason": "Candidate bookkeeping remained CPU-bound at the ten-minute local bound; the process was interrupted and no energy was used."
+    },
+    {
+      "configuration": "coefficient_core=500, anchor=99, target=5000, batch=500, max_iterations=12, EN_TOP_B",
+      "status": "RUNTIME_LIMIT_NO_RESULT",
+      "observed_runtime_bound_s": 1260,
+      "peak_rss_observed_gib_approx": 1.5,
+      "raw_result_written": false,
+      "stop_reason": "External candidate sorting remained CPU-bound beyond the twenty-minute local bound; the process was interrupted and no energy was used."
+    }
+  ],
+  "interpretation": "These attempts are computational diagnostics only. They do not imply a negative scientific energy result and are not included in the completed-run comparison."
+}

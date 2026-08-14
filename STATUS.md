@@ -198,3 +198,13 @@ K=2,500 and `-116.39614431688385 Eh` in the matched 99-anchor, eight-iteration
 recovery, both weaker than the certified single-stratum endpoint. This is a
 negative ablation; future work must change the sampler or recovery mechanism,
 not pool the same streams. The local gate remains closed.
+
+The higher-rank recovery follow-up kept the frozen 99-determinant measured
+anchor and expanded the selected-CI coefficient core to 500. EN recovery
+reached `-116.39617096126682 Eh` at K=2,500 and
+`-116.4040807707839 Eh` at K=5,000, with 3,472 rank-3-plus and 4,423
+mixed-spin determinants in the K=5,000 basis. ASCI-style ranking reached
+`-116.39581816745559 Eh` at K=2,500. This is the strongest current local
+endpoint, but it remains 175.919 mHa above the `-116.58 Eh` gate. The
+full-core and slower K=5,000 attempts are runtime diagnostics only; no new
+emulator or physical execution is authorized.

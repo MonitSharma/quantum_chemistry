@@ -8,9 +8,10 @@ This is the navigation page for the evidence on `main`. It separates scientific 
 
 The current phase is a zero-HQC correlated-support and QAT-readiness gate. The B4 backend audit and the frozen H2-1 physical-transfer strata are complete; the corrected B5 local screens remain well above the QAT thresholds, so no emulator or physical execution is authorized from this checkpoint.
 
-The latest zero-HQC local result is the corrected EN selected-space recovery:
-`-116.398650660827 Eh` at a 4,099-determinant returned basis, with explicit
-Rayleigh and residual checks. It remains above the `-116.58 Eh` gate. The
+The latest zero-HQC local result is the higher-rank EN selected-space recovery:
+`-116.4040807707839 Eh` at a 5,000-determinant returned basis, with explicit
+Rayleigh and residual checks. It improves the prior 4,099-determinant endpoint
+by 5.430 mHa but remains above the `-116.58 Eh` gate. The
 public Davidson natural top-512 support is a separate classical reference at
 `-116.48626027879892 Eh`; its full vector is not locally available and is not
 inserted into quantum proposals or recovery.
@@ -72,6 +73,12 @@ support weight, with no K=100 recovery because of support shortfall.
 - [single-stratum ensemble control](../results/qat_phase_b5_2fe2s/recovery/correlated_sampler_best_10k_recovery.json)
 - [matched 99-anchor ensemble ablation](../results/qat_phase_b5_2fe2s/recovery/sampler_ensemble_recovery_anchor99_5000.json)
 - [sampler ensemble recovery runner](../scripts/qat_phase_b5/run_sampler_ensemble_recovery.py)
+- [higher-rank recovery runner](../scripts/qat_phase_b5/run_higher_rank_recovery_screen.py)
+- [higher-rank recovery summary](../results/qat_phase_b5_2fe2s/recovery/higher_rank_recovery_summary.json)
+- [higher-rank recovery runtime diagnostics](../results/qat_phase_b5_2fe2s/recovery/higher_rank_recovery_runtime_diagnostics.json)
+- [higher-rank EN recovery, K=2,500](../results/qat_phase_b5_2fe2s/recovery/higher_rank_recovery_core500_2500.json)
+- [higher-rank ASCI recovery, K=2,500](../results/qat_phase_b5_2fe2s/recovery/higher_rank_recovery_core500_asci_2500.json)
+- [higher-rank EN recovery, K=5,000](../results/qat_phase_b5_2fe2s/recovery/higher_rank_recovery_core500_batch1000_5000.json)
 - [B5 recovery table](../results/qat_phase_b5_2fe2s/tables/table_06_recovery.csv)
 
 | Question | Answer | Evidence |
