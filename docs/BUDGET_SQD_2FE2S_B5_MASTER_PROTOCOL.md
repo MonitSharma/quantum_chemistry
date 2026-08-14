@@ -18,8 +18,10 @@ isolated and is not part of this campaign.
 
 The frozen B4 evidence remains the baseline:
 
-- Dice/SHCI reached `-116.5277641139 Eh` at 1,573,366 determinants, but the
-  tracked package does not contain its determinant/coefficient export.
+- Dice/SHCI reached `-116.5277641139 Eh` at 1,573,366 determinants. The
+  retained checkpoint has since been exported and independently decoded as a
+  ranked determinant/coefficient state at `-116.5277641310 Eh`; see
+  `results/qat_phase_b5_2fe2s/dice/dice_export_manifest.json`.
 - The strongest historical quantum-seeded SCI result is
   `-116.3585710099624 Eh`.
 - The best committed hardware-realistic local Givens sampler reached
@@ -63,10 +65,10 @@ separate. Existing B1–B4 directories are immutable evidence strata.
 
 Before new quantum execution, attempt the following in order:
 
-1. Determine whether the 1.57M Dice run has a recoverable determinant list,
-   coefficient vector, restart, or variational-space file. If it cannot be
-   recovered, record `ENERGY_ONLY_NO_STATE_EXPORT` rather than implying a
-   coefficient-mass analysis.
+1. The 1.57M Dice run has been exported and verified. Preserve
+   `results/qat_phase_b5_2fe2s/dice/dets.bin`, its parser manifest, and the
+   ranked top-10,000 CSV; do not regenerate or reorder this reference unless a
+   documented parser defect is found.
 2. Inspect the accessible block2 DMRG MPS. Export one- and two-body observables,
    spin-resolved quantities when the symmetry/API supports them, orbital
    correlation information, and ranked CSF/determinant samples. Keep its

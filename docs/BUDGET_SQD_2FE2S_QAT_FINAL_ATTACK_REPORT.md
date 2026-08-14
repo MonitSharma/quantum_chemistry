@@ -18,16 +18,16 @@ that snapshot. See [the live snapshot](../results/qat_phase_b5_2fe2s/reference/t
 1. **Current live QAT quantum target:** `-116.6046821 Eh` (HI-VQE, Tracker issue #114).
 2. **Current strongest live classical reference:** `-116.605425 Eh` (HCI, Tracker issue #187).
 3. **Davidson reference obtained:** The full 1.79-GiB Davidson vector is not in this worktree, but the public reproduction was verified at commit `22c3ff682752f49159d8c1a9bc305507857ec20c`. Its reported full-space result is `-116.60560912042631 Eh`, with residual `6.901557706123275e-7 Eh` and `converged=false`. The separately imported guided 512 support is projected to `-116.37046267584526 Eh`; the archived natural-orbital top-512 support is projected to `-116.48626027879892 Eh`. Both are partial support references rather than the full coefficient vector.
-4. **Dice 1.57M state exported:** No. The energy-only export is preserved at 1,573,366 determinants; no coefficient/determinant vector was retained.
+4. **Dice 1.57M state exported:** Yes. The retained Dice checkpoint was restarted locally and exported as 1,573,366 ranked determinant/coefficient records. The binary export is [`dets.bin`](../results/qat_phase_b5_2fe2s/dice/dets.bin), with parser manifest [`dice_export_manifest.json`](../results/qat_phase_b5_2fe2s/dice/dice_export_manifest.json); its SHA-256 is `6f638c7762354bdbb71f5a70c025e48b3640061e2542dee8b8b992b968f209f2`, and the decoded coefficient norm squared is `1.000000000000026`.
 5. **DMRG state/RDM information:** A partial block2 MPS was read successfully. One- and two-RDMs and 1,148,189 diagnostic CSF samples were exported, but the MPS is non-converged and the SU(2) export does not support validated spin-resolved rank analysis.
-6. **Best target-state reference:** The public Davidson-derived natural-orbital top-512 support is the strongest available compressed support reference, supplemented by the guided 512 support and partial DMRG covariance/RDM diagnostics. Its coefficients are re-diagonalized within the 512-determinant support, not taken from the unavailable full vector; the B4 top-1,000 proxy remains a separate historical baseline and no public support is inserted into quantum recovery.
-7. **Rank-1 important coefficient weight:** `0.33301364564646857` of the B4 top-1,000 proxy mass. The separate public Davidson top-512 support contains no rank-1 determinants.
-8. **Rank-2 weight:** `0.5522125147598563` of the B4 proxy mass. The separate public Davidson support contains no rank-2 determinants.
-9. **Rank-3 weight:** `0.08117441111725453` of the B4 proxy mass; the public Davidson support contains 8 rank-3 determinants, carrying `0.015139099954894654` of its re-diagonalized support weight.
-10. **Rank-4+ weight:** `0.03359942847642059` in the B4 proxy (rank 4 in this proxy). The public Davidson support contains 504 rank-4 determinants, carrying `0.9848609000451052` of its re-diagonalized support weight.
-11. **Mixed-spin coefficient weight:** `0.5611924673792562` of the B4 proxy mass; the separate public Davidson support carries `0.9973052843614908` mixed-spin re-diagonalized support weight. The historical physical union contained zero mixed-spin hits.
+6. **Best target-state reference:** The exported Dice variational state is now the strongest locally available coefficient-ranked reference: 1,573,366 determinants at `-116.5277641310 Eh`, with unit coefficient norm to numerical precision. It is supplemented by the public Davidson-derived natural-orbital top-512 support and partial DMRG covariance/RDM diagnostics; those remain separate bases and are not inserted into quantum recovery.
+7. **Rank-1 important coefficient weight:** The B4 top-1,000 proxy carries `0.33301364564646857`; the exported Dice state carries approximately `0.002408` across rank-1 determinants.
+8. **Rank-2 weight:** The B4 proxy carries `0.5522125147598563`; the exported Dice state carries approximately `0.223890`.
+9. **Rank-3 weight:** The B4 proxy carries `0.08117441111725453`; the exported Dice state carries approximately `0.253947`.
+10. **Rank-4+ weight:** The B4 proxy carries `0.03359942847642059`; the exported Dice state carries approximately `0.519754` across ranks 4-9. The public Davidson support remains a separate re-diagonalized support reference.
+11. **Mixed-spin coefficient weight:** The B4 proxy carries `0.5611924673792562`; the exported Dice state carries `0.9823544196856023` mixed-spin coefficient mass. The historical physical union contained zero mixed-spin hits.
 12. **Generation-2 captured target weight:** The union of the five frozen H2 streams captured `0.26596274348181065` of the B4 proxy coefficient mass and had no overlap with the public Davidson top-512 support. These are historical-support diagnostics, not a correlated-sampler result or a full-state overlap estimate.
-13. **Why generation 2 is limited:** It is principally separate alpha/beta Gaussian Givens evolution. The historical support is concentrated in rank-1 determinants and contains no mixed-spin target hits, while the public Davidson-derived support is dominated by rank-4 and mixed-spin determinants. The two target references are deliberately kept separate because the full Davidson vector is not locally available.
+13. **Why generation 2 is limited:** It is principally separate alpha/beta Gaussian Givens evolution. The exported Dice reference shows coefficient mass concentrated in rank 2-6 and `98.235%` mixed-spin support, while the historical physical support contained no mixed-spin target hits. Dice-guided path and transition-edge screens remained support-short, so the export diagnoses the missing structure but does not by itself solve circuit reachability.
 14. **Correlated sampler families built:** A 36-candidate prospective G-J-G grid (same-spin, cross-spin, combined; 1–2 Jastrow layers; 8–64 edges) and a secondary paired-double comparator.
 15. **Best correlated family:** Among the four bounded candidates screened, `b5_cross_spin_jastrow_8_L1` is best by the K=100 endpoint (`-116.24795647382213 Eh`) and by B4-proxy coefficient-mass coverage (`0.5030892638725625`). A focused J8 angle scan at scales 0.5 and 2.0 did not improve the endpoint. It is not promoted as QAT-ready: the K=500 10,000-shot recovery reached only `-116.30948786955302 Eh`.
 16. **Native two-qubit interactions:** Primary G-J-G logical interaction count is `76 + J_edges × layers` before provider compilation. A concrete cross-spin J8/L1 candidate therefore has 84 logical interactions; native Quantinuum counts remain unmeasured.
@@ -569,6 +569,26 @@ A separate one-candidate CUDA-Q cuTensorNet smoke failed before sampling with
 `CUTENSORNET_STATUS_INSUFFICIENT_WORKSPACE` and then a segmentation fault. It
 is preserved as a runtime diagnostic with zero HQC and no scientific result in
 [`adaptive_jastrow_tensornet_runtime_diagnostic.json`](../results/qat_phase_b5_2fe2s/local_sampling/adaptive_jastrow_tensornet_runtime_diagnostic.json).
+### Dice export and full-reference-guided screens
+
+The B5 Dice checkpoint was successfully reopened in a separate native-WSL
+directory and exported without changing the original checkpoint. The parser
+verified the exact `(15,15)` particle sector, 20 spatial orbitals, 1,573,366
+records, nonincreasing absolute-coefficient order, and coefficient norm
+squared `1.000000000000026`. The full export is retained for reference
+analysis and prospective generator design; it is never appended to a sampled
+recovery basis.
+
+Three zero-HQC Dice-guided diagnostics were then completed. The HF-path screen
+used 5,000 alternating ranked design/held-out rows and eight candidates; its
+best candidate produced 187 unique determinants and zero held-out hits. The
+direct transition-edge screen used 2,000 design and 2,000 held-out rows and
+four candidates; its best produced 120 unique determinants and zero held-out
+hits. Both were support-short at `K=500`. A Dice weighted occupation-covariance
+graph was also generated, but its four-candidate CUDA-Q MPS screen reached the
+900-second local runtime bound without writing samples. These results are
+recorded as negative or runtime diagnostics and do not open the local gate.
+
 22. **Any local candidate reached -116.55:** No.
 23. **Any local candidate reached -116.58:** No.
 24. **Any local candidate reached -116.60:** No.

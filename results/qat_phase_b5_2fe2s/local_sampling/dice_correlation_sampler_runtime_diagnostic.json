@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "status": "LOCAL_ZERO_HQC_RUNTIME_BOUND",
+  "system": "2fe_2s_30e_20o",
+  "runner": "scripts/qat_phase_b5/run_dice_correlation_sampler_screen.py",
+  "command": "wsl.exe -d Ubuntu -- /home/monitsharma/.venv-block2/bin/python scripts/qat_phase_b5/run_dice_correlation_sampler_screen.py --shots 1000 --backend cudaq_mps_direct --max-bond 64 --family cross_spin --counts 8 16 --layers 1 --scales 1.0 2.0 --angle-mode covariance",
+  "candidate_grid": {
+    "family": "cross_spin",
+    "jastrow_counts": [8, 16],
+    "layers": [1],
+    "scales": [1.0, 2.0],
+    "shots_per_candidate": 1000,
+    "max_bond_dimension": 64
+  },
+  "backend": "CUDA-Q tensornet-mps direct kernel",
+  "runtime_bound_seconds": 900,
+  "observed_runtime_seconds": 900,
+  "samples_written": false,
+  "scientific_result": null,
+  "new_emulator_hqc": 0,
+  "new_physical_hqc": 0,
+  "provider_calls": 0,
+  "interpretation": "The local MPS route remained CPU-bound and was stopped at the predeclared runtime bound. This is an engineering/runtime diagnostic, not evidence for or against the Dice-derived sampler.",
+  "source_policy": "Dice support was used only to construct a held-out occupation-covariance graph; no Dice determinant was sampled, appended, or used in recovery."
+}

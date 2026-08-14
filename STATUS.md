@@ -210,3 +210,14 @@ endpoint, but it remains 168.883 mHa above the `-116.58 Eh` gate. The
 K=10,000 endpoint required 2,643 seconds locally, so recovery scalability is
 now an explicit engineering limitation. No new emulator or physical execution
 is authorized.
+
+The retained Dice checkpoint was subsequently exported in a separate native-WSL
+restart directory and verified as 1,573,366 ranked determinant/coefficient
+records. The export has coefficient norm squared `1.000000000000026` and
+`0.9823544196856023` mixed-spin coefficient mass; its manifest is
+`results/qat_phase_b5_2fe2s/dice/dice_export_manifest.json`. Dice-guided HF-path
+and transition-edge screens remained support-short with zero held-out hits,
+and the covariance-graph G-J-G MPS screen reached its 900-second local runtime
+bound without an archive. These are reference/design diagnostics only; the
+state remains `LOCAL_SAMPLER_WEAK` and no emulator or physical execution is
+authorized.

@@ -9,7 +9,7 @@ The branches are intentionally separate. This README describes the BUDGET-SQD br
 
 ## Current result
 
-The repository is now in the zero-HQC Phase B5 2Fe-2S QAT-readiness gate. The frozen B4 audit remains the classical evidence baseline: official Dice SHCI reached 1,573,366 determinants on the canonical Tracker Hamiltonian, with a variational energy of `-116.5277641139 Eh` before the local memory limit stopped the next threshold. The refreshed Tracker HCI reference is `-116.605425 Eh`; no historical physical stream crossed it, and the strongest current zero-HQC local recovery reached `-116.41541275883344 Eh` at `K=15000`, still `164.587 mHa` above the `-116.58 Eh` gate. The current B5 state is `LOCAL_SAMPLER_WEAK`: no new emulator or physical job is authorized until a local correlated-sampler/recovery trajectory reaches the gate.
+The repository is now in the zero-HQC Phase B5 2Fe-2S QAT-readiness gate. The frozen B4 audit remains the classical evidence baseline: official Dice SHCI reached 1,573,366 determinants on the canonical Tracker Hamiltonian, and the retained checkpoint has now been exported and independently decoded at `-116.5277641310 Eh`. The refreshed Tracker HCI reference is `-116.605425 Eh`; no historical physical stream crossed it, and the strongest current zero-HQC local recovery reached `-116.41541275883344 Eh` at `K=15000`, still `164.587 mHa` above the `-116.58 Eh` gate. The current B5 state is `LOCAL_SAMPLER_WEAK`: no new emulator or physical job is authorized until a local correlated-sampler/recovery trajectory reaches the gate.
 
 - [B4 calibration checkpoint](docs/BUDGET_SQD_2FE2S_B4_BACKEND_CALIBRATION.md)
 - [Final QAT campaign report](docs/BUDGET_SQD_2FE2S_FINAL_QAT_CAMPAIGN_REPORT.md)
@@ -48,6 +48,19 @@ and [runtime diagnostic](results/qat_phase_b5_2fe2s/local_sampling/correlated_sa
 The bounded 2,000-shot continuation produced more support but a weaker
 `-116.35861771083624 Eh` K=500 recovery, so more shots alone did not open the
 gate.
+
+### B5 Dice reference export
+
+The retained Dice checkpoint is now available as a verified ranked determinant
+export: [`dets.bin`](results/qat_phase_b5_2fe2s/dice/dets.bin), with its parser
+manifest and coefficient-mass audit in
+[`dice_export_manifest.json`](results/qat_phase_b5_2fe2s/dice/dice_export_manifest.json).
+The export contains 1,573,366 determinants, has coefficient norm squared
+`1.000000000000026`, and carries `0.9823544196856023` mixed-spin coefficient
+mass. Dice-guided HF-path and transition-edge screens remained support-short
+with zero held-out hits; the Dice-derived MPS covariance screen reached its
+900-second local runtime bound without samples. These artifacts strengthen the
+reference diagnosis but do not open the emulator or physical gates.
 Follow-up canonical screens at J8/L2 scales 6 and 8 and J16/L2 scale 4
 produced finite direct K=100 endpoints, but all remained support-short at
 K=500. The bounded recovery-axis result therefore still favors

@@ -78,14 +78,14 @@ def build_schedule(training: list[dict], generator_count: int) -> tuple[list[lis
         for depth, key in enumerate(path):
             scores[key] += weight
             depth_scores[depth][key] += weight
-    selected = [key for key, _ in sorted(scores.items(), key=lambda item: (-item[1], item[0]))[:generator_count]]
+    selected = [key for key, _ in sorted(scores.items(), key=lambda item: (-item[1], str(item[0])))[:generator_count]]
     selected_set = set(selected)
     max_score = max((scores[key] for key in selected), default=1.0)
     schedule: list[list[tuple[str | int, tuple[int, ...], float]]] = []
     used = set()
     for depth in sorted(depth_scores):
         layer = []
-        for key, _ in sorted(depth_scores[depth].items(), key=lambda item: (-item[1], item[0])):
+        for key, _ in sorted(depth_scores[depth].items(), key=lambda item: (-item[1], str(item[0]))):
             if key in selected_set and key not in used:
                 layer.append((key[0], key[1], float(np.sqrt(scores[key] / max_score))))
                 used.add(key)

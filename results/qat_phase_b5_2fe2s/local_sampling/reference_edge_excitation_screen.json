@@ -1,0 +1,5731 @@
+{
+  "backend": "exact sparse fixed-sector determinant rotation",
+  "command": "scripts/qat_phase_b5/run_reference_edge_excitation_screen.py --shots 10000 --edge-counts 32 64 --layers 1 2 --scales 0.15 0.30 --max-states 2000000 --output results/qat_phase_b5_2fe2s/local_sampling/reference_edge_excitation_screen.json",
+  "edge_counts": [
+    32,
+    64
+  ],
+  "environment": {
+    "numpy": "2.4.6",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "python": "3.11.13 (main, Jun  4 2025, 08:57:29) [GCC 11.4.0]"
+  },
+  "fcidump_sha256": "adb401872023da5b0345ac473a121961d0553f9ddaaa808072423b0a6b24b2aa",
+  "fcidump_source": "results/qat_phase_b5_2fe2s/reference/public_natural_orbital.fcidump",
+  "layers": [
+    1,
+    2
+  ],
+  "max_states": 2000000,
+  "new_emulator_hqc": 0,
+  "new_physical_hqc": 0,
+  "provider_calls": 0,
+  "raw_sample_archive": "results/qat_phase_b5_2fe2s/local_sampling/reference_edge_excitation_screen.npz",
+  "recovery_policy": "frequency-ranked measured support only",
+  "results": [
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 274,
+        "ranking": {
+          "first_seen_shot": {
+            "159743:159743": 269,
+            "159743:556031": 450,
+            "176127:572415": 9901,
+            "32767:32767": 0,
+            "32767:683007": 9696,
+            "49151:49151": 30,
+            "556031:159743": 37,
+            "556031:556031": 540,
+            "57343:49151": 8971,
+            "683007:32767": 3514
+          },
+          "frequency": {
+            "159743:159743": 11,
+            "159743:556031": 19,
+            "176127:572415": 1,
+            "32767:32767": 9718,
+            "32767:683007": 2,
+            "49151:49151": 207,
+            "556031:159743": 26,
+            "556031:556031": 9,
+            "57343:49151": 1,
+            "683007:32767": 6
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 10000,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 10000
+        },
+        "same_spin_only_valid_shots": 8,
+        "unique_valid_determinants": 10,
+        "valid_shots": 10000
+      },
+      "candidate_id": "reference_edge_E32_L1_S0.15",
+      "edge_count": 32,
+      "heldout_validation": {
+        "heldout_size": 256,
+        "hit_fraction": 0.0,
+        "unique_hits": 0
+      },
+      "layers": 1,
+      "scale": 0.15,
+      "schedule": {
+        "all_transition_generators": 2388,
+        "candidate_edge_count": 32,
+        "candidate_edges": [
+          {
+            "generator": [
+              14,
+              15,
+              14,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": -1.0,
+            "pairs": 7,
+            "score": 0.025830487338209678,
+            "signed": -0.025830487338209678
+          },
+          {
+            "generator": [
+              1,
+              15,
+              15,
+              1
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.1641920015959777,
+            "pairs": 8,
+            "score": 0.009708273308585256,
+            "signed": -0.004241159418260205
+          },
+          {
+            "generator": [
+              10,
+              19,
+              17,
+              12
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.15626176965543473,
+            "pairs": 10,
+            "score": 0.009381087968982734,
+            "signed": 0.004036317662530944
+          },
+          {
+            "generator": [
+              17,
+              12,
+              10,
+              19
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.15626176965540142,
+            "pairs": 10,
+            "score": 0.009381087968982196,
+            "signed": 0.004036317662530084
+          },
+          {
+            "generator": [
+              10,
+              19,
+              12,
+              17
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.2923757261635437,
+            "pairs": 1,
+            "score": 0.007552207492667275,
+            "signed": -0.007552207492667275
+          },
+          {
+            "generator": [
+              12,
+              17,
+              10,
+              19
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.29237572616351926,
+            "pairs": 1,
+            "score": 0.007552207492666644,
+            "signed": -0.007552207492666644
+          },
+          {
+            "generator": [
+              10,
+              17,
+              12,
+              19
+            ],
+            "kind": "same_beta",
+            "normalized_angle": -0.2353077096034854,
+            "pairs": 13,
+            "score": 0.0060781128134959495,
+            "signed": -0.0060781128134959495
+          },
+          {
+            "generator": [
+              10,
+              17,
+              12,
+              19
+            ],
+            "kind": "same_alpha",
+            "normalized_angle": -0.2353077096034728,
+            "pairs": 13,
+            "score": 0.006078112813495624,
+            "signed": -0.006078112813495624
+          },
+          {
+            "generator": [
+              12,
+              17,
+              12,
+              17
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.23064487979769965,
+            "pairs": 1,
+            "score": 0.0059576696472373744,
+            "signed": -0.0059576696472373744
+          },
+          {
+            "generator": [
+              10,
+              19,
+              10,
+              19
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.1553457425812474,
+            "pairs": 1,
+            "score": 0.004012656236789691,
+            "signed": -0.004012656236789691
+          },
+          {
+            "generator": [
+              19,
+              10,
+              12,
+              17
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.10096393910813566,
+            "pairs": 4,
+            "score": 0.002930833518426246,
+            "signed": -0.002607947750748471
+          },
+          {
+            "generator": [
+              12,
+              17,
+              19,
+              10
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.10096393910811428,
+            "pairs": 4,
+            "score": 0.002930833518425693,
+            "signed": -0.002607947750747919
+          },
+          {
+            "generator": [
+              10,
+              12,
+              17,
+              19
+            ],
+            "kind": "same_beta",
+            "normalized_angle": 0.11059718174194427,
+            "pairs": 1,
+            "score": 0.002856779102626966,
+            "signed": 0.002856779102626966
+          },
+          {
+            "generator": [
+              10,
+              12,
+              17,
+              19
+            ],
+            "kind": "same_alpha",
+            "normalized_angle": 0.11059718174194386,
+            "pairs": 1,
+            "score": 0.0028567791026269554,
+            "signed": 0.0028567791026269554
+          },
+          {
+            "generator": [
+              16,
+              10,
+              10,
+              16
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.029460376652843838,
+            "pairs": 5,
+            "score": 0.00275569434525189,
+            "signed": 0.0007609758861101708
+          },
+          {
+            "generator": [
+              10,
+              16,
+              16,
+              10
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.02946037665284236,
+            "pairs": 5,
+            "score": 0.0027556943452511484,
+            "signed": 0.0007609758861101326
+          },
+          {
+            "generator": [
+              15,
+              1,
+              1,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.1058267662305797,
+            "pairs": 5,
+            "score": 0.0027335569451626645,
+            "signed": 0.0027335569451626645
+          },
+          {
+            "generator": [
+              6,
+              14,
+              14,
+              6
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.06292143392533042,
+            "pairs": 5,
+            "score": 0.002208226306232187,
+            "signed": -0.0016252913023102444
+          },
+          {
+            "generator": [
+              18,
+              12,
+              12,
+              18
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.027011536234885742,
+            "pairs": 5,
+            "score": 0.0020766945867449027,
+            "signed": 0.0006977211447008081
+          },
+          {
+            "generator": [
+              12,
+              18,
+              18,
+              12
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.027011536234882127,
+            "pairs": 5,
+            "score": 0.0020766945867445887,
+            "signed": 0.0006977211447007147
+          },
+          {
+            "generator": [
+              11,
+              16,
+              16,
+              11
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.04553903709410176,
+            "pairs": 3,
+            "score": 0.001989729782478692,
+            "signed": -0.0011762955210534564
+          },
+          {
+            "generator": [
+              15,
+              6,
+              6,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.06653424595432461,
+            "pairs": 4,
+            "score": 0.0017186119976805104,
+            "signed": 0.0017186119976805104
+          },
+          {
+            "generator": [
+              6,
+              15,
+              15,
+              6
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.06653424595431946,
+            "pairs": 4,
+            "score": 0.0017186119976803772,
+            "signed": 0.0017186119976803772
+          },
+          {
+            "generator": [
+              12,
+              17,
+              17,
+              12
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.027045911395969173,
+            "pairs": 8,
+            "score": 0.0016934419924129274,
+            "signed": 0.0006986090718639226
+          },
+          {
+            "generator": [
+              14,
+              15,
+              13,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.06002368332651013,
+            "pairs": 2,
+            "score": 0.0015504409921581273,
+            "signed": -0.0015504409921581273
+          },
+          {
+            "generator": [
+              13,
+              15,
+              14,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.060023683326507295,
+            "pairs": 2,
+            "score": 0.001550440992158054,
+            "signed": -0.001550440992158054
+          },
+          {
+            "generator": [
+              13,
+              14,
+              14,
+              13
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.05122122741309365,
+            "pairs": 1,
+            "score": 0.001323069266141474,
+            "signed": -0.001323069266141474
+          },
+          {
+            "generator": [
+              7,
+              16,
+              7,
+              16
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.050467090414113236,
+            "pairs": 1,
+            "score": 0.001303589539938035,
+            "signed": -0.001303589539938035
+          },
+          {
+            "generator": [
+              14,
+              5,
+              5,
+              14
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.029330824143140328,
+            "pairs": 2,
+            "score": 0.0009012699613300246,
+            "signed": -0.000757629481648641
+          },
+          {
+            "generator": [
+              15,
+              5,
+              5,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.02858186197602996,
+            "pairs": 4,
+            "score": 0.0007382834238742985,
+            "signed": 0.0007382834238742985
+          },
+          {
+            "generator": [
+              5,
+              15,
+              15,
+              5
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.028581861976027648,
+            "pairs": 4,
+            "score": 0.0007382834238742388,
+            "signed": 0.0007382834238742388
+          },
+          {
+            "generator": [
+              19,
+              11,
+              11,
+              19
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.0010965729454943287,
+            "pairs": 3,
+            "score": 0.000725215827451348,
+            "signed": -2.8325013584014553e-05
+          }
+        ]
+      },
+      "state_metrics": {
+        "max_probability": 0.9715393450630939,
+        "schedule_gate_count": 32,
+        "state_count": 64,
+        "state_norm": 0.9999999999999998
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 0.17568961799999983
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 1133,
+        "ranking": {
+          "first_seen_shot": {
+            "159743:159743": 18,
+            "159743:556031": 538,
+            "176127:176127": 1214,
+            "176127:572415": 1748,
+            "32767:32767": 1,
+            "32767:683007": 263,
+            "49151:49151": 0,
+            "49151:57343": 2221,
+            "49151:699391": 7387,
+            "556031:159743": 41,
+            "556031:556031": 417,
+            "572415:176127": 5259,
+            "572415:572415": 1835,
+            "57343:49151": 2623,
+            "683007:32767": 324,
+            "683007:683007": 6582,
+            "98175:98175": 5522
+          },
+          "frequency": {
+            "159743:159743": 27,
+            "159743:556031": 63,
+            "176127:176127": 5,
+            "176127:572415": 5,
+            "32767:32767": 8846,
+            "32767:683007": 8,
+            "49151:49151": 912,
+            "49151:57343": 3,
+            "49151:699391": 2,
+            "556031:159743": 63,
+            "556031:556031": 40,
+            "572415:176127": 4,
+            "572415:572415": 3,
+            "57343:49151": 4,
+            "683007:32767": 13,
+            "683007:683007": 1,
+            "98175:98175": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 10000,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 10000
+        },
+        "same_spin_only_valid_shots": 21,
+        "unique_valid_determinants": 17,
+        "valid_shots": 10000
+      },
+      "candidate_id": "reference_edge_E32_L1_S0.3",
+      "edge_count": 32,
+      "heldout_validation": {
+        "heldout_size": 256,
+        "hit_fraction": 0.0,
+        "unique_hits": 0
+      },
+      "layers": 1,
+      "scale": 0.3,
+      "schedule": {
+        "all_transition_generators": 2388,
+        "candidate_edge_count": 32,
+        "candidate_edges": [
+          {
+            "generator": [
+              14,
+              15,
+              14,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": -1.0,
+            "pairs": 7,
+            "score": 0.025830487338209678,
+            "signed": -0.025830487338209678
+          },
+          {
+            "generator": [
+              1,
+              15,
+              15,
+              1
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.1641920015959777,
+            "pairs": 8,
+            "score": 0.009708273308585256,
+            "signed": -0.004241159418260205
+          },
+          {
+            "generator": [
+              10,
+              19,
+              17,
+              12
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.15626176965543473,
+            "pairs": 10,
+            "score": 0.009381087968982734,
+            "signed": 0.004036317662530944
+          },
+          {
+            "generator": [
+              17,
+              12,
+              10,
+              19
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.15626176965540142,
+            "pairs": 10,
+            "score": 0.009381087968982196,
+            "signed": 0.004036317662530084
+          },
+          {
+            "generator": [
+              10,
+              19,
+              12,
+              17
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.2923757261635437,
+            "pairs": 1,
+            "score": 0.007552207492667275,
+            "signed": -0.007552207492667275
+          },
+          {
+            "generator": [
+              12,
+              17,
+              10,
+              19
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.29237572616351926,
+            "pairs": 1,
+            "score": 0.007552207492666644,
+            "signed": -0.007552207492666644
+          },
+          {
+            "generator": [
+              10,
+              17,
+              12,
+              19
+            ],
+            "kind": "same_beta",
+            "normalized_angle": -0.2353077096034854,
+            "pairs": 13,
+            "score": 0.0060781128134959495,
+            "signed": -0.0060781128134959495
+          },
+          {
+            "generator": [
+              10,
+              17,
+              12,
+              19
+            ],
+            "kind": "same_alpha",
+            "normalized_angle": -0.2353077096034728,
+            "pairs": 13,
+            "score": 0.006078112813495624,
+            "signed": -0.006078112813495624
+          },
+          {
+            "generator": [
+              12,
+              17,
+              12,
+              17
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.23064487979769965,
+            "pairs": 1,
+            "score": 0.0059576696472373744,
+            "signed": -0.0059576696472373744
+          },
+          {
+            "generator": [
+              10,
+              19,
+              10,
+              19
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.1553457425812474,
+            "pairs": 1,
+            "score": 0.004012656236789691,
+            "signed": -0.004012656236789691
+          },
+          {
+            "generator": [
+              19,
+              10,
+              12,
+              17
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.10096393910813566,
+            "pairs": 4,
+            "score": 0.002930833518426246,
+            "signed": -0.002607947750748471
+          },
+          {
+            "generator": [
+              12,
+              17,
+              19,
+              10
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.10096393910811428,
+            "pairs": 4,
+            "score": 0.002930833518425693,
+            "signed": -0.002607947750747919
+          },
+          {
+            "generator": [
+              10,
+              12,
+              17,
+              19
+            ],
+            "kind": "same_beta",
+            "normalized_angle": 0.11059718174194427,
+            "pairs": 1,
+            "score": 0.002856779102626966,
+            "signed": 0.002856779102626966
+          },
+          {
+            "generator": [
+              10,
+              12,
+              17,
+              19
+            ],
+            "kind": "same_alpha",
+            "normalized_angle": 0.11059718174194386,
+            "pairs": 1,
+            "score": 0.0028567791026269554,
+            "signed": 0.0028567791026269554
+          },
+          {
+            "generator": [
+              16,
+              10,
+              10,
+              16
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.029460376652843838,
+            "pairs": 5,
+            "score": 0.00275569434525189,
+            "signed": 0.0007609758861101708
+          },
+          {
+            "generator": [
+              10,
+              16,
+              16,
+              10
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.02946037665284236,
+            "pairs": 5,
+            "score": 0.0027556943452511484,
+            "signed": 0.0007609758861101326
+          },
+          {
+            "generator": [
+              15,
+              1,
+              1,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.1058267662305797,
+            "pairs": 5,
+            "score": 0.0027335569451626645,
+            "signed": 0.0027335569451626645
+          },
+          {
+            "generator": [
+              6,
+              14,
+              14,
+              6
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.06292143392533042,
+            "pairs": 5,
+            "score": 0.002208226306232187,
+            "signed": -0.0016252913023102444
+          },
+          {
+            "generator": [
+              18,
+              12,
+              12,
+              18
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.027011536234885742,
+            "pairs": 5,
+            "score": 0.0020766945867449027,
+            "signed": 0.0006977211447008081
+          },
+          {
+            "generator": [
+              12,
+              18,
+              18,
+              12
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.027011536234882127,
+            "pairs": 5,
+            "score": 0.0020766945867445887,
+            "signed": 0.0006977211447007147
+          },
+          {
+            "generator": [
+              11,
+              16,
+              16,
+              11
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.04553903709410176,
+            "pairs": 3,
+            "score": 0.001989729782478692,
+            "signed": -0.0011762955210534564
+          },
+          {
+            "generator": [
+              15,
+              6,
+              6,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.06653424595432461,
+            "pairs": 4,
+            "score": 0.0017186119976805104,
+            "signed": 0.0017186119976805104
+          },
+          {
+            "generator": [
+              6,
+              15,
+              15,
+              6
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.06653424595431946,
+            "pairs": 4,
+            "score": 0.0017186119976803772,
+            "signed": 0.0017186119976803772
+          },
+          {
+            "generator": [
+              12,
+              17,
+              17,
+              12
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.027045911395969173,
+            "pairs": 8,
+            "score": 0.0016934419924129274,
+            "signed": 0.0006986090718639226
+          },
+          {
+            "generator": [
+              14,
+              15,
+              13,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.06002368332651013,
+            "pairs": 2,
+            "score": 0.0015504409921581273,
+            "signed": -0.0015504409921581273
+          },
+          {
+            "generator": [
+              13,
+              15,
+              14,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.060023683326507295,
+            "pairs": 2,
+            "score": 0.001550440992158054,
+            "signed": -0.001550440992158054
+          },
+          {
+            "generator": [
+              13,
+              14,
+              14,
+              13
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.05122122741309365,
+            "pairs": 1,
+            "score": 0.001323069266141474,
+            "signed": -0.001323069266141474
+          },
+          {
+            "generator": [
+              7,
+              16,
+              7,
+              16
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.050467090414113236,
+            "pairs": 1,
+            "score": 0.001303589539938035,
+            "signed": -0.001303589539938035
+          },
+          {
+            "generator": [
+              14,
+              5,
+              5,
+              14
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.029330824143140328,
+            "pairs": 2,
+            "score": 0.0009012699613300246,
+            "signed": -0.000757629481648641
+          },
+          {
+            "generator": [
+              15,
+              5,
+              5,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.02858186197602996,
+            "pairs": 4,
+            "score": 0.0007382834238742985,
+            "signed": 0.0007382834238742985
+          },
+          {
+            "generator": [
+              5,
+              15,
+              15,
+              5
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.028581861976027648,
+            "pairs": 4,
+            "score": 0.0007382834238742388,
+            "signed": 0.0007382834238742388
+          },
+          {
+            "generator": [
+              19,
+              11,
+              11,
+              19
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.0010965729454943287,
+            "pairs": 3,
+            "score": 0.000725215827451348,
+            "signed": -2.8325013584014553e-05
+          }
+        ]
+      },
+      "state_metrics": {
+        "max_probability": 0.8903054644857228,
+        "schedule_gate_count": 32,
+        "state_count": 64,
+        "state_norm": 0.9999999999999999
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 0.17826665200000047
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 1123,
+        "ranking": {
+          "first_seen_shot": {
+            "114559:114559": 3805,
+            "159743:159743": 167,
+            "159743:556031": 24,
+            "176127:176127": 4478,
+            "176127:572415": 2188,
+            "32767:32767": 0,
+            "32767:683007": 111,
+            "49151:49151": 13,
+            "49151:57343": 3135,
+            "556031:159743": 116,
+            "556031:556031": 46,
+            "572415:176127": 2942,
+            "572415:572415": 1272,
+            "57343:49151": 4308,
+            "683007:32767": 4281,
+            "683007:683007": 1772,
+            "699391:49151": 2877,
+            "98175:98175": 1608
+          },
+          "frequency": {
+            "114559:114559": 1,
+            "159743:159743": 28,
+            "159743:556031": 80,
+            "176127:176127": 2,
+            "176127:572415": 4,
+            "32767:32767": 8860,
+            "32767:683007": 11,
+            "49151:49151": 894,
+            "49151:57343": 2,
+            "556031:159743": 65,
+            "556031:556031": 26,
+            "572415:176127": 7,
+            "572415:572415": 4,
+            "57343:49151": 1,
+            "683007:32767": 6,
+            "683007:683007": 4,
+            "699391:49151": 2,
+            "98175:98175": 3
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 10000,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 10000
+        },
+        "same_spin_only_valid_shots": 17,
+        "unique_valid_determinants": 18,
+        "valid_shots": 10000
+      },
+      "candidate_id": "reference_edge_E32_L2_S0.15",
+      "edge_count": 32,
+      "heldout_validation": {
+        "heldout_size": 256,
+        "hit_fraction": 0.0,
+        "unique_hits": 0
+      },
+      "layers": 2,
+      "scale": 0.15,
+      "schedule": {
+        "all_transition_generators": 2388,
+        "candidate_edge_count": 32,
+        "candidate_edges": [
+          {
+            "generator": [
+              14,
+              15,
+              14,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": -1.0,
+            "pairs": 7,
+            "score": 0.025830487338209678,
+            "signed": -0.025830487338209678
+          },
+          {
+            "generator": [
+              1,
+              15,
+              15,
+              1
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.1641920015959777,
+            "pairs": 8,
+            "score": 0.009708273308585256,
+            "signed": -0.004241159418260205
+          },
+          {
+            "generator": [
+              10,
+              19,
+              17,
+              12
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.15626176965543473,
+            "pairs": 10,
+            "score": 0.009381087968982734,
+            "signed": 0.004036317662530944
+          },
+          {
+            "generator": [
+              17,
+              12,
+              10,
+              19
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.15626176965540142,
+            "pairs": 10,
+            "score": 0.009381087968982196,
+            "signed": 0.004036317662530084
+          },
+          {
+            "generator": [
+              10,
+              19,
+              12,
+              17
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.2923757261635437,
+            "pairs": 1,
+            "score": 0.007552207492667275,
+            "signed": -0.007552207492667275
+          },
+          {
+            "generator": [
+              12,
+              17,
+              10,
+              19
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.29237572616351926,
+            "pairs": 1,
+            "score": 0.007552207492666644,
+            "signed": -0.007552207492666644
+          },
+          {
+            "generator": [
+              10,
+              17,
+              12,
+              19
+            ],
+            "kind": "same_beta",
+            "normalized_angle": -0.2353077096034854,
+            "pairs": 13,
+            "score": 0.0060781128134959495,
+            "signed": -0.0060781128134959495
+          },
+          {
+            "generator": [
+              10,
+              17,
+              12,
+              19
+            ],
+            "kind": "same_alpha",
+            "normalized_angle": -0.2353077096034728,
+            "pairs": 13,
+            "score": 0.006078112813495624,
+            "signed": -0.006078112813495624
+          },
+          {
+            "generator": [
+              12,
+              17,
+              12,
+              17
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.23064487979769965,
+            "pairs": 1,
+            "score": 0.0059576696472373744,
+            "signed": -0.0059576696472373744
+          },
+          {
+            "generator": [
+              10,
+              19,
+              10,
+              19
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.1553457425812474,
+            "pairs": 1,
+            "score": 0.004012656236789691,
+            "signed": -0.004012656236789691
+          },
+          {
+            "generator": [
+              19,
+              10,
+              12,
+              17
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.10096393910813566,
+            "pairs": 4,
+            "score": 0.002930833518426246,
+            "signed": -0.002607947750748471
+          },
+          {
+            "generator": [
+              12,
+              17,
+              19,
+              10
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.10096393910811428,
+            "pairs": 4,
+            "score": 0.002930833518425693,
+            "signed": -0.002607947750747919
+          },
+          {
+            "generator": [
+              10,
+              12,
+              17,
+              19
+            ],
+            "kind": "same_beta",
+            "normalized_angle": 0.11059718174194427,
+            "pairs": 1,
+            "score": 0.002856779102626966,
+            "signed": 0.002856779102626966
+          },
+          {
+            "generator": [
+              10,
+              12,
+              17,
+              19
+            ],
+            "kind": "same_alpha",
+            "normalized_angle": 0.11059718174194386,
+            "pairs": 1,
+            "score": 0.0028567791026269554,
+            "signed": 0.0028567791026269554
+          },
+          {
+            "generator": [
+              16,
+              10,
+              10,
+              16
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.029460376652843838,
+            "pairs": 5,
+            "score": 0.00275569434525189,
+            "signed": 0.0007609758861101708
+          },
+          {
+            "generator": [
+              10,
+              16,
+              16,
+              10
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.02946037665284236,
+            "pairs": 5,
+            "score": 0.0027556943452511484,
+            "signed": 0.0007609758861101326
+          },
+          {
+            "generator": [
+              15,
+              1,
+              1,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.1058267662305797,
+            "pairs": 5,
+            "score": 0.0027335569451626645,
+            "signed": 0.0027335569451626645
+          },
+          {
+            "generator": [
+              6,
+              14,
+              14,
+              6
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.06292143392533042,
+            "pairs": 5,
+            "score": 0.002208226306232187,
+            "signed": -0.0016252913023102444
+          },
+          {
+            "generator": [
+              18,
+              12,
+              12,
+              18
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.027011536234885742,
+            "pairs": 5,
+            "score": 0.0020766945867449027,
+            "signed": 0.0006977211447008081
+          },
+          {
+            "generator": [
+              12,
+              18,
+              18,
+              12
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.027011536234882127,
+            "pairs": 5,
+            "score": 0.0020766945867445887,
+            "signed": 0.0006977211447007147
+          },
+          {
+            "generator": [
+              11,
+              16,
+              16,
+              11
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.04553903709410176,
+            "pairs": 3,
+            "score": 0.001989729782478692,
+            "signed": -0.0011762955210534564
+          },
+          {
+            "generator": [
+              15,
+              6,
+              6,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.06653424595432461,
+            "pairs": 4,
+            "score": 0.0017186119976805104,
+            "signed": 0.0017186119976805104
+          },
+          {
+            "generator": [
+              6,
+              15,
+              15,
+              6
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.06653424595431946,
+            "pairs": 4,
+            "score": 0.0017186119976803772,
+            "signed": 0.0017186119976803772
+          },
+          {
+            "generator": [
+              12,
+              17,
+              17,
+              12
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.027045911395969173,
+            "pairs": 8,
+            "score": 0.0016934419924129274,
+            "signed": 0.0006986090718639226
+          },
+          {
+            "generator": [
+              14,
+              15,
+              13,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.06002368332651013,
+            "pairs": 2,
+            "score": 0.0015504409921581273,
+            "signed": -0.0015504409921581273
+          },
+          {
+            "generator": [
+              13,
+              15,
+              14,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.060023683326507295,
+            "pairs": 2,
+            "score": 0.001550440992158054,
+            "signed": -0.001550440992158054
+          },
+          {
+            "generator": [
+              13,
+              14,
+              14,
+              13
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.05122122741309365,
+            "pairs": 1,
+            "score": 0.001323069266141474,
+            "signed": -0.001323069266141474
+          },
+          {
+            "generator": [
+              7,
+              16,
+              7,
+              16
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.050467090414113236,
+            "pairs": 1,
+            "score": 0.001303589539938035,
+            "signed": -0.001303589539938035
+          },
+          {
+            "generator": [
+              14,
+              5,
+              5,
+              14
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.029330824143140328,
+            "pairs": 2,
+            "score": 0.0009012699613300246,
+            "signed": -0.000757629481648641
+          },
+          {
+            "generator": [
+              15,
+              5,
+              5,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.02858186197602996,
+            "pairs": 4,
+            "score": 0.0007382834238742985,
+            "signed": 0.0007382834238742985
+          },
+          {
+            "generator": [
+              5,
+              15,
+              15,
+              5
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.028581861976027648,
+            "pairs": 4,
+            "score": 0.0007382834238742388,
+            "signed": 0.0007382834238742388
+          },
+          {
+            "generator": [
+              19,
+              11,
+              11,
+              19
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.0010965729454943287,
+            "pairs": 3,
+            "score": 0.000725215827451348,
+            "signed": -2.8325013584014553e-05
+          }
+        ]
+      },
+      "state_metrics": {
+        "max_probability": 0.889983898393846,
+        "schedule_gate_count": 64,
+        "state_count": 64,
+        "state_norm": 1.0
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 0.1796507570000001
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 3868,
+        "ranking": {
+          "first_seen_shot": {
+            "114559:114559": 3305,
+            "159743:159743": 39,
+            "159743:556031": 12,
+            "176127:176127": 481,
+            "176127:572415": 10,
+            "225151:225151": 5233,
+            "241535:637823": 167,
+            "32767:32767": 2,
+            "32767:683007": 35,
+            "49151:49151": 0,
+            "49151:57343": 1474,
+            "49151:699391": 981,
+            "556031:159743": 46,
+            "556031:556031": 58,
+            "572415:176127": 153,
+            "572415:184319": 8902,
+            "572415:572415": 216,
+            "572415:580607": 5907,
+            "57343:49151": 771,
+            "683007:32767": 54,
+            "683007:683007": 666,
+            "699391:49151": 477,
+            "699391:699391": 368,
+            "98175:98175": 1846
+          },
+          "frequency": {
+            "114559:114559": 1,
+            "159743:159743": 68,
+            "159743:556031": 220,
+            "176127:176127": 24,
+            "176127:572415": 113,
+            "225151:225151": 1,
+            "241535:637823": 1,
+            "32767:32767": 6082,
+            "32767:683007": 25,
+            "49151:49151": 2907,
+            "49151:57343": 8,
+            "49151:699391": 11,
+            "556031:159743": 183,
+            "556031:556031": 127,
+            "572415:176127": 93,
+            "572415:184319": 1,
+            "572415:572415": 52,
+            "572415:580607": 2,
+            "57343:49151": 12,
+            "683007:32767": 25,
+            "683007:683007": 18,
+            "699391:49151": 12,
+            "699391:699391": 9,
+            "98175:98175": 5
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 10000,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 10000
+        },
+        "same_spin_only_valid_shots": 50,
+        "unique_valid_determinants": 24,
+        "valid_shots": 10000
+      },
+      "candidate_id": "reference_edge_E32_L2_S0.3",
+      "edge_count": 32,
+      "heldout_validation": {
+        "heldout_size": 256,
+        "hit_fraction": 0.0,
+        "unique_hits": 0
+      },
+      "layers": 2,
+      "scale": 0.3,
+      "schedule": {
+        "all_transition_generators": 2388,
+        "candidate_edge_count": 32,
+        "candidate_edges": [
+          {
+            "generator": [
+              14,
+              15,
+              14,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": -1.0,
+            "pairs": 7,
+            "score": 0.025830487338209678,
+            "signed": -0.025830487338209678
+          },
+          {
+            "generator": [
+              1,
+              15,
+              15,
+              1
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.1641920015959777,
+            "pairs": 8,
+            "score": 0.009708273308585256,
+            "signed": -0.004241159418260205
+          },
+          {
+            "generator": [
+              10,
+              19,
+              17,
+              12
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.15626176965543473,
+            "pairs": 10,
+            "score": 0.009381087968982734,
+            "signed": 0.004036317662530944
+          },
+          {
+            "generator": [
+              17,
+              12,
+              10,
+              19
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.15626176965540142,
+            "pairs": 10,
+            "score": 0.009381087968982196,
+            "signed": 0.004036317662530084
+          },
+          {
+            "generator": [
+              10,
+              19,
+              12,
+              17
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.2923757261635437,
+            "pairs": 1,
+            "score": 0.007552207492667275,
+            "signed": -0.007552207492667275
+          },
+          {
+            "generator": [
+              12,
+              17,
+              10,
+              19
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.29237572616351926,
+            "pairs": 1,
+            "score": 0.007552207492666644,
+            "signed": -0.007552207492666644
+          },
+          {
+            "generator": [
+              10,
+              17,
+              12,
+              19
+            ],
+            "kind": "same_beta",
+            "normalized_angle": -0.2353077096034854,
+            "pairs": 13,
+            "score": 0.0060781128134959495,
+            "signed": -0.0060781128134959495
+          },
+          {
+            "generator": [
+              10,
+              17,
+              12,
+              19
+            ],
+            "kind": "same_alpha",
+            "normalized_angle": -0.2353077096034728,
+            "pairs": 13,
+            "score": 0.006078112813495624,
+            "signed": -0.006078112813495624
+          },
+          {
+            "generator": [
+              12,
+              17,
+              12,
+              17
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.23064487979769965,
+            "pairs": 1,
+            "score": 0.0059576696472373744,
+            "signed": -0.0059576696472373744
+          },
+          {
+            "generator": [
+              10,
+              19,
+              10,
+              19
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.1553457425812474,
+            "pairs": 1,
+            "score": 0.004012656236789691,
+            "signed": -0.004012656236789691
+          },
+          {
+            "generator": [
+              19,
+              10,
+              12,
+              17
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.10096393910813566,
+            "pairs": 4,
+            "score": 0.002930833518426246,
+            "signed": -0.002607947750748471
+          },
+          {
+            "generator": [
+              12,
+              17,
+              19,
+              10
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.10096393910811428,
+            "pairs": 4,
+            "score": 0.002930833518425693,
+            "signed": -0.002607947750747919
+          },
+          {
+            "generator": [
+              10,
+              12,
+              17,
+              19
+            ],
+            "kind": "same_beta",
+            "normalized_angle": 0.11059718174194427,
+            "pairs": 1,
+            "score": 0.002856779102626966,
+            "signed": 0.002856779102626966
+          },
+          {
+            "generator": [
+              10,
+              12,
+              17,
+              19
+            ],
+            "kind": "same_alpha",
+            "normalized_angle": 0.11059718174194386,
+            "pairs": 1,
+            "score": 0.0028567791026269554,
+            "signed": 0.0028567791026269554
+          },
+          {
+            "generator": [
+              16,
+              10,
+              10,
+              16
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.029460376652843838,
+            "pairs": 5,
+            "score": 0.00275569434525189,
+            "signed": 0.0007609758861101708
+          },
+          {
+            "generator": [
+              10,
+              16,
+              16,
+              10
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.02946037665284236,
+            "pairs": 5,
+            "score": 0.0027556943452511484,
+            "signed": 0.0007609758861101326
+          },
+          {
+            "generator": [
+              15,
+              1,
+              1,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.1058267662305797,
+            "pairs": 5,
+            "score": 0.0027335569451626645,
+            "signed": 0.0027335569451626645
+          },
+          {
+            "generator": [
+              6,
+              14,
+              14,
+              6
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.06292143392533042,
+            "pairs": 5,
+            "score": 0.002208226306232187,
+            "signed": -0.0016252913023102444
+          },
+          {
+            "generator": [
+              18,
+              12,
+              12,
+              18
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.027011536234885742,
+            "pairs": 5,
+            "score": 0.0020766945867449027,
+            "signed": 0.0006977211447008081
+          },
+          {
+            "generator": [
+              12,
+              18,
+              18,
+              12
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.027011536234882127,
+            "pairs": 5,
+            "score": 0.0020766945867445887,
+            "signed": 0.0006977211447007147
+          },
+          {
+            "generator": [
+              11,
+              16,
+              16,
+              11
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.04553903709410176,
+            "pairs": 3,
+            "score": 0.001989729782478692,
+            "signed": -0.0011762955210534564
+          },
+          {
+            "generator": [
+              15,
+              6,
+              6,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.06653424595432461,
+            "pairs": 4,
+            "score": 0.0017186119976805104,
+            "signed": 0.0017186119976805104
+          },
+          {
+            "generator": [
+              6,
+              15,
+              15,
+              6
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.06653424595431946,
+            "pairs": 4,
+            "score": 0.0017186119976803772,
+            "signed": 0.0017186119976803772
+          },
+          {
+            "generator": [
+              12,
+              17,
+              17,
+              12
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.027045911395969173,
+            "pairs": 8,
+            "score": 0.0016934419924129274,
+            "signed": 0.0006986090718639226
+          },
+          {
+            "generator": [
+              14,
+              15,
+              13,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.06002368332651013,
+            "pairs": 2,
+            "score": 0.0015504409921581273,
+            "signed": -0.0015504409921581273
+          },
+          {
+            "generator": [
+              13,
+              15,
+              14,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.060023683326507295,
+            "pairs": 2,
+            "score": 0.001550440992158054,
+            "signed": -0.001550440992158054
+          },
+          {
+            "generator": [
+              13,
+              14,
+              14,
+              13
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.05122122741309365,
+            "pairs": 1,
+            "score": 0.001323069266141474,
+            "signed": -0.001323069266141474
+          },
+          {
+            "generator": [
+              7,
+              16,
+              7,
+              16
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.050467090414113236,
+            "pairs": 1,
+            "score": 0.001303589539938035,
+            "signed": -0.001303589539938035
+          },
+          {
+            "generator": [
+              14,
+              5,
+              5,
+              14
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.029330824143140328,
+            "pairs": 2,
+            "score": 0.0009012699613300246,
+            "signed": -0.000757629481648641
+          },
+          {
+            "generator": [
+              15,
+              5,
+              5,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.02858186197602996,
+            "pairs": 4,
+            "score": 0.0007382834238742985,
+            "signed": 0.0007382834238742985
+          },
+          {
+            "generator": [
+              5,
+              15,
+              15,
+              5
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.028581861976027648,
+            "pairs": 4,
+            "score": 0.0007382834238742388,
+            "signed": 0.0007382834238742388
+          },
+          {
+            "generator": [
+              19,
+              11,
+              11,
+              19
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.0010965729454943287,
+            "pairs": 3,
+            "score": 0.000725215827451348,
+            "signed": -2.8325013584014553e-05
+          }
+        ]
+      },
+      "state_metrics": {
+        "max_probability": 0.6166918023333365,
+        "schedule_gate_count": 64,
+        "state_count": 64,
+        "state_norm": 1.0
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 0.18072517899999951
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 300,
+        "ranking": {
+          "first_seen_shot": {
+            "159743:159743": 4195,
+            "159743:556031": 80,
+            "176127:572415": 7380,
+            "32767:32767": 0,
+            "32767:683007": 4998,
+            "49151:49151": 28,
+            "49151:57343": 980,
+            "556031:159743": 750,
+            "556031:556031": 19,
+            "683007:32767": 4547,
+            "97279:97279": 8352,
+            "98175:98175": 3721
+          },
+          "frequency": {
+            "159743:159743": 10,
+            "159743:556031": 16,
+            "176127:572415": 2,
+            "32767:32767": 9693,
+            "32767:683007": 4,
+            "49151:49151": 239,
+            "49151:57343": 1,
+            "556031:159743": 22,
+            "556031:556031": 8,
+            "683007:32767": 3,
+            "97279:97279": 1,
+            "98175:98175": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 10000,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 10000
+        },
+        "same_spin_only_valid_shots": 7,
+        "unique_valid_determinants": 12,
+        "valid_shots": 10000
+      },
+      "candidate_id": "reference_edge_E64_L1_S0.15",
+      "edge_count": 64,
+      "heldout_validation": {
+        "heldout_size": 256,
+        "hit_fraction": 0.0,
+        "unique_hits": 0
+      },
+      "layers": 1,
+      "scale": 0.15,
+      "schedule": {
+        "all_transition_generators": 2388,
+        "candidate_edge_count": 64,
+        "candidate_edges": [
+          {
+            "generator": [
+              14,
+              15,
+              14,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": -1.0,
+            "pairs": 7,
+            "score": 0.025830487338209678,
+            "signed": -0.025830487338209678
+          },
+          {
+            "generator": [
+              1,
+              15,
+              15,
+              1
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.1641920015959777,
+            "pairs": 8,
+            "score": 0.009708273308585256,
+            "signed": -0.004241159418260205
+          },
+          {
+            "generator": [
+              10,
+              19,
+              17,
+              12
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.15626176965543473,
+            "pairs": 10,
+            "score": 0.009381087968982734,
+            "signed": 0.004036317662530944
+          },
+          {
+            "generator": [
+              17,
+              12,
+              10,
+              19
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.15626176965540142,
+            "pairs": 10,
+            "score": 0.009381087968982196,
+            "signed": 0.004036317662530084
+          },
+          {
+            "generator": [
+              10,
+              19,
+              12,
+              17
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.2923757261635437,
+            "pairs": 1,
+            "score": 0.007552207492667275,
+            "signed": -0.007552207492667275
+          },
+          {
+            "generator": [
+              12,
+              17,
+              10,
+              19
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.29237572616351926,
+            "pairs": 1,
+            "score": 0.007552207492666644,
+            "signed": -0.007552207492666644
+          },
+          {
+            "generator": [
+              10,
+              17,
+              12,
+              19
+            ],
+            "kind": "same_beta",
+            "normalized_angle": -0.2353077096034854,
+            "pairs": 13,
+            "score": 0.0060781128134959495,
+            "signed": -0.0060781128134959495
+          },
+          {
+            "generator": [
+              10,
+              17,
+              12,
+              19
+            ],
+            "kind": "same_alpha",
+            "normalized_angle": -0.2353077096034728,
+            "pairs": 13,
+            "score": 0.006078112813495624,
+            "signed": -0.006078112813495624
+          },
+          {
+            "generator": [
+              12,
+              17,
+              12,
+              17
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.23064487979769965,
+            "pairs": 1,
+            "score": 0.0059576696472373744,
+            "signed": -0.0059576696472373744
+          },
+          {
+            "generator": [
+              10,
+              19,
+              10,
+              19
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.1553457425812474,
+            "pairs": 1,
+            "score": 0.004012656236789691,
+            "signed": -0.004012656236789691
+          },
+          {
+            "generator": [
+              19,
+              10,
+              12,
+              17
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.10096393910813566,
+            "pairs": 4,
+            "score": 0.002930833518426246,
+            "signed": -0.002607947750748471
+          },
+          {
+            "generator": [
+              12,
+              17,
+              19,
+              10
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.10096393910811428,
+            "pairs": 4,
+            "score": 0.002930833518425693,
+            "signed": -0.002607947750747919
+          },
+          {
+            "generator": [
+              10,
+              12,
+              17,
+              19
+            ],
+            "kind": "same_beta",
+            "normalized_angle": 0.11059718174194427,
+            "pairs": 1,
+            "score": 0.002856779102626966,
+            "signed": 0.002856779102626966
+          },
+          {
+            "generator": [
+              10,
+              12,
+              17,
+              19
+            ],
+            "kind": "same_alpha",
+            "normalized_angle": 0.11059718174194386,
+            "pairs": 1,
+            "score": 0.0028567791026269554,
+            "signed": 0.0028567791026269554
+          },
+          {
+            "generator": [
+              16,
+              10,
+              10,
+              16
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.029460376652843838,
+            "pairs": 5,
+            "score": 0.00275569434525189,
+            "signed": 0.0007609758861101708
+          },
+          {
+            "generator": [
+              10,
+              16,
+              16,
+              10
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.02946037665284236,
+            "pairs": 5,
+            "score": 0.0027556943452511484,
+            "signed": 0.0007609758861101326
+          },
+          {
+            "generator": [
+              15,
+              1,
+              1,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.1058267662305797,
+            "pairs": 5,
+            "score": 0.0027335569451626645,
+            "signed": 0.0027335569451626645
+          },
+          {
+            "generator": [
+              6,
+              14,
+              14,
+              6
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.06292143392533042,
+            "pairs": 5,
+            "score": 0.002208226306232187,
+            "signed": -0.0016252913023102444
+          },
+          {
+            "generator": [
+              18,
+              12,
+              12,
+              18
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.027011536234885742,
+            "pairs": 5,
+            "score": 0.0020766945867449027,
+            "signed": 0.0006977211447008081
+          },
+          {
+            "generator": [
+              12,
+              18,
+              18,
+              12
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.027011536234882127,
+            "pairs": 5,
+            "score": 0.0020766945867445887,
+            "signed": 0.0006977211447007147
+          },
+          {
+            "generator": [
+              11,
+              16,
+              16,
+              11
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.04553903709410176,
+            "pairs": 3,
+            "score": 0.001989729782478692,
+            "signed": -0.0011762955210534564
+          },
+          {
+            "generator": [
+              15,
+              6,
+              6,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.06653424595432461,
+            "pairs": 4,
+            "score": 0.0017186119976805104,
+            "signed": 0.0017186119976805104
+          },
+          {
+            "generator": [
+              6,
+              15,
+              15,
+              6
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.06653424595431946,
+            "pairs": 4,
+            "score": 0.0017186119976803772,
+            "signed": 0.0017186119976803772
+          },
+          {
+            "generator": [
+              12,
+              17,
+              17,
+              12
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.027045911395969173,
+            "pairs": 8,
+            "score": 0.0016934419924129274,
+            "signed": 0.0006986090718639226
+          },
+          {
+            "generator": [
+              14,
+              15,
+              13,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.06002368332651013,
+            "pairs": 2,
+            "score": 0.0015504409921581273,
+            "signed": -0.0015504409921581273
+          },
+          {
+            "generator": [
+              13,
+              15,
+              14,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.060023683326507295,
+            "pairs": 2,
+            "score": 0.001550440992158054,
+            "signed": -0.001550440992158054
+          },
+          {
+            "generator": [
+              13,
+              14,
+              14,
+              13
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.05122122741309365,
+            "pairs": 1,
+            "score": 0.001323069266141474,
+            "signed": -0.001323069266141474
+          },
+          {
+            "generator": [
+              7,
+              16,
+              7,
+              16
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.050467090414113236,
+            "pairs": 1,
+            "score": 0.001303589539938035,
+            "signed": -0.001303589539938035
+          },
+          {
+            "generator": [
+              14,
+              5,
+              5,
+              14
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.029330824143140328,
+            "pairs": 2,
+            "score": 0.0009012699613300246,
+            "signed": -0.000757629481648641
+          },
+          {
+            "generator": [
+              15,
+              5,
+              5,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.02858186197602996,
+            "pairs": 4,
+            "score": 0.0007382834238742985,
+            "signed": 0.0007382834238742985
+          },
+          {
+            "generator": [
+              5,
+              15,
+              15,
+              5
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.028581861976027648,
+            "pairs": 4,
+            "score": 0.0007382834238742388,
+            "signed": 0.0007382834238742388
+          },
+          {
+            "generator": [
+              19,
+              11,
+              11,
+              19
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.0010965729454943287,
+            "pairs": 3,
+            "score": 0.000725215827451348,
+            "signed": -2.8325013584014553e-05
+          },
+          {
+            "generator": [
+              11,
+              19,
+              19,
+              11
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.0010965729454973552,
+            "pairs": 3,
+            "score": 0.0007252158274513164,
+            "signed": -2.8325013584092724e-05
+          },
+          {
+            "generator": [
+              9,
+              18,
+              18,
+              9
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.00349849303998566,
+            "pairs": 3,
+            "score": 0.0006518102442237936,
+            "signed": -9.036778017216427e-05
+          },
+          {
+            "generator": [
+              6,
+              15,
+              6,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.016158938271940843,
+            "pairs": 11,
+            "score": 0.0006257085486616413,
+            "signed": -0.0004173932504322797
+          },
+          {
+            "generator": [
+              9,
+              17,
+              9,
+              17
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.022918848749664527,
+            "pairs": 1,
+            "score": 0.0005920050324345523,
+            "signed": -0.0005920050324345523
+          },
+          {
+            "generator": [
+              17,
+              12,
+              12,
+              17
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.015996795094310824,
+            "pairs": 6,
+            "score": 0.0005816279074135968,
+            "signed": -0.00041320501313553046
+          },
+          {
+            "generator": [
+              13,
+              15,
+              15,
+              13
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.021112234310734203,
+            "pairs": 2,
+            "score": 0.0005453393010447357,
+            "signed": -0.0005453393010447357
+          },
+          {
+            "generator": [
+              15,
+              13,
+              13,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.021112234310733034,
+            "pairs": 2,
+            "score": 0.0005453393010447056,
+            "signed": -0.0005453393010447056
+          },
+          {
+            "generator": [
+              19,
+              10,
+              10,
+              19
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.007981231416432252,
+            "pairs": 8,
+            "score": 0.0005306648966514132,
+            "signed": 0.00020615909704547458
+          },
+          {
+            "generator": [
+              15,
+              14,
+              9,
+              12
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.009485531155965664,
+            "pairs": 3,
+            "score": 0.0005110223505896208,
+            "signed": -0.0002450158924203645
+          },
+          {
+            "generator": [
+              9,
+              12,
+              15,
+              14
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.009485531155964573,
+            "pairs": 3,
+            "score": 0.0005110223505895267,
+            "signed": -0.0002450158924203363
+          },
+          {
+            "generator": [
+              10,
+              16,
+              10,
+              16
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.010643705907085337,
+            "pairs": 7,
+            "score": 0.0004897107738246166,
+            "signed": -0.00027493211066459536
+          },
+          {
+            "generator": [
+              14,
+              15,
+              9,
+              12
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.018707412726459156,
+            "pairs": 1,
+            "score": 0.00048322158756146583,
+            "signed": -0.00048322158756146583
+          },
+          {
+            "generator": [
+              9,
+              12,
+              14,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.01870741272645617,
+            "pairs": 1,
+            "score": 0.0004832215875613887,
+            "signed": -0.0004832215875613887
+          },
+          {
+            "generator": [
+              5,
+              6,
+              6,
+              5
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.018530850342740348,
+            "pairs": 3,
+            "score": 0.0004786608951444131,
+            "signed": -0.0004786608951444131
+          },
+          {
+            "generator": [
+              13,
+              6,
+              6,
+              13
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.018011119377454535,
+            "pairs": 1,
+            "score": 0.00046523599102632235,
+            "signed": -0.00046523599102632235
+          },
+          {
+            "generator": [
+              16,
+              11,
+              11,
+              16
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.015745623587634417,
+            "pairs": 1,
+            "score": 0.0004067171307126065,
+            "signed": 0.0004067171307126065
+          },
+          {
+            "generator": [
+              12,
+              18,
+              12,
+              18
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.008608813851049684,
+            "pairs": 7,
+            "score": 0.0003964202008783509,
+            "signed": -0.00022236985717654297
+          },
+          {
+            "generator": [
+              13,
+              15,
+              13,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.014398951583093433,
+            "pairs": 1,
+            "score": 0.00037193193655058913,
+            "signed": -0.00037193193655058913
+          },
+          {
+            "generator": [
+              6,
+              5,
+              12,
+              17
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.0005118595851783754,
+            "pairs": 3,
+            "score": 0.00034691056565544737,
+            "signed": -1.3221582533891283e-05
+          },
+          {
+            "generator": [
+              12,
+              17,
+              6,
+              5
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.0005118595851779792,
+            "pairs": 3,
+            "score": 0.0003469105656554293,
+            "signed": -1.3221582533881051e-05
+          },
+          {
+            "generator": [
+              19,
+              7,
+              7,
+              19
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.013317263466635507,
+            "pairs": 1,
+            "score": 0.0003439914053545308,
+            "signed": -0.0003439914053545308
+          },
+          {
+            "generator": [
+              3,
+              16,
+              3,
+              16
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.012849095145022877,
+            "pairs": 1,
+            "score": 0.00033189838945096487,
+            "signed": -0.00033189838945096487
+          },
+          {
+            "generator": [
+              12,
+              17,
+              5,
+              6
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.0014135718708486306,
+            "pairs": 2,
+            "score": 0.0003284426341752213,
+            "signed": -3.651325031160492e-05
+          },
+          {
+            "generator": [
+              5,
+              6,
+              12,
+              17
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.0014135718708482151,
+            "pairs": 2,
+            "score": 0.0003284426341752093,
+            "signed": -3.6513250311594187e-05
+          },
+          {
+            "generator": [
+              11,
+              15,
+              11,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.012288669164146998,
+            "pairs": 1,
+            "score": 0.00031742231324794677,
+            "signed": -0.00031742231324794677
+          },
+          {
+            "generator": [
+              17,
+              18,
+              18,
+              17
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.01204933794363423,
+            "pairs": 2,
+            "score": 0.0003112402711868534,
+            "signed": -0.0003112402711868534
+          },
+          {
+            "generator": [
+              18,
+              17,
+              17,
+              18
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.012049337943633978,
+            "pairs": 2,
+            "score": 0.0003112402711868469,
+            "signed": -0.0003112402711868469
+          },
+          {
+            "generator": [
+              14,
+              6,
+              6,
+              14
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.011283856093951211,
+            "pairs": 2,
+            "score": 0.0002914675019609869,
+            "signed": 0.0002914675019609869
+          },
+          {
+            "generator": [
+              12,
+              14,
+              9,
+              15
+            ],
+            "kind": "same_beta",
+            "normalized_angle": 0.0038874131481053593,
+            "pairs": 5,
+            "score": 0.00028495965159270616,
+            "signed": 0.0001004137761005253
+          },
+          {
+            "generator": [
+              12,
+              14,
+              9,
+              15
+            ],
+            "kind": "same_alpha",
+            "normalized_angle": 0.003887413148106127,
+            "pairs": 5,
+            "score": 0.00028495965159265905,
+            "signed": 0.00010041377610054513
+          },
+          {
+            "generator": [
+              10,
+              19,
+              6,
+              5
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.0005881028499035095,
+            "pairs": 3,
+            "score": 0.00028107020824914836,
+            "signed": -1.5190983217997628e-05
+          },
+          {
+            "generator": [
+              6,
+              5,
+              10,
+              19
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.000588102849903286,
+            "pairs": 3,
+            "score": 0.0002810702082491442,
+            "signed": -1.5190983217991855e-05
+          }
+        ]
+      },
+      "state_metrics": {
+        "max_probability": 0.9715066167735168,
+        "schedule_gate_count": 64,
+        "state_count": 667,
+        "state_norm": 0.9999999999999997
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 0.19253094400000048
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 1138,
+        "ranking": {
+          "first_seen_shot": {
+            "159743:159743": 59,
+            "159743:556031": 105,
+            "163327:163327": 9046,
+            "176127:176127": 4748,
+            "176127:572415": 2902,
+            "184319:176127": 5012,
+            "32767:32767": 0,
+            "32767:683007": 651,
+            "49151:49151": 5,
+            "49151:57343": 5873,
+            "49151:699391": 4791,
+            "556031:159743": 200,
+            "556031:556031": 389,
+            "572415:176127": 1207,
+            "57343:49151": 2879,
+            "683007:32767": 107,
+            "683007:683007": 3670,
+            "97279:97279": 7550,
+            "98175:98175": 4244
+          },
+          "frequency": {
+            "159743:159743": 42,
+            "159743:556031": 75,
+            "163327:163327": 1,
+            "176127:176127": 2,
+            "176127:572415": 3,
+            "184319:176127": 1,
+            "32767:32767": 8847,
+            "32767:683007": 5,
+            "49151:49151": 894,
+            "49151:57343": 2,
+            "49151:699391": 1,
+            "556031:159743": 66,
+            "556031:556031": 37,
+            "572415:176127": 6,
+            "57343:49151": 4,
+            "683007:32767": 10,
+            "683007:683007": 2,
+            "97279:97279": 1,
+            "98175:98175": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 10000,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 10000
+        },
+        "same_spin_only_valid_shots": 15,
+        "unique_valid_determinants": 19,
+        "valid_shots": 10000
+      },
+      "candidate_id": "reference_edge_E64_L1_S0.3",
+      "edge_count": 64,
+      "heldout_validation": {
+        "heldout_size": 256,
+        "hit_fraction": 0.0,
+        "unique_hits": 0
+      },
+      "layers": 1,
+      "scale": 0.3,
+      "schedule": {
+        "all_transition_generators": 2388,
+        "candidate_edge_count": 64,
+        "candidate_edges": [
+          {
+            "generator": [
+              14,
+              15,
+              14,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": -1.0,
+            "pairs": 7,
+            "score": 0.025830487338209678,
+            "signed": -0.025830487338209678
+          },
+          {
+            "generator": [
+              1,
+              15,
+              15,
+              1
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.1641920015959777,
+            "pairs": 8,
+            "score": 0.009708273308585256,
+            "signed": -0.004241159418260205
+          },
+          {
+            "generator": [
+              10,
+              19,
+              17,
+              12
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.15626176965543473,
+            "pairs": 10,
+            "score": 0.009381087968982734,
+            "signed": 0.004036317662530944
+          },
+          {
+            "generator": [
+              17,
+              12,
+              10,
+              19
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.15626176965540142,
+            "pairs": 10,
+            "score": 0.009381087968982196,
+            "signed": 0.004036317662530084
+          },
+          {
+            "generator": [
+              10,
+              19,
+              12,
+              17
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.2923757261635437,
+            "pairs": 1,
+            "score": 0.007552207492667275,
+            "signed": -0.007552207492667275
+          },
+          {
+            "generator": [
+              12,
+              17,
+              10,
+              19
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.29237572616351926,
+            "pairs": 1,
+            "score": 0.007552207492666644,
+            "signed": -0.007552207492666644
+          },
+          {
+            "generator": [
+              10,
+              17,
+              12,
+              19
+            ],
+            "kind": "same_beta",
+            "normalized_angle": -0.2353077096034854,
+            "pairs": 13,
+            "score": 0.0060781128134959495,
+            "signed": -0.0060781128134959495
+          },
+          {
+            "generator": [
+              10,
+              17,
+              12,
+              19
+            ],
+            "kind": "same_alpha",
+            "normalized_angle": -0.2353077096034728,
+            "pairs": 13,
+            "score": 0.006078112813495624,
+            "signed": -0.006078112813495624
+          },
+          {
+            "generator": [
+              12,
+              17,
+              12,
+              17
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.23064487979769965,
+            "pairs": 1,
+            "score": 0.0059576696472373744,
+            "signed": -0.0059576696472373744
+          },
+          {
+            "generator": [
+              10,
+              19,
+              10,
+              19
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.1553457425812474,
+            "pairs": 1,
+            "score": 0.004012656236789691,
+            "signed": -0.004012656236789691
+          },
+          {
+            "generator": [
+              19,
+              10,
+              12,
+              17
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.10096393910813566,
+            "pairs": 4,
+            "score": 0.002930833518426246,
+            "signed": -0.002607947750748471
+          },
+          {
+            "generator": [
+              12,
+              17,
+              19,
+              10
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.10096393910811428,
+            "pairs": 4,
+            "score": 0.002930833518425693,
+            "signed": -0.002607947750747919
+          },
+          {
+            "generator": [
+              10,
+              12,
+              17,
+              19
+            ],
+            "kind": "same_beta",
+            "normalized_angle": 0.11059718174194427,
+            "pairs": 1,
+            "score": 0.002856779102626966,
+            "signed": 0.002856779102626966
+          },
+          {
+            "generator": [
+              10,
+              12,
+              17,
+              19
+            ],
+            "kind": "same_alpha",
+            "normalized_angle": 0.11059718174194386,
+            "pairs": 1,
+            "score": 0.0028567791026269554,
+            "signed": 0.0028567791026269554
+          },
+          {
+            "generator": [
+              16,
+              10,
+              10,
+              16
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.029460376652843838,
+            "pairs": 5,
+            "score": 0.00275569434525189,
+            "signed": 0.0007609758861101708
+          },
+          {
+            "generator": [
+              10,
+              16,
+              16,
+              10
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.02946037665284236,
+            "pairs": 5,
+            "score": 0.0027556943452511484,
+            "signed": 0.0007609758861101326
+          },
+          {
+            "generator": [
+              15,
+              1,
+              1,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.1058267662305797,
+            "pairs": 5,
+            "score": 0.0027335569451626645,
+            "signed": 0.0027335569451626645
+          },
+          {
+            "generator": [
+              6,
+              14,
+              14,
+              6
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.06292143392533042,
+            "pairs": 5,
+            "score": 0.002208226306232187,
+            "signed": -0.0016252913023102444
+          },
+          {
+            "generator": [
+              18,
+              12,
+              12,
+              18
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.027011536234885742,
+            "pairs": 5,
+            "score": 0.0020766945867449027,
+            "signed": 0.0006977211447008081
+          },
+          {
+            "generator": [
+              12,
+              18,
+              18,
+              12
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.027011536234882127,
+            "pairs": 5,
+            "score": 0.0020766945867445887,
+            "signed": 0.0006977211447007147
+          },
+          {
+            "generator": [
+              11,
+              16,
+              16,
+              11
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.04553903709410176,
+            "pairs": 3,
+            "score": 0.001989729782478692,
+            "signed": -0.0011762955210534564
+          },
+          {
+            "generator": [
+              15,
+              6,
+              6,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.06653424595432461,
+            "pairs": 4,
+            "score": 0.0017186119976805104,
+            "signed": 0.0017186119976805104
+          },
+          {
+            "generator": [
+              6,
+              15,
+              15,
+              6
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.06653424595431946,
+            "pairs": 4,
+            "score": 0.0017186119976803772,
+            "signed": 0.0017186119976803772
+          },
+          {
+            "generator": [
+              12,
+              17,
+              17,
+              12
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.027045911395969173,
+            "pairs": 8,
+            "score": 0.0016934419924129274,
+            "signed": 0.0006986090718639226
+          },
+          {
+            "generator": [
+              14,
+              15,
+              13,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.06002368332651013,
+            "pairs": 2,
+            "score": 0.0015504409921581273,
+            "signed": -0.0015504409921581273
+          },
+          {
+            "generator": [
+              13,
+              15,
+              14,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.060023683326507295,
+            "pairs": 2,
+            "score": 0.001550440992158054,
+            "signed": -0.001550440992158054
+          },
+          {
+            "generator": [
+              13,
+              14,
+              14,
+              13
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.05122122741309365,
+            "pairs": 1,
+            "score": 0.001323069266141474,
+            "signed": -0.001323069266141474
+          },
+          {
+            "generator": [
+              7,
+              16,
+              7,
+              16
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.050467090414113236,
+            "pairs": 1,
+            "score": 0.001303589539938035,
+            "signed": -0.001303589539938035
+          },
+          {
+            "generator": [
+              14,
+              5,
+              5,
+              14
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.029330824143140328,
+            "pairs": 2,
+            "score": 0.0009012699613300246,
+            "signed": -0.000757629481648641
+          },
+          {
+            "generator": [
+              15,
+              5,
+              5,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.02858186197602996,
+            "pairs": 4,
+            "score": 0.0007382834238742985,
+            "signed": 0.0007382834238742985
+          },
+          {
+            "generator": [
+              5,
+              15,
+              15,
+              5
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.028581861976027648,
+            "pairs": 4,
+            "score": 0.0007382834238742388,
+            "signed": 0.0007382834238742388
+          },
+          {
+            "generator": [
+              19,
+              11,
+              11,
+              19
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.0010965729454943287,
+            "pairs": 3,
+            "score": 0.000725215827451348,
+            "signed": -2.8325013584014553e-05
+          },
+          {
+            "generator": [
+              11,
+              19,
+              19,
+              11
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.0010965729454973552,
+            "pairs": 3,
+            "score": 0.0007252158274513164,
+            "signed": -2.8325013584092724e-05
+          },
+          {
+            "generator": [
+              9,
+              18,
+              18,
+              9
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.00349849303998566,
+            "pairs": 3,
+            "score": 0.0006518102442237936,
+            "signed": -9.036778017216427e-05
+          },
+          {
+            "generator": [
+              6,
+              15,
+              6,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.016158938271940843,
+            "pairs": 11,
+            "score": 0.0006257085486616413,
+            "signed": -0.0004173932504322797
+          },
+          {
+            "generator": [
+              9,
+              17,
+              9,
+              17
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.022918848749664527,
+            "pairs": 1,
+            "score": 0.0005920050324345523,
+            "signed": -0.0005920050324345523
+          },
+          {
+            "generator": [
+              17,
+              12,
+              12,
+              17
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.015996795094310824,
+            "pairs": 6,
+            "score": 0.0005816279074135968,
+            "signed": -0.00041320501313553046
+          },
+          {
+            "generator": [
+              13,
+              15,
+              15,
+              13
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.021112234310734203,
+            "pairs": 2,
+            "score": 0.0005453393010447357,
+            "signed": -0.0005453393010447357
+          },
+          {
+            "generator": [
+              15,
+              13,
+              13,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.021112234310733034,
+            "pairs": 2,
+            "score": 0.0005453393010447056,
+            "signed": -0.0005453393010447056
+          },
+          {
+            "generator": [
+              19,
+              10,
+              10,
+              19
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.007981231416432252,
+            "pairs": 8,
+            "score": 0.0005306648966514132,
+            "signed": 0.00020615909704547458
+          },
+          {
+            "generator": [
+              15,
+              14,
+              9,
+              12
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.009485531155965664,
+            "pairs": 3,
+            "score": 0.0005110223505896208,
+            "signed": -0.0002450158924203645
+          },
+          {
+            "generator": [
+              9,
+              12,
+              15,
+              14
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.009485531155964573,
+            "pairs": 3,
+            "score": 0.0005110223505895267,
+            "signed": -0.0002450158924203363
+          },
+          {
+            "generator": [
+              10,
+              16,
+              10,
+              16
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.010643705907085337,
+            "pairs": 7,
+            "score": 0.0004897107738246166,
+            "signed": -0.00027493211066459536
+          },
+          {
+            "generator": [
+              14,
+              15,
+              9,
+              12
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.018707412726459156,
+            "pairs": 1,
+            "score": 0.00048322158756146583,
+            "signed": -0.00048322158756146583
+          },
+          {
+            "generator": [
+              9,
+              12,
+              14,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.01870741272645617,
+            "pairs": 1,
+            "score": 0.0004832215875613887,
+            "signed": -0.0004832215875613887
+          },
+          {
+            "generator": [
+              5,
+              6,
+              6,
+              5
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.018530850342740348,
+            "pairs": 3,
+            "score": 0.0004786608951444131,
+            "signed": -0.0004786608951444131
+          },
+          {
+            "generator": [
+              13,
+              6,
+              6,
+              13
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.018011119377454535,
+            "pairs": 1,
+            "score": 0.00046523599102632235,
+            "signed": -0.00046523599102632235
+          },
+          {
+            "generator": [
+              16,
+              11,
+              11,
+              16
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.015745623587634417,
+            "pairs": 1,
+            "score": 0.0004067171307126065,
+            "signed": 0.0004067171307126065
+          },
+          {
+            "generator": [
+              12,
+              18,
+              12,
+              18
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.008608813851049684,
+            "pairs": 7,
+            "score": 0.0003964202008783509,
+            "signed": -0.00022236985717654297
+          },
+          {
+            "generator": [
+              13,
+              15,
+              13,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.014398951583093433,
+            "pairs": 1,
+            "score": 0.00037193193655058913,
+            "signed": -0.00037193193655058913
+          },
+          {
+            "generator": [
+              6,
+              5,
+              12,
+              17
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.0005118595851783754,
+            "pairs": 3,
+            "score": 0.00034691056565544737,
+            "signed": -1.3221582533891283e-05
+          },
+          {
+            "generator": [
+              12,
+              17,
+              6,
+              5
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.0005118595851779792,
+            "pairs": 3,
+            "score": 0.0003469105656554293,
+            "signed": -1.3221582533881051e-05
+          },
+          {
+            "generator": [
+              19,
+              7,
+              7,
+              19
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.013317263466635507,
+            "pairs": 1,
+            "score": 0.0003439914053545308,
+            "signed": -0.0003439914053545308
+          },
+          {
+            "generator": [
+              3,
+              16,
+              3,
+              16
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.012849095145022877,
+            "pairs": 1,
+            "score": 0.00033189838945096487,
+            "signed": -0.00033189838945096487
+          },
+          {
+            "generator": [
+              12,
+              17,
+              5,
+              6
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.0014135718708486306,
+            "pairs": 2,
+            "score": 0.0003284426341752213,
+            "signed": -3.651325031160492e-05
+          },
+          {
+            "generator": [
+              5,
+              6,
+              12,
+              17
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.0014135718708482151,
+            "pairs": 2,
+            "score": 0.0003284426341752093,
+            "signed": -3.6513250311594187e-05
+          },
+          {
+            "generator": [
+              11,
+              15,
+              11,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.012288669164146998,
+            "pairs": 1,
+            "score": 0.00031742231324794677,
+            "signed": -0.00031742231324794677
+          },
+          {
+            "generator": [
+              17,
+              18,
+              18,
+              17
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.01204933794363423,
+            "pairs": 2,
+            "score": 0.0003112402711868534,
+            "signed": -0.0003112402711868534
+          },
+          {
+            "generator": [
+              18,
+              17,
+              17,
+              18
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.012049337943633978,
+            "pairs": 2,
+            "score": 0.0003112402711868469,
+            "signed": -0.0003112402711868469
+          },
+          {
+            "generator": [
+              14,
+              6,
+              6,
+              14
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.011283856093951211,
+            "pairs": 2,
+            "score": 0.0002914675019609869,
+            "signed": 0.0002914675019609869
+          },
+          {
+            "generator": [
+              12,
+              14,
+              9,
+              15
+            ],
+            "kind": "same_beta",
+            "normalized_angle": 0.0038874131481053593,
+            "pairs": 5,
+            "score": 0.00028495965159270616,
+            "signed": 0.0001004137761005253
+          },
+          {
+            "generator": [
+              12,
+              14,
+              9,
+              15
+            ],
+            "kind": "same_alpha",
+            "normalized_angle": 0.003887413148106127,
+            "pairs": 5,
+            "score": 0.00028495965159265905,
+            "signed": 0.00010041377610054513
+          },
+          {
+            "generator": [
+              10,
+              19,
+              6,
+              5
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.0005881028499035095,
+            "pairs": 3,
+            "score": 0.00028107020824914836,
+            "signed": -1.5190983217997628e-05
+          },
+          {
+            "generator": [
+              6,
+              5,
+              10,
+              19
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.000588102849903286,
+            "pairs": 3,
+            "score": 0.0002810702082491442,
+            "signed": -1.5190983217991855e-05
+          }
+        ]
+      },
+      "state_metrics": {
+        "max_probability": 0.8901855030963007,
+        "schedule_gate_count": 64,
+        "state_count": 714,
+        "state_norm": 0.9999999999999999
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 0.21323841899999962
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 1101,
+        "ranking": {
+          "first_seen_shot": {
+            "159743:159743": 271,
+            "159743:556031": 23,
+            "163327:163327": 636,
+            "176127:176127": 3732,
+            "176127:572415": 1963,
+            "32767:32767": 0,
+            "32767:683007": 2055,
+            "49151:49151": 15,
+            "49151:57343": 856,
+            "49151:699391": 4238,
+            "556031:159743": 220,
+            "556031:556031": 337,
+            "572415:176127": 415,
+            "572415:572415": 1958,
+            "57343:49151": 1728,
+            "57343:57343": 6475,
+            "63487:63487": 8319,
+            "683007:32767": 2173,
+            "683007:683007": 5646,
+            "699391:49151": 6692,
+            "699391:699391": 1921,
+            "98175:98175": 8708
+          },
+          "frequency": {
+            "159743:159743": 31,
+            "159743:556031": 73,
+            "163327:163327": 1,
+            "176127:176127": 3,
+            "176127:572415": 4,
+            "32767:32767": 8885,
+            "32767:683007": 9,
+            "49151:49151": 859,
+            "49151:57343": 6,
+            "49151:699391": 2,
+            "556031:159743": 76,
+            "556031:556031": 33,
+            "572415:176127": 5,
+            "572415:572415": 1,
+            "57343:49151": 1,
+            "57343:57343": 1,
+            "63487:63487": 1,
+            "683007:32767": 5,
+            "683007:683007": 1,
+            "699391:49151": 1,
+            "699391:699391": 1,
+            "98175:98175": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 10000,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 10000
+        },
+        "same_spin_only_valid_shots": 14,
+        "unique_valid_determinants": 22,
+        "valid_shots": 10000
+      },
+      "candidate_id": "reference_edge_E64_L2_S0.15",
+      "edge_count": 64,
+      "heldout_validation": {
+        "heldout_size": 256,
+        "hit_fraction": 0.0,
+        "unique_hits": 0
+      },
+      "layers": 2,
+      "scale": 0.15,
+      "schedule": {
+        "all_transition_generators": 2388,
+        "candidate_edge_count": 64,
+        "candidate_edges": [
+          {
+            "generator": [
+              14,
+              15,
+              14,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": -1.0,
+            "pairs": 7,
+            "score": 0.025830487338209678,
+            "signed": -0.025830487338209678
+          },
+          {
+            "generator": [
+              1,
+              15,
+              15,
+              1
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.1641920015959777,
+            "pairs": 8,
+            "score": 0.009708273308585256,
+            "signed": -0.004241159418260205
+          },
+          {
+            "generator": [
+              10,
+              19,
+              17,
+              12
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.15626176965543473,
+            "pairs": 10,
+            "score": 0.009381087968982734,
+            "signed": 0.004036317662530944
+          },
+          {
+            "generator": [
+              17,
+              12,
+              10,
+              19
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.15626176965540142,
+            "pairs": 10,
+            "score": 0.009381087968982196,
+            "signed": 0.004036317662530084
+          },
+          {
+            "generator": [
+              10,
+              19,
+              12,
+              17
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.2923757261635437,
+            "pairs": 1,
+            "score": 0.007552207492667275,
+            "signed": -0.007552207492667275
+          },
+          {
+            "generator": [
+              12,
+              17,
+              10,
+              19
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.29237572616351926,
+            "pairs": 1,
+            "score": 0.007552207492666644,
+            "signed": -0.007552207492666644
+          },
+          {
+            "generator": [
+              10,
+              17,
+              12,
+              19
+            ],
+            "kind": "same_beta",
+            "normalized_angle": -0.2353077096034854,
+            "pairs": 13,
+            "score": 0.0060781128134959495,
+            "signed": -0.0060781128134959495
+          },
+          {
+            "generator": [
+              10,
+              17,
+              12,
+              19
+            ],
+            "kind": "same_alpha",
+            "normalized_angle": -0.2353077096034728,
+            "pairs": 13,
+            "score": 0.006078112813495624,
+            "signed": -0.006078112813495624
+          },
+          {
+            "generator": [
+              12,
+              17,
+              12,
+              17
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.23064487979769965,
+            "pairs": 1,
+            "score": 0.0059576696472373744,
+            "signed": -0.0059576696472373744
+          },
+          {
+            "generator": [
+              10,
+              19,
+              10,
+              19
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.1553457425812474,
+            "pairs": 1,
+            "score": 0.004012656236789691,
+            "signed": -0.004012656236789691
+          },
+          {
+            "generator": [
+              19,
+              10,
+              12,
+              17
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.10096393910813566,
+            "pairs": 4,
+            "score": 0.002930833518426246,
+            "signed": -0.002607947750748471
+          },
+          {
+            "generator": [
+              12,
+              17,
+              19,
+              10
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.10096393910811428,
+            "pairs": 4,
+            "score": 0.002930833518425693,
+            "signed": -0.002607947750747919
+          },
+          {
+            "generator": [
+              10,
+              12,
+              17,
+              19
+            ],
+            "kind": "same_beta",
+            "normalized_angle": 0.11059718174194427,
+            "pairs": 1,
+            "score": 0.002856779102626966,
+            "signed": 0.002856779102626966
+          },
+          {
+            "generator": [
+              10,
+              12,
+              17,
+              19
+            ],
+            "kind": "same_alpha",
+            "normalized_angle": 0.11059718174194386,
+            "pairs": 1,
+            "score": 0.0028567791026269554,
+            "signed": 0.0028567791026269554
+          },
+          {
+            "generator": [
+              16,
+              10,
+              10,
+              16
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.029460376652843838,
+            "pairs": 5,
+            "score": 0.00275569434525189,
+            "signed": 0.0007609758861101708
+          },
+          {
+            "generator": [
+              10,
+              16,
+              16,
+              10
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.02946037665284236,
+            "pairs": 5,
+            "score": 0.0027556943452511484,
+            "signed": 0.0007609758861101326
+          },
+          {
+            "generator": [
+              15,
+              1,
+              1,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.1058267662305797,
+            "pairs": 5,
+            "score": 0.0027335569451626645,
+            "signed": 0.0027335569451626645
+          },
+          {
+            "generator": [
+              6,
+              14,
+              14,
+              6
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.06292143392533042,
+            "pairs": 5,
+            "score": 0.002208226306232187,
+            "signed": -0.0016252913023102444
+          },
+          {
+            "generator": [
+              18,
+              12,
+              12,
+              18
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.027011536234885742,
+            "pairs": 5,
+            "score": 0.0020766945867449027,
+            "signed": 0.0006977211447008081
+          },
+          {
+            "generator": [
+              12,
+              18,
+              18,
+              12
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.027011536234882127,
+            "pairs": 5,
+            "score": 0.0020766945867445887,
+            "signed": 0.0006977211447007147
+          },
+          {
+            "generator": [
+              11,
+              16,
+              16,
+              11
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.04553903709410176,
+            "pairs": 3,
+            "score": 0.001989729782478692,
+            "signed": -0.0011762955210534564
+          },
+          {
+            "generator": [
+              15,
+              6,
+              6,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.06653424595432461,
+            "pairs": 4,
+            "score": 0.0017186119976805104,
+            "signed": 0.0017186119976805104
+          },
+          {
+            "generator": [
+              6,
+              15,
+              15,
+              6
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.06653424595431946,
+            "pairs": 4,
+            "score": 0.0017186119976803772,
+            "signed": 0.0017186119976803772
+          },
+          {
+            "generator": [
+              12,
+              17,
+              17,
+              12
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.027045911395969173,
+            "pairs": 8,
+            "score": 0.0016934419924129274,
+            "signed": 0.0006986090718639226
+          },
+          {
+            "generator": [
+              14,
+              15,
+              13,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.06002368332651013,
+            "pairs": 2,
+            "score": 0.0015504409921581273,
+            "signed": -0.0015504409921581273
+          },
+          {
+            "generator": [
+              13,
+              15,
+              14,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.060023683326507295,
+            "pairs": 2,
+            "score": 0.001550440992158054,
+            "signed": -0.001550440992158054
+          },
+          {
+            "generator": [
+              13,
+              14,
+              14,
+              13
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.05122122741309365,
+            "pairs": 1,
+            "score": 0.001323069266141474,
+            "signed": -0.001323069266141474
+          },
+          {
+            "generator": [
+              7,
+              16,
+              7,
+              16
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.050467090414113236,
+            "pairs": 1,
+            "score": 0.001303589539938035,
+            "signed": -0.001303589539938035
+          },
+          {
+            "generator": [
+              14,
+              5,
+              5,
+              14
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.029330824143140328,
+            "pairs": 2,
+            "score": 0.0009012699613300246,
+            "signed": -0.000757629481648641
+          },
+          {
+            "generator": [
+              15,
+              5,
+              5,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.02858186197602996,
+            "pairs": 4,
+            "score": 0.0007382834238742985,
+            "signed": 0.0007382834238742985
+          },
+          {
+            "generator": [
+              5,
+              15,
+              15,
+              5
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.028581861976027648,
+            "pairs": 4,
+            "score": 0.0007382834238742388,
+            "signed": 0.0007382834238742388
+          },
+          {
+            "generator": [
+              19,
+              11,
+              11,
+              19
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.0010965729454943287,
+            "pairs": 3,
+            "score": 0.000725215827451348,
+            "signed": -2.8325013584014553e-05
+          },
+          {
+            "generator": [
+              11,
+              19,
+              19,
+              11
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.0010965729454973552,
+            "pairs": 3,
+            "score": 0.0007252158274513164,
+            "signed": -2.8325013584092724e-05
+          },
+          {
+            "generator": [
+              9,
+              18,
+              18,
+              9
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.00349849303998566,
+            "pairs": 3,
+            "score": 0.0006518102442237936,
+            "signed": -9.036778017216427e-05
+          },
+          {
+            "generator": [
+              6,
+              15,
+              6,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.016158938271940843,
+            "pairs": 11,
+            "score": 0.0006257085486616413,
+            "signed": -0.0004173932504322797
+          },
+          {
+            "generator": [
+              9,
+              17,
+              9,
+              17
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.022918848749664527,
+            "pairs": 1,
+            "score": 0.0005920050324345523,
+            "signed": -0.0005920050324345523
+          },
+          {
+            "generator": [
+              17,
+              12,
+              12,
+              17
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.015996795094310824,
+            "pairs": 6,
+            "score": 0.0005816279074135968,
+            "signed": -0.00041320501313553046
+          },
+          {
+            "generator": [
+              13,
+              15,
+              15,
+              13
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.021112234310734203,
+            "pairs": 2,
+            "score": 0.0005453393010447357,
+            "signed": -0.0005453393010447357
+          },
+          {
+            "generator": [
+              15,
+              13,
+              13,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.021112234310733034,
+            "pairs": 2,
+            "score": 0.0005453393010447056,
+            "signed": -0.0005453393010447056
+          },
+          {
+            "generator": [
+              19,
+              10,
+              10,
+              19
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.007981231416432252,
+            "pairs": 8,
+            "score": 0.0005306648966514132,
+            "signed": 0.00020615909704547458
+          },
+          {
+            "generator": [
+              15,
+              14,
+              9,
+              12
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.009485531155965664,
+            "pairs": 3,
+            "score": 0.0005110223505896208,
+            "signed": -0.0002450158924203645
+          },
+          {
+            "generator": [
+              9,
+              12,
+              15,
+              14
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.009485531155964573,
+            "pairs": 3,
+            "score": 0.0005110223505895267,
+            "signed": -0.0002450158924203363
+          },
+          {
+            "generator": [
+              10,
+              16,
+              10,
+              16
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.010643705907085337,
+            "pairs": 7,
+            "score": 0.0004897107738246166,
+            "signed": -0.00027493211066459536
+          },
+          {
+            "generator": [
+              14,
+              15,
+              9,
+              12
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.018707412726459156,
+            "pairs": 1,
+            "score": 0.00048322158756146583,
+            "signed": -0.00048322158756146583
+          },
+          {
+            "generator": [
+              9,
+              12,
+              14,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.01870741272645617,
+            "pairs": 1,
+            "score": 0.0004832215875613887,
+            "signed": -0.0004832215875613887
+          },
+          {
+            "generator": [
+              5,
+              6,
+              6,
+              5
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.018530850342740348,
+            "pairs": 3,
+            "score": 0.0004786608951444131,
+            "signed": -0.0004786608951444131
+          },
+          {
+            "generator": [
+              13,
+              6,
+              6,
+              13
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.018011119377454535,
+            "pairs": 1,
+            "score": 0.00046523599102632235,
+            "signed": -0.00046523599102632235
+          },
+          {
+            "generator": [
+              16,
+              11,
+              11,
+              16
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.015745623587634417,
+            "pairs": 1,
+            "score": 0.0004067171307126065,
+            "signed": 0.0004067171307126065
+          },
+          {
+            "generator": [
+              12,
+              18,
+              12,
+              18
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.008608813851049684,
+            "pairs": 7,
+            "score": 0.0003964202008783509,
+            "signed": -0.00022236985717654297
+          },
+          {
+            "generator": [
+              13,
+              15,
+              13,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.014398951583093433,
+            "pairs": 1,
+            "score": 0.00037193193655058913,
+            "signed": -0.00037193193655058913
+          },
+          {
+            "generator": [
+              6,
+              5,
+              12,
+              17
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.0005118595851783754,
+            "pairs": 3,
+            "score": 0.00034691056565544737,
+            "signed": -1.3221582533891283e-05
+          },
+          {
+            "generator": [
+              12,
+              17,
+              6,
+              5
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.0005118595851779792,
+            "pairs": 3,
+            "score": 0.0003469105656554293,
+            "signed": -1.3221582533881051e-05
+          },
+          {
+            "generator": [
+              19,
+              7,
+              7,
+              19
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.013317263466635507,
+            "pairs": 1,
+            "score": 0.0003439914053545308,
+            "signed": -0.0003439914053545308
+          },
+          {
+            "generator": [
+              3,
+              16,
+              3,
+              16
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.012849095145022877,
+            "pairs": 1,
+            "score": 0.00033189838945096487,
+            "signed": -0.00033189838945096487
+          },
+          {
+            "generator": [
+              12,
+              17,
+              5,
+              6
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.0014135718708486306,
+            "pairs": 2,
+            "score": 0.0003284426341752213,
+            "signed": -3.651325031160492e-05
+          },
+          {
+            "generator": [
+              5,
+              6,
+              12,
+              17
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.0014135718708482151,
+            "pairs": 2,
+            "score": 0.0003284426341752093,
+            "signed": -3.6513250311594187e-05
+          },
+          {
+            "generator": [
+              11,
+              15,
+              11,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.012288669164146998,
+            "pairs": 1,
+            "score": 0.00031742231324794677,
+            "signed": -0.00031742231324794677
+          },
+          {
+            "generator": [
+              17,
+              18,
+              18,
+              17
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.01204933794363423,
+            "pairs": 2,
+            "score": 0.0003112402711868534,
+            "signed": -0.0003112402711868534
+          },
+          {
+            "generator": [
+              18,
+              17,
+              17,
+              18
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.012049337943633978,
+            "pairs": 2,
+            "score": 0.0003112402711868469,
+            "signed": -0.0003112402711868469
+          },
+          {
+            "generator": [
+              14,
+              6,
+              6,
+              14
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.011283856093951211,
+            "pairs": 2,
+            "score": 0.0002914675019609869,
+            "signed": 0.0002914675019609869
+          },
+          {
+            "generator": [
+              12,
+              14,
+              9,
+              15
+            ],
+            "kind": "same_beta",
+            "normalized_angle": 0.0038874131481053593,
+            "pairs": 5,
+            "score": 0.00028495965159270616,
+            "signed": 0.0001004137761005253
+          },
+          {
+            "generator": [
+              12,
+              14,
+              9,
+              15
+            ],
+            "kind": "same_alpha",
+            "normalized_angle": 0.003887413148106127,
+            "pairs": 5,
+            "score": 0.00028495965159265905,
+            "signed": 0.00010041377610054513
+          },
+          {
+            "generator": [
+              10,
+              19,
+              6,
+              5
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.0005881028499035095,
+            "pairs": 3,
+            "score": 0.00028107020824914836,
+            "signed": -1.5190983217997628e-05
+          },
+          {
+            "generator": [
+              6,
+              5,
+              10,
+              19
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.000588102849903286,
+            "pairs": 3,
+            "score": 0.0002810702082491442,
+            "signed": -1.5190983217991855e-05
+          }
+        ]
+      },
+      "state_metrics": {
+        "max_probability": 0.8898626113334729,
+        "schedule_gate_count": 128,
+        "state_count": 931,
+        "state_norm": 0.9999999999999996
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 0.27045583299999976
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 3889,
+        "ranking": {
+          "first_seen_shot": {
+            "114559:114559": 1546,
+            "114679:114679": 160,
+            "159743:159743": 148,
+            "159743:556031": 27,
+            "163327:163327": 9270,
+            "176127:176127": 285,
+            "176127:572415": 70,
+            "176127:580607": 7391,
+            "32767:32767": 3,
+            "32767:683007": 100,
+            "49151:49151": 0,
+            "49151:57343": 173,
+            "49151:699391": 1603,
+            "556031:159743": 63,
+            "556031:556031": 96,
+            "572415:176127": 254,
+            "572415:572415": 604,
+            "57343:49151": 78,
+            "580607:572415": 6848,
+            "65471:65471": 6618,
+            "683007:32767": 240,
+            "683007:683007": 105,
+            "699391:49151": 1080,
+            "699391:699391": 4513,
+            "98175:98175": 1733
+          },
+          "frequency": {
+            "114559:114559": 6,
+            "114679:114679": 1,
+            "159743:159743": 53,
+            "159743:556031": 207,
+            "163327:163327": 1,
+            "176127:176127": 28,
+            "176127:572415": 97,
+            "176127:580607": 1,
+            "32767:32767": 6058,
+            "32767:683007": 25,
+            "49151:49151": 2952,
+            "49151:57343": 14,
+            "49151:699391": 10,
+            "556031:159743": 197,
+            "556031:556031": 117,
+            "572415:176127": 94,
+            "572415:572415": 52,
+            "57343:49151": 17,
+            "580607:572415": 1,
+            "65471:65471": 1,
+            "683007:32767": 28,
+            "683007:683007": 18,
+            "699391:49151": 13,
+            "699391:699391": 6,
+            "98175:98175": 3
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 10000,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 10000
+        },
+        "same_spin_only_valid_shots": 53,
+        "unique_valid_determinants": 25,
+        "valid_shots": 10000
+      },
+      "candidate_id": "reference_edge_E64_L2_S0.3",
+      "edge_count": 64,
+      "heldout_validation": {
+        "heldout_size": 256,
+        "hit_fraction": 0.0,
+        "unique_hits": 0
+      },
+      "layers": 2,
+      "scale": 0.3,
+      "schedule": {
+        "all_transition_generators": 2388,
+        "candidate_edge_count": 64,
+        "candidate_edges": [
+          {
+            "generator": [
+              14,
+              15,
+              14,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": -1.0,
+            "pairs": 7,
+            "score": 0.025830487338209678,
+            "signed": -0.025830487338209678
+          },
+          {
+            "generator": [
+              1,
+              15,
+              15,
+              1
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.1641920015959777,
+            "pairs": 8,
+            "score": 0.009708273308585256,
+            "signed": -0.004241159418260205
+          },
+          {
+            "generator": [
+              10,
+              19,
+              17,
+              12
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.15626176965543473,
+            "pairs": 10,
+            "score": 0.009381087968982734,
+            "signed": 0.004036317662530944
+          },
+          {
+            "generator": [
+              17,
+              12,
+              10,
+              19
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.15626176965540142,
+            "pairs": 10,
+            "score": 0.009381087968982196,
+            "signed": 0.004036317662530084
+          },
+          {
+            "generator": [
+              10,
+              19,
+              12,
+              17
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.2923757261635437,
+            "pairs": 1,
+            "score": 0.007552207492667275,
+            "signed": -0.007552207492667275
+          },
+          {
+            "generator": [
+              12,
+              17,
+              10,
+              19
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.29237572616351926,
+            "pairs": 1,
+            "score": 0.007552207492666644,
+            "signed": -0.007552207492666644
+          },
+          {
+            "generator": [
+              10,
+              17,
+              12,
+              19
+            ],
+            "kind": "same_beta",
+            "normalized_angle": -0.2353077096034854,
+            "pairs": 13,
+            "score": 0.0060781128134959495,
+            "signed": -0.0060781128134959495
+          },
+          {
+            "generator": [
+              10,
+              17,
+              12,
+              19
+            ],
+            "kind": "same_alpha",
+            "normalized_angle": -0.2353077096034728,
+            "pairs": 13,
+            "score": 0.006078112813495624,
+            "signed": -0.006078112813495624
+          },
+          {
+            "generator": [
+              12,
+              17,
+              12,
+              17
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.23064487979769965,
+            "pairs": 1,
+            "score": 0.0059576696472373744,
+            "signed": -0.0059576696472373744
+          },
+          {
+            "generator": [
+              10,
+              19,
+              10,
+              19
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.1553457425812474,
+            "pairs": 1,
+            "score": 0.004012656236789691,
+            "signed": -0.004012656236789691
+          },
+          {
+            "generator": [
+              19,
+              10,
+              12,
+              17
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.10096393910813566,
+            "pairs": 4,
+            "score": 0.002930833518426246,
+            "signed": -0.002607947750748471
+          },
+          {
+            "generator": [
+              12,
+              17,
+              19,
+              10
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.10096393910811428,
+            "pairs": 4,
+            "score": 0.002930833518425693,
+            "signed": -0.002607947750747919
+          },
+          {
+            "generator": [
+              10,
+              12,
+              17,
+              19
+            ],
+            "kind": "same_beta",
+            "normalized_angle": 0.11059718174194427,
+            "pairs": 1,
+            "score": 0.002856779102626966,
+            "signed": 0.002856779102626966
+          },
+          {
+            "generator": [
+              10,
+              12,
+              17,
+              19
+            ],
+            "kind": "same_alpha",
+            "normalized_angle": 0.11059718174194386,
+            "pairs": 1,
+            "score": 0.0028567791026269554,
+            "signed": 0.0028567791026269554
+          },
+          {
+            "generator": [
+              16,
+              10,
+              10,
+              16
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.029460376652843838,
+            "pairs": 5,
+            "score": 0.00275569434525189,
+            "signed": 0.0007609758861101708
+          },
+          {
+            "generator": [
+              10,
+              16,
+              16,
+              10
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.02946037665284236,
+            "pairs": 5,
+            "score": 0.0027556943452511484,
+            "signed": 0.0007609758861101326
+          },
+          {
+            "generator": [
+              15,
+              1,
+              1,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.1058267662305797,
+            "pairs": 5,
+            "score": 0.0027335569451626645,
+            "signed": 0.0027335569451626645
+          },
+          {
+            "generator": [
+              6,
+              14,
+              14,
+              6
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.06292143392533042,
+            "pairs": 5,
+            "score": 0.002208226306232187,
+            "signed": -0.0016252913023102444
+          },
+          {
+            "generator": [
+              18,
+              12,
+              12,
+              18
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.027011536234885742,
+            "pairs": 5,
+            "score": 0.0020766945867449027,
+            "signed": 0.0006977211447008081
+          },
+          {
+            "generator": [
+              12,
+              18,
+              18,
+              12
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.027011536234882127,
+            "pairs": 5,
+            "score": 0.0020766945867445887,
+            "signed": 0.0006977211447007147
+          },
+          {
+            "generator": [
+              11,
+              16,
+              16,
+              11
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.04553903709410176,
+            "pairs": 3,
+            "score": 0.001989729782478692,
+            "signed": -0.0011762955210534564
+          },
+          {
+            "generator": [
+              15,
+              6,
+              6,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.06653424595432461,
+            "pairs": 4,
+            "score": 0.0017186119976805104,
+            "signed": 0.0017186119976805104
+          },
+          {
+            "generator": [
+              6,
+              15,
+              15,
+              6
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.06653424595431946,
+            "pairs": 4,
+            "score": 0.0017186119976803772,
+            "signed": 0.0017186119976803772
+          },
+          {
+            "generator": [
+              12,
+              17,
+              17,
+              12
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.027045911395969173,
+            "pairs": 8,
+            "score": 0.0016934419924129274,
+            "signed": 0.0006986090718639226
+          },
+          {
+            "generator": [
+              14,
+              15,
+              13,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.06002368332651013,
+            "pairs": 2,
+            "score": 0.0015504409921581273,
+            "signed": -0.0015504409921581273
+          },
+          {
+            "generator": [
+              13,
+              15,
+              14,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.060023683326507295,
+            "pairs": 2,
+            "score": 0.001550440992158054,
+            "signed": -0.001550440992158054
+          },
+          {
+            "generator": [
+              13,
+              14,
+              14,
+              13
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.05122122741309365,
+            "pairs": 1,
+            "score": 0.001323069266141474,
+            "signed": -0.001323069266141474
+          },
+          {
+            "generator": [
+              7,
+              16,
+              7,
+              16
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.050467090414113236,
+            "pairs": 1,
+            "score": 0.001303589539938035,
+            "signed": -0.001303589539938035
+          },
+          {
+            "generator": [
+              14,
+              5,
+              5,
+              14
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.029330824143140328,
+            "pairs": 2,
+            "score": 0.0009012699613300246,
+            "signed": -0.000757629481648641
+          },
+          {
+            "generator": [
+              15,
+              5,
+              5,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.02858186197602996,
+            "pairs": 4,
+            "score": 0.0007382834238742985,
+            "signed": 0.0007382834238742985
+          },
+          {
+            "generator": [
+              5,
+              15,
+              15,
+              5
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.028581861976027648,
+            "pairs": 4,
+            "score": 0.0007382834238742388,
+            "signed": 0.0007382834238742388
+          },
+          {
+            "generator": [
+              19,
+              11,
+              11,
+              19
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.0010965729454943287,
+            "pairs": 3,
+            "score": 0.000725215827451348,
+            "signed": -2.8325013584014553e-05
+          },
+          {
+            "generator": [
+              11,
+              19,
+              19,
+              11
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.0010965729454973552,
+            "pairs": 3,
+            "score": 0.0007252158274513164,
+            "signed": -2.8325013584092724e-05
+          },
+          {
+            "generator": [
+              9,
+              18,
+              18,
+              9
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.00349849303998566,
+            "pairs": 3,
+            "score": 0.0006518102442237936,
+            "signed": -9.036778017216427e-05
+          },
+          {
+            "generator": [
+              6,
+              15,
+              6,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.016158938271940843,
+            "pairs": 11,
+            "score": 0.0006257085486616413,
+            "signed": -0.0004173932504322797
+          },
+          {
+            "generator": [
+              9,
+              17,
+              9,
+              17
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.022918848749664527,
+            "pairs": 1,
+            "score": 0.0005920050324345523,
+            "signed": -0.0005920050324345523
+          },
+          {
+            "generator": [
+              17,
+              12,
+              12,
+              17
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.015996795094310824,
+            "pairs": 6,
+            "score": 0.0005816279074135968,
+            "signed": -0.00041320501313553046
+          },
+          {
+            "generator": [
+              13,
+              15,
+              15,
+              13
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.021112234310734203,
+            "pairs": 2,
+            "score": 0.0005453393010447357,
+            "signed": -0.0005453393010447357
+          },
+          {
+            "generator": [
+              15,
+              13,
+              13,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.021112234310733034,
+            "pairs": 2,
+            "score": 0.0005453393010447056,
+            "signed": -0.0005453393010447056
+          },
+          {
+            "generator": [
+              19,
+              10,
+              10,
+              19
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.007981231416432252,
+            "pairs": 8,
+            "score": 0.0005306648966514132,
+            "signed": 0.00020615909704547458
+          },
+          {
+            "generator": [
+              15,
+              14,
+              9,
+              12
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.009485531155965664,
+            "pairs": 3,
+            "score": 0.0005110223505896208,
+            "signed": -0.0002450158924203645
+          },
+          {
+            "generator": [
+              9,
+              12,
+              15,
+              14
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.009485531155964573,
+            "pairs": 3,
+            "score": 0.0005110223505895267,
+            "signed": -0.0002450158924203363
+          },
+          {
+            "generator": [
+              10,
+              16,
+              10,
+              16
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.010643705907085337,
+            "pairs": 7,
+            "score": 0.0004897107738246166,
+            "signed": -0.00027493211066459536
+          },
+          {
+            "generator": [
+              14,
+              15,
+              9,
+              12
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.018707412726459156,
+            "pairs": 1,
+            "score": 0.00048322158756146583,
+            "signed": -0.00048322158756146583
+          },
+          {
+            "generator": [
+              9,
+              12,
+              14,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.01870741272645617,
+            "pairs": 1,
+            "score": 0.0004832215875613887,
+            "signed": -0.0004832215875613887
+          },
+          {
+            "generator": [
+              5,
+              6,
+              6,
+              5
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.018530850342740348,
+            "pairs": 3,
+            "score": 0.0004786608951444131,
+            "signed": -0.0004786608951444131
+          },
+          {
+            "generator": [
+              13,
+              6,
+              6,
+              13
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.018011119377454535,
+            "pairs": 1,
+            "score": 0.00046523599102632235,
+            "signed": -0.00046523599102632235
+          },
+          {
+            "generator": [
+              16,
+              11,
+              11,
+              16
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.015745623587634417,
+            "pairs": 1,
+            "score": 0.0004067171307126065,
+            "signed": 0.0004067171307126065
+          },
+          {
+            "generator": [
+              12,
+              18,
+              12,
+              18
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.008608813851049684,
+            "pairs": 7,
+            "score": 0.0003964202008783509,
+            "signed": -0.00022236985717654297
+          },
+          {
+            "generator": [
+              13,
+              15,
+              13,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.014398951583093433,
+            "pairs": 1,
+            "score": 0.00037193193655058913,
+            "signed": -0.00037193193655058913
+          },
+          {
+            "generator": [
+              6,
+              5,
+              12,
+              17
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.0005118595851783754,
+            "pairs": 3,
+            "score": 0.00034691056565544737,
+            "signed": -1.3221582533891283e-05
+          },
+          {
+            "generator": [
+              12,
+              17,
+              6,
+              5
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.0005118595851779792,
+            "pairs": 3,
+            "score": 0.0003469105656554293,
+            "signed": -1.3221582533881051e-05
+          },
+          {
+            "generator": [
+              19,
+              7,
+              7,
+              19
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.013317263466635507,
+            "pairs": 1,
+            "score": 0.0003439914053545308,
+            "signed": -0.0003439914053545308
+          },
+          {
+            "generator": [
+              3,
+              16,
+              3,
+              16
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.012849095145022877,
+            "pairs": 1,
+            "score": 0.00033189838945096487,
+            "signed": -0.00033189838945096487
+          },
+          {
+            "generator": [
+              12,
+              17,
+              5,
+              6
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.0014135718708486306,
+            "pairs": 2,
+            "score": 0.0003284426341752213,
+            "signed": -3.651325031160492e-05
+          },
+          {
+            "generator": [
+              5,
+              6,
+              12,
+              17
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.0014135718708482151,
+            "pairs": 2,
+            "score": 0.0003284426341752093,
+            "signed": -3.6513250311594187e-05
+          },
+          {
+            "generator": [
+              11,
+              15,
+              11,
+              15
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.012288669164146998,
+            "pairs": 1,
+            "score": 0.00031742231324794677,
+            "signed": -0.00031742231324794677
+          },
+          {
+            "generator": [
+              17,
+              18,
+              18,
+              17
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.01204933794363423,
+            "pairs": 2,
+            "score": 0.0003112402711868534,
+            "signed": -0.0003112402711868534
+          },
+          {
+            "generator": [
+              18,
+              17,
+              17,
+              18
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.012049337943633978,
+            "pairs": 2,
+            "score": 0.0003112402711868469,
+            "signed": -0.0003112402711868469
+          },
+          {
+            "generator": [
+              14,
+              6,
+              6,
+              14
+            ],
+            "kind": "mixed",
+            "normalized_angle": 0.011283856093951211,
+            "pairs": 2,
+            "score": 0.0002914675019609869,
+            "signed": 0.0002914675019609869
+          },
+          {
+            "generator": [
+              12,
+              14,
+              9,
+              15
+            ],
+            "kind": "same_beta",
+            "normalized_angle": 0.0038874131481053593,
+            "pairs": 5,
+            "score": 0.00028495965159270616,
+            "signed": 0.0001004137761005253
+          },
+          {
+            "generator": [
+              12,
+              14,
+              9,
+              15
+            ],
+            "kind": "same_alpha",
+            "normalized_angle": 0.003887413148106127,
+            "pairs": 5,
+            "score": 0.00028495965159265905,
+            "signed": 0.00010041377610054513
+          },
+          {
+            "generator": [
+              10,
+              19,
+              6,
+              5
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.0005881028499035095,
+            "pairs": 3,
+            "score": 0.00028107020824914836,
+            "signed": -1.5190983217997628e-05
+          },
+          {
+            "generator": [
+              6,
+              5,
+              10,
+              19
+            ],
+            "kind": "mixed",
+            "normalized_angle": -0.000588102849903286,
+            "pairs": 3,
+            "score": 0.0002810702082491442,
+            "signed": -1.5190983217991855e-05
+          }
+        ]
+      },
+      "state_metrics": {
+        "max_probability": 0.6163427559205984,
+        "schedule_gate_count": 128,
+        "state_count": 997,
+        "state_norm": 1.0
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 0.26225454399999926
+    }
+  ],
+  "scales": [
+    0.15,
+    0.3
+  ],
+  "schema_version": 1,
+  "selection_policy": "double-excitation edges aggregated from training determinant coefficient products times absolute FCIDUMP coupling; no support determinant appended",
+  "shots_per_candidate": 10000,
+  "source_commit": "07ba62f78c725e12f92fb6e189a9be64d0c43045",
+  "split": {
+    "heldout_rows": 256,
+    "policy": "first half builds coefficient-weighted transition schedule; second half validates transfer only",
+    "training_rows": 256
+  },
+  "status": "LOCAL_ZERO_HQC_REFERENCE_EDGE_EXCITATION_SCREEN",
+  "support_sha256": "1d9314c2c6e48fe82e45c932e8ca97f59d7156ec95ce7c19facad522f502a267",
+  "support_source": "results/qat_phase_b5_2fe2s/davidson/optimized_512_state.csv",
+  "system": "2fe_2s_30e_20o",
+  "wall_time_s": 2.095944137
+}

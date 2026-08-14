@@ -1,15 +1,20 @@
 {
   "schema_version": 1,
   "latest_experiment": {
-    "name": "training_path_utility_optimization",
+    "name": "dice_guided_reference_edge_screen",
     "status": "COMPLETED_BELOW_LOCAL_GATE",
-    "shots_per_candidate": 10000,
-    "candidate_count": 1,
-    "completed_candidates": 1,
+    "shots_per_candidate": 5000,
+    "candidate_count": 4,
+    "completed_candidates": 4,
     "state_bound_exceeded_candidates": 0,
     "gate_decision": "KEEP_LOCAL_CORRELATED_SAMPLER_GATE_CLOSED",
-    "artifact": "results/qat_phase_b5_2fe2s/local_sampling/training_path_utility_optimization.json",
-    "runner": "scripts/qat_phase_b5/run_training_path_utility_optimization.py",
+    "artifact": "results/qat_phase_b5_2fe2s/local_sampling/dice_guided_reference_edge_screen.json",
+    "runner": "scripts/qat_phase_b5/run_dice_guided_reference_edge_screen.py",
+    "dice_export": "results/qat_phase_b5_2fe2s/dice/dice_export_manifest.json",
+    "dice_export_binary": "results/qat_phase_b5_2fe2s/dice/dets.bin",
+    "dice_guided_path_screen": "results/qat_phase_b5_2fe2s/local_sampling/dice_guided_training_path_screen.json",
+    "dice_covariance_graph": "results/qat_phase_b5_2fe2s/correlations/dice_support_correlation_graph.json",
+    "dice_covariance_runtime_diagnostic": "results/qat_phase_b5_2fe2s/local_sampling/dice_correlation_sampler_runtime_diagnostic.json",
     "previous_experiment": "results/qat_phase_b5_2fe2s/recovery/spin_complete_double_recovery_2500.json",
     "factorized_lucj_g20_runtime_diagnostic": "results/qat_phase_b5_2fe2s/local_sampling/ccsd_factorized_lucj_g20_1k_runtime_diagnostic.json",
     "singles_doubles_8x8_runtime_diagnostic": "results/qat_phase_b5_2fe2s/local_sampling/locally_optimized_singles_doubles_8x8_5k_runtime_diagnostic.json",
@@ -29,7 +34,8 @@
     "training_path_excitation_runner": "scripts/qat_phase_b5/run_training_path_excitation_screen.py",
     "training_path_utility_optimization": "results/qat_phase_b5_2fe2s/local_sampling/training_path_utility_optimization.json",
     "training_path_utility_runner": "scripts/qat_phase_b5/run_training_path_utility_optimization.py",
-    "training_path_excitation_recovery": "results/qat_phase_b5_2fe2s/recovery/training_path_excitation_recovery_2500.json"
+    "training_path_excitation_recovery": "results/qat_phase_b5_2fe2s/recovery/training_path_excitation_recovery_2500.json",
+    "previous_latest_experiment": "results/qat_phase_b5_2fe2s/local_sampling/training_path_utility_optimization.json"
   },
   "latest_recovery_experiment": {
     "name": "training_path_excitation_recovery",
@@ -54,6 +60,7 @@
   "state_entered": "2026-08-14",
   "last_decision": "The refreshed live Tracker snapshot still records HI-VQE -116.6046821 Eh and HCI -116.605425 Eh. The public Davidson full vector remains unavailable locally, but its hash-linked natural-orbital FCIDUMP and top-512 support are now archived; the public natural top-512 projected energy is -116.48626027879892 Eh. Zero-HQC natural-basis LUCJ screens produced only 9-12 determinants. The completed target-graph G-J-G scans remained weak: the original J8 sweep reached -116.11234298462492 Eh at K=500, while J=0.30 and J=1.00 checks reached -116.08317410533223 Eh and -116.02993109268293 Eh. The 32-generator Pauli double screen hit its bounded runtime without a result. Hamiltonian-ranked sparse mixed-spin doubles were feasible but reached only -116.04562150918551 Eh when combined with the target-graph scaffold; sparse J8-J64 graph-size scans also remained support-short or below -116.0 Eh at K=500. DMRG-CSF transition-derived G-J-G and double screens remained below -116.21 Eh at K=100, and a DMRG one-RDM natural-orbital screen reached only -116.08140072685875 Eh at K=500. Natural-basis measured-only Ext-SQD recovery reached -116.31546282792279 Eh at 2,099 returned determinants. A zero-HQC union of the 10,000-shot covariance sampler and held-out guided-support sampler reached -116.37919522804992 Eh at K=2,500, 1.287 mHa weaker than its single-stratum control at -116.38048264373879 Eh; under the matched 99-anchor, eight-iteration recovery it reached -116.39614431688385 Eh at 4,099 returned determinants, weaker than the certified single-stratum endpoint -116.398650660827 Eh. The ensemble is therefore a negative ablation and is not promoted. Corrected measured-support EN recovery remains the strongest zero-HQC endpoint at -116.398650660827 Eh in a 4,099-determinant returned basis with residual 1.3167212429163494e-13 Eh. No emulator or physical execution is authorized.",
   "latest_decision": "The coupling-driven Hamiltonian excitation walk reached -116.40469077437815 Eh at K=500 and recovered to -116.3960424187196 Eh at K=2500, still 183.9575812804 mHa above the -116.58 Eh local gate. A training-path sampler transferred public-support structure to held-out determinants (12/256 unoptimized and 18/256 after layer-scale optimization), but matched recovery reached only -116.3958201310652 Eh. Its exact top-K training objective also failed to predict measured K=500 utility: the optimized proxy was -116.22808112377382 Eh while the final measured K=500 result was -116.1394536343748 Eh. These are negative local diagnostics; no emulator or physical execution is authorized.",
+  "latest_b5_decision": "The retained Dice checkpoint was exported and independently parsed as 1,573,366 ranked determinants with 20 spatial orbitals, 15 alpha and 15 beta electrons, coefficient norm squared 1.000000000000026, and source hash 6f638c7762354bdbb71f5a70c025e48b3640061e2542dee8b8b992b968f209f2. Its coefficient mass is dominated by rank 2-6 and 98.23544196856023 percent is mixed-spin. Dice-guided HF-path and transition-edge sparse screens remained support-short: the best eight-candidate path screen produced 187 unique determinants and the four-candidate edge screen produced 120, with zero held-out hits. A Dice-covariance G-J-G MPS screen reached the 900-second local runtime bound without an archive. These results strengthen the reference diagnosis but do not open the local gate; no emulator or physical execution is authorized.",
   "live_qat_snapshot": {
     "artifact": "results/qat_phase_b5_2fe2s/reference/tracker_live_snapshot_2026-08-14.json",
     "best_live_quantum_hybrid_energy_Eh": -116.6046821,
@@ -274,7 +281,25 @@
     "training_path_utility_optimization": "results/qat_phase_b5_2fe2s/local_sampling/training_path_utility_optimization.json",
     "training_path_utility_runner": "scripts/qat_phase_b5/run_training_path_utility_optimization.py",
     "training_path_excitation_recovery": "results/qat_phase_b5_2fe2s/recovery/training_path_excitation_recovery_2500.json",
-    "training_path_excitation_recovery_manifest": "results/qat_phase_b5_2fe2s/recovery/training_path_excitation_recovery_2500_determinants.json"
+    "training_path_excitation_recovery_manifest": "results/qat_phase_b5_2fe2s/recovery/training_path_excitation_recovery_2500_determinants.json",
+    "dice_export_manifest": "results/qat_phase_b5_2fe2s/dice/dice_export_manifest.json",
+    "dice_export_binary": "results/qat_phase_b5_2fe2s/dice/dets.bin",
+    "dice_export_parser": "scripts/qat_phase_b5/parse_dice_dets_bin.py",
+    "dice_top_10000": "results/qat_phase_b5_2fe2s/dice/dice_top_10000.csv",
+    "dice_guided_training_path_screen": "results/qat_phase_b5_2fe2s/local_sampling/dice_guided_training_path_screen.json",
+    "dice_guided_reference_edge_screen": "results/qat_phase_b5_2fe2s/local_sampling/dice_guided_reference_edge_screen.json",
+    "dice_support_correlation_graph": "results/qat_phase_b5_2fe2s/correlations/dice_support_correlation_graph.json",
+    "dice_correlation_sampler_runner": "scripts/qat_phase_b5/run_dice_correlation_sampler_screen.py",
+    "dice_correlation_sampler_runtime_diagnostic": "results/qat_phase_b5_2fe2s/local_sampling/dice_correlation_sampler_runtime_diagnostic.json",
+    "training_path_G128_screen": "results/qat_phase_b5_2fe2s/local_sampling/training_path_excitation_G128_screen.json",
+    "training_path_G128_recovery": "results/qat_phase_b5_2fe2s/recovery/training_path_G128_L2_A0p15_recovery_2500.json",
+    "canonical_pair_hopping_gpg_screen": "results/qat_phase_b5_2fe2s/local_sampling/canonical_pair_hopping_gpg_screen.json",
+    "reference_edge_excitation_screen": "results/qat_phase_b5_2fe2s/local_sampling/reference_edge_excitation_screen.json",
+    "reference_edge_bridge_screens": [
+      "results/qat_phase_b5_2fe2s/local_sampling/reference_edge_bridge_excitation_screen.json",
+      "results/qat_phase_b5_2fe2s/local_sampling/reference_edge_bridge_excitation_screen_v2.json",
+      "results/qat_phase_b5_2fe2s/local_sampling/reference_edge_bridge_excitation_screen_v3.json"
+    ]
   },
   "next_gate": "LOCAL_CORRELATED_SAMPLER_GATE",
   "next_actions": [
@@ -321,5 +346,6 @@
      ,"The bounded canonical G8-D32 double-scale screen tested 0.15, 0.45, 0.60, and 0.90 at 5,000 shots, then confirmed only the best 0.15 point at 10,000 shots. The confirmed 0.15 result reached -116.28949628836266 Eh at K=500, weaker than the prior 0.30 result at -116.28398945845589 Eh; scale sensitivity does not open the local gate."
      ,"The frozen 10,000-shot canonical G8-D32 archive was passed to measurement-only EN recovery. With 500 measured anchors and coefficient core 250, K=2500 reached -116.3927512467207 Eh with residual 1.259488641586191e-13; a core-500 continuation reached -116.40366526386767 Eh at K=5000 with residual 1.4588880027155196e-13 after 1671.53 seconds. This is a modest recovery improvement but remains 176.335 mHa above the -116.58 Eh local gate and does not authorize execution."
      ,"The archived unconverged CCSD t2 seed was tested only as an initialization heuristic in a sparse paired-double sampler. The best 5,000-shot K=500 point reached -116.27790115508122 Eh, and its 10,000-shot confirmation reached -116.2776628037418 Eh with 1,520 unique determinants. This alternative remains support/energy-limited and is not reference-backed or QAT-ready."
+     ,"The B5 Dice checkpoint export is now complete and verified: 1,573,366 records, 20 spatial orbitals, exact (15,15) sector, norm squared 1.000000000000026, rank-2 through rank-6 coefficient mass dominant, and 98.235 percent mixed-spin mass. Dice-guided path and transition-edge screens were both support-short with zero held-out hits, and the Dice-covariance MPS route timed out at 900 seconds. The reference is promoted for analysis only; LOCAL_CORRELATED_SAMPLER_GATE remains closed."
    ]
 }

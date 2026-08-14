@@ -1,0 +1,24 @@
+# Zero-HQC Dice reference export from the frozen canonical Tracker Hamiltonian.
+# This reruns the audited B4 extension schedule in a separate scratch directory
+# and writes the ranked variational determinant/coefficient export.
+nocc 30
+0 2 4 6 8 10 12 14 16 18 20 22 24 26 28 1 3 5 7 9 11 13 15 17 19 21 23 25 27 29
+end
+
+schedule
+0 2e-3
+2 1e-3
+4 5e-4
+6 2e-4
+8 1e-4
+12 5e-5
+14 2e-5
+end
+
+davidsonTol 1e-7
+dE 1e-8
+maxiter 16
+deterministic
+epsilon2 1e-4
+sampleN 200
+writebestdeterminants 2000000

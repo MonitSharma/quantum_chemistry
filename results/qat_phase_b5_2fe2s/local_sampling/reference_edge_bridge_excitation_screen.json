@@ -1,0 +1,118 @@
+{
+  "backend": "exact sparse fixed-sector determinant rotation",
+  "bridge_count": 64,
+  "command": "scripts/qat_phase_b5/run_reference_edge_excitation_screen.py --shots 10000 --edge-counts 32 64 --bridge-count 64 --layers 1 2 --scales 0.10 0.20 --max-states 2000000 --output results/qat_phase_b5_2fe2s/local_sampling/reference_edge_bridge_excitation_screen.json",
+  "edge_counts": [
+    32,
+    64
+  ],
+  "environment": {
+    "numpy": "2.4.6",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "python": "3.11.13 (main, Jun  4 2025, 08:57:29) [GCC 11.4.0]"
+  },
+  "fcidump_sha256": "adb401872023da5b0345ac473a121961d0553f9ddaaa808072423b0a6b24b2aa",
+  "fcidump_source": "results/qat_phase_b5_2fe2s/reference/public_natural_orbital.fcidump",
+  "layers": [
+    1,
+    2
+  ],
+  "max_states": 2000000,
+  "new_emulator_hqc": 0,
+  "new_physical_hqc": 0,
+  "provider_calls": 0,
+  "raw_sample_archive": "results/qat_phase_b5_2fe2s/local_sampling/reference_edge_bridge_excitation_screen.npz",
+  "recovery_policy": "frequency-ranked measured support only",
+  "results": [
+    {
+      "candidate_id": "reference_edge_E32_L1_S0.1",
+      "edge_count": 32,
+      "error": "NameError: name 'schedule' is not defined",
+      "layers": 1,
+      "scale": 0.1,
+      "status": "RUNTIME_OR_STATE_LIMIT",
+      "wall_time_s": 0.2683563159999949
+    },
+    {
+      "candidate_id": "reference_edge_E32_L1_S0.2",
+      "edge_count": 32,
+      "error": "NameError: name 'schedule' is not defined",
+      "layers": 1,
+      "scale": 0.2,
+      "status": "RUNTIME_OR_STATE_LIMIT",
+      "wall_time_s": 0.27472975599999927
+    },
+    {
+      "candidate_id": "reference_edge_E32_L2_S0.1",
+      "edge_count": 32,
+      "error": "NameError: name 'schedule' is not defined",
+      "layers": 2,
+      "scale": 0.1,
+      "status": "RUNTIME_OR_STATE_LIMIT",
+      "wall_time_s": 11.865121043000002
+    },
+    {
+      "candidate_id": "reference_edge_E32_L2_S0.2",
+      "edge_count": 32,
+      "error": "NameError: name 'schedule' is not defined",
+      "layers": 2,
+      "scale": 0.2,
+      "status": "RUNTIME_OR_STATE_LIMIT",
+      "wall_time_s": 19.594473467
+    },
+    {
+      "candidate_id": "reference_edge_E64_L1_S0.1",
+      "edge_count": 64,
+      "error": "NameError: name 'schedule' is not defined",
+      "layers": 1,
+      "scale": 0.1,
+      "status": "RUNTIME_OR_STATE_LIMIT",
+      "wall_time_s": 1.0037138149999976
+    },
+    {
+      "candidate_id": "reference_edge_E64_L1_S0.2",
+      "edge_count": 64,
+      "error": "NameError: name 'schedule' is not defined",
+      "layers": 1,
+      "scale": 0.2,
+      "status": "RUNTIME_OR_STATE_LIMIT",
+      "wall_time_s": 1.2272984129999998
+    },
+    {
+      "candidate_id": "reference_edge_E64_L2_S0.1",
+      "edge_count": 64,
+      "error": "NameError: name 'schedule' is not defined",
+      "layers": 2,
+      "scale": 0.1,
+      "status": "RUNTIME_OR_STATE_LIMIT",
+      "wall_time_s": 40.840857218
+    },
+    {
+      "candidate_id": "reference_edge_E64_L2_S0.2",
+      "edge_count": 64,
+      "error": "NameError: name 'schedule' is not defined",
+      "layers": 2,
+      "scale": 0.2,
+      "status": "RUNTIME_OR_STATE_LIMIT",
+      "wall_time_s": 81.79423826499999
+    }
+  ],
+  "scales": [
+    0.1,
+    0.2
+  ],
+  "schema_version": 1,
+  "selection_policy": "HF bridge from training-half excitation paths followed by double-excitation edges aggregated from training determinant coefficient products times absolute FCIDUMP coupling; no support determinant appended",
+  "shots_per_candidate": 10000,
+  "source_commit": "07ba62f78c725e12f92fb6e189a9be64d0c43045",
+  "split": {
+    "heldout_rows": 256,
+    "policy": "first half builds coefficient-weighted transition schedule; second half validates transfer only",
+    "training_rows": 256
+  },
+  "status": "LOCAL_ZERO_HQC_REFERENCE_EDGE_EXCITATION_SCREEN",
+  "support_sha256": "1d9314c2c6e48fe82e45c932e8ca97f59d7156ec95ce7c19facad522f502a267",
+  "support_source": "results/qat_phase_b5_2fe2s/davidson/optimized_512_state.csv",
+  "system": "2fe_2s_30e_20o",
+  "wall_time_s": 157.22868352299997
+}

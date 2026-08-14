@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "source": "/mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/results/qat_phase_b5_2fe2s/dice/dets.bin",
+  "source_sha256": "6f638c7762354bdbb71f5a70c025e48b3640061e2542dee8b8b992b968f209f2",
+  "format": {
+    "header": [
+      "int32_le_count",
+      "int32_le_spatial_orbitals"
+    ],
+    "record": [
+      "float64_le_coefficient",
+      "one_occupancy_byte_per_spatial_orbital"
+    ],
+    "occupancy_codes": {
+      "0": "empty",
+      "a": "alpha",
+      "b": "beta",
+      "2": "doubly occupied"
+    },
+    "spin_order": "alpha=2*i, beta=2*i+1"
+  },
+  "count": 1573366,
+  "spatial_orbitals": 20,
+  "alpha_electrons": 15,
+  "beta_electrons": 15,
+  "coefficient_norm_squared": 1.000000000000026,
+  "top_k_csv_rows": 10000,
+  "excitation_rank_counts": {
+    "0": 1,
+    "1": 146,
+    "2": 6611,
+    "3": 77014,
+    "4": 318031,
+    "5": 548932,
+    "6": 455156,
+    "7": 149180,
+    "8": 18137,
+    "9": 158
+  },
+  "excitation_rank_coefficient_mass": {
+    "0": 9.59312866542992e-07,
+    "1": 0.0024079714246566567,
+    "2": 0.2238895461352171,
+    "3": 0.25394722429002675,
+    "4": 0.27898847661144327,
+    "5": 0.16682120811199513,
+    "6": 0.06951907067303113,
+    "7": 0.004321764976813674,
+    "8": 0.00010334544100014915,
+    "9": 4.3302297652217743e-07
+  },
+  "mixed_spin_count": 1565307,
+  "mixed_spin_coefficient_mass": 0.9823544196856023,
+  "outputs": {
+    "npz": "/mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/results/qat_phase_b5_2fe2s/dice/dice_ranked_determinants.npz",
+    "top_csv": "/mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/results/qat_phase_b5_2fe2s/dice/dice_top_10000.csv"
+  },
+  "policy": "Dice coefficients and determinant ordering are preserved; this is an export/parser artifact, not a sampler or recovery result."
+}
