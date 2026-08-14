@@ -208,8 +208,11 @@ mixed-spin determinants in the K=10,000 basis. ASCI-style ranking reached
 `-116.39581816745559 Eh` at K=2,500. This is the strongest current local
 endpoint, but it remains 168.883 mHa above the `-116.58 Eh` gate. The
 K=10,000 endpoint required 2,643 seconds locally, so recovery scalability is
-now an explicit engineering limitation. No new emulator or physical execution
-is authorized.
+now an explicit engineering limitation. A new incremental CSR implementation
+reproduced the established K=5,000 and K=15,000 ordered bases exactly and
+reduced the K=15,000 runtime from 4,935.5 to 1,122.4 seconds, but it does not
+improve sampler quality or the energy endpoint. No new emulator or physical
+execution is authorized.
 
 The retained Dice checkpoint was subsequently exported in a separate native-WSL
 restart directory and verified as 1,573,366 ranked determinant/coefficient

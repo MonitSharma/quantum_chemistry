@@ -203,9 +203,12 @@ at `K=15000`, with 12,381 rank-3-plus and 13,744 mixed-spin determinants and a
 separately hashed ordered determinant manifest. ASCI-style ranking reached
 `-116.39581816745559 Eh` at `K=2500`. The `K=15000` result improves the
 `K=10000` endpoint by 4.296 mHa but remains 164.587 mHa above the `-116.58 Eh`
-local gate and required 4,935.5 seconds. Full-core and batch-500 `K=5000`
-attempts were preserved as runtime diagnostics; none used HQC or provider
-calls. See
+local gate and required 4,935.5 seconds. The new incremental CSR recovery
+runner reproduces the established `K=5000` and `K=15000` ordered bases exactly,
+while reducing wall time to 381.0 and 1,122.4 seconds, respectively. This is a
+recovery-scalability improvement, not a sampler-quality improvement, and the
+local gate remains closed. Full-core and batch-500 `K=5000` attempts were
+preserved as runtime diagnostics; none used HQC or provider calls. See
 [`higher_rank_recovery_summary.json`](results/qat_phase_b5_2fe2s/recovery/higher_rank_recovery_summary.json).
 
 To test coefficient-core sensitivity, the same 99-determinant measured anchor
