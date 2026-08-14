@@ -9,7 +9,7 @@ The branches are intentionally separate. This README describes the BUDGET-SQD br
 
 ## Current result
 
-The repository is now in the zero-HQC Phase B5 2Fe-2S QAT-readiness gate. The frozen B4 audit remains the current evidence baseline: official Dice SHCI reached 1,573,366 determinants on the canonical Tracker Hamiltonian, with a variational energy of `-116.5277641139 Eh` before the local memory limit stopped the next threshold. The refreshed Tracker HCI reference is `-116.605425 Eh`; no historical physical stream crossed it, and the best hardware-realistic local sampler reached only `-116.3192138699 Eh` at `K=500`. The current B5 state is `LOCAL_SAMPLER_WEAK`: no new emulator or physical job is authorized until a local correlated-sampler/recovery trajectory reaches the `-116.58 Eh` gate.
+The repository is now in the zero-HQC Phase B5 2Fe-2S QAT-readiness gate. The frozen B4 audit remains the classical evidence baseline: official Dice SHCI reached 1,573,366 determinants on the canonical Tracker Hamiltonian, with a variational energy of `-116.5277641139 Eh` before the local memory limit stopped the next threshold. The refreshed Tracker HCI reference is `-116.605425 Eh`; no historical physical stream crossed it, and the strongest current zero-HQC local recovery reached `-116.41111702877984 Eh` at `K=10000`, still `168.883 mHa` above the `-116.58 Eh` gate. The current B5 state is `LOCAL_SAMPLER_WEAK`: no new emulator or physical job is authorized until a local correlated-sampler/recovery trajectory reaches the gate.
 
 - [B4 calibration checkpoint](docs/BUDGET_SQD_2FE2S_B4_BACKEND_CALIBRATION.md)
 - [Final QAT campaign report](docs/BUDGET_SQD_2FE2S_FINAL_QAT_CAMPAIGN_REPORT.md)
@@ -140,6 +140,13 @@ previous higher-rank endpoint by 7.036 mHa, but remains 168.883 mHa above the
 limitation. Full-core and batch-500 `K=5000` attempts were preserved as runtime
 diagnostics; none used HQC or provider calls. See
 [`higher_rank_recovery_summary.json`](results/qat_phase_b5_2fe2s/recovery/higher_rank_recovery_summary.json).
+
+The bounded cross-spin Jastrow angle sweep at scales 0.25, 0.75, 1.5, and 3.0
+also remained negative: all four 1,000-shot candidates were sector-valid, but
+all were support-short at `K=500`, and their fixed `K=100` energies ranged from
+`-116.24291881629912 Eh` to `-116.24601668670249 Eh`. The sweep spent zero HQC
+and is recorded in
+[`correlated_sampler_cross8_angle_sweep_summary.json`](results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_cross8_angle_sweep_summary.json).
 
 ## Current v3 confirmation gate
 

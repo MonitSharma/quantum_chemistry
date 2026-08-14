@@ -34,6 +34,17 @@
       "energy_Eh": -116.41111702877984,
       "returned_basis_size": 10000,
       "stop_reason": "Completed with explicit Rayleigh replay and residual; runtime is recorded as a local scalability limitation."
+    },
+    {
+      "configuration": "semantic replay of published K=5000, coefficient_core=500, batch=1000, max_iterations=6, bounded candidate selection",
+      "status": "COMPLETED_SEMANTIC_REPLAY_NO_SPEEDUP",
+      "historical_runtime_s": 816.773604669,
+      "replay_runtime_s": 862.846119824,
+      "same_basis_hash": true,
+      "same_energy_Eh": true,
+      "same_record_energies": true,
+      "raw_result_written": true,
+      "stop_reason": "The replay exactly matched the published endpoint but was slower end-to-end; the optimization is not promoted."
     }
   ],
   "interpretation": "The first two attempts are computational diagnostics only and do not imply negative scientific energy results. The completed K=10000 endpoint is included in the higher-rank recovery summary; its approximately 44-minute runtime limits practical use of this recovery policy without further algorithmic optimization."

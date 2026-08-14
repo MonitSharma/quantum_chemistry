@@ -165,7 +165,11 @@ parameterized alternative. Its sparse one-layer circuit built successfully but
 required 2,152 pre-fusion CX gates and depth 305; the cuTensorNet two-shot
 smoke failed with an internal backend error before returning samples. It is
 therefore a recorded resource/viability diagnostic, not scientific sampler
-evidence.
+evidence. A separate 10-shot Aer MPS smoke of the frozen 40-qubit spanning
+LUCJ QPY (depth 453, 8,315 operations) remained CPU-bound for 626 seconds
+without returning counts and was interrupted. That result is preserved in
+[`ccsd_seeded_lucj_runtime_diagnostic.json`](../results/qat_phase_b5_2fe2s/local_sampling/ccsd_seeded_lucj_runtime_diagnostic.json)
+and likewise is not scientific sampler evidence.
 
 ### Held-out guided-support graph follow-up
 

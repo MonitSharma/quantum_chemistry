@@ -1,0 +1,65 @@
+{
+  "status": "LOCAL_ZERO_HQC_CORRELATED_SAMPLER_ANGLE_SWEEP",
+  "system": "2fe_2s_30e_20o",
+  "branch": "main",
+  "source_commit": "d12b3e24decc2bb65dfff29b3033a37176df781b",
+  "sampler_family": "cross_spin",
+  "jastrow_count": 8,
+  "shots_per_candidate": 1000,
+  "candidates": [
+    {
+      "scale": 0.25,
+      "artifact": "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_cross8_scale_0p25.json",
+      "valid_shots": 1000,
+      "unique_valid_determinants": 373,
+      "target_hits_unique": 83,
+      "target_hit_rate_over_valid": 0.305,
+      "captured_target_coefficient_mass_within_1000_proxy": 0.5010518202988026,
+      "mixed_spin_valid_shots": 300,
+      "fixed_k100_energy_Eh": -116.24601668670249,
+      "k500_status": "support_shortfall"
+    },
+    {
+      "scale": 0.75,
+      "artifact": "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_cross8_scale_0p75.json",
+      "valid_shots": 1000,
+      "unique_valid_determinants": 376,
+      "target_hits_unique": 82,
+      "target_hit_rate_over_valid": 0.304,
+      "captured_target_coefficient_mass_within_1000_proxy": 0.5011189243669912,
+      "mixed_spin_valid_shots": 300,
+      "fixed_k100_energy_Eh": -116.24600589541383,
+      "k500_status": "support_shortfall"
+    },
+    {
+      "scale": 1.5,
+      "artifact": "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_cross8_scale_1p5.json",
+      "valid_shots": 1000,
+      "unique_valid_determinants": 375,
+      "target_hits_unique": 87,
+      "target_hit_rate_over_valid": 0.305,
+      "captured_target_coefficient_mass_within_1000_proxy": 0.5133073907687628,
+      "mixed_spin_valid_shots": 297,
+      "fixed_k100_energy_Eh": -116.24506609272919,
+      "k500_status": "support_shortfall"
+    },
+    {
+      "scale": 3.0,
+      "artifact": "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_cross8_scale_3p0.json",
+      "valid_shots": 1000,
+      "unique_valid_determinants": 373,
+      "target_hits_unique": 87,
+      "target_hit_rate_over_valid": 0.293,
+      "captured_target_coefficient_mass_within_1000_proxy": 0.5058820094188549,
+      "mixed_spin_valid_shots": 300,
+      "fixed_k100_energy_Eh": -116.24291881629912,
+      "k500_status": "support_shortfall"
+    }
+  ],
+  "resource_accounting": {
+    "hqc_spent": 0,
+    "provider_calls": 0,
+    "cost_basis": "local_logical_native_proxy_only"
+  },
+  "interpretation": "Changing the cross-spin Jastrow angle scale from 0.25 to 3.0 did not materially improve support or fixed-budget recovery. All four 1000-shot candidates were particle-sector-valid, but every candidate remained support-short at K=500 and the best K=100 energy was -116.24601668670249 Eh. This is a negative bounded angle-sensitivity screen; it does not open the local gate and should not be extended to 10000 shots without a different sampler or recovery mechanism."
+}

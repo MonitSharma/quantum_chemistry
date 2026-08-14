@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "status": "LOCAL_ZERO_HQC_CCSD_SEEDED_LUCJ_RUNTIME_DIAGNOSTIC",
+  "system": "2fe_2s_30e_20o",
+  "canonical_fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+  "source_commit": "d12b3e24decc2bb65dfff29b3033a37176df781b",
+  "circuit_source": "results/fe2s2_classical/fe2s2_spanning_r1.qpy",
+  "circuit_source_sha256": "6229D6616A9CBF9FCB87DD12BEDCFF895F8750A96A42EE2492D495DC542DA3B8",
+  "n_qubits": 40,
+  "logical_depth": 453,
+  "operation_count": 8315,
+  "smoke_shots": 10,
+  "backend": "Qiskit Aer matrix_product_state CPU",
+  "observed_runtime_bound_s": 626,
+  "raw_result_written": false,
+  "new_emulator_hqc": 0,
+  "new_physical_hqc": 0,
+  "provider_calls": 0,
+  "command": "qiskit.qpy.load(fe2s2_spanning_r1.qpy); AerSimulator(method=matrix_product_state, max_bond_dimension=256); shots=10",
+  "stop_reason": "The local 10-shot smoke remained CPU-bound beyond ten minutes without returning counts and was interrupted. No samples or energy are claimed.",
+  "interpretation": "The legacy CCSD-seeded spanning LUCJ circuit is not currently a practical local sampler path. This diagnostic does not authorize provider execution and does not establish a scientific negative result."
+}

@@ -82,6 +82,9 @@ support weight, with no K=100 recovery because of support shortfall.
 - [higher-rank ASCI recovery, K=2,500](../results/qat_phase_b5_2fe2s/recovery/higher_rank_recovery_core500_asci_2500.json)
 - [higher-rank EN recovery, K=5,000](../results/qat_phase_b5_2fe2s/recovery/higher_rank_recovery_core500_batch1000_5000.json)
 - [higher-rank EN recovery, K=10,000](../results/qat_phase_b5_2fe2s/recovery/higher_rank_recovery_core500_batch1000_10000.json)
+- [higher-rank semantic replay diagnostic](../results/qat_phase_b5_2fe2s/recovery/higher_rank_recovery_core500_batch1000_5000_optimized.json)
+- [CCSD-seeded LUCJ local runtime diagnostic](../results/qat_phase_b5_2fe2s/local_sampling/ccsd_seeded_lucj_runtime_diagnostic.json)
+- [cross-spin Jastrow angle-sweep summary](../results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_cross8_angle_sweep_summary.json)
 - [B5 recovery table](../results/qat_phase_b5_2fe2s/tables/table_06_recovery.csv)
 
 | Question | Answer | Evidence |
