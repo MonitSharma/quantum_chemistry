@@ -292,6 +292,20 @@ and was stopped without an archive; it is recorded as a runtime diagnostic in
 [`locally_optimized_singles_doubles_8x8_5k_runtime_diagnostic.json`](results/qat_phase_b5_2fe2s/local_sampling/locally_optimized_singles_doubles_8x8_5k_runtime_diagnostic.json).
 This closes the bounded local-optimization family without opening an HQC gate.
 
+A utility-directed optimizer was then tested with eight and sixteen diverse
+Hamiltonian-ranked mixed-spin double generators. The 8-generator state could
+reach only 33 determinants and remained support-short. The 16-generator run
+optimized the exact top-100 proxy to `-116.22836588845523 Eh` with 122 reachable
+determinants, but 5,000 sampled shots yielded only 77 unique determinants. A
+measured-only K=2,500 EN recovery from those 77 anchors reached
+`-116.39156606485898 Eh` with residual `1.44318754440731e-13`; it is weaker
+than the certified `-116.41541275883344 Eh` endpoint. The sampler and recovery
+artifacts are
+[`sampler_utility_optimization_g16_5k.json`](results/qat_phase_b5_2fe2s/local_sampling/sampler_utility_optimization_g16_5k.json)
+and
+[`sampler_utility_optimization_g16_recovery_2500.json`](results/qat_phase_b5_2fe2s/recovery/sampler_utility_optimization_g16_recovery_2500.json).
+This closes the bounded utility-objective test without opening the local gate.
+
 ## Current v3 confirmation gate
 
 Protocol v3 is a new prospective study, not a rewrite of v2. It tests only the

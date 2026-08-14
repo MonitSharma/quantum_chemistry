@@ -1,0 +1,241 @@
+{
+  "analysis": {
+    "fixed_budget_variational": {
+      "100": {
+        "status": "support_shortfall"
+      },
+      "500": {
+        "status": "support_shortfall"
+      }
+    },
+    "mixed_spin_valid_shots": 5000,
+    "ranking": {
+      "first_seen_shot": {
+        "159743:90111": 9,
+        "217087:106495": 1331,
+        "217087:217087": 0,
+        "350207:106495": 4116,
+        "350207:217087": 492,
+        "419839:106495": 2575,
+        "419839:217087": 678,
+        "477183:233471": 137,
+        "613375:106495": 3388,
+        "683007:106495": 3271,
+        "740351:233471": 52,
+        "90111:159743": 588,
+        "90111:90111": 35
+      },
+      "frequency": {
+        "159743:90111": 137,
+        "217087:106495": 6,
+        "217087:217087": 4452,
+        "350207:106495": 2,
+        "350207:217087": 2,
+        "419839:106495": 4,
+        "419839:217087": 3,
+        "477183:233471": 123,
+        "613375:106495": 3,
+        "683007:106495": 1,
+        "740351:233471": 128,
+        "90111:159743": 4,
+        "90111:90111": 135
+      },
+      "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+      "invalid_shots": 0,
+      "observed_shots": 5000,
+      "particle_valid_rate": 1.0,
+      "valid_shots": 5000
+    },
+    "unique_valid_determinants": 13,
+    "valid_shots": 5000
+  },
+  "backend": "exact sparse fixed-sector determinant rotation",
+  "candidates": [
+    {
+      "initial_angles": [
+        0.3,
+        -0.27017357453005436,
+        0.261395678567315,
+        -0.2144165118065887,
+        0.2101970579825024,
+        -0.21002094664524928,
+        -0.20733520567748165,
+        -0.20479775696983402
+      ],
+      "initial_metadata": {
+        "objective_status": "support_shortfall",
+        "support_count": 33
+      },
+      "initial_objective": 13.35,
+      "optimized_angles": [
+        1.3999626479333593,
+        1.3999626563904002,
+        1.399962648505954,
+        1.3999626555633893,
+        1.3999626492653523,
+        1.3999626554981925,
+        1.3999626554583569,
+        1.39996265542072
+      ],
+      "optimized_metadata": {
+        "objective_status": "support_shortfall",
+        "support_count": 33
+      },
+      "optimized_objective": 13.35,
+      "optimizer_message": "Optimization terminated successfully.",
+      "optimizer_success": true,
+      "restart": 0,
+      "state_count": 33
+    },
+    {
+      "initial_angles": [
+        0.38504253598831495,
+        0.32490654259149143,
+        0.18679339431286368,
+        0.4424310841170598,
+        -0.38334828404655874,
+        0.5630714361240663,
+        -0.22216276422410997,
+        0.5509583656372727
+      ],
+      "initial_metadata": {
+        "objective_status": "support_shortfall",
+        "support_count": 33
+      },
+      "initial_objective": 13.35,
+      "optimized_angles": [
+        1.3999626466719748,
+        1.3999626475639357,
+        1.3999626496124848,
+        1.3999626458207652,
+        1.3999626580690525,
+        1.3999626440313797,
+        1.399962655678285,
+        1.3999626442110453
+      ],
+      "optimized_metadata": {
+        "objective_status": "support_shortfall",
+        "support_count": 33
+      },
+      "optimized_objective": 13.35,
+      "optimizer_message": "Optimization terminated successfully.",
+      "optimizer_success": true,
+      "restart": 1,
+      "state_count": 33
+    },
+    {
+      "initial_angles": [
+        -0.08733067862366506,
+        0.31396190110424027,
+        -0.41471330439984605,
+        0.5247059805760681,
+        -0.07170932205964675,
+        0.08899181246504662,
+        0.27022192402855816,
+        0.7108780641263772
+      ],
+      "initial_metadata": {
+        "objective_status": "support_shortfall",
+        "support_count": 33
+      },
+      "initial_objective": 13.35,
+      "optimized_angles": [
+        1.3999626536784016,
+        1.399962647726271,
+        1.3999626585342708,
+        1.3999626446004312,
+        1.3999626534466996,
+        1.3999626510631167,
+        1.3999626483750396,
+        1.399962641839053
+      ],
+      "optimized_metadata": {
+        "objective_status": "support_shortfall",
+        "support_count": 33
+      },
+      "optimized_objective": 13.35,
+      "optimizer_message": "Optimization terminated successfully.",
+      "optimizer_success": true,
+      "restart": 2,
+      "state_count": 33
+    }
+  ],
+  "command": "/mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/scripts/qat_phase_b5/run_sampler_utility_optimization.py --shots 5000 --generator-count 8 --restarts 3 --max-iterations 12 --output results/qat_phase_b5_2fe2s/local_sampling/sampler_utility_optimization_g8_5k.json",
+  "environment": {
+    "numpy": "2.4.6",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "python": "3.11.13 (main, Jun  4 2025, 08:57:29) [GCC 11.4.0]"
+  },
+  "fcidump_sha256": "adb401872023da5b0345ac473a121961d0553f9ddaaa808072423b0a6b24b2aa",
+  "fcidump_source": "results/qat_phase_b5_2fe2s/reference/public_natural_orbital.fcidump",
+  "generator_count": 8,
+  "generators": [
+    [
+      13,
+      16,
+      14,
+      15
+    ],
+    [
+      12,
+      17,
+      14,
+      15
+    ],
+    [
+      12,
+      17,
+      13,
+      16
+    ],
+    [
+      11,
+      18,
+      14,
+      15
+    ],
+    [
+      11,
+      18,
+      13,
+      16
+    ],
+    [
+      10,
+      19,
+      12,
+      17
+    ],
+    [
+      11,
+      18,
+      12,
+      17
+    ],
+    [
+      10,
+      19,
+      14,
+      15
+    ]
+  ],
+  "new_emulator_hqc": 0,
+  "new_physical_hqc": 0,
+  "objective_K": 100,
+  "optimization_policy": "Powell multi-start optimization of exact highest-probability K=100 subspace energy with a support-shortfall penalty",
+  "optimizer_evaluations": 555,
+  "provider_calls": 0,
+  "raw_sample_archive": "results/qat_phase_b5_2fe2s/local_sampling/sampler_utility_optimization_g8_5k.npz",
+  "recovery_policy": "frequency-ranked measured support only; no external determinant padding",
+  "restarts": 3,
+  "schema_version": 1,
+  "selected_objective_Eh": 13.35,
+  "selected_restart": 0,
+  "selected_state_count": 33,
+  "selection_policy": "diverse canonical-FCIDUMP mixed-spin MP2 generator identities; no public or DMRG determinant support",
+  "shots": 5000,
+  "source_commit": "a7036567d45779848e6c9300d1d902f08534a006",
+  "status": "LOCAL_ZERO_HQC_SAMPLER_UTILITY_OPTIMIZATION",
+  "system": "2fe_2s_30e_20o",
+  "wall_time_s": 0.19208735499999996
+}

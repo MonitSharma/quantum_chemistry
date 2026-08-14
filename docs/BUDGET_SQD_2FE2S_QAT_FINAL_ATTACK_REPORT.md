@@ -288,6 +288,22 @@ time limit without writing samples. Its diagnostic is
 [`locally_optimized_singles_doubles_8x8_5k_runtime_diagnostic.json`](../results/qat_phase_b5_2fe2s/local_sampling/locally_optimized_singles_doubles_8x8_5k_runtime_diagnostic.json).
 This closes the bounded local-optimization family; no HQC gate is opened.
 
+A utility-directed optimizer was then tested with eight and sixteen diverse
+Hamiltonian-ranked mixed-spin double generators. The 8-generator state reached
+only 33 determinants and remained support-short. The 16-generator run
+optimized the exact top-100 proxy to `-116.22836588845523 Eh` with 122
+reachable determinants, but 5,000 sampled shots yielded only 77 unique
+determinants. An EN recovery using only those 77 measured anchors reached
+`-116.39156606485898 Eh` at `K=2500`, with residual
+`1.44318754440731e-13`, 1,305 rank-3-plus determinants, and 2,095 mixed-spin
+determinants. This is weaker than the strongest measured-support endpoint
+`-116.41541275883344 Eh` and remains 188.433 mHa above the `-116.58 Eh` local
+gate. The full provenance is in
+[`sampler_utility_optimization_g16_5k.json`](../results/qat_phase_b5_2fe2s/local_sampling/sampler_utility_optimization_g16_5k.json)
+and
+[`sampler_utility_optimization_g16_recovery_2500.json`](../results/qat_phase_b5_2fe2s/recovery/sampler_utility_optimization_g16_recovery_2500.json).
+This utility-objective family is not promoted.
+
 The retained M=1000 DMRG scratch was reopened read-only for CSF export. Both a
 `1e-4` cutoff/10,000-CSF attempt and a `1e-2` cutoff/5,000-CSF attempt were
 CPU-bound for approximately nine and five minutes, respectively, without
