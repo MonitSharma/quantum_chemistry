@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "status": "LOCAL_ZERO_HQC_CORRELATED_SAMPLER_RUNTIME_LIMIT",
+  "system": "2fe_2s_30e_20o",
+  "candidate": "b5_cross_spin_jastrow_8_L2_S4_LUCJ",
+  "requested_shots": 20000,
+  "backend": "cudaq_tensornet_direct",
+  "command": "screen_correlated_samplers.py --shots 20000 --family cross_spin --jastrow-count 8 --jastrow-layers 2 --jastrow-scale 4.0 --ordering lucj_u_j_u_dagger --candidate-limit 1 --backend cudaq_tensornet_direct",
+  "completed_candidates": 0,
+  "raw_sample_archive_written": false,
+  "observed_runtime_bound_s": 1440,
+  "peak_rss_observed_bytes": 1552528,
+  "provider_calls": 0,
+  "new_emulator_hqc": 0,
+  "new_physical_hqc": 0,
+  "stop_reason": "The exact frozen best-candidate 20,000-shot local tensor-network run remained CPU-bound for more than 20 minutes without writing a sample archive; it was intentionally terminated. The prior completed 10,000-shot archive remains the authoritative scientific result.",
+  "interpretation": "This is a runtime limitation, not a negative energy result and not evidence that the candidate failed scientifically. No unreturned samples are used in recovery."
+}

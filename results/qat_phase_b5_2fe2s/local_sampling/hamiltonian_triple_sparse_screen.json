@@ -1,0 +1,1570 @@
+{
+  "angle_scales": [
+    0.2,
+    0.4,
+    0.6
+  ],
+  "backend": "exact sparse fixed-sector determinant rotation",
+  "command": "/mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/scripts/qat_phase_b5/run_hamiltonian_triple_sparse_screen.py --shots 2000 --generator-counts 4 8 16 --angle-scales 0.20 0.40 0.60 --max-states 2000000 --output /mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/results/qat_phase_b5_2fe2s/local_sampling/hamiltonian_triple_sparse_screen.json",
+  "environment": {
+    "numpy": "2.4.6",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "python": "3.11.13 (main, Jun  4 2025, 08:57:29) [GCC 11.4.0]"
+  },
+  "fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+  "fcidump_source": "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump",
+  "generator_counts": [
+    4,
+    8,
+    16
+  ],
+  "max_states": 2000000,
+  "new_emulator_hqc": 0,
+  "new_physical_hqc": 0,
+  "provider_calls": 0,
+  "ranked_generators": [
+    {
+      "alpha_double_amplitude": -0.03628471808378323,
+      "beta_single_amplitude": -5.709234353766786e-07,
+      "generator": [
+        10,
+        14,
+        15,
+        16,
+        2,
+        16
+      ],
+      "score": 2.0715795900067817e-08,
+      "signed_score": 2.0715795900067817e-08
+    },
+    {
+      "alpha_double_amplitude": 0.03328647474934472,
+      "beta_single_amplitude": -5.709234353766786e-07,
+      "generator": [
+        12,
+        14,
+        15,
+        18,
+        2,
+        16
+      ],
+      "score": 1.9004028515474955e-08,
+      "signed_score": -1.9004028515474955e-08
+    },
+    {
+      "alpha_double_amplitude": -0.03283688784218286,
+      "beta_single_amplitude": -5.709234353766786e-07,
+      "generator": [
+        6,
+        10,
+        15,
+        16,
+        2,
+        16
+      ],
+      "score": 1.874734881393773e-08,
+      "signed_score": 1.874734881393773e-08
+    },
+    {
+      "alpha_double_amplitude": -0.03247777676083722,
+      "beta_single_amplitude": -5.709234353766786e-07,
+      "generator": [
+        11,
+        14,
+        15,
+        19,
+        2,
+        16
+      ],
+      "score": 1.8542323881694044e-08,
+      "signed_score": 1.8542323881694044e-08
+    },
+    {
+      "alpha_double_amplitude": -0.03628471808378323,
+      "beta_single_amplitude": -5.0939210932264e-07,
+      "generator": [
+        10,
+        14,
+        15,
+        16,
+        3,
+        19
+      ],
+      "score": 1.848314908087568e-08,
+      "signed_score": 1.848314908087568e-08
+    },
+    {
+      "alpha_double_amplitude": -0.03222188178416141,
+      "beta_single_amplitude": -5.709234353766786e-07,
+      "generator": [
+        1,
+        10,
+        15,
+        19,
+        2,
+        16
+      ],
+      "score": 1.8396227442514656e-08,
+      "signed_score": 1.8396227442514656e-08
+    },
+    {
+      "alpha_double_amplitude": -0.032108937598179565,
+      "beta_single_amplitude": -5.709234353766786e-07,
+      "generator": [
+        1,
+        12,
+        15,
+        17,
+        2,
+        16
+      ],
+      "score": 1.8331744959848077e-08,
+      "signed_score": 1.8331744959848077e-08
+    },
+    {
+      "alpha_double_amplitude": 0.030710640039141462,
+      "beta_single_amplitude": -5.709234353766786e-07,
+      "generator": [
+        6,
+        12,
+        15,
+        18,
+        2,
+        16
+      ],
+      "score": 1.753342411376322e-08,
+      "signed_score": -1.753342411376322e-08
+    },
+    {
+      "alpha_double_amplitude": 0.03328647474934472,
+      "beta_single_amplitude": -5.0939210932264e-07,
+      "generator": [
+        12,
+        14,
+        15,
+        18,
+        3,
+        19
+      ],
+      "score": 1.6955867584483505e-08,
+      "signed_score": -1.6955867584483505e-08
+    },
+    {
+      "alpha_double_amplitude": -0.03283688784218286,
+      "beta_single_amplitude": -5.0939210932264e-07,
+      "generator": [
+        6,
+        10,
+        15,
+        16,
+        3,
+        19
+      ],
+      "score": 1.672685156152048e-08,
+      "signed_score": 1.672685156152048e-08
+    },
+    {
+      "alpha_double_amplitude": -0.03247777676083722,
+      "beta_single_amplitude": -5.0939210932264e-07,
+      "generator": [
+        11,
+        14,
+        15,
+        19,
+        3,
+        19
+      ],
+      "score": 1.654392321031269e-08,
+      "signed_score": 1.654392321031269e-08
+    },
+    {
+      "alpha_double_amplitude": -0.03222188178416141,
+      "beta_single_amplitude": -5.0939210932264e-07,
+      "generator": [
+        1,
+        10,
+        15,
+        19,
+        3,
+        19
+      ],
+      "score": 1.6413572328378732e-08,
+      "signed_score": 1.6413572328378732e-08
+    },
+    {
+      "alpha_double_amplitude": -0.032108937598179565,
+      "beta_single_amplitude": -5.0939210932264e-07,
+      "generator": [
+        1,
+        12,
+        15,
+        17,
+        3,
+        19
+      ],
+      "score": 1.6356039451245712e-08,
+      "signed_score": 1.6356039451245712e-08
+    },
+    {
+      "alpha_double_amplitude": 0.030710640039141462,
+      "beta_single_amplitude": -5.0939210932264e-07,
+      "generator": [
+        6,
+        12,
+        15,
+        18,
+        3,
+        19
+      ],
+      "score": 1.5643757708186595e-08,
+      "signed_score": -1.5643757708186595e-08
+    },
+    {
+      "alpha_double_amplitude": 0.023396144105121912,
+      "beta_single_amplitude": -5.709234353766786e-07,
+      "generator": [
+        10,
+        12,
+        16,
+        18,
+        2,
+        16
+      ],
+      "score": 1.335740696706403e-08,
+      "signed_score": -1.335740696706403e-08
+    },
+    {
+      "alpha_double_amplitude": 0.0229286554341727,
+      "beta_single_amplitude": -5.709234353766786e-07,
+      "generator": [
+        10,
+        12,
+        17,
+        19,
+        2,
+        16
+      ],
+      "score": 1.3090506729046028e-08,
+      "signed_score": -1.3090506729046028e-08
+    }
+  ],
+  "raw_sample_archive": "results/qat_phase_b5_2fe2s/local_sampling/hamiltonian_triple_sparse_screen.npz",
+  "recovery_policy": "frequency-ranked measured support only; no classical determinant padding",
+  "results": [
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 273,
+        "ranking": {
+          "first_seen_shot": {
+            "113663:98299": 0,
+            "129983:98299": 69,
+            "307199:98299": 7,
+            "32767:32767": 1,
+            "571391:98299": 36
+          },
+          "frequency": {
+            "113663:98299": 91,
+            "129983:98299": 56,
+            "307199:98299": 68,
+            "32767:32767": 1727,
+            "571391:98299": 58
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 2000,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 2000
+        },
+        "shots": 2000,
+        "unique_valid_determinants": 5,
+        "valid_shots": 2000
+      },
+      "angle_scale": 0.2,
+      "candidate_id": "hamiltonian_triple_sparse_J4_S0.2",
+      "generator_count": 4,
+      "generators": [
+        [
+          10,
+          14,
+          15,
+          16,
+          2,
+          16
+        ],
+        [
+          12,
+          14,
+          15,
+          18,
+          2,
+          16
+        ],
+        [
+          6,
+          10,
+          15,
+          16,
+          2,
+          16
+        ],
+        [
+          11,
+          14,
+          15,
+          19,
+          2,
+          16
+        ]
+      ],
+      "normalized_angles": [
+        0.2,
+        -0.18347379562098065,
+        0.1809956895151333,
+        0.17901628275487444
+      ],
+      "state_metrics": {
+        "max_probability": 0.8699825636447851,
+        "state_count": 5,
+        "state_norm": 0.9999999999999998
+      },
+      "wall_time_s": 0.028798481000002596
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 848,
+        "ranking": {
+          "first_seen_shot": {
+            "113663:98299": 14,
+            "129983:98299": 7,
+            "307199:98299": 0,
+            "32767:32767": 1,
+            "571391:98299": 10
+          },
+          "frequency": {
+            "113663:98299": 293,
+            "129983:98299": 187,
+            "307199:98299": 203,
+            "32767:32767": 1152,
+            "571391:98299": 165
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 2000,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 2000
+        },
+        "shots": 2000,
+        "unique_valid_determinants": 5,
+        "valid_shots": 2000
+      },
+      "angle_scale": 0.4,
+      "candidate_id": "hamiltonian_triple_sparse_J4_S0.4",
+      "generator_count": 4,
+      "generators": [
+        [
+          10,
+          14,
+          15,
+          16,
+          2,
+          16
+        ],
+        [
+          12,
+          14,
+          15,
+          18,
+          2,
+          16
+        ],
+        [
+          6,
+          10,
+          15,
+          16,
+          2,
+          16
+        ],
+        [
+          11,
+          14,
+          15,
+          19,
+          2,
+          16
+        ]
+      ],
+      "normalized_angles": [
+        0.4,
+        -0.3669475912419613,
+        0.3619913790302666,
+        0.3580325655097489
+      ],
+      "state_metrics": {
+        "max_probability": 0.5670710698914712,
+        "state_count": 5,
+        "state_norm": 0.9999999999999999
+      },
+      "wall_time_s": 0.027952100000000257
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 1441,
+        "ranking": {
+          "first_seen_shot": {
+            "113663:98299": 1,
+            "129983:98299": 2,
+            "307199:98299": 8,
+            "32767:32767": 0,
+            "571391:98299": 15
+          },
+          "frequency": {
+            "113663:98299": 637,
+            "129983:98299": 233,
+            "307199:98299": 394,
+            "32767:32767": 559,
+            "571391:98299": 177
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 2000,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 2000
+        },
+        "shots": 2000,
+        "unique_valid_determinants": 5,
+        "valid_shots": 2000
+      },
+      "angle_scale": 0.6,
+      "candidate_id": "hamiltonian_triple_sparse_J4_S0.6",
+      "generator_count": 4,
+      "generators": [
+        [
+          10,
+          14,
+          15,
+          16,
+          2,
+          16
+        ],
+        [
+          12,
+          14,
+          15,
+          18,
+          2,
+          16
+        ],
+        [
+          6,
+          10,
+          15,
+          16,
+          2,
+          16
+        ],
+        [
+          11,
+          14,
+          15,
+          19,
+          2,
+          16
+        ]
+      ],
+      "normalized_angles": [
+        0.6,
+        -0.5504213868629418,
+        0.5429870685453999,
+        0.5370488482646233
+      ],
+      "state_metrics": {
+        "max_probability": 0.31882112276166324,
+        "state_count": 5,
+        "state_norm": 1.0
+      },
+      "wall_time_s": 0.025742276000002562
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 428,
+        "ranking": {
+          "first_seen_shot": {
+            "113663:557047": 39,
+            "113663:98299": 61,
+            "129983:98299": 40,
+            "192509:98299": 31,
+            "307199:98299": 9,
+            "323519:98299": 111,
+            "32767:32767": 0,
+            "571391:98299": 78,
+            "588797:98299": 126
+          },
+          "frequency": {
+            "113663:557047": 50,
+            "113663:98299": 70,
+            "129983:98299": 64,
+            "192509:98299": 45,
+            "307199:98299": 56,
+            "323519:98299": 45,
+            "32767:32767": 1572,
+            "571391:98299": 58,
+            "588797:98299": 40
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 2000,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 2000
+        },
+        "shots": 2000,
+        "unique_valid_determinants": 9,
+        "valid_shots": 2000
+      },
+      "angle_scale": 0.2,
+      "candidate_id": "hamiltonian_triple_sparse_J8_S0.2",
+      "generator_count": 8,
+      "generators": [
+        [
+          10,
+          14,
+          15,
+          16,
+          2,
+          16
+        ],
+        [
+          12,
+          14,
+          15,
+          18,
+          2,
+          16
+        ],
+        [
+          6,
+          10,
+          15,
+          16,
+          2,
+          16
+        ],
+        [
+          11,
+          14,
+          15,
+          19,
+          2,
+          16
+        ],
+        [
+          10,
+          14,
+          15,
+          16,
+          3,
+          19
+        ],
+        [
+          1,
+          10,
+          15,
+          19,
+          2,
+          16
+        ],
+        [
+          1,
+          12,
+          15,
+          17,
+          2,
+          16
+        ],
+        [
+          6,
+          12,
+          15,
+          18,
+          2,
+          16
+        ]
+      ],
+      "normalized_angles": [
+        0.2,
+        -0.18347379562098065,
+        0.1809956895151333,
+        0.17901628275487444,
+        0.17844498150143653,
+        0.17760579927758832,
+        0.1769832551766748,
+        -0.16927589167554813
+      ],
+      "state_metrics": {
+        "max_probability": 0.7685217403753277,
+        "state_count": 9,
+        "state_norm": 0.9999999999999998
+      },
+      "wall_time_s": 0.02323814700000071
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 1299,
+        "ranking": {
+          "first_seen_shot": {
+            "113663:557047": 0,
+            "113663:98299": 1,
+            "129983:98299": 6,
+            "192509:98299": 27,
+            "307199:98299": 11,
+            "323519:98299": 59,
+            "32767:32767": 3,
+            "571391:98299": 8,
+            "588797:98299": 4
+          },
+          "frequency": {
+            "113663:557047": 119,
+            "113663:98299": 327,
+            "129983:98299": 187,
+            "192509:98299": 98,
+            "307199:98299": 223,
+            "323519:98299": 75,
+            "32767:32767": 701,
+            "571391:98299": 172,
+            "588797:98299": 98
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 2000,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 2000
+        },
+        "shots": 2000,
+        "unique_valid_determinants": 9,
+        "valid_shots": 2000
+      },
+      "angle_scale": 0.4,
+      "candidate_id": "hamiltonian_triple_sparse_J8_S0.4",
+      "generator_count": 8,
+      "generators": [
+        [
+          10,
+          14,
+          15,
+          16,
+          2,
+          16
+        ],
+        [
+          12,
+          14,
+          15,
+          18,
+          2,
+          16
+        ],
+        [
+          6,
+          10,
+          15,
+          16,
+          2,
+          16
+        ],
+        [
+          11,
+          14,
+          15,
+          19,
+          2,
+          16
+        ],
+        [
+          10,
+          14,
+          15,
+          16,
+          3,
+          19
+        ],
+        [
+          1,
+          10,
+          15,
+          19,
+          2,
+          16
+        ],
+        [
+          1,
+          12,
+          15,
+          17,
+          2,
+          16
+        ],
+        [
+          6,
+          12,
+          15,
+          18,
+          2,
+          16
+        ]
+      ],
+      "normalized_angles": [
+        0.4,
+        -0.3669475912419613,
+        0.3619913790302666,
+        0.3580325655097489,
+        0.35688996300287307,
+        0.35521159855517664,
+        0.3539665103533496,
+        -0.33855178335109626
+      ],
+      "state_metrics": {
+        "max_probability": 0.3425842409935123,
+        "state_count": 9,
+        "state_norm": 1.0
+      },
+      "wall_time_s": 0.023469020000000285
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 1839,
+        "ranking": {
+          "first_seen_shot": {
+            "113663:557047": 6,
+            "113663:98299": 10,
+            "129983:98299": 0,
+            "192509:98299": 16,
+            "307199:98299": 1,
+            "323519:98299": 29,
+            "32767:32767": 31,
+            "571391:98299": 3,
+            "588797:98299": 7
+          },
+          "frequency": {
+            "113663:557047": 126,
+            "113663:98299": 644,
+            "129983:98299": 255,
+            "192509:98299": 80,
+            "307199:98299": 353,
+            "323519:98299": 49,
+            "32767:32767": 161,
+            "571391:98299": 215,
+            "588797:98299": 117
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 2000,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 2000
+        },
+        "shots": 2000,
+        "unique_valid_determinants": 9,
+        "valid_shots": 2000
+      },
+      "angle_scale": 0.6,
+      "candidate_id": "hamiltonian_triple_sparse_J8_S0.6",
+      "generator_count": 8,
+      "generators": [
+        [
+          10,
+          14,
+          15,
+          16,
+          2,
+          16
+        ],
+        [
+          12,
+          14,
+          15,
+          18,
+          2,
+          16
+        ],
+        [
+          6,
+          10,
+          15,
+          16,
+          2,
+          16
+        ],
+        [
+          11,
+          14,
+          15,
+          19,
+          2,
+          16
+        ],
+        [
+          10,
+          14,
+          15,
+          16,
+          3,
+          19
+        ],
+        [
+          1,
+          10,
+          15,
+          19,
+          2,
+          16
+        ],
+        [
+          1,
+          12,
+          15,
+          17,
+          2,
+          16
+        ],
+        [
+          6,
+          12,
+          15,
+          18,
+          2,
+          16
+        ]
+      ],
+      "normalized_angles": [
+        0.6,
+        -0.5504213868629418,
+        0.5429870685453999,
+        0.5370488482646233,
+        0.5353349445043095,
+        0.5328173978327649,
+        0.5309497655300243,
+        -0.5078276750266444
+      ],
+      "state_metrics": {
+        "max_probability": 0.31882112276166324,
+        "state_count": 9,
+        "state_norm": 1.0
+      },
+      "wall_time_s": 0.024808366000002025
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 711,
+        "ranking": {
+          "first_seen_shot": {
+            "113663:557047": 29,
+            "113663:98299": 27,
+            "129983:557047": 10,
+            "129983:98299": 6,
+            "192509:557047": 25,
+            "192509:98299": 17,
+            "307199:557047": 151,
+            "307199:98299": 33,
+            "323519:557047": 50,
+            "323519:98299": 38,
+            "32767:32767": 0,
+            "355327:98299": 232,
+            "571391:557047": 119,
+            "571391:98299": 3,
+            "588797:557047": 70,
+            "588797:98299": 28,
+            "683007:98299": 216,
+            "893951:622579": 1054
+          },
+          "frequency": {
+            "113663:557047": 50,
+            "113663:98299": 85,
+            "129983:557047": 49,
+            "129983:98299": 68,
+            "192509:557047": 32,
+            "192509:98299": 51,
+            "307199:557047": 30,
+            "307199:98299": 63,
+            "323519:557047": 26,
+            "323519:98299": 44,
+            "32767:32767": 1289,
+            "355327:98299": 26,
+            "571391:557047": 38,
+            "571391:98299": 55,
+            "588797:557047": 28,
+            "588797:98299": 53,
+            "683007:98299": 12,
+            "893951:622579": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 2000,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 2000
+        },
+        "shots": 2000,
+        "unique_valid_determinants": 18,
+        "valid_shots": 2000
+      },
+      "angle_scale": 0.2,
+      "candidate_id": "hamiltonian_triple_sparse_J16_S0.2",
+      "generator_count": 16,
+      "generators": [
+        [
+          10,
+          14,
+          15,
+          16,
+          2,
+          16
+        ],
+        [
+          12,
+          14,
+          15,
+          18,
+          2,
+          16
+        ],
+        [
+          6,
+          10,
+          15,
+          16,
+          2,
+          16
+        ],
+        [
+          11,
+          14,
+          15,
+          19,
+          2,
+          16
+        ],
+        [
+          10,
+          14,
+          15,
+          16,
+          3,
+          19
+        ],
+        [
+          1,
+          10,
+          15,
+          19,
+          2,
+          16
+        ],
+        [
+          1,
+          12,
+          15,
+          17,
+          2,
+          16
+        ],
+        [
+          6,
+          12,
+          15,
+          18,
+          2,
+          16
+        ],
+        [
+          12,
+          14,
+          15,
+          18,
+          3,
+          19
+        ],
+        [
+          6,
+          10,
+          15,
+          16,
+          3,
+          19
+        ],
+        [
+          11,
+          14,
+          15,
+          19,
+          3,
+          19
+        ],
+        [
+          1,
+          10,
+          15,
+          19,
+          3,
+          19
+        ],
+        [
+          1,
+          12,
+          15,
+          17,
+          3,
+          19
+        ],
+        [
+          6,
+          12,
+          15,
+          18,
+          3,
+          19
+        ],
+        [
+          10,
+          12,
+          16,
+          18,
+          2,
+          16
+        ],
+        [
+          10,
+          12,
+          17,
+          19,
+          2,
+          16
+        ]
+      ],
+      "normalized_angles": [
+        0.2,
+        -0.18347379562098065,
+        0.1809956895151333,
+        0.17901628275487444,
+        0.17844498150143653,
+        0.17760579927758832,
+        0.1769832551766748,
+        -0.16927589167554813,
+        -0.1636998903279212,
+        0.16148886233683857,
+        0.1597227863232475,
+        0.15846431783318546,
+        0.15790886848032876,
+        -0.1510321667934118,
+        -0.1289586654695734,
+        -0.12638188551571097
+      ],
+      "state_metrics": {
+        "max_probability": 0.638991598546576,
+        "state_count": 18,
+        "state_norm": 0.9999999999999996
+      },
+      "wall_time_s": 0.024313613999993322
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 1669,
+        "ranking": {
+          "first_seen_shot": {
+            "113663:557047": 1,
+            "113663:98299": 18,
+            "129983:557047": 21,
+            "129983:98299": 4,
+            "192509:557047": 14,
+            "192509:98299": 33,
+            "307199:557047": 3,
+            "307199:98299": 8,
+            "323519:557047": 43,
+            "323519:98299": 53,
+            "32767:32767": 0,
+            "355327:98299": 5,
+            "571391:557047": 2,
+            "571391:98299": 10,
+            "588797:557047": 67,
+            "588797:98299": 6,
+            "683007:98299": 103,
+            "893951:622579": 12
+          },
+          "frequency": {
+            "113663:557047": 133,
+            "113663:98299": 282,
+            "129983:557047": 69,
+            "129983:98299": 187,
+            "192509:557047": 59,
+            "192509:98299": 113,
+            "307199:557047": 80,
+            "307199:98299": 206,
+            "323519:557047": 40,
+            "323519:98299": 83,
+            "32767:32767": 331,
+            "355327:98299": 20,
+            "571391:557047": 44,
+            "571391:98299": 161,
+            "588797:557047": 49,
+            "588797:98299": 115,
+            "683007:98299": 18,
+            "893951:622579": 10
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 2000,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 2000
+        },
+        "shots": 2000,
+        "unique_valid_determinants": 18,
+        "valid_shots": 2000
+      },
+      "angle_scale": 0.4,
+      "candidate_id": "hamiltonian_triple_sparse_J16_S0.4",
+      "generator_count": 16,
+      "generators": [
+        [
+          10,
+          14,
+          15,
+          16,
+          2,
+          16
+        ],
+        [
+          12,
+          14,
+          15,
+          18,
+          2,
+          16
+        ],
+        [
+          6,
+          10,
+          15,
+          16,
+          2,
+          16
+        ],
+        [
+          11,
+          14,
+          15,
+          19,
+          2,
+          16
+        ],
+        [
+          10,
+          14,
+          15,
+          16,
+          3,
+          19
+        ],
+        [
+          1,
+          10,
+          15,
+          19,
+          2,
+          16
+        ],
+        [
+          1,
+          12,
+          15,
+          17,
+          2,
+          16
+        ],
+        [
+          6,
+          12,
+          15,
+          18,
+          2,
+          16
+        ],
+        [
+          12,
+          14,
+          15,
+          18,
+          3,
+          19
+        ],
+        [
+          6,
+          10,
+          15,
+          16,
+          3,
+          19
+        ],
+        [
+          11,
+          14,
+          15,
+          19,
+          3,
+          19
+        ],
+        [
+          1,
+          10,
+          15,
+          19,
+          3,
+          19
+        ],
+        [
+          1,
+          12,
+          15,
+          17,
+          3,
+          19
+        ],
+        [
+          6,
+          12,
+          15,
+          18,
+          3,
+          19
+        ],
+        [
+          10,
+          12,
+          16,
+          18,
+          2,
+          16
+        ],
+        [
+          10,
+          12,
+          17,
+          19,
+          2,
+          16
+        ]
+      ],
+      "normalized_angles": [
+        0.4,
+        -0.3669475912419613,
+        0.3619913790302666,
+        0.3580325655097489,
+        0.35688996300287307,
+        0.35521159855517664,
+        0.3539665103533496,
+        -0.33855178335109626,
+        -0.3273997806558424,
+        0.32297772467367714,
+        0.319445572646495,
+        0.3169286356663709,
+        0.3158177369606575,
+        -0.3020643335868236,
+        -0.2579173309391468,
+        -0.25276377103142195
+      ],
+      "state_metrics": {
+        "max_probability": 0.1622616695643262,
+        "state_count": 18,
+        "state_norm": 1.0
+      },
+      "wall_time_s": 0.02508895599999761
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 1974,
+        "ranking": {
+          "first_seen_shot": {
+            "113663:557047": 14,
+            "113663:98299": 2,
+            "129983:557047": 142,
+            "129983:98299": 1,
+            "192509:557047": 249,
+            "192509:98299": 39,
+            "307199:557047": 23,
+            "307199:98299": 0,
+            "323519:557047": 583,
+            "323519:98299": 8,
+            "32767:32767": 120,
+            "355327:98299": 458,
+            "571391:557047": 57,
+            "571391:98299": 16,
+            "588797:557047": 80,
+            "588797:98299": 26,
+            "683007:98299": 463,
+            "893951:622579": 1677
+          },
+          "frequency": {
+            "113663:557047": 137,
+            "113663:98299": 622,
+            "129983:557047": 22,
+            "129983:98299": 276,
+            "192509:557047": 10,
+            "192509:98299": 70,
+            "307199:557047": 29,
+            "307199:98299": 411,
+            "323519:557047": 6,
+            "323519:98299": 48,
+            "32767:32767": 26,
+            "355327:98299": 6,
+            "571391:557047": 16,
+            "571391:98299": 175,
+            "588797:557047": 19,
+            "588797:98299": 120,
+            "683007:98299": 6,
+            "893951:622579": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 2000,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 2000
+        },
+        "shots": 2000,
+        "unique_valid_determinants": 18,
+        "valid_shots": 2000
+      },
+      "angle_scale": 0.6,
+      "candidate_id": "hamiltonian_triple_sparse_J16_S0.6",
+      "generator_count": 16,
+      "generators": [
+        [
+          10,
+          14,
+          15,
+          16,
+          2,
+          16
+        ],
+        [
+          12,
+          14,
+          15,
+          18,
+          2,
+          16
+        ],
+        [
+          6,
+          10,
+          15,
+          16,
+          2,
+          16
+        ],
+        [
+          11,
+          14,
+          15,
+          19,
+          2,
+          16
+        ],
+        [
+          10,
+          14,
+          15,
+          16,
+          3,
+          19
+        ],
+        [
+          1,
+          10,
+          15,
+          19,
+          2,
+          16
+        ],
+        [
+          1,
+          12,
+          15,
+          17,
+          2,
+          16
+        ],
+        [
+          6,
+          12,
+          15,
+          18,
+          2,
+          16
+        ],
+        [
+          12,
+          14,
+          15,
+          18,
+          3,
+          19
+        ],
+        [
+          6,
+          10,
+          15,
+          16,
+          3,
+          19
+        ],
+        [
+          11,
+          14,
+          15,
+          19,
+          3,
+          19
+        ],
+        [
+          1,
+          10,
+          15,
+          19,
+          3,
+          19
+        ],
+        [
+          1,
+          12,
+          15,
+          17,
+          3,
+          19
+        ],
+        [
+          6,
+          12,
+          15,
+          18,
+          3,
+          19
+        ],
+        [
+          10,
+          12,
+          16,
+          18,
+          2,
+          16
+        ],
+        [
+          10,
+          12,
+          17,
+          19,
+          2,
+          16
+        ]
+      ],
+      "normalized_angles": [
+        0.6,
+        -0.5504213868629418,
+        0.5429870685453999,
+        0.5370488482646233,
+        0.5353349445043095,
+        0.5328173978327649,
+        0.5309497655300243,
+        -0.5078276750266444,
+        -0.4910996709837635,
+        0.4844665870105157,
+        0.4791683589697424,
+        0.4753929534995563,
+        0.4737266054409862,
+        -0.4530965003802354,
+        -0.38687599640872017,
+        -0.3791456565471329
+      ],
+      "state_metrics": {
+        "max_probability": 0.3188211227616632,
+        "state_count": 18,
+        "state_norm": 1.0000000000000002
+      },
+      "wall_time_s": 0.02399864800000273
+    }
+  ],
+  "schema_version": 1,
+  "selection_policy": "canonical-FCIDUMP signed product of alpha-alpha MP2-like doubles and beta singles; no public or DMRG support used",
+  "shots_per_candidate": 2000,
+  "source_commit": "2a1343a8933e52c719cd751a2f81fb5d26cbb165",
+  "status": "LOCAL_ZERO_HQC_HAMILTONIAN_TRIPLE_SPARSE_SCREEN",
+  "system": "2fe_2s_30e_20o",
+  "wall_time_s": 0.4574876329999995
+}

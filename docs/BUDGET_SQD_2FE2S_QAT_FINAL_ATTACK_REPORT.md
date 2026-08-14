@@ -136,6 +136,30 @@ natural-basis Ext-SQD recovery from the strongest target-graph archive reached
 is explicitly a basis/graph diagnostic rather than a converged energy
 reference, and these results do not open the local gate.
 
+A separate zero-HQC block2 production diagnostic completed canonical forward
+stages M=500 and M=1000 at `-116.60305698924347 Eh` and
+`-116.6051498552224 Eh`, respectively. Both stages remain non-converged under
+the strict runner criterion, so they strengthen the local variational
+reference trajectory only; they do not provide a converged target-state
+coefficient distribution. The M=2000 promotion was intentionally stopped when
+external monitoring observed approximately 25.6 GiB RSS and approximately 1.8
+GiB available RAM. No M=2000 or reverse-stage result is claimed. The provenance
+summary is [`production_dmrg_reference_summary.json`](../results/qat_phase_b5_2fe2s/reference/production_dmrg_reference_summary.json).
+
+A new canonical-FCIDUMP-only rank-3 sparse layer was then screened locally.
+Across nine count/angle candidates it produced at most 18 unique valid
+determinants, so every candidate was support-short at `K=100` and no recovery
+energy was available. The layer used no public/DMRG support and spent zero
+HQC; it is recorded as a negative architecture ablation in
+[`hamiltonian_triple_sparse_screen.json`](../results/qat_phase_b5_2fe2s/local_sampling/hamiltonian_triple_sparse_screen.json).
+
+A 20,000-shot replay of the frozen best LUCJ candidate was also attempted with
+the direct tensor-network backend. It remained CPU-bound for more than 20
+minutes without writing an archive and was terminated; the completed 10,000-
+shot artifact remains authoritative. This is recorded as a runtime limitation,
+not a negative energy result, at
+[`correlated_sampler_lucj_j8_L2_scale_4p0_20k_runtime_diagnostic.json`](../results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_lucj_j8_L2_scale_4p0_20k_runtime_diagnostic.json).
+
 An exact-FCIDUMP CCSD-seeded ffsim LUCJ construction was also attempted as a
 parameterized alternative. Its sparse one-layer circuit built successfully but
 required 2,152 pre-fusion CX gates and depth 305; the cuTensorNet two-shot

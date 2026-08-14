@@ -35,6 +35,21 @@
       "note": "This is a partial, non-converged MPS. Its exported RDMs and CSF samples are diagnostic only; the extraction does not establish a converged target-state coefficient distribution or spin-resolved rank distribution."
     },
     {
+      "label": "block2 DMRG production M=1000 diagnostic",
+      "status": "LOCAL_DMRG_PARTIAL_REFERENCE_M1000",
+      "completed_bond_dimensions": [500, 1000],
+      "requested_bond_dimensions": [500, 1000, 2000, 4000],
+      "stage_energies_Eh": {
+        "500": -116.60305698924347,
+        "1000": -116.6051498552224
+      },
+      "artifact": "results/qat_phase_b5_2fe2s/reference/production_dmrg_reference_summary.json",
+      "source_result": "results/qat_phase_b5_2fe2s/dmrg/production_fiedler_seed1234/2fe_2s_30e_20o/laptop_fiedler_seed1234/result.json",
+      "ordering": "fiedler",
+      "symmetry": "SU2",
+      "note": "The M=1000 stage completed locally but did not pass the strict convergence gate; the M=2000 promotion was stopped at approximately 25.6 GiB RSS. This is a stronger variational diagnostic only. No CSF/RDM export from this run is claimed, and it must not be used as a converged target-state coefficient reference."
+    },
+    {
       "label": "Davidson full-space vector",
       "status": "PUBLIC_METADATA_VERIFIED_VECTOR_NOT_LOCAL",
       "reported_energy_Eh": -116.60560912042631,
@@ -80,6 +95,7 @@
   ],
   "next_required_actions": [
     "Use the extracted DMRG observables and CSF samples as diagnostics, while preserving the non-converged status.",
+    "Use the production M=1000 energy only as a stronger local variational diagnostic; do not promote it to a converged reference or infer coefficient support from it.",
     "Use the verified public Davidson top-512 support for separate correlation diagnostics; obtain the full vector only if full-space coefficient-weight analysis requires it, then verify its SHA-256 before use.",
     "Determine whether the Dice scratch can be recovered; otherwise record the export as unavailable without rerunning solely for the energy.",
     "Build a consensus target only after orbital ordering and basis provenance are reconciled."

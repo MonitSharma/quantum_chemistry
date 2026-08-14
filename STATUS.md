@@ -175,6 +175,23 @@ recovery reached `-116.31546282792279 Eh` at 2,099 returned determinants. The
 canonical measured-support EN recovery at `-116.398650660827 Eh` remains the
 strongest local endpoint. No new emulator or physical execution is authorized.
 
+A separate zero-HQC block2 production diagnostic completed M=500 and M=1000
+at `-116.60305698924347 Eh` and `-116.6051498552224 Eh`. These are stronger
+non-converged variational diagnostics only. The M=2000 promotion was stopped
+for memory safety at approximately 25.6 GiB RSS; no M=2000 or reverse result is
+claimed. The local sampler gate remains closed and emulator/physical execution
+remains disabled.
+
+A new canonical-FCIDUMP-only rank-3 sparse sampler produced at most 18 unique
+valid determinants across nine bounded candidates; all were support-short at
+`K=100`. It is a negative zero-HQC architecture ablation, and the gate remains
+closed.
+
+A 20,000-shot replay of the frozen best LUCJ candidate was terminated after
+more than 20 minutes without writing an archive. The completed 10,000-shot
+artifact remains authoritative; the replay is recorded only as a zero-HQC
+runtime diagnostic.
+
 The latest zero-HQC ensemble ablation combined the covariance and held-out
 guided-support measured archives. It reached `-116.37919522804992 Eh` at
 K=2,500 and `-116.39614431688385 Eh` in the matched 99-anchor, eight-iteration

@@ -102,6 +102,24 @@ still below the canonical measured-support recovery result. The partial MPS
 was used for graph/basis diagnostics only, not as a converged energy reference
 or as a source of recovery determinants.
 
+A separate zero-HQC block2 production diagnostic completed the canonical
+2Fe–2S forward stages M=500 and M=1000 at `-116.60305698924347 Eh` and
+`-116.6051498552224 Eh`. Both remain non-converged diagnostic variational
+states; the M=2000 promotion was stopped for memory safety at approximately
+25.6 GiB RSS. This does not change the `LOCAL_SAMPLER_WEAK` state or authorize
+emulator/physical execution. See
+[`production_dmrg_reference_summary.json`](results/qat_phase_b5_2fe2s/reference/production_dmrg_reference_summary.json).
+
+The subsequent canonical-FCIDUMP-only rank-3 sparse sampler was also negative:
+its nine bounded candidates produced at most 18 unique valid determinants and
+were all support-short at `K=100`. It spent zero HQC and is recorded at
+[`hamiltonian_triple_sparse_screen.json`](results/qat_phase_b5_2fe2s/local_sampling/hamiltonian_triple_sparse_screen.json).
+
+A 20,000-shot replay of the frozen best LUCJ candidate was stopped after more
+than 20 minutes without producing an archive; the completed 10,000-shot result
+remains authoritative. This zero-HQC runtime limitation is recorded in
+[`correlated_sampler_lucj_j8_L2_scale_4p0_20k_runtime_diagnostic.json`](results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_lucj_j8_L2_scale_4p0_20k_runtime_diagnostic.json).
+
 The subsequent zero-HQC two-stratum sampler-ensemble ablation also remained
 negative. Combining the 10,000-shot covariance sampler with the held-out
 guided-support sampler reached `-116.37919522804992 Eh` at K=2,500, `1.287 mHa`

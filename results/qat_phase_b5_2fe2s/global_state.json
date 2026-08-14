@@ -111,7 +111,12 @@
     "local_backend_repair": "results/qat_phase_b5_2fe2s/local_sampling/local_backend_repair.json",
     "final_attack_report": "docs/BUDGET_SQD_2FE2S_QAT_FINAL_ATTACK_REPORT.md",
     "final_attack_validation": "results/qat_phase_b5_2fe2s/validation/final_attack_validation.json",
-    "public_davidson_source_commit": "22c3ff682752f49159d8c1a9bc305507857ec20c"
+    "public_davidson_source_commit": "22c3ff682752f49159d8c1a9bc305507857ec20c",
+    "production_dmrg_reference_summary": "results/qat_phase_b5_2fe2s/reference/production_dmrg_reference_summary.json",
+    "production_dmrg_result": "results/qat_phase_b5_2fe2s/dmrg/production_fiedler_seed1234/2fe_2s_30e_20o/laptop_fiedler_seed1234/result.json",
+    "hamiltonian_triple_sparse_screen": "results/qat_phase_b5_2fe2s/local_sampling/hamiltonian_triple_sparse_screen.json",
+    "hamiltonian_triple_sparse_runner": "scripts/qat_phase_b5/run_hamiltonian_triple_sparse_screen.py",
+    "lucj_20k_runtime_diagnostic": "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_lucj_j8_L2_scale_4p0_20k_runtime_diagnostic.json"
   },
   "next_gate": "LOCAL_CORRELATED_SAMPLER_GATE",
   "next_actions": [
@@ -120,5 +125,8 @@
     "Do not treat the MP2-initialized LUCJ or MP2-derived fixed-Givens Jastrow screens as successful: both were support-short at K=100, and the full measured-support recovery path is computationally expensive and weaker in its bounded comparison.",
     "Do not request emulator costing or submit emulator/physical jobs until the local correlated-sampler gate is met."
     ,"The two-stratum measured-support ensemble was tested with independent Rayleigh replay and did not improve the certified single-stratum recovery; treat it as a negative ablation. Future work must change the sampler/recovery mechanism rather than pool these same streams."
+    ,"A zero-HQC block2 production DMRG diagnostic completed M=500 and M=1000 at -116.60305698924347 Eh and -116.6051498552224 Eh respectively; the M=2000 promotion was stopped for memory safety. This strengthens the local variational reference only and does not change LOCAL_SAMPLER_WEAK or authorize execution."
+    ,"A new canonical-FCIDUMP-only rank-3 sparse layer produced at most 18 unique valid determinants across nine angle/count candidates and had no K=100 support; it is a negative sampler ablation and does not open the local gate."
+    ,"A 20,000-shot replay of the frozen best LUCJ candidate was terminated after more than 20 minutes without an archive; the prior completed 10,000-shot result remains authoritative, and this is recorded only as a zero-HQC runtime diagnostic."
   ]
 }

@@ -42,6 +42,9 @@ def main() -> int:
     state_path = ROOT / "results/qat_phase_b5_2fe2s/global_state.json"
     env_path = ROOT / "results/qat_phase_b5_2fe2s/phase_a_environment.json"
     inventory_path = ROOT / "results/qat_phase_b5_2fe2s/reference/REFERENCE_INVENTORY.json"
+    production_dmrg_summary_path = ROOT / "results/qat_phase_b5_2fe2s/reference/production_dmrg_reference_summary.json"
+    triple_screen_path = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/hamiltonian_triple_sparse_screen.json"
+    lucj_runtime_path = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_lucj_j8_L2_scale_4p0_20k_runtime_diagnostic.json"
     support_path = ROOT / "results/qat_phase_b5_2fe2s/correlations/support_gap_metrics.json"
     diagnostic_path = ROOT / "results/qat_phase_b5_2fe2s/correlations/dmrg_partial_correlation_diagnostic.json"
     extraction_path = ROOT / "results/qat_phase_b5_2fe2s/dmrg/dmrg_reference_extraction.json"
@@ -152,6 +155,9 @@ def main() -> int:
     state = read_json(state_path, errors)
     env = read_json(env_path, errors)
     inventory = read_json(inventory_path, errors)
+    production_dmrg = read_json(production_dmrg_summary_path, errors)
+    triple_screen = read_json(triple_screen_path, errors)
+    lucj_runtime = read_json(lucj_runtime_path, errors)
     support = read_json(support_path, errors)
     diagnostic = read_json(diagnostic_path, errors)
     extraction = read_json(extraction_path, errors)
@@ -206,6 +212,34 @@ def main() -> int:
         errors.append("reference inventory must remain explicitly incomplete until a certified reference exists")
     if extraction.get("status") != "PARTIAL_MPS_ANALYSIS_COMPLETE":
         errors.append("DMRG extraction status is missing or falsely promoted")
+    if production_dmrg.get("status") != "LOCAL_DMRG_PARTIAL_REFERENCE_M1000":
+        errors.append("production DMRG summary is missing or falsely promoted")
+    if production_dmrg.get("canonical_fcidump_sha256") != EXPECTED_FCIDUMP_SHA:
+        errors.append("production DMRG summary has the wrong canonical FCIDUMP hash")
+    if production_dmrg.get("completed_forward_bond_dimensions") != [500, 1000]:
+        errors.append("production DMRG summary does not record exactly the completed M=500/M=1000 stages")
+    if production_dmrg.get("completed_stage_energies_Eh", {}).get("1000") != -116.6051498552224:
+        errors.append("production DMRG M=1000 energy does not match the recorded result")
+    production_result_ref = production_dmrg.get("source_result")
+    production_result_path = ROOT / Path(production_result_ref) if isinstance(production_result_ref, str) else None
+    if production_result_path is None or not production_result_path.is_file() or sha256(production_result_path) != production_dmrg.get("source_result_sha256"):
+        errors.append("production DMRG source-result hash does not verify")
+    production_resources = production_dmrg.get("resource_observation", {})
+    if production_resources.get("emulator_hqc") != 0 or production_resources.get("physical_hqc") != 0 or production_resources.get("provider_calls") != 0:
+        errors.append("production DMRG summary reports unexpected quantum/provider activity")
+    if triple_screen.get("status") != "LOCAL_ZERO_HQC_HAMILTONIAN_TRIPLE_SPARSE_SCREEN":
+        errors.append("Hamiltonian triple sparse screen is missing or falsely promoted")
+    if triple_screen.get("fcidump_sha256") != EXPECTED_FCIDUMP_SHA:
+        errors.append("Hamiltonian triple sparse screen has the wrong canonical FCIDUMP hash")
+    if any(triple_screen.get(key) != 0 for key in ("new_emulator_hqc", "new_physical_hqc", "provider_calls")):
+        errors.append("Hamiltonian triple sparse screen reports quantum/provider activity")
+    triple_results = triple_screen.get("results", [])
+    if len(triple_results) != 9 or any(row.get("analysis", {}).get("unique_valid_determinants", 0) >= 100 for row in triple_results):
+        errors.append("Hamiltonian triple sparse screen does not preserve its nine support-short candidates")
+    if lucj_runtime.get("status") != "LOCAL_ZERO_HQC_CORRELATED_SAMPLER_RUNTIME_LIMIT" or lucj_runtime.get("completed_candidates") != 0 or lucj_runtime.get("raw_sample_archive_written") is not False:
+        errors.append("20,000-shot LUCJ runtime diagnostic is missing or inconsistent")
+    if any(lucj_runtime.get(key) != 0 for key in ("provider_calls", "new_emulator_hqc", "new_physical_hqc")):
+        errors.append("20,000-shot LUCJ runtime diagnostic reports quantum/provider activity")
     if diagnostic.get("occupation", {}).get("spin_resolved_status") != "UNAVAILABLE_FROM_SU2_EXPORT":
         errors.append("spin-resolved DMRG rank data must remain unavailable for the SU(2) export")
 
