@@ -272,6 +272,18 @@ diagnostic, not a QAT-ready result. See
 and
 [`ccsd_factorized_lucj_screen.json`](results/qat_phase_b5_2fe2s/local_sampling/ccsd_factorized_lucj_screen.json).
 
+Increasing the factorized LUCJ orbital-rotation budget to 20 was tested as a
+bounded follow-up. The 40-qubit Aer MPS run remained CPU-bound for about ten
+minutes without returning counts, so it was stopped without claiming samples;
+the runtime diagnostic is
+[`ccsd_factorized_lucj_g20_1k_runtime_diagnostic.json`](results/qat_phase_b5_2fe2s/local_sampling/ccsd_factorized_lucj_g20_1k_runtime_diagnostic.json).
+Separately, locally optimizing eight Hamiltonian-ranked double-rotation angles
+produced only 31 unique determinants and was support-short at `K=100` and
+`K=500`; its optimized energy was `-116.08041656238848 Eh`, far below the
+`-116.58 Eh` local gate. This zero-HQC optimization diagnostic is recorded in
+[`locally_optimized_double_sparse_g8_5k.json`](results/qat_phase_b5_2fe2s/local_sampling/locally_optimized_double_sparse_g8_5k.json)
+and does not authorize execution.
+
 ## Current v3 confirmation gate
 
 Protocol v3 is a new prospective study, not a rewrite of v2. It tests only the

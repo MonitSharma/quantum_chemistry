@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "status": "LOCAL_ZERO_HQC_CCSD_FACTORIZED_LUCJ_RUNTIME_DIAGNOSTIC",
+  "system": "2fe_2s_30e_20o",
+  "source_commit": "1a3a423d8757ca7f120752195827a12dab356719",
+  "command": "run_ccsd_factorized_lucj_screen.py --shots 1000 --max-givens 20 --output ccsd_factorized_lucj_g20_1k.json",
+  "shots_requested_per_candidate": 1000,
+  "candidate_count": 3,
+  "orb_rot_max_givens_per_layer": 20,
+  "backend": "Qiskit Aer matrix_product_state CPU",
+  "observed_runtime_bound_s": 585,
+  "raw_result_written": false,
+  "new_emulator_hqc": 0,
+  "new_physical_hqc": 0,
+  "provider_calls": 0,
+  "stop_reason": "The 40-qubit factorized LUCJ local run remained CPU-bound for approximately ten minutes without returning counts or writing an archive, so the exact process was stopped at the bounded diagnostic limit.",
+  "interpretation": "No scientific energy, support, or validity result is claimed. Increasing the orbital-rotation budget makes this factorized path impractical in the current local environment; it does not open the local correlated-sampler gate and does not authorize emulator or physical execution."
+}

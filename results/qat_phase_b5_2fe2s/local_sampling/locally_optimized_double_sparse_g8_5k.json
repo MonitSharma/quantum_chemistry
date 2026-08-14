@@ -1,0 +1,188 @@
+{
+  "analysis": {
+    "fixed_budget_variational": {
+      "100": {
+        "status": "support_shortfall"
+      },
+      "500": {
+        "status": "support_shortfall"
+      }
+    },
+    "mixed_spin_valid_shots": 4241,
+    "ranking": {
+      "first_seen_shot": {
+        "106495:217087": 845,
+        "106495:309247": 270,
+        "106495:419839": 20,
+        "159743:49151": 1362,
+        "159743:90111": 29,
+        "176127:217087": 331,
+        "176127:309247": 93,
+        "176127:350207": 1,
+        "217087:106495": 1055,
+        "217087:176127": 553,
+        "217087:217087": 4,
+        "233471:366591": 849,
+        "233471:436223": 2584,
+        "233471:477183": 9,
+        "292863:49151": 30,
+        "309247:106495": 547,
+        "309247:176127": 632,
+        "309247:309247": 45,
+        "32767:32767": 5,
+        "350207:176127": 2,
+        "366591:233471": 2451,
+        "366591:436223": 28,
+        "419839:106495": 17,
+        "436223:366591": 8,
+        "477183:233471": 63,
+        "49151:159743": 1324,
+        "49151:292863": 3,
+        "49151:90111": 492,
+        "493567:493567": 70,
+        "90111:159743": 0,
+        "90111:49151": 806
+      },
+      "frequency": {
+        "106495:217087": 3,
+        "106495:309247": 4,
+        "106495:419839": 267,
+        "159743:49151": 5,
+        "159743:90111": 535,
+        "176127:217087": 6,
+        "176127:309247": 1,
+        "176127:350207": 266,
+        "217087:106495": 3,
+        "217087:176127": 2,
+        "217087:217087": 325,
+        "233471:366591": 4,
+        "233471:436223": 1,
+        "233471:477183": 169,
+        "292863:49151": 430,
+        "309247:106495": 4,
+        "309247:176127": 3,
+        "309247:309247": 217,
+        "32767:32767": 759,
+        "350207:176127": 257,
+        "366591:233471": 1,
+        "366591:436223": 151,
+        "419839:106495": 282,
+        "436223:366591": 143,
+        "477183:233471": 180,
+        "49151:159743": 1,
+        "49151:292863": 416,
+        "49151:90111": 13,
+        "493567:493567": 82,
+        "90111:159743": 462,
+        "90111:49151": 8
+      },
+      "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+      "invalid_shots": 0,
+      "observed_shots": 5000,
+      "particle_valid_rate": 1.0,
+      "valid_shots": 5000
+    },
+    "unique_valid_determinants": 31,
+    "valid_shots": 5000
+  },
+  "backend": "exact sparse fixed-sector determinant rotation",
+  "command": "/mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/scripts/qat_phase_b5/run_locally_optimized_double_sparse_screen.py --shots 5000 --generator-count 8 --angle-scale 0.30 --max-iterations 20 --output results/qat_phase_b5_2fe2s/local_sampling/locally_optimized_double_sparse_g8_5k.json",
+  "environment": {
+    "numpy": "2.4.6",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "python": "3.11.13 (main, Jun  4 2025, 08:57:29) [GCC 11.4.0]"
+  },
+  "fcidump_sha256": "adb401872023da5b0345ac473a121961d0553f9ddaaa808072423b0a6b24b2aa",
+  "fcidump_source": "results/qat_phase_b5_2fe2s/reference/public_natural_orbital.fcidump",
+  "generator_count": 8,
+  "generators": [
+    [
+      13,
+      16,
+      14,
+      15
+    ],
+    [
+      14,
+      15,
+      13,
+      16
+    ],
+    [
+      12,
+      17,
+      14,
+      15
+    ],
+    [
+      14,
+      15,
+      12,
+      17
+    ],
+    [
+      12,
+      17,
+      13,
+      16
+    ],
+    [
+      13,
+      16,
+      12,
+      17
+    ],
+    [
+      11,
+      18,
+      14,
+      15
+    ],
+    [
+      14,
+      15,
+      11,
+      18
+    ]
+  ],
+  "initial_angles": [
+    0.3,
+    0.3,
+    -0.27017357453005436,
+    -0.27017357453005436,
+    0.261395678567315,
+    0.261395678567315,
+    -0.2144165118065887,
+    -0.2144165118065887
+  ],
+  "initial_energy_Eh": -115.93400941537931,
+  "new_emulator_hqc": 0,
+  "new_physical_hqc": 0,
+  "optimization_policy": "Powell optimization of the sparse product-rotation angles against the exact local FCIDUMP expectation value",
+  "optimized_angles": [
+    0.0635053976900449,
+    0.06350405762405577,
+    -0.04602311827244828,
+    -0.046056775782066225,
+    0.6765140420107381,
+    0.6765012535244068,
+    -0.6313151570752713,
+    -0.6313053057713767
+  ],
+  "optimized_energy_Eh": -116.08041656238848,
+  "optimizer_evaluations": 424,
+  "optimizer_message": "Optimization terminated successfully.",
+  "optimizer_success": true,
+  "provider_calls": 0,
+  "raw_sample_archive": "results/qat_phase_b5_2fe2s/local_sampling/locally_optimized_double_sparse_g8_5k.npz",
+  "recovery_policy": "frequency-ranked measured support only; no external determinant padding",
+  "schema_version": 1,
+  "selection_policy": "top canonical-FCIDUMP mixed-spin MP2 amplitudes; Hamiltonian only, no public or DMRG determinant support",
+  "shots": 5000,
+  "source_commit": "1a3a423d8757ca7f120752195827a12dab356719",
+  "state_count": 38,
+  "state_norm": 1.0000000000000004,
+  "status": "LOCAL_ZERO_HQC_LOCALLY_OPTIMIZED_DOUBLE_SPARSE_SCREEN",
+  "system": "2fe_2s_30e_20o",
+  "wall_time_s": 1.6137695779999888
+}

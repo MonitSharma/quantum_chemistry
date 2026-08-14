@@ -1,15 +1,17 @@
 {
   "schema_version": 1,
   "latest_experiment": {
-    "name": "ccsd_factorized_lucj_screen",
-    "status": "SUPPORT_COLLAPSE",
-    "shots_per_candidate": 500,
-    "candidate_count": 3,
-    "particle_sector_valid_shots_per_candidate": 500,
-    "unique_valid_determinants_per_candidate": 1,
+    "name": "locally_optimized_double_sparse_g8",
+    "status": "COMPLETED_BELOW_LOCAL_GATE_SUPPORT_SHORT",
+    "shots": 5000,
+    "unique_valid_determinants": 31,
+    "optimized_energy_Eh": -116.08041656238848,
+    "fixed_budget_K100": "support_shortfall",
+    "fixed_budget_K500": "support_shortfall",
     "gate_decision": "KEEP_LOCAL_CORRELATED_SAMPLER_GATE_CLOSED",
-    "artifact": "results/qat_phase_b5_2fe2s/local_sampling/ccsd_factorized_lucj_screen.json",
-    "runner": "scripts/qat_phase_b5/run_ccsd_factorized_lucj_screen.py"
+    "artifact": "results/qat_phase_b5_2fe2s/local_sampling/locally_optimized_double_sparse_g8_5k.json",
+    "runner": "scripts/qat_phase_b5/run_locally_optimized_double_sparse_screen.py",
+    "factorized_lucj_g20_runtime_diagnostic": "results/qat_phase_b5_2fe2s/local_sampling/ccsd_factorized_lucj_g20_1k_runtime_diagnostic.json"
   },
   "latest_recovery_experiment": {
     "name": "higher_rank_recovery_core1000",
@@ -197,6 +199,9 @@
     "ccsd_seeded_lucj_runtime_diagnostic": "results/qat_phase_b5_2fe2s/local_sampling/ccsd_seeded_lucj_runtime_diagnostic.json",
     "ccsd_factorized_lucj_runner": "scripts/qat_phase_b5/run_ccsd_factorized_lucj_screen.py",
     "ccsd_factorized_lucj_screen": "results/qat_phase_b5_2fe2s/local_sampling/ccsd_factorized_lucj_screen.json",
+    "ccsd_factorized_lucj_g20_runtime_diagnostic": "results/qat_phase_b5_2fe2s/local_sampling/ccsd_factorized_lucj_g20_1k_runtime_diagnostic.json",
+    "locally_optimized_double_sparse_runner": "scripts/qat_phase_b5/run_locally_optimized_double_sparse_screen.py",
+    "locally_optimized_double_sparse_screen": "results/qat_phase_b5_2fe2s/local_sampling/locally_optimized_double_sparse_g8_5k.json",
     "correlated_sampler_cross8_angle_sweep_summary": "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_cross8_angle_sweep_summary.json",
     "correlated_sampler_cross8_angle_sweep_artifacts": [
       "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_cross8_scale_0p25.json",
@@ -231,6 +236,8 @@
       ,"The matched HCI_TOP_B core-500 recovery reached -116.38198929483468 Eh at K=2500 with 2092 mixed-spin and 1363 rank-3-plus determinants. It is weaker than the EN core-500 trajectory and does not open the local gate."
       ,"The manifest-enabled EN continuation from the same 99-determinant measured anchor reached -116.41541275883344 Eh at K=15000 with residual 2.1725441789031477e-13, 12381 rank-3-plus determinants, and 13744 mixed-spin determinants. It improved K=10000 by 4.296 mHa but required 4935.5 seconds and remains 164.587 mHa above the local gate; future work should prioritize sampler quality or recovery scalability over routine HQC execution."
       ,"A core-1000 continuation to K=15000 was stopped at the explicit 90-minute zero-HQC local bound without writing an archive. It is recorded in higher_rank_recovery_runtime_diagnostics.json only; no energy or determinant basis is claimed, and the completed core-1000 K=10000 endpoint remains authoritative."
+      ,"Increasing the factorized CCSD-seeded LUCJ orbital-rotation budget to 20 left the 40-qubit Aer MPS path CPU-bound for approximately ten minutes without an archive; no sample or energy is claimed, and the runtime diagnostic does not open the local gate."
+      ,"A bounded local Powell optimization of eight canonical-FCIDUMP-ranked mixed-spin double-rotation angles reached -116.08041656238848 Eh in the optimized sparse state but produced only 31 unique measured determinants, leaving K=100 and K=500 support-short. It is a zero-HQC negative optimization diagnostic with no public or DMRG determinant injection."
       ,"The two-layer cross-spin J8 sampler follow-up was rerun through the corrected layer-count path using the exact sparse joint-state fallback. Its state exceeded the explicit 2,000,000-determinant bound before sampling, so it is a runtime diagnostic only and does not open the local gate."
       ,"After restoring the pinned CUDA-Q 0.15.0 environment, matched 2,000-shot J8 depth screens produced 601 versus 1366 unique determinants for L1 versus L2. Matched EN K=2500 recovery reached -116.39612357383308 Eh for L1 and -116.39596855859679 Eh for L2; the extra layer worsened the downstream endpoint by 0.155 mHa, so L2 is not promoted."
       ,"The expanded-DMRG graph angle/ordering screen remained negative: g_j_g at scales 0.25, 1.0, and 2.0 reached K=100 energies -116.23195093825761 Eh, -116.23501765254633 Eh, and -116.22778012720282 Eh, all support-short at K=500; canonical LUCJ ordering produced only seven unique determinants. No HQC or provider calls were used."

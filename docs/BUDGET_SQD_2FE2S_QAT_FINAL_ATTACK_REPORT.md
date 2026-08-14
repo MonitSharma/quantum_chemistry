@@ -265,6 +265,20 @@ The runner and raw archive are
 and
 [`ccsd_factorized_lucj_screen.json`](../results/qat_phase_b5_2fe2s/local_sampling/ccsd_factorized_lucj_screen.json).
 
+Increasing the factorized LUCJ orbital-rotation budget to 20 was tested as a
+bounded follow-up. The 40-qubit Aer MPS run remained CPU-bound for about ten
+minutes without returning counts, so it was stopped without claiming samples;
+this is preserved in
+[`ccsd_factorized_lucj_g20_1k_runtime_diagnostic.json`](../results/qat_phase_b5_2fe2s/local_sampling/ccsd_factorized_lucj_g20_1k_runtime_diagnostic.json).
+As a separate local-optimization diagnostic, eight canonical-FCIDUMP-ranked
+mixed-spin double-rotation angles were optimized against the exact local
+FCIDUMP expectation value. The optimized sparse state had only 31 unique
+determinants, was support-short at both `K=100` and `K=500`, and had optimized
+energy `-116.08041656238848 Eh`; no public or DMRG determinants were inserted.
+The artifact is
+[`locally_optimized_double_sparse_g8_5k.json`](../results/qat_phase_b5_2fe2s/local_sampling/locally_optimized_double_sparse_g8_5k.json).
+Neither diagnostic opens the local correlated-sampler gate.
+
 The retained M=1000 DMRG scratch was reopened read-only for CSF export. Both a
 `1e-4` cutoff/10,000-CSF attempt and a `1e-2` cutoff/5,000-CSF attempt were
 CPU-bound for approximately nine and five minutes, respectively, without
