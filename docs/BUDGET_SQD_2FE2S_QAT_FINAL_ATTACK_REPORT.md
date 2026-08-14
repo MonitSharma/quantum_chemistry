@@ -589,6 +589,15 @@ graph was also generated, but its four-candidate CUDA-Q MPS screen reached the
 900-second local runtime bound without writing samples. These results are
 recorded as negative or runtime diagnostics and do not open the local gate.
 
+The Dice path screen was then extended to larger angles. At scale `0.15`, the
+best `G128/L2` candidate produced 377 unique measured determinants and one
+held-out hit, leaving the `K=500` recovery support-short; scale `0.20` exceeded
+the explicit two-million-state bound. A separate exact-sparse Dice covariance
+G-J-G continuation tested 12 candidates, but every candidate exceeded that
+same state bound before sampling. These are bounded zero-HQC diagnostics, not
+energy or recovery results, and the `LOCAL_CORRELATED_SAMPLER_GATE` remains
+closed.
+
 22. **Any local candidate reached -116.55:** No.
 23. **Any local candidate reached -116.58:** No.
 24. **Any local candidate reached -116.60:** No.

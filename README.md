@@ -61,6 +61,11 @@ mass. Dice-guided HF-path and transition-edge screens remained support-short
 with zero held-out hits; the Dice-derived MPS covariance screen reached its
 900-second local runtime bound without samples. These artifacts strengthen the
 reference diagnosis but do not open the emulator or physical gates.
+The larger-angle Dice path continuation reached 377 unique determinants with
+one held-out hit at scale 0.15 and hit the explicit two-million-state bound at
+scale 0.20; an exact-sparse Dice covariance G-J-G continuation hit that bound
+for all 12 candidates before sampling. These remain zero-HQC diagnostics and
+do not open the local sampler gate.
 Follow-up canonical screens at J8/L2 scales 6 and 8 and J16/L2 scale 4
 produced finite direct K=100 endpoints, but all remained support-short at
 K=500. The bounded recovery-axis result therefore still favors

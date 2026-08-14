@@ -221,3 +221,9 @@ and the covariance-graph G-J-G MPS screen reached its 900-second local runtime
 bound without an archive. These are reference/design diagnostics only; the
 state remains `LOCAL_SAMPLER_WEAK` and no emulator or physical execution is
 authorized.
+
+The follow-up larger-angle Dice path screen produced 377 unique determinants
+and one held-out hit at scale 0.15, remained support-short at K=500, and hit
+the two-million-state bound at scale 0.20. The exact-sparse Dice covariance
+G-J-G continuation hit the same bound for all 12 candidates before sampling.
+Both are recorded as bounded zero-HQC runtime/support diagnostics only.
