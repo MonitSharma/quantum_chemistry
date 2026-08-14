@@ -46,6 +46,8 @@
     "large_support_recovery_deep_5000": "results/qat_phase_b5_2fe2s/recovery/large_support_recovery_deep_5000.json",
     "large_support_recovery_full_2500": "results/qat_phase_b5_2fe2s/recovery/large_support_recovery_full_measured_2500_one_iter.json",
     "large_support_recovery_full_runtime_diagnostic": "results/qat_phase_b5_2fe2s/recovery/large_support_recovery_full_measured_runtime_diagnostic.json",
+    "canonical_givens_double_sparse_recovery_2500": "results/qat_phase_b5_2fe2s/recovery/canonical_givens_double_sparse_g8_d32_recovery_2500.json",
+    "canonical_givens_double_sparse_recovery_5000": "results/qat_phase_b5_2fe2s/recovery/canonical_givens_double_sparse_g8_d32_recovery_5000.json",
     "guided_support_sampler_j8_l1": "results/qat_phase_b5_2fe2s/local_sampling/guided_support_sampler_J8_L1_S4_1k.json",
     "mp2_initialized_lucj_screen": "results/qat_phase_b5_2fe2s/local_sampling/mp2_initialized_lucj_screen.json",
     "mp2_jastrow_fixed_givens_screen": "results/qat_phase_b5_2fe2s/local_sampling/mp2_jastrow_fixed_givens_screen.json",
@@ -192,5 +194,6 @@
      ,"A one-candidate CUDA-Q cuTensorNet adaptive-Jastrow smoke failed with CUTENSORNET_STATUS_INSUFFICIENT_WORKSPACE followed by a segmentation fault before writing samples. It used zero HQC and is recorded only as a simulator/runtime diagnostic; no adaptive candidate is promoted."
      ,"A zero-HQC 10,000-shot continuation of the strongest canonical G8-D32 Givens-double-Givens candidate produced 1,357 unique valid determinants and 6,953 mixed-spin valid shots, but only -116.27652453047635 Eh at K=100 and -116.28398945845589 Eh at K=500. The support shortage was therefore not merely a 1,000-shot artifact; this secondary family remains negative and does not open the local gate."
      ,"The bounded canonical G8-D32 double-scale screen tested 0.15, 0.45, 0.60, and 0.90 at 5,000 shots, then confirmed only the best 0.15 point at 10,000 shots. The confirmed 0.15 result reached -116.28949628836266 Eh at K=500, weaker than the prior 0.30 result at -116.28398945845589 Eh; scale sensitivity does not open the local gate."
+     ,"The frozen 10,000-shot canonical G8-D32 archive was passed to measurement-only EN recovery. With 500 measured anchors and coefficient core 250, K=2500 reached -116.3927512467207 Eh with residual 1.259488641586191e-13; a core-500 continuation reached -116.40366526386767 Eh at K=5000 with residual 1.4588880027155196e-13 after 1671.53 seconds. This is a modest recovery improvement but remains 176.335 mHa above the -116.58 Eh local gate and does not authorize execution."
    ]
 }

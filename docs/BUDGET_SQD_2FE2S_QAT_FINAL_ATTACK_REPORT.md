@@ -187,6 +187,18 @@ scale sweep therefore does not open the local gate; all raw archives and the
 selection policy are summarized in
 [`canonical_givens_double_sparse_scale_sweep_summary.json`](../results/qat_phase_b5_2fe2s/local_sampling/canonical_givens_double_sparse_scale_sweep_summary.json).
 
+The frozen 10,000-shot G8/D32 archive was also passed to measurement-only EN
+recovery. With 500 sampled anchors and coefficient core 250, the `K=2500`
+endpoint was `-116.3927512467207 Eh` with residual
+`1.259488641586191e-13`. A core-500 continuation reached
+`-116.40366526386767 Eh` at `K=5000` with residual
+`1.4588880027155196e-13` after 1,671.5 seconds. This improves the bounded
+recovery endpoint but remains 176.335 mHa above the `-116.58 Eh` local gate and
+does not authorize emulator or physical execution. The full provenance is in
+[`canonical_givens_double_sparse_g8_d32_recovery_2500.json`](../results/qat_phase_b5_2fe2s/recovery/canonical_givens_double_sparse_g8_d32_recovery_2500.json)
+and
+[`canonical_givens_double_sparse_g8_d32_recovery_5000.json`](../results/qat_phase_b5_2fe2s/recovery/canonical_givens_double_sparse_g8_d32_recovery_5000.json).
+
 A 20,000-shot replay of the frozen best LUCJ candidate was also attempted with
 the direct tensor-network backend. It remained CPU-bound for more than 20
 minutes without writing an archive and was terminated; the completed 10,000-

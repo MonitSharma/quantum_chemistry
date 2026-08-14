@@ -194,6 +194,17 @@ shots. The confirmed scale-0.15 result reached `-116.28949628836266 Eh` at
 summary and raw archives are in
 [`canonical_givens_double_sparse_scale_sweep_summary.json`](results/qat_phase_b5_2fe2s/local_sampling/canonical_givens_double_sparse_scale_sweep_summary.json).
 
+The frozen G8--D32 10,000-shot archive was then used as a measurement-only
+recovery proposal. EN recovery with 500 measured anchors reached
+`-116.3927512467207 Eh` at `K=2500` (coefficient core 250), and a core-500
+continuation reached `-116.40366526386767 Eh` at `K=5000` with residual
+`1.4588880027155196e-13`. The `K=5000` run took 1,671.5 seconds and remains
+176.335 mHa above the `-116.58 Eh` local gate. These are zero-HQC recovery
+results, not QAT crossings; see
+[`canonical_givens_double_sparse_g8_d32_recovery_2500.json`](results/qat_phase_b5_2fe2s/recovery/canonical_givens_double_sparse_g8_d32_recovery_2500.json)
+and
+[`canonical_givens_double_sparse_g8_d32_recovery_5000.json`](results/qat_phase_b5_2fe2s/recovery/canonical_givens_double_sparse_g8_d32_recovery_5000.json).
+
 ## Current v3 confirmation gate
 
 Protocol v3 is a new prospective study, not a rewrite of v2. It tests only the
