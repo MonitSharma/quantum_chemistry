@@ -325,6 +325,18 @@ and its runner
 [`run_diverse_triple_sparse_screen.py`](../scripts/qat_phase_b5/run_diverse_triple_sparse_screen.py).
 This closes the direct-triple proposal branch.
 
+A balanced three-stratum measured-only ensemble was also evaluated. It used
+equal 5,000-shot prefixes from the frozen primary sampler, the CCSD-seeded
+sparse-double sampler, and the utility-optimized sampler, producing 2,083
+unique determinants across 15,000 rows. EN recovery from a fixed 99-determinant
+anchor reached `-116.3920124970986 Eh` at `K=2500` with residual
+`1.441722343017076e-13`, so the mixture did not improve the strongest
+single-stratum recovery. The combined archive and report are
+[`balanced_sampler_ensemble_recovery.npz`](../results/qat_phase_b5_2fe2s/recovery/balanced_sampler_ensemble_recovery.npz)
+and
+[`balanced_sampler_ensemble_recovery.json`](../results/qat_phase_b5_2fe2s/recovery/balanced_sampler_ensemble_recovery.json).
+This closes the balanced-ensemble branch.
+
 The retained M=1000 DMRG scratch was reopened read-only for CSF export. Both a
 `1e-4` cutoff/10,000-CSF attempt and a `1e-2` cutoff/5,000-CSF attempt were
 CPU-bound for approximately nine and five minutes, respectively, without

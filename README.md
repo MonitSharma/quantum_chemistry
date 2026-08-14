@@ -326,6 +326,18 @@ with runner
 [`run_diverse_triple_sparse_screen.py`](scripts/qat_phase_b5/run_diverse_triple_sparse_screen.py).
 This closes the direct-triple proposal branch.
 
+A balanced three-stratum measured-only ensemble was also evaluated. It used
+equal 5,000-shot prefixes from the frozen primary sampler, the CCSD-seeded
+sparse-double sampler, and the utility-optimized sampler, producing 2,083
+unique determinants across 15,000 rows. EN recovery from a fixed 99-determinant
+anchor reached `-116.3920124970986 Eh` at `K=2500` with residual
+`1.441722343017076e-13`, so the mixture did not improve the strongest
+single-stratum recovery. The combined archive and recovery report are
+[`balanced_sampler_ensemble_recovery.npz`](results/qat_phase_b5_2fe2s/recovery/balanced_sampler_ensemble_recovery.npz)
+and
+[`balanced_sampler_ensemble_recovery.json`](results/qat_phase_b5_2fe2s/recovery/balanced_sampler_ensemble_recovery.json).
+This closes the balanced-ensemble branch.
+
 ## Current v3 confirmation gate
 
 Protocol v3 is a new prospective study, not a rewrite of v2. It tests only the
