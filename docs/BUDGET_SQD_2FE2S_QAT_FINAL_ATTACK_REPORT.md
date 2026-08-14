@@ -349,6 +349,27 @@ negative diagnostic; the artifacts are
 and
 [`run_rotated_measurement_sparse_screen.py`](../scripts/qat_phase_b5/run_rotated_measurement_sparse_screen.py).
 
+A repeated non-Gaussian mixed-spin double-excitation screen tested whether one
+Trotter pass was the support bottleneck. Repeating eight generators remained at
+20 reachable states; expanding to 256 generators reached 1,946 unique
+10,000-shot determinants. The best coefficient-weighted `K=500` screen was
+`-116.3069929957288 Eh`, while measured-only EN recovery from its 99-anchor
+support reached `-116.39582474739487 Eh` at `K=2500`, leaving a 184.175 mHa
+gap to the local gate. This branch is negative. The CUDA-Q repeated-double
+smoke independently hit the explicit 600-second local runtime bound without an
+archive. The main artifacts are
+[`repeated_double_sparse_J256_weighted.json`](../results/qat_phase_b5_2fe2s/local_sampling/repeated_double_sparse_J256_weighted.json),
+[`repeated_double_sparse_J256_weighted_recovery_2500.json`](../results/qat_phase_b5_2fe2s/recovery/repeated_double_sparse_J256_weighted_recovery_2500.json),
+and
+[`target_double_excitation_repeated_r2_runtime_diagnostic.json`](../results/qat_phase_b5_2fe2s/local_sampling/target_double_excitation_repeated_r2_runtime_diagnostic.json).
+
+A noncommuting double--Jastrow--double sandwich was also screened around a
+bounded generation-2 Givens scaffold. All four 5,000-shot candidates completed
+with 1.77--1.81 million exact sparse states; the best `K=500` energy was only
+`-116.19250444130799 Eh`. The intervening Jastrow phase did not improve
+fixed-budget utility, so this branch remains negative; see
+[`double_jastrow_double_sparse_screen.json`](../results/qat_phase_b5_2fe2s/local_sampling/double_jastrow_double_sparse_screen.json).
+
 The retained M=1000 DMRG scratch was reopened read-only for CSF export. Both a
 `1e-4` cutoff/10,000-CSF attempt and a `1e-2` cutoff/5,000-CSF attempt were
 CPU-bound for approximately nine and five minutes, respectively, without

@@ -350,6 +350,28 @@ negative diagnostic. See
 and
 [`run_rotated_measurement_sparse_screen.py`](scripts/qat_phase_b5/run_rotated_measurement_sparse_screen.py).
 
+A repeated non-Gaussian mixed-spin double-excitation screen then tested whether
+one Trotter pass was the support bottleneck. Repeating eight generators stayed
+at 20 reachable states; expanding to 256 generators reached 1,946 unique
+10,000-shot determinants. The best coefficient-weighted `K=500` screen was
+`-116.3069929957288 Eh`, and measured-only EN recovery from its 99-anchor
+support reached `-116.39582474739487 Eh` at `K=2500`, still 184.175 mHa above
+the local gate. The repeated-double branch is therefore negative. Its CUDA-Q
+repetition smoke also hit the explicit 600-second local runtime bound without
+an archive. See
+[`repeated_double_sparse_J256_weighted.json`](results/qat_phase_b5_2fe2s/local_sampling/repeated_double_sparse_J256_weighted.json),
+[`repeated_double_sparse_J256_weighted_recovery_2500.json`](results/qat_phase_b5_2fe2s/recovery/repeated_double_sparse_J256_weighted_recovery_2500.json),
+and
+[`target_double_excitation_repeated_r2_runtime_diagnostic.json`](results/qat_phase_b5_2fe2s/local_sampling/target_double_excitation_repeated_r2_runtime_diagnostic.json).
+
+Finally, a noncommuting double--Jastrow--double sandwich was screened around a
+bounded generation-2 Givens scaffold. All four 5,000-shot candidates completed
+with 1.77--1.81 million exact sparse states; the best `K=500` energy was only
+`-116.19250444130799 Eh`. The Jastrow phase did not improve fixed-budget
+utility, so this branch also remains closed.
+[`double_jastrow_double_sparse_screen.json`](results/qat_phase_b5_2fe2s/local_sampling/double_jastrow_double_sparse_screen.json)
+records the result.
+
 ## Current v3 confirmation gate
 
 Protocol v3 is a new prospective study, not a rewrite of v2. It tests only the

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "status": "LOCAL_ZERO_HQC_RUNTIME_DIAGNOSTIC",
+  "system": "2fe_2s_30e_20o",
+  "experiment": "target_double_excitation_repeated_r2",
+  "command": "run_target_double_excitation_screen.py --shots 2000 --generator-count 8 --angle-scales 0.30 0.60 --reps 2",
+  "backend": "cudaq_tensornet",
+  "runtime_bound_s": 600,
+  "observed_runtime_s": 609,
+  "status_detail": "Interrupted after the explicit local runtime bound without a sample archive or candidate result",
+  "scientific_claim": "none",
+  "new_emulator_hqc": 0,
+  "new_physical_hqc": 0,
+  "provider_calls": 0,
+  "next_action": "Use the exact sparse fixed-sector counterpart for this generator family; do not infer energy or support from the incomplete CUDA-Q run"
+}
