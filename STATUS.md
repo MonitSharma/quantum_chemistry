@@ -304,3 +304,11 @@ most 84 unique valid determinants in 1,000 shots; all candidates were
 support-short at `K=100` and `K=500`. The three-body Jastrow family does not
 open the local gate. See
 `results/qat_phase_b5_2fe2s/local_sampling/three_body_jastrow_screen.json`.
+
+A uniform random-angle control assigned independent angles to the frozen
+generation-2 alpha and beta Givens edges. Across six 1,000-shot local
+candidates, the best result had 440 unique valid determinants and
+`-116.20892285753827 Eh` at `K=100`; all candidates were `K=500`
+support-short. This is a control on angle asymmetry rather than a promoted
+correlated sampler, and it does not open the local gate. Its artifact is
+`results/qat_phase_b5_2fe2s/local_sampling/independent_spin_givens_screen.json`.

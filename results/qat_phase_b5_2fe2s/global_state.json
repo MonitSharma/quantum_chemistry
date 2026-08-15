@@ -381,7 +381,10 @@
     "interleaved_double_givens_samples": "results/qat_phase_b5_2fe2s/local_sampling/interleaved_double_givens_screen.npz",
     "three_body_jastrow_runner": "scripts/qat_phase_b5/run_three_body_jastrow_screen.py",
     "three_body_jastrow_screen": "results/qat_phase_b5_2fe2s/local_sampling/three_body_jastrow_screen.json",
-    "three_body_jastrow_samples": "results/qat_phase_b5_2fe2s/local_sampling/three_body_jastrow_screen.npz"
+    "three_body_jastrow_samples": "results/qat_phase_b5_2fe2s/local_sampling/three_body_jastrow_screen.npz",
+    "independent_spin_givens_runner": "scripts/qat_phase_b5/run_independent_spin_givens_screen.py",
+    "independent_spin_givens_screen": "results/qat_phase_b5_2fe2s/local_sampling/independent_spin_givens_screen.json",
+    "independent_spin_givens_samples": "results/qat_phase_b5_2fe2s/local_sampling/independent_spin_givens_screen.npz"
   },
   "next_gate": "LOCAL_CORRELATED_SAMPLER_GATE",
   "next_actions": [
@@ -443,5 +446,6 @@
       ,"An occupied-virtual edge-coverage spin-exchange rerun with beta-angle factor 1.5 produced only 2-6 unique determinants for its 8-edge variants and again exceeded the 2000000-state bound at 16 edges. The asymmetric coverage control does not rescue the family."
       ,"The interleaved Givens/mixed-double screen produced 41-120 unique valid determinants across four zero-HQC candidates; the best K=100 energy was -116.26045271302785 Eh and all candidates were K=500 support-short. Layer ordering did not open the local gate."
       ,"The three-body density-Jastrow G-J3-G screen produced at most 84 unique valid determinants across six canonical candidates; all were support-short at K=100 and K=500. The higher-body diagonal family is negative and does not open the local gate."
+      ,"A uniform random-angle control assigned independent angles to the frozen generation-2 alpha and beta Givens edges. Across six 1,000-shot local candidates, the best produced 440 unique valid determinants and reached -116.20892285753827 Eh at K=100; all candidates were K=500 support-short. This is an angle-asymmetry control, not a promoted correlated sampler, and does not open the local gate."
    ]
 }

@@ -86,6 +86,14 @@ alpha-alpha-beta and beta-beta-alpha triple phases produced at most 84 unique
 valid determinants in 1,000 shots and were support-short at `K=100/K=500`.
 See [`three_body_jastrow_screen.json`](results/qat_phase_b5_2fe2s/local_sampling/three_body_jastrow_screen.json).
 
+A uniform random-angle control assigned independent angles to the frozen
+generation-2 alpha and beta Givens edges. With 1,000 local shots per
+candidate, the best of six candidates produced 440 unique valid determinants
+and reached only `-116.20892285753827 Eh` at `K=100`; every candidate was
+`K=500` support-short. This tests angle asymmetry, not a new correlated
+sampler, and does not open the local gate. See
+[`independent_spin_givens_screen.json`](results/qat_phase_b5_2fe2s/local_sampling/independent_spin_givens_screen.json).
+
 ### B5 Dice reference export
 
 The retained Dice checkpoint is now available as a verified ranked determinant

@@ -72,6 +72,14 @@ alpha-alpha-beta and beta-beta-alpha triple phases produced at most 84 unique
 valid determinants in 1,000 shots and were support-short at `K=100` and
 `K=500`; this family is not promoted.
 
+A uniform random-angle control assigned independent angles to the frozen
+generation-2 alpha and beta Givens edges. Across six 1,000-shot local
+candidates, the best candidate produced 440 unique valid determinants and
+`-116.20892285753827 Eh` at `K=100`; every candidate was `K=500`
+support-short. This is an angle-asymmetry control, not a promoted correlated
+sampler, and it does not open the local gate. The artifact is
+`results/qat_phase_b5_2fe2s/local_sampling/independent_spin_givens_screen.json`.
+
 The natural-orbital reference audit added a public top-512 projected-energy
 reference at `-116.48626027879892 Eh`, but the full vector remains unavailable.
 Natural-basis LUCJ, a held-out target-graph G-J-G sweep, and an explicit

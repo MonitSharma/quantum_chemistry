@@ -119,6 +119,8 @@ support weight, with no K=100 recovery because of support shortfall.
 - [interleaved Givens/mixed-double runner](../scripts/qat_phase_b5/run_interleaved_double_givens_screen.py)
 - [three-body Jastrow screen](../results/qat_phase_b5_2fe2s/local_sampling/three_body_jastrow_screen.json)
 - [three-body Jastrow runner](../scripts/qat_phase_b5/run_three_body_jastrow_screen.py)
+- [independent-spin uniform random-angle control](../results/qat_phase_b5_2fe2s/local_sampling/independent_spin_givens_screen.json)
+- [independent-spin uniform random-angle runner](../scripts/qat_phase_b5/run_independent_spin_givens_screen.py)
 - [spin-exchange sparse runner](../scripts/qat_phase_b5/run_spin_exchange_sparse_screen.py)
 - [density-assisted hopping screen](../results/qat_phase_b5_2fe2s/local_sampling/density_assisted_hopping_screen.json)
 - [density-assisted hopping, 20,000-shot replay](../results/qat_phase_b5_2fe2s/local_sampling/density_assisted_hopping_s045_20k.json)
