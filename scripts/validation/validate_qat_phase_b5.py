@@ -81,6 +81,7 @@ def main() -> int:
     asci_recovery_path = ROOT / "results/qat_phase_b5_2fe2s/recovery/canonical_g8_d32_recovery_asci_core1000_25000.json"
     dice_guided_jastrow_path = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/dice_guided_jastrow_overlap_screen_v3.json"
     dice_guided_jastrow_samples_path = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/dice_guided_jastrow_overlap_screen_v3.npz"
+    dice_guided_jastrow_g38_path = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/dice_guided_jastrow_overlap_g38_preflight.json"
     recovery_followups = {
         "combined_j16": {
             "path": ROOT / "results/qat_phase_b5_2fe2s/recovery/canonical_lucj_structured_recovery_combined_j16_en_core118_batch100.json",
@@ -191,6 +192,7 @@ def main() -> int:
     fiedler_screen = read_json(fiedler_screen_path, errors)
     asci_recovery = read_json(asci_recovery_path, errors)
     dice_guided_jastrow = read_json(dice_guided_jastrow_path, errors)
+    dice_guided_jastrow_g38 = read_json(dice_guided_jastrow_g38_path, errors)
 
     fcidump = ROOT / "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump"
     if not fcidump.exists() or sha256(fcidump) != EXPECTED_FCIDUMP_SHA:
@@ -283,6 +285,21 @@ def main() -> int:
     dice_archive = ROOT / str(dice_guided_jastrow.get("raw_sample_archive", ""))
     if not dice_archive.is_file() or sha256(dice_archive) != dice_guided_jastrow.get("raw_sample_archive_sha256"):
         errors.append("Dice-guided Jastrow raw archive hash does not verify")
+
+    if dice_guided_jastrow_g38.get("status") != "LOCAL_ZERO_HQC_DICE_GUIDED_JASTROW_OVERLAP_SCREEN":
+        errors.append("Dice-guided G38 preflight is missing or has an unexpected status")
+    if dice_guided_jastrow_g38.get("canonical_fcidump_sha256") != EXPECTED_FCIDUMP_SHA:
+        errors.append("Dice-guided G38 preflight carries the wrong canonical FCIDUMP hash")
+    if dice_guided_jastrow_g38.get("givens_count") != 38 or dice_guided_jastrow_g38.get("edge_counts") != [8]:
+        errors.append("Dice-guided G38 preflight does not record the expected full scaffold")
+    if dice_guided_jastrow_g38.get("new_emulator_hqc") != 0 or dice_guided_jastrow_g38.get("new_physical_hqc") != 0 or dice_guided_jastrow_g38.get("provider_calls") != 0:
+        errors.append("Dice-guided G38 preflight records nonzero HQC or provider calls")
+    g38_rows = dice_guided_jastrow_g38.get("results", [])
+    if len(g38_rows) != 2 or any(row.get("status") != "RUNTIME_OR_STATE_LIMIT" for row in g38_rows):
+        errors.append("Dice-guided G38 preflight is not recorded as two runtime/state-limit diagnostics")
+    g38_archive = ROOT / str(dice_guided_jastrow_g38.get("raw_sample_archive", ""))
+    if not g38_archive.is_file() or sha256(g38_archive) != dice_guided_jastrow_g38.get("raw_sample_archive_sha256"):
+        errors.append("Dice-guided G38 preflight raw archive hash does not verify")
 
     required_state = {
         "REFERENCE_INCOMPLETE",

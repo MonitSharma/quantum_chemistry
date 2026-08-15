@@ -1,0 +1,92 @@
+{
+  "angle_bound": 2.0,
+  "canonical_fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+  "command": "/mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/scripts/qat_phase_b5/run_dice_guided_jastrow_overlap_screen.py --edge-counts 8 --givens-count 38 --shots 1000 --max-states 500000 --maxiter 1 --output /mnt/c/Users/monitsharma/Downloads/quantinuum-challenge/results/qat_phase_b5_2fe2s/local_sampling/dice_guided_jastrow_overlap_g38_preflight.json",
+  "edge_counts": [
+    8
+  ],
+  "environment": {
+    "numpy": "2.2.6",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "python": "3.11.5 (main, Sep 11 2023, 13:54:46) [GCC 11.2.0]"
+  },
+  "fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+  "fcidump_source": "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump",
+  "givens_count": 38,
+  "graph_sha256": "58b10ded9ceff5635f1dffb79bebde9699feb8895e139d0386c0693cca3591b0",
+  "graph_source": "results/qat_phase_b5_2fe2s/correlations/expanded_dmrg_spin_graph.json",
+  "max_states": 500000,
+  "maxiter": 1,
+  "new_emulator_hqc": 0,
+  "new_physical_hqc": 0,
+  "ordering": "G-J-G",
+  "provider_calls": 0,
+  "raw_sample_archive": "results/qat_phase_b5_2fe2s/local_sampling/dice_guided_jastrow_overlap_g38_preflight.npz",
+  "raw_sample_archive_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+  "recovery_policy": "measured valid samples only; no Dice, DMRG, or public determinant is inserted into recovery",
+  "results": [
+    {
+      "candidate_id": "dice_guided_gjg_J8_G38_initial",
+      "edge_count": 8,
+      "error": "RuntimeError: sparse state exceeded max_states=500000 (665334)",
+      "givens_count": 38,
+      "optimization": {
+        "angles": [
+          -0.4,
+          -0.4,
+          -0.4,
+          -0.4,
+          -0.4,
+          -0.4,
+          0.4,
+          0.4
+        ],
+        "initial_objective": 1.0,
+        "method": "fixed_initialization"
+      },
+      "status": "RUNTIME_OR_STATE_LIMIT",
+      "wall_time_s": 7.567831947
+    },
+    {
+      "candidate_id": "dice_guided_gjg_J8_G38_optimized",
+      "edge_count": 8,
+      "error": "RuntimeError: sparse state exceeded max_states=500000 (665334)",
+      "givens_count": 38,
+      "optimization": {
+        "angles": [
+          1.9996410878339685,
+          1.9996410878339685,
+          1.9996410878339685,
+          1.9996410878339685,
+          1.9996410878339685,
+          1.9996410878339685,
+          1.9996410759680514,
+          1.9996410759680514
+        ],
+        "final_objective": 1.0,
+        "function_evaluations": 153,
+        "initial_objective": 1.0,
+        "iterations": 1,
+        "message": "Maximum number of iterations has been exceeded.",
+        "method": "Powell",
+        "success": false
+      },
+      "status": "RUNTIME_OR_STATE_LIMIT",
+      "wall_time_s": 560.539331091
+    }
+  ],
+  "schema_version": 1,
+  "selection_policy": "held-out-stable DMRG cross-spin graph edges frozen before fitting; Dice training coefficients fit only Jastrow phases",
+  "shots_per_candidate": 1000,
+  "source_commit": "fdb086ad8bb66a3ef43628cf02d0482be81a5583",
+  "split": {
+    "heldout_rows": 5000,
+    "policy": "alternating ranked Dice rows; training fits Jastrow angles and heldout measures transfer",
+    "training_rows": 5000
+  },
+  "status": "LOCAL_ZERO_HQC_DICE_GUIDED_JASTROW_OVERLAP_SCREEN",
+  "support_sha256": "79b695b5a4db465eb43c93d7433f2cdafa6cca617a90c731d0790cda4ef4a769",
+  "support_source": "results/qat_phase_b5_2fe2s/dice/dice_top_10000.csv",
+  "system": "2fe_2s_30e_20o",
+  "wall_time_s": 568.353484056
+}

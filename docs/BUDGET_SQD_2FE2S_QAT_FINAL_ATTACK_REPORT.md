@@ -986,3 +986,9 @@ zero overlap, so this target-guided path is closed as a negative reachability
 diagnostic. Its [machine-readable artifact](../results/qat_phase_b5_2fe2s/local_sampling/dice_guided_jastrow_overlap_screen_v3.json)
 and [raw archive](../results/qat_phase_b5_2fe2s/local_sampling/dice_guided_jastrow_overlap_screen_v3.npz)
 are preserved; no HQC or provider calls were used.
+
+The same target-guided objective was preflighted with all 38 frozen
+generation-2 Givens interactions. The exact sparse state exceeded the explicit
+500,000-state bound at 665,334 states before sampling, for both the initial
+and optimized J8 rows. This is recorded as a runtime/state-limit diagnostic,
+not as support or energy evidence, in the [G38 preflight artifact](../results/qat_phase_b5_2fe2s/local_sampling/dice_guided_jastrow_overlap_g38_preflight.json).
