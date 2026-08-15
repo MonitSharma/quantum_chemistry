@@ -6,73 +6,73 @@
   "table_count": 12,
   "tables": [
     {
-      "artifact": "results/qat_phase_b5_2fe2s/tables/table_01_reference_sources.csv",
+      "artifact": "results\\qat_phase_b5_2fe2s\\tables\\table_01_reference_sources.csv",
       "name": "reference-state sources and energies",
       "status": "generated",
       "table": 1
     },
     {
-      "artifact": "results/qat_phase_b5_2fe2s/tables/table_02_target_rank_mass.csv",
+      "artifact": "results\\qat_phase_b5_2fe2s\\tables\\table_02_target_rank_mass.csv",
       "name": "target rank and coefficient distribution",
       "status": "generated",
       "table": 2
     },
     {
-      "artifact": "results/qat_phase_b5_2fe2s/tables/table_03_correlation_graph.csv",
+      "artifact": "results\\qat_phase_b5_2fe2s\\tables\\table_03_correlation_graph.csv",
       "name": "correlation graph statistics",
       "status": "generated_diagnostic",
       "table": 3
     },
     {
-      "artifact": "results/qat_phase_b5_2fe2s/tables/table_04_sampler_resources.csv",
+      "artifact": "results\\qat_phase_b5_2fe2s\\tables\\table_04_sampler_resources.csv",
       "name": "sampler architecture and resource estimates",
       "status": "generated_design_only",
       "table": 4
     },
     {
-      "artifact": "results/qat_phase_b5_2fe2s/tables/table_05_local_sampler_performance.csv",
+      "artifact": "results\\qat_phase_b5_2fe2s\\tables\\table_05_local_sampler_performance.csv",
       "name": "local sampler performance",
       "status": "generated_with_gap",
       "table": 5
     },
     {
-      "artifact": "results/qat_phase_b5_2fe2s/tables/table_06_recovery.csv",
+      "artifact": "results\\qat_phase_b5_2fe2s\\tables\\table_06_recovery.csv",
       "name": "Ext-SQD recovery",
       "status": "generated",
       "table": 6
     },
     {
-      "artifact": "results/qat_phase_b5_2fe2s/tables/table_07_classical_controls.csv",
+      "artifact": "results\\qat_phase_b5_2fe2s\\tables\\table_07_classical_controls.csv",
       "name": "matched classical controls",
       "status": "generated",
       "table": 7
     },
     {
-      "artifact": "results/qat_phase_b5_2fe2s/tables/table_08_emulator.csv",
+      "artifact": "results\\qat_phase_b5_2fe2s\\tables\\table_08_emulator.csv",
       "name": "emulator results",
       "status": "generated_gate_status",
       "table": 8
     },
     {
-      "artifact": "results/qat_phase_b5_2fe2s/tables/table_09_physical.csv",
+      "artifact": "results\\qat_phase_b5_2fe2s\\tables\\table_09_physical.csv",
       "name": "physical results",
       "status": "generated_frozen",
       "table": 9
     },
     {
-      "artifact": "results/qat_phase_b5_2fe2s/tables/table_10_final_comparison.csv",
+      "artifact": "results\\qat_phase_b5_2fe2s\\tables\\table_10_final_comparison.csv",
       "name": "final QAT comparison",
       "status": "generated_no_crossing",
       "table": 10
     },
     {
-      "artifact": "results/qat_phase_b5_2fe2s/tables/table_11_resource_ledger.csv",
+      "artifact": "results\\qat_phase_b5_2fe2s\\tables\\table_11_resource_ledger.csv",
       "name": "resource ledger",
       "status": "generated",
       "table": 11
     },
     {
-      "artifact": "results/qat_phase_b5_2fe2s/tables/table_12_claim_ledger.csv",
+      "artifact": "results\\qat_phase_b5_2fe2s\\tables\\table_12_claim_ledger.csv",
       "name": "claim ledger",
       "status": "generated",
       "table": 12
