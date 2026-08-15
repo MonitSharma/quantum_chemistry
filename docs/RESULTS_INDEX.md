@@ -9,10 +9,10 @@ This is the navigation page for the evidence on `main`. It separates scientific 
 The current phase is a zero-HQC correlated-support and QAT-readiness gate. The B4 backend audit and the frozen H2-1 physical-transfer strata are complete; the corrected B5 local screens remain well above the QAT thresholds, so no emulator or physical execution is authorized from this checkpoint.
 
 The latest zero-HQC local result is the deterministic Hamiltonian-walk EN
-selected-space recovery: `-116.42770592020366 Eh` at a 50,000-determinant
+selected-space recovery: `-116.45887534479947 Eh` at a 100,000-determinant
 returned basis, with explicit Rayleigh and residual checks. It improves the
-same-walk K=25,000 endpoint by 6.303 mHa, but remains 152.294 mHa above the
-`-116.58 Eh` gate. Its 6,396.4-second runtime is recorded as a local
+same-walk K=50,000 endpoint by 31.169 mHa, but remains 121.125 mHa above the
+`-116.58 Eh` gate. Its 13,623.3-second runtime is recorded as a local
 scalability limitation. The
 public Davidson natural top-512 support is a separate classical reference at
 `-116.48626027879892 Eh`; its full vector is not locally available and is not
@@ -134,6 +134,7 @@ support weight, with no K=100 recovery because of support shortfall.
 - [Hamiltonian-walk incremental recovery](../results/qat_phase_b5_2fe2s/recovery/incremental_hamiltonian_walk_core1000_10000.json)
 - [Hamiltonian-walk incremental recovery, K=25,000](../results/qat_phase_b5_2fe2s/recovery/incremental_hamiltonian_walk_core1000_25000.json)
 - [Hamiltonian-walk incremental recovery, K=50,000](../results/qat_phase_b5_2fe2s/recovery/incremental_hamiltonian_walk_core1000_50000.json)
+- [Hamiltonian-walk incremental recovery, K=100,000](../results/qat_phase_b5_2fe2s/recovery/incremental_hamiltonian_walk_core1000_100000.json)
 - [held-out adaptive Jastrow follow-up](../results/qat_phase_b5_2fe2s/local_sampling/adaptive_jastrow_followup_20260815.json)
 - [spin-exchange sparse runner](../scripts/qat_phase_b5/run_spin_exchange_sparse_screen.py)
 - [density-assisted hopping screen](../results/qat_phase_b5_2fe2s/local_sampling/density_assisted_hopping_screen.json)

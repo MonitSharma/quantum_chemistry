@@ -9,7 +9,7 @@ The branches are intentionally separate. This README describes the BUDGET-SQD br
 
 ## Current result
 
-The repository is now in the zero-HQC Phase B5 2Fe-2S QAT-readiness gate. The frozen B4 audit remains the classical evidence baseline: official Dice SHCI reached 1,573,366 determinants on the canonical Tracker Hamiltonian, and the retained checkpoint has now been exported and independently decoded at `-116.5277641310 Eh`. The refreshed Tracker HCI reference is `-116.605425 Eh`; no historical physical stream crossed it, and the strongest current zero-HQC local recovery reached `-116.42770592020366 Eh` at `K=50000`, still `152.294 mHa` above the `-116.58 Eh` gate. The current B5 state is `LOCAL_SAMPLER_WEAK`: no new emulator or physical job is authorized until a local correlated-sampler/recovery trajectory reaches the gate.
+The repository is now in the zero-HQC Phase B5 2Fe-2S QAT-readiness gate. The frozen B4 audit remains the classical evidence baseline: official Dice SHCI reached 1,573,366 determinants on the canonical Tracker Hamiltonian, and the retained checkpoint has now been exported and independently decoded at `-116.5277641310 Eh`. The refreshed Tracker HCI reference is `-116.605425 Eh`; no historical physical stream crossed it, and the strongest current zero-HQC local recovery reached `-116.45887534479947 Eh` at `K=100000`, still `121.125 mHa` above the `-116.58 Eh` gate. The current B5 state is `LOCAL_SAMPLER_WEAK`: no new emulator or physical job is authorized until a local correlated-sampler/recovery trajectory reaches the gate.
 
 - [B4 calibration checkpoint](docs/BUDGET_SQD_2FE2S_B4_BACKEND_CALIBRATION.md)
 - [Final QAT campaign report](docs/BUDGET_SQD_2FE2S_FINAL_QAT_CAMPAIGN_REPORT.md)
@@ -152,6 +152,17 @@ exactly 50,000 determinants after 50 selection iterations and took
 The result and ordered determinant manifest are recorded in
 [`incremental_hamiltonian_walk_core1000_50000.json`](results/qat_phase_b5_2fe2s/recovery/incremental_hamiltonian_walk_core1000_50000.json)
 and its companion manifest.
+
+The same deterministic-walk recovery was finally extended to `K=100,000`
+with the unchanged 563 measured anchors, EN_TOP_B policy, coefficient core
+1,000, and batch size 1,000. It reached the certified Rayleigh energy
+`-116.45887534479947 Eh` with residual `3.0685008552707816e-13`, exactly
+100,000 returned determinants after 100 selection iterations, and a runtime
+of `13623.275578327 s` (~3.78 hours). This improves K=50,000 by
+`31.169 mHa`, but still leaves `121.125 mHa` to the `-116.58 Eh` local gate.
+The emulator and physical gates therefore remain closed. See
+[`incremental_hamiltonian_walk_core1000_100000.json`](results/qat_phase_b5_2fe2s/recovery/incremental_hamiltonian_walk_core1000_100000.json)
+and its separately hashed determinant manifest.
 
 A bounded held-out covariance-driven Jastrow follow-up then tested four
 prospectively generated cross-spin angle patterns with 150 design shots and

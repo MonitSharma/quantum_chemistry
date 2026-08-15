@@ -369,6 +369,15 @@ EN coefficient-core-1,000 policy. The run reached
 `results/qat_phase_b5_2fe2s/recovery/incremental_hamiltonian_walk_core1000_50000.json`;
 no emulator or physical execution is authorized.
 
+The same deterministic-walk recovery was extended to `K=100,000` with the
+unchanged 563 measured anchors, EN_TOP_B policy, coefficient core 1,000, and
+batch size 1,000. It reached `-116.45887534479947 Eh` with residual
+`3.0685008552707816e-13`, returned 100,000 determinants in 100 iterations,
+and took `13623.275578327 s`. This improves K=50,000 by `31.169 mHa` but
+remains `121.125 mHa` above the `-116.58 Eh` local gate. The artifact is
+`results/qat_phase_b5_2fe2s/recovery/incremental_hamiltonian_walk_core1000_100000.json`;
+no emulator or physical execution is authorized.
+
 A held-out covariance-driven adaptive Jastrow follow-up tested four
 prospective cross-spin angle patterns using 150 design shots and independent
 1,000-shot confirmations for two selected candidates. The best confirmation

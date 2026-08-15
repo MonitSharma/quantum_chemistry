@@ -545,6 +545,16 @@ machine-readable result is
 with a separately hashed ordered determinant manifest. No emulator or
 physical execution is authorized.
 
+The same deterministic-walk recovery was extended to `K=100000` with the
+unchanged 563 measured anchors, EN_TOP_B selection, coefficient core 1,000,
+and batch size 1,000. It reached `-116.45887534479947 Eh` with residual
+`3.0685008552707816e-13`, exactly 100,000 returned determinants after 100
+iterations, and a runtime of `13623.275578327 s`. This improves K=50,000 by
+`31.169 mHa` but remains `121.125 mHa` above the `-116.58 Eh` local gate, so
+the emulator and physical gates remain closed. The result is
+[`incremental_hamiltonian_walk_core1000_100000.json`](../results/qat_phase_b5_2fe2s/recovery/incremental_hamiltonian_walk_core1000_100000.json),
+with a separately hashed determinant manifest.
+
 A bounded held-out covariance-driven adaptive Jastrow follow-up tested four
 prospective cross-spin angle patterns with 150 design shots and independent
 1,000-shot confirmations for two selected candidates. The best confirmation
@@ -820,7 +830,7 @@ execution.
 47. **QAT submission ready:** No.
 48. **Exact issue body to submit:** None should be submitted now. The required stopping state is `QAT_SUBMISSION_READY_FOR_HUMAN_REVIEW` only after a certified energy beats the refreshed live target; this condition is not met.
 49. **Strongest defensible publication claim:** “A reproducible fixed-budget BUDGET-SQD workflow generated useful determinant support on a frozen shallow circuit and showed candidate-specific fixed-budget utility on matched H2-1 evidence, while correlated-support limitations, QAT-target crossing, and chemistry-design attribution remain unresolved.”
-50. **Exact next action:** Keep execution at zero HQC; retain the corrected cuTensorNet and higher-rank measured-support recovery trajectories, and do not promote the negative J-scale, graph-size, Hamiltonian-ranked sparse-double, DMRG-informed, density-assisted-hopping, rank-4 pair-transfer, heterogeneous G-J-G, or two-stratum ensemble screens. The deterministic-walk K=50,000 trajectory reached `-116.42770592020366 Eh` in 6,396.4 seconds but still leaves a 152.294 mHa gap to `-116.58 Eh`; the next priority is a materially better prospective correlated sampler or a demonstrably faster recovery method, not routine HQC execution. Do not request emulator costing or submit a physical job until the local gate is met.
+50. **Exact next action:** Keep execution at zero HQC; retain the corrected cuTensorNet and higher-rank measured-support recovery trajectories, and do not promote the negative J-scale, graph-size, Hamiltonian-ranked sparse-double, DMRG-informed, density-assisted-hopping, rank-4 pair-transfer, heterogeneous G-J-G, or two-stratum ensemble screens. The deterministic-walk K=100,000 trajectory reached `-116.45887534479947 Eh` in 13,623.3 seconds but still leaves a 121.125 mHa gap to `-116.58 Eh`; the next priority is a materially better prospective correlated sampler or a demonstrably faster recovery method, not routine HQC execution. Do not request emulator costing or submit a physical job until the local gate is met.
 
 ## Current B5 gate
 
