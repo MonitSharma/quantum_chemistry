@@ -75,6 +75,9 @@ def main() -> int:
     fast_recovery_path = ROOT / "results/qat_phase_b5_2fe2s/recovery/large_support_recovery_fast_screen.json"
     architecture_runtime_path = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/cross_spin_architecture_runtime_diagnostic.json"
     basis_audit_path = ROOT / "results/qat_phase_b5_2fe2s/validation/basis_provenance_audit.json"
+    mapping_audit_path = ROOT / "results/qat_phase_b5_2fe2s/dmrg/dmrg_mapping_permutation_audit.json"
+    fiedler_screen_path = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/fiedler_gjg_screen.json"
+    fiedler_samples_path = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/fiedler_gjg_screen.npz"
     recovery_followups = {
         "combined_j16": {
             "path": ROOT / "results/qat_phase_b5_2fe2s/recovery/canonical_lucj_structured_recovery_combined_j16_en_core118_batch100.json",
@@ -181,6 +184,8 @@ def main() -> int:
     fast_recovery = read_json(fast_recovery_path, errors)
     architecture_runtime = read_json(architecture_runtime_path, errors)
     basis_audit = read_json(basis_audit_path, errors)
+    mapping_audit = read_json(mapping_audit_path, errors)
+    fiedler_screen = read_json(fiedler_screen_path, errors)
 
     fcidump = ROOT / "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump"
     if not fcidump.exists() or sha256(fcidump) != EXPECTED_FCIDUMP_SHA:
@@ -203,6 +208,42 @@ def main() -> int:
     endpoint_manifest = ROOT / str(endpoint.get("determinant_manifest", ""))
     if not endpoint_manifest.is_file() or sha256(endpoint_manifest) != endpoint.get("determinant_manifest_sha256"):
         errors.append("basis provenance audit determinant manifest hash does not verify")
+
+    if mapping_audit.get("status") != "DMRG_MAPPING_BRANCH_CLOSED_AS_WEAK":
+        errors.append("DMRG mapping audit is missing or not explicitly closed as weak")
+    if mapping_audit.get("canonical_fcidump_sha256") != EXPECTED_FCIDUMP_SHA:
+        errors.append("DMRG mapping audit carries the wrong canonical FCIDUMP hash")
+    if mapping_audit.get("sample_count") != 100000 or len(mapping_audit.get("permutations_tested", [])) != 4:
+        errors.append("DMRG mapping audit does not contain the complete four-permutation comparison")
+    mapping_samples = ROOT / str(mapping_audit.get("source_samples", ""))
+    mapping_extraction = ROOT / str(mapping_audit.get("source_extraction", ""))
+    if not mapping_samples.is_file() or sha256(mapping_samples) != mapping_audit.get("source_samples_sha256"):
+        errors.append("DMRG mapping audit source sample hash does not verify")
+    if not mapping_extraction.is_file() or sha256(mapping_extraction) != mapping_audit.get("source_extraction_sha256"):
+        errors.append("DMRG mapping audit extraction hash does not verify")
+
+    if fiedler_screen.get("status") != "LOCAL_ZERO_HQC_FIEDLER_GJG_SCREEN":
+        errors.append("Fiedler G-J-G screen is missing or has an unexpected status")
+    if fiedler_screen.get("canonical_fcidump_sha256") != EXPECTED_FCIDUMP_SHA:
+        errors.append("Fiedler G-J-G screen carries the wrong canonical FCIDUMP hash")
+    if fiedler_screen.get("shots_per_candidate") not in (None, 1000) and fiedler_screen.get("shots") != 1000:
+        errors.append("Fiedler G-J-G screen shot count is not 1000")
+    if fiedler_screen.get("new_emulator_hqc") != 0 or fiedler_screen.get("new_physical_hqc") != 0 or fiedler_screen.get("provider_calls") != 0:
+        errors.append("Fiedler G-J-G screen records nonzero HQC or provider calls")
+    fiedler_rows = fiedler_screen.get("results", [])
+    if len(fiedler_rows) != 3 or fiedler_screen.get("counts") != [8, 16, 24]:
+        errors.append("Fiedler G-J-G screen does not contain the J8/J16/J24 candidate set")
+    for row in fiedler_rows:
+        if row.get("sector_metrics", {}).get("valid_particle_sector_shots") != 1000:
+            errors.append("Fiedler G-J-G candidate is not fully particle-sector valid")
+        if row.get("unique_valid_determinants", 0) <= 0:
+            errors.append("Fiedler G-J-G candidate has no measured support")
+        fixed = row.get("fixed_budget_variational", {})
+        if fixed.get("100", {}).get("status") != "support_shortfall" or fixed.get("500", {}).get("status") != "support_shortfall":
+            errors.append("Fiedler G-J-G candidate is not recorded as support-short at K=100 and K=500")
+    fiedler_archive = ROOT / str(fiedler_screen.get("raw_sample_archive", ""))
+    if not fiedler_archive.is_file() or sha256(fiedler_archive) != fiedler_screen.get("raw_sample_archive_sha256"):
+        errors.append("Fiedler G-J-G raw archive hash does not verify")
 
     required_state = {
         "REFERENCE_INCOMPLETE",

@@ -948,3 +948,23 @@ at `-116.42138990799783 Eh` and `K=25000`; the earlier `K=5000` result
 remains a valid lower-budget canonical baseline.
 
 No emulator or physical execution is authorized from this state.
+
+## Latest zero-HQC diagnostics
+
+The partial DMRG mapping branch is now explicitly closed as weak. Four
+site-to-canonical permutations were checked against the canonical FCIDUMP; the
+best K=500 result was `-115.44118008479111 Eh`, from the reverse-recorded
+permutation. The raw internal-order and alternative mappings are not promoted
+to quantum proposals or production recovery inputs. The audit is recorded in
+[the mapping permutation audit](../results/qat_phase_b5_2fe2s/dmrg/dmrg_mapping_permutation_audit.json).
+
+A prospective Fiedler-ordered G-J-G screen then combined the DMRG-derived
+held-out cross-spin graph with a 38-interaction Fiedler Givens scaffold. The
+J8, J16, and J24 candidates each used 1,000 local Aer MPS shots and returned
+100% particle-sector validity, but only 27, 28, and 30 unique valid
+determinants, respectively. All three were support-short at both K=100 and
+K=500, so this family is closed as a negative sampler diagnostic. The result
+and raw archive are [here](../results/qat_phase_b5_2fe2s/local_sampling/fiedler_gjg_screen.json)
+and [here](../results/qat_phase_b5_2fe2s/local_sampling/fiedler_gjg_screen.npz).
+Both diagnostics used zero HQC and made zero provider calls; the local gate
+therefore remains closed.

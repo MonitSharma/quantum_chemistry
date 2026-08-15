@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "status": "DMRG_MAPPING_BRANCH_CLOSED_AS_WEAK",
+  "system": "2fe_2s_30e_20o",
+  "canonical_fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+  "source_samples": "results/qat_phase_b5_2fe2s/dmrg/su2_sz_determinant_expansion_partial.npz",
+  "source_samples_sha256": "893d2bae8ab33316a9ec743b71775f73fdb9a3a08b3dcfcbcef705b7b8f27f7c",
+  "source_extraction": "results/qat_phase_b5_2fe2s/dmrg/dmrg_reference_extraction.json",
+  "source_extraction_sha256": "ffd16e6a0bf4536910dde5b643da890a01488717ffeba0604289cf1a7e1ebd46",
+  "sample_count": 100000,
+  "permutation_convention": "rows map source site s to target orbital permutation[s]; all permutations preserve alpha/beta sectors",
+  "permutations_tested": [
+    {
+      "name": "recorded_site_to_canonical",
+      "permutation": [3, 2, 18, 17, 19, 16, 12, 13, 9, 10, 8, 5, 4, 6, 7, 1, 14, 11, 0, 15],
+      "unique_valid_determinants": 51851,
+      "valid_shots": 100000,
+      "K100_energy_Eh": -114.6384471293335,
+      "K500_energy_Eh": -115.1570342082545,
+      "K500_residual_norm": 7.509513048575412e-14
+    },
+    {
+      "name": "inverse_canonical_to_site",
+      "permutation": [18, 15, 1, 0, 12, 11, 13, 14, 9, 8, 10, 17, 6, 7, 16, 19, 5, 4, 3, 2],
+      "unique_valid_determinants": 51851,
+      "valid_shots": 100000,
+      "K100_energy_Eh": -114.77693480010565,
+      "K500_energy_Eh": -115.01035193412619,
+      "K500_residual_norm": 7.340411786939337e-14
+    },
+    {
+      "name": "reverse_recorded",
+      "permutation": [15, 11, 14, 7, 6, 4, 5, 8, 10, 9, 13, 12, 16, 19, 17, 18, 2, 3, 1, 0],
+      "unique_valid_determinants": 51851,
+      "valid_shots": 100000,
+      "K100_energy_Eh": -115.14405946265457,
+      "K500_energy_Eh": -115.44118008479111,
+      "K500_residual_norm": 6.722923993988233e-14
+    },
+    {
+      "name": "reverse_inverse",
+      "permutation": [2, 3, 18, 19, 4, 5, 7, 6, 10, 9, 8, 17, 12, 13, 16, 15, 14, 11, 1, 0],
+      "unique_valid_determinants": 51851,
+      "valid_shots": 100000,
+      "K100_energy_Eh": -114.75144609380969,
+      "K500_energy_Eh": -114.8454326612767,
+      "K500_residual_norm": 6.844390504599e-14
+    }
+  ],
+  "conclusion": "No tested permutation produced credible canonical support; the partial DMRG mapping branch remains diagnostic and is not used as quantum proposal or production recovery input.",
+  "new_emulator_hqc": 0,
+  "new_physical_hqc": 0,
+  "provider_calls": 0
+}

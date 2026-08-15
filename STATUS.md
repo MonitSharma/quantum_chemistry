@@ -39,6 +39,13 @@ The complete requirement-by-requirement closeout is
 [`docs/BUDGET_SQD_2FE2S_FINAL_QAT_CAMPAIGN_REPORT.md`](docs/BUDGET_SQD_2FE2S_FINAL_QAT_CAMPAIGN_REPORT.md), and the machine-readable disposition is
 [`results/qat_phase_b4_2fe2s/final_programme_disposition.json`](results/qat_phase_b4_2fe2s/final_programme_disposition.json).
 
+The latest zero-HQC diagnostics did not change this disposition. Four explicit
+permutations of the partial DMRG mapping produced no credible canonical
+support, and a prospective Fiedler G-J-G J8/J16/J24 screen returned only 27-30
+unique valid determinants per 1,000-shot candidate with K=100/K=500 support
+shortfall. See the [mapping audit](results/qat_phase_b5_2fe2s/dmrg/dmrg_mapping_permutation_audit.json)
+and [Fiedler screen](results/qat_phase_b5_2fe2s/local_sampling/fiedler_gjg_screen.json).
+
 ## What the evidence supports
 
 - **Emulator:** Generation 2 has five successful independent 100-shot jobs with positive fixed-budget `K=100,r=10` gains and positive mean excess over the strongest tested matched classical continuation. Chemistry-design attribution remains unresolved because the control campaign had provider failures.
