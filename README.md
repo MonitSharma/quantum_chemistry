@@ -219,11 +219,13 @@ shots. It returned 539 unique determinants and `-116.29419553939326 Eh` at
 `K=500`, slightly weaker than the J8/L1 control, while using 108 logical
 two-qubit interactions. It is not promoted.
 
-The spin-complete double sampler was continued from angle scale `0.30` to
-`0.45` with 32 mixed-spin and 16 same-spin generators per spin. The 5,000-shot
-scale-0.45 point returned 549 unique determinants and `-116.33483146470404 Eh`
-at `K=500`, regressing from `-116.40411219026453 Eh` at scale 0.30. The
-angle branch is closed as a negative zero-HQC diagnostic.
+The earlier spin-complete double sampler continuation used the public
+natural-orbital FCIDUMP (`adb401…`), so its scale-0.45 result is retained only
+as a natural-basis diagnostic and is not canonical QAT evidence. A corrected
+canonical-FCIDUMP rerun (`bd6ef3…`) at scales `0.30` and `0.45` returned 629
+and 651 unique determinants, with `K=500` energies `-116.29081938110802 Eh`
+and `-116.28865696583362 Eh`, respectively. Neither canonical point is
+promoted.
 
 A bounded held-out covariance-driven Jastrow follow-up then tested four
 prospectively generated cross-spin angle patterns with 150 design shots and
@@ -618,12 +620,13 @@ utility, so this branch also remains closed.
 [`double_jastrow_double_sparse_screen.json`](results/qat_phase_b5_2fe2s/local_sampling/double_jastrow_double_sparse_screen.json)
 records the result.
 
-Spin completeness was then tested with canonical-FCIDUMP-ranked alpha-alpha,
-beta-beta, and mixed-spin double rotations. The 32-mixed/16-same-per-spin
-candidate reached `-116.40411219026453 Eh` at `K=500` with 531 unique
-determinants, but fixed EN recovery reached only `-116.39588487217546 Eh` at
-`K=2500`. Increasing same-spin diversity to 32 per spin worsened the shallow
-screen to `-116.39367520989445 Eh`; this family is closed as negative. See
+Spin completeness was first tested in the public natural-orbital basis, not
+the certified canonical basis. Those 32-mixed/16-same-per-spin numbers
+(`-116.40411219026453 Eh` at `K=500`) are therefore diagnostic only and must
+not be compared directly with canonical QAT energies. The corrected
+canonical rerun reached only `-116.29081938110802 Eh` at `K=500` for scale
+0.30 and `-116.28865696583362 Eh` for scale 0.45; this family is not
+promoted. See
 [`spin_complete_double_sparse_screen.json`](results/qat_phase_b5_2fe2s/local_sampling/spin_complete_double_sparse_screen.json),
 [`spin_complete_double_M32_S32.json`](results/qat_phase_b5_2fe2s/local_sampling/spin_complete_double_M32_S32.json),
 and

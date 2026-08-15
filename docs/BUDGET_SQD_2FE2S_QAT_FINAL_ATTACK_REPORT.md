@@ -463,17 +463,20 @@ with 1.77--1.81 million exact sparse states; the best `K=500` energy was only
 fixed-budget utility, so this branch remains negative; see
 [`double_jastrow_double_sparse_screen.json`](../results/qat_phase_b5_2fe2s/local_sampling/double_jastrow_double_sparse_screen.json).
 
-Spin completeness was then tested with canonical-FCIDUMP-ranked alpha-alpha,
-beta-beta, and mixed-spin double rotations. The 32-mixed/16-same-per-spin
+Spin completeness was first tested with the public natural-orbital FCIDUMP,
+not the certified canonical Hamiltonian. The 32-mixed/16-same-per-spin
 candidate reached `-116.40411219026453 Eh` at `K=500` with 531 unique
-determinants, but fixed EN recovery reached only `-116.39588487217546 Eh` at
-`K=2500`. Increasing same-spin diversity to 32 per spin worsened the shallow
-screen to `-116.39367520989445 Eh`; this family is closed as negative. The
-artifacts are
+determinants, but that result and its recovery are natural-basis diagnostics,
+not canonical QAT evidence. A corrected canonical-FCIDUMP rerun at scales
+0.30 and 0.45 reached only `-116.29081938110802 Eh` and
+`-116.28865696583362 Eh` at `K=500`, with 629 and 651 unique determinants;
+the family is not promoted. The earlier diagnostic artifacts are
 [`spin_complete_double_sparse_screen.json`](../results/qat_phase_b5_2fe2s/local_sampling/spin_complete_double_sparse_screen.json),
 [`spin_complete_double_M32_S32.json`](../results/qat_phase_b5_2fe2s/local_sampling/spin_complete_double_M32_S32.json),
 and
-[`spin_complete_double_recovery_2500.json`](../results/qat_phase_b5_2fe2s/recovery/spin_complete_double_recovery_2500.json).
+[`spin_complete_double_recovery_2500.json`](../results/qat_phase_b5_2fe2s/recovery/spin_complete_double_recovery_2500.json),
+and the corrected canonical rerun is
+[`spin_complete_double_canonical_M32_S16_A0p30_A0p45.json`](../results/qat_phase_b5_2fe2s/local_sampling/spin_complete_double_canonical_M32_S16_A0p30_A0p45.json).
 
 The final local sampler diagnostics tested two structurally different paths.
 The Hamiltonian excitation walk used signed FCIDUMP couplings to drive
@@ -616,14 +619,9 @@ same-spin terms, for 108 logical two-qubit interactions. The candidate is
 not promoted. Its archive is
 [`combined_j16_L1_S4_2000.json`](../results/qat_phase_b5_2fe2s/local_sampling/combined_j16_L1_S4_2000.json).
 
-The spin-complete canonical double family was continued at angle scale
-`0.45` using the same 32 mixed-spin and 16 same-spin-per-spin generators.
-The exact sparse state contained 4,415 determinants; 5,000 local shots
-returned 549 unique valid determinants and reached
-`-116.33483146470404 Eh` at `K=500`, substantially weaker than the scale-0.30
-result of `-116.40411219026453 Eh`. This parameter branch is closed as a
-negative zero-HQC diagnostic and was not passed to recovery. The artifact is
-[`spin_complete_double_M32_S16_A0p45.json`](../results/qat_phase_b5_2fe2s/local_sampling/spin_complete_double_M32_S16_A0p45.json).
+The natural-basis angle continuation at scale 0.45 remains archived as a
+diagnostic only; it was not a canonical QAT experiment and was not passed to
+recovery. The canonical rerun above is the authoritative spin-complete result.
 
 A reproducibility pilot then tested four one-layer randomized-order/jitter
 walk candidates at 1,000 shots using only canonical FCIDUMP couplings. The
