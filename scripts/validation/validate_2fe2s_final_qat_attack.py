@@ -106,7 +106,7 @@ def main() -> int:
     if basis_audit.get("status") != "PASS_WITH_DOWNGRADED_HISTORICAL_EVIDENCE":
         errors.append("basis provenance audit is missing or not explicitly resolved")
     endpoint = basis_audit.get("fully_verified_canonical_endpoint", {})
-    if endpoint.get("energy_Eh") != -116.40366526386767 or endpoint.get("residual_norm") != 1.4588880027155196e-13:
+    if endpoint.get("energy_Eh") != -116.42138990799783 or endpoint.get("residual_norm") != 2.2590406059936705e-13:
         errors.append("basis provenance audit does not identify the verified canonical endpoint")
     endpoint_sample = ROOT / str(endpoint.get("sample_source", ""))
     endpoint_recovery = ROOT / str(endpoint.get("artifact", ""))
@@ -114,6 +114,9 @@ def main() -> int:
         errors.append("basis provenance audit sample archive hash does not verify")
     if not endpoint_recovery.is_file() or sha256(endpoint_recovery) != endpoint.get("recovery_artifact_sha256"):
         errors.append("basis provenance audit recovery artifact hash does not verify")
+    endpoint_manifest = ROOT / str(endpoint.get("determinant_manifest", ""))
+    if not endpoint_manifest.is_file() or sha256(endpoint_manifest) != endpoint.get("determinant_manifest_sha256"):
+        errors.append("basis provenance audit determinant manifest hash does not verify")
 
     gate = state.get("execution_gate", {})
     emulator_hqc = int(gate.get("emulator_hqc_spent_phase_b5", 0))

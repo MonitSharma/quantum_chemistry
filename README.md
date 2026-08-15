@@ -9,7 +9,7 @@ The branches are intentionally separate. This README describes the BUDGET-SQD br
 
 ## Current result
 
-The repository is now in the zero-HQC Phase B5 2Fe-2S QAT-readiness gate. The frozen B4 audit remains the classical evidence baseline: official Dice SHCI reached 1,573,366 determinants on the canonical Tracker Hamiltonian, and the retained checkpoint has now been exported and independently decoded at `-116.5277641310 Eh`. The refreshed Tracker HCI reference is `-116.605425 Eh`; no historical physical stream crossed it. The strongest basis-validated canonical zero-HQC recovery currently reaches `-116.40366526386767 Eh` at `K=5000`, still `176.335 mHa` above the `-116.58 Eh` gate. The previously reported `-116.45887534479947 Eh` walk endpoint used a natural-orbital sample archive with the canonical Hamiltonian and is retained as a basis-mismatched diagnostic only. The current B5 state is `LOCAL_SAMPLER_WEAK`: no new emulator or physical job is authorized until a local correlated-sampler/recovery trajectory reaches the gate.
+The repository is now in the zero-HQC Phase B5 2Fe-2S QAT-readiness gate. The frozen B4 audit remains the classical evidence baseline: official Dice SHCI reached 1,573,366 determinants on the canonical Tracker Hamiltonian, and the retained checkpoint has now been exported and independently decoded at `-116.5277641310 Eh`. The refreshed Tracker HCI reference is `-116.605425 Eh`; no historical physical stream crossed it. The strongest verified canonical zero-HQC recovery currently reaches `-116.42138990799783 Eh` at `K=25000`, still `158.610 mHa` above the `-116.58 Eh` gate. The previously reported `-116.45887534479947 Eh` walk endpoint used a natural-orbital sample archive with the canonical Hamiltonian and is retained as a basis-mismatched diagnostic only. The current B5 state is `LOCAL_SAMPLER_WEAK`: no new emulator or physical job is authorized until a local correlated-sampler/recovery trajectory reaches the gate.
 
 - [B4 calibration checkpoint](docs/BUDGET_SQD_2FE2S_B4_BACKEND_CALIBRATION.md)
 - [Final QAT campaign report](docs/BUDGET_SQD_2FE2S_FINAL_QAT_CAMPAIGN_REPORT.md)
@@ -142,12 +142,15 @@ This pilot was zero-HQC and is a negative confirmation of the prior result,
 so the randomized ordering/jitter family is not expanded or promoted. See
 [`stochastic_hamiltonian_walk_pilot_20260815.json`](results/qat_phase_b5_2fe2s/local_sampling/stochastic_hamiltonian_walk_pilot_20260815.json).
 
-Extending the same deterministic-walk anchors to `K=25,000` with EN
-coefficient core 1,000 improved the local endpoint to
-`-116.42140294953903 Eh` with residual `3.5280301047762175e-13`. This is the
-strongest current zero-HQC recovery, but it remains `158.597 mHa` above the
-`-116.58 Eh` local gate and does not authorize execution. Its ordered basis
-and manifest are recorded in
+Extending the historical deterministic-walk anchors to `K=25,000` produced
+`-116.42140294953903 Eh` with residual `3.5280301047762175e-13`, but the
+sample archive is not canonical-provenance-valid and is retained as a
+diagnostic only. The strongest verified canonical zero-HQC recovery remains
+the G8/D32 measured-support result at `-116.42138990799783 Eh` and `K=25000`,
+which is `158.610 mHa` above the `-116.58 Eh` local gate and does not
+authorize execution. Its ordered basis and manifest are recorded in
+[`canonical_g8_d32_incremental_core1000_25000.json`](results/qat_phase_b5_2fe2s/recovery/canonical_g8_d32_incremental_core1000_25000.json).
+The historical walk artifact is retained at
 [`incremental_hamiltonian_walk_core1000_25000.json`](results/qat_phase_b5_2fe2s/recovery/incremental_hamiltonian_walk_core1000_25000.json).
 
 The same 563 measured anchors were then extended to `K=50,000` with the
@@ -493,9 +496,12 @@ The frozen G8--D32 10,000-shot archive was then used as a measurement-only
 recovery proposal. EN recovery with 500 measured anchors reached
 `-116.3927512467207 Eh` at `K=2500` (coefficient core 250), and a core-500
 continuation reached `-116.40366526386767 Eh` at `K=5000` with residual
-`1.4588880027155196e-13`. The `K=5000` run took 1,671.5 seconds and remains
-176.335 mHa above the `-116.58 Eh` local gate. These are zero-HQC recovery
-results, not QAT crossings; see
+`1.4588880027155196e-13`. The subsequent canonical `K=25000` continuation
+reached `-116.42138990799783 Eh` with residual
+`2.2590406059936705e-13`, still 158.610 mHa above the `-116.58 Eh` local
+gate. These are zero-HQC recovery results, not QAT crossings; see
+[`canonical_g8_d32_incremental_core1000_25000.json`](results/qat_phase_b5_2fe2s/recovery/canonical_g8_d32_incremental_core1000_25000.json),
+as well as
 [`canonical_givens_double_sparse_g8_d32_recovery_2500.json`](results/qat_phase_b5_2fe2s/recovery/canonical_givens_double_sparse_g8_d32_recovery_2500.json)
 and
 [`canonical_givens_double_sparse_g8_d32_recovery_5000.json`](results/qat_phase_b5_2fe2s/recovery/canonical_givens_double_sparse_g8_d32_recovery_5000.json).
@@ -547,7 +553,7 @@ optimized the exact top-100 proxy to `-116.22836588845523 Eh` with 122 reachable
 determinants, but 5,000 sampled shots yielded only 77 unique determinants. A
 measured-only K=2,500 EN recovery from those 77 anchors reached
 `-116.39156606485898 Eh` with residual `1.44318754440731e-13`; it is weaker
-than the current `-116.4199865975137 Eh` endpoint. The sampler and recovery
+than the current verified canonical `-116.42138990799783 Eh` endpoint. The sampler and recovery
 artifacts are
 [`sampler_utility_optimization_g16_5k.json`](results/qat_phase_b5_2fe2s/local_sampling/sampler_utility_optimization_g16_5k.json)
 and

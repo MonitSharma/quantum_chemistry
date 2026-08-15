@@ -26,9 +26,11 @@ The frozen B4 evidence remains the baseline:
   `-116.3585710099624 Eh`.
 - As the historical B4 baseline, the best committed hardware-realistic local
   Givens sampler reached `-116.31921386990427 Eh` at `K=500`. The strongest
-  current zero-HQC recovery endpoint is the later K=25,000 measured-support
-  trajectory at `-116.4199865975137 Eh`; it remains above the local gate and is
-  not an emulator or physical result.
+  verified canonical zero-HQC recovery endpoint is the G8/D32
+  measured-support trajectory at `-116.42138990799783 Eh` and `K=25000`; it
+  remains above the local gate and is not an emulator or physical result.
+  Historical K=25,000 walk continuations are retained only when their sample
+  archive and canonical-basis provenance are explicitly validated.
 - The B4 disposition is
   `2FE2S_QAT_PATH_VALID_HQC_EXTENSION_REQUIRED`.
 

@@ -172,9 +172,9 @@ coefficient-weighted CSF transition G-J-G screen reached at best
 was support-short; and the partial-MPS one-RDM natural-orbital screen reached
 only `-116.08140072685875 Eh` at `K=500`. Measured-only natural-basis Ext-SQD
 recovery reached `-116.31546282792279 Eh` at 2,099 returned determinants. The
-canonical G8/D32 measured-support EN recovery at `-116.40366526386767 Eh` at
-`K=5000` is the strongest currently verified local endpoint. No new emulator or
-physical execution is authorized.
+canonical G8/D32 measured-support EN recovery at `-116.42138990799783 Eh` at
+`K=25000` is the strongest currently verified local endpoint. No new emulator
+or physical execution is authorized.
 
 A separate zero-HQC block2 production diagnostic completed M=500 and M=1000
 at `-116.60305698924347 Eh` and `-116.6051498552224 Eh`. These are stronger
@@ -206,8 +206,9 @@ reached `-116.39617096126682 Eh` at K=2,500,
 `-116.4040807707839 Eh` at K=5,000, and
 `-116.41111702877984 Eh` at K=10,000, with 7,837 rank-3-plus and 9,009
 mixed-spin determinants in the K=10,000 basis. ASCI-style ranking reached
-`-116.39581816745559 Eh` at K=2,500. This is the strongest current local
-endpoint, but it remains 168.883 mHa above the `-116.58 Eh` gate. The
+`-116.39581816745559 Eh` at K=2,500. This historical branch is below the
+current verified canonical endpoint and remains 168.883 mHa above the
+`-116.58 Eh` gate. The
 K=10,000 endpoint required 2,643 seconds locally, so recovery scalability is
 now an explicit engineering limitation. A new incremental CSR implementation
 reproduced the established K=5,000 and K=15,000 ordered bases exactly and
@@ -215,9 +216,9 @@ reduced the K=15,000 runtime from 4,935.5 to 1,122.4 seconds, but it does not
 improve sampler quality or the energy endpoint. Extending the same frozen
 policy to K=25,000 reached `-116.4199865975137 Eh`, but its historical sample
 archive does not reproduce under the hash-linked rerun and is not promoted as
-canonical evidence. The reproducible canonical baseline remains the G8/D32
-recovery at `-116.40366526386767 Eh`. No new emulator or physical execution is
-authorized.
+canonical evidence. The reproducible canonical baseline is now the G8/D32
+recovery at `-116.42138990799783 Eh` and `K=25000`. No new emulator or
+physical execution is authorized.
 
 A matched coefficient-core-1,000 incremental recovery at K=15,000 reached
 `-116.41699031674086 Eh` with residual `5.189193469473973e-13` in 1,813.7
@@ -356,11 +357,12 @@ artifacts are
 and
 `results/qat_phase_b5_2fe2s/recovery/incremental_hamiltonian_walk_core1000_10000.json`.
 
-Extending the deterministic-walk anchors to `K=25,000` with EN coefficient
-core 1,000 reached `-116.42140294953903 Eh` with residual
-`3.5280301047762175e-13`, the strongest current zero-HQC recovery. It remains
-`158.597 mHa` above the `-116.58 Eh` local gate and does not authorize
-execution. The artifact is
+Extending the historical deterministic-walk anchors to `K=25,000` reached
+`-116.42140294953903 Eh` with residual `3.5280301047762175e-13`, but its
+sample archive is not canonical-provenance-valid and is retained as a
+diagnostic only. The strongest verified canonical zero-HQC recovery remains
+the G8/D32 result at `-116.42138990799783 Eh` and `K=25000`, still above the
+`-116.58 Eh` local gate. The historical artifact is
 `results/qat_phase_b5_2fe2s/recovery/incremental_hamiltonian_walk_core1000_25000.json`.
 
 The same 563 measured anchors were extended to `K=50,000` with the unchanged

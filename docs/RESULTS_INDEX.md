@@ -9,8 +9,8 @@ This is the navigation page for the evidence on `main`. It separates scientific 
 The current phase is a zero-HQC correlated-support and QAT-readiness gate. The B4 backend audit and the frozen H2-1 physical-transfer strata are complete; the corrected B5 local screens remain well above the QAT thresholds, so no emulator or physical execution is authorized from this checkpoint.
 
 The latest basis-validated canonical local result is the G8/D32 measured-support
-EN recovery: `-116.40366526386767 Eh` at `K=5000`, with explicit Rayleigh and
-residual checks. It remains 176.335 mHa above the `-116.58 Eh` gate. The
+EN recovery: `-116.42138990799783 Eh` at `K=25000`, with explicit Rayleigh and
+residual checks. It remains 158.610 mHa above the `-116.58 Eh` gate. The
 previously reported `-116.45887534479947 Eh` deterministic-walk endpoint used
 a natural-orbital sample archive with the canonical Hamiltonian and is retained
 as a basis-mismatched diagnostic only. The historical `-116.4199865975137 Eh`
@@ -27,6 +27,7 @@ support weight, with no K=100 recovery because of support shortfall.
 - [B4 backend result](../results/qat_phase_b4_2fe2s/dice/production_result.json)
 - [B4 sampler audit](../results/qat_phase_b4_2fe2s/sampler_audit.json)
 - [canonical LUCJ structured recovery](../results/qat_phase_b5_2fe2s/recovery/canonical_lucj_structured_recovery.json)
+- [canonical G8/D32 K=25,000 incremental recovery](../results/qat_phase_b5_2fe2s/recovery/canonical_g8_d32_incremental_core1000_25000.json)
 - [structured recovery-axis screen](../results/qat_phase_b5_2fe2s/recovery/canonical_lucj_structured_recovery_axis_screen.json)
 - [2,000-shot canonical-LUCJ continuation](../results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_lucj_j8_L2_scale_4p0_2k.json)
 - [canonical angle/graph follow-up: scale 6](../results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_lucj_j8_L2_scale_6p0_1k.json)
