@@ -304,6 +304,20 @@ endpoint. Reduced Givens wrappers did not improve it, the full wrapper hit the
 two-million-state bound, and training-angle fitting was either near-zero
 overlap or runtime-limited. This family is closed as a negative diagnostic.
 
+The Dice CSV convention was subsequently audited and corrected. Dice strings
+written by `format(mask, '020b')` are standard big-endian binary text and must
+be decoded with `int(bits, 2)` to recover repository masks; the previous
+character-reversal reader was wrong. The correction is limited to Dice CSV
+readers and does not alter public Davidson or natural-orbital readers. The
+pre-audit artifacts remain retained historical diagnostics, while corrected
+v2 screens and their hashes are recorded in
+`results/qat_phase_b5_2fe2s/validation/dice_bit_convention_audit.json`.
+The corrected high-angle path reached 564 unique determinants and remained
+K=500 support-short; measured-only K=5000 recovery reached
+`-116.41886630099515 Eh`, weaker than the canonical K=50000 baseline. The
+state remains `LOCAL_SAMPLER_WEAK`; no HQC, emulator, or provider execution
+was added by this audit.
+
 A new zero-HQC measured-anchor recovery audit tested the same incremental
 EN_TOP_B recovery from three 99-determinant anchors. The frozen frequency
 top-99 anchor remained best at `-116.39617096126682 Eh` at `K=2500`; a

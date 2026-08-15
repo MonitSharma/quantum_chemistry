@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "status": "DICE_CSV_BIT_CONVENTION_CORRECTED",
+  "system": "2fe_2s_30e_20o",
+  "source_csv": "results/qat_phase_b5_2fe2s/dice/dice_top_10000.csv",
+  "source_csv_sha256": "79b695b5a4db465eb43c93d7433f2cdafa6cca617a90c731d0790cda4ef4a769",
+  "source_parser": "scripts/qat_phase_b5/parse_dice_dets_bin.py",
+  "canonical_fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+  "convention": {
+    "writer": "format(mask, '020b')",
+    "csv_string_order": "standard big-endian binary text",
+    "repository_mask_order": "orbital 0 is the least-significant bit",
+    "decoder": "int(bits, 2)",
+    "provider_bitstring_decoder_is_different": true
+  },
+  "witness": {
+    "first_alpha_bits": "00010111111111110111",
+    "decoded_mask_hex": "0x17ff7",
+    "decoded_alpha_excitation_rank_from_hf": 1,
+    "legacy_reversed_decoder_mask_hex": "0xeffe8",
+    "legacy_reversed_decoder_excitation_rank_from_hf": 4
+  },
+  "scope": "Dice CSV readers only; public Davidson and public natural-orbital CSV readers use their separately documented orbital-0-first convention and were not changed.",
+  "legacy_artifacts": {
+    "status": "RETAINED_NOT_PROMOTED",
+    "note": "Artifacts generated before this audit remain immutable historical diagnostics, but their Dice-derived graph/design fields must not be used as current evidence.",
+    "representative_paths": [
+      "results/qat_phase_b5_2fe2s/correlations/dice_support_correlation_graph.json",
+      "results/qat_phase_b5_2fe2s/local_sampling/dice_target_gjg_screen.json",
+      "results/qat_phase_b5_2fe2s/local_sampling/dice_guided_jastrow_overlap_screen_v3.json",
+      "results/qat_phase_b5_2fe2s/local_sampling/dice_guided_training_path_screen.json",
+      "results/qat_phase_b5_2fe2s/local_sampling/dice_guided_reference_edge_screen.json"
+    ]
+  },
+  "corrected_artifacts": {
+    "graph": {
+      "path": "results/qat_phase_b5_2fe2s/correlations/dice_support_correlation_graph_v2.json",
+      "sha256": "9cb13a8de8ffd87dfddb80866bb41ec7f62b7b23647bcb8a24f122e315fcdabd"
+    },
+    "target_activity_gjg": {
+      "path": "results/qat_phase_b5_2fe2s/local_sampling/dice_target_gjg_screen_v2.json",
+      "sha256": "ee5fb2d67542bcf00af3b52963e2311a54fc9b622b4f22925b6058cc720116fa"
+    },
+    "target_activity_utility": {
+      "path": "results/qat_phase_b5_2fe2s/local_sampling/dice_target_gjg_utility_optimization_v2.json",
+      "sha256": "8090dd0301b37d382112d63a5ba5bd6ce2d5868d3d3e7a17a78f751ce81be985"
+    },
+    "guided_jastrow": {
+      "path": "results/qat_phase_b5_2fe2s/local_sampling/dice_guided_jastrow_overlap_screen_v4.json",
+      "sha256": "f1bbf390d0febd6bbda48c5914b3f7a05a882041b7bb1aa29ea75c6350eace5a"
+    },
+    "complete_transition": {
+      "path": "results/qat_phase_b5_2fe2s/local_sampling/dice_complete_transition_all_givens8_screen_v2.json",
+      "sha256": "6c57c344e472829ef93077472cf77f91bdfa2a2c0aa7349f86e213bb849b08a6"
+    },
+    "training_path": {
+      "path": "results/qat_phase_b5_2fe2s/local_sampling/dice_guided_training_path_screen_v2.json",
+      "sha256": "7a141cb491726efbf702025cf060283b920dd5d2dfe69964f935ef83a4a9b328"
+    },
+    "training_path_high_angle": {
+      "path": "results/qat_phase_b5_2fe2s/local_sampling/dice_guided_training_path_high_angle_screen_v2.json",
+      "sha256": "8b75200e4e8c6be9a10c9151819314bf104d1df10b36a98bcea5e6bbab00ee9d"
+    },
+    "reference_edge": {
+      "path": "results/qat_phase_b5_2fe2s/local_sampling/dice_guided_reference_edge_screen_v2.json",
+      "sha256": "e2e1342bdc1189c15423d1aa17295f473a787786bdd67ef688320d0b472e67e1"
+    },
+    "sparse_correlated": {
+      "path": "results/qat_phase_b5_2fe2s/local_sampling/dice_sparse_correlated_sampler_screen_v2.json",
+      "sha256": "8cc650d8053142d5ccfb8f0005a88c8a4ab31d2a1b9bb7c2034e8dcedcd23149"
+    },
+    "conditional_hopping": {
+      "path": "results/qat_phase_b5_2fe2s/local_sampling/dice_guided_conditional_hopping_g8_c8_corrected_screen.json",
+      "sha256": "559bcac0b07a3d8973950a941b0c8ca9bdf0a2ad9cb13ea7a1d701edb66905de"
+    },
+    "overlap_optimized": {
+      "path": "results/qat_phase_b5_2fe2s/local_sampling/dice_overlap_optimized_transition_screen_v2.json",
+      "sha256": "676bf12dccde8f7b3652a88d32eceef04013f92c5bf1b852fb14ac71437b474d"
+    },
+    "high_angle_recovery": {
+      "path": "results/qat_phase_b5_2fe2s/recovery/dice_guided_training_path_high_angle_v2_recovery_5000.json",
+      "sha256": "037662f67976c259a365a8629f4f63409fa1a68b2be8de7f0c148d56e2197b64"
+    }
+  },
+  "new_emulator_hqc": 0,
+  "new_physical_hqc": 0,
+  "provider_calls": 0,
+  "execution_gate": "KEEP_LOCAL_CORRELATED_SAMPLER_GATE_CLOSED"
+}

@@ -87,6 +87,7 @@ def main() -> int:
     dice_guided_jastrow_path = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/dice_guided_jastrow_overlap_screen_v3.json"
     dice_guided_jastrow_samples_path = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/dice_guided_jastrow_overlap_screen_v3.npz"
     dice_guided_jastrow_g38_path = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/dice_guided_jastrow_overlap_g38_preflight.json"
+    dice_convention_audit_path = ROOT / "results/qat_phase_b5_2fe2s/validation/dice_bit_convention_audit.json"
     recovery_followups = {
         "combined_j16": {
             "path": ROOT / "results/qat_phase_b5_2fe2s/recovery/canonical_lucj_structured_recovery_combined_j16_en_core118_batch100.json",
@@ -201,6 +202,54 @@ def main() -> int:
     dice_target_gjg_utility = read_json(dice_target_gjg_utility_path, errors)
     dice_guided_jastrow = read_json(dice_guided_jastrow_path, errors)
     dice_guided_jastrow_g38 = read_json(dice_guided_jastrow_g38_path, errors)
+    dice_convention_audit = read_json(dice_convention_audit_path, errors)
+
+    if dice_convention_audit.get("status") != "DICE_CSV_BIT_CONVENTION_CORRECTED":
+        errors.append("Dice bit-convention audit is missing or has an unexpected status")
+    if dice_convention_audit.get("canonical_fcidump_sha256") != EXPECTED_FCIDUMP_SHA:
+        errors.append("Dice bit-convention audit carries the wrong canonical FCIDUMP hash")
+    source_csv = ROOT / str(dice_convention_audit.get("source_csv", ""))
+    if not source_csv.is_file() or sha256(source_csv) != dice_convention_audit.get("source_csv_sha256"):
+        errors.append("Dice bit-convention audit source CSV hash does not verify")
+    convention = dice_convention_audit.get("convention", {})
+    if convention.get("writer") != "format(mask, '020b')" or convention.get("decoder") != "int(bits, 2)":
+        errors.append("Dice bit-convention audit does not record the corrected binary-string decoder")
+    witness = dice_convention_audit.get("witness", {})
+    if witness.get("decoded_mask_hex") != "0x17ff7" or witness.get("decoded_alpha_excitation_rank_from_hf") != 1:
+        errors.append("Dice bit-convention witness does not verify the corrected first-row decode")
+    if witness.get("legacy_reversed_decoder_mask_hex") != "0xeffe8" or witness.get("legacy_reversed_decoder_excitation_rank_from_hf") != 4:
+        errors.append("Dice bit-convention audit does not preserve the legacy-reader witness")
+    if any(dice_convention_audit.get(key) != 0 for key in ("new_emulator_hqc", "new_physical_hqc", "provider_calls")):
+        errors.append("Dice bit-convention audit reports nonzero quantum/provider activity")
+    corrected = dice_convention_audit.get("corrected_artifacts", {})
+    for label, entry in corrected.items():
+        if not isinstance(entry, dict) or not entry.get("path") or not entry.get("sha256"):
+            errors.append(f"Dice corrected artifact {label} lacks path or SHA-256")
+            continue
+        artifact_path = ROOT / str(entry["path"])
+        if not artifact_path.is_file() or sha256(artifact_path) != entry["sha256"]:
+            errors.append(f"Dice corrected artifact {label} hash does not verify")
+
+    high_angle_path = ROOT / str(corrected.get("training_path_high_angle", {}).get("path", ""))
+    high_angle = read_json(high_angle_path, errors) if high_angle_path.is_file() else {}
+    if high_angle.get("fcidump_sha256") != EXPECTED_FCIDUMP_SHA or high_angle.get("status") != "LOCAL_ZERO_HQC_DICE_GUIDED_TRAINING_PATH_SCREEN":
+        errors.append("corrected Dice high-angle screen is missing or has unexpected provenance")
+    if any(high_angle.get(key) != 0 for key in ("new_emulator_hqc", "new_physical_hqc", "provider_calls")):
+        errors.append("corrected Dice high-angle screen reports nonzero quantum/provider activity")
+    high_angle_rows = high_angle.get("results", [])
+    if len(high_angle_rows) != 2 or max((row.get("analysis", {}).get("unique_valid_determinants", 0) for row in high_angle_rows), default=0) != 564:
+        errors.append("corrected Dice high-angle screen does not preserve the 346/564 support result")
+    high_angle_k500 = [row.get("analysis", {}).get("fixed_budget_variational", {}).get("500", {}) for row in high_angle_rows]
+    if not high_angle_k500 or high_angle_k500[0].get("status") != "support_shortfall" or not isinstance(high_angle_k500[-1].get("energy_Eh"), (int, float)):
+        errors.append("corrected Dice high-angle screen does not preserve its K=500 support/energy outcomes")
+    corrected_recovery_path = ROOT / str(corrected.get("high_angle_recovery", {}).get("path", ""))
+    corrected_recovery = read_json(corrected_recovery_path, errors) if corrected_recovery_path.is_file() else {}
+    if corrected_recovery.get("canonical_fcidump_sha256") != EXPECTED_FCIDUMP_SHA or corrected_recovery.get("final_energy_Eh") != -116.41886630099515 or corrected_recovery.get("returned_basis_size") != 5000:
+        errors.append("corrected Dice high-angle recovery does not preserve its measured K=5000 result")
+    if corrected_recovery.get("final_residual_norm", 1.0) >= 1e-10:
+        errors.append("corrected Dice high-angle recovery residual is not numerically small")
+    if any(corrected_recovery.get(key) != 0 for key in ("new_emulator_hqc", "new_physical_hqc", "provider_calls")):
+        errors.append("corrected Dice high-angle recovery reports nonzero quantum/provider activity")
 
     fcidump = ROOT / "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump"
     if not fcidump.exists() or sha256(fcidump) != EXPECTED_FCIDUMP_SHA:

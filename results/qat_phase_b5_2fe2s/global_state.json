@@ -1,15 +1,18 @@
 {
   "schema_version": 1,
   "latest_experiment": {
-    "name": "dice_target_activity_gjg_screen",
-    "status": "COMPLETED_NEGATIVE_SUPPORT",
-    "shots_per_candidate": 1000,
-    "candidate_count": 4,
-    "completed_candidates": 4,
+    "name": "dice_bit_convention_corrected_high_angle_path",
+    "status": "COMPLETED_CORRECTED_NEGATIVE_SUPPORT",
+    "shots_per_candidate": 5000,
+    "candidate_count": 2,
+    "completed_candidates": 2,
     "state_bound_exceeded_candidates": 0,
     "gate_decision": "KEEP_LOCAL_CORRELATED_SAMPLER_GATE_CLOSED",
-    "artifact": "results/qat_phase_b5_2fe2s/local_sampling/dice_target_gjg_screen.json",
-    "runner": "scripts/qat_phase_b5/run_dice_target_gjg_screen.py",
+    "artifact": "results/qat_phase_b5_2fe2s/validation/dice_bit_convention_audit.json",
+    "runner": "scripts/qat_phase_b5/dice_bitstrings.py",
+    "dice_bit_convention_audit": "results/qat_phase_b5_2fe2s/validation/dice_bit_convention_audit.json",
+    "corrected_high_angle_artifact": "results/qat_phase_b5_2fe2s/local_sampling/dice_guided_training_path_high_angle_screen_v2.json",
+    "corrected_high_angle_recovery": "results/qat_phase_b5_2fe2s/recovery/dice_guided_training_path_high_angle_v2_recovery_5000.json",
     "dice_export": "results/qat_phase_b5_2fe2s/dice/dice_export_manifest.json",
     "dice_export_binary": "results/qat_phase_b5_2fe2s/dice/dets.bin",
     "dice_guided_path_screen": "results/qat_phase_b5_2fe2s/local_sampling/dice_guided_training_path_screen.json",
@@ -89,6 +92,7 @@
   "latest_b5_anchor_update": "A zero-HQC measured-only anchor-selection audit held the incremental EN_TOP_B recovery fixed and compared frequency top-99, rank/spin round-robin, and rank/spin-constrained farthest-point anchors. At K=2500 the frequency anchor remained best at -116.39617096126682 Eh; round-robin reached -116.39604327160525 Eh and farthest-point reached -116.39588703995692 Eh. Anchor diversification did not improve the endpoint, so the local gate remains closed.",
   "latest_b5_recovery_update": "A provenance audit downgraded the historical deterministic Hamiltonian-walk recovery because its samples came from the public natural-orbital FCIDUMP while recovery used the canonical Hamiltonian. The reported -116.45887534479947 Eh K=100000 endpoint is retained as a basis-mismatched diagnostic only. A hash-linked canonical G8/D32 incremental EN recovery from 500 measured anchors and coefficient core 1000 reached -116.42138990799783 Eh at K=25000 with residual 2.2590406059936705e-13 and a 3135.5966-second runtime. This is the strongest verified canonical recovery, still 158.610 mHa above the -116.58 Eh local gate. No emulator, physical, or provider calls were made; the execution gate remains closed.",
   "latest_b5_recovery_50000_update": "A zero-HQC continuation of the same frozen canonical G8/D32 measured support used 500 anchors, EN_TOP_B, coefficient core 1000, batch size 1000, and target K=50000. It returned exactly 50000 determinants at -116.42884505015698 Eh with residual 2.1642163849531263e-13 in 7752.2103169000475 seconds, improving the K=25000 endpoint by 7.45514215915 mHa but remaining 151.155 mHa above the -116.58 Eh local gate. The determinant manifest and source sample hash are preserved; no emulator, physical, or provider calls were made.",
+  "latest_b5_dice_bit_convention_update": "A provenance audit found that parse_dice_dets_bin.py writes Dice occupation strings with format(mask, '020b'), so Dice CSV readers must use int(bits, 2). The prior readers reversed those strings, decoding the first rank-1 Dice determinant as rank 4. Public Davidson and natural-orbital readers use a separate documented orbital-0-first convention and were not changed. Legacy Dice-derived artifacts are retained but not promoted; corrected graph, G-J-G, transition, training-path, reference-edge, sparse, conditional-hopping, overlap, and recovery artifacts were regenerated with zero HQC and zero provider calls. The corrected high-angle training path reached 564 unique determinants, 57 held-out hits, and -116.22023408058466 Eh at K=500; measured-only EN recovery reached -116.41886630099515 Eh at K=5000, so the local gate remains closed.",
   "latest_b5_provenance_correction_update": "A basis audit found that the historical Hamiltonian-excitation-walk samples were generated with the public natural-orbital FCIDUMP (hash adb401...) while their recovery used the canonical Hamiltonian. The reported -116.45887534479947 Eh K=100000 endpoint is therefore a basis-mismatched diagnostic, not canonical QAT evidence. A reproducible canonical G8/D32 recovery at K=25000 reached -116.42138990799783 Eh with residual 2.2590406059936705e-13; the local gate remains closed. The historical G-J-G archive also failed raw-hash reproduction and is not promoted as canonical evidence.",
   "latest_b5_canonical_lucj_order_update": "The primary U-dagger-J-U LUCJ ordering was screened on the strongest J8/L2/scale-4 cross-spin graph at 2000 shots. All shots were sector-valid; the candidate produced 220 unique determinants, 66 target-proxy hits, 140 mixed-spin shots, -116.23068846459105 Eh at K=100, and K=500 support-shortfall. Artifact: results/qat_phase_b5_2fe2s/local_sampling/canonical_lucj_order_j8_L2_S4_2k.json; new emulator HQC 0, new physical HQC 0, provider calls 0.",
   "latest_b5_adaptive_jastrow_update": "A bounded held-out covariance-driven adaptive Jastrow screen tested four prospective cross-spin angle patterns with 150 design shots and independently confirmed the two selected candidates at 1000 shots. The best confirmation produced 366 unique valid determinants and -116.24000610082119 Eh at K=100; it was K=500 support-short. The second produced 370 unique valid determinants and -116.22703257470397 Eh at K=100 and was also K=500 support-short. The family is a negative zero-HQC diagnostic and does not open the local gate. Artifact: results/qat_phase_b5_2fe2s/local_sampling/adaptive_jastrow_followup_20260815.json; raw archive: results/qat_phase_b5_2fe2s/local_sampling/adaptive_jastrow_followup_20260815.npz; new emulator HQC 0, new physical HQC 0, provider calls 0.",
@@ -360,15 +364,20 @@
     "dice_export_manifest": "results/qat_phase_b5_2fe2s/dice/dice_export_manifest.json",
     "dice_export_binary": "results/qat_phase_b5_2fe2s/dice/dets.bin",
     "dice_export_parser": "scripts/qat_phase_b5/parse_dice_dets_bin.py",
+    "dice_bit_convention_audit": "results/qat_phase_b5_2fe2s/validation/dice_bit_convention_audit.json",
+    "dice_bit_convention_decoder": "scripts/qat_phase_b5/dice_bitstrings.py",
     "dice_top_10000": "results/qat_phase_b5_2fe2s/dice/dice_top_10000.csv",
     "dice_guided_training_path_screen": "results/qat_phase_b5_2fe2s/local_sampling/dice_guided_training_path_screen.json",
+    "dice_guided_training_path_screen_corrected": "results/qat_phase_b5_2fe2s/local_sampling/dice_guided_training_path_screen_v2.json",
     "dice_guided_reference_edge_screen": "results/qat_phase_b5_2fe2s/local_sampling/dice_guided_reference_edge_screen.json",
     "dice_support_correlation_graph": "results/qat_phase_b5_2fe2s/correlations/dice_support_correlation_graph.json",
     "dice_correlation_sampler_runner": "scripts/qat_phase_b5/run_dice_correlation_sampler_screen.py",
     "dice_correlation_sampler_runtime_diagnostic": "results/qat_phase_b5_2fe2s/local_sampling/dice_correlation_sampler_runtime_diagnostic.json",
     "dice_high_angle_screen": "results/qat_phase_b5_2fe2s/local_sampling/dice_guided_training_path_high_angle_screen.json",
+    "dice_high_angle_screen_corrected": "results/qat_phase_b5_2fe2s/local_sampling/dice_guided_training_path_high_angle_screen_v2.json",
     "dice_sparse_correlated_sampler_runner": "scripts/qat_phase_b5/run_dice_sparse_correlated_sampler_screen.py",
     "dice_sparse_correlated_sampler_screen": "results/qat_phase_b5_2fe2s/local_sampling/dice_sparse_correlated_sampler_screen.json",
+    "dice_sparse_correlated_sampler_screen_corrected": "results/qat_phase_b5_2fe2s/local_sampling/dice_sparse_correlated_sampler_screen_v2.json",
     "dice_complete_transition_runner": "scripts/qat_phase_b5/run_dice_complete_transition_screen.py",
     "dice_complete_transition_screen": "results/qat_phase_b5_2fe2s/local_sampling/dice_complete_transition_screen.json",
     "dice_complete_transition_all_screen": "results/qat_phase_b5_2fe2s/local_sampling/dice_complete_transition_all_screen.json",
@@ -548,5 +557,6 @@
       ,"A bounded fixed-K=100 utility optimization improved the exact probability-ranked proxy by 8.176 mHa but reduced 5000-shot measured support from 95 to 44 unique determinants and retained zero held-out hits. This confirms that local proxy optimization without downstream support does not open the gate."
       ,"The full-generation-2 target-activity G-J-G preflight with G1=38, G2=8, and J8 reached 2,125,290 sparse states against the explicit 2,000,000-state bound before sampling. It is a runtime/state-limit diagnostic only; no support, energy, or recovery evidence is claimed, and the local gate remains closed."
       ,"The frozen canonical G8/D32 measured-support EN_TOP_B continuation completed K=50000 with 500 anchors and coefficient core 1000 at -116.42884505015698 Eh, residual 2.1642163849531263e-13, and 50,000 returned determinants. It improves K=25000 by 7.455 mHa but remains 151.155 mHa above the -116.58 Eh local gate; no emulator or physical execution is authorized."
+      ,"The Dice CSV convention audit is now authoritative: legacy Dice-derived graph and sampler artifacts are retained but not promoted, and corrected v2 artifacts use int(bits, 2). The corrected high-angle path reached 564 unique determinants, 57 held-out hits, and -116.22023408058466 Eh at K=500; EN recovery from its measured support reached -116.41886630099515 Eh at K=5000. This remains a negative local diagnostic and does not open execution."
    ]
 }

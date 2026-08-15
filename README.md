@@ -265,6 +265,15 @@ and `-116.2079118632 Eh` at K=500; recovery reached `-116.3919827980 Eh`,
 below the certified `-116.4154127588 Eh` endpoint. The full Givens wrapper and
 full angle fit were runtime-limited. No emulator or physical execution is
 authorized.
+An audit then corrected the Dice CSV decoder: strings emitted by
+`format(mask, '020b')` must be parsed with `int(bits, 2)`, not by reversing the
+characters. The corrected v2 screens are hash-linked in
+[`dice_bit_convention_audit.json`](results/qat_phase_b5_2fe2s/validation/dice_bit_convention_audit.json).
+The strongest corrected high-angle path produced 564 unique determinants but
+remained K=500 support-short; its measured-only K=5000 recovery reached
+`-116.41886630099515 Eh`, weaker than the canonical `-116.42884505015698 Eh`
+baseline. This is a provenance correction, not a gate-opening result; all
+corrected screens used zero HQC and zero provider calls.
 Follow-up canonical screens at J8/L2 scales 6 and 8 and J16/L2 scale 4
 produced finite direct K=100 endpoints, but all remained support-short at
 K=500. The bounded recovery-axis result therefore still favors

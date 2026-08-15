@@ -79,13 +79,15 @@ def main() -> int:
     parser.add_argument("--layers", nargs="+", type=int, default=[1, 2])
     parser.add_argument("--scales", nargs="+", type=float, default=[1.0, 2.0])
     parser.add_argument("--angle-mode", choices=("uniform", "covariance"), default="covariance")
+    parser.add_argument("--graph", type=Path, default=GRAPH)
     parser.add_argument("--max-states", type=int, default=2_000_000)
     parser.add_argument("--output", type=Path, default=OUT)
     args = parser.parse_args()
     if args.shots <= 0 or args.max_states <= 0 or any(value <= 0 for value in args.counts + args.layers + args.scales):
         parser.error("shots, max-states, counts, layers, and scales must be positive")
 
-    graph = json.loads(GRAPH.read_text(encoding="utf-8"))
+    graph_path = args.graph if args.graph.is_absolute() else ROOT / args.graph
+    graph = json.loads(graph_path.read_text(encoding="utf-8"))
     base = load_base()
     h1e, eri, ecore = load_integrals()
     results: list[dict] = []
@@ -95,7 +97,7 @@ def main() -> int:
     for count in args.counts:
         for layers in args.layers:
             for scale in args.scales:
-                spec = build_spec(base, graph, args.family, int(count), int(layers), float(scale), args.angle_mode)
+                spec = build_spec(base, graph, args.family, int(count), int(layers), float(scale), args.angle_mode, graph_path)
                 row = {"candidate_id": spec.candidate_id, "status": "COMPLETED"}
                 started = time.perf_counter()
                 try:
@@ -119,8 +121,8 @@ def main() -> int:
         "status": "LOCAL_ZERO_HQC_DICE_SPARSE_CORRELATED_SAMPLER_SCREEN",
         "system": "2fe_2s_30e_20o",
         "backend": "exact_sparse_joint_determinant_state",
-        "graph_source": str(GRAPH.relative_to(ROOT)),
-        "graph_sha256": sha256(GRAPH),
+        "graph_source": str(graph_path.relative_to(ROOT)),
+        "graph_sha256": sha256(graph_path),
         "family": args.family,
         "counts": [int(value) for value in args.counts],
         "layers": [int(value) for value in args.layers],

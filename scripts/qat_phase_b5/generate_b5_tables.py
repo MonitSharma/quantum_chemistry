@@ -35,6 +35,8 @@ def main() -> int:
         ROOT / "results/qat_phase_b5_2fe2s/recovery/canonical_lucj_structured_recovery_same_spin_j16_en_core164_batch100.json",
     ]
     recovery_followups = [json.loads(path.read_text()) for path in recovery_followup_paths if path.exists()]
+    dice_corrected_recovery_path = ROOT / "results/qat_phase_b5_2fe2s/recovery/dice_guided_training_path_high_angle_v2_recovery_5000.json"
+    dice_corrected_recovery = json.loads(dice_corrected_recovery_path.read_text()) if dice_corrected_recovery_path.exists() else None
     design = json.loads((ROOT / "results/qat_phase_b5_2fe2s/sampler_design/correlated_sampler_design_grid.json").read_text())
     guided_graph = json.loads((ROOT / "results/qat_phase_b5_2fe2s/correlations/guided_support_correlation_graph.json").read_text())
     guided_screen_paths = [
@@ -79,6 +81,8 @@ def main() -> int:
         recovery_rows.append({"proposal": f"canonical_lucj_structured/{label}/EN_TOP_B/core{run['coefficient_core']}/batch{run['batch_size']}", "K": run["target_size"], "energy_Eh": run["terminal_energy_Eh"], "status": run["status"]})
     if canonical_recovery_50000 is not None:
         recovery_rows.append({"proposal": "canonical_g8_d32_measured/EN_TOP_B/core1000", "K": canonical_recovery_50000["target_size"], "energy_Eh": canonical_recovery_50000["final_energy_Eh"], "status": canonical_recovery_50000["status"]})
+    if dice_corrected_recovery is not None:
+        recovery_rows.append({"proposal": "corrected_dice_training_path/EN_TOP_B", "K": dice_corrected_recovery["target_size"], "energy_Eh": dice_corrected_recovery["final_energy_Eh"], "status": dice_corrected_recovery["status"]})
     table_rows.append({"table": 6, "name": "Ext-SQD recovery", "artifact": write_csv("table_06_recovery.csv", recovery_rows), "status": "generated"})
     table_rows.append({"table": 7, "name": "matched classical controls", "artifact": write_csv("table_07_classical_controls.csv", [{"proposal": row["proposal"], "K": row["K"], "mean_energy_Eh": row["recovery"]["terminal_energy_Eh"]} for row in recovery["rows"] if row["proposal"] != "quantum_frequency"]), "status": "generated"})
     table_rows.append({"table": 8, "name": "emulator results", "artifact": write_csv("table_08_emulator.csv", [{"jobs": 0, "new_hqc": 0, "status": "not_authorized"}]), "status": "generated_gate_status"})
@@ -86,6 +90,8 @@ def main() -> int:
     comparison_rows = [{"method": "HI-VQE", "energy_Eh": -116.6046821}, {"method": "HCI", "energy_Eh": -116.605425}, {"method": "public Davidson metadata", "energy_Eh": -116.60560912042631}, {"method": "public guided Davidson 512 support", "energy_Eh": optimized_validation["energy_clean_room_slater_condon_eh"]}, {"method": "best H2 seeded", "energy_Eh": -116.3585710099624}, {"method": "best B5 frozen recovery", "energy_Eh": -116.33847454387602}]
     if canonical_recovery_50000 is not None:
         comparison_rows.append({"method": "canonical measured EN K=50000", "energy_Eh": canonical_recovery_50000["final_energy_Eh"]})
+    if dice_corrected_recovery is not None:
+        comparison_rows.append({"method": "corrected Dice path EN K=5000", "energy_Eh": dice_corrected_recovery["final_energy_Eh"]})
     if structured is not None:
         comparison_rows.extend({"method": f"canonical LUCJ structured/{run['method']} K={run['target_size']}", "energy_Eh": run["terminal_energy_Eh"]} for run in structured["runs"] if run["target_size"] == 500)
     if axis is not None:

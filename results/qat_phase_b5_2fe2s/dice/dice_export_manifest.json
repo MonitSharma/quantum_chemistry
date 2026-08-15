@@ -17,7 +17,8 @@
       "b": "beta",
       "2": "doubly occupied"
     },
-    "spin_order": "alpha=2*i, beta=2*i+1"
+    "spin_order": "alpha=2*i, beta=2*i+1",
+    "top_csv_binary_string_convention": "format(mask, '020b'); decode with int(bits, 2) to recover repository orbital-0 least-significant-bit masks"
   },
   "count": 1573366,
   "spatial_orbitals": 20,

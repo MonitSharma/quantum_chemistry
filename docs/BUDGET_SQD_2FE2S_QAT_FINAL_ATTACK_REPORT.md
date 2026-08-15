@@ -889,6 +889,30 @@ bound. These results close this particular Dice-transition design family as a
 negative zero-HQC diagnostic. They do not authorize emulator or physical
 execution.
 
+### Dice CSV bit-convention audit and corrected screens
+
+An integrity audit found that the Dice top-10,000 CSV readers had reversed the
+characters of strings emitted by `format(mask, '020b')`. The correct decoder is
+`int(bits, 2)`, which recovers the repository convention in which orbital 0 is
+the least-significant bit. For the first CSV row, this changes the decoded
+alpha mask from `0xeffe8` (legacy reversed reader, HF rank 4) to `0x17ff7`
+(correct reader, HF rank 1). This correction applies only to Dice CSV readers;
+the separately documented public Davidson and natural-orbital CSV readers were
+not changed. Pre-audit Dice-derived artifacts remain immutable historical
+diagnostics and are not promoted as current evidence.
+
+All bounded Dice screens were rerun locally with the corrected convention. The
+corrected target-activity, Jastrow-overlap, complete-transition, training-path,
+reference-edge, sparse-correlated, conditional-hopping, and optimized-transition
+artifacts are listed in the [bit-convention audit](../results/qat_phase_b5_2fe2s/validation/dice_bit_convention_audit.json).
+The strongest corrected path screen produced 564 unique determinants at
+scale 0.20 but remained `K=500` support-short. Its measured-only `K=5000`
+recovery reached `-116.41886630099515 Eh`, below the prior canonical
+`-116.42884505015698 Eh` recovery and far above the `-116.58 Eh` local gate.
+The corrected evidence therefore fixes provenance and arithmetic without
+changing the scientific disposition: `LOCAL_SAMPLER_WEAK`, zero new HQC, and
+no emulator or physical authorization.
+
 22. **Any local candidate reached -116.55:** No.
 23. **Any local candidate reached -116.58:** No.
 24. **Any local candidate reached -116.60:** No.
@@ -917,7 +941,7 @@ execution.
 47. **QAT submission ready:** No.
 48. **Exact issue body to submit:** None should be submitted now. The required stopping state is `QAT_SUBMISSION_READY_FOR_HUMAN_REVIEW` only after a certified energy beats the refreshed live target; this condition is not met.
 49. **Strongest defensible publication claim:** “A reproducible fixed-budget BUDGET-SQD workflow generated useful determinant support on a frozen shallow circuit and showed candidate-specific fixed-budget utility on matched H2-1 evidence, while correlated-support limitations, QAT-target crossing, and chemistry-design attribution remain unresolved.”
-50. **Exact next action:** Keep execution at zero HQC; retain the basis-validated canonical G8/D32 recovery as the numerical baseline and do not promote the negative LUCJ-ordering, J-scale, graph-size, Hamiltonian-ranked sparse-double, DMRG-informed, density-assisted-hopping, rank-4 pair-transfer, heterogeneous G-J-G, or two-stratum ensemble screens. The next priority is a materially better prospective correlated sampler or a demonstrably faster recovery method, not routine HQC execution. Do not request emulator costing or submit a physical job until the local gate is met.
+50. **Exact next action:** Keep execution at zero HQC; retain the basis-validated canonical G8/D32 recovery as the numerical baseline and do not promote the negative LUCJ-ordering, J-scale, graph-size, Hamiltonian-ranked sparse-double, DMRG-informed, density-assisted-hopping, rank-4 pair-transfer, heterogeneous G-J-G, or two-stratum ensemble screens. The Dice CSV bit convention is now corrected and audited, but the corrected high-angle Dice path is still support-short and its K=5,000 recovery is weaker than the canonical baseline. The next priority is a materially better prospective correlated sampler or a demonstrably faster recovery method, not routine HQC execution. Do not request emulator costing or submit a physical job until the local gate is met.
 
 ## Current B5 gate
 

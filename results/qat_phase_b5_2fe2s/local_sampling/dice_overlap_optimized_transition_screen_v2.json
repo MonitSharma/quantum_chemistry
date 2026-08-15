@@ -1,0 +1,282 @@
+{
+  "angle_bound": 1.5,
+  "command": "scripts/qat_phase_b5/run_dice_overlap_optimized_transition_screen.py --family all --generator-counts 16 32 --shots 5000 --max-states 2000000 --maxiter 40 --angle-bound 1.5 --output results/qat_phase_b5_2fe2s/local_sampling/dice_overlap_optimized_transition_screen_v2.json",
+  "environment": {
+    "numpy": "2.4.6",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "python": "3.11.13 (main, Jun  4 2025, 08:57:29) [GCC 11.4.0]"
+  },
+  "family": "all",
+  "fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+  "fcidump_source": "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump",
+  "generator_counts": [
+    16,
+    32
+  ],
+  "givens_count": 0,
+  "givens_one_sided": false,
+  "max_seconds": 0.0,
+  "max_states": 2000000,
+  "maxiter": 40,
+  "new_emulator_hqc": 0,
+  "new_physical_hqc": 0,
+  "provider_calls": 0,
+  "raw_sample_archive": "results/qat_phase_b5_2fe2s/local_sampling/dice_overlap_optimized_transition_screen_v2.npz",
+  "recovery_policy": "frequency-ranked measured support only",
+  "results": [
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 4904,
+        "ranking": {
+          "first_seen_shot": {
+            "32767:32767": 1620,
+            "32767:614391": 23,
+            "540671:98295": 47,
+            "548863:98295": 4,
+            "557047:557047": 13,
+            "557051:557051": 192,
+            "557051:98295": 4732,
+            "614391:606199": 435,
+            "614395:614395": 48,
+            "622579:614391": 3983,
+            "81919:98299": 6,
+            "98295:98295": 2,
+            "98299:90111": 0,
+            "98299:98299": 31
+          },
+          "frequency": {
+            "32767:32767": 1,
+            "32767:614391": 95,
+            "540671:98295": 46,
+            "548863:98295": 58,
+            "557047:557047": 784,
+            "557051:557051": 21,
+            "557051:98295": 1,
+            "614391:606199": 2,
+            "614395:614395": 51,
+            "622579:614391": 1,
+            "81919:98299": 517,
+            "98295:98295": 2200,
+            "98299:90111": 1162,
+            "98299:98299": 61
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 5000,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 5000
+        },
+        "same_spin_only_valid_shots": 95,
+        "unique_valid_determinants": 14,
+        "valid_shots": 5000
+      },
+      "candidate_id": "dice_overlap_optimized_all_G16_Givens0",
+      "generator_count": 16,
+      "givens_count": 0,
+      "heldout_validation": {
+        "heldout_size": 5000,
+        "hit_fraction": 0.0004,
+        "unique_hits": 2
+      },
+      "optimization": {
+        "angles": [
+          0.9005614061545337,
+          0.9541376179323953,
+          -0.28029551227329147,
+          -1.194031913963581,
+          0.5156254092041843,
+          1.4997254489356031,
+          -0.17637463086674218,
+          2.6550545435779196e-05,
+          0.045236537499453576,
+          1.4997336160923198,
+          -1.4997267292162457,
+          0.001514868421390163,
+          -0.08405358952377052,
+          -0.0017050955058764382,
+          -0.00024720901353316474,
+          3.218075105173633e-06
+        ],
+        "final_objective": 0.804426945716013,
+        "function_evaluations": 835,
+        "initial_objective": 0.9935713553008477,
+        "iterations": 5,
+        "message": "Optimization terminated successfully.",
+        "method": "Powell",
+        "success": true,
+        "target_training_norm": 0.6562984112082348
+      },
+      "state_metrics": {
+        "max_probability": 0.45052117392479035,
+        "state_count": 65,
+        "state_norm": 0.9999999999999998
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 0.7491571280000358
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 4827,
+        "ranking": {
+          "first_seen_shot": {
+            "114679:131059": 3987,
+            "131059:122871": 1287,
+            "32767:614391": 76,
+            "540671:540671": 181,
+            "540671:98295": 1726,
+            "548863:98295": 25,
+            "557047:557047": 3,
+            "557051:548863": 343,
+            "606199:606199": 16,
+            "614391:622579": 1088,
+            "614395:225271": 1057,
+            "614395:614395": 2802,
+            "622579:225275": 2957,
+            "622579:32767": 46,
+            "622579:614391": 255,
+            "655345:90111": 2564,
+            "655345:98299": 2290,
+            "81919:81919": 268,
+            "81919:98299": 8,
+            "90111:557047": 17,
+            "90111:81919": 4,
+            "98295:540671": 1165,
+            "98295:557051": 82,
+            "98295:98295": 0,
+            "98299:90111": 1
+          },
+          "frequency": {
+            "114679:131059": 1,
+            "131059:122871": 2,
+            "32767:614391": 14,
+            "540671:540671": 23,
+            "540671:98295": 12,
+            "548863:98295": 78,
+            "557047:557047": 593,
+            "557051:548863": 19,
+            "606199:606199": 29,
+            "614391:622579": 9,
+            "614395:225271": 1,
+            "614395:614395": 1,
+            "622579:225275": 3,
+            "622579:32767": 159,
+            "622579:614391": 7,
+            "655345:90111": 1,
+            "655345:98299": 2,
+            "81919:81919": 10,
+            "81919:98299": 429,
+            "90111:557047": 12,
+            "90111:81919": 153,
+            "98295:540671": 3,
+            "98295:557051": 175,
+            "98295:98295": 2176,
+            "98299:90111": 1088
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 5000,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 5000
+        },
+        "same_spin_only_valid_shots": 173,
+        "unique_valid_determinants": 25,
+        "valid_shots": 5000
+      },
+      "candidate_id": "dice_overlap_optimized_all_G32_Givens0",
+      "generator_count": 32,
+      "givens_count": 0,
+      "heldout_validation": {
+        "heldout_size": 5000,
+        "hit_fraction": 0.0008,
+        "unique_hits": 4
+      },
+      "optimization": {
+        "angles": [
+          0.7391515469817109,
+          0.698033186589399,
+          0.1461117225870748,
+          -0.5761931981227056,
+          0.012460916417670005,
+          -9.644901279903535e-05,
+          0.15219046147802215,
+          0.025317665096382065,
+          0.38502048231987257,
+          -1.0739038645152732,
+          1.0625675486571622,
+          -0.06139883429116861,
+          1.2206448202163145,
+          0.07660237877216142,
+          0.00040992692147327195,
+          0.000169719372970043,
+          0.061191678387899906,
+          0.00010747426286754631,
+          0.004784374844339726,
+          3.958818779209635e-05,
+          0.018872550625073422,
+          1.4994932415460307,
+          -0.04604054618302614,
+          -0.0009384294353166364,
+          0.021373915380645,
+          -0.00019269600523329352,
+          -0.13889607197637657,
+          -0.006466165329970397,
+          0.019202273319522387,
+          0.018284747830542725,
+          0.022774350614988777,
+          -1.4994917060467106
+        ],
+        "final_objective": 0.7857557101339322,
+        "function_evaluations": 2607,
+        "initial_objective": 0.9934256951049325,
+        "iterations": 10,
+        "message": "Optimization terminated successfully.",
+        "method": "Powell",
+        "success": true,
+        "target_training_norm": 0.6562984112082348
+      },
+      "state_metrics": {
+        "max_probability": 0.44368773971088266,
+        "state_count": 555,
+        "state_norm": 1.0
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 16.43493410299999
+    }
+  ],
+  "schema_version": 1,
+  "score_metadata": {
+    "generator_occurrences": 68454,
+    "selection": "all admissible double transitions per training determinant; coefficient-squared mass divided by transitions per determinant",
+    "training_rows": 5000,
+    "unique_generators": 3204
+  },
+  "selection_policy": "complete Dice training transition graph; Powell angle fitting against training coefficients; public determinants are never appended to samples or recovery",
+  "shots_per_candidate": 5000,
+  "source_commit": "bd523f20410fbe6e04c14aab23631f5a28a1f6b3",
+  "split": {
+    "heldout_rows": 5000,
+    "policy": "alternating ranked Dice rows; training optimizes angles and heldout validates transfer",
+    "training_rows": 5000
+  },
+  "status": "LOCAL_ZERO_HQC_DICE_OVERLAP_OPTIMIZED_TRANSITION_SCREEN",
+  "support_sha256": "79b695b5a4db465eb43c93d7433f2cdafa6cca617a90c731d0790cda4ef4a769",
+  "support_source": "results/qat_phase_b5_2fe2s/dice/dice_top_10000.csv",
+  "system": "2fe_2s_30e_20o",
+  "wall_time_s": 17.184091231000025
+}

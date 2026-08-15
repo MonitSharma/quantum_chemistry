@@ -45,8 +45,7 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
-def bits_to_int(bits: str) -> int:
-    return sum(1 << index for index, value in enumerate(bits) if value == "1")
+from scripts.qat_phase_b5.dice_bitstrings import bits_to_int
 
 
 def load_support(path: Path) -> list[dict]:

@@ -79,6 +79,8 @@ def main() -> int:
         ROOT / "results/qat_phase_b5_2fe2s/recovery/canonical_lucj_structured_recovery_same_spin_j16_en_core164_batch100.json",
     ]
     recovery_followups = [load(str(path.relative_to(ROOT))) for path in recovery_followup_paths if path.exists()]
+    dice_corrected_recovery_path = ROOT / "results/qat_phase_b5_2fe2s/recovery/dice_guided_training_path_high_angle_v2_recovery_5000.json"
+    dice_corrected_recovery = load(str(dice_corrected_recovery_path.relative_to(ROOT))) if dice_corrected_recovery_path.exists() else None
     plt.figure(figsize=(8, 5))
     proposals = ["quantum_frequency", "asci", "hf_coupling", "diagonal_connected", "uniform"]
     colors = ["#b35c3a", "#315f8c", "#4f8a5b", "#777777", "#aaaaaa"]
@@ -101,9 +103,11 @@ def main() -> int:
         plt.scatter([run["target_size"]], [run["terminal_energy_Eh"]], marker="^", s=70, color=color, label=label)
     if canonical_recovery_50000 is not None:
         plt.scatter([canonical_recovery_50000["target_size"]], [canonical_recovery_50000["final_energy_Eh"]], marker="D", s=70, color="#e377c2", label="canonical measured EN K=50000")
+    if dice_corrected_recovery is not None:
+        plt.scatter([dice_corrected_recovery["target_size"]], [dice_corrected_recovery["final_energy_Eh"]], marker="P", s=70, color="#17becf", label="corrected Dice path EN K=5000")
     plt.legend(fontsize=8)
     path = save("06_frozen_recovery_energy.png", "Frozen Ext-SQD-style recovery audit", "fixed joint space K", "variational energy (Eh)")
-    manifest.append({"figure": 6, "path": path, "status": "generated", "source": "frozen_recovery_audit.json and canonical_lucj_structured_recovery.json"})
+    manifest.append({"figure": 6, "path": path, "status": "generated", "source": "frozen_recovery_audit.json, canonical_lucj_structured_recovery.json, and corrected Dice recovery"})
 
     design = load("results/qat_phase_b5_2fe2s/sampler_design/correlated_sampler_design_grid.json")
     rows = design["rows"]
@@ -122,14 +126,14 @@ def main() -> int:
     manifest.append({"figure": 8, "path": path, "status": "generated", "source": "production_extension_result.json"})
 
     best_energy = -116.36082921935247 if axis is None else axis["best_variant"]["terminal_energy_Eh"]
-    names = ["HI-VQE", "HCI", "Davidson\n(public metadata)", "guided Davidson\n512 support", "best H2 seeded", "B5 frozen\nrecovery", "canonical measured\nEN K=50000", "canonical LUCJ\nHCI K=500", "combined-spin\nJ16 control", "same-spin\nJ16 control", "best recovery\naxis"]
-    energies = [-116.6046821, -116.605425, -116.60560912042631, optimized_validation["energy_clean_room_slater_condon_eh"], -116.3585710099624, -116.33847454387602, canonical_recovery_50000["final_energy_Eh"] if canonical_recovery_50000 is not None else -116.33847454387602, -116.35719210197172, -116.35630077469874, -116.35870802999936, best_energy]
+    names = ["HI-VQE", "HCI", "Davidson\n(public metadata)", "guided Davidson\n512 support", "best H2 seeded", "B5 frozen\nrecovery", "canonical measured\nEN K=50000", "corrected Dice path\nEN K=5000", "canonical LUCJ\nHCI K=500", "combined-spin\nJ16 control", "same-spin\nJ16 control", "best recovery\naxis"]
+    energies = [-116.6046821, -116.605425, -116.60560912042631, optimized_validation["energy_clean_room_slater_condon_eh"], -116.3585710099624, -116.33847454387602, canonical_recovery_50000["final_energy_Eh"] if canonical_recovery_50000 is not None else -116.33847454387602, dice_corrected_recovery["final_energy_Eh"] if dice_corrected_recovery is not None else -116.33847454387602, -116.35719210197172, -116.35630077469874, -116.35870802999936, best_energy]
     plt.figure(figsize=(11, 4))
-    plt.bar(names, energies, color=["#315f8c", "#315f8c", "#6a4c93", "#17becf", "#b35c3a", "#4f8a5b", "#e377c2", "#d18b3b", "#9467bd", "#2ca02c", "#111111"])
+    plt.bar(names, energies, color=["#315f8c", "#315f8c", "#6a4c93", "#17becf", "#b35c3a", "#4f8a5b", "#e377c2", "#17becf", "#d18b3b", "#9467bd", "#2ca02c", "#111111"])
     plt.xticks(rotation=18, ha="right")
     plt.ylim(-116.62, -116.30)
     path = save("09_qat_energy_comparison.png", "Current energy comparison", "reference or endpoint", "energy (Eh)")
-    manifest.append({"figure": 9, "path": path, "status": "generated", "source": "live snapshot, B4 disposition, canonical K=50000 recovery, canonical structured recovery"})
+    manifest.append({"figure": 9, "path": path, "status": "generated", "source": "live snapshot, B4 disposition, canonical K=50000 recovery, canonical structured recovery, corrected Dice recovery"})
 
     plt.figure(figsize=(6, 4))
     plt.bar(["B5 emulator jobs", "B5 physical jobs"], [0, 0], color="#777777")

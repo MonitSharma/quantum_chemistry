@@ -171,6 +171,7 @@ def main() -> None:
             "record": ["float64_le_coefficient", "one_occupancy_byte_per_spatial_orbital"],
             "occupancy_codes": {"0": "empty", "a": "alpha", "b": "beta", "2": "doubly occupied"},
             "spin_order": "alpha=2*i, beta=2*i+1",
+            "top_csv_binary_string_convention": "format(mask, '020b'); parse with int(bits, 2) to recover repository orbital-0 least-significant-bit masks",
         },
         "count": int(len(coefficients)),
         "spatial_orbitals": int(nspatial),

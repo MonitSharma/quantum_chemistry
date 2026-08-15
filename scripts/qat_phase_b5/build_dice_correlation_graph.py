@@ -14,6 +14,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
 NORB = 20
 
 
@@ -25,8 +26,7 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
-def bits_to_int(bits: str) -> int:
-    return sum(1 << index for index, value in enumerate(bits) if value == "1")
+from scripts.qat_phase_b5.dice_bitstrings import bits_to_int
 
 
 def load_rows(path: Path) -> list[dict]:

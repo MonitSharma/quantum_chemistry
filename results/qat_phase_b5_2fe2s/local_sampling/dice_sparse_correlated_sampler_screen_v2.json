@@ -1,0 +1,112 @@
+{
+  "angle_mode": "covariance",
+  "backend": "exact_sparse_joint_determinant_state",
+  "command": "scripts/qat_phase_b5/run_dice_sparse_correlated_sampler_screen.py --shots 5000 --family cross_spin --counts 8 16 24 --layers 1 2 --scales 1.0 2.0 --angle-mode covariance --max-states 2000000 --graph results/qat_phase_b5_2fe2s/correlations/dice_support_correlation_graph_v2.json --output results/qat_phase_b5_2fe2s/local_sampling/dice_sparse_correlated_sampler_screen_v2.json",
+  "counts": [
+    8,
+    16,
+    24
+  ],
+  "environment": {
+    "numpy": "2.4.6",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "python": "3.11.13 (main, Jun  4 2025, 08:57:29) [GCC 11.4.0]"
+  },
+  "family": "cross_spin",
+  "graph_sha256": "9cb13a8de8ffd87dfddb80866bb41ec7f62b7b23647bcb8a24f122e315fcdabd",
+  "graph_source": "results/qat_phase_b5_2fe2s/correlations/dice_support_correlation_graph_v2.json",
+  "layers": [
+    1,
+    2
+  ],
+  "max_states": 2000000,
+  "new_emulator_hqc": 0,
+  "new_physical_hqc": 0,
+  "proposal_policy": "Dice top-10,000 held-out weighted occupation covariance selects Jastrow edges; samples and recovery contain measured support only",
+  "provider_calls": 0,
+  "raw_sample_archive": "results/qat_phase_b5_2fe2s/local_sampling/dice_sparse_correlated_sampler_screen_v2.npz",
+  "results": [
+    {
+      "candidate_id": "b5_dice_cov_cross_spin_J8_L1_S1_covariance",
+      "error": "RuntimeError: sparse state exceeded max_states=2000000 (2125290)",
+      "status": "RUNTIME_OR_STATE_LIMIT",
+      "wall_time_s": 12.486937194000001
+    },
+    {
+      "candidate_id": "b5_dice_cov_cross_spin_J8_L1_S2_covariance",
+      "error": "RuntimeError: sparse state exceeded max_states=2000000 (2125290)",
+      "status": "RUNTIME_OR_STATE_LIMIT",
+      "wall_time_s": 11.358761421
+    },
+    {
+      "candidate_id": "b5_dice_cov_cross_spin_J8_L2_S1_covariance",
+      "error": "RuntimeError: sparse state exceeded max_states=2000000 (2125290)",
+      "status": "RUNTIME_OR_STATE_LIMIT",
+      "wall_time_s": 11.711569634
+    },
+    {
+      "candidate_id": "b5_dice_cov_cross_spin_J8_L2_S2_covariance",
+      "error": "RuntimeError: sparse state exceeded max_states=2000000 (2125290)",
+      "status": "RUNTIME_OR_STATE_LIMIT",
+      "wall_time_s": 11.520652543000004
+    },
+    {
+      "candidate_id": "b5_dice_cov_cross_spin_J16_L1_S1_covariance",
+      "error": "RuntimeError: sparse state exceeded max_states=2000000 (2125290)",
+      "status": "RUNTIME_OR_STATE_LIMIT",
+      "wall_time_s": 11.329554213000002
+    },
+    {
+      "candidate_id": "b5_dice_cov_cross_spin_J16_L1_S2_covariance",
+      "error": "RuntimeError: sparse state exceeded max_states=2000000 (2125290)",
+      "status": "RUNTIME_OR_STATE_LIMIT",
+      "wall_time_s": 11.394917588000006
+    },
+    {
+      "candidate_id": "b5_dice_cov_cross_spin_J16_L2_S1_covariance",
+      "error": "RuntimeError: sparse state exceeded max_states=2000000 (2125290)",
+      "status": "RUNTIME_OR_STATE_LIMIT",
+      "wall_time_s": 11.87095988499999
+    },
+    {
+      "candidate_id": "b5_dice_cov_cross_spin_J16_L2_S2_covariance",
+      "error": "RuntimeError: sparse state exceeded max_states=2000000 (2125290)",
+      "status": "RUNTIME_OR_STATE_LIMIT",
+      "wall_time_s": 11.787286805999997
+    },
+    {
+      "candidate_id": "b5_dice_cov_cross_spin_J24_L1_S1_covariance",
+      "error": "RuntimeError: sparse state exceeded max_states=2000000 (2125290)",
+      "status": "RUNTIME_OR_STATE_LIMIT",
+      "wall_time_s": 11.854554362000002
+    },
+    {
+      "candidate_id": "b5_dice_cov_cross_spin_J24_L1_S2_covariance",
+      "error": "RuntimeError: sparse state exceeded max_states=2000000 (2125290)",
+      "status": "RUNTIME_OR_STATE_LIMIT",
+      "wall_time_s": 11.479887722
+    },
+    {
+      "candidate_id": "b5_dice_cov_cross_spin_J24_L2_S1_covariance",
+      "error": "RuntimeError: sparse state exceeded max_states=2000000 (2125290)",
+      "status": "RUNTIME_OR_STATE_LIMIT",
+      "wall_time_s": 11.312882513000005
+    },
+    {
+      "candidate_id": "b5_dice_cov_cross_spin_J24_L2_S2_covariance",
+      "error": "RuntimeError: sparse state exceeded max_states=2000000 (2125290)",
+      "status": "RUNTIME_OR_STATE_LIMIT",
+      "wall_time_s": 11.873213743000008
+    }
+  ],
+  "scales": [
+    1.0,
+    2.0
+  ],
+  "schema_version": 1,
+  "shots_per_candidate": 5000,
+  "source_commit": "bd523f20410fbe6e04c14aab23631f5a28a1f6b3",
+  "status": "LOCAL_ZERO_HQC_DICE_SPARSE_CORRELATED_SAMPLER_SCREEN",
+  "system": "2fe_2s_30e_20o",
+  "wall_time_s": 140.044660382
+}
