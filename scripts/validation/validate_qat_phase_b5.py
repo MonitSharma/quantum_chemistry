@@ -80,6 +80,7 @@ def main() -> int:
     fiedler_samples_path = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/fiedler_gjg_screen.npz"
     asci_recovery_path = ROOT / "results/qat_phase_b5_2fe2s/recovery/canonical_g8_d32_recovery_asci_core1000_25000.json"
     hci_recovery_path = ROOT / "results/qat_phase_b5_2fe2s/recovery/canonical_g8_d32_recovery_hci_core1000_5000.json"
+    dice_target_gjg_path = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/dice_target_gjg_screen.json"
     dice_guided_jastrow_path = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/dice_guided_jastrow_overlap_screen_v3.json"
     dice_guided_jastrow_samples_path = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/dice_guided_jastrow_overlap_screen_v3.npz"
     dice_guided_jastrow_g38_path = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/dice_guided_jastrow_overlap_g38_preflight.json"
@@ -193,6 +194,7 @@ def main() -> int:
     fiedler_screen = read_json(fiedler_screen_path, errors)
     asci_recovery = read_json(asci_recovery_path, errors)
     hci_recovery = read_json(hci_recovery_path, errors)
+    dice_target_gjg = read_json(dice_target_gjg_path, errors)
     dice_guided_jastrow = read_json(dice_guided_jastrow_path, errors)
     dice_guided_jastrow_g38 = read_json(dice_guided_jastrow_g38_path, errors)
 
@@ -283,6 +285,29 @@ def main() -> int:
         errors.append("canonical HCI recovery sample archive hash does not verify")
     if not hci_manifest.is_file() or sha256(hci_manifest) != hci_recovery.get("determinant_manifest_sha256"):
         errors.append("canonical HCI recovery determinant manifest hash does not verify")
+
+    if dice_target_gjg.get("status") != "LOCAL_ZERO_HQC_DICE_TARGET_ACTIVITY_GJG_SCREEN":
+        errors.append("Dice target-activity G-J-G screen is missing or has an unexpected status")
+    if dice_target_gjg.get("canonical_fcidump_sha256") != EXPECTED_FCIDUMP_SHA:
+        errors.append("Dice target-activity G-J-G screen carries the wrong canonical FCIDUMP hash")
+    if dice_target_gjg.get("split", {}).get("training_rows") != 5000 or dice_target_gjg.get("split", {}).get("heldout_rows") != 5000:
+        errors.append("Dice target-activity G-J-G screen does not carry the frozen 5000/5000 split")
+    if dice_target_gjg.get("g1_count") != 16 or dice_target_gjg.get("g2_counts") != [8, 16] or dice_target_gjg.get("jastrow_counts") != [8, 16]:
+        errors.append("Dice target-activity G-J-G screen does not record the expected compact candidate grid")
+    if any(dice_target_gjg.get(key) != 0 for key in ("provider_calls", "new_emulator_hqc", "new_physical_hqc")):
+        errors.append("Dice target-activity G-J-G screen records nonzero HQC or provider calls")
+    dice_target_rows = dice_target_gjg.get("results", [])
+    if len(dice_target_rows) != 4 or any(row.get("status") != "COMPLETED" for row in dice_target_rows):
+        errors.append("Dice target-activity G-J-G screen does not contain four completed candidates")
+    for row in dice_target_rows:
+        analysis = row.get("analysis", {})
+        if analysis.get("heldout_unique_hits") != 0 or analysis.get("fixed_budget_variational", {}).get("500", {}).get("status") != "support_shortfall":
+            errors.append("Dice target-activity G-J-G candidate is not recorded as held-out-negative and K=500 support-short")
+        if row.get("state_metrics", {}).get("state_count", 0) <= 0 or row.get("state_metrics", {}).get("state_count", 0) > dice_target_gjg.get("max_states", 0):
+            errors.append("Dice target-activity G-J-G candidate has invalid sparse-state metrics")
+    dice_target_archive = ROOT / str(dice_target_gjg.get("raw_sample_archive", ""))
+    if not dice_target_archive.is_file() or sha256(dice_target_archive) != dice_target_gjg.get("raw_sample_archive_sha256"):
+        errors.append("Dice target-activity G-J-G raw archive hash does not verify")
 
     if dice_guided_jastrow.get("status") != "LOCAL_ZERO_HQC_DICE_GUIDED_JASTROW_OVERLAP_SCREEN":
         errors.append("Dice-guided Jastrow screen is missing or has an unexpected status")

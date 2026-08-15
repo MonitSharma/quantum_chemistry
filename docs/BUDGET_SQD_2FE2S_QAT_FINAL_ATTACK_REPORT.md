@@ -988,6 +988,24 @@ hash-linked artifact is
 its ordered determinant manifest is recorded alongside it. No HQC or provider
 calls were used.
 
+### Target-activity-selected second Gaussian layer
+
+Because the earlier target-guided Jastrow screen retained an arbitrary prefix
+of the generation-2 Gaussian layer, a compact canonical G-J-G diagnostic
+ranked the second-layer edges by Dice training-half coefficient-weighted
+occupation-transition activity. The frozen first layer and held-out-stable
+cross-spin Jastrow graph were retained; held-out Dice rows were validation-only
+and measured samples alone defined the recovery input. Four candidates (J8/J16
+with eight or sixteen selected second-layer Givens interactions) completed at
+1,000 shots. They returned 47--74 unique valid determinants, zero held-out
+target hits, and K=500 support shortfall. The largest exact sparse state had
+19,200 determinants, so the negative result is not a state-limit artifact.
+Reordering the second Gaussian layer does not rescue the missing correlated
+support. The artifact is
+[`dice_target_gjg_screen.json`](../results/qat_phase_b5_2fe2s/local_sampling/dice_target_gjg_screen.json),
+with raw samples in the companion NPZ archive; no HQC or provider calls were
+used.
+
 Finally, a target-guided G-J-G diagnostic fitted only sparse cross-spin
 Jastrow angles on 5,000 Dice training rows and evaluated transfer on 5,000
 held-out rows. With 16 leading generation-2 Givens interactions, the J8 and

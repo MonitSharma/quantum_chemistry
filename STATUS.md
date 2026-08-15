@@ -54,6 +54,11 @@ the matched ASCI and verified EN endpoints. The bounded recovery-policy
 comparison is therefore closed as negative; the execution gate remains
 closed.
 
+A compact target-activity-selected second Gaussian layer was also screened in
+the canonical G-J-G construction. Four J8/J16, G2=8/16 candidates returned
+47--74 unique determinants, zero held-out target hits, and K=500 support
+shortfall. Reordering the Gaussian layer does not rescue the support deficit.
+
 ## What the evidence supports
 
 - **Emulator:** Generation 2 has five successful independent 100-shot jobs with positive fixed-budget `K=100,r=10` gains and positive mean excess over the strongest tested matched classical continuation. Chemistry-design attribution remains unresolved because the control campaign had provider failures.

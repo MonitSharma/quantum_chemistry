@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "latest_experiment": {
-    "name": "dice_overlap_optimized_transition_givens38_one_sided_screen",
-    "status": "COMPLETED_RUNTIME_LIMIT",
-    "shots_per_candidate": 5000,
-    "candidate_count": 2,
-    "completed_candidates": 0,
+    "name": "dice_target_activity_gjg_screen",
+    "status": "COMPLETED_NEGATIVE_SUPPORT",
+    "shots_per_candidate": 1000,
+    "candidate_count": 4,
+    "completed_candidates": 4,
     "state_bound_exceeded_candidates": 0,
     "gate_decision": "KEEP_LOCAL_CORRELATED_SAMPLER_GATE_CLOSED",
-    "artifact": "results/qat_phase_b5_2fe2s/local_sampling/dice_overlap_optimized_transition_givens38_one_sided_screen.json",
-    "runner": "scripts/qat_phase_b5/run_dice_overlap_optimized_transition_screen.py",
+    "artifact": "results/qat_phase_b5_2fe2s/local_sampling/dice_target_gjg_screen.json",
+    "runner": "scripts/qat_phase_b5/run_dice_target_gjg_screen.py",
     "dice_export": "results/qat_phase_b5_2fe2s/dice/dice_export_manifest.json",
     "dice_export_binary": "results/qat_phase_b5_2fe2s/dice/dets.bin",
     "dice_guided_path_screen": "results/qat_phase_b5_2fe2s/local_sampling/dice_guided_training_path_screen.json",
@@ -108,6 +108,7 @@
   "latest_b5_fiedler_gjg_update": "A prospective Fiedler-ordered G-J-G screen combined the DMRG-derived held-out cross-spin graph with a 38-interaction Fiedler Givens scaffold. The J8, J16, and J24 candidates returned 27, 28, and 30 unique valid determinants from 1000 shots, with 100 percent particle-sector validity, 23-30 mixed-spin-valid shots, and K=100/K=500 support shortfall for every candidate. The family is closed as a negative zero-HQC sampler diagnostic. Artifact: results/qat_phase_b5_2fe2s/local_sampling/fiedler_gjg_screen.json; raw archive: results/qat_phase_b5_2fe2s/local_sampling/fiedler_gjg_screen.npz; new emulator HQC 0, new physical HQC 0, provider calls 0.",
   "latest_b5_asci_recovery_update": "The alternative ASCI_STYLE_TOP_B measured-only recovery was tested on the frozen canonical G8/D32 archive with the same 500-anchor, coefficient-core-1000 policy. It improved the K=5000 point to -116.40511187360535 Eh, but at K=25000 reached -116.42121935181157 Eh, slightly weaker than the verified EN_TOP_B endpoint -116.42138990799783 Eh. The policy remains below the -116.58 Eh gate and is not promoted. Artifacts: results/qat_phase_b5_2fe2s/recovery/canonical_g8_d32_recovery_asci_core1000_5000.json and results/qat_phase_b5_2fe2s/recovery/canonical_g8_d32_recovery_asci_core1000_25000.json; new emulator HQC 0, new physical HQC 0, provider calls 0.",
   "latest_b5_hci_recovery_update": "A matched HCI_TOP_B measured-only recovery was completed on the frozen canonical G8/D32 archive with 500 anchors, coefficient core 1000, and K=5000. It reached -116.39654435481722 Eh with residual 1.4356606915000652e-13 in 906.0399596000207 seconds, below both the matched ASCI K=5000 result and the verified EN K=25000 endpoint. The HCI policy comparison is negative and does not open the -116.58 Eh local gate. Artifact: results/qat_phase_b5_2fe2s/recovery/canonical_g8_d32_recovery_hci_core1000_5000.json; new emulator HQC 0, new physical HQC 0, provider calls 0.",
+  "latest_b5_dice_target_gjg_update": "A compact canonical G-J-G screen ranked the second generation-2 Givens layer by Dice training-half coefficient-weighted occupation-transition activity, retained the frozen first layer, and used held-out-stable cross-spin Jastrow edges. Four J8/J16 with G2=8/16 candidates completed at 1000 shots with 47-74 unique valid determinants, zero held-out target hits, and K=500 support shortfall; the largest exact sparse state had 19200 determinants. Reordering the second Gaussian layer therefore did not rescue correlated support. Artifact: results/qat_phase_b5_2fe2s/local_sampling/dice_target_gjg_screen.json; raw archive: results/qat_phase_b5_2fe2s/local_sampling/dice_target_gjg_screen.npz; runner: scripts/qat_phase_b5/run_dice_target_gjg_screen.py; new emulator HQC 0, new physical HQC 0, provider calls 0.",
   "latest_b5_dice_guided_jastrow_update": "A prospective Dice-trained/held-out target-guided G-J-G screen fitted only sparse cross-spin Jastrow phases on 5000 Dice training rows and evaluated 5000 held-out rows. The J8/G16 and J16/G16 initial/optimized states returned 114, 99, 101, and 101 unique valid determinants from 2000 shots, with zero held-out hits and K=500 support shortfall for every candidate; the training-overlap objective remained approximately one. The tested 16-Givens target-guided Jastrow path is closed as a negative reachability diagnostic. Artifact: results/qat_phase_b5_2fe2s/local_sampling/dice_guided_jastrow_overlap_screen_v3.json; raw archive: results/qat_phase_b5_2fe2s/local_sampling/dice_guided_jastrow_overlap_screen_v3.npz; new emulator HQC 0, new physical HQC 0, provider calls 0.",
   "latest_b5_dice_guided_jastrow_g38_preflight_update": "A bounded exact-sparse preflight for the same Dice-guided Jastrow objective with all 38 frozen generation-2 Givens interactions exceeded the 500000-state cap at 665334 states before sampling. Both initial and optimized J8/G38 rows are recorded as runtime/state-limit diagnostics with no scientific support or energy claim. Artifact: results/qat_phase_b5_2fe2s/local_sampling/dice_guided_jastrow_overlap_g38_preflight.json; new emulator HQC 0, new physical HQC 0, provider calls 0.",
   "live_qat_snapshot": {
@@ -455,6 +456,8 @@
      "canonical_g8_d32_asci_recovery_5000": "results/qat_phase_b5_2fe2s/recovery/canonical_g8_d32_recovery_asci_core1000_5000.json",
      "canonical_g8_d32_asci_recovery_25000": "results/qat_phase_b5_2fe2s/recovery/canonical_g8_d32_recovery_asci_core1000_25000.json",
      "canonical_g8_d32_hci_recovery_5000": "results/qat_phase_b5_2fe2s/recovery/canonical_g8_d32_recovery_hci_core1000_5000.json",
+     "dice_target_activity_gjg_screen": "results/qat_phase_b5_2fe2s/local_sampling/dice_target_gjg_screen.json",
+     "dice_target_activity_gjg_runner": "scripts/qat_phase_b5/run_dice_target_gjg_screen.py",
      "dice_guided_jastrow_overlap_screen": "results/qat_phase_b5_2fe2s/local_sampling/dice_guided_jastrow_overlap_screen_v3.json",
      "dice_guided_jastrow_samples": "results/qat_phase_b5_2fe2s/local_sampling/dice_guided_jastrow_overlap_screen_v3.npz",
      "dice_guided_jastrow_runner": "scripts/qat_phase_b5/run_dice_guided_jastrow_overlap_screen.py",
@@ -532,5 +535,6 @@
       ,"A Dice-trained/held-out target-guided G-J-G screen fitted sparse cross-spin Jastrow phases using 5000 training rows and evaluated 5000 held-out rows. J8/G16 and J16/G16 initial/optimized candidates returned 114, 99, 101, and 101 unique valid determinants from 2000 shots, zero held-out hits, and K=500 support shortfall. The tested target-guided 16-Givens path is closed as a negative reachability diagnostic."
       ,"A bounded exact-sparse full-generation-2 target-guided Jastrow preflight exceeded the explicit 500000-state cap at 665334 states before sampling. The J8/G38 initial and optimized rows are runtime diagnostics only; the full exact-sparse target-guided route is computationally infeasible under this local bound."
       ,"A matched HCI_TOP_B recovery on the canonical G8/D32 archive reached -116.39654435481722 Eh at K=5000 with coefficient core 1000, weaker than the matched ASCI K=5000 result and the verified EN K=25000 endpoint. The recovery-policy comparison is closed as negative and the local execution gate remains closed."
+      ,"The compact Dice target-activity G-J-G screen ranked the second generation-2 Givens layer by training-half occupation-transition activity. Four J8/J16, G2=8/16 candidates completed with 47-74 unique valid determinants, zero held-out hits, and K=500 support shortfall. This ordering diagnostic is negative; no emulator or physical execution is authorized."
    ]
 }
