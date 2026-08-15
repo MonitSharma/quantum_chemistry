@@ -35,7 +35,7 @@ that snapshot. See [the live snapshot](../results/qat_phase_b5_2fe2s/reference/t
 18. **Ideal local determinant support generated:** The corrected CUDA-Q cuTensorNet screen generated 374, 362, 386, and 368 unique valid determinants at 1,000 shots for the four candidates. The best canonical candidate generated 1,709 unique valid determinants at 10,000 shots. The natural target-graph G-J-G diagnostic generated 643 unique determinants with 589 mixed-spin shots; the compressed double screen generated only 14--19.
 19. **Correlated target coefficient mass captured:** The four-candidate 1,000-shot screen captured `0.4747469262685545`–`0.5030892638725625` of the B4 proxy mass. The best candidate captured `0.7030192691903145` at 10,000 shots and overlapped the separately imported guided Davidson 512 support in 163 unique determinants, carrying `0.9216281990078959` of that support's re-diagonalized coefficient weight. The canonical J8/L2/scale=4 1,000-shot archive carried `0.7790594136744355` of the guided support weight. A new determinant-hash held-out guided-support graph screen reached `0.7434220002325532` guided-support weight at 1,000 shots for J8/L2/scale=4; J16 and the tested angle variants were lower. These are support diagnostics, not full Davidson-state overlap estimates.
 20. **Correlated fixed-K energy:** The best canonical candidate reached `-116.24795647382213 Eh` at K=100 and `-116.30948786955302 Eh` at K=500 in the 10,000-shot corrected local screen. The imported guided Davidson 512 support projects to `-116.37046267584526 Eh`, while the public natural top-512 support projects to `-116.48626027879892 Eh` in its own basis. The natural target-graph G-J-G angle sweep reached only `-116.11234298462492 Eh` at K=500; J=0.30 and J=1.00 checks reached `-116.08317410533223 Eh` and `-116.02993109268293 Eh`. The larger sparse J8--J64 graph-size screen remained support-short at K=500, and the Hamiltonian-ranked sparse correlated screen reached only `-116.04562150918551 Eh` at K=500.
-21. **Ext-SQD recovered energy:** The frozen exact-joint recovery audit has a K=500 quantum-frequency mean of `-116.32946898965865 Eh`. Structured recovery from the canonical LUCJ `J8/L2/scale=4` sample archive reached `-116.35719210197172 Eh` with `HCI_TOP_B` and `-116.35939924234454 Eh` with `ASCI_STYLE_TOP_B` at `K=500` when all 99 sampled determinants were used as the coefficient core. The corrected measured-support EN trajectory reached `-116.398650660827 Eh` at 4,099 returned determinants, with residual `1.3167212429163494e-13`. A zero-HQC higher-rank screen using the same 99-determinant measured anchor and coefficient core 500 reached `-116.39617096126682 Eh` at K=2,500, `-116.4040807707839 Eh` at K=5,000, `-116.41111702877984 Eh` at K=10,000, `-116.41541275883344 Eh` at K=15,000, and `-116.4199865975137 Eh` at K=25,000. The K=25,000 result has residual `4.4072957475207976e-13`, 21,681 rank-3-plus and 23,252 mixed-spin determinants, and a separately hashed ordered determinant manifest. The incremental CSR runner reproduced the K=5,000 and K=15,000 ordered bases exactly and completed K=25,000 in 1,887.9 seconds. ASCI-style scoring reached `-116.39581816745559 Eh` at K=2,500. The K=25,000 result is the strongest current local endpoint, improves the K=15,000 result by 4.574 mHa, and remains 160.013 mHa above the `-116.58 Eh` local gate and the live QAT target.
+21. **Ext-SQD recovered energy:** The frozen exact-joint recovery audit has a K=500 quantum-frequency mean of `-116.32946898965865 Eh`. The basis-validated canonical G8/D32 archive reached `-116.40366526386767 Eh` at `K=5000` with residual `1.4588880027155196e-13`; this is the strongest currently verified canonical local endpoint and remains `176.335 mHa` above the `-116.58 Eh` gate. A later canonical walk rerun reached `-116.39576716372333 Eh` at `K=2500`, while a hash-linked G-J-G rerun reached `-116.3947244877085 Eh` at `K=2500`. The previously reported `-116.4199865975137 Eh` continuation and `-116.45887534479947 Eh` 100,000-determinant walk used historical sample archives whose basis provenance or raw hash could not be reproduced; they are retained as audit diagnostics, not canonical QAT evidence.
 
 A zero-HQC measured-anchor audit then held the incremental EN_TOP_B recovery
 fixed while comparing three 99-determinant anchors drawn from the same frozen
@@ -742,7 +742,11 @@ with 237 mixed-spin determinants. This is a negative sampler ablation.
 The bounded `g_j_g` scale checks at `0.25` and `2.0` reached
 `-116.23195093825761 Eh` and `-116.22778012720282 Eh`, respectively, and
 remained support-short at `K=500`. The canonical LUCJ ordering on the same
-J8 graph produced only seven unique determinants and no mixed-spin shots.
+J8 graph was also rerun at the strongest tested scale (`L2`, scale 4) with
+2,000 shots. It produced 220 unique determinants, 66 target-proxy hits, 140
+mixed-spin shots, and only `-116.23068846459105 Eh` at `K=100`; it remained
+support-short at `K=500`. The hash-linked artifact is
+[`canonical_lucj_order_j8_L2_S4_2k.json`](../results/qat_phase_b5_2fe2s/local_sampling/canonical_lucj_order_j8_L2_S4_2k.json).
 The scale-1 `g_j_g` point remains the best of this axis, but the complete
 angle/ordering screen is negative. Increasing the graph to J16 and J24 at
 scale 1.0 gave `-116.23803361302143 Eh` and `-116.23084616338173 Eh` at
@@ -909,7 +913,7 @@ execution.
 47. **QAT submission ready:** No.
 48. **Exact issue body to submit:** None should be submitted now. The required stopping state is `QAT_SUBMISSION_READY_FOR_HUMAN_REVIEW` only after a certified energy beats the refreshed live target; this condition is not met.
 49. **Strongest defensible publication claim:** “A reproducible fixed-budget BUDGET-SQD workflow generated useful determinant support on a frozen shallow circuit and showed candidate-specific fixed-budget utility on matched H2-1 evidence, while correlated-support limitations, QAT-target crossing, and chemistry-design attribution remain unresolved.”
-50. **Exact next action:** Keep execution at zero HQC; retain the corrected cuTensorNet and higher-rank measured-support recovery trajectories, and do not promote the negative J-scale, graph-size, Hamiltonian-ranked sparse-double, DMRG-informed, density-assisted-hopping, rank-4 pair-transfer, heterogeneous G-J-G, or two-stratum ensemble screens. The deterministic-walk K=100,000 trajectory reached `-116.45887534479947 Eh` in 13,623.3 seconds but still leaves a 121.125 mHa gap to `-116.58 Eh`; the next priority is a materially better prospective correlated sampler or a demonstrably faster recovery method, not routine HQC execution. Do not request emulator costing or submit a physical job until the local gate is met.
+50. **Exact next action:** Keep execution at zero HQC; retain the basis-validated canonical G8/D32 recovery as the numerical baseline and do not promote the negative LUCJ-ordering, J-scale, graph-size, Hamiltonian-ranked sparse-double, DMRG-informed, density-assisted-hopping, rank-4 pair-transfer, heterogeneous G-J-G, or two-stratum ensemble screens. The next priority is a materially better prospective correlated sampler or a demonstrably faster recovery method, not routine HQC execution. Do not request emulator costing or submit a physical job until the local gate is met.
 
 ## Current B5 gate
 
@@ -929,12 +933,13 @@ The structured recovery rows are included in the generated recovery table and
 the updated recovery/comparison figures. The best recovery-axis result remains
 zero-HQC local evidence and does not authorize emulator or physical execution.
 
-The manifest-enabled higher-rank EN continuation reached
-`-116.4199865975137 Eh` at `K=25000` from the same 99-determinant measured
-anchor, with residual `4.4072957475207976e-13` and a separately hashed ordered
-determinant manifest. It improved the `K=15000` endpoint by 4.574 mHa but took
-1,887.9 seconds locally, so recovery scalability remains a first-order
-limitation. The result remains 160.013 mHa above the local gate and does not
-authorize emulator or physical execution.
+The previously recorded manifest-enabled continuation reached
+`-116.4199865975137 Eh` at `K=25000`, but its historical sample archive does
+not reproduce under the hash-linked rerun and its basis provenance is therefore
+not sufficient for canonical QAT evidence. The deterministic-walk
+`-116.45887534479947 Eh` endpoint has the same problem: its samples came from
+the public natural-orbital FCIDUMP while recovery used the canonical Hamiltonian.
+The strongest basis-validated canonical endpoint remains the G8/D32 recovery
+at `-116.40366526386767 Eh` and `K=5000`.
 
 No emulator or physical execution is authorized from this state.

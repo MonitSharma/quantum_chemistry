@@ -51,6 +51,7 @@ def main() -> int:
     tables = load(ROOT / "results/qat_phase_b5_2fe2s/tables/table_manifest.json", errors)
     tracker = load(ROOT / "results/qat_phase_b5_2fe2s/reference/tracker_live_snapshot_2026-08-14.json", errors)
     b5_validation = load(ROOT / "results/qat_phase_b5_2fe2s/validation/b5_validation.json", errors)
+    basis_audit = load(ROOT / "results/qat_phase_b5_2fe2s/validation/basis_provenance_audit.json", errors)
     backend_repair = load(ROOT / "results/qat_phase_b5_2fe2s/local_sampling/local_backend_repair.json", errors)
     davidson_manifest = load(ROOT / "results/qat_phase_b5_2fe2s/davidson/public_davidson_support_manifest.json", errors)
     davidson_analysis = load(ROOT / "results/qat_phase_b5_2fe2s/davidson/top512_support_analysis.json", errors)
@@ -102,6 +103,17 @@ def main() -> int:
         errors.append("global state canonical FCIDUMP hash mismatch")
     if env.get("canonical_fcidump_sha256") != EXPECTED_FCIDUMP:
         errors.append("environment record canonical FCIDUMP hash mismatch")
+    if basis_audit.get("status") != "PASS_WITH_DOWNGRADED_HISTORICAL_EVIDENCE":
+        errors.append("basis provenance audit is missing or not explicitly resolved")
+    endpoint = basis_audit.get("fully_verified_canonical_endpoint", {})
+    if endpoint.get("energy_Eh") != -116.40366526386767 or endpoint.get("residual_norm") != 1.4588880027155196e-13:
+        errors.append("basis provenance audit does not identify the verified canonical endpoint")
+    endpoint_sample = ROOT / str(endpoint.get("sample_source", ""))
+    endpoint_recovery = ROOT / str(endpoint.get("artifact", ""))
+    if not endpoint_sample.is_file() or sha256(endpoint_sample) != endpoint.get("sample_archive_sha256"):
+        errors.append("basis provenance audit sample archive hash does not verify")
+    if not endpoint_recovery.is_file() or sha256(endpoint_recovery) != endpoint.get("recovery_artifact_sha256"):
+        errors.append("basis provenance audit recovery artifact hash does not verify")
 
     gate = state.get("execution_gate", {})
     emulator_hqc = int(gate.get("emulator_hqc_spent_phase_b5", 0))

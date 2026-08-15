@@ -74,6 +74,7 @@ def main() -> int:
     measured_ordering_path = ROOT / "results/qat_phase_b5_2fe2s/recovery/measured_recovery_ordering_screen.json"
     fast_recovery_path = ROOT / "results/qat_phase_b5_2fe2s/recovery/large_support_recovery_fast_screen.json"
     architecture_runtime_path = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/cross_spin_architecture_runtime_diagnostic.json"
+    basis_audit_path = ROOT / "results/qat_phase_b5_2fe2s/validation/basis_provenance_audit.json"
     recovery_followups = {
         "combined_j16": {
             "path": ROOT / "results/qat_phase_b5_2fe2s/recovery/canonical_lucj_structured_recovery_combined_j16_en_core118_batch100.json",
@@ -179,6 +180,7 @@ def main() -> int:
     measured_ordering = read_json(measured_ordering_path, errors)
     fast_recovery = read_json(fast_recovery_path, errors)
     architecture_runtime = read_json(architecture_runtime_path, errors)
+    basis_audit = read_json(basis_audit_path, errors)
 
     fcidump = ROOT / "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump"
     if not fcidump.exists() or sha256(fcidump) != EXPECTED_FCIDUMP_SHA:
@@ -187,6 +189,17 @@ def main() -> int:
         errors.append("B5 state is not anchored to the frozen B4 checkpoint")
     if state.get("canonical_fcidump_sha256") != EXPECTED_FCIDUMP_SHA:
         errors.append("B5 state carries the wrong canonical FCIDUMP hash")
+    if basis_audit.get("status") != "PASS_WITH_DOWNGRADED_HISTORICAL_EVIDENCE":
+        errors.append("basis provenance audit is missing or not explicitly resolved")
+    endpoint = basis_audit.get("fully_verified_canonical_endpoint", {})
+    if endpoint.get("energy_Eh") != -116.40366526386767 or endpoint.get("residual_norm") != 1.4588880027155196e-13:
+        errors.append("basis provenance audit does not identify the verified canonical endpoint")
+    endpoint_sample = ROOT / str(endpoint.get("sample_source", ""))
+    endpoint_recovery = ROOT / str(endpoint.get("artifact", ""))
+    if not endpoint_sample.is_file() or sha256(endpoint_sample) != endpoint.get("sample_archive_sha256"):
+        errors.append("basis provenance audit sample archive hash does not verify")
+    if not endpoint_recovery.is_file() or sha256(endpoint_recovery) != endpoint.get("recovery_artifact_sha256"):
+        errors.append("basis provenance audit recovery artifact hash does not verify")
 
     required_state = {
         "REFERENCE_INCOMPLETE",

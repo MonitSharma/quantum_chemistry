@@ -172,8 +172,9 @@ coefficient-weighted CSF transition G-J-G screen reached at best
 was support-short; and the partial-MPS one-RDM natural-orbital screen reached
 only `-116.08140072685875 Eh` at `K=500`. Measured-only natural-basis Ext-SQD
 recovery reached `-116.31546282792279 Eh` at 2,099 returned determinants. The
-canonical measured-support EN recovery at `-116.398650660827 Eh` remains the
-strongest local endpoint. No new emulator or physical execution is authorized.
+canonical G8/D32 measured-support EN recovery at `-116.40366526386767 Eh` at
+`K=5000` is the strongest currently verified local endpoint. No new emulator or
+physical execution is authorized.
 
 A separate zero-HQC block2 production diagnostic completed M=500 and M=1000
 at `-116.60305698924347 Eh` and `-116.6051498552224 Eh`. These are stronger
@@ -212,9 +213,11 @@ now an explicit engineering limitation. A new incremental CSR implementation
 reproduced the established K=5,000 and K=15,000 ordered bases exactly and
 reduced the K=15,000 runtime from 4,935.5 to 1,122.4 seconds, but it does not
 improve sampler quality or the energy endpoint. Extending the same frozen
-policy to K=25,000 reached `-116.4199865975137 Eh` with residual
-`4.4072957475207976e-13` in 1,887.9 seconds, still 160.013 mHa above the
-local gate. No new emulator or physical execution is authorized.
+policy to K=25,000 reached `-116.4199865975137 Eh`, but its historical sample
+archive does not reproduce under the hash-linked rerun and is not promoted as
+canonical evidence. The reproducible canonical baseline remains the G8/D32
+recovery at `-116.40366526386767 Eh`. No new emulator or physical execution is
+authorized.
 
 A matched coefficient-core-1,000 incremental recovery at K=15,000 reached
 `-116.41699031674086 Eh` with residual `5.189193469473973e-13` in 1,813.7

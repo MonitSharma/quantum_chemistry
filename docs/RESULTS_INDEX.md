@@ -8,15 +8,16 @@ This is the navigation page for the evidence on `main`. It separates scientific 
 
 The current phase is a zero-HQC correlated-support and QAT-readiness gate. The B4 backend audit and the frozen H2-1 physical-transfer strata are complete; the corrected B5 local screens remain well above the QAT thresholds, so no emulator or physical execution is authorized from this checkpoint.
 
-The latest zero-HQC local result is the deterministic Hamiltonian-walk EN
-selected-space recovery: `-116.45887534479947 Eh` at a 100,000-determinant
-returned basis, with explicit Rayleigh and residual checks. It improves the
-same-walk K=50,000 endpoint by 31.169 mHa, but remains 121.125 mHa above the
-`-116.58 Eh` gate. Its 13,623.3-second runtime is recorded as a local
-scalability limitation. The
-public Davidson natural top-512 support is a separate classical reference at
-`-116.48626027879892 Eh`; its full vector is not locally available and is not
-inserted into quantum proposals or recovery.
+The latest basis-validated canonical local result is the G8/D32 measured-support
+EN recovery: `-116.40366526386767 Eh` at `K=5000`, with explicit Rayleigh and
+residual checks. It remains 176.335 mHa above the `-116.58 Eh` gate. The
+previously reported `-116.45887534479947 Eh` deterministic-walk endpoint used
+a natural-orbital sample archive with the canonical Hamiltonian and is retained
+as a basis-mismatched diagnostic only. The historical `-116.4199865975137 Eh`
+continuation also failed raw-archive reproduction and is not promoted as
+canonical evidence. The public Davidson natural top-512 support is a separate
+classical reference at `-116.48626027879892 Eh`; its full vector is not locally
+available and is not inserted into quantum proposals or recovery.
 The latest held-out guided-support graph screens were weaker: the best
 completed 1,000-shot variant reached 63 unique determinants and 0.7434 guided
 support weight, with no K=100 recovery because of support shortfall.

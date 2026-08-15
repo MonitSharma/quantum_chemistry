@@ -38,6 +38,7 @@ NELEC = (15, 15)
 BASE = ROOT / "results/budget_sqd_2fe2s/circuit_generations.json"
 CORRELATIONS = ROOT / "results/qat_phase_b5_2fe2s/correlations/dmrg_partial_correlation_diagnostic.json"
 TARGET = ROOT / "results/qat_phase_b4_2fe2s/target_manifold.json"
+FCIDUMP = ROOT / "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump"
 OUT = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_local_screen.json"
 SHOTS = 1000
 
@@ -250,7 +251,10 @@ def main() -> int:
             str(BASE.relative_to(ROOT)): sha256(BASE),
             str(CORRELATIONS.relative_to(ROOT)): sha256(CORRELATIONS),
             str(TARGET.relative_to(ROOT)): sha256(TARGET),
+            str(FCIDUMP.relative_to(ROOT)): sha256(FCIDUMP),
         },
+        "canonical_fcidump_source": str(FCIDUMP.relative_to(ROOT)),
+        "canonical_fcidump_sha256": sha256(FCIDUMP),
         "command": " ".join(sys.argv),
         "source_commit": subprocess.run(
             ["git", "rev-parse", "HEAD"],

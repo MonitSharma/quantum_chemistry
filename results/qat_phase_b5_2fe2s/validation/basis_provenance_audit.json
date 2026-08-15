@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "status": "PASS_WITH_DOWNGRADED_HISTORICAL_EVIDENCE",
+  "system": "2fe_2s_30e_20o",
+  "canonical_fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+  "fully_verified_canonical_endpoint": {
+    "artifact": "results/qat_phase_b5_2fe2s/recovery/canonical_givens_double_sparse_g8_d32_recovery_5000.json",
+    "sample_source": "results/qat_phase_b5_2fe2s/local_sampling/canonical_givens_double_sparse_g8_d32_10k.npz",
+    "sample_archive_sha256": "98535891b5c3ecb98acdb5cc59c7a90fd969122a4cbd694f998f79f1eefe5ec8",
+    "recovery_artifact_sha256": "ecd99833612a725e7d7395c7a3e3d3f9abdcda19b73d091b7121fe96e1018e34",
+    "energy_Eh": -116.40366526386767,
+    "target_size": 5000,
+    "residual_norm": 1.4588880027155196e-13,
+    "basis_hash_ordered": "f759b2d4dac0a5a50ec8e719ac17c4cc1cb6bd64ac0ae322ecbac2c8bd728179"
+  },
+  "verified_new_diagnostics": [
+    {
+      "artifact": "results/qat_phase_b5_2fe2s/local_sampling/hamiltonian_excitation_walk_canonical_M32_S16.json",
+      "fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+      "best_K500_Eh": -116.28956639799856,
+      "status": "negative_canonical_sampler_rerun"
+    },
+    {
+      "artifact": "results/qat_phase_b5_2fe2s/local_sampling/canonical_lucj_order_j8_L2_S4_2k.json",
+      "fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+      "raw_sample_archive_sha256": "bd942896a13e881320236e1a64c564e065989ecf78f7d1a72621a332c21effba",
+      "best_K100_Eh": -116.23068846459105,
+      "K500_status": "support_shortfall",
+      "status": "negative_canonical_lucj_ordering_diagnostic"
+    },
+    {
+      "artifact": "results/qat_phase_b5_2fe2s/recovery/canonical_gjg_best_10k_provenance_v2_core500_2500.json",
+      "fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+      "sample_archive_sha256": "2e3916aa5dbbb284a31fe90c98db50c95029d7423458f83820a6defff28768f7",
+      "energy_Eh": -116.3947244877085,
+      "target_size": 2500,
+      "residual_norm": 1.8644940813811085e-13,
+      "status": "negative_canonical_recovery_diagnostic"
+    }
+  ],
+  "downgraded_historical_evidence": [
+    {
+      "sample_artifact": "results/qat_phase_b5_2fe2s/local_sampling/hamiltonian_excitation_walk_screen.json",
+      "sample_fcidump_sha256": "adb401872023da5b0345ac473a121961d0553f9ddaaa808072423b0a6b24b2aa",
+      "recovery_artifacts": [
+        "results/qat_phase_b5_2fe2s/recovery/incremental_hamiltonian_walk_core1000_25000.json",
+        "results/qat_phase_b5_2fe2s/recovery/incremental_hamiltonian_walk_core1000_50000.json",
+        "results/qat_phase_b5_2fe2s/recovery/incremental_hamiltonian_walk_core1000_100000.json"
+      ],
+      "reason": "Samples were generated in the public natural-orbital basis, while recovery used the canonical Hamiltonian; the energies are not canonical QAT evidence."
+    },
+    {
+      "sample_artifact": "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_best_10k.npz",
+      "historical_archive_sha256": "fc5bc9d489aea33435c15a9da9ee68f6a67dc3407ed93d1adcbdc01a45e23107",
+      "reproducible_rerun_archive_sha256": "2e3916aa5dbbb284a31fe90c98db50c95029d7423458f83820a6defff28768f7",
+      "reason": "The historical raw archive did not reproduce under the hash-linked rerun, so its downstream -116.4199865975137 Eh continuation is not promoted as canonical evidence."
+    }
+  ],
+  "execution_impact": {
+    "new_emulator_hqc": 0,
+    "new_physical_hqc": 0,
+    "provider_calls": 0,
+    "emulator_execution_allowed": false,
+    "physical_execution_allowed": false
+  }
+}
