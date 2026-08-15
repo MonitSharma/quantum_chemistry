@@ -134,6 +134,14 @@ promoted. See
 [`stochastic_hamiltonian_walk_screen.json`](results/qat_phase_b5_2fe2s/local_sampling/stochastic_hamiltonian_walk_screen.json)
 and its [walk recovery](results/qat_phase_b5_2fe2s/recovery/incremental_hamiltonian_walk_core1000_10000.json).
 
+Extending the same deterministic-walk anchors to `K=25,000` with EN
+coefficient core 1,000 improved the local endpoint to
+`-116.42140294953903 Eh` with residual `3.5280301047762175e-13`. This is the
+strongest current zero-HQC recovery, but it remains `158.597 mHa` above the
+`-116.58 Eh` local gate and does not authorize execution. Its ordered basis
+and manifest are recorded in
+[`incremental_hamiltonian_walk_core1000_25000.json`](results/qat_phase_b5_2fe2s/recovery/incremental_hamiltonian_walk_core1000_25000.json).
+
 ### B5 Dice reference export
 
 The retained Dice checkpoint is now available as a verified ranked determinant

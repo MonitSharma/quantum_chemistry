@@ -123,6 +123,13 @@ artifacts are
 and
 `results/qat_phase_b5_2fe2s/recovery/incremental_hamiltonian_walk_core1000_10000.json`.
 
+Extending the deterministic-walk anchors to `K=25,000` with EN coefficient
+core 1,000 reached `-116.42140294953903 Eh` with residual
+`3.5280301047762175e-13`, the strongest current zero-HQC recovery. It remains
+`158.597 mHa` above the `-116.58 Eh` local gate and does not authorize
+execution. The ordered basis artifact is
+`results/qat_phase_b5_2fe2s/recovery/incremental_hamiltonian_walk_core1000_25000.json`.
+
 The natural-orbital reference audit added a public top-512 projected-energy
 reference at `-116.48626027879892 Eh`, but the full vector remains unavailable.
 Natural-basis LUCJ, a held-out target-graph G-J-G sweep, and an explicit

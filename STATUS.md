@@ -352,3 +352,10 @@ artifacts are
 `results/qat_phase_b5_2fe2s/local_sampling/stochastic_hamiltonian_walk_screen.json`
 and
 `results/qat_phase_b5_2fe2s/recovery/incremental_hamiltonian_walk_core1000_10000.json`.
+
+Extending the deterministic-walk anchors to `K=25,000` with EN coefficient
+core 1,000 reached `-116.42140294953903 Eh` with residual
+`3.5280301047762175e-13`, the strongest current zero-HQC recovery. It remains
+`158.597 mHa` above the `-116.58 Eh` local gate and does not authorize
+execution. The artifact is
+`results/qat_phase_b5_2fe2s/recovery/incremental_hamiltonian_walk_core1000_25000.json`.
