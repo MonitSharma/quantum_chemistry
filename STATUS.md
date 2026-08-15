@@ -385,6 +385,15 @@ completed onsite candidate produced 51 unique determinants, while the shifted
 geometry was inconclusive because it hit a 900-second local runtime bound.
 These tests used zero HQC and no provider calls.
 
+A one-layer `G–J–G` screen with 20 onsite cross-spin phase edges reached 575
+unique determinants and `-116.29087658956095 Eh` at `K=500` after 2,000
+shots, slightly below the existing J8/L1 control. It is recorded as a
+zero-HQC negative ablation, not a promoted sampler.
+
+The established Hamiltonian-walk anchors were then tested with coefficient
+core 2,000 at `K=10000`; the recovery hit its 30-minute local runtime bound
+without a certified output. No energy or basis is claimed from that attempt.
+
 A held-out covariance-driven adaptive Jastrow follow-up tested four
 prospective cross-spin angle patterns using 150 design shots and independent
 1,000-shot confirmations for two selected candidates. The best confirmation

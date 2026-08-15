@@ -197,6 +197,22 @@ candidate is not promoted. See
 [`new_correlated_sampler_LUCJ_J8_L1_S1p5_250_direct.json`](results/qat_phase_b5_2fe2s/local_sampling/new_correlated_sampler_LUCJ_J8_L1_S1p5_250_direct.json)
 and the [Aer runtime diagnostic](results/qat_phase_b5_2fe2s/local_sampling/new_correlated_sampler_LUCJ_J8_L1_S1p5_250_aer_runtime_diagnostic.json).
 
+A one-layer `G–J–G` follow-up with 20 onsite cross-spin edges and scale 4
+was screened at 250 and 2,000 shots. The larger confirmation remained fully
+sector-valid and reached 575 unique determinants, 110 proxy target hits,
+0.562887 target coefficient-mass coverage, and `-116.29087658956095 Eh` at
+`K=500`. It was slightly weaker than the existing J8/L1 control and is not
+promoted; the circuit uses 20 cross-spin phase interactions and 96 logical
+two-qubit interactions. See
+[`cross_spin_j20_L1_S4_250.json`](results/qat_phase_b5_2fe2s/local_sampling/cross_spin_j20_L1_S4_250.json)
+and [`cross_spin_j20_L1_S4_2000.json`](results/qat_phase_b5_2fe2s/local_sampling/cross_spin_j20_L1_S4_2000.json).
+
+A coefficient-core-2,000 recovery of the established Hamiltonian-walk anchors
+was also attempted at `K=10,000`. It remained CPU-bound for the full
+30-minute local bound and produced no certified energy or determinant basis;
+the attempt is preserved as a runtime diagnostic and does not change the
+local gate.
+
 A bounded held-out covariance-driven Jastrow follow-up then tested four
 prospectively generated cross-spin angle patterns with 150 design shots and
 independent 1,000-shot confirmations for the two selected candidates. The

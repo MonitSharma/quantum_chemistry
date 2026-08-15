@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "status": "LOCAL_ZERO_HQC_RECOVERY_RUNTIME_LIMIT",
+  "system": "2fe_2s_30e_20o",
+  "candidate": "hamiltonian_excitation_walk_M32_S16_L2_T0.5",
+  "samples": "results/qat_phase_b5_2fe2s/local_sampling/hamiltonian_excitation_walk_screen.npz",
+  "anchor_size": 563,
+  "target_size": 10000,
+  "batch_size": 1000,
+  "coefficient_core": 2000,
+  "max_iterations": 10,
+  "method": "EN_TOP_B",
+  "runtime_limit_s": 1800,
+  "command": "scripts/qat_phase_b5/run_incremental_higher_rank_recovery.py --samples results/qat_phase_b5_2fe2s/local_sampling/hamiltonian_excitation_walk_screen.npz --candidate hamiltonian_excitation_walk_M32_S16_L2_T0.5 --anchor-size 563 --target-size 10000 --batch-size 1000 --coefficient-core 2000 --max-iterations 10 --method EN_TOP_B --output results/qat_phase_b5_2fe2s/recovery/incremental_hamiltonian_walk_core2000_10000.json",
+  "source_commit": "57c4f8a2b6e55b52835ac6e391d038f908a0408",
+  "canonical_fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+  "environment": {
+    "python": "3.11.13",
+    "platform": "Linux quantumSMU 6.18.33.2-microsoft-standard-WSL2 x86_64",
+    "numpy": "2.4.6"
+  },
+  "new_emulator_hqc": 0,
+  "new_physical_hqc": 0,
+  "provider_calls": 0,
+  "interpretation": "The coefficient-core-2000 recovery remained CPU-bound for the full 1800-second local bound and produced no certified Rayleigh energy or determinant manifest. It is not evidence for or against the candidate energy trajectory."
+}

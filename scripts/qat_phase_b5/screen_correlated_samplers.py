@@ -10,6 +10,9 @@ from __future__ import annotations
 import json
 import sys
 import argparse
+import hashlib
+import platform
+import subprocess
 from pathlib import Path
 
 import numpy as np
@@ -37,6 +40,10 @@ CORRELATIONS = ROOT / "results/qat_phase_b5_2fe2s/correlations/dmrg_partial_corr
 TARGET = ROOT / "results/qat_phase_b4_2fe2s/target_manifold.json"
 OUT = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_local_screen.json"
 SHOTS = 1000
+
+
+def sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def load_base() -> dict:
@@ -234,6 +241,29 @@ def main() -> int:
         "schema_version": 1,
         "status": "LOCAL_ZERO_HQC_CORRELATED_SAMPLER_SCREEN",
         "system": "2fe_2s_30e_20o",
+        "source_artifacts": [
+            str(BASE.relative_to(ROOT)),
+            str(CORRELATIONS.relative_to(ROOT)),
+            str(TARGET.relative_to(ROOT)),
+        ],
+        "source_hashes": {
+            str(BASE.relative_to(ROOT)): sha256(BASE),
+            str(CORRELATIONS.relative_to(ROOT)): sha256(CORRELATIONS),
+            str(TARGET.relative_to(ROOT)): sha256(TARGET),
+        },
+        "command": " ".join(sys.argv),
+        "source_commit": subprocess.run(
+            ["git", "rev-parse", "HEAD"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout.strip(),
+        "environment": {
+            "python": sys.version,
+            "platform": platform.platform(),
+            "numpy": np.__version__,
+        },
         "shots_per_candidate": args.shots,
         "max_bond_dimension": args.max_bond,
         "local_simulator_layout": args.layout,
@@ -244,6 +274,7 @@ def main() -> int:
         "target_definition": "B4 independent selected-CI top-1000 proxy; coefficient mass is normalized within that proxy",
         "reference_correlation_source": str(CORRELATIONS.relative_to(ROOT)),
         "raw_sample_archive": str(sample_path.relative_to(ROOT)),
+        "raw_sample_archive_sha256": sha256(sample_path),
         "provider_calls": 0,
         "new_emulator_hqc": 0,
         "new_physical_hqc": 0,

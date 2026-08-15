@@ -587,6 +587,26 @@ runtime/support negative and was not promoted. Its artifacts are
 and
 [`new_correlated_sampler_LUCJ_J8_L1_S1p5_250_aer_runtime_diagnostic.json`](../results/qat_phase_b5_2fe2s/local_sampling/new_correlated_sampler_LUCJ_J8_L1_S1p5_250_aer_runtime_diagnostic.json).
 
+A one-layer `G–J–G` follow-up with 20 onsite cross-spin edges and scale 4 was
+then screened at 250 and 2,000 shots. The 2,000-shot confirmation was fully
+sector-valid and returned 575 unique determinants, 110 proxy target hits,
+0.5628871764637463 target coefficient-mass coverage, and
+`-116.29087658956095 Eh` at `K=500`. It was slightly weaker than the existing
+J8/L1 control (`-116.29541020609098 Eh` at the same budget), so the larger
+edge count was not promoted. The candidate has 20 cross-spin phase
+interactions and 96 logical two-qubit interactions. Its artifacts are
+[`cross_spin_j20_L1_S4_250.json`](../results/qat_phase_b5_2fe2s/local_sampling/cross_spin_j20_L1_S4_250.json)
+and
+[`cross_spin_j20_L1_S4_2000.json`](../results/qat_phase_b5_2fe2s/local_sampling/cross_spin_j20_L1_S4_2000.json).
+
+As a recovery-scalability check, the established 563-anchor
+Hamiltonian-walk sample was passed to the same incremental EN_TOP_B runner
+with coefficient core 2,000 and a `K=10,000` target. The run remained
+CPU-bound for the explicit 1,800-second local bound and wrote no certified
+energy or determinant manifest. It is preserved only as
+[`incremental_hamiltonian_walk_core2000_10000_runtime_diagnostic.json`](../results/qat_phase_b5_2fe2s/recovery/incremental_hamiltonian_walk_core2000_10000_runtime_diagnostic.json);
+no scientific energy claim is made.
+
 A reproducibility pilot then tested four one-layer randomized-order/jitter
 walk candidates at 1,000 shots using only canonical FCIDUMP couplings. The
 best `K=100` energy was `-116.10067811965179 Eh` with 238 unique valid
