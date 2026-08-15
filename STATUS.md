@@ -277,3 +277,15 @@ in 1,000 shots and were both support-short at `K=100` and `K=500`. This
 compressed pair-excitation family is negative and does not open the local
 gate. See
 `results/qat_phase_b5_2fe2s/local_sampling/low_rank_pair_factorized_screen.json`.
+
+A sector-preserving spin-exchange screen was also completed in the canonical
+basis. The 8-exchange variants produced only 1--2 unique valid determinants in
+1,000 shots and were support-short at `K=100/K=500`; the 16- and 32-exchange
+variants exceeded the explicit 2,000,000-state sparse bound. This family is a
+negative support/runtime diagnostic and does not open the local gate. See
+`results/qat_phase_b5_2fe2s/local_sampling/spin_exchange_sparse_screen.json`.
+An occupied--virtual edge-coverage rerun with a beta-angle factor of `1.5`
+still produced only 2--6 unique determinants for the 8-edge candidates, while
+the 16-edge candidates again exceeded the sparse-state bound. The asymmetric
+coverage control therefore does not rescue the family; its artifact is
+`results/qat_phase_b5_2fe2s/local_sampling/spin_exchange_asymmetric_coverage.json`.

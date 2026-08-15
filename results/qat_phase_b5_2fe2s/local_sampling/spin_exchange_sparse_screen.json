@@ -1,0 +1,1815 @@
+{
+  "angle_scales": [
+    0.3,
+    0.6
+  ],
+  "backend": "exact sparse fixed-sector determinant rotation",
+  "command": "scripts/qat_phase_b5/run_spin_exchange_sparse_screen.py --shots 1000 --exchange-counts 8 16 32 --angle-scales 0.30 0.60 --givens-pairs 8 --max-states 2000000 --output results/qat_phase_b5_2fe2s/local_sampling/spin_exchange_sparse_screen.json",
+  "environment": {
+    "numpy": "2.4.6",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "python": "3.11.13 (main, Jun  4 2025, 08:57:29) [GCC 11.4.0]"
+  },
+  "exchange_counts": [
+    8,
+    16,
+    32
+  ],
+  "fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+  "fcidump_source": "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump",
+  "givens_pairs": 8,
+  "givens_source": "results/budget_sqd_2fe2s/circuit_generations.json",
+  "givens_source_sha256": "51a4a5d083bd66f1f8555b677d6addf6d835fbe93d9aed61a31f3a4dc3411547",
+  "max_states": 2000000,
+  "new_emulator_hqc": 0,
+  "new_physical_hqc": 0,
+  "operator_definition": "sector-preserving alpha_q beta_p <-> alpha_p beta_q fermionic double rotations inside U_dagger spin-exchange layer U",
+  "provider_calls": 0,
+  "ranked_exchange_records": [
+    {
+      "exchange_integral": 0.289256572349034,
+      "orbitals": [
+        2,
+        3
+      ],
+      "score": 0.289256572349034
+    },
+    {
+      "exchange_integral": 0.2729552477482834,
+      "orbitals": [
+        16,
+        19
+      ],
+      "score": 0.2729552477482834
+    },
+    {
+      "exchange_integral": 0.2475670348652401,
+      "orbitals": [
+        17,
+        18
+      ],
+      "score": 0.2475670348652401
+    },
+    {
+      "exchange_integral": 0.1048456977815632,
+      "orbitals": [
+        1,
+        6
+      ],
+      "score": 0.1048456977815632
+    },
+    {
+      "exchange_integral": 0.08107793707951726,
+      "orbitals": [
+        0,
+        7
+      ],
+      "score": 0.08107793707951726
+    },
+    {
+      "exchange_integral": 0.0755445299627647,
+      "orbitals": [
+        8,
+        9
+      ],
+      "score": 0.0755445299627647
+    },
+    {
+      "exchange_integral": 0.07382973080663366,
+      "orbitals": [
+        4,
+        5
+      ],
+      "score": 0.07382973080663366
+    },
+    {
+      "exchange_integral": 0.07301878330527926,
+      "orbitals": [
+        1,
+        15
+      ],
+      "score": 0.07301878330527926
+    },
+    {
+      "exchange_integral": 0.06606175427943807,
+      "orbitals": [
+        12,
+        13
+      ],
+      "score": 0.06606175427943807
+    },
+    {
+      "exchange_integral": 0.06158634132078331,
+      "orbitals": [
+        7,
+        11
+      ],
+      "score": 0.06158634132078331
+    },
+    {
+      "exchange_integral": 0.05330043490901862,
+      "orbitals": [
+        6,
+        15
+      ],
+      "score": 0.05330043490901862
+    },
+    {
+      "exchange_integral": 0.04832949085372157,
+      "orbitals": [
+        1,
+        5
+      ],
+      "score": 0.04832949085372157
+    },
+    {
+      "exchange_integral": 0.04721663021935796,
+      "orbitals": [
+        14,
+        15
+      ],
+      "score": 0.04721663021935796
+    },
+    {
+      "exchange_integral": 0.04620019000047296,
+      "orbitals": [
+        0,
+        1
+      ],
+      "score": 0.04620019000047296
+    },
+    {
+      "exchange_integral": 0.04242613973746227,
+      "orbitals": [
+        4,
+        7
+      ],
+      "score": 0.04242613973746227
+    },
+    {
+      "exchange_integral": 0.04128366528760934,
+      "orbitals": [
+        10,
+        11
+      ],
+      "score": 0.04128366528760934
+    },
+    {
+      "exchange_integral": 0.04111828443295179,
+      "orbitals": [
+        9,
+        12
+      ],
+      "score": 0.04111828443295179
+    },
+    {
+      "exchange_integral": 0.03932431557084043,
+      "orbitals": [
+        4,
+        6
+      ],
+      "score": 0.03932431557084043
+    },
+    {
+      "exchange_integral": 0.03925719098853853,
+      "orbitals": [
+        5,
+        7
+      ],
+      "score": 0.03925719098853853
+    },
+    {
+      "exchange_integral": 0.03908429002243224,
+      "orbitals": [
+        1,
+        14
+      ],
+      "score": 0.03908429002243224
+    },
+    {
+      "exchange_integral": 0.03897181504158696,
+      "orbitals": [
+        8,
+        12
+      ],
+      "score": 0.03897181504158696
+    },
+    {
+      "exchange_integral": 0.03674289711223461,
+      "orbitals": [
+        0,
+        11
+      ],
+      "score": 0.03674289711223461
+    },
+    {
+      "exchange_integral": 0.03607182107842292,
+      "orbitals": [
+        0,
+        15
+      ],
+      "score": 0.03607182107842292
+    },
+    {
+      "exchange_integral": 0.03461839550439177,
+      "orbitals": [
+        12,
+        17
+      ],
+      "score": 0.03461839550439177
+    },
+    {
+      "exchange_integral": 0.03420248521535454,
+      "orbitals": [
+        4,
+        9
+      ],
+      "score": 0.03420248521535454
+    },
+    {
+      "exchange_integral": 0.03406881926067954,
+      "orbitals": [
+        9,
+        10
+      ],
+      "score": 0.03406881926067954
+    },
+    {
+      "exchange_integral": 0.03360924051252281,
+      "orbitals": [
+        10,
+        19
+      ],
+      "score": 0.03360924051252281
+    },
+    {
+      "exchange_integral": 0.03282788284186018,
+      "orbitals": [
+        8,
+        13
+      ],
+      "score": 0.03282788284186018
+    },
+    {
+      "exchange_integral": 0.03273333311081787,
+      "orbitals": [
+        10,
+        16
+      ],
+      "score": 0.03273333311081787
+    },
+    {
+      "exchange_integral": 0.03195394831562943,
+      "orbitals": [
+        12,
+        18
+      ],
+      "score": 0.03195394831562943
+    },
+    {
+      "exchange_integral": 0.03167188573377826,
+      "orbitals": [
+        6,
+        14
+      ],
+      "score": 0.03167188573377826
+    },
+    {
+      "exchange_integral": 0.03116395835447596,
+      "orbitals": [
+        5,
+        9
+      ],
+      "score": 0.03116395835447596
+    },
+    {
+      "exchange_integral": 0.02942971279931048,
+      "orbitals": [
+        10,
+        14
+      ],
+      "score": 0.02942971279931048
+    },
+    {
+      "exchange_integral": 0.02815064564729583,
+      "orbitals": [
+        9,
+        18
+      ],
+      "score": 0.02815064564729583
+    },
+    {
+      "exchange_integral": 0.02754538041017011,
+      "orbitals": [
+        5,
+        10
+      ],
+      "score": 0.02754538041017011
+    },
+    {
+      "exchange_integral": 0.02708728492834406,
+      "orbitals": [
+        4,
+        10
+      ],
+      "score": 0.02708728492834406
+    },
+    {
+      "exchange_integral": 0.02644133287298625,
+      "orbitals": [
+        5,
+        8
+      ],
+      "score": 0.02644133287298625
+    },
+    {
+      "exchange_integral": 0.02595165422092281,
+      "orbitals": [
+        6,
+        7
+      ],
+      "score": 0.02595165422092281
+    },
+    {
+      "exchange_integral": 0.02592658542475092,
+      "orbitals": [
+        11,
+        15
+      ],
+      "score": 0.02592658542475092
+    },
+    {
+      "exchange_integral": 0.02554651173868159,
+      "orbitals": [
+        4,
+        11
+      ],
+      "score": 0.02554651173868159
+    },
+    {
+      "exchange_integral": 0.02523113762228044,
+      "orbitals": [
+        4,
+        8
+      ],
+      "score": 0.02523113762228044
+    },
+    {
+      "exchange_integral": 0.02456290676506702,
+      "orbitals": [
+        6,
+        10
+      ],
+      "score": 0.02456290676506702
+    },
+    {
+      "exchange_integral": 0.02387411310901819,
+      "orbitals": [
+        9,
+        17
+      ],
+      "score": 0.02387411310901819
+    },
+    {
+      "exchange_integral": 0.02355145712255702,
+      "orbitals": [
+        1,
+        11
+      ],
+      "score": 0.02355145712255702
+    },
+    {
+      "exchange_integral": 0.02343067062993737,
+      "orbitals": [
+        12,
+        14
+      ],
+      "score": 0.02343067062993737
+    },
+    {
+      "exchange_integral": 0.02286645636392183,
+      "orbitals": [
+        5,
+        15
+      ],
+      "score": 0.02286645636392183
+    },
+    {
+      "exchange_integral": 0.02236572607865368,
+      "orbitals": [
+        9,
+        11
+      ],
+      "score": 0.02236572607865368
+    },
+    {
+      "exchange_integral": 0.02173774105578805,
+      "orbitals": [
+        8,
+        10
+      ],
+      "score": 0.02173774105578805
+    },
+    {
+      "exchange_integral": 0.02038631436760003,
+      "orbitals": [
+        13,
+        15
+      ],
+      "score": 0.02038631436760003
+    },
+    {
+      "exchange_integral": 0.02024410982368719,
+      "orbitals": [
+        5,
+        14
+      ],
+      "score": 0.02024410982368719
+    },
+    {
+      "exchange_integral": 0.01978686202766882,
+      "orbitals": [
+        1,
+        13
+      ],
+      "score": 0.01978686202766882
+    },
+    {
+      "exchange_integral": 0.0197672064496929,
+      "orbitals": [
+        2,
+        13
+      ],
+      "score": 0.0197672064496929
+    },
+    {
+      "exchange_integral": 0.01957553913486919,
+      "orbitals": [
+        5,
+        6
+      ],
+      "score": 0.01957553913486919
+    },
+    {
+      "exchange_integral": 0.01893720080935633,
+      "orbitals": [
+        18,
+        19
+      ],
+      "score": 0.01893720080935633
+    },
+    {
+      "exchange_integral": 0.0182446614921582,
+      "orbitals": [
+        5,
+        11
+      ],
+      "score": 0.0182446614921582
+    },
+    {
+      "exchange_integral": 0.01803386352651593,
+      "orbitals": [
+        4,
+        14
+      ],
+      "score": 0.01803386352651593
+    },
+    {
+      "exchange_integral": 0.01769118405577957,
+      "orbitals": [
+        16,
+        17
+      ],
+      "score": 0.01769118405577957
+    },
+    {
+      "exchange_integral": 0.01747816609749521,
+      "orbitals": [
+        11,
+        19
+      ],
+      "score": 0.01747816609749521
+    },
+    {
+      "exchange_integral": 0.01684453693973576,
+      "orbitals": [
+        7,
+        10
+      ],
+      "score": 0.01684453693973576
+    },
+    {
+      "exchange_integral": 0.01661420748143247,
+      "orbitals": [
+        7,
+        14
+      ],
+      "score": 0.01661420748143247
+    },
+    {
+      "exchange_integral": 0.01659184820962729,
+      "orbitals": [
+        8,
+        11
+      ],
+      "score": 0.01659184820962729
+    },
+    {
+      "exchange_integral": 0.01643133210290572,
+      "orbitals": [
+        0,
+        4
+      ],
+      "score": 0.01643133210290572
+    },
+    {
+      "exchange_integral": 0.0162647906675112,
+      "orbitals": [
+        0,
+        5
+      ],
+      "score": 0.0162647906675112
+    },
+    {
+      "exchange_integral": 0.01602334650070745,
+      "orbitals": [
+        0,
+        6
+      ],
+      "score": 0.01602334650070745
+    },
+    {
+      "exchange_integral": 0.01563568711492998,
+      "orbitals": [
+        3,
+        13
+      ],
+      "score": 0.01563568711492998
+    },
+    {
+      "exchange_integral": 0.01562681921790939,
+      "orbitals": [
+        6,
+        11
+      ],
+      "score": 0.01562681921790939
+    },
+    {
+      "exchange_integral": 0.01558516904667779,
+      "orbitals": [
+        16,
+        18
+      ],
+      "score": 0.01558516904667779
+    },
+    {
+      "exchange_integral": 0.01555675418493591,
+      "orbitals": [
+        8,
+        14
+      ],
+      "score": 0.01555675418493591
+    },
+    {
+      "exchange_integral": 0.0151404479955461,
+      "orbitals": [
+        10,
+        12
+      ],
+      "score": 0.0151404479955461
+    },
+    {
+      "exchange_integral": 0.0150748956377939,
+      "orbitals": [
+        7,
+        16
+      ],
+      "score": 0.0150748956377939
+    },
+    {
+      "exchange_integral": 0.01493191188735339,
+      "orbitals": [
+        13,
+        14
+      ],
+      "score": 0.01493191188735339
+    },
+    {
+      "exchange_integral": 0.01454285713059504,
+      "orbitals": [
+        2,
+        7
+      ],
+      "score": 0.01454285713059504
+    },
+    {
+      "exchange_integral": 0.01431798955607293,
+      "orbitals": [
+        3,
+        18
+      ],
+      "score": 0.01431798955607293
+    },
+    {
+      "exchange_integral": 0.0142194012350257,
+      "orbitals": [
+        17,
+        19
+      ],
+      "score": 0.0142194012350257
+    },
+    {
+      "exchange_integral": 0.01383046003822273,
+      "orbitals": [
+        6,
+        13
+      ],
+      "score": 0.01383046003822273
+    },
+    {
+      "exchange_integral": 0.01345164209263808,
+      "orbitals": [
+        1,
+        2
+      ],
+      "score": 0.01345164209263808
+    },
+    {
+      "exchange_integral": 0.01345098093750753,
+      "orbitals": [
+        2,
+        18
+      ],
+      "score": 0.01345098093750753
+    },
+    {
+      "exchange_integral": 0.01332588522889853,
+      "orbitals": [
+        0,
+        3
+      ],
+      "score": 0.01332588522889853
+    },
+    {
+      "exchange_integral": 0.01328599136327759,
+      "orbitals": [
+        3,
+        14
+      ],
+      "score": 0.01328599136327759
+    },
+    {
+      "exchange_integral": 0.01323905936003324,
+      "orbitals": [
+        1,
+        3
+      ],
+      "score": 0.01323905936003324
+    },
+    {
+      "exchange_integral": 0.01318013032282064,
+      "orbitals": [
+        11,
+        12
+      ],
+      "score": 0.01318013032282064
+    },
+    {
+      "exchange_integral": 0.01305647017752518,
+      "orbitals": [
+        11,
+        16
+      ],
+      "score": 0.01305647017752518
+    },
+    {
+      "exchange_integral": 0.01275977221060855,
+      "orbitals": [
+        6,
+        9
+      ],
+      "score": 0.01275977221060855
+    },
+    {
+      "exchange_integral": 0.01267577853888255,
+      "orbitals": [
+        3,
+        17
+      ],
+      "score": 0.01267577853888255
+    },
+    {
+      "exchange_integral": 0.01263849504386028,
+      "orbitals": [
+        2,
+        17
+      ],
+      "score": 0.01263849504386028
+    },
+    {
+      "exchange_integral": 0.01258791164821198,
+      "orbitals": [
+        10,
+        13
+      ],
+      "score": 0.01258791164821198
+    },
+    {
+      "exchange_integral": 0.01234809962998194,
+      "orbitals": [
+        7,
+        19
+      ],
+      "score": 0.01234809962998194
+    },
+    {
+      "exchange_integral": 0.01215015920149938,
+      "orbitals": [
+        3,
+        5
+      ],
+      "score": 0.01215015920149938
+    },
+    {
+      "exchange_integral": 0.01144346355326646,
+      "orbitals": [
+        5,
+        16
+      ],
+      "score": 0.01144346355326646
+    },
+    {
+      "exchange_integral": 0.01124667046490299,
+      "orbitals": [
+        6,
+        8
+      ],
+      "score": 0.01124667046490299
+    },
+    {
+      "exchange_integral": 0.01105874695738646,
+      "orbitals": [
+        2,
+        6
+      ],
+      "score": 0.01105874695738646
+    },
+    {
+      "exchange_integral": 0.01105060180832038,
+      "orbitals": [
+        8,
+        17
+      ],
+      "score": 0.01105060180832038
+    },
+    {
+      "exchange_integral": 0.01049112930359444,
+      "orbitals": [
+        5,
+        12
+      ],
+      "score": 0.01049112930359444
+    },
+    {
+      "exchange_integral": 0.01038759226070936,
+      "orbitals": [
+        2,
+        14
+      ],
+      "score": 0.01038759226070936
+    },
+    {
+      "exchange_integral": 0.01038680295398348,
+      "orbitals": [
+        5,
+        19
+      ],
+      "score": 0.01038680295398348
+    },
+    {
+      "exchange_integral": 0.01032916641462251,
+      "orbitals": [
+        2,
+        4
+      ],
+      "score": 0.01032916641462251
+    },
+    {
+      "exchange_integral": 0.01031508709098373,
+      "orbitals": [
+        3,
+        6
+      ],
+      "score": 0.01031508709098373
+    },
+    {
+      "exchange_integral": 0.01020927411849977,
+      "orbitals": [
+        13,
+        17
+      ],
+      "score": 0.01020927411849977
+    },
+    {
+      "exchange_integral": 0.01002075386847287,
+      "orbitals": [
+        3,
+        7
+      ],
+      "score": 0.01002075386847287
+    },
+    {
+      "exchange_integral": 0.009995262780705958,
+      "orbitals": [
+        6,
+        16
+      ],
+      "score": 0.009995262780705958
+    },
+    {
+      "exchange_integral": 0.009965621278453256,
+      "orbitals": [
+        3,
+        4
+      ],
+      "score": 0.009965621278453256
+    },
+    {
+      "exchange_integral": 0.009923092101641521,
+      "orbitals": [
+        2,
+        5
+      ],
+      "score": 0.009923092101641521
+    },
+    {
+      "exchange_integral": 0.009904933098998253,
+      "orbitals": [
+        4,
+        12
+      ],
+      "score": 0.009904933098998253
+    },
+    {
+      "exchange_integral": 0.009715170129548747,
+      "orbitals": [
+        3,
+        19
+      ],
+      "score": 0.009715170129548747
+    },
+    {
+      "exchange_integral": 0.009570420046842153,
+      "orbitals": [
+        6,
+        18
+      ],
+      "score": 0.009570420046842153
+    },
+    {
+      "exchange_integral": 0.009540933071072101,
+      "orbitals": [
+        6,
+        19
+      ],
+      "score": 0.009540933071072101
+    },
+    {
+      "exchange_integral": 0.009326744177352454,
+      "orbitals": [
+        7,
+        9
+      ],
+      "score": 0.009326744177352454
+    },
+    {
+      "exchange_integral": 0.009272878368040659,
+      "orbitals": [
+        1,
+        7
+      ],
+      "score": 0.009272878368040659
+    },
+    {
+      "exchange_integral": 0.00923866964712033,
+      "orbitals": [
+        1,
+        18
+      ],
+      "score": 0.00923866964712033
+    },
+    {
+      "exchange_integral": 0.009214491760899723,
+      "orbitals": [
+        4,
+        16
+      ],
+      "score": 0.009214491760899723
+    },
+    {
+      "exchange_integral": 0.009123579154753725,
+      "orbitals": [
+        0,
+        12
+      ],
+      "score": 0.009123579154753725
+    },
+    {
+      "exchange_integral": 0.00912213300882814,
+      "orbitals": [
+        7,
+        13
+      ],
+      "score": 0.00912213300882814
+    },
+    {
+      "exchange_integral": 0.009107332298194349,
+      "orbitals": [
+        3,
+        16
+      ],
+      "score": 0.009107332298194349
+    },
+    {
+      "exchange_integral": 0.009034807111831768,
+      "orbitals": [
+        4,
+        13
+      ],
+      "score": 0.009034807111831768
+    },
+    {
+      "exchange_integral": 0.009022825090936335,
+      "orbitals": [
+        0,
+        10
+      ],
+      "score": 0.009022825090936335
+    },
+    {
+      "exchange_integral": 0.008797314116420592,
+      "orbitals": [
+        1,
+        17
+      ],
+      "score": 0.008797314116420592
+    },
+    {
+      "exchange_integral": 0.008725021335141662,
+      "orbitals": [
+        2,
+        19
+      ],
+      "score": 0.008725021335141662
+    },
+    {
+      "exchange_integral": 0.008707141413577858,
+      "orbitals": [
+        4,
+        19
+      ],
+      "score": 0.008707141413577858
+    },
+    {
+      "exchange_integral": 0.008629722192427868,
+      "orbitals": [
+        0,
+        16
+      ],
+      "score": 0.008629722192427868
+    },
+    {
+      "exchange_integral": 0.008587031216130168,
+      "orbitals": [
+        6,
+        17
+      ],
+      "score": 0.008587031216130168
+    },
+    {
+      "exchange_integral": 0.008416048978481435,
+      "orbitals": [
+        2,
+        16
+      ],
+      "score": 0.008416048978481435
+    },
+    {
+      "exchange_integral": 0.008379886781199846,
+      "orbitals": [
+        2,
+        15
+      ],
+      "score": 0.008379886781199846
+    },
+    {
+      "exchange_integral": 0.008243073189212687,
+      "orbitals": [
+        5,
+        13
+      ],
+      "score": 0.008243073189212687
+    },
+    {
+      "exchange_integral": 0.008229448900600237,
+      "orbitals": [
+        1,
+        16
+      ],
+      "score": 0.008229448900600237
+    },
+    {
+      "exchange_integral": 0.008191219584345327,
+      "orbitals": [
+        5,
+        18
+      ],
+      "score": 0.008191219584345327
+    },
+    {
+      "exchange_integral": 0.008054721167687535,
+      "orbitals": [
+        8,
+        18
+      ],
+      "score": 0.008054721167687535
+    },
+    {
+      "exchange_integral": 0.007913944534922725,
+      "orbitals": [
+        2,
+        12
+      ],
+      "score": 0.007913944534922725
+    },
+    {
+      "exchange_integral": 0.007817455869563282,
+      "orbitals": [
+        14,
+        19
+      ],
+      "score": 0.007817455869563282
+    },
+    {
+      "exchange_integral": 0.007779472667926408,
+      "orbitals": [
+        5,
+        17
+      ],
+      "score": 0.007779472667926408
+    },
+    {
+      "exchange_integral": 0.007778082158800713,
+      "orbitals": [
+        6,
+        12
+      ],
+      "score": 0.007778082158800713
+    },
+    {
+      "exchange_integral": 0.007466102821710353,
+      "orbitals": [
+        1,
+        19
+      ],
+      "score": 0.007466102821710353
+    },
+    {
+      "exchange_integral": 0.007380209073806808,
+      "orbitals": [
+        0,
+        8
+      ],
+      "score": 0.007380209073806808
+    },
+    {
+      "exchange_integral": 0.006984985529796963,
+      "orbitals": [
+        15,
+        16
+      ],
+      "score": 0.006984985529796963
+    },
+    {
+      "exchange_integral": 0.006927977780302992,
+      "orbitals": [
+        0,
+        2
+      ],
+      "score": 0.006927977780302992
+    },
+    {
+      "exchange_integral": 0.006888495908753553,
+      "orbitals": [
+        0,
+        17
+      ],
+      "score": 0.006888495908753553
+    },
+    {
+      "exchange_integral": 0.0067563514228247,
+      "orbitals": [
+        3,
+        15
+      ],
+      "score": 0.0067563514228247
+    },
+    {
+      "exchange_integral": 0.006756050892549076,
+      "orbitals": [
+        0,
+        19
+      ],
+      "score": 0.006756050892549076
+    },
+    {
+      "exchange_integral": 0.006740782745947944,
+      "orbitals": [
+        3,
+        11
+      ],
+      "score": 0.006740782745947944
+    },
+    {
+      "exchange_integral": 0.006613083057133849,
+      "orbitals": [
+        4,
+        18
+      ],
+      "score": 0.006613083057133849
+    },
+    {
+      "exchange_integral": 0.006584664550567801,
+      "orbitals": [
+        12,
+        15
+      ],
+      "score": 0.006584664550567801
+    },
+    {
+      "exchange_integral": 0.00651148848647021,
+      "orbitals": [
+        7,
+        8
+      ],
+      "score": 0.00651148848647021
+    },
+    {
+      "exchange_integral": 0.006433535500857455,
+      "orbitals": [
+        7,
+        15
+      ],
+      "score": 0.006433535500857455
+    },
+    {
+      "exchange_integral": 0.006379866873294004,
+      "orbitals": [
+        14,
+        17
+      ],
+      "score": 0.006379866873294004
+    },
+    {
+      "exchange_integral": 0.006325314817827732,
+      "orbitals": [
+        1,
+        10
+      ],
+      "score": 0.006325314817827732
+    },
+    {
+      "exchange_integral": 0.006289314712503051,
+      "orbitals": [
+        2,
+        11
+      ],
+      "score": 0.006289314712503051
+    },
+    {
+      "exchange_integral": 0.006203452212467832,
+      "orbitals": [
+        7,
+        18
+      ],
+      "score": 0.006203452212467832
+    },
+    {
+      "exchange_integral": 0.006109083633618466,
+      "orbitals": [
+        2,
+        8
+      ],
+      "score": 0.006109083633618466
+    },
+    {
+      "exchange_integral": 0.006063202135218802,
+      "orbitals": [
+        0,
+        14
+      ],
+      "score": 0.006063202135218802
+    },
+    {
+      "exchange_integral": 0.005845372106308432,
+      "orbitals": [
+        1,
+        12
+      ],
+      "score": 0.005845372106308432
+    },
+    {
+      "exchange_integral": 0.005826658168447451,
+      "orbitals": [
+        11,
+        13
+      ],
+      "score": 0.005826658168447451
+    },
+    {
+      "exchange_integral": 0.005825405094247766,
+      "orbitals": [
+        7,
+        17
+      ],
+      "score": 0.005825405094247766
+    },
+    {
+      "exchange_integral": 0.005812035889604507,
+      "orbitals": [
+        10,
+        15
+      ],
+      "score": 0.005812035889604507
+    },
+    {
+      "exchange_integral": 0.0058111873799894,
+      "orbitals": [
+        15,
+        19
+      ],
+      "score": 0.0058111873799894
+    },
+    {
+      "exchange_integral": 0.005805295910963771,
+      "orbitals": [
+        0,
+        13
+      ],
+      "score": 0.005805295910963771
+    },
+    {
+      "exchange_integral": 0.005541157624855683,
+      "orbitals": [
+        11,
+        14
+      ],
+      "score": 0.005541157624855683
+    },
+    {
+      "exchange_integral": 0.005439551767745477,
+      "orbitals": [
+        4,
+        15
+      ],
+      "score": 0.005439551767745477
+    },
+    {
+      "exchange_integral": 0.005266981721595817,
+      "orbitals": [
+        15,
+        18
+      ],
+      "score": 0.005266981721595817
+    },
+    {
+      "exchange_integral": 0.005240835765486057,
+      "orbitals": [
+        15,
+        17
+      ],
+      "score": 0.005240835765486057
+    },
+    {
+      "exchange_integral": 0.005220684123504589,
+      "orbitals": [
+        0,
+        18
+      ],
+      "score": 0.005220684123504589
+    },
+    {
+      "exchange_integral": 0.005178662648469554,
+      "orbitals": [
+        14,
+        16
+      ],
+      "score": 0.005178662648469554
+    },
+    {
+      "exchange_integral": 0.005149173461244082,
+      "orbitals": [
+        4,
+        17
+      ],
+      "score": 0.005149173461244082
+    },
+    {
+      "exchange_integral": 0.004622580207037407,
+      "orbitals": [
+        10,
+        17
+      ],
+      "score": 0.004622580207037407
+    },
+    {
+      "exchange_integral": 0.004596769024214699,
+      "orbitals": [
+        2,
+        10
+      ],
+      "score": 0.004596769024214699
+    },
+    {
+      "exchange_integral": 0.004511249352110495,
+      "orbitals": [
+        7,
+        12
+      ],
+      "score": 0.004511249352110495
+    },
+    {
+      "exchange_integral": 0.004504091920412926,
+      "orbitals": [
+        11,
+        17
+      ],
+      "score": 0.004504091920412926
+    },
+    {
+      "exchange_integral": 0.004419258548331068,
+      "orbitals": [
+        13,
+        19
+      ],
+      "score": 0.004419258548331068
+    },
+    {
+      "exchange_integral": 0.004228631490254191,
+      "orbitals": [
+        10,
+        18
+      ],
+      "score": 0.004228631490254191
+    },
+    {
+      "exchange_integral": 0.004223672526945041,
+      "orbitals": [
+        11,
+        18
+      ],
+      "score": 0.004223672526945041
+    },
+    {
+      "exchange_integral": 0.004220259676107808,
+      "orbitals": [
+        9,
+        19
+      ],
+      "score": 0.004220259676107808
+    },
+    {
+      "exchange_integral": 0.004201061834374194,
+      "orbitals": [
+        1,
+        4
+      ],
+      "score": 0.004201061834374194
+    },
+    {
+      "exchange_integral": 0.004180652716328332,
+      "orbitals": [
+        8,
+        15
+      ],
+      "score": 0.004180652716328332
+    },
+    {
+      "exchange_integral": 0.004172542556261477,
+      "orbitals": [
+        12,
+        16
+      ],
+      "score": 0.004172542556261477
+    },
+    {
+      "exchange_integral": 0.003971204689735257,
+      "orbitals": [
+        9,
+        16
+      ],
+      "score": 0.003971204689735257
+    },
+    {
+      "exchange_integral": 0.003783913592664137,
+      "orbitals": [
+        0,
+        9
+      ],
+      "score": 0.003783913592664137
+    },
+    {
+      "exchange_integral": 0.003755673688566163,
+      "orbitals": [
+        12,
+        19
+      ],
+      "score": 0.003755673688566163
+    },
+    {
+      "exchange_integral": 0.003723699247980143,
+      "orbitals": [
+        3,
+        10
+      ],
+      "score": 0.003723699247980143
+    },
+    {
+      "exchange_integral": 0.003493041960136245,
+      "orbitals": [
+        3,
+        9
+      ],
+      "score": 0.003493041960136245
+    },
+    {
+      "exchange_integral": 0.003416980105564183,
+      "orbitals": [
+        14,
+        18
+      ],
+      "score": 0.003416980105564183
+    },
+    {
+      "exchange_integral": 0.003386621666262986,
+      "orbitals": [
+        9,
+        13
+      ],
+      "score": 0.003386621666262986
+    },
+    {
+      "exchange_integral": 0.003083563866182081,
+      "orbitals": [
+        9,
+        14
+      ],
+      "score": 0.003083563866182081
+    },
+    {
+      "exchange_integral": 0.00304554743363545,
+      "orbitals": [
+        2,
+        9
+      ],
+      "score": 0.00304554743363545
+    },
+    {
+      "exchange_integral": 0.003020877936553943,
+      "orbitals": [
+        13,
+        16
+      ],
+      "score": 0.003020877936553943
+    },
+    {
+      "exchange_integral": 0.002885210540627254,
+      "orbitals": [
+        3,
+        12
+      ],
+      "score": 0.002885210540627254
+    },
+    {
+      "exchange_integral": 0.002647769088369827,
+      "orbitals": [
+        3,
+        8
+      ],
+      "score": 0.002647769088369827
+    },
+    {
+      "exchange_integral": 0.002416921865381349,
+      "orbitals": [
+        1,
+        8
+      ],
+      "score": 0.002416921865381349
+    },
+    {
+      "exchange_integral": 0.00238813708881631,
+      "orbitals": [
+        8,
+        19
+      ],
+      "score": 0.00238813708881631
+    },
+    {
+      "exchange_integral": 0.002384397825792405,
+      "orbitals": [
+        8,
+        16
+      ],
+      "score": 0.002384397825792405
+    },
+    {
+      "exchange_integral": 0.002377676975977945,
+      "orbitals": [
+        13,
+        18
+      ],
+      "score": 0.002377676975977945
+    },
+    {
+      "exchange_integral": 0.002331632138727704,
+      "orbitals": [
+        9,
+        15
+      ],
+      "score": 0.002331632138727704
+    },
+    {
+      "exchange_integral": 0.001452564908224275,
+      "orbitals": [
+        1,
+        9
+      ],
+      "score": 0.001452564908224275
+    }
+  ],
+  "raw_sample_archive": "results/qat_phase_b5_2fe2s/local_sampling/spin_exchange_sparse_screen.npz",
+  "recovery_policy": "frequency-ranked measured support only; no Hamiltonian-ranked padding",
+  "resource_policy": {
+    "exchange_rotations_upper_bound": 32,
+    "givens_interactions": 32,
+    "logical_qubits": 40,
+    "native_decomposition_status": "NOT_MEASURED_PROVIDER_NATIVE"
+  },
+  "results": [
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 0,
+        "ranking": {
+          "first_seen_shot": {
+            "32767:32767": 0
+          },
+          "frequency": {
+            "32767:32767": 1000
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 1000,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 1000
+        },
+        "shots": 1000,
+        "unique_valid_determinants": 1,
+        "valid_shots": 1000
+      },
+      "angle_scale": 0.3,
+      "candidate_id": "spin_exchange_g8_x8_s0.3",
+      "exchange_count": 8,
+      "state_metrics": {
+        "exchange_count": 8,
+        "exchange_schedule": [
+          {
+            "exchange_integral": 0.289256572349034,
+            "orbitals": [
+              2,
+              3
+            ],
+            "theta": 0.3
+          },
+          {
+            "exchange_integral": 0.2729552477482834,
+            "orbitals": [
+              16,
+              19
+            ],
+            "theta": 0.2830932194884611
+          },
+          {
+            "exchange_integral": 0.2475670348652401,
+            "orbitals": [
+              17,
+              18
+            ],
+            "theta": 0.25676204988681584
+          },
+          {
+            "exchange_integral": 0.1048456977815632,
+            "orbitals": [
+              1,
+              6
+            ],
+            "theta": 0.10873982595809462
+          },
+          {
+            "exchange_integral": 0.08107793707951726,
+            "orbitals": [
+              0,
+              7
+            ],
+            "theta": 0.0840892945882839
+          },
+          {
+            "exchange_integral": 0.0755445299627647,
+            "orbitals": [
+              8,
+              9
+            ],
+            "theta": 0.07835036834178642
+          },
+          {
+            "exchange_integral": 0.07382973080663366,
+            "orbitals": [
+              4,
+              5
+            ],
+            "theta": 0.07657187894511834
+          },
+          {
+            "exchange_integral": 0.07301878330527926,
+            "orbitals": [
+              1,
+              15
+            ],
+            "theta": 0.07573081162405239
+          }
+        ],
+        "max_probability": 0.9997675844666992,
+        "scaffold_interactions": 32,
+        "state_count": 3669,
+        "state_norm": 1.0000000000000004
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 0.14384647900000047
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 0,
+        "ranking": {
+          "first_seen_shot": {
+            "32767:32767": 0,
+            "32767:65533": 674
+          },
+          "frequency": {
+            "32767:32767": 999,
+            "32767:65533": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 1000,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 1000
+        },
+        "shots": 1000,
+        "unique_valid_determinants": 2,
+        "valid_shots": 1000
+      },
+      "angle_scale": 0.6,
+      "candidate_id": "spin_exchange_g8_x8_s0.6",
+      "exchange_count": 8,
+      "state_metrics": {
+        "exchange_count": 8,
+        "exchange_schedule": [
+          {
+            "exchange_integral": 0.289256572349034,
+            "orbitals": [
+              2,
+              3
+            ],
+            "theta": 0.6
+          },
+          {
+            "exchange_integral": 0.2729552477482834,
+            "orbitals": [
+              16,
+              19
+            ],
+            "theta": 0.5661864389769222
+          },
+          {
+            "exchange_integral": 0.2475670348652401,
+            "orbitals": [
+              17,
+              18
+            ],
+            "theta": 0.5135240997736317
+          },
+          {
+            "exchange_integral": 0.1048456977815632,
+            "orbitals": [
+              1,
+              6
+            ],
+            "theta": 0.21747965191618923
+          },
+          {
+            "exchange_integral": 0.08107793707951726,
+            "orbitals": [
+              0,
+              7
+            ],
+            "theta": 0.1681785891765678
+          },
+          {
+            "exchange_integral": 0.0755445299627647,
+            "orbitals": [
+              8,
+              9
+            ],
+            "theta": 0.15670073668357284
+          },
+          {
+            "exchange_integral": 0.07382973080663366,
+            "orbitals": [
+              4,
+              5
+            ],
+            "theta": 0.15314375789023668
+          },
+          {
+            "exchange_integral": 0.07301878330527926,
+            "orbitals": [
+              1,
+              15
+            ],
+            "theta": 0.15146162324810478
+          }
+        ],
+        "max_probability": 0.9990734866904764,
+        "scaffold_interactions": 32,
+        "state_count": 3894,
+        "state_norm": 1.0000000000000002
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 0.14632589100000004
+    },
+    {
+      "angle_scale": 0.3,
+      "candidate_id": "spin_exchange_g8_x16_s0.3",
+      "error": "RuntimeError: sparse state exceeded max_states=2000000 (2046996)",
+      "exchange_count": 16,
+      "status": "RUNTIME_OR_STATE_LIMIT",
+      "wall_time_s": 77.313633784
+    },
+    {
+      "angle_scale": 0.6,
+      "candidate_id": "spin_exchange_g8_x16_s0.6",
+      "error": "RuntimeError: sparse state exceeded max_states=2000000 (2284670)",
+      "exchange_count": 16,
+      "status": "RUNTIME_OR_STATE_LIMIT",
+      "wall_time_s": 80.23498372
+    },
+    {
+      "angle_scale": 0.3,
+      "candidate_id": "spin_exchange_g8_x32_s0.3",
+      "error": "RuntimeError: sparse state exceeded max_states=2000000 (2125290)",
+      "exchange_count": 32,
+      "status": "RUNTIME_OR_STATE_LIMIT",
+      "wall_time_s": 10.53665639800002
+    },
+    {
+      "angle_scale": 0.6,
+      "candidate_id": "spin_exchange_g8_x32_s0.6",
+      "error": "RuntimeError: sparse state exceeded max_states=2000000 (2125290)",
+      "exchange_count": 32,
+      "status": "RUNTIME_OR_STATE_LIMIT",
+      "wall_time_s": 10.428407984999978
+    }
+  ],
+  "schema_version": 1,
+  "selection_policy": "canonical-FCIDUMP exchange-integral magnitudes over arbitrary spatial-orbital pairs; no public, DMRG, or measured support",
+  "shots_per_candidate": 1000,
+  "source_commit": "ae8b7faea05415323ed8dbbf7a4362cd0918844b",
+  "status": "LOCAL_ZERO_HQC_SPIN_EXCHANGE_SPARSE_SCREEN",
+  "system": "2fe_2s_30e_20o",
+  "wall_time_s": 178.86812776000002
+}

@@ -51,6 +51,16 @@ inside the frozen Givens scaffold. The two 1,000-shot candidates produced 38
 and 47 unique valid determinants and were support-short at both `K=100` and
 `K=500`; this secondary family is not promoted.
 
+A canonical sector-preserving spin-exchange layer was also screened between the
+frozen Givens layers. The 8-exchange variants produced only 1--2 unique valid
+determinants in 1,000 shots and were support-short at `K=100` and `K=500`;
+16- and 32-exchange variants exceeded the explicit 2,000,000-state sparse
+bound. This family is not promoted.
+An occupied--virtual edge-coverage rerun with a beta-angle factor of `1.5`
+still produced only 2--6 unique determinants for the 8-edge candidates, while
+the 16-edge candidates again exceeded the sparse-state bound. The asymmetric
+coverage control does not rescue the family.
+
 The natural-orbital reference audit added a public top-512 projected-energy
 reference at `-116.48626027879892 Eh`, but the full vector remains unavailable.
 Natural-basis LUCJ, a held-out target-graph G-J-G sweep, and an explicit

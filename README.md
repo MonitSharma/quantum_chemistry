@@ -64,6 +64,16 @@ unique valid determinants in 1,000 shots and were support-short at `K=100` and
 `K=500`; this family is not promoted. See
 [`low_rank_pair_factorized_screen.json`](results/qat_phase_b5_2fe2s/local_sampling/low_rank_pair_factorized_screen.json).
 
+A canonical sector-preserving spin-exchange layer was then tested between the
+frozen Givens layers. Eight exchange edges produced only 1--2 unique valid
+determinants in 1,000 shots, while 16 and 32 edges exceeded the explicit
+2,000,000-state sparse bound. This family is not promoted; see
+[`spin_exchange_sparse_screen.json`](results/qat_phase_b5_2fe2s/local_sampling/spin_exchange_sparse_screen.json).
+An occupied--virtual edge-coverage rerun with a beta-angle factor of `1.5`
+still produced only 2--6 unique determinants for the 8-edge candidates, and
+16 edges again exceeded the sparse-state bound. See
+[`spin_exchange_asymmetric_coverage.json`](results/qat_phase_b5_2fe2s/local_sampling/spin_exchange_asymmetric_coverage.json).
+
 ### B5 Dice reference export
 
 The retained Dice checkpoint is now available as a verified ranked determinant
