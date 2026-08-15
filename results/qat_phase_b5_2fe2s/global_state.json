@@ -54,19 +54,19 @@
     "previous_latest_experiment": "results/qat_phase_b5_2fe2s/local_sampling/training_path_utility_optimization.json"
   },
   "latest_recovery_experiment": {
-    "name": "canonical_g8_d32_incremental_core1000_25000",
+    "name": "canonical_g8_d32_incremental_core1000_50000",
     "status": "COMPLETED_BELOW_LOCAL_GATE",
     "anchor_size": 500,
     "coefficient_core": 1000,
-    "target_size": 25000,
-    "energy_Eh": -116.42138990799783,
-    "residual_norm": 2.2590406059936705e-13,
-    "wall_time_s": 3135.596614301,
-    "gap_to_local_gate_mHa": 158.61009200217,
-    "artifact": "results/qat_phase_b5_2fe2s/recovery/canonical_g8_d32_incremental_core1000_25000.json",
-    "determinant_manifest": "results/qat_phase_b5_2fe2s/recovery/canonical_g8_d32_incremental_core1000_25000_determinants.json",
-    "determinant_manifest_sha256": "20f5717bfc5094a050fffc26b35f0f189844d4a3d645d4ec8341450119f8af74",
-    "basis_hash_ordered": "4b1fbcf3731b5d2660575c71967350f1942ad36ebbc8c987f36f7b72d9c34563",
+    "target_size": 50000,
+    "energy_Eh": -116.42884505015698,
+    "residual_norm": 2.1642163849531263e-13,
+    "wall_time_s": 7752.2103169000475,
+    "gap_to_local_gate_mHa": 151.155,
+    "artifact": "results/qat_phase_b5_2fe2s/recovery/canonical_g8_d32_incremental_core1000_50000.json",
+    "determinant_manifest": "results/qat_phase_b5_2fe2s/recovery/canonical_g8_d32_incremental_core1000_50000_determinants.json",
+    "determinant_manifest_sha256": "6c9478fda9614a54c5c362f5757b2f50752d5f4a62d65cd1b60253275debc544",
+    "basis_hash_ordered": "f2cff9aada9abdf5dea33ba19f76f8cd6ce6ba48ae2fcd85df87730d5db448ff",
     "source_samples": "results/qat_phase_b5_2fe2s/local_sampling/canonical_givens_double_sparse_g8_d32_10k.npz",
     "source_sample_sha256": "98535891b5c3ecb98acdb5cc59c7a90fd969122a4cbd694f998f79f1eefe5ec8",
     "source_candidate": "canonical_g8_d32_s0.3",
@@ -88,6 +88,7 @@
   "latest_b5_decision_update": "The 25,000-determinant incremental EN recovery is now the strongest zero-HQC endpoint at -116.4199865975137 Eh with residual 4.4072957475207976e-13, 23,252 mixed-spin and 21,681 rank-3-plus determinants, and a 1,887.9-second runtime. A core-1000 incremental recovery at K=15,000 reached -116.41699031674086 Eh with residual 5.189193469473973e-13 in 1,813.7 seconds, improving the core-500 K=15,000 result by 1.578 mHa but not the K=25,000 endpoint. The density-assisted hopping screen reached 430 unique determinants at 20,000 shots but remained K=500 support-short; direct and factorized rank-4 pair-transfer screens reached at most 48 unique determinants at 1,000 shots. A heterogeneous G-J-G screen then tested reordered/blocked/angle-rolled second Givens layers with covariance-ranked cross-spin Jastrow edges: the full 38-pair construction hit the explicit sparse-state bound, while the reduced 8-pair scale-2 confirmation reached only 704-805 unique determinants and -116.2252363481581 Eh at K=500 after 5,000 shots. A spin-asymmetric angle schedule also remained K=500 support-short, with at most 329 unique determinants at 5,000 shots. A mapped-vs-unmapped check of the partial DMRG Sz export confirms that the canonical-order mapped diagnostic remains weak (-115.1570342082545 Eh at K=500), while the raw internal-order result is not a valid canonical-Hamiltonian comparison. These are negative architecture/reference diagnostics; emulator and physical execution remain disabled.",
   "latest_b5_anchor_update": "A zero-HQC measured-only anchor-selection audit held the incremental EN_TOP_B recovery fixed and compared frequency top-99, rank/spin round-robin, and rank/spin-constrained farthest-point anchors. At K=2500 the frequency anchor remained best at -116.39617096126682 Eh; round-robin reached -116.39604327160525 Eh and farthest-point reached -116.39588703995692 Eh. Anchor diversification did not improve the endpoint, so the local gate remains closed.",
   "latest_b5_recovery_update": "A provenance audit downgraded the historical deterministic Hamiltonian-walk recovery because its samples came from the public natural-orbital FCIDUMP while recovery used the canonical Hamiltonian. The reported -116.45887534479947 Eh K=100000 endpoint is retained as a basis-mismatched diagnostic only. A hash-linked canonical G8/D32 incremental EN recovery from 500 measured anchors and coefficient core 1000 reached -116.42138990799783 Eh at K=25000 with residual 2.2590406059936705e-13 and a 3135.5966-second runtime. This is the strongest verified canonical recovery, still 158.610 mHa above the -116.58 Eh local gate. No emulator, physical, or provider calls were made; the execution gate remains closed.",
+  "latest_b5_recovery_50000_update": "A zero-HQC continuation of the same frozen canonical G8/D32 measured support used 500 anchors, EN_TOP_B, coefficient core 1000, batch size 1000, and target K=50000. It returned exactly 50000 determinants at -116.42884505015698 Eh with residual 2.1642163849531263e-13 in 7752.2103169000475 seconds, improving the K=25000 endpoint by 7.45514215915 mHa but remaining 151.155 mHa above the -116.58 Eh local gate. The determinant manifest and source sample hash are preserved; no emulator, physical, or provider calls were made.",
   "latest_b5_provenance_correction_update": "A basis audit found that the historical Hamiltonian-excitation-walk samples were generated with the public natural-orbital FCIDUMP (hash adb401...) while their recovery used the canonical Hamiltonian. The reported -116.45887534479947 Eh K=100000 endpoint is therefore a basis-mismatched diagnostic, not canonical QAT evidence. A reproducible canonical G8/D32 recovery at K=25000 reached -116.42138990799783 Eh with residual 2.2590406059936705e-13; the local gate remains closed. The historical G-J-G archive also failed raw-hash reproduction and is not promoted as canonical evidence.",
   "latest_b5_canonical_lucj_order_update": "The primary U-dagger-J-U LUCJ ordering was screened on the strongest J8/L2/scale-4 cross-spin graph at 2000 shots. All shots were sector-valid; the candidate produced 220 unique determinants, 66 target-proxy hits, 140 mixed-spin shots, -116.23068846459105 Eh at K=100, and K=500 support-shortfall. Artifact: results/qat_phase_b5_2fe2s/local_sampling/canonical_lucj_order_j8_L2_S4_2k.json; new emulator HQC 0, new physical HQC 0, provider calls 0.",
   "latest_b5_adaptive_jastrow_update": "A bounded held-out covariance-driven adaptive Jastrow screen tested four prospective cross-spin angle patterns with 150 design shots and independently confirmed the two selected candidates at 1000 shots. The best confirmation produced 366 unique valid determinants and -116.24000610082119 Eh at K=100; it was K=500 support-short. The second produced 370 unique valid determinants and -116.22703257470397 Eh at K=100 and was also K=500 support-short. The family is a negative zero-HQC diagnostic and does not open the local gate. Artifact: results/qat_phase_b5_2fe2s/local_sampling/adaptive_jastrow_followup_20260815.json; raw archive: results/qat_phase_b5_2fe2s/local_sampling/adaptive_jastrow_followup_20260815.npz; new emulator HQC 0, new physical HQC 0, provider calls 0.",
@@ -154,6 +155,8 @@
     "canonical_givens_double_sparse_recovery_2500": "results/qat_phase_b5_2fe2s/recovery/canonical_givens_double_sparse_g8_d32_recovery_2500.json",
     "canonical_givens_double_sparse_recovery_5000": "results/qat_phase_b5_2fe2s/recovery/canonical_givens_double_sparse_g8_d32_recovery_5000.json",
     "canonical_g8_d32_incremental_recovery_25000": "results/qat_phase_b5_2fe2s/recovery/canonical_g8_d32_incremental_core1000_25000.json",
+    "canonical_g8_d32_incremental_recovery_50000": "results/qat_phase_b5_2fe2s/recovery/canonical_g8_d32_incremental_core1000_50000.json",
+    "canonical_g8_d32_incremental_recovery_50000_manifest": "results/qat_phase_b5_2fe2s/recovery/canonical_g8_d32_incremental_core1000_50000_determinants.json",
     "ccsd_seeded_double_sparse_runner": "scripts/qat_phase_b5/run_ccsd_seeded_double_sparse_screen.py",
     "ccsd_seeded_double_sparse_screen": "results/qat_phase_b5_2fe2s/local_sampling/ccsd_seeded_double_sparse_screen.json",
     "ccsd_seeded_double_sparse_confirmation": "results/qat_phase_b5_2fe2s/local_sampling/ccsd_seeded_double_sparse_J64_S0p6_10k.json",
@@ -471,7 +474,7 @@
   },
   "next_gate": "LOCAL_CORRELATED_SAMPLER_GATE",
   "next_actions": [
-    "Use the basis-validated canonical G8/D32 recovery at -116.42138990799783 Eh and K=25000 as the numerical baseline. The historical deterministic Hamiltonian-walk EN recovery reached -116.45887534479947 Eh at 100,000 determinants only after mixing natural-orbital samples with the canonical Hamiltonian, so it is a basis-mismatched diagnostic and must not be used as canonical QAT evidence.",
+    "Use the basis-validated canonical G8/D32 recovery at -116.42884505015698 Eh and K=50000 as the numerical baseline. The historical deterministic Hamiltonian-walk EN recovery reached -116.45887534479947 Eh at 100,000 determinants only after mixing natural-orbital samples with the canonical Hamiltonian, so it is a basis-mismatched diagnostic and must not be used as canonical QAT evidence.",
     "Use the public natural-orbital reference only for basis and correlation-structure analysis. The tested natural LUCJ, target-graph J-scale/graph-size scans, Hamiltonian-ranked sparse double layers, DMRG transition/double families, and DMRG natural-orbital screen were negative or support-short and must not be promoted as QAT-ready.",
     "Do not treat the MP2-initialized LUCJ or MP2-derived fixed-Givens Jastrow screens as successful: both were support-short at K=100, and the full measured-support recovery path is computationally expensive and weaker in its bounded comparison.",
     "Do not request emulator costing or submit emulator/physical jobs until the local correlated-sampler gate is met."
@@ -544,5 +547,6 @@
       ,"The compact Dice target-activity G-J-G screen ranked the second generation-2 Givens layer by training-half occupation-transition activity. Four J8/J16, G2=8/16 candidates completed with 47-74 unique valid determinants, zero held-out hits, and K=500 support shortfall. This ordering diagnostic is negative; no emulator or physical execution is authorized."
       ,"A bounded fixed-K=100 utility optimization improved the exact probability-ranked proxy by 8.176 mHa but reduced 5000-shot measured support from 95 to 44 unique determinants and retained zero held-out hits. This confirms that local proxy optimization without downstream support does not open the gate."
       ,"The full-generation-2 target-activity G-J-G preflight with G1=38, G2=8, and J8 reached 2,125,290 sparse states against the explicit 2,000,000-state bound before sampling. It is a runtime/state-limit diagnostic only; no support, energy, or recovery evidence is claimed, and the local gate remains closed."
+      ,"The frozen canonical G8/D32 measured-support EN_TOP_B continuation completed K=50000 with 500 anchors and coefficient core 1000 at -116.42884505015698 Eh, residual 2.1642163849531263e-13, and 50,000 returned determinants. It improves K=25000 by 7.455 mHa but remains 151.155 mHa above the -116.58 Eh local gate; no emulator or physical execution is authorized."
    ]
 }

@@ -80,6 +80,7 @@ def main() -> int:
     fiedler_samples_path = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/fiedler_gjg_screen.npz"
     asci_recovery_path = ROOT / "results/qat_phase_b5_2fe2s/recovery/canonical_g8_d32_recovery_asci_core1000_25000.json"
     hci_recovery_path = ROOT / "results/qat_phase_b5_2fe2s/recovery/canonical_g8_d32_recovery_hci_core1000_5000.json"
+    canonical_recovery_50000_path = ROOT / "results/qat_phase_b5_2fe2s/recovery/canonical_g8_d32_incremental_core1000_50000.json"
     dice_target_gjg_path = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/dice_target_gjg_screen.json"
     dice_target_gjg_utility_path = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/dice_target_gjg_utility_optimization.json"
     dice_target_gjg_fullg1_path = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/dice_target_gjg_fullg1_preflight.json"
@@ -288,6 +289,33 @@ def main() -> int:
         errors.append("canonical HCI recovery sample archive hash does not verify")
     if not hci_manifest.is_file() or sha256(hci_manifest) != hci_recovery.get("determinant_manifest_sha256"):
         errors.append("canonical HCI recovery determinant manifest hash does not verify")
+
+    canonical_recovery_50000 = read_json(canonical_recovery_50000_path, errors)
+    if canonical_recovery_50000.get("status") != "LOCAL_ZERO_HQC_INCREMENTAL_HIGHER_RANK_RECOVERY":
+        errors.append("canonical K=50000 recovery artifact is missing or has an unexpected status")
+    if canonical_recovery_50000.get("method") != "EN_TOP_B":
+        errors.append("canonical K=50000 recovery does not use the frozen EN_TOP_B policy")
+    if canonical_recovery_50000.get("canonical_fcidump_sha256") != EXPECTED_FCIDUMP_SHA:
+        errors.append("canonical K=50000 recovery carries the wrong canonical FCIDUMP hash")
+    if canonical_recovery_50000.get("anchor_size") != 500 or canonical_recovery_50000.get("target_size") != 50000:
+        errors.append("canonical K=50000 recovery does not record the frozen 500-anchor/50,000-target policy")
+    if canonical_recovery_50000.get("batch_size") != 1000 or canonical_recovery_50000.get("coefficient_core") != 1000 or canonical_recovery_50000.get("max_iterations") != 50:
+        errors.append("canonical K=50000 recovery has unexpected continuation parameters")
+    if canonical_recovery_50000.get("final_energy_Eh") != -116.42884505015698 or canonical_recovery_50000.get("final_residual_norm", 1.0) >= 1e-10:
+        errors.append("canonical K=50000 recovery has an unexpected energy or residual")
+    if canonical_recovery_50000.get("returned_basis_size") != 50000:
+        errors.append("canonical K=50000 recovery does not return exactly 50,000 determinants")
+    if canonical_recovery_50000.get("sample_archive_sha256") != "98535891b5c3ecb98acdb5cc59c7a90fd969122a4cbd694f998f79f1eefe5ec8":
+        errors.append("canonical K=50000 recovery is not linked to the frozen canonical G8/D32 sample archive")
+    if any(canonical_recovery_50000.get(key) != 0 for key in ("provider_calls", "new_emulator_hqc", "new_physical_hqc")):
+        errors.append("canonical K=50000 recovery reports nonzero quantum/provider activity")
+    canonical_recovery_manifest = ROOT / str(canonical_recovery_50000.get("determinant_manifest", ""))
+    if not canonical_recovery_manifest.is_file() or sha256(canonical_recovery_manifest) != canonical_recovery_50000.get("determinant_manifest_sha256"):
+        errors.append("canonical K=50000 recovery determinant manifest hash does not verify")
+    else:
+        manifest = read_json(canonical_recovery_manifest, errors)
+        if manifest.get("determinant_count") != 50000 or manifest.get("canonical_fcidump_sha256") != EXPECTED_FCIDUMP_SHA:
+            errors.append("canonical K=50000 determinant manifest is incomplete or mismatched")
 
     if dice_target_gjg.get("status") != "LOCAL_ZERO_HQC_DICE_TARGET_ACTIVITY_GJG_SCREEN":
         errors.append("Dice target-activity G-J-G screen is missing or has an unexpected status")

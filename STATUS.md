@@ -70,6 +70,14 @@ reached 2,125,290 states against the explicit 2,000,000-state bound before
 sampling. It is preserved as a zero-HQC runtime/state-limit diagnostic only;
 it provides no support or energy evidence and does not open the gate.
 
+The certified measured-only recovery baseline has since been extended from
+K=25,000 to K=50,000 using the same 500 canonical G8/D32 anchors and
+EN_TOP_B policy. It reached `-116.42884505015698 Eh` with residual
+`2.1642163849531263e-13`, improving the prior endpoint by 7.455 mHa while
+remaining 151.155 mHa above the `-116.58 Eh` local gate. The recovery and
+50,000-determinant manifest are preserved under
+`results/qat_phase_b5_2fe2s/recovery/`.
+
 ## What the evidence supports
 
 - **Emulator:** Generation 2 has five successful independent 100-shot jobs with positive fixed-budget `K=100,r=10` gains and positive mean excess over the strongest tested matched classical continuation. Chemistry-design attribution remains unresolved because the control campaign had provider failures.
