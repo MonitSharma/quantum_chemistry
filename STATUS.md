@@ -48,8 +48,11 @@ and [Fiedler screen](results/qat_phase_b5_2fe2s/local_sampling/fiedler_gjg_scree
 
 The follow-up ASCI recovery reached `-116.42121935181157 Eh` at K=25,000,
 slightly below the verified EN endpoint. A Dice-trained/held-out Jastrow-angle
-screen produced zero held-out target hits and remained K=500 support-short.
-These are zero-HQC negative diagnostics; the execution gate remains closed.
+screen produced zero held-out target hits and remained K=500 support-short. A
+matched HCI recovery reached `-116.39654435481722 Eh` at K=5,000, weaker than
+the matched ASCI and verified EN endpoints. The bounded recovery-policy
+comparison is therefore closed as negative; the execution gate remains
+closed.
 
 ## What the evidence supports
 

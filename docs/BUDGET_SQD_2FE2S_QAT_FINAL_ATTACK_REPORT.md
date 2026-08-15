@@ -976,6 +976,18 @@ K=5,000 to `-116.40511187360535 Eh`, but its K=25,000 result was
 `-116.42138990799783 Eh`. The alternative recovery policy therefore does not
 open the local gate; both artifacts are recorded in the global evidence index.
 
+A matched HCI_TOP_B recovery was then run on the same canonical G8/D32
+measured archive, with 500 measured anchors, coefficient core 1,000, batch
+size 1,000, and target `K=5,000`. It reached
+`-116.39654435481722 Eh` with residual `1.4356606915000652e-13` in
+`906.0399596000207 s`. This is weaker than both the matched ASCI K=5,000
+result and the verified EN K=25,000 endpoint. The result closes the bounded
+HCI/ASCI/EN recovery-policy comparison without opening the local gate. The
+hash-linked artifact is
+[`canonical_g8_d32_recovery_hci_core1000_5000.json`](../results/qat_phase_b5_2fe2s/recovery/canonical_g8_d32_recovery_hci_core1000_5000.json);
+its ordered determinant manifest is recorded alongside it. No HQC or provider
+calls were used.
+
 Finally, a target-guided G-J-G diagnostic fitted only sparse cross-spin
 Jastrow angles on 5,000 Dice training rows and evaluated transfer on 5,000
 held-out rows. With 16 leading generation-2 Givens interactions, the J8 and

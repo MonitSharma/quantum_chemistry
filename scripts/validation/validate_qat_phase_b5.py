@@ -79,6 +79,7 @@ def main() -> int:
     fiedler_screen_path = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/fiedler_gjg_screen.json"
     fiedler_samples_path = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/fiedler_gjg_screen.npz"
     asci_recovery_path = ROOT / "results/qat_phase_b5_2fe2s/recovery/canonical_g8_d32_recovery_asci_core1000_25000.json"
+    hci_recovery_path = ROOT / "results/qat_phase_b5_2fe2s/recovery/canonical_g8_d32_recovery_hci_core1000_5000.json"
     dice_guided_jastrow_path = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/dice_guided_jastrow_overlap_screen_v3.json"
     dice_guided_jastrow_samples_path = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/dice_guided_jastrow_overlap_screen_v3.npz"
     dice_guided_jastrow_g38_path = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/dice_guided_jastrow_overlap_g38_preflight.json"
@@ -191,6 +192,7 @@ def main() -> int:
     mapping_audit = read_json(mapping_audit_path, errors)
     fiedler_screen = read_json(fiedler_screen_path, errors)
     asci_recovery = read_json(asci_recovery_path, errors)
+    hci_recovery = read_json(hci_recovery_path, errors)
     dice_guided_jastrow = read_json(dice_guided_jastrow_path, errors)
     dice_guided_jastrow_g38 = read_json(dice_guided_jastrow_g38_path, errors)
 
@@ -266,6 +268,21 @@ def main() -> int:
         errors.append("ASCI recovery sample archive hash does not verify")
     if not asci_manifest.is_file() or sha256(asci_manifest) != asci_recovery.get("determinant_manifest_sha256"):
         errors.append("ASCI recovery determinant manifest hash does not verify")
+
+    if hci_recovery.get("status") != "LOCAL_ZERO_HQC_INCREMENTAL_HIGHER_RANK_RECOVERY":
+        errors.append("canonical HCI recovery artifact is missing or has an unexpected status")
+    if hci_recovery.get("method") != "HCI_TOP_B" or hci_recovery.get("anchor_size") != 500 or hci_recovery.get("coefficient_core") != 1000 or hci_recovery.get("target_size") != 5000:
+        errors.append("canonical HCI recovery artifact does not record the required matched policy")
+    if hci_recovery.get("canonical_fcidump_sha256") != EXPECTED_FCIDUMP_SHA:
+        errors.append("canonical HCI recovery artifact carries the wrong canonical FCIDUMP hash")
+    if hci_recovery.get("final_energy_Eh") != -116.39654435481722 or hci_recovery.get("final_residual_norm", 1.0) >= 1e-10:
+        errors.append("canonical HCI recovery artifact has an unexpected energy or residual")
+    hci_sample = ROOT / str(hci_recovery.get("sample_source", ""))
+    hci_manifest = ROOT / str(hci_recovery.get("determinant_manifest", ""))
+    if not hci_sample.is_file() or sha256(hci_sample) != hci_recovery.get("sample_archive_sha256"):
+        errors.append("canonical HCI recovery sample archive hash does not verify")
+    if not hci_manifest.is_file() or sha256(hci_manifest) != hci_recovery.get("determinant_manifest_sha256"):
+        errors.append("canonical HCI recovery determinant manifest hash does not verify")
 
     if dice_guided_jastrow.get("status") != "LOCAL_ZERO_HQC_DICE_GUIDED_JASTROW_OVERLAP_SCREEN":
         errors.append("Dice-guided Jastrow screen is missing or has an unexpected status")
