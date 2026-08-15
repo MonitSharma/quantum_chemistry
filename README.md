@@ -106,6 +106,14 @@ not improve downstream recovery and is not promoted. See
 [`randomized_double_ensemble_high_screen.json`](results/qat_phase_b5_2fe2s/local_sampling/randomized_double_ensemble_high_screen.json)
 and its [recovery artifact](results/qat_phase_b5_2fe2s/recovery/incremental_randomized_ensemble_core1000_10000.json).
 
+A shared-angle spin-adapted double-group screen then coupled the mixed-spin
+complement and matched alpha-alpha/beta-beta doubles for each selected
+spatial excitation. Across six 1,000-shot candidates, the best produced 320
+unique valid determinants and reached `-116.13124304493049 Eh` at `K=100`;
+all candidates were `K=500` support-short. Shared spin-adapted angles did not
+rescue the support bottleneck. See
+[`spin_adapted_double_group_screen.json`](results/qat_phase_b5_2fe2s/local_sampling/spin_adapted_double_group_screen.json).
+
 ### B5 Dice reference export
 
 The retained Dice checkpoint is now available as a verified ranked determinant

@@ -324,3 +324,11 @@ support/recovery ablation and is not promoted. Its artifacts are
 `results/qat_phase_b5_2fe2s/local_sampling/randomized_double_ensemble_high_screen.json`
 and
 `results/qat_phase_b5_2fe2s/recovery/incremental_randomized_ensemble_core1000_10000.json`.
+
+A shared-angle spin-adapted double-group screen coupled mixed-spin
+complements with matched alpha-alpha and beta-beta doubles by spatial
+excitation. Across six 1,000-shot candidates, the best produced 320 unique
+valid determinants and `-116.13124304493049 Eh` at `K=100`; all candidates
+were `K=500` support-short. Shared spin-adapted angles did not rescue the
+support bottleneck. Its artifact is
+`results/qat_phase_b5_2fe2s/local_sampling/spin_adapted_double_group_screen.json`.
