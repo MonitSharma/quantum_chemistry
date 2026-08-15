@@ -66,6 +66,12 @@ ordering. The best candidate produced 120 unique valid determinants and a
 `K=100` energy of `-116.26045271302785 Eh`; all candidates remained `K=500`
 support-short. Interleaving did not solve the support bottleneck.
 
+A higher-body non-Gaussian screen tested sparse three-body density phases
+`exp(-i theta n_p n_q n_r)` between the frozen Givens layers. Canonical
+alpha-alpha-beta and beta-beta-alpha triple phases produced at most 84 unique
+valid determinants in 1,000 shots and were support-short at `K=100` and
+`K=500`; this family is not promoted.
+
 The natural-orbital reference audit added a public top-512 projected-energy
 reference at `-116.48626027879892 Eh`, but the full vector remains unavailable.
 Natural-basis LUCJ, a held-out target-graph G-J-G sweep, and an explicit

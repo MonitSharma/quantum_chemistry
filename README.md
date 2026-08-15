@@ -80,6 +80,12 @@ control. Its best candidate produced 120 unique valid determinants and
 support-short. See
 [`interleaved_double_givens_screen.json`](results/qat_phase_b5_2fe2s/local_sampling/interleaved_double_givens_screen.json).
 
+A higher-body non-Gaussian screen tested sparse three-body density phases
+`exp(-i theta n_p n_q n_r)` between the Givens layers. Canonical
+alpha-alpha-beta and beta-beta-alpha triple phases produced at most 84 unique
+valid determinants in 1,000 shots and were support-short at `K=100/K=500`.
+See [`three_body_jastrow_screen.json`](results/qat_phase_b5_2fe2s/local_sampling/three_body_jastrow_screen.json).
+
 ### B5 Dice reference export
 
 The retained Dice checkpoint is now available as a verified ranked determinant

@@ -296,3 +296,11 @@ ordering. The best candidate produced 120 unique valid determinants and a
 `K=500` support-short. Interleaving therefore did not solve the support
 bottleneck. See
 `results/qat_phase_b5_2fe2s/local_sampling/interleaved_double_givens_screen.json`.
+
+A higher-body non-Gaussian screen tested sparse three-body density phases
+`exp(-i theta n_p n_q n_r)` between the frozen Givens layers. Canonical
+pair-strength-ranked alpha-alpha-beta and beta-beta-alpha triples produced at
+most 84 unique valid determinants in 1,000 shots; all candidates were
+support-short at `K=100` and `K=500`. The three-body Jastrow family does not
+open the local gate. See
+`results/qat_phase_b5_2fe2s/local_sampling/three_body_jastrow_screen.json`.
