@@ -59,6 +59,11 @@ the canonical G-J-G construction. Four J8/J16, G2=8/16 candidates returned
 47--74 unique determinants, zero held-out target hits, and K=500 support
 shortfall. Reordering the Gaussian layer does not rescue the support deficit.
 
+Optimizing the selected G2=8 angles against the exact fixed-`K=100` proxy
+improved that proxy by 8.176 mHa but reduced 5,000-shot support from 95 to 44
+unique determinants, with zero held-out hits in both states. The optimization
+is therefore a negative downstream-utility diagnostic.
+
 ## What the evidence supports
 
 - **Emulator:** Generation 2 has five successful independent 100-shot jobs with positive fixed-budget `K=100,r=10` gains and positive mean excess over the strongest tested matched classical continuation. Chemistry-design attribution remains unresolved because the control campaign had provider failures.

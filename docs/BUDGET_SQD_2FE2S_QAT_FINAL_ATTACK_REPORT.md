@@ -1006,6 +1006,16 @@ support. The artifact is
 with raw samples in the companion NPZ archive; no HQC or provider calls were
 used.
 
+A bounded Powell optimization then optimized the eight selected second-layer
+Givens angles against the exact canonical fixed-`K=100` probability-ranked
+subspace energy. The proxy improved from `-116.2165487557272 Eh` to
+`-116.22472505954474 Eh` after 227 objective evaluations. However, the
+5,000-shot measured support contracted from 95 to 44 unique determinants, and
+both initial and optimized states had zero held-out target hits. The apparent
+fixed-`K` proxy improvement therefore did not transfer to sampled support or
+held-out target coverage. This negative optimization audit is preserved in
+[`dice_target_gjg_utility_optimization.json`](../results/qat_phase_b5_2fe2s/local_sampling/dice_target_gjg_utility_optimization.json).
+
 Finally, a target-guided G-J-G diagnostic fitted only sparse cross-spin
 Jastrow angles on 5,000 Dice training rows and evaluated transfer on 5,000
 held-out rows. With 16 leading generation-2 Givens interactions, the J8 and

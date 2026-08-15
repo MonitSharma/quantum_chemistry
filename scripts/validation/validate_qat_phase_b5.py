@@ -81,6 +81,7 @@ def main() -> int:
     asci_recovery_path = ROOT / "results/qat_phase_b5_2fe2s/recovery/canonical_g8_d32_recovery_asci_core1000_25000.json"
     hci_recovery_path = ROOT / "results/qat_phase_b5_2fe2s/recovery/canonical_g8_d32_recovery_hci_core1000_5000.json"
     dice_target_gjg_path = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/dice_target_gjg_screen.json"
+    dice_target_gjg_utility_path = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/dice_target_gjg_utility_optimization.json"
     dice_guided_jastrow_path = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/dice_guided_jastrow_overlap_screen_v3.json"
     dice_guided_jastrow_samples_path = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/dice_guided_jastrow_overlap_screen_v3.npz"
     dice_guided_jastrow_g38_path = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/dice_guided_jastrow_overlap_g38_preflight.json"
@@ -195,6 +196,7 @@ def main() -> int:
     asci_recovery = read_json(asci_recovery_path, errors)
     hci_recovery = read_json(hci_recovery_path, errors)
     dice_target_gjg = read_json(dice_target_gjg_path, errors)
+    dice_target_gjg_utility = read_json(dice_target_gjg_utility_path, errors)
     dice_guided_jastrow = read_json(dice_guided_jastrow_path, errors)
     dice_guided_jastrow_g38 = read_json(dice_guided_jastrow_g38_path, errors)
 
@@ -308,6 +310,28 @@ def main() -> int:
     dice_target_archive = ROOT / str(dice_target_gjg.get("raw_sample_archive", ""))
     if not dice_target_archive.is_file() or sha256(dice_target_archive) != dice_target_gjg.get("raw_sample_archive_sha256"):
         errors.append("Dice target-activity G-J-G raw archive hash does not verify")
+
+    if dice_target_gjg_utility.get("status") != "LOCAL_ZERO_HQC_DICE_TARGET_GJG_UTILITY_OPTIMIZATION":
+        errors.append("Dice target G-J-G utility artifact is missing or has an unexpected status")
+    if dice_target_gjg_utility.get("canonical_fcidump_sha256") != EXPECTED_FCIDUMP_SHA:
+        errors.append("Dice target G-J-G utility artifact carries the wrong canonical FCIDUMP hash")
+    if dice_target_gjg_utility.get("g1_count") != 16 or dice_target_gjg_utility.get("g2_count") != 8 or dice_target_gjg_utility.get("jastrow_count") != 8:
+        errors.append("Dice target G-J-G utility artifact does not record the expected compact architecture")
+    if dice_target_gjg_utility.get("optimization", {}).get("function_evaluations", 0) <= 0:
+        errors.append("Dice target G-J-G utility artifact lacks an optimization trace")
+    if dice_target_gjg_utility.get("optimized_fixed_k100", {}).get("energy_Eh") != -116.22472505954474:
+        errors.append("Dice target G-J-G utility artifact has an unexpected optimized proxy energy")
+    if any(dice_target_gjg_utility.get(key) != 0 for key in ("provider_calls", "new_emulator_hqc", "new_physical_hqc")):
+        errors.append("Dice target G-J-G utility artifact records nonzero HQC or provider calls")
+    utility_results = dice_target_gjg_utility.get("results", {})
+    if set(utility_results) != {"initial", "optimized"}:
+        errors.append("Dice target G-J-G utility artifact lacks initial and optimized measured results")
+    for label, result in utility_results.items():
+        if result.get("heldout_unique_hits") != 0 or result.get("fixed_budget_variational", {}).get("500", {}).get("status") != "support_shortfall":
+            errors.append(f"Dice target G-J-G utility {label} result is not recorded as held-out-negative and K=500 support-short")
+    utility_archive = ROOT / str(dice_target_gjg_utility.get("raw_sample_archive", ""))
+    if not utility_archive.is_file() or sha256(utility_archive) != dice_target_gjg_utility.get("raw_sample_archive_sha256"):
+        errors.append("Dice target G-J-G utility raw archive hash does not verify")
 
     if dice_guided_jastrow.get("status") != "LOCAL_ZERO_HQC_DICE_GUIDED_JASTROW_OVERLAP_SCREEN":
         errors.append("Dice-guided Jastrow screen is missing or has an unexpected status")
