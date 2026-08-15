@@ -162,6 +162,7 @@ support weight, with no K=100 recovery because of support shortfall.
 - [20-edge cross-spin G-J-G confirmation, 2,000 shots](../results/qat_phase_b5_2fe2s/local_sampling/cross_spin_j20_L1_S4_2000.json)
 - [core-2,000 recovery runtime diagnostic](../results/qat_phase_b5_2fe2s/recovery/incremental_hamiltonian_walk_core2000_10000_runtime_diagnostic.json)
 - [combined-spin J16/L1 G-J-G screen](../results/qat_phase_b5_2fe2s/local_sampling/combined_j16_L1_S4_2000.json)
+- [spin-complete double angle-0.45 screen](../results/qat_phase_b5_2fe2s/local_sampling/spin_complete_double_M32_S16_A0p45.json)
 - [adaptive Jastrow-angle runner](../scripts/qat_phase_b5/run_adaptive_jastrow_screen.py)
 - [adaptive Jastrow runtime diagnostic](../results/qat_phase_b5_2fe2s/local_sampling/adaptive_jastrow_runtime_diagnostic.json)
 - [production M=1000 MPS extraction runner](../scripts/qat_phase_b5/extract_saved_dmrg_reference.py)

@@ -398,6 +398,10 @@ The combined-spin `G–J–G` `J16/L1` scale-4 candidate produced 539 unique
 determinants and `-116.29419553939326 Eh` at `K=500` after 2,000 shots. It
 was slightly weaker than J8/L1 and remains an unpromoted zero-HQC ablation.
 
+The spin-complete double continuation at angle scale `0.45` returned 549
+unique determinants and `-116.33483146470404 Eh` at `K=500`, worse than its
+scale-0.30 result. No recovery expansion was justified.
+
 A held-out covariance-driven adaptive Jastrow follow-up tested four
 prospective cross-spin angle patterns using 150 design shots and independent
 1,000-shot confirmations for two selected candidates. The best confirmation

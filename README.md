@@ -219,6 +219,12 @@ shots. It returned 539 unique determinants and `-116.29419553939326 Eh` at
 `K=500`, slightly weaker than the J8/L1 control, while using 108 logical
 two-qubit interactions. It is not promoted.
 
+The spin-complete double sampler was continued from angle scale `0.30` to
+`0.45` with 32 mixed-spin and 16 same-spin generators per spin. The 5,000-shot
+scale-0.45 point returned 549 unique determinants and `-116.33483146470404 Eh`
+at `K=500`, regressing from `-116.40411219026453 Eh` at scale 0.30. The
+angle branch is closed as a negative zero-HQC diagnostic.
+
 A bounded held-out covariance-driven Jastrow follow-up then tested four
 prospectively generated cross-spin angle patterns with 150 design shots and
 independent 1,000-shot confirmations for the two selected candidates. The

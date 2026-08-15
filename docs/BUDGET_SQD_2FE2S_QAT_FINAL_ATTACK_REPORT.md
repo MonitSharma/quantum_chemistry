@@ -616,6 +616,15 @@ same-spin terms, for 108 logical two-qubit interactions. The candidate is
 not promoted. Its archive is
 [`combined_j16_L1_S4_2000.json`](../results/qat_phase_b5_2fe2s/local_sampling/combined_j16_L1_S4_2000.json).
 
+The spin-complete canonical double family was continued at angle scale
+`0.45` using the same 32 mixed-spin and 16 same-spin-per-spin generators.
+The exact sparse state contained 4,415 determinants; 5,000 local shots
+returned 549 unique valid determinants and reached
+`-116.33483146470404 Eh` at `K=500`, substantially weaker than the scale-0.30
+result of `-116.40411219026453 Eh`. This parameter branch is closed as a
+negative zero-HQC diagnostic and was not passed to recovery. The artifact is
+[`spin_complete_double_M32_S16_A0p45.json`](../results/qat_phase_b5_2fe2s/local_sampling/spin_complete_double_M32_S16_A0p45.json).
+
 A reproducibility pilot then tested four one-layer randomized-order/jitter
 walk candidates at 1,000 shots using only canonical FCIDUMP couplings. The
 best `K=100` energy was `-116.10067811965179 Eh` with 238 unique valid

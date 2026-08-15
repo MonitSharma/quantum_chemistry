@@ -196,6 +196,7 @@ def main() -> int:
         "max_states": int(args.max_states),
         "backend": "exact sparse fixed-sector determinant rotation",
         "raw_sample_archive": str(archive.relative_to(ROOT)),
+        "raw_sample_archive_sha256": sha256(archive),
         "ranked_mixed_generators": mixed,
         "ranked_same_generators": same,
         "new_emulator_hqc": 0,
