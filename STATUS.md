@@ -211,9 +211,10 @@ coefficient-weighted CSF transition G-J-G screen reached at best
 was support-short; and the partial-MPS one-RDM natural-orbital screen reached
 only `-116.08140072685875 Eh` at `K=500`. Measured-only natural-basis Ext-SQD
 recovery reached `-116.31546282792279 Eh` at 2,099 returned determinants. The
-canonical G8/D32 measured-support EN recovery at `-116.42138990799783 Eh` at
-`K=25000` is the strongest currently verified local endpoint. No new emulator
-or physical execution is authorized.
+canonical G8/D32 measured-support EN recovery at `-116.42884505015698 Eh` at
+`K=50000` is the strongest currently verified local endpoint, still 151.155
+mHa above the `-116.58 Eh` local gate. No new emulator or physical execution
+is authorized.
 
 A separate zero-HQC block2 production diagnostic completed M=500 and M=1000
 at `-116.60305698924347 Eh` and `-116.6051498552224 Eh`. These are stronger
