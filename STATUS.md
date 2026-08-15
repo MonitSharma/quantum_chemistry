@@ -312,3 +312,15 @@ candidates, the best result had 440 unique valid determinants and
 support-short. This is a control on angle asymmetry rather than a promoted
 correlated sampler, and it does not open the local gate. Its artifact is
 `results/qat_phase_b5_2fe2s/local_sampling/independent_spin_givens_screen.json`.
+
+A shot-level randomized correlated-double ensemble was tested with 32
+distinct 16-generator circuits and 2,048 total shots. It produced 358 unique
+valid determinants and `-116.15760443872918 Eh` at `K=100`, with `K=500`
+support-short. Incremental EN recovery from the full 358-anchor ensemble
+reached `-116.41264154475051 Eh` at 10,000 determinants with residual
+`1.5022534710819046e-13`, weaker than the 99-anchor/core-1000 endpoint at
+`-116.41699031674086 Eh`. The randomized ensemble is therefore a negative
+support/recovery ablation and is not promoted. Its artifacts are
+`results/qat_phase_b5_2fe2s/local_sampling/randomized_double_ensemble_high_screen.json`
+and
+`results/qat_phase_b5_2fe2s/recovery/incremental_randomized_ensemble_core1000_10000.json`.

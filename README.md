@@ -94,6 +94,18 @@ and reached only `-116.20892285753827 Eh` at `K=100`; every candidate was
 sampler, and does not open the local gate. See
 [`independent_spin_givens_screen.json`](results/qat_phase_b5_2fe2s/local_sampling/independent_spin_givens_screen.json).
 
+A shot-level randomized correlated-double ensemble was also tested. The
+broader setting used 32 distinct 16-generator circuits, 2,048 total shots,
+and a 256-generator canonical MP2 pool; it produced 358 unique valid
+determinants, reached `-116.15760443872918 Eh` at `K=100`, and remained
+`K=500` support-short. Incremental EN recovery from those 358 anchors reached
+`-116.41264154475051 Eh` at 10,000 determinants with residual
+`1.5022534710819046e-13`, weaker than the certified 99-anchor/core-1000
+`-116.41699031674086 Eh` endpoint. Circuit-level randomization therefore did
+not improve downstream recovery and is not promoted. See
+[`randomized_double_ensemble_high_screen.json`](results/qat_phase_b5_2fe2s/local_sampling/randomized_double_ensemble_high_screen.json)
+and its [recovery artifact](results/qat_phase_b5_2fe2s/recovery/incremental_randomized_ensemble_core1000_10000.json).
+
 ### B5 Dice reference export
 
 The retained Dice checkpoint is now available as a verified ranked determinant

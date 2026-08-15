@@ -80,6 +80,20 @@ support-short. This is an angle-asymmetry control, not a promoted correlated
 sampler, and it does not open the local gate. The artifact is
 `results/qat_phase_b5_2fe2s/local_sampling/independent_spin_givens_screen.json`.
 
+A shot-level randomized correlated-double ensemble used 32 distinct
+16-generator circuits, 2,048 total shots, and a 256-generator canonical MP2
+pool. It produced 358 unique valid determinants and reached
+`-116.15760443872918 Eh` at `K=100`; the aggregate was `K=500`
+support-short. Incremental EN recovery from the 358 measured anchors reached
+`-116.41264154475051 Eh` at 10,000 determinants with residual
+`1.5022534710819046e-13`, weaker than the 99-anchor/core-1000
+`-116.41699031674086 Eh` endpoint. The ensemble therefore does not improve
+downstream recovery and is not promoted. Its local screen and recovery
+artifacts are
+`results/qat_phase_b5_2fe2s/local_sampling/randomized_double_ensemble_high_screen.json`
+and
+`results/qat_phase_b5_2fe2s/recovery/incremental_randomized_ensemble_core1000_10000.json`.
+
 The natural-orbital reference audit added a public top-512 projected-energy
 reference at `-116.48626027879892 Eh`, but the full vector remains unavailable.
 Natural-basis LUCJ, a held-out target-graph G-J-G sweep, and an explicit

@@ -1,0 +1,3652 @@
+{
+  "aggregate_analysis": {
+    "fixed_budget_variational": {
+      "100": {
+        "status": "support_shortfall"
+      },
+      "500": {
+        "status": "support_shortfall"
+      }
+    },
+    "mixed_spin_valid_shots": 366,
+    "particle_sector_valid_rate": 1.0,
+    "ranking": {
+      "first_seen_shot": {
+        "106495:106495": 41,
+        "106495:176127": 943,
+        "106495:217087": 584,
+        "106495:309247": 357,
+        "106495:350207": 331,
+        "106495:572415": 149,
+        "106495:613375": 205,
+        "147455:61439": 424,
+        "155647:94207": 843,
+        "159743:292863": 500,
+        "159743:49151": 128,
+        "159743:556031": 14,
+        "159743:90111": 61,
+        "176127:350207": 553,
+        "217087:106495": 519,
+        "217087:309247": 515,
+        "233471:233471": 476,
+        "233471:366591": 814,
+        "233471:740351": 22,
+        "278527:63487": 270,
+        "292863:159743": 517,
+        "292863:292863": 628,
+        "292863:49151": 267,
+        "292863:556031": 298,
+        "292863:90111": 144,
+        "309247:106495": 611,
+        "309247:217087": 945,
+        "309247:613375": 679,
+        "32767:32767": 0,
+        "350207:106495": 728,
+        "350207:176127": 613,
+        "350207:572415": 192,
+        "419839:572415": 218,
+        "49151:159743": 64,
+        "49151:292863": 350,
+        "49151:49151": 19,
+        "49151:556031": 75,
+        "49151:90111": 17,
+        "556031:159743": 385,
+        "556031:49151": 174,
+        "556031:556031": 493,
+        "556031:90111": 661,
+        "572415:106495": 609,
+        "572415:350207": 321,
+        "57343:159743": 999,
+        "57343:81919": 39,
+        "610303:179199": 273,
+        "613375:176127": 399,
+        "613375:309247": 634,
+        "816127:176127": 744,
+        "81919:556031": 580,
+        "81919:57343": 145,
+        "90111:159743": 6,
+        "90111:292863": 324,
+        "90111:49151": 8,
+        "90111:556031": 12
+      },
+      "frequency": {
+        "106495:106495": 9,
+        "106495:176127": 1,
+        "106495:217087": 1,
+        "106495:309247": 3,
+        "106495:350207": 2,
+        "106495:572415": 1,
+        "106495:613375": 2,
+        "147455:61439": 1,
+        "155647:94207": 1,
+        "159743:292863": 3,
+        "159743:49151": 11,
+        "159743:556031": 3,
+        "159743:90111": 12,
+        "176127:350207": 3,
+        "217087:106495": 1,
+        "217087:309247": 2,
+        "233471:233471": 1,
+        "233471:366591": 1,
+        "233471:740351": 1,
+        "278527:63487": 2,
+        "292863:159743": 3,
+        "292863:292863": 1,
+        "292863:49151": 4,
+        "292863:556031": 4,
+        "292863:90111": 5,
+        "309247:106495": 2,
+        "309247:217087": 1,
+        "309247:613375": 1,
+        "32767:32767": 658,
+        "350207:106495": 2,
+        "350207:176127": 1,
+        "350207:572415": 1,
+        "419839:572415": 1,
+        "49151:159743": 11,
+        "49151:292863": 6,
+        "49151:49151": 3,
+        "49151:556031": 8,
+        "49151:90111": 93,
+        "556031:159743": 3,
+        "556031:49151": 6,
+        "556031:556031": 1,
+        "556031:90111": 2,
+        "572415:106495": 2,
+        "572415:350207": 1,
+        "57343:159743": 1,
+        "57343:81919": 3,
+        "610303:179199": 1,
+        "613375:176127": 2,
+        "613375:309247": 1,
+        "816127:176127": 1,
+        "81919:556031": 1,
+        "81919:57343": 4,
+        "90111:159743": 17,
+        "90111:292863": 4,
+        "90111:49151": 104,
+        "90111:556031": 4
+      },
+      "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+      "invalid_shots": 0,
+      "observed_shots": 1024,
+      "particle_valid_rate": 1.0,
+      "valid_shots": 1024
+    },
+    "shots": 1024,
+    "unique_valid_determinants": 56,
+    "valid_shots": 1024
+  },
+  "angle_scale": 0.35,
+  "architecture": "randomized correlated double ensemble",
+  "backend": "exact sparse fixed-sector determinant rotation",
+  "circuit_count": 32,
+  "command": "scripts/qat_phase_b5/run_randomized_double_ensemble_screen.py --circuit-count 32 --shots-per-circuit 32 --generator-count 8 --pool-size 256 --elite-count 2 --angle-scale 0.35 --seed 20261080 --max-states 500000 --output results/qat_phase_b5_2fe2s/local_sampling/randomized_double_ensemble_screen.json",
+  "elite_count": 2,
+  "environment": {
+    "numpy": "2.4.6",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "python": "3.11.13 (main, Jun  4 2025, 08:57:29) [GCC 11.4.0]"
+  },
+  "fcidump_sha256": "adb401872023da5b0345ac473a121961d0553f9ddaaa808072423b0a6b24b2aa",
+  "fcidump_source": "results/qat_phase_b5_2fe2s/reference/public_natural_orbital.fcidump",
+  "generator_count": 8,
+  "max_states": 500000,
+  "member_results": [
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 13,
+        "particle_sector_valid_rate": 1.0,
+        "ranking": {
+          "first_seen_shot": {
+            "159743:556031": 14,
+            "233471:740351": 22,
+            "32767:32767": 0,
+            "49151:49151": 19,
+            "49151:90111": 17,
+            "90111:159743": 6,
+            "90111:49151": 8,
+            "90111:556031": 12
+          },
+          "frequency": {
+            "159743:556031": 2,
+            "233471:740351": 1,
+            "32767:32767": 19,
+            "49151:49151": 1,
+            "49151:90111": 2,
+            "90111:159743": 4,
+            "90111:49151": 2,
+            "90111:556031": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 32,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 32
+        },
+        "shots": 32,
+        "unique_valid_determinants": 8,
+        "valid_shots": 32
+      },
+      "candidate_id": "randomized_double_ensemble_member_000",
+      "state_metrics": {
+        "angles": [
+          -0.35,
+          -0.35,
+          -0.19288488432092418,
+          -0.173583215256176,
+          -0.0244547892630458,
+          -0.3049616249952008,
+          -0.2344762095603797,
+          0.24502443775279084
+        ],
+        "generators": [
+          [
+            13,
+            16,
+            14,
+            15
+          ],
+          [
+            14,
+            15,
+            13,
+            16
+          ],
+          [
+            14,
+            15,
+            14,
+            15
+          ],
+          [
+            14,
+            16,
+            13,
+            15
+          ],
+          [
+            3,
+            15,
+            14,
+            16
+          ],
+          [
+            13,
+            16,
+            12,
+            17
+          ],
+          [
+            13,
+            16,
+            10,
+            19
+          ],
+          [
+            12,
+            17,
+            10,
+            19
+          ]
+        ],
+        "max_probability": 0.5891296465637615,
+        "state_count": 32,
+        "state_norm": 1.0
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 0.0009523170000003134
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 9,
+        "particle_sector_valid_rate": 1.0,
+        "ranking": {
+          "first_seen_shot": {
+            "106495:106495": 9,
+            "159743:90111": 29,
+            "32767:32767": 0,
+            "49151:90111": 12,
+            "57343:81919": 7,
+            "90111:49151": 13
+          },
+          "frequency": {
+            "106495:106495": 1,
+            "159743:90111": 2,
+            "32767:32767": 23,
+            "49151:90111": 2,
+            "57343:81919": 1,
+            "90111:49151": 3
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 32,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 32
+        },
+        "shots": 32,
+        "unique_valid_determinants": 6,
+        "valid_shots": 32
+      },
+      "candidate_id": "randomized_double_ensemble_member_001",
+      "state_metrics": {
+        "angles": [
+          -0.35,
+          -0.35,
+          0.173583215256176,
+          -0.036290623088041284,
+          -0.3049616249952008,
+          0.027012941818102973,
+          -0.10831519291157275,
+          0.02284615143856304
+        ],
+        "generators": [
+          [
+            13,
+            16,
+            14,
+            15
+          ],
+          [
+            14,
+            15,
+            13,
+            16
+          ],
+          [
+            13,
+            15,
+            14,
+            16
+          ],
+          [
+            5,
+            18,
+            12,
+            17
+          ],
+          [
+            12,
+            17,
+            13,
+            16
+          ],
+          [
+            3,
+            16,
+            13,
+            16
+          ],
+          [
+            10,
+            15,
+            14,
+            19
+          ],
+          [
+            12,
+            15,
+            13,
+            17
+          ]
+        ],
+        "max_probability": 0.6775582901821117,
+        "state_count": 29,
+        "state_norm": 1.0
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 0.0007478249999994802
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 14,
+        "particle_sector_valid_rate": 1.0,
+        "ranking": {
+          "first_seen_shot": {
+            "32767:32767": 1,
+            "49151:159743": 0,
+            "49151:556031": 11,
+            "49151:90111": 12,
+            "90111:49151": 2
+          },
+          "frequency": {
+            "32767:32767": 18,
+            "49151:159743": 4,
+            "49151:556031": 2,
+            "49151:90111": 5,
+            "90111:49151": 3
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 32,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 32
+        },
+        "shots": 32,
+        "unique_valid_determinants": 5,
+        "valid_shots": 32
+      },
+      "candidate_id": "randomized_double_ensemble_member_002",
+      "state_metrics": {
+        "angles": [
+          -0.35,
+          0.35,
+          -0.00802452922841026,
+          0.3152025036183967,
+          -0.015054978865365972,
+          -0.23893071646480635,
+          0.11295401649516823,
+          -0.022842160901511237
+        ],
+        "generators": [
+          [
+            13,
+            16,
+            14,
+            15
+          ],
+          [
+            14,
+            15,
+            13,
+            16
+          ],
+          [
+            12,
+            15,
+            12,
+            15
+          ],
+          [
+            14,
+            15,
+            12,
+            17
+          ],
+          [
+            12,
+            17,
+            0,
+            15
+          ],
+          [
+            14,
+            15,
+            10,
+            19
+          ],
+          [
+            13,
+            18,
+            11,
+            16
+          ],
+          [
+            8,
+            15,
+            13,
+            16
+          ]
+        ],
+        "max_probability": 0.655437252990259,
+        "state_count": 23,
+        "state_norm": 0.9999999999999998
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 0.0006794119999993242
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 8,
+        "particle_sector_valid_rate": 1.0,
+        "ranking": {
+          "first_seen_shot": {
+            "32767:32767": 1,
+            "49151:90111": 0,
+            "90111:49151": 7
+          },
+          "frequency": {
+            "32767:32767": 24,
+            "49151:90111": 4,
+            "90111:49151": 4
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 32,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 32
+        },
+        "shots": 32,
+        "unique_valid_determinants": 3,
+        "valid_shots": 32
+      },
+      "candidate_id": "randomized_double_ensemble_member_003",
+      "state_metrics": {
+        "angles": [
+          0.35,
+          0.35,
+          -0.02284615143856304,
+          0.1801327992563268,
+          -0.017544151618645885,
+          -0.007115098178096533,
+          0.11191793604124783,
+          -0.20412734869516838
+        ],
+        "generators": [
+          [
+            13,
+            16,
+            14,
+            15
+          ],
+          [
+            14,
+            15,
+            13,
+            16
+          ],
+          [
+            12,
+            15,
+            13,
+            17
+          ],
+          [
+            13,
+            16,
+            13,
+            16
+          ],
+          [
+            13,
+            16,
+            1,
+            19
+          ],
+          [
+            3,
+            15,
+            11,
+            18
+          ],
+          [
+            11,
+            18,
+            11,
+            18
+          ],
+          [
+            11,
+            18,
+            10,
+            19
+          ]
+        ],
+        "max_probability": 0.7130601213095216,
+        "state_count": 39,
+        "state_norm": 1.0
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 0.0006799260000001084
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 14,
+        "particle_sector_valid_rate": 1.0,
+        "ranking": {
+          "first_seen_shot": {
+            "106495:572415": 21,
+            "159743:49151": 0,
+            "292863:90111": 16,
+            "32767:32767": 1,
+            "49151:556031": 11,
+            "49151:90111": 26,
+            "81919:57343": 17,
+            "90111:49151": 6
+          },
+          "frequency": {
+            "106495:572415": 1,
+            "159743:49151": 5,
+            "292863:90111": 2,
+            "32767:32767": 18,
+            "49151:556031": 1,
+            "49151:90111": 1,
+            "81919:57343": 1,
+            "90111:49151": 3
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 32,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 32
+        },
+        "shots": 32,
+        "unique_valid_determinants": 8,
+        "valid_shots": 32
+      },
+      "candidate_id": "randomized_double_ensemble_member_004",
+      "state_metrics": {
+        "angles": [
+          -0.35,
+          0.35,
+          -0.173583215256176,
+          0.23893071646480635,
+          0.11295401649516823,
+          0.3152025036183967,
+          -0.24522990097958614,
+          -0.03791686147609128
+        ],
+        "generators": [
+          [
+            13,
+            16,
+            14,
+            15
+          ],
+          [
+            14,
+            15,
+            13,
+            16
+          ],
+          [
+            14,
+            16,
+            13,
+            15
+          ],
+          [
+            14,
+            15,
+            10,
+            19
+          ],
+          [
+            13,
+            18,
+            11,
+            16
+          ],
+          [
+            12,
+            17,
+            14,
+            15
+          ],
+          [
+            11,
+            18,
+            13,
+            16
+          ],
+          [
+            10,
+            19,
+            13,
+            15
+          ]
+        ],
+        "max_probability": 0.5980314978016278,
+        "state_count": 27,
+        "state_norm": 0.9999999999999999
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 0.000667061999999774
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 11,
+        "particle_sector_valid_rate": 1.0,
+        "ranking": {
+          "first_seen_shot": {
+            "32767:32767": 0,
+            "49151:90111": 23,
+            "556031:49151": 14,
+            "90111:49151": 4
+          },
+          "frequency": {
+            "32767:32767": 21,
+            "49151:90111": 1,
+            "556031:49151": 3,
+            "90111:49151": 7
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 32,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 32
+        },
+        "shots": 32,
+        "unique_valid_determinants": 4,
+        "valid_shots": 32
+      },
+      "candidate_id": "randomized_double_ensemble_member_005",
+      "state_metrics": {
+        "angles": [
+          -0.35,
+          0.35,
+          -0.015896710024550374,
+          -0.23893071646480635,
+          -0.028752610051033158,
+          -0.173583215256176,
+          -0.24502443775279084,
+          0.033736608092275605
+        ],
+        "generators": [
+          [
+            13,
+            16,
+            14,
+            15
+          ],
+          [
+            14,
+            15,
+            13,
+            16
+          ],
+          [
+            10,
+            16,
+            14,
+            19
+          ],
+          [
+            10,
+            19,
+            14,
+            15
+          ],
+          [
+            13,
+            15,
+            13,
+            16
+          ],
+          [
+            14,
+            16,
+            13,
+            15
+          ],
+          [
+            12,
+            17,
+            10,
+            19
+          ],
+          [
+            9,
+            17,
+            8,
+            19
+          ]
+        ],
+        "max_probability": 0.6696765872379671,
+        "state_count": 36,
+        "state_norm": 0.9999999999999997
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 0.0006850260000001995
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 12,
+        "particle_sector_valid_rate": 1.0,
+        "ranking": {
+          "first_seen_shot": {
+            "106495:613375": 13,
+            "159743:556031": 17,
+            "32767:32767": 3,
+            "350207:572415": 0,
+            "419839:572415": 26,
+            "49151:90111": 1,
+            "90111:49151": 2
+          },
+          "frequency": {
+            "106495:613375": 1,
+            "159743:556031": 1,
+            "32767:32767": 20,
+            "350207:572415": 1,
+            "419839:572415": 1,
+            "49151:90111": 5,
+            "90111:49151": 3
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 32,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 32
+        },
+        "shots": 32,
+        "unique_valid_determinants": 7,
+        "valid_shots": 32
+      },
+      "candidate_id": "randomized_double_ensemble_member_006",
+      "state_metrics": {
+        "angles": [
+          -0.35,
+          0.35,
+          0.2344762095603797,
+          -0.02196184195839035,
+          -0.24502443775279084,
+          -0.2501525971076868,
+          -0.04028178503022224,
+          -0.11191793604124783
+        ],
+        "generators": [
+          [
+            13,
+            16,
+            14,
+            15
+          ],
+          [
+            14,
+            15,
+            13,
+            16
+          ],
+          [
+            13,
+            16,
+            10,
+            19
+          ],
+          [
+            3,
+            17,
+            12,
+            16
+          ],
+          [
+            12,
+            17,
+            10,
+            19
+          ],
+          [
+            11,
+            18,
+            14,
+            15
+          ],
+          [
+            3,
+            16,
+            10,
+            19
+          ],
+          [
+            11,
+            18,
+            11,
+            18
+          ]
+        ],
+        "max_probability": 0.6413326182495923,
+        "state_count": 43,
+        "state_norm": 1.0000000000000002
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 0.0007665570000003896
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 13,
+        "particle_sector_valid_rate": 1.0,
+        "ranking": {
+          "first_seen_shot": {
+            "159743:90111": 2,
+            "32767:32767": 0,
+            "49151:90111": 20,
+            "90111:49151": 1
+          },
+          "frequency": {
+            "159743:90111": 5,
+            "32767:32767": 19,
+            "49151:90111": 2,
+            "90111:49151": 6
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 32,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 32
+        },
+        "shots": 32,
+        "unique_valid_determinants": 4,
+        "valid_shots": 32
+      },
+      "candidate_id": "randomized_double_ensemble_member_007",
+      "state_metrics": {
+        "angles": [
+          0.35,
+          -0.35,
+          -0.0269785093331904,
+          0.04905491679761565,
+          -0.018303930484649174,
+          -0.014189848066141838,
+          0.04905491679761565,
+          -0.3049616249952008
+        ],
+        "generators": [
+          [
+            13,
+            16,
+            14,
+            15
+          ],
+          [
+            14,
+            15,
+            13,
+            16
+          ],
+          [
+            14,
+            16,
+            14,
+            15
+          ],
+          [
+            3,
+            16,
+            14,
+            15
+          ],
+          [
+            3,
+            19,
+            10,
+            16
+          ],
+          [
+            12,
+            15,
+            8,
+            17
+          ],
+          [
+            14,
+            15,
+            3,
+            16
+          ],
+          [
+            12,
+            17,
+            13,
+            16
+          ]
+        ],
+        "max_probability": 0.7041733006363033,
+        "state_count": 26,
+        "state_norm": 0.9999999999999998
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 0.0007610840000005226
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 14,
+        "particle_sector_valid_rate": 1.0,
+        "ranking": {
+          "first_seen_shot": {
+            "106495:106495": 28,
+            "278527:63487": 14,
+            "292863:49151": 11,
+            "32767:32767": 0,
+            "49151:90111": 9,
+            "610303:179199": 17,
+            "90111:49151": 4
+          },
+          "frequency": {
+            "106495:106495": 1,
+            "278527:63487": 2,
+            "292863:49151": 1,
+            "32767:32767": 18,
+            "49151:90111": 3,
+            "610303:179199": 1,
+            "90111:49151": 6
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 32,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 32
+        },
+        "shots": 32,
+        "unique_valid_determinants": 7,
+        "valid_shots": 32
+      },
+      "candidate_id": "randomized_double_ensemble_member_008",
+      "state_metrics": {
+        "angles": [
+          -0.35,
+          -0.35,
+          -0.01960338887201521,
+          -0.09804831922235809,
+          0.2501525971076868,
+          0.1139404801264564,
+          -0.02114291615901916,
+          -0.11489064919284948
+        ],
+        "generators": [
+          [
+            13,
+            16,
+            14,
+            15
+          ],
+          [
+            14,
+            15,
+            13,
+            16
+          ],
+          [
+            12,
+            17,
+            1,
+            19
+          ],
+          [
+            10,
+            18,
+            11,
+            19
+          ],
+          [
+            11,
+            18,
+            14,
+            15
+          ],
+          [
+            14,
+            18,
+            11,
+            15
+          ],
+          [
+            12,
+            16,
+            14,
+            17
+          ],
+          [
+            12,
+            19,
+            10,
+            17
+          ]
+        ],
+        "max_probability": 0.7046093219785787,
+        "state_count": 36,
+        "state_norm": 0.9999999999999998
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 0.0006720089999996404
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 9,
+        "particle_sector_valid_rate": 1.0,
+        "ranking": {
+          "first_seen_shot": {
+            "292863:556031": 10,
+            "32767:32767": 0,
+            "49151:90111": 2,
+            "90111:159743": 31,
+            "90111:49151": 7
+          },
+          "frequency": {
+            "292863:556031": 2,
+            "32767:32767": 23,
+            "49151:90111": 3,
+            "90111:159743": 1,
+            "90111:49151": 3
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 32,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 32
+        },
+        "shots": 32,
+        "unique_valid_determinants": 5,
+        "valid_shots": 32
+      },
+      "candidate_id": "randomized_double_ensemble_member_009",
+      "state_metrics": {
+        "angles": [
+          0.35,
+          -0.35,
+          -0.04582366389021337,
+          0.20412734869516838,
+          -0.3049616249952008,
+          -0.035035156130538245,
+          -0.04028178503022224,
+          0.11086153113240878
+        ],
+        "generators": [
+          [
+            13,
+            16,
+            14,
+            15
+          ],
+          [
+            14,
+            15,
+            13,
+            16
+          ],
+          [
+            12,
+            17,
+            14,
+            16
+          ],
+          [
+            11,
+            18,
+            10,
+            19
+          ],
+          [
+            13,
+            16,
+            12,
+            17
+          ],
+          [
+            10,
+            19,
+            14,
+            16
+          ],
+          [
+            10,
+            19,
+            3,
+            16
+          ],
+          [
+            11,
+            17,
+            12,
+            18
+          ]
+        ],
+        "max_probability": 0.66772477555785,
+        "state_count": 33,
+        "state_norm": 0.9999999999999999
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 0.0006426359999993636
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 13,
+        "particle_sector_valid_rate": 1.0,
+        "ranking": {
+          "first_seen_shot": {
+            "106495:350207": 11,
+            "32767:32767": 2,
+            "49151:292863": 30,
+            "49151:556031": 0,
+            "49151:90111": 12,
+            "572415:350207": 1,
+            "90111:292863": 4,
+            "90111:49151": 23
+          },
+          "frequency": {
+            "106495:350207": 1,
+            "32767:32767": 19,
+            "49151:292863": 1,
+            "49151:556031": 2,
+            "49151:90111": 2,
+            "572415:350207": 1,
+            "90111:292863": 3,
+            "90111:49151": 3
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 32,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 32
+        },
+        "shots": 32,
+        "unique_valid_determinants": 8,
+        "valid_shots": 32
+      },
+      "candidate_id": "randomized_double_ensemble_member_010",
+      "state_metrics": {
+        "angles": [
+          -0.35,
+          -0.35,
+          -0.23893071646480635,
+          -0.2501525971076868,
+          -0.24502443775279084,
+          0.24522990097958614,
+          -0.11086153113240878,
+          -0.2344762095603797
+        ],
+        "generators": [
+          [
+            13,
+            16,
+            14,
+            15
+          ],
+          [
+            14,
+            15,
+            13,
+            16
+          ],
+          [
+            14,
+            15,
+            10,
+            19
+          ],
+          [
+            14,
+            15,
+            11,
+            18
+          ],
+          [
+            12,
+            17,
+            10,
+            19
+          ],
+          [
+            13,
+            16,
+            11,
+            18
+          ],
+          [
+            11,
+            17,
+            12,
+            18
+          ],
+          [
+            10,
+            19,
+            13,
+            16
+          ]
+        ],
+        "max_probability": 0.5710633746925666,
+        "state_count": 48,
+        "state_norm": 0.9999999999999997
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 0.0006903050000000022
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 8,
+        "particle_sector_valid_rate": 1.0,
+        "ranking": {
+          "first_seen_shot": {
+            "106495:309247": 5,
+            "32767:32767": 0,
+            "49151:292863": 17,
+            "49151:90111": 2,
+            "90111:49151": 9
+          },
+          "frequency": {
+            "106495:309247": 1,
+            "32767:32767": 24,
+            "49151:292863": 2,
+            "49151:90111": 4,
+            "90111:49151": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 32,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 32
+        },
+        "shots": 32,
+        "unique_valid_determinants": 5,
+        "valid_shots": 32
+      },
+      "candidate_id": "randomized_double_ensemble_member_011",
+      "state_metrics": {
+        "angles": [
+          0.35,
+          0.35,
+          -0.01960338887201521,
+          -0.007957307582746096,
+          0.013914342232863778,
+          0.018412821322102,
+          0.2501525971076868,
+          -0.10514715687804763
+        ],
+        "generators": [
+          [
+            13,
+            16,
+            14,
+            15
+          ],
+          [
+            14,
+            15,
+            13,
+            16
+          ],
+          [
+            1,
+            19,
+            12,
+            17
+          ],
+          [
+            3,
+            16,
+            3,
+            16
+          ],
+          [
+            7,
+            18,
+            8,
+            19
+          ],
+          [
+            11,
+            15,
+            13,
+            18
+          ],
+          [
+            14,
+            15,
+            11,
+            18
+          ],
+          [
+            13,
+            19,
+            10,
+            16
+          ]
+        ],
+        "max_probability": 0.7221889076006546,
+        "state_count": 50,
+        "state_norm": 1.0000000000000002
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 0.0007438970000004375
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 15,
+        "particle_sector_valid_rate": 1.0,
+        "ranking": {
+          "first_seen_shot": {
+            "32767:32767": 0,
+            "49151:90111": 2,
+            "556031:159743": 1,
+            "556031:49151": 26,
+            "613375:176127": 15,
+            "90111:49151": 12
+          },
+          "frequency": {
+            "32767:32767": 17,
+            "49151:90111": 6,
+            "556031:159743": 3,
+            "556031:49151": 1,
+            "613375:176127": 2,
+            "90111:49151": 3
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 32,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 32
+        },
+        "shots": 32,
+        "unique_valid_determinants": 6,
+        "valid_shots": 32
+      },
+      "candidate_id": "randomized_double_ensemble_member_012",
+      "state_metrics": {
+        "angles": [
+          -0.35,
+          -0.35,
+          -0.030047876764048718,
+          -0.23893071646480635,
+          -0.11086153113240878,
+          0.19288488432092418,
+          -0.11295401649516823,
+          -0.24502443775279084
+        ],
+        "generators": [
+          [
+            13,
+            16,
+            14,
+            15
+          ],
+          [
+            14,
+            15,
+            13,
+            16
+          ],
+          [
+            6,
+            18,
+            8,
+            19
+          ],
+          [
+            10,
+            19,
+            14,
+            15
+          ],
+          [
+            12,
+            18,
+            11,
+            17
+          ],
+          [
+            14,
+            15,
+            14,
+            15
+          ],
+          [
+            13,
+            18,
+            11,
+            16
+          ],
+          [
+            10,
+            19,
+            12,
+            17
+          ]
+        ],
+        "max_probability": 0.6492738017606319,
+        "state_count": 46,
+        "state_norm": 0.9999999999999994
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 0.0007891879999997187
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 9,
+        "particle_sector_valid_rate": 1.0,
+        "ranking": {
+          "first_seen_shot": {
+            "147455:61439": 8,
+            "32767:32767": 1,
+            "49151:90111": 0,
+            "90111:49151": 9
+          },
+          "frequency": {
+            "147455:61439": 1,
+            "32767:32767": 23,
+            "49151:90111": 3,
+            "90111:49151": 5
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 32,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 32
+        },
+        "shots": 32,
+        "unique_valid_determinants": 4,
+        "valid_shots": 32
+      },
+      "candidate_id": "randomized_double_ensemble_member_013",
+      "state_metrics": {
+        "angles": [
+          0.35,
+          -0.35,
+          0.11489064919284948,
+          0.1455450381508718,
+          0.01960338887201521,
+          0.017274963385683927,
+          0.3152025036183967,
+          0.027012941818102973
+        ],
+        "generators": [
+          [
+            13,
+            16,
+            14,
+            15
+          ],
+          [
+            14,
+            15,
+            13,
+            16
+          ],
+          [
+            12,
+            19,
+            10,
+            17
+          ],
+          [
+            14,
+            17,
+            12,
+            15
+          ],
+          [
+            1,
+            19,
+            12,
+            17
+          ],
+          [
+            11,
+            16,
+            3,
+            18
+          ],
+          [
+            14,
+            15,
+            12,
+            17
+          ],
+          [
+            13,
+            16,
+            3,
+            16
+          ]
+        ],
+        "max_probability": 0.6790132389926915,
+        "state_count": 34,
+        "state_norm": 0.9999999999999999
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 0.0007640079999999827
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 18,
+        "particle_sector_valid_rate": 1.0,
+        "ranking": {
+          "first_seen_shot": {
+            "106495:106495": 9,
+            "159743:49151": 6,
+            "233471:233471": 28,
+            "32767:32767": 0,
+            "49151:159743": 11,
+            "49151:90111": 3,
+            "90111:159743": 1,
+            "90111:49151": 5
+          },
+          "frequency": {
+            "106495:106495": 1,
+            "159743:49151": 3,
+            "233471:233471": 1,
+            "32767:32767": 14,
+            "49151:159743": 3,
+            "49151:90111": 4,
+            "90111:159743": 3,
+            "90111:49151": 3
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 32,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 32
+        },
+        "shots": 32,
+        "unique_valid_determinants": 8,
+        "valid_shots": 32
+      },
+      "candidate_id": "randomized_double_ensemble_member_014",
+      "state_metrics": {
+        "angles": [
+          0.35,
+          -0.35,
+          0.1399985321814007,
+          0.3152025036183967,
+          -0.3152025036183967,
+          -0.02114291615901916,
+          0.016119919649949112,
+          -0.3049616249952008
+        ],
+        "generators": [
+          [
+            13,
+            16,
+            14,
+            15
+          ],
+          [
+            14,
+            15,
+            13,
+            16
+          ],
+          [
+            12,
+            16,
+            13,
+            17
+          ],
+          [
+            12,
+            17,
+            14,
+            15
+          ],
+          [
+            14,
+            15,
+            12,
+            17
+          ],
+          [
+            14,
+            17,
+            12,
+            16
+          ],
+          [
+            8,
+            15,
+            11,
+            18
+          ],
+          [
+            13,
+            16,
+            12,
+            17
+          ]
+        ],
+        "max_probability": 0.5671632730953498,
+        "state_count": 27,
+        "state_norm": 0.9999999999999999
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 0.0006342280000000144
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 5,
+        "particle_sector_valid_rate": 1.0,
+        "ranking": {
+          "first_seen_shot": {
+            "106495:106495": 26,
+            "159743:292863": 20,
+            "32767:32767": 0,
+            "49151:90111": 15,
+            "556031:556031": 13,
+            "90111:49151": 17
+          },
+          "frequency": {
+            "106495:106495": 1,
+            "159743:292863": 1,
+            "32767:32767": 27,
+            "49151:90111": 1,
+            "556031:556031": 1,
+            "90111:49151": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 32,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 32
+        },
+        "shots": 32,
+        "unique_valid_determinants": 6,
+        "valid_shots": 32
+      },
+      "candidate_id": "randomized_double_ensemble_member_015",
+      "state_metrics": {
+        "angles": [
+          -0.35,
+          -0.35,
+          -0.10831519291157275,
+          -0.24189107329039525,
+          -0.012990476528785775,
+          0.027929596540413496,
+          -0.1102129346664331,
+          0.029709694637402112
+        ],
+        "generators": [
+          [
+            13,
+            16,
+            14,
+            15
+          ],
+          [
+            14,
+            15,
+            13,
+            16
+          ],
+          [
+            10,
+            15,
+            14,
+            19
+          ],
+          [
+            12,
+            17,
+            11,
+            18
+          ],
+          [
+            6,
+            17,
+            9,
+            18
+          ],
+          [
+            7,
+            16,
+            8,
+            19
+          ],
+          [
+            10,
+            19,
+            10,
+            19
+          ],
+          [
+            9,
+            17,
+            6,
+            18
+          ]
+        ],
+        "max_probability": 0.7153228953396703,
+        "state_count": 44,
+        "state_norm": 1.0
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 0.000721828000000535
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 9,
+        "particle_sector_valid_rate": 1.0,
+        "ranking": {
+          "first_seen_shot": {
+            "106495:106495": 25,
+            "159743:90111": 26,
+            "217087:106495": 7,
+            "217087:309247": 3,
+            "292863:159743": 5,
+            "32767:32767": 0,
+            "49151:90111": 6
+          },
+          "frequency": {
+            "106495:106495": 1,
+            "159743:90111": 1,
+            "217087:106495": 1,
+            "217087:309247": 1,
+            "292863:159743": 2,
+            "32767:32767": 23,
+            "49151:90111": 3
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 32,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 32
+        },
+        "shots": 32,
+        "unique_valid_determinants": 7,
+        "valid_shots": 32
+      },
+      "candidate_id": "randomized_double_ensemble_member_016",
+      "state_metrics": {
+        "angles": [
+          0.35,
+          -0.35,
+          0.20412734869516838,
+          -0.24189107329039525,
+          0.016740902914194982,
+          0.24189107329039525,
+          0.3049616249952008,
+          0.033736608092275605
+        ],
+        "generators": [
+          [
+            13,
+            16,
+            14,
+            15
+          ],
+          [
+            14,
+            15,
+            13,
+            16
+          ],
+          [
+            11,
+            18,
+            10,
+            19
+          ],
+          [
+            12,
+            17,
+            11,
+            18
+          ],
+          [
+            14,
+            15,
+            1,
+            19
+          ],
+          [
+            11,
+            18,
+            12,
+            17
+          ],
+          [
+            12,
+            17,
+            13,
+            16
+          ],
+          [
+            9,
+            17,
+            8,
+            19
+          ]
+        ],
+        "max_probability": 0.6027740302668187,
+        "state_count": 60,
+        "state_norm": 0.9999999999999992
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 0.000753942999999424
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 8,
+        "particle_sector_valid_rate": 1.0,
+        "ranking": {
+          "first_seen_shot": {
+            "176127:350207": 9,
+            "292863:556031": 0,
+            "32767:32767": 1,
+            "49151:90111": 13,
+            "90111:292863": 8,
+            "90111:49151": 6
+          },
+          "frequency": {
+            "176127:350207": 1,
+            "292863:556031": 1,
+            "32767:32767": 24,
+            "49151:90111": 2,
+            "90111:292863": 1,
+            "90111:49151": 3
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 32,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 32
+        },
+        "shots": 32,
+        "unique_valid_determinants": 6,
+        "valid_shots": 32
+      },
+      "candidate_id": "randomized_double_ensemble_member_017",
+      "state_metrics": {
+        "angles": [
+          -0.35,
+          0.35,
+          -0.20412734869516838,
+          0.015193283940171066,
+          -0.008865371102574881,
+          -0.24189107329039525,
+          -0.24522990097958614,
+          0.11191793604124783
+        ],
+        "generators": [
+          [
+            13,
+            16,
+            14,
+            15
+          ],
+          [
+            14,
+            15,
+            13,
+            16
+          ],
+          [
+            11,
+            18,
+            10,
+            19
+          ],
+          [
+            8,
+            17,
+            9,
+            19
+          ],
+          [
+            14,
+            19,
+            14,
+            19
+          ],
+          [
+            12,
+            17,
+            11,
+            18
+          ],
+          [
+            13,
+            16,
+            11,
+            18
+          ],
+          [
+            11,
+            18,
+            11,
+            18
+          ]
+        ],
+        "max_probability": 0.6538776831915244,
+        "state_count": 50,
+        "state_norm": 0.9999999999999996
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 0.0007021560000000093
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 15,
+        "particle_sector_valid_rate": 1.0,
+        "ranking": {
+          "first_seen_shot": {
+            "106495:106495": 18,
+            "106495:217087": 8,
+            "106495:309247": 3,
+            "292863:49151": 9,
+            "32767:32767": 0,
+            "49151:292863": 6,
+            "49151:90111": 16,
+            "81919:556031": 4,
+            "90111:159743": 19,
+            "90111:49151": 23
+          },
+          "frequency": {
+            "106495:106495": 1,
+            "106495:217087": 1,
+            "106495:309247": 2,
+            "292863:49151": 1,
+            "32767:32767": 17,
+            "49151:292863": 2,
+            "49151:90111": 3,
+            "81919:556031": 1,
+            "90111:159743": 2,
+            "90111:49151": 2
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 32,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 32
+        },
+        "shots": 32,
+        "unique_valid_determinants": 10,
+        "valid_shots": 32
+      },
+      "candidate_id": "randomized_double_ensemble_member_018",
+      "state_metrics": {
+        "angles": [
+          0.35,
+          0.35,
+          -0.018429618867382733,
+          -0.027012941818102973,
+          -0.035035156130538245,
+          -0.3049616249952008,
+          0.2501525971076868,
+          0.2501525971076868
+        ],
+        "generators": [
+          [
+            13,
+            16,
+            14,
+            15
+          ],
+          [
+            14,
+            15,
+            13,
+            16
+          ],
+          [
+            9,
+            17,
+            4,
+            15
+          ],
+          [
+            13,
+            16,
+            3,
+            16
+          ],
+          [
+            14,
+            16,
+            10,
+            19
+          ],
+          [
+            13,
+            16,
+            12,
+            17
+          ],
+          [
+            11,
+            18,
+            14,
+            15
+          ],
+          [
+            14,
+            15,
+            11,
+            18
+          ]
+        ],
+        "max_probability": 0.6228627867585338,
+        "state_count": 30,
+        "state_norm": 1.0
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 0.0006409629999994948
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 11,
+        "particle_sector_valid_rate": 1.0,
+        "ranking": {
+          "first_seen_shot": {
+            "292863:159743": 2,
+            "292863:292863": 20,
+            "309247:106495": 3,
+            "32767:32767": 0,
+            "350207:176127": 5,
+            "49151:90111": 30,
+            "556031:49151": 13,
+            "572415:106495": 1,
+            "613375:309247": 26,
+            "90111:49151": 16
+          },
+          "frequency": {
+            "292863:159743": 1,
+            "292863:292863": 1,
+            "309247:106495": 1,
+            "32767:32767": 21,
+            "350207:176127": 1,
+            "49151:90111": 1,
+            "556031:49151": 1,
+            "572415:106495": 2,
+            "613375:309247": 1,
+            "90111:49151": 2
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 32,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 32
+        },
+        "shots": 32,
+        "unique_valid_determinants": 10,
+        "valid_shots": 32
+      },
+      "candidate_id": "randomized_double_ensemble_member_019",
+      "state_metrics": {
+        "angles": [
+          0.35,
+          0.35,
+          0.007745326672685756,
+          0.20412734869516838,
+          0.24189107329039525,
+          0.23893071646480635,
+          -0.036027634063432096,
+          0.24502443775279084
+        ],
+        "generators": [
+          [
+            13,
+            16,
+            14,
+            15
+          ],
+          [
+            14,
+            15,
+            13,
+            16
+          ],
+          [
+            14,
+            17,
+            11,
+            18
+          ],
+          [
+            10,
+            19,
+            11,
+            18
+          ],
+          [
+            11,
+            18,
+            12,
+            17
+          ],
+          [
+            10,
+            19,
+            14,
+            15
+          ],
+          [
+            5,
+            18,
+            14,
+            15
+          ],
+          [
+            10,
+            19,
+            12,
+            17
+          ]
+        ],
+        "max_probability": 0.6244596198648211,
+        "state_count": 57,
+        "state_norm": 1.0
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 0.0007505139999999244
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 8,
+        "particle_sector_valid_rate": 1.0,
+        "ranking": {
+          "first_seen_shot": {
+            "32767:32767": 0,
+            "49151:90111": 13,
+            "556031:90111": 21,
+            "90111:49151": 1
+          },
+          "frequency": {
+            "32767:32767": 24,
+            "49151:90111": 1,
+            "556031:90111": 2,
+            "90111:49151": 5
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 32,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 32
+        },
+        "shots": 32,
+        "unique_valid_determinants": 4,
+        "valid_shots": 32
+      },
+      "candidate_id": "randomized_double_ensemble_member_020",
+      "state_metrics": {
+        "angles": [
+          -0.35,
+          -0.35,
+          0.11086153113240878,
+          0.2344762095603797,
+          -0.10831519291157275,
+          0.016256401682350784,
+          0.018303930484649174,
+          -0.02196184195839035
+        ],
+        "generators": [
+          [
+            13,
+            16,
+            14,
+            15
+          ],
+          [
+            14,
+            15,
+            13,
+            16
+          ],
+          [
+            12,
+            18,
+            11,
+            17
+          ],
+          [
+            10,
+            19,
+            13,
+            16
+          ],
+          [
+            14,
+            19,
+            10,
+            15
+          ],
+          [
+            5,
+            16,
+            13,
+            18
+          ],
+          [
+            10,
+            16,
+            3,
+            19
+          ],
+          [
+            12,
+            16,
+            3,
+            17
+          ]
+        ],
+        "max_probability": 0.7183383167593992,
+        "state_count": 31,
+        "state_norm": 0.9999999999999996
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 0.0006763950000001628
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 7,
+        "particle_sector_valid_rate": 1.0,
+        "ranking": {
+          "first_seen_shot": {
+            "292863:556031": 6,
+            "309247:613375": 7,
+            "32767:32767": 0,
+            "49151:90111": 2,
+            "90111:49151": 17
+          },
+          "frequency": {
+            "292863:556031": 1,
+            "309247:613375": 1,
+            "32767:32767": 25,
+            "49151:90111": 2,
+            "90111:49151": 3
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 32,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 32
+        },
+        "shots": 32,
+        "unique_valid_determinants": 5,
+        "valid_shots": 32
+      },
+      "candidate_id": "randomized_double_ensemble_member_021",
+      "state_metrics": {
+        "angles": [
+          0.35,
+          0.35,
+          -0.1102129346664331,
+          -0.017274963385683927,
+          0.20412734869516838,
+          -0.018429618867382733,
+          0.010076873807962093,
+          0.2501525971076868
+        ],
+        "generators": [
+          [
+            13,
+            16,
+            14,
+            15
+          ],
+          [
+            14,
+            15,
+            13,
+            16
+          ],
+          [
+            10,
+            19,
+            10,
+            19
+          ],
+          [
+            3,
+            18,
+            11,
+            16
+          ],
+          [
+            11,
+            18,
+            10,
+            19
+          ],
+          [
+            4,
+            15,
+            9,
+            17
+          ],
+          [
+            13,
+            17,
+            14,
+            18
+          ],
+          [
+            11,
+            18,
+            14,
+            15
+          ]
+        ],
+        "max_probability": 0.6919208651328812,
+        "state_count": 48,
+        "state_norm": 0.9999999999999997
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 0.0007090459999998799
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 17,
+        "particle_sector_valid_rate": 1.0,
+        "ranking": {
+          "first_seen_shot": {
+            "106495:106495": 2,
+            "176127:350207": 10,
+            "292863:90111": 13,
+            "32767:32767": 0,
+            "350207:106495": 24,
+            "49151:159743": 22,
+            "49151:292863": 3,
+            "49151:90111": 18,
+            "556031:49151": 4,
+            "90111:49151": 11
+          },
+          "frequency": {
+            "106495:106495": 1,
+            "176127:350207": 1,
+            "292863:90111": 2,
+            "32767:32767": 15,
+            "350207:106495": 2,
+            "49151:159743": 1,
+            "49151:292863": 1,
+            "49151:90111": 3,
+            "556031:49151": 1,
+            "90111:49151": 5
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 32,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 32
+        },
+        "shots": 32,
+        "unique_valid_determinants": 10,
+        "valid_shots": 32
+      },
+      "candidate_id": "randomized_double_ensemble_member_022",
+      "state_metrics": {
+        "angles": [
+          -0.35,
+          -0.35,
+          0.24189107329039525,
+          0.2501525971076868,
+          -0.23893071646480635,
+          0.24522990097958614,
+          -0.173583215256176,
+          0.3152025036183967
+        ],
+        "generators": [
+          [
+            13,
+            16,
+            14,
+            15
+          ],
+          [
+            14,
+            15,
+            13,
+            16
+          ],
+          [
+            12,
+            17,
+            11,
+            18
+          ],
+          [
+            14,
+            15,
+            11,
+            18
+          ],
+          [
+            10,
+            19,
+            14,
+            15
+          ],
+          [
+            11,
+            18,
+            13,
+            16
+          ],
+          [
+            13,
+            15,
+            14,
+            16
+          ],
+          [
+            14,
+            15,
+            12,
+            17
+          ]
+        ],
+        "max_probability": 0.536752064700784,
+        "state_count": 47,
+        "state_norm": 0.9999999999999993
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 0.0006784560000001605
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 15,
+        "particle_sector_valid_rate": 1.0,
+        "ranking": {
+          "first_seen_shot": {
+            "106495:106495": 24,
+            "32767:32767": 0,
+            "49151:90111": 11,
+            "816127:176127": 8,
+            "90111:49151": 4,
+            "90111:556031": 5
+          },
+          "frequency": {
+            "106495:106495": 2,
+            "32767:32767": 17,
+            "49151:90111": 7,
+            "816127:176127": 1,
+            "90111:49151": 3,
+            "90111:556031": 2
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 32,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 32
+        },
+        "shots": 32,
+        "unique_valid_determinants": 6,
+        "valid_shots": 32
+      },
+      "candidate_id": "randomized_double_ensemble_member_023",
+      "state_metrics": {
+        "angles": [
+          -0.35,
+          0.35,
+          -0.017544151618645885,
+          0.24189107329039525,
+          0.2344762095603797,
+          0.23893071646480635,
+          -0.23893071646480635,
+          -0.24522990097958614
+        ],
+        "generators": [
+          [
+            13,
+            16,
+            14,
+            15
+          ],
+          [
+            14,
+            15,
+            13,
+            16
+          ],
+          [
+            13,
+            16,
+            1,
+            19
+          ],
+          [
+            11,
+            18,
+            12,
+            17
+          ],
+          [
+            13,
+            16,
+            10,
+            19
+          ],
+          [
+            10,
+            19,
+            14,
+            15
+          ],
+          [
+            14,
+            15,
+            10,
+            19
+          ],
+          [
+            13,
+            16,
+            11,
+            18
+          ]
+        ],
+        "max_probability": 0.58211327530637,
+        "state_count": 50,
+        "state_norm": 0.9999999999999998
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 0.0007309140000000269
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 10,
+        "particle_sector_valid_rate": 1.0,
+        "ranking": {
+          "first_seen_shot": {
+            "32767:32767": 0,
+            "49151:90111": 8,
+            "81919:57343": 7,
+            "90111:49151": 9
+          },
+          "frequency": {
+            "32767:32767": 22,
+            "49151:90111": 3,
+            "81919:57343": 3,
+            "90111:49151": 4
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 32,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 32
+        },
+        "shots": 32,
+        "unique_valid_determinants": 4,
+        "valid_shots": 32
+      },
+      "candidate_id": "randomized_double_ensemble_member_024",
+      "state_metrics": {
+        "angles": [
+          -0.35,
+          0.35,
+          0.04028178503022224,
+          -0.036290623088041284,
+          -0.016119919649949112,
+          0.10831519291157275,
+          0.173583215256176,
+          0.0269785093331904
+        ],
+        "generators": [
+          [
+            13,
+            16,
+            14,
+            15
+          ],
+          [
+            14,
+            15,
+            13,
+            16
+          ],
+          [
+            10,
+            19,
+            3,
+            16
+          ],
+          [
+            5,
+            18,
+            12,
+            17
+          ],
+          [
+            8,
+            15,
+            11,
+            18
+          ],
+          [
+            14,
+            19,
+            10,
+            15
+          ],
+          [
+            14,
+            16,
+            13,
+            15
+          ],
+          [
+            14,
+            16,
+            14,
+            15
+          ]
+        ],
+        "max_probability": 0.7436841740021619,
+        "state_count": 44,
+        "state_norm": 0.9999999999999998
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 0.0008161750000006407
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 15,
+        "particle_sector_valid_rate": 1.0,
+        "ranking": {
+          "first_seen_shot": {
+            "159743:292863": 3,
+            "176127:350207": 15,
+            "217087:309247": 9,
+            "233471:366591": 14,
+            "292863:49151": 7,
+            "309247:106495": 2,
+            "32767:32767": 5,
+            "49151:90111": 1,
+            "57343:81919": 13,
+            "90111:49151": 0
+          },
+          "frequency": {
+            "159743:292863": 1,
+            "176127:350207": 1,
+            "217087:309247": 1,
+            "233471:366591": 1,
+            "292863:49151": 2,
+            "309247:106495": 1,
+            "32767:32767": 17,
+            "49151:90111": 2,
+            "57343:81919": 2,
+            "90111:49151": 4
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 32,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 32
+        },
+        "shots": 32,
+        "unique_valid_determinants": 10,
+        "valid_shots": 32
+      },
+      "candidate_id": "randomized_double_ensemble_member_025",
+      "state_metrics": {
+        "angles": [
+          -0.35,
+          0.35,
+          0.04582366389021337,
+          -0.24189107329039525,
+          0.009720546171300673,
+          -0.173583215256176,
+          -0.2501525971076868,
+          0.11489064919284948
+        ],
+        "generators": [
+          [
+            13,
+            16,
+            14,
+            15
+          ],
+          [
+            14,
+            15,
+            13,
+            16
+          ],
+          [
+            12,
+            17,
+            14,
+            16
+          ],
+          [
+            12,
+            17,
+            11,
+            18
+          ],
+          [
+            1,
+            17,
+            12,
+            19
+          ],
+          [
+            13,
+            15,
+            14,
+            16
+          ],
+          [
+            11,
+            18,
+            14,
+            15
+          ],
+          [
+            12,
+            19,
+            10,
+            17
+          ]
+        ],
+        "max_probability": 0.6582236373807067,
+        "state_count": 41,
+        "state_norm": 0.9999999999999994
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 0.0006806819999995994
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 13,
+        "particle_sector_valid_rate": 1.0,
+        "ranking": {
+          "first_seen_shot": {
+            "106495:613375": 29,
+            "155647:94207": 11,
+            "159743:90111": 27,
+            "32767:32767": 0,
+            "49151:90111": 5,
+            "90111:49151": 1,
+            "90111:556031": 2
+          },
+          "frequency": {
+            "106495:613375": 1,
+            "155647:94207": 1,
+            "159743:90111": 2,
+            "32767:32767": 19,
+            "49151:90111": 5,
+            "90111:49151": 3,
+            "90111:556031": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 32,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 32
+        },
+        "shots": 32,
+        "unique_valid_determinants": 7,
+        "valid_shots": 32
+      },
+      "candidate_id": "randomized_double_ensemble_member_026",
+      "state_metrics": {
+        "angles": [
+          0.35,
+          0.35,
+          -0.2501525971076868,
+          0.3049616249952008,
+          -0.2344762095603797,
+          -0.1399985321814007,
+          -0.1139404801264564,
+          -0.00948575647015823
+        ],
+        "generators": [
+          [
+            13,
+            16,
+            14,
+            15
+          ],
+          [
+            14,
+            15,
+            13,
+            16
+          ],
+          [
+            11,
+            18,
+            14,
+            15
+          ],
+          [
+            12,
+            17,
+            13,
+            16
+          ],
+          [
+            13,
+            16,
+            10,
+            19
+          ],
+          [
+            13,
+            17,
+            12,
+            16
+          ],
+          [
+            11,
+            15,
+            14,
+            18
+          ],
+          [
+            5,
+            19,
+            5,
+            19
+          ]
+        ],
+        "max_probability": 0.6088722869956026,
+        "state_count": 36,
+        "state_norm": 0.9999999999999998
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 0.0007598290000006003
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 17,
+        "particle_sector_valid_rate": 1.0,
+        "ranking": {
+          "first_seen_shot": {
+            "159743:90111": 2,
+            "32767:32767": 0,
+            "49151:159743": 3,
+            "49151:49151": 7,
+            "49151:90111": 19,
+            "90111:159743": 5,
+            "90111:49151": 10
+          },
+          "frequency": {
+            "159743:90111": 2,
+            "32767:32767": 15,
+            "49151:159743": 2,
+            "49151:49151": 2,
+            "49151:90111": 3,
+            "90111:159743": 5,
+            "90111:49151": 3
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 32,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 32
+        },
+        "shots": 32,
+        "unique_valid_determinants": 7,
+        "valid_shots": 32
+      },
+      "candidate_id": "randomized_double_ensemble_member_027",
+      "state_metrics": {
+        "angles": [
+          0.35,
+          -0.35,
+          0.19288488432092418,
+          -0.3152025036183967,
+          0.3049616249952008,
+          -0.00737552972692907,
+          0.3049616249952008,
+          -0.014189848066141838
+        ],
+        "generators": [
+          [
+            13,
+            16,
+            14,
+            15
+          ],
+          [
+            14,
+            15,
+            13,
+            16
+          ],
+          [
+            14,
+            15,
+            14,
+            15
+          ],
+          [
+            14,
+            15,
+            12,
+            17
+          ],
+          [
+            13,
+            16,
+            12,
+            17
+          ],
+          [
+            4,
+            19,
+            8,
+            15
+          ],
+          [
+            12,
+            17,
+            13,
+            16
+          ],
+          [
+            8,
+            17,
+            12,
+            15
+          ]
+        ],
+        "max_probability": 0.5610934839775467,
+        "state_count": 28,
+        "state_norm": 0.9999999999999994
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 0.0007055070000001606
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 6,
+        "particle_sector_valid_rate": 1.0,
+        "ranking": {
+          "first_seen_shot": {
+            "32767:32767": 0,
+            "49151:90111": 27,
+            "90111:49151": 6
+          },
+          "frequency": {
+            "32767:32767": 26,
+            "49151:90111": 2,
+            "90111:49151": 4
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 32,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 32
+        },
+        "shots": 32,
+        "unique_valid_determinants": 3,
+        "valid_shots": 32
+      },
+      "candidate_id": "randomized_double_ensemble_member_028",
+      "state_metrics": {
+        "angles": [
+          -0.35,
+          -0.35,
+          -0.0269785093331904,
+          0.049769162079866786,
+          -0.0244547892630458,
+          -0.007276403451298638,
+          0.04905491679761565,
+          -0.1801327992563268
+        ],
+        "generators": [
+          [
+            13,
+            16,
+            14,
+            15
+          ],
+          [
+            14,
+            15,
+            13,
+            16
+          ],
+          [
+            14,
+            16,
+            14,
+            15
+          ],
+          [
+            12,
+            17,
+            13,
+            15
+          ],
+          [
+            14,
+            16,
+            3,
+            15
+          ],
+          [
+            14,
+            19,
+            1,
+            15
+          ],
+          [
+            3,
+            16,
+            14,
+            15
+          ],
+          [
+            13,
+            16,
+            13,
+            16
+          ]
+        ],
+        "max_probability": 0.7489665446570407,
+        "state_count": 19,
+        "state_norm": 0.9999999999999997
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 0.0007033600000001528
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 13,
+        "particle_sector_valid_rate": 1.0,
+        "ranking": {
+          "first_seen_shot": {
+            "106495:176127": 15,
+            "159743:292863": 23,
+            "292863:90111": 21,
+            "309247:217087": 17,
+            "32767:32767": 1,
+            "49151:159743": 16,
+            "49151:556031": 8,
+            "49151:90111": 0,
+            "90111:49151": 3
+          },
+          "frequency": {
+            "106495:176127": 1,
+            "159743:292863": 1,
+            "292863:90111": 1,
+            "309247:217087": 1,
+            "32767:32767": 19,
+            "49151:159743": 1,
+            "49151:556031": 3,
+            "49151:90111": 4,
+            "90111:49151": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 32,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 32
+        },
+        "shots": 32,
+        "unique_valid_determinants": 9,
+        "valid_shots": 32
+      },
+      "candidate_id": "randomized_double_ensemble_member_029",
+      "state_metrics": {
+        "angles": [
+          0.35,
+          0.35,
+          0.24522990097958614,
+          -0.3152025036183967,
+          0.24189107329039525,
+          0.036290623088041284,
+          0.02284615143856304,
+          0.23893071646480635
+        ],
+        "generators": [
+          [
+            13,
+            16,
+            14,
+            15
+          ],
+          [
+            14,
+            15,
+            13,
+            16
+          ],
+          [
+            11,
+            18,
+            13,
+            16
+          ],
+          [
+            14,
+            15,
+            12,
+            17
+          ],
+          [
+            12,
+            17,
+            11,
+            18
+          ],
+          [
+            5,
+            18,
+            12,
+            17
+          ],
+          [
+            12,
+            15,
+            13,
+            17
+          ],
+          [
+            14,
+            15,
+            10,
+            19
+          ]
+        ],
+        "max_probability": 0.5882904113868567,
+        "state_count": 46,
+        "state_norm": 0.9999999999999999
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 0.0009337959999999867
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 11,
+        "particle_sector_valid_rate": 1.0,
+        "ranking": {
+          "first_seen_shot": {
+            "159743:49151": 2,
+            "32767:32767": 1,
+            "49151:90111": 14,
+            "90111:159743": 16,
+            "90111:49151": 0
+          },
+          "frequency": {
+            "159743:49151": 3,
+            "32767:32767": 21,
+            "49151:90111": 2,
+            "90111:159743": 2,
+            "90111:49151": 4
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 32,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 32
+        },
+        "shots": 32,
+        "unique_valid_determinants": 5,
+        "valid_shots": 32
+      },
+      "candidate_id": "randomized_double_ensemble_member_030",
+      "state_metrics": {
+        "angles": [
+          -0.35,
+          -0.35,
+          0.3152025036183967,
+          0.19288488432092418,
+          -0.3049616249952008,
+          0.035035156130538245,
+          0.1399985321814007,
+          -0.23893071646480635
+        ],
+        "generators": [
+          [
+            13,
+            16,
+            14,
+            15
+          ],
+          [
+            14,
+            15,
+            13,
+            16
+          ],
+          [
+            12,
+            17,
+            14,
+            15
+          ],
+          [
+            14,
+            15,
+            14,
+            15
+          ],
+          [
+            13,
+            16,
+            12,
+            17
+          ],
+          [
+            10,
+            19,
+            14,
+            16
+          ],
+          [
+            13,
+            17,
+            12,
+            16
+          ],
+          [
+            14,
+            15,
+            10,
+            19
+          ]
+        ],
+        "max_probability": 0.5702598218537928,
+        "state_count": 33,
+        "state_norm": 0.9999999999999999
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 0.0007061689999998677
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 6,
+        "particle_sector_valid_rate": 1.0,
+        "ranking": {
+          "first_seen_shot": {
+            "106495:350207": 30,
+            "32767:32767": 0,
+            "49151:90111": 22,
+            "57343:159743": 7,
+            "90111:49151": 4
+          },
+          "frequency": {
+            "106495:350207": 1,
+            "32767:32767": 26,
+            "49151:90111": 2,
+            "57343:159743": 1,
+            "90111:49151": 2
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 32,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 32
+        },
+        "shots": 32,
+        "unique_valid_determinants": 5,
+        "valid_shots": 32
+      },
+      "candidate_id": "randomized_double_ensemble_member_031",
+      "state_metrics": {
+        "angles": [
+          -0.35,
+          0.35,
+          -0.04582366389021337,
+          0.10514715687804763,
+          0.049769162079866786,
+          -0.027489687711463057,
+          -0.10831519291157275,
+          -0.24522990097958614
+        ],
+        "generators": [
+          [
+            13,
+            16,
+            14,
+            15
+          ],
+          [
+            14,
+            15,
+            13,
+            16
+          ],
+          [
+            12,
+            17,
+            14,
+            16
+          ],
+          [
+            10,
+            16,
+            13,
+            19
+          ],
+          [
+            13,
+            15,
+            12,
+            17
+          ],
+          [
+            8,
+            15,
+            12,
+            17
+          ],
+          [
+            14,
+            19,
+            10,
+            15
+          ],
+          [
+            13,
+            16,
+            11,
+            18
+          ]
+        ],
+        "max_probability": 0.7124197634357419,
+        "state_count": 37,
+        "state_norm": 0.9999999999999994
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 0.000701917999999857
+    }
+  ],
+  "new_emulator_hqc": 0,
+  "new_physical_hqc": 0,
+  "pool_size": 256,
+  "proposal_policy": "shot-level mixture of distinct shallow canonical-FCIDUMP MP2-ranked mixed-spin double-rotation circuits; no public determinant or measured output is used",
+  "provider_calls": 0,
+  "raw_sample_archive": "results/qat_phase_b5_2fe2s/local_sampling/randomized_double_ensemble_screen.npz",
+  "resource_policy": {
+    "double_rotations_per_member": 8,
+    "logical_qubits": 40,
+    "native_decomposition_status": "NOT_MEASURED_PROVIDER_NATIVE"
+  },
+  "schema_version": 1,
+  "seed": 20261080,
+  "shots_per_circuit": 32,
+  "source_commit": "8b24238f48ee9085a9f5f76d998ecf6d827627f5",
+  "status": "LOCAL_ZERO_HQC_RANDOMIZED_CORRELATED_DOUBLE_ENSEMBLE",
+  "system": "2fe_2s_30e_20o",
+  "total_shots": 1024,
+  "wall_time_s": 0.18103828700000069
+}
