@@ -114,6 +114,14 @@ all candidates were `K=500` support-short. Shared spin-adapted angles did not
 rescue the support bottleneck. See
 [`spin_adapted_double_group_screen.json`](results/qat_phase_b5_2fe2s/local_sampling/spin_adapted_double_group_screen.json).
 
+A target-free multi-reference seeded ensemble then initialized circuits from
+HF plus Hamiltonian-ranked double-excitation determinants before applying
+eight mixed-spin double rotations. The best of four settings used 32 seeds
+and reached only 157 unique valid determinants and `-116.1729264598253 Eh`
+at `K=100`; every setting was `K=500` support-short. Changing HF
+initialization alone therefore did not solve the support bottleneck. See
+[`multireference_seeded_double_screen.json`](results/qat_phase_b5_2fe2s/local_sampling/multireference_seeded_double_screen.json).
+
 ### B5 Dice reference export
 
 The retained Dice checkpoint is now available as a verified ranked determinant

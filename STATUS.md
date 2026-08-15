@@ -332,3 +332,11 @@ valid determinants and `-116.13124304493049 Eh` at `K=100`; all candidates
 were `K=500` support-short. Shared spin-adapted angles did not rescue the
 support bottleneck. Its artifact is
 `results/qat_phase_b5_2fe2s/local_sampling/spin_adapted_double_group_screen.json`.
+
+A target-free multi-reference seeded ensemble initialized circuits from HF
+plus Hamiltonian-ranked double-excitation determinants before applying eight
+mixed-spin double rotations. Its best of four settings used 32 seeds and
+produced 157 unique valid determinants with `-116.1729264598253 Eh` at
+`K=100`; every setting was `K=500` support-short. Changing HF initialization
+alone did not solve the support bottleneck. Its artifact is
+`results/qat_phase_b5_2fe2s/local_sampling/multireference_seeded_double_screen.json`.

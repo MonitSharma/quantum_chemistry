@@ -126,6 +126,8 @@ support weight, with no K=100 recovery because of support shortfall.
 - [randomized ensemble incremental recovery](../results/qat_phase_b5_2fe2s/recovery/incremental_randomized_ensemble_core1000_10000.json)
 - [shared-angle spin-adapted double-group screen](../results/qat_phase_b5_2fe2s/local_sampling/spin_adapted_double_group_screen.json)
 - [shared-angle spin-adapted double-group runner](../scripts/qat_phase_b5/run_spin_adapted_double_group_screen.py)
+- [multi-reference seeded double screen](../results/qat_phase_b5_2fe2s/local_sampling/multireference_seeded_double_screen.json)
+- [multi-reference seeded double runner](../scripts/qat_phase_b5/run_multireference_seeded_double_screen.py)
 - [spin-exchange sparse runner](../scripts/qat_phase_b5/run_spin_exchange_sparse_screen.py)
 - [density-assisted hopping screen](../results/qat_phase_b5_2fe2s/local_sampling/density_assisted_hopping_screen.json)
 - [density-assisted hopping, 20,000-shot replay](../results/qat_phase_b5_2fe2s/local_sampling/density_assisted_hopping_s045_20k.json)

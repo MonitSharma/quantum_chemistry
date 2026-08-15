@@ -102,6 +102,15 @@ all candidates were `K=500` support-short. Shared spin-adapted angles did not
 rescue the support bottleneck, so this family is not promoted. The artifact
 is `results/qat_phase_b5_2fe2s/local_sampling/spin_adapted_double_group_screen.json`.
 
+A target-free multi-reference seeded ensemble initialized circuits from HF
+plus Hamiltonian-ranked double-excitation determinants before applying eight
+mixed-spin double rotations. The best of four settings used 32 seeds and
+produced 157 unique valid determinants with `-116.1729264598253 Eh` at
+`K=100`; every setting was `K=500` support-short. Changing HF initialization
+alone did not solve the support bottleneck, so this control is not promoted.
+The artifact is
+`results/qat_phase_b5_2fe2s/local_sampling/multireference_seeded_double_screen.json`.
+
 The natural-orbital reference audit added a public top-512 projected-energy
 reference at `-116.48626027879892 Eh`, but the full vector remains unavailable.
 Natural-basis LUCJ, a held-out target-graph G-J-G sweep, and an explicit
