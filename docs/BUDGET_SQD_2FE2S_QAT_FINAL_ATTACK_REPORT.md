@@ -555,6 +555,17 @@ the emulator and physical gates remain closed. The result is
 [`incremental_hamiltonian_walk_core1000_100000.json`](../results/qat_phase_b5_2fe2s/recovery/incremental_hamiltonian_walk_core1000_100000.json),
 with a separately hashed determinant manifest.
 
+A reproducibility pilot then tested four one-layer randomized-order/jitter
+walk candidates at 1,000 shots using only canonical FCIDUMP couplings. The
+best `K=100` energy was `-116.10067811965179 Eh` with 238 unique valid
+determinants; the largest support was 327 determinants, and all four
+candidates were `K=500` support-short. The pilot used zero HQC and no
+provider calls, confirmed the negative family diagnosis, and was not
+expanded. Its artifacts are
+[`stochastic_hamiltonian_walk_pilot_20260815.json`](../results/qat_phase_b5_2fe2s/local_sampling/stochastic_hamiltonian_walk_pilot_20260815.json)
+and
+[`stochastic_hamiltonian_walk_pilot_20260815.npz`](../results/qat_phase_b5_2fe2s/local_sampling/stochastic_hamiltonian_walk_pilot_20260815.npz).
+
 A bounded held-out covariance-driven adaptive Jastrow follow-up tested four
 prospective cross-spin angle patterns with 150 design shots and independent
 1,000-shot confirmations for two selected candidates. The best confirmation

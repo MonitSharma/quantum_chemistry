@@ -130,6 +130,7 @@ support weight, with no K=100 recovery because of support shortfall.
 - [multi-reference seeded double screen](../results/qat_phase_b5_2fe2s/local_sampling/multireference_seeded_double_screen.json)
 - [multi-reference seeded double runner](../scripts/qat_phase_b5/run_multireference_seeded_double_screen.py)
 - [stochastic Hamiltonian walk screen](../results/qat_phase_b5_2fe2s/local_sampling/stochastic_hamiltonian_walk_screen.json)
+- [stochastic Hamiltonian walk reproducibility pilot](../results/qat_phase_b5_2fe2s/local_sampling/stochastic_hamiltonian_walk_pilot_20260815.json)
 - [stochastic Hamiltonian walk runner](../scripts/qat_phase_b5/run_stochastic_hamiltonian_walk_screen.py)
 - [Hamiltonian-walk incremental recovery](../results/qat_phase_b5_2fe2s/recovery/incremental_hamiltonian_walk_core1000_10000.json)
 - [Hamiltonian-walk incremental recovery, K=25,000](../results/qat_phase_b5_2fe2s/recovery/incremental_hamiltonian_walk_core1000_25000.json)

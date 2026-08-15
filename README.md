@@ -134,6 +134,14 @@ promoted. See
 [`stochastic_hamiltonian_walk_screen.json`](results/qat_phase_b5_2fe2s/local_sampling/stochastic_hamiltonian_walk_screen.json)
 and its [walk recovery](results/qat_phase_b5_2fe2s/recovery/incremental_hamiltonian_walk_core1000_10000.json).
 
+A reproducibility pilot of the randomized walk used four one-layer
+FCIDUMP-only candidates at 1,000 shots. The best candidate reached
+`-116.10067811965179 Eh` at `K=100` with 238 unique valid determinants; the
+best support count was 327 and every candidate was `K=500` support-short.
+This pilot was zero-HQC and is a negative confirmation of the prior result,
+so the randomized ordering/jitter family is not expanded or promoted. See
+[`stochastic_hamiltonian_walk_pilot_20260815.json`](results/qat_phase_b5_2fe2s/local_sampling/stochastic_hamiltonian_walk_pilot_20260815.json).
+
 Extending the same deterministic-walk anchors to `K=25,000` with EN
 coefficient core 1,000 improved the local endpoint to
 `-116.42140294953903 Eh` with residual `3.5280301047762175e-13`. This is the
