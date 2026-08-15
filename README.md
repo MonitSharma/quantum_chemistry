@@ -213,6 +213,12 @@ was also attempted at `K=10,000`. It remained CPU-bound for the full
 the attempt is preserved as a runtime diagnostic and does not change the
 local gate.
 
+The matched combined-spin `G–J–G` candidate with 16 Jastrow edges (16
+cross-spin and 16 same-spin phase interactions) was also screened at 2,000
+shots. It returned 539 unique determinants and `-116.29419553939326 Eh` at
+`K=500`, slightly weaker than the J8/L1 control, while using 108 logical
+two-qubit interactions. It is not promoted.
+
 A bounded held-out covariance-driven Jastrow follow-up then tested four
 prospectively generated cross-spin angle patterns with 150 design shots and
 independent 1,000-shot confirmations for the two selected candidates. The

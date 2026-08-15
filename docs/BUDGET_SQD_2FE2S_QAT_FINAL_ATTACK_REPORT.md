@@ -607,6 +607,15 @@ energy or determinant manifest. It is preserved only as
 [`incremental_hamiltonian_walk_core2000_10000_runtime_diagnostic.json`](../results/qat_phase_b5_2fe2s/recovery/incremental_hamiltonian_walk_core2000_10000_runtime_diagnostic.json);
 no scientific energy claim is made.
 
+The matched combined-spin `G–J–G` `J16/L1` scale-4 candidate was then
+screened at 2,000 shots. All shots were particle-sector valid; the archive
+contained 539 unique determinants and reached `-116.29419553939326 Eh` at
+`K=500`, compared with `-116.29541020609098 Eh` for the existing J8/L1
+control. Its 32 Jastrow phase interactions comprise 16 cross-spin and 16
+same-spin terms, for 108 logical two-qubit interactions. The candidate is
+not promoted. Its archive is
+[`combined_j16_L1_S4_2000.json`](../results/qat_phase_b5_2fe2s/local_sampling/combined_j16_L1_S4_2000.json).
+
 A reproducibility pilot then tested four one-layer randomized-order/jitter
 walk candidates at 1,000 shots using only canonical FCIDUMP couplings. The
 best `K=100` energy was `-116.10067811965179 Eh` with 238 unique valid
