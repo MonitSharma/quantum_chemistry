@@ -81,6 +81,7 @@
   "latest_b5_anchor_update": "A zero-HQC measured-only anchor-selection audit held the incremental EN_TOP_B recovery fixed and compared frequency top-99, rank/spin round-robin, and rank/spin-constrained farthest-point anchors. At K=2500 the frequency anchor remained best at -116.39617096126682 Eh; round-robin reached -116.39604327160525 Eh and farthest-point reached -116.39588703995692 Eh. Anchor diversification did not improve the endpoint, so the local gate remains closed.",
   "latest_b5_pair_update": "A zero-HQC low-rank factorized pair screen compressed the complete canonical occupied-to-virtual opposite-spin pair-amplitude matrix to ranks 1 and 2 inside the frozen Givens scaffold. The two 1000-shot candidates produced 38 and 47 unique valid determinants and were support-short at K=100 and K=500; this family is not promoted and does not open the local gate.",
   "latest_b5_spin_exchange_update": "A canonical sector-preserving spin-exchange layer was screened between the frozen Givens layers. The 8-edge variants produced only 1-2 unique valid determinants in 1000 shots; 16- and 32-edge variants exceeded the explicit 2000000-state sparse bound. This family is negative and does not open the local gate.",
+  "latest_b5_interleaved_update": "An interleaved Givens/mixed-spin-double schedule was screened using the canonical FCIDUMP MP2-ranked doubles. The best candidate produced 120 unique valid determinants and -116.26045271302785 Eh at K=100; all candidates were K=500 support-short. Layer interleaving did not solve the support bottleneck and does not open the local gate.",
   "live_qat_snapshot": {
     "artifact": "results/qat_phase_b5_2fe2s/reference/tracker_live_snapshot_2026-08-14.json",
     "best_live_quantum_hybrid_energy_Eh": -116.6046821,
@@ -373,7 +374,10 @@
     "spin_exchange_cross_coverage_screen": "results/qat_phase_b5_2fe2s/local_sampling/spin_exchange_sparse_cross_coverage.json",
     "spin_exchange_cross_coverage_samples": "results/qat_phase_b5_2fe2s/local_sampling/spin_exchange_sparse_cross_coverage.npz",
     "spin_exchange_asymmetric_coverage_screen": "results/qat_phase_b5_2fe2s/local_sampling/spin_exchange_asymmetric_coverage.json",
-    "spin_exchange_asymmetric_coverage_samples": "results/qat_phase_b5_2fe2s/local_sampling/spin_exchange_asymmetric_coverage.npz"
+    "spin_exchange_asymmetric_coverage_samples": "results/qat_phase_b5_2fe2s/local_sampling/spin_exchange_asymmetric_coverage.npz",
+    "interleaved_double_givens_runner": "scripts/qat_phase_b5/run_interleaved_double_givens_screen.py",
+    "interleaved_double_givens_screen": "results/qat_phase_b5_2fe2s/local_sampling/interleaved_double_givens_screen.json",
+    "interleaved_double_givens_samples": "results/qat_phase_b5_2fe2s/local_sampling/interleaved_double_givens_screen.npz"
   },
   "next_gate": "LOCAL_CORRELATED_SAMPLER_GATE",
   "next_actions": [
@@ -433,5 +437,6 @@
       ,"The low-rank factorized pair screen compressed the complete 15x5 canonical occupied-to-virtual opposite-spin pair-amplitude matrix to SVD rank 1 and rank 2 inside the frozen Givens scaffold. The 1000-shot candidates produced 38 and 47 unique valid determinants and were support-short at K=100 and K=500; this secondary architecture is negative and does not open the local gate."
       ,"The canonical sector-preserving spin-exchange screen produced only 1-2 unique valid determinants for its 8-edge variants, while 16- and 32-edge variants exceeded the explicit 2000000-state sparse bound. It is a negative support/runtime diagnostic and does not open the local gate."
       ,"An occupied-virtual edge-coverage spin-exchange rerun with beta-angle factor 1.5 produced only 2-6 unique determinants for its 8-edge variants and again exceeded the 2000000-state bound at 16 edges. The asymmetric coverage control does not rescue the family."
+      ,"The interleaved Givens/mixed-double screen produced 41-120 unique valid determinants across four zero-HQC candidates; the best K=100 energy was -116.26045271302785 Eh and all candidates were K=500 support-short. Layer ordering did not open the local gate."
    ]
 }

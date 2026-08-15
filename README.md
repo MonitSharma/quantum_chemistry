@@ -74,6 +74,12 @@ still produced only 2--6 unique determinants for the 8-edge candidates, and
 16 edges again exceeded the sparse-state bound. See
 [`spin_exchange_asymmetric_coverage.json`](results/qat_phase_b5_2fe2s/local_sampling/spin_exchange_asymmetric_coverage.json).
 
+An interleaved Givens/mixed-double schedule was tested as a layer-ordering
+control. Its best candidate produced 120 unique valid determinants and
+`-116.26045271302785 Eh` at `K=100`; all candidates were `K=500`
+support-short. See
+[`interleaved_double_givens_screen.json`](results/qat_phase_b5_2fe2s/local_sampling/interleaved_double_givens_screen.json).
+
 ### B5 Dice reference export
 
 The retained Dice checkpoint is now available as a verified ranked determinant

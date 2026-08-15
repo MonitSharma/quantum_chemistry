@@ -289,3 +289,10 @@ still produced only 2--6 unique determinants for the 8-edge candidates, while
 the 16-edge candidates again exceeded the sparse-state bound. The asymmetric
 coverage control therefore does not rescue the family; its artifact is
 `results/qat_phase_b5_2fe2s/local_sampling/spin_exchange_asymmetric_coverage.json`.
+
+An interleaved Givens/mixed-double schedule was then tested to isolate layer
+ordering. The best candidate produced 120 unique valid determinants and a
+`K=100` energy of `-116.26045271302785 Eh`; every candidate remained
+`K=500` support-short. Interleaving therefore did not solve the support
+bottleneck. See
+`results/qat_phase_b5_2fe2s/local_sampling/interleaved_double_givens_screen.json`.
