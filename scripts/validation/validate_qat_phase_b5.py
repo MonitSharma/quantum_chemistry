@@ -82,6 +82,7 @@ def main() -> int:
     hci_recovery_path = ROOT / "results/qat_phase_b5_2fe2s/recovery/canonical_g8_d32_recovery_hci_core1000_5000.json"
     dice_target_gjg_path = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/dice_target_gjg_screen.json"
     dice_target_gjg_utility_path = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/dice_target_gjg_utility_optimization.json"
+    dice_target_gjg_fullg1_path = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/dice_target_gjg_fullg1_preflight.json"
     dice_guided_jastrow_path = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/dice_guided_jastrow_overlap_screen_v3.json"
     dice_guided_jastrow_samples_path = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/dice_guided_jastrow_overlap_screen_v3.npz"
     dice_guided_jastrow_g38_path = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/dice_guided_jastrow_overlap_g38_preflight.json"
@@ -332,6 +333,28 @@ def main() -> int:
     utility_archive = ROOT / str(dice_target_gjg_utility.get("raw_sample_archive", ""))
     if not utility_archive.is_file() or sha256(utility_archive) != dice_target_gjg_utility.get("raw_sample_archive_sha256"):
         errors.append("Dice target G-J-G utility raw archive hash does not verify")
+
+    dice_target_gjg_fullg1 = read_json(dice_target_gjg_fullg1_path, errors)
+    if dice_target_gjg_fullg1.get("status") != "LOCAL_ZERO_HQC_DICE_TARGET_ACTIVITY_GJG_SCREEN":
+        errors.append("Dice target-activity full-G1 preflight is missing or has an unexpected status")
+    if dice_target_gjg_fullg1.get("canonical_fcidump_sha256") != EXPECTED_FCIDUMP_SHA:
+        errors.append("Dice target-activity full-G1 preflight carries the wrong canonical FCIDUMP hash")
+    if dice_target_gjg_fullg1.get("split", {}).get("training_rows") != 5000 or dice_target_gjg_fullg1.get("split", {}).get("heldout_rows") != 5000:
+        errors.append("Dice target-activity full-G1 preflight does not carry the frozen 5000/5000 split")
+    if dice_target_gjg_fullg1.get("g1_count") != 38 or dice_target_gjg_fullg1.get("g2_counts") != [8] or dice_target_gjg_fullg1.get("jastrow_counts") != [8]:
+        errors.append("Dice target-activity full-G1 preflight does not record the expected G38/J8/G2-8 architecture")
+    if dice_target_gjg_fullg1.get("max_states") != 2000000:
+        errors.append("Dice target-activity full-G1 preflight does not record the 2,000,000-state bound")
+    if any(dice_target_gjg_fullg1.get(key) != 0 for key in ("provider_calls", "new_emulator_hqc", "new_physical_hqc")):
+        errors.append("Dice target-activity full-G1 preflight records nonzero HQC or provider calls")
+    fullg1_rows = dice_target_gjg_fullg1.get("results", [])
+    if len(fullg1_rows) != 1 or fullg1_rows[0].get("status") != "RUNTIME_OR_STATE_LIMIT":
+        errors.append("Dice target-activity full-G1 preflight is not recorded as one runtime/state-limit diagnostic")
+    elif "max_states=2000000" not in str(fullg1_rows[0].get("error", "")):
+        errors.append("Dice target-activity full-G1 preflight does not preserve the explicit state-limit error")
+    fullg1_archive = ROOT / str(dice_target_gjg_fullg1.get("raw_sample_archive", ""))
+    if not fullg1_archive.is_file() or sha256(fullg1_archive) != dice_target_gjg_fullg1.get("raw_sample_archive_sha256"):
+        errors.append("Dice target-activity full-G1 preflight raw archive hash does not verify")
 
     if dice_guided_jastrow.get("status") != "LOCAL_ZERO_HQC_DICE_GUIDED_JASTROW_OVERLAP_SCREEN":
         errors.append("Dice-guided Jastrow screen is missing or has an unexpected status")

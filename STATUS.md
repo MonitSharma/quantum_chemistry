@@ -64,6 +64,12 @@ improved that proxy by 8.176 mHa but reduced 5,000-shot support from 95 to 44
 unique determinants, with zero held-out hits in both states. The optimization
 is therefore a negative downstream-utility diagnostic.
 
+The full frozen generation-2 scaffold was then preflighted with the selected
+target-activity Givens edges. The G1=38, G2=8, J8 exact-sparse construction
+reached 2,125,290 states against the explicit 2,000,000-state bound before
+sampling. It is preserved as a zero-HQC runtime/state-limit diagnostic only;
+it provides no support or energy evidence and does not open the gate.
+
 ## What the evidence supports
 
 - **Emulator:** Generation 2 has five successful independent 100-shot jobs with positive fixed-budget `K=100,r=10` gains and positive mean excess over the strongest tested matched classical continuation. Chemistry-design attribution remains unresolved because the control campaign had provider failures.

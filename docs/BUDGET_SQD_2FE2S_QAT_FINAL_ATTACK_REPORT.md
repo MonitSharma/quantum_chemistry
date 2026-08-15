@@ -1032,3 +1032,13 @@ generation-2 Givens interactions. The exact sparse state exceeded the explicit
 500,000-state bound at 665,334 states before sampling, for both the initial
 and optimized J8 rows. This is recorded as a runtime/state-limit diagnostic,
 not as support or energy evidence, in the [G38 preflight artifact](../results/qat_phase_b5_2fe2s/local_sampling/dice_guided_jastrow_overlap_g38_preflight.json).
+
+The target-activity ordering was then tested with the complete frozen
+generation-2 first layer rather than the compact 16-interaction scaffold.
+The G1=38, G2=8, J8 exact-sparse preflight reached 2,125,290 states against
+the explicit 2,000,000-state bound before sampling. It is therefore a
+zero-HQC runtime/state-limit diagnostic only: it supplies no measured
+support, energy, or recovery evidence and does not open the local gate. The
+machine-readable record and empty raw-sample archive are preserved in the
+[full-G1 preflight artifact](../results/qat_phase_b5_2fe2s/local_sampling/dice_target_gjg_fullg1_preflight.json)
+and [archive](../results/qat_phase_b5_2fe2s/local_sampling/dice_target_gjg_fullg1_preflight.npz).
