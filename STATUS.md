@@ -368,3 +368,12 @@ EN coefficient-core-1,000 policy. The run reached
 `152.294 mHa` above the `-116.58 Eh` local gate. The artifact is
 `results/qat_phase_b5_2fe2s/recovery/incremental_hamiltonian_walk_core1000_50000.json`;
 no emulator or physical execution is authorized.
+
+A held-out covariance-driven adaptive Jastrow follow-up tested four
+prospective cross-spin angle patterns using 150 design shots and independent
+1,000-shot confirmations for two selected candidates. The best confirmation
+reached `-116.24000610082119 Eh` at `K=100` with 366 unique valid determinants
+and was `K=500` support-short; the other reached `-116.22703257470397 Eh` with
+370 unique determinants and was also support-short. This is a negative
+zero-HQC sampler diagnostic, recorded in
+`results/qat_phase_b5_2fe2s/local_sampling/adaptive_jastrow_followup_20260815.json`.

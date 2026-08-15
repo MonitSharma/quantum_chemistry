@@ -153,6 +153,17 @@ The result and ordered determinant manifest are recorded in
 [`incremental_hamiltonian_walk_core1000_50000.json`](results/qat_phase_b5_2fe2s/recovery/incremental_hamiltonian_walk_core1000_50000.json)
 and its companion manifest.
 
+A bounded held-out covariance-driven Jastrow follow-up then tested four
+prospectively generated cross-spin angle patterns with 150 design shots and
+independent 1,000-shot confirmations for the two selected candidates. The
+best confirmation produced 366 unique valid determinants and
+`-116.24000610082119 Eh` at `K=100`; it was `K=500` support-short. The second
+confirmation reached `-116.22703257470397 Eh` with 370 unique determinants and
+was also `K=500` support-short. This adaptive non-Gaussian family is a
+negative zero-HQC diagnostic and does not open the local gate. See
+[`adaptive_jastrow_followup_20260815.json`](results/qat_phase_b5_2fe2s/local_sampling/adaptive_jastrow_followup_20260815.json)
+and its raw sample archive.
+
 ### B5 Dice reference export
 
 The retained Dice checkpoint is now available as a verified ranked determinant

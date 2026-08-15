@@ -134,6 +134,7 @@ support weight, with no K=100 recovery because of support shortfall.
 - [Hamiltonian-walk incremental recovery](../results/qat_phase_b5_2fe2s/recovery/incremental_hamiltonian_walk_core1000_10000.json)
 - [Hamiltonian-walk incremental recovery, K=25,000](../results/qat_phase_b5_2fe2s/recovery/incremental_hamiltonian_walk_core1000_25000.json)
 - [Hamiltonian-walk incremental recovery, K=50,000](../results/qat_phase_b5_2fe2s/recovery/incremental_hamiltonian_walk_core1000_50000.json)
+- [held-out adaptive Jastrow follow-up](../results/qat_phase_b5_2fe2s/local_sampling/adaptive_jastrow_followup_20260815.json)
 - [spin-exchange sparse runner](../scripts/qat_phase_b5/run_spin_exchange_sparse_screen.py)
 - [density-assisted hopping screen](../results/qat_phase_b5_2fe2s/local_sampling/density_assisted_hopping_screen.json)
 - [density-assisted hopping, 20,000-shot replay](../results/qat_phase_b5_2fe2s/local_sampling/density_assisted_hopping_s045_20k.json)

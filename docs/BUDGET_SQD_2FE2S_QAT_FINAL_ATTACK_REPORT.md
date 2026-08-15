@@ -545,6 +545,15 @@ machine-readable result is
 with a separately hashed ordered determinant manifest. No emulator or
 physical execution is authorized.
 
+A bounded held-out covariance-driven adaptive Jastrow follow-up tested four
+prospective cross-spin angle patterns with 150 design shots and independent
+1,000-shot confirmations for two selected candidates. The best confirmation
+produced 366 unique valid determinants and `-116.24000610082119 Eh` at `K=100`
+and was `K=500` support-short; the second produced 370 unique determinants and
+`-116.22703257470397 Eh` and was also support-short at `K=500`. This family is
+a negative zero-HQC diagnostic, not a QAT candidate. Its machine-readable
+result is [`adaptive_jastrow_followup_20260815.json`](../results/qat_phase_b5_2fe2s/local_sampling/adaptive_jastrow_followup_20260815.json).
+
 Two additional zero-HQC sampler diagnostics are closed as negative. The
 density-assisted hopping layer reached 430 unique determinants at 20,000
 shots but remained `K=500` support-short. Direct rank-4 double-pair transfer,
