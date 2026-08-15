@@ -968,3 +968,21 @@ and raw archive are [here](../results/qat_phase_b5_2fe2s/local_sampling/fiedler_
 and [here](../results/qat_phase_b5_2fe2s/local_sampling/fiedler_gjg_screen.npz).
 Both diagnostics used zero HQC and made zero provider calls; the local gate
 therefore remains closed.
+
+The recovery policy was then changed without changing the frozen quantum
+support. ASCI-style top-B selection improved the canonical G8/D32 endpoint at
+K=5,000 to `-116.40511187360535 Eh`, but its K=25,000 result was
+`-116.42121935181157 Eh`, slightly weaker than EN_TOP_B at
+`-116.42138990799783 Eh`. The alternative recovery policy therefore does not
+open the local gate; both artifacts are recorded in the global evidence index.
+
+Finally, a target-guided G-J-G diagnostic fitted only sparse cross-spin
+Jastrow angles on 5,000 Dice training rows and evaluated transfer on 5,000
+held-out rows. With 16 leading generation-2 Givens interactions, the J8 and
+J16 initial/optimized candidates returned 114, 99, 101, and 101 unique valid
+determinants from 2,000 shots. All four had zero held-out target hits and
+K=500 support shortfall. The training-overlap objective remained essentially
+zero overlap, so this target-guided path is closed as a negative reachability
+diagnostic. Its [machine-readable artifact](../results/qat_phase_b5_2fe2s/local_sampling/dice_guided_jastrow_overlap_screen_v3.json)
+and [raw archive](../results/qat_phase_b5_2fe2s/local_sampling/dice_guided_jastrow_overlap_screen_v3.npz)
+are preserved; no HQC or provider calls were used.

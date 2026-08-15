@@ -78,6 +78,9 @@ def main() -> int:
     mapping_audit_path = ROOT / "results/qat_phase_b5_2fe2s/dmrg/dmrg_mapping_permutation_audit.json"
     fiedler_screen_path = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/fiedler_gjg_screen.json"
     fiedler_samples_path = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/fiedler_gjg_screen.npz"
+    asci_recovery_path = ROOT / "results/qat_phase_b5_2fe2s/recovery/canonical_g8_d32_recovery_asci_core1000_25000.json"
+    dice_guided_jastrow_path = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/dice_guided_jastrow_overlap_screen_v3.json"
+    dice_guided_jastrow_samples_path = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/dice_guided_jastrow_overlap_screen_v3.npz"
     recovery_followups = {
         "combined_j16": {
             "path": ROOT / "results/qat_phase_b5_2fe2s/recovery/canonical_lucj_structured_recovery_combined_j16_en_core118_batch100.json",
@@ -186,6 +189,8 @@ def main() -> int:
     basis_audit = read_json(basis_audit_path, errors)
     mapping_audit = read_json(mapping_audit_path, errors)
     fiedler_screen = read_json(fiedler_screen_path, errors)
+    asci_recovery = read_json(asci_recovery_path, errors)
+    dice_guided_jastrow = read_json(dice_guided_jastrow_path, errors)
 
     fcidump = ROOT / "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump"
     if not fcidump.exists() or sha256(fcidump) != EXPECTED_FCIDUMP_SHA:
@@ -244,6 +249,40 @@ def main() -> int:
     fiedler_archive = ROOT / str(fiedler_screen.get("raw_sample_archive", ""))
     if not fiedler_archive.is_file() or sha256(fiedler_archive) != fiedler_screen.get("raw_sample_archive_sha256"):
         errors.append("Fiedler G-J-G raw archive hash does not verify")
+
+    if asci_recovery.get("status") != "LOCAL_ZERO_HQC_INCREMENTAL_HIGHER_RANK_RECOVERY":
+        errors.append("ASCI recovery artifact is missing or has an unexpected status")
+    if asci_recovery.get("method") != "ASCI_STYLE_TOP_B" or asci_recovery.get("target_size") != 25000:
+        errors.append("ASCI recovery artifact does not record the required K=25000 policy")
+    if asci_recovery.get("canonical_fcidump_sha256") != EXPECTED_FCIDUMP_SHA:
+        errors.append("ASCI recovery artifact carries the wrong canonical FCIDUMP hash")
+    if asci_recovery.get("final_energy_Eh") != -116.42121935181157 or asci_recovery.get("final_residual_norm", 1.0) >= 1e-10:
+        errors.append("ASCI recovery artifact has an unexpected energy or residual")
+    asci_sample = ROOT / str(asci_recovery.get("sample_source", ""))
+    asci_manifest = ROOT / str(asci_recovery.get("determinant_manifest", ""))
+    if not asci_sample.is_file() or sha256(asci_sample) != asci_recovery.get("sample_archive_sha256"):
+        errors.append("ASCI recovery sample archive hash does not verify")
+    if not asci_manifest.is_file() or sha256(asci_manifest) != asci_recovery.get("determinant_manifest_sha256"):
+        errors.append("ASCI recovery determinant manifest hash does not verify")
+
+    if dice_guided_jastrow.get("status") != "LOCAL_ZERO_HQC_DICE_GUIDED_JASTROW_OVERLAP_SCREEN":
+        errors.append("Dice-guided Jastrow screen is missing or has an unexpected status")
+    if dice_guided_jastrow.get("canonical_fcidump_sha256") != EXPECTED_FCIDUMP_SHA:
+        errors.append("Dice-guided Jastrow screen carries the wrong canonical FCIDUMP hash")
+    if dice_guided_jastrow.get("split", {}).get("training_rows") != 5000 or dice_guided_jastrow.get("split", {}).get("heldout_rows") != 5000:
+        errors.append("Dice-guided Jastrow screen does not carry the frozen 5000/5000 split")
+    if dice_guided_jastrow.get("new_emulator_hqc") != 0 or dice_guided_jastrow.get("new_physical_hqc") != 0 or dice_guided_jastrow.get("provider_calls") != 0:
+        errors.append("Dice-guided Jastrow screen records nonzero HQC or provider calls")
+    dice_rows = dice_guided_jastrow.get("results", [])
+    if len(dice_rows) != 4:
+        errors.append("Dice-guided Jastrow screen does not contain the initial/optimized J8/J16 candidate set")
+    for row in dice_rows:
+        analysis = row.get("analysis", {})
+        if analysis.get("heldout_unique_hits") != 0 or analysis.get("fixed_budget_variational", {}).get("500", {}).get("status") != "support_shortfall":
+            errors.append("Dice-guided Jastrow candidate is not recorded as held-out-negative and K=500 support-short")
+    dice_archive = ROOT / str(dice_guided_jastrow.get("raw_sample_archive", ""))
+    if not dice_archive.is_file() or sha256(dice_archive) != dice_guided_jastrow.get("raw_sample_archive_sha256"):
+        errors.append("Dice-guided Jastrow raw archive hash does not verify")
 
     required_state = {
         "REFERENCE_INCOMPLETE",

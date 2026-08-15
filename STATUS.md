@@ -46,6 +46,11 @@ unique valid determinants per 1,000-shot candidate with K=100/K=500 support
 shortfall. See the [mapping audit](results/qat_phase_b5_2fe2s/dmrg/dmrg_mapping_permutation_audit.json)
 and [Fiedler screen](results/qat_phase_b5_2fe2s/local_sampling/fiedler_gjg_screen.json).
 
+The follow-up ASCI recovery reached `-116.42121935181157 Eh` at K=25,000,
+slightly below the verified EN endpoint. A Dice-trained/held-out Jastrow-angle
+screen produced zero held-out target hits and remained K=500 support-short.
+These are zero-HQC negative diagnostics; the execution gate remains closed.
+
 ## What the evidence supports
 
 - **Emulator:** Generation 2 has five successful independent 100-shot jobs with positive fixed-budget `K=100,r=10` gains and positive mean excess over the strongest tested matched classical continuation. Chemistry-design attribution remains unresolved because the control campaign had provider failures.
