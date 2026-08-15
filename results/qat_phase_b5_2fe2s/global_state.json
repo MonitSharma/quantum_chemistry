@@ -396,7 +396,12 @@
     "spin_adapted_double_group_samples": "results/qat_phase_b5_2fe2s/local_sampling/spin_adapted_double_group_screen.npz",
     "multireference_seeded_double_runner": "scripts/qat_phase_b5/run_multireference_seeded_double_screen.py",
     "multireference_seeded_double_screen": "results/qat_phase_b5_2fe2s/local_sampling/multireference_seeded_double_screen.json",
-    "multireference_seeded_double_samples": "results/qat_phase_b5_2fe2s/local_sampling/multireference_seeded_double_screen.npz"
+    "multireference_seeded_double_samples": "results/qat_phase_b5_2fe2s/local_sampling/multireference_seeded_double_screen.npz",
+    "stochastic_hamiltonian_walk_runner": "scripts/qat_phase_b5/run_stochastic_hamiltonian_walk_screen.py",
+    "stochastic_hamiltonian_walk_screen": "results/qat_phase_b5_2fe2s/local_sampling/stochastic_hamiltonian_walk_screen.json",
+    "stochastic_hamiltonian_walk_samples": "results/qat_phase_b5_2fe2s/local_sampling/stochastic_hamiltonian_walk_screen.npz",
+    "hamiltonian_walk_incremental_recovery": "results/qat_phase_b5_2fe2s/recovery/incremental_hamiltonian_walk_core1000_10000.json",
+    "hamiltonian_walk_incremental_recovery_manifest": "results/qat_phase_b5_2fe2s/recovery/incremental_hamiltonian_walk_core1000_10000_determinants.json"
   },
   "next_gate": "LOCAL_CORRELATED_SAMPLER_GATE",
   "next_actions": [
@@ -462,5 +467,6 @@
       ,"A shot-level randomized correlated-double ensemble used 32 distinct 16-generator circuits and 2,048 total shots, producing 358 unique valid determinants and -116.15760443872918 Eh at K=100 with K=500 support-short. Incremental EN recovery from the 358 measured anchors reached -116.41264154475051 Eh at 10,000 determinants with residual 1.5022534710819046e-13, weaker than the existing 99-anchor/core-1000 -116.41699031674086 Eh endpoint; the ensemble is not promoted."
       ,"A shared-angle spin-adapted double-group screen coupled mixed-spin complements with matched alpha-alpha and beta-beta doubles by spatial excitation. Across six 1,000-shot candidates, the best produced 320 unique valid determinants and -116.13124304493049 Eh at K=100; all candidates were K=500 support-short. Shared spin-adapted angles did not rescue the support bottleneck, so this family is not promoted."
       ,"A target-free multi-reference seeded double ensemble initialized circuits from HF plus Hamiltonian-ranked double-excitation determinants before applying eight mixed-spin double rotations. The best of four settings used 32 seeds and produced 157 unique valid determinants at -116.1729264598253 Eh at K=100; all settings were K=500 support-short. Changing HF initialization alone did not solve the support bottleneck, so the control is not promoted."
+      ,"The deterministic canonical Hamiltonian excitation walk reached -116.40469077437815 Eh at K=500. A randomized Trotter-order/jitter extension reached at best -116.37564063231419 Eh at K=500; incremental EN recovery from the deterministic walk's 563 measured anchors reached -116.41259265929868 Eh at 10,000 determinants with residual 1.5437398388297327e-13, slightly weaker than the established -116.41699031674086 Eh endpoint. The walk extension is not promoted."
    ]
 }

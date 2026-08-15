@@ -122,6 +122,18 @@ at `K=100`; every setting was `K=500` support-short. Changing HF
 initialization alone therefore did not solve the support bottleneck. See
 [`multireference_seeded_double_screen.json`](results/qat_phase_b5_2fe2s/local_sampling/multireference_seeded_double_screen.json).
 
+The deterministic canonical Hamiltonian excitation walk was the strongest
+recent shallow lead, reaching `-116.40469077437815 Eh` at `K=500`. A
+randomized Trotter-order/jitter extension instead reached at best
+`-116.37564063231419 Eh` at `K=500`. Incremental EN recovery from the
+deterministic walk's 563 measured anchors reached
+`-116.41259265929868 Eh` at 10,000 determinants with residual
+`1.5437398388297327e-13`, slightly weaker than the established
+`-116.41699031674086 Eh` endpoint. The walk extension is therefore not
+promoted. See
+[`stochastic_hamiltonian_walk_screen.json`](results/qat_phase_b5_2fe2s/local_sampling/stochastic_hamiltonian_walk_screen.json)
+and its [walk recovery](results/qat_phase_b5_2fe2s/recovery/incremental_hamiltonian_walk_core1000_10000.json).
+
 ### B5 Dice reference export
 
 The retained Dice checkpoint is now available as a verified ranked determinant

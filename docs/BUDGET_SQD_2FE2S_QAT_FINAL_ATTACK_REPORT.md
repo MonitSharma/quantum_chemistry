@@ -111,6 +111,18 @@ alone did not solve the support bottleneck, so this control is not promoted.
 The artifact is
 `results/qat_phase_b5_2fe2s/local_sampling/multireference_seeded_double_screen.json`.
 
+The deterministic canonical Hamiltonian excitation walk reached
+`-116.40469077437815 Eh` at `K=500`. A randomized Trotter-order/jitter
+extension reached at best `-116.37564063231419 Eh` at `K=500`. Incremental EN
+recovery from the deterministic walk's 563 measured anchors reached
+`-116.41259265929868 Eh` at 10,000 determinants with residual
+`1.5437398388297327e-13`, slightly weaker than the established
+`-116.41699031674086 Eh` endpoint. This walk extension is not promoted. The
+artifacts are
+`results/qat_phase_b5_2fe2s/local_sampling/stochastic_hamiltonian_walk_screen.json`
+and
+`results/qat_phase_b5_2fe2s/recovery/incremental_hamiltonian_walk_core1000_10000.json`.
+
 The natural-orbital reference audit added a public top-512 projected-energy
 reference at `-116.48626027879892 Eh`, but the full vector remains unavailable.
 Natural-basis LUCJ, a held-out target-graph G-J-G sweep, and an explicit
