@@ -555,6 +555,38 @@ the emulator and physical gates remain closed. The result is
 [`incremental_hamiltonian_walk_core1000_100000.json`](../results/qat_phase_b5_2fe2s/recovery/incremental_hamiltonian_walk_core1000_100000.json),
 with a separately hashed determinant manifest.
 
+A matched broader-anchor recovery then used the 991 measured determinants
+from the L2/T=0.5 Hamiltonian-walk candidate. With the same EN_TOP_B,
+coefficient-core-1,000 policy, it reached `-116.41189316485921 Eh` at
+10,000 determinants with residual `3.26530282337001e-13` in `1448.9 s`.
+This is weaker than the established K=10,000 core-1,000 trajectory, so
+broader raw support was not promoted as a recovery improvement. Its result
+and ordered determinant manifest are
+[`incremental_hamiltonian_walk_L2_T0p5_core1000_10000.json`](../results/qat_phase_b5_2fe2s/recovery/incremental_hamiltonian_walk_L2_T0p5_core1000_10000.json)
+and its companion manifest.
+
+The dense geometry-defined cross-spin LUCJ architecture was tested as two
+matched 250-shot candidates. The onsite 20-edge, two-layer candidate returned
+250/250 particle-valid shots but only 51 unique determinants and was support-
+short at both K=100 and K=500. The shifted 20-edge geometry was inconclusive
+because it did not return samples within a 900-second local runtime bound.
+Both tests used zero HQC and no provider calls; the family is not promoted.
+The artifacts are
+[`cross_spin_architecture_onsite_j20_s4_250.json`](../results/qat_phase_b5_2fe2s/local_sampling/cross_spin_architecture_onsite_j20_s4_250.json),
+[`cross_spin_architecture_shifted_j20_s4_250_runtime_diagnostic.json`](../results/qat_phase_b5_2fe2s/local_sampling/cross_spin_architecture_shifted_j20_s4_250_runtime_diagnostic.json),
+and the bounded single-candidate selector in
+[`run_cross_spin_architecture_screen.py`](../scripts/qat_phase_b5/run_cross_spin_architecture_screen.py).
+
+A narrow one-layer LUCJ follow-up (`U†–J–U`, eight onsite cross-spin edges,
+scale 1.5) returned 250/250 valid shots on direct cuTensorNet but only two
+unique determinants, including 249 HF shots. The equivalent Aer MPS attempt
+failed its memory preflight before returning counts. This candidate is a
+runtime/support negative and was not promoted. Its artifacts are
+[`new_correlated_sampler_LUCJ_J8_L1_S1p5_250_direct.json`](../results/qat_phase_b5_2fe2s/local_sampling/new_correlated_sampler_LUCJ_J8_L1_S1p5_250_direct.json),
+[`new_correlated_sampler_LUCJ_J8_L1_S1p5_250_direct.npz`](../results/qat_phase_b5_2fe2s/local_sampling/new_correlated_sampler_LUCJ_J8_L1_S1p5_250_direct.npz),
+and
+[`new_correlated_sampler_LUCJ_J8_L1_S1p5_250_aer_runtime_diagnostic.json`](../results/qat_phase_b5_2fe2s/local_sampling/new_correlated_sampler_LUCJ_J8_L1_S1p5_250_aer_runtime_diagnostic.json).
+
 A reproducibility pilot then tested four one-layer randomized-order/jitter
 walk candidates at 1,000 shots using only canonical FCIDUMP couplings. The
 best `K=100` energy was `-116.10067811965179 Eh` with 238 unique valid

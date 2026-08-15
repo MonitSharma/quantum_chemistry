@@ -172,6 +172,31 @@ The emulator and physical gates therefore remain closed. See
 [`incremental_hamiltonian_walk_core1000_100000.json`](results/qat_phase_b5_2fe2s/recovery/incremental_hamiltonian_walk_core1000_100000.json)
 and its separately hashed determinant manifest.
 
+A matched broader-anchor recovery used the 991 measured determinants from the
+L2/T=0.5 Hamiltonian-walk candidate. At 10,000 determinants it reached
+`-116.41189316485921 Eh` with residual `3.26530282337001e-13` in
+`1448.9 s`, weaker than the established K=10,000 core-1,000 trajectory.
+The broader-anchor branch is therefore closed as a negative recovery
+control. See
+[`incremental_hamiltonian_walk_L2_T0p5_core1000_10000.json`](results/qat_phase_b5_2fe2s/recovery/incremental_hamiltonian_walk_L2_T0p5_core1000_10000.json).
+
+The dense geometry-defined cross-spin LUCJ family was not promoted. The
+onsite 20-edge, two-layer candidate returned 250/250 valid shots but only
+51 unique determinants and was support-short at both K=100 and K=500. The
+matched shifted geometry was inconclusive because it exceeded a 15-minute
+local runtime bound without returning samples. These are zero-HQC
+diagnostics; neither candidate is promoted. See
+[`cross_spin_architecture_onsite_j20_s4_250.json`](results/qat_phase_b5_2fe2s/local_sampling/cross_spin_architecture_onsite_j20_s4_250.json)
+and the [shifted-geometry runtime diagnostic](results/qat_phase_b5_2fe2s/local_sampling/cross_spin_architecture_shifted_j20_s4_250_runtime_diagnostic.json).
+
+A narrow one-layer LUCJ follow-up (`U†–J–U`, eight onsite cross-spin edges,
+scale 1.5) was also tested at 250 shots. The direct cuTensorNet backend
+returned 250/250 valid shots but only two unique determinants, with 249 HF
+shots; the Aer MPS route failed its memory preflight before sampling. This
+candidate is not promoted. See
+[`new_correlated_sampler_LUCJ_J8_L1_S1p5_250_direct.json`](results/qat_phase_b5_2fe2s/local_sampling/new_correlated_sampler_LUCJ_J8_L1_S1p5_250_direct.json)
+and the [Aer runtime diagnostic](results/qat_phase_b5_2fe2s/local_sampling/new_correlated_sampler_LUCJ_J8_L1_S1p5_250_aer_runtime_diagnostic.json).
+
 A bounded held-out covariance-driven Jastrow follow-up then tested four
 prospectively generated cross-spin angle patterns with 150 design shots and
 independent 1,000-shot confirmations for the two selected candidates. The

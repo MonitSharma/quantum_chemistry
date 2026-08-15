@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "status": "LOCAL_ZERO_HQC_CROSS_SPIN_ARCHITECTURE_RUNTIME_LIMIT",
+  "system": "2fe_2s_30e_20o",
+  "experiment": "single shifted 20-edge cross-spin LUCJ candidate",
+  "command": "run_cross_spin_architecture_screen.py --shots 250 --scale 4 --geometry shifted_cross_spin_j20 --output results/qat_phase_b5_2fe2s/local_sampling/cross_spin_architecture_shifted_j20_s4_250.json",
+  "candidate": "b5_shifted_cross_spin_j20_L2_S4_LUCJ",
+  "shots_per_candidate": 250,
+  "geometry_selection": "shifted_cross_spin_j20",
+  "runtime_limit_s": 900,
+  "completed_candidates": 0,
+  "raw_sample_archive_written": false,
+  "new_emulator_hqc": 0,
+  "new_physical_hqc": 0,
+  "provider_calls": 0,
+  "source_commit": "5b8cfeea183f68e52930d501993c2b7819c53e0c",
+  "interpretation": "The shifted geometry did not return samples within the explicit local runtime bound. This is a simulator-cost diagnostic only and is not evidence for or against QAT."
+}

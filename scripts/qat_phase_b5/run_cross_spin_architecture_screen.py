@@ -47,7 +47,7 @@ def load_base() -> dict:
     return next(row for row in payload["candidates"] if row["candidate_id"] == "generation_2_hybrid_angle_3")
 
 
-def make_specs(base: dict, scale: float) -> list[CorrelatedSamplerSpec]:
+def make_specs(base: dict, scale: float, geometry: str = "all") -> list[CorrelatedSamplerSpec]:
     g_edges = tuple(tuple(int(x) for x in edge) for edge in base["graph_edges"])
     g_angles = tuple(float(x) for x in base["parameters"])
     geometries = {
@@ -55,7 +55,8 @@ def make_specs(base: dict, scale: float) -> list[CorrelatedSamplerSpec]:
         "shifted_cross_spin_j20": [(i, NORB + ((i + 1) % NORB)) for i in range(NORB)],
     }
     specs = []
-    for candidate_id, edges in geometries.items():
+    selected = geometries if geometry == "all" else {geometry: geometries[geometry]}
+    for candidate_id, edges in selected.items():
         specs.append(CorrelatedSamplerSpec(
             candidate_id=f"b5_{candidate_id}_L2_S{scale:g}_LUCJ",
             g1_edges=g_edges,
@@ -113,6 +114,7 @@ def main() -> int:
     parser.add_argument("--shots", type=int, default=SHOTS)
     parser.add_argument("--scale", type=float, default=4.0)
     parser.add_argument("--max-bond", type=int, default=256)
+    parser.add_argument("--geometry", choices=("all", "onsite_cross_spin_j20", "shifted_cross_spin_j20"), default="all", help="run all geometries or one bounded candidate")
     parser.add_argument("--output", type=Path, default=OUT)
     args = parser.parse_args()
     if args.shots <= 0 or args.scale <= 0 or args.max_bond <= 0:
@@ -121,7 +123,7 @@ def main() -> int:
     h1e, eri, ecore = load_integrals()
     rows_by_candidate = {}
     results = []
-    for index, spec in enumerate(make_specs(base, args.scale)):
+    for index, spec in enumerate(make_specs(base, args.scale, args.geometry)):
         started = time.perf_counter()
         rows = sample_with_cudaq_direct_tensornet(spec, shots=args.shots, seed=20260814 + index)
         rows_by_candidate[spec.candidate_id] = rows
@@ -135,6 +137,7 @@ def main() -> int:
         "status": "LOCAL_ZERO_HQC_CROSS_SPIN_ARCHITECTURE_SCREEN",
         "system": "2fe_2s_30e_20o",
         "shots_per_candidate": args.shots,
+        "geometry_selection": args.geometry,
         "backend": "cudaq_tensornet_direct",
         "max_bond_dimension": args.max_bond,
         "architecture_policy": "geometry-defined cross-spin pairings only; public Davidson support is not used in construction or recovery",

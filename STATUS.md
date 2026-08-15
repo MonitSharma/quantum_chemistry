@@ -378,6 +378,13 @@ remains `121.125 mHa` above the `-116.58 Eh` local gate. The artifact is
 `results/qat_phase_b5_2fe2s/recovery/incremental_hamiltonian_walk_core1000_100000.json`;
 no emulator or physical execution is authorized.
 
+A matched broader-anchor control used 991 measured determinants from the
+L2/T=0.5 walk and reached only `-116.41189316485921 Eh` at `K=10000`; it was
+not promoted. A dense cross-spin LUCJ screen was also not promoted: the
+completed onsite candidate produced 51 unique determinants, while the shifted
+geometry was inconclusive because it hit a 900-second local runtime bound.
+These tests used zero HQC and no provider calls.
+
 A held-out covariance-driven adaptive Jastrow follow-up tested four
 prospective cross-spin angle patterns using 150 design shots and independent
 1,000-shot confirmations for two selected candidates. The best confirmation

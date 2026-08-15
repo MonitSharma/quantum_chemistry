@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "status": "LOCAL_ZERO_HQC_AER_MPS_RUNTIME_LIMIT",
+  "system": "2fe_2s_30e_20o",
+  "candidate": "b5_cross_spin_jastrow_8_L1_S1.5_LUCJ",
+  "backend": "qiskit_aer_mps",
+  "shots": 250,
+  "max_bond_dimension": 64,
+  "layout": "interleaved_spin",
+  "failure": "Aer reported insufficient memory before returning counts; no scientific samples were produced.",
+  "required_memory_reported_M": 335544480,
+  "available_memory_reported_M": 26045,
+  "new_emulator_hqc": 0,
+  "new_physical_hqc": 0,
+  "provider_calls": 0,
+  "source_commit": "5b8cfeea183f68e52930d501993c2b7819c53e0c",
+  "interpretation": "Simulator/runtime diagnostic only; this is not evidence for or against the candidate."
+}
