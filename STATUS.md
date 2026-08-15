@@ -1,6 +1,6 @@
 # Current project status
 
-Updated: 2026-08-14
+Updated: 2026-08-15
 
 ## Scope
 
@@ -359,3 +359,12 @@ core 1,000 reached `-116.42140294953903 Eh` with residual
 `158.597 mHa` above the `-116.58 Eh` local gate and does not authorize
 execution. The artifact is
 `results/qat_phase_b5_2fe2s/recovery/incremental_hamiltonian_walk_core1000_25000.json`.
+
+The same 563 measured anchors were extended to `K=50,000` with the unchanged
+EN coefficient-core-1,000 policy. The run reached
+`-116.42770592020366 Eh` with residual `2.4130149447431825e-13`, returned
+50,000 determinants in 50 iterations, and took `6396.373177953 s`. This is a
+`6.303 mHa` improvement over the K=25,000 walk recovery but remains
+`152.294 mHa` above the `-116.58 Eh` local gate. The artifact is
+`results/qat_phase_b5_2fe2s/recovery/incremental_hamiltonian_walk_core1000_50000.json`;
+no emulator or physical execution is authorized.
