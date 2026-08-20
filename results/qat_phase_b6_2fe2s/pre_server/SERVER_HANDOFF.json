@@ -2,14 +2,14 @@
   "schema_version": 2,
   "status": "SERVER_FREEZE_READY",
   "system": "2fe_2s_30e_20o",
-  "server_freeze_commit": "e928b45bdaf8aa4a17b09a730662ee002c353e0f",
+  "server_freeze_commit": "14efe6ca428c0a88cf03c92607ddee9f5edb8de2",
   "server_freeze_branch": "research/b6-server-freeze",
   "exact_checkout": [
     "git fetch --all",
-    "git checkout e928b45bdaf8aa4a17b09a730662ee002c353e0f",
+    "git checkout 14efe6ca428c0a88cf03c92607ddee9f5edb8de2",
     "git status --short",
     "git rev-parse HEAD",
-    "abort unless HEAD == e928b45bdaf8aa4a17b09a730662ee002c353e0f"
+    "abort unless HEAD == 14efe6ca428c0a88cf03c92607ddee9f5edb8de2"
   ],
   "canonical_fcidump": {
     "path": "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump",
