@@ -16,7 +16,7 @@ Host audit: Windows PowerShell, Python 3.11.5, WSL2 Ubuntu 2 installed but stopp
 
 ## Validation
 
-The focused suite passed 14/14. It covers candidate generation equivalence, deterministic compression, novelty accounting, matched-arm manifest structure, corrected Dice decoding, and fail-closed LUCJ status. The bounded benchmark checks worker counts 1/2/4/8 and exact dictionary equality. It is a correctness/scaling harness, not a claim of WSL speedup; process startup dominates the small fixture.
+The focused suite passed 15/15. It covers candidate generation equivalence, deterministic compression, novelty accounting, matched-arm manifest structure, corrected Dice decoding, checkpoint/restart, and fail-closed LUCJ status. The bounded benchmark checks worker counts 1/2/4/8 and exact dictionary equality. It is a correctness/scaling harness, not a claim of WSL speedup; process startup dominates the small fixture. The broader relevant suite was 23 passed, 2 CUDA-Q-dependent failures, and one separate validator collection failure because PyYAML is absent.
 
 The LUCJ audit outcome is `LUCJ_IMPLEMENTATION_UNRESOLVED`: an ordered three-rotation inverse must reverse edge order, while the current custom representation only negates angles. It is explicitly excluded from the server candidate list.
 
