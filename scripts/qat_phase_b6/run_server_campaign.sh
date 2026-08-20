@@ -27,7 +27,7 @@ case "$STAGE" in
     if [[ "$DRY_RUN" != "1" ]]; then "$PYTHON" "$ROOT/scripts/qat_phase_b6/validate_server_gate.py" promotion "$OUT/s1_g128_k10000.json" S1_K10000_GO.json; fi ;;
   S1_K25000)
     require_gate S1_K10000_GO.json
-    run "${NUMA[@]}" "$PYTHON" "$ROOT/scripts/qat_phase_b5/run_incremental_higher_rank_recovery.py" "${workers[@]}" --samples "$ROOT/results/qat_phase_b5_2fe2s/local_sampling/dice_guided_training_path_high_angle_screen_v2.npz" --candidate dice_path_G128_L2_A0.2 --anchor-size 500 --batch-size 1000 --coefficient-core 1000 --method EN_TOP_B --target-size 25000 --extend-from "$OUT/s1_g128_k10000.checkpoint.json" --checkpoint "$OUT/s1_g128_k25000.checkpoint.json" --output "$OUT/s1_g128_k25000.json"
+    run "${NUMA[@]}" "$PYTHON" "$ROOT/scripts/qat_phase_b5/run_incremental_higher_rank_recovery.py" "${workers[@]}" --samples "$ROOT/results/qat_phase_b5_2fe2s/local_sampling/dice_guided_training_path_high_angle_screen_v2.npz" --candidate dice_path_G128_L2_A0.2 --anchor-size 500 --batch-size 1000 --coefficient-core 1000 --method EN_TOP_B --target-size 25000 --max-iterations 25 --extend-from "$OUT/s1_g128_k10000.checkpoint.json" --checkpoint "$OUT/s1_g128_k25000.checkpoint.json" --output "$OUT/s1_g128_k25000.json"
     if [[ "$DRY_RUN" != "1" ]]; then "$PYTHON" "$ROOT/scripts/qat_phase_b6/validate_server_gate.py" promotion "$OUT/s1_g128_k25000.json" S1_K25000_GO.json; fi ;;
   S1_K50000)
     require_gate S1_K25000_GO.json

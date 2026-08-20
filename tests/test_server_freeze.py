@@ -51,6 +51,7 @@ def test_s1_g128_command_is_explicit_and_not_defaulted():
     assert "numactl --physcpubind=0-17 --membind=0" in text
     assert "numactl --cpunodebind=0 --membind=0" not in text
     assert "--extend-from \"$OUT/s1_g128_k10000.checkpoint.json\"" in text
+    assert "--max-iterations 25" in text
 
 
 def test_bash_launcher_path_is_native_on_posix():
@@ -102,7 +103,9 @@ def _valid_promotion_payload():
         "coefficient_core": 1000,
         "method": "EN_TOP_B",
         "target_size": 10000,
+        "returned_basis_size": 10000,
         "final_residual_norm": 1e-13,
+        "records": [{"termination_status": "target_reached"}],
     }
 
 
@@ -126,16 +129,17 @@ def test_k25_gate_rejects_fresh_result_without_extension_metadata():
 
     payload = _valid_promotion_payload()
     payload["target_size"] = 25000
+    payload["returned_basis_size"] = 25000
     validate_common(payload)
     with pytest.raises(SystemExit, match="K25 extension metadata mismatch"):
         validate_promotion(payload)
 
 
-def test_k25_gate_accepts_certified_extension_metadata():
-    from scripts.qat_phase_b6.validate_server_gate import validate_common, validate_promotion
-
+def _valid_k25_promotion_payload():
     payload = _valid_promotion_payload()
     payload["target_size"] = 25000
+    payload["returned_basis_size"] = 25000
+    payload["records"] = [{"termination_status": "target_reached"}]
     payload["extension"] = {
         "parent_target_size": 10000,
         "target_size": 25000,
@@ -144,6 +148,33 @@ def test_k25_gate_accepts_certified_extension_metadata():
         "parent_final_energy_Eh": -116.44030825255558,
         "parent_iteration_history_sha256": "history-test",
     }
+    return payload
+
+
+def test_k25_gate_rejects_short_returned_basis():
+    from scripts.qat_phase_b6.validate_server_gate import validate_common, validate_promotion
+
+    payload = _valid_k25_promotion_payload()
+    payload["returned_basis_size"] = 12000
+    validate_common(payload)
+    with pytest.raises(SystemExit, match="returned basis does not match target size"):
+        validate_promotion(payload)
+
+
+def test_k25_gate_rejects_iteration_cap():
+    from scripts.qat_phase_b6.validate_server_gate import validate_common, validate_promotion
+
+    payload = _valid_k25_promotion_payload()
+    payload["records"] = [{"termination_status": "iteration_cap"}]
+    validate_common(payload)
+    with pytest.raises(SystemExit, match="promotion target was not reached"):
+        validate_promotion(payload)
+
+
+def test_k25_gate_accepts_certified_extension_metadata():
+    from scripts.qat_phase_b6.validate_server_gate import validate_common, validate_promotion
+
+    payload = _valid_k25_promotion_payload()
     validate_common(payload)
     validate_promotion(payload)
 

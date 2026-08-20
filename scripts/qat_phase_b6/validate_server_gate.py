@@ -27,7 +27,11 @@ def validate_common(payload):
 def validate_promotion(payload):
     target_size = payload.get("target_size")
     if target_size not in (10000, 25000): fail("unexpected promotion target")
+    if payload.get("returned_basis_size") != target_size: fail("promotion returned basis does not match target size")
     if payload.get("final_residual_norm") is None or float(payload["final_residual_norm"]) >= 1e-9: fail("residual gate failed")
+    records = payload.get("records") or []
+    if not records: fail("promotion iteration history missing")
+    if records[-1].get("termination_status") != "target_reached": fail("promotion target was not reached")
     if target_size == 25000:
         extension = payload.get("extension") or {}
         if extension.get("parent_target_size") != 10000 or extension.get("target_size") != 25000: fail("K25 extension metadata mismatch")
