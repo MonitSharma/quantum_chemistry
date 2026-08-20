@@ -9,12 +9,12 @@ def main():
  errors=[]; warnings=[]; commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
  ham=ROOT/'results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump'
  if not ham.exists() or sha(ham)!=EXPECTED: errors.append('canonical FCIDUMP hash mismatch')
- required=[ROOT/'results/qat_phase_b6_2fe2s/pre_server/benchmark_summary.json',ROOT/'results/qat_phase_b6_2fe2s/pre_server/dice_compression_screen_1k.json',ROOT/'results/qat_phase_b6_2fe2s/pre_server/matched_seed_harness.json',ROOT/'results/qat_phase_b6_2fe2s/pre_server/SERVER_HANDOFF.json']
+ required=[ROOT/'results/qat_phase_b6_2fe2s/pre_server/benchmark_summary.json',ROOT/'results/qat_phase_b6_2fe2s/pre_server/dice_compression_screen_1k.json',ROOT/'results/qat_phase_b6_2fe2s/pre_server/matched_seed_harness.json',ROOT/'results/qat_phase_b6_2fe2s/pre_server/SERVER_HANDOFF.json',ROOT/'results/qat_phase_b6_2fe2s/pre_server/recovery_G32_K5000.json',ROOT/'results/qat_phase_b6_2fe2s/pre_server/recovery_G48_K2500.json',ROOT/'results/qat_phase_b6_2fe2s/pre_server/recovery_G64_K2500.json']
  for p in required:
   if not p.exists(): errors.append(f'missing {p.relative_to(ROOT)}')
  def load(p): return json.loads(p.read_text(encoding='utf-8'))
  if not errors:
-  benchmark=load(required[0]); compression=load(required[1]); harness=load(required[2]); handoff=load(required[3])
+  benchmark=load(required[0]); compression=load(required[1]); harness=load(required[2]); handoff=load(required[3]); recoveries=[load(p) for p in required[4:]]
   for name,payload in [('benchmark',benchmark),('compression',compression),('harness',harness),('handoff',handoff)]:
    for key in ('provider_calls','emulator_hqc','physical_hqc'):
     if payload.get(key,0)!=0: errors.append(f'{name}.{key} is nonzero')
@@ -23,6 +23,9 @@ def main():
   if {row.get('arm') for row in harness.get('arms',[])} != {'corrected_dice_G128_L2_A0.2','canonical_G8_D32','MP2_denominator','ASCI_classical','matched_random','Dice_training_oracle'}: errors.append('matched arm set mismatch')
   if handoff.get('lucj',{}).get('server_candidate_allowed') is not False: errors.append('LUCJ was not quarantined')
   if handoff.get('launcher_default') != 'DRY_RUN=1': errors.append('server launcher is not dry-run by default')
+  for recovery in recoveries:
+   if recovery.get('provider_calls',0)!=0 or recovery.get('new_emulator_hqc',0)!=0 or recovery.get('new_physical_hqc',0)!=0: errors.append('recovery resource ledger is nonzero')
+   if not str(recovery.get('status','')).startswith('LOCAL_ZERO_HQC_'): errors.append('recovery status is not local zero-HQC')
   for label,payload in [('benchmark',benchmark),('compression',compression),('harness',harness)]:
    recorded=payload.get('source_commit')
    if recorded:
