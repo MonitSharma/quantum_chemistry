@@ -1,0 +1,734 @@
+{
+  "angle_scales": [
+    0.15,
+    0.3,
+    0.45
+  ],
+  "backend": "exact sparse fixed-sector conditional hopping rotations",
+  "command": "scripts/qat_phase_b5/run_density_assisted_hopping_screen.py --shots 1000 --givens-pairs 4 --operator-count 16 --angle-scales 0.15 0.30 0.45 --max-states 2000000 --output results/qat_phase_b5_2fe2s/local_sampling/density_assisted_hopping_g4_c16_screen.json",
+  "environment": {
+    "numpy": "2.4.6",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "python": "3.11.13 (main, Jun  4 2025, 08:57:29) [GCC 11.4.0]"
+  },
+  "fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+  "fcidump_source": "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump",
+  "givens_pairs": 4,
+  "givens_source": "results/budget_sqd_2fe2s/circuit_generations.json",
+  "givens_source_sha256": "51a4a5d083bd66f1f8555b677d6addf6d835fbe93d9aed61a31f3a4dc3411547",
+  "max_states": 2000000,
+  "new_emulator_hqc": 0,
+  "new_physical_hqc": 0,
+  "operator_count_per_spin": 16,
+  "operator_definition": "n_control_opposite_spin times same-spin one-body anti-Hermitian hop",
+  "ordering": "U_dagger_controlled_hops_U",
+  "provider_calls": 0,
+  "ranked_records_alpha_controlled_beta": [
+    {
+      "amplitude": 0.19110726847027654,
+      "control": 3,
+      "control_spin": 1,
+      "coupling": -0.1022485091395195,
+      "denominator": -0.5350320265574959,
+      "left": 1,
+      "right": 15,
+      "score": 0.19110726847027654,
+      "spin": 0
+    },
+    {
+      "amplitude": 0.17723689669942616,
+      "control": 3,
+      "control_spin": 1,
+      "coupling": -0.09176628256902944,
+      "denominator": -0.5177606033390143,
+      "left": 12,
+      "right": 17,
+      "score": 0.17723689669942616,
+      "spin": 0
+    },
+    {
+      "amplitude": 0.17586174698870152,
+      "control": 2,
+      "control_spin": 1,
+      "coupling": -0.09409166688530658,
+      "denominator": -0.5350320265574959,
+      "left": 1,
+      "right": 15,
+      "score": 0.17586174698870152,
+      "spin": 0
+    },
+    {
+      "amplitude": 0.17000185072462892,
+      "control": 2,
+      "control_spin": 1,
+      "coupling": -0.08802026079993291,
+      "denominator": -0.5177606033390143,
+      "left": 12,
+      "right": 17,
+      "score": 0.17000185072462892,
+      "spin": 0
+    },
+    {
+      "amplitude": 0.15824905119300237,
+      "control": 3,
+      "control_spin": 1,
+      "coupling": -0.09363854056937898,
+      "denominator": -0.5917162843218335,
+      "left": 10,
+      "right": 19,
+      "score": 0.15824905119300237,
+      "spin": 0
+    },
+    {
+      "amplitude": 0.15113515541536007,
+      "control": 2,
+      "control_spin": 1,
+      "coupling": -0.0894291325927797,
+      "denominator": -0.5917162843218335,
+      "left": 10,
+      "right": 19,
+      "score": 0.15113515541536007,
+      "spin": 0
+    },
+    {
+      "amplitude": 0.1497738604091451,
+      "control": 3,
+      "control_spin": 1,
+      "coupling": -0.08530076761376379,
+      "denominator": -0.569530406579247,
+      "left": 9,
+      "right": 18,
+      "score": 0.1497738604091451,
+      "spin": 0
+    },
+    {
+      "amplitude": 0.1436265009763643,
+      "control": 2,
+      "control_spin": 1,
+      "coupling": -0.08179965949662339,
+      "denominator": -0.569530406579247,
+      "left": 9,
+      "right": 18,
+      "score": 0.1436265009763643,
+      "spin": 0
+    },
+    {
+      "amplitude": 0.12985304676237824,
+      "control": 1,
+      "control_spin": 1,
+      "coupling": -0.0672327918370982,
+      "denominator": -0.5177606033390143,
+      "left": 12,
+      "right": 17,
+      "score": 0.12985304676237824,
+      "spin": 0
+    },
+    {
+      "amplitude": 0.1281613934194409,
+      "control": 7,
+      "control_spin": 1,
+      "coupling": -0.0663569203816185,
+      "denominator": -0.5177606033390143,
+      "left": 12,
+      "right": 17,
+      "score": 0.1281613934194409,
+      "spin": 0
+    },
+    {
+      "amplitude": 0.12679122812926533,
+      "control": 7,
+      "control_spin": 1,
+      "coupling": -0.06783736773571461,
+      "denominator": -0.5350320265574959,
+      "left": 1,
+      "right": 15,
+      "score": 0.12679122812926533,
+      "spin": 0
+    },
+    {
+      "amplitude": 0.11619377057530265,
+      "control": 1,
+      "control_spin": 1,
+      "coupling": -0.06617588539772787,
+      "denominator": -0.569530406579247,
+      "left": 9,
+      "right": 18,
+      "score": 0.11619377057530265,
+      "spin": 0
+    },
+    {
+      "amplitude": 0.1117262895227116,
+      "control": 6,
+      "control_spin": 1,
+      "coupling": -0.05784747107210855,
+      "denominator": -0.5177606033390143,
+      "left": 12,
+      "right": 17,
+      "score": 0.1117262895227116,
+      "spin": 0
+    },
+    {
+      "amplitude": 0.10956301805770753,
+      "control": 1,
+      "control_spin": 1,
+      "coupling": -0.06483022194419265,
+      "denominator": -0.5917162843218335,
+      "left": 10,
+      "right": 19,
+      "score": 0.10956301805770753,
+      "spin": 0
+    },
+    {
+      "amplitude": 0.10925966055727883,
+      "control": 7,
+      "control_spin": 1,
+      "coupling": -0.06222669889989753,
+      "denominator": -0.569530406579247,
+      "left": 9,
+      "right": 18,
+      "score": 0.10925966055727883,
+      "spin": 0
+    },
+    {
+      "amplitude": 0.10789509400594575,
+      "control": 0,
+      "control_spin": 1,
+      "coupling": -0.05586382896983814,
+      "denominator": -0.5177606033390143,
+      "left": 12,
+      "right": 17,
+      "score": 0.10789509400594575,
+      "spin": 0
+    }
+  ],
+  "ranked_records_beta_controlled_alpha": [
+    {
+      "amplitude": 0.19110726847027654,
+      "control": 3,
+      "control_spin": 0,
+      "coupling": -0.1022485091395195,
+      "denominator": -0.5350320265574959,
+      "left": 1,
+      "right": 15,
+      "score": 0.19110726847027654,
+      "spin": 1
+    },
+    {
+      "amplitude": 0.17723689669942616,
+      "control": 3,
+      "control_spin": 0,
+      "coupling": -0.09176628256902944,
+      "denominator": -0.5177606033390143,
+      "left": 12,
+      "right": 17,
+      "score": 0.17723689669942616,
+      "spin": 1
+    },
+    {
+      "amplitude": 0.17586174698870152,
+      "control": 2,
+      "control_spin": 0,
+      "coupling": -0.09409166688530658,
+      "denominator": -0.5350320265574959,
+      "left": 1,
+      "right": 15,
+      "score": 0.17586174698870152,
+      "spin": 1
+    },
+    {
+      "amplitude": 0.17000185072462892,
+      "control": 2,
+      "control_spin": 0,
+      "coupling": -0.08802026079993291,
+      "denominator": -0.5177606033390143,
+      "left": 12,
+      "right": 17,
+      "score": 0.17000185072462892,
+      "spin": 1
+    },
+    {
+      "amplitude": 0.15824905119300237,
+      "control": 3,
+      "control_spin": 0,
+      "coupling": -0.09363854056937898,
+      "denominator": -0.5917162843218335,
+      "left": 10,
+      "right": 19,
+      "score": 0.15824905119300237,
+      "spin": 1
+    },
+    {
+      "amplitude": 0.15113515541536007,
+      "control": 2,
+      "control_spin": 0,
+      "coupling": -0.0894291325927797,
+      "denominator": -0.5917162843218335,
+      "left": 10,
+      "right": 19,
+      "score": 0.15113515541536007,
+      "spin": 1
+    },
+    {
+      "amplitude": 0.1497738604091451,
+      "control": 3,
+      "control_spin": 0,
+      "coupling": -0.08530076761376379,
+      "denominator": -0.569530406579247,
+      "left": 9,
+      "right": 18,
+      "score": 0.1497738604091451,
+      "spin": 1
+    },
+    {
+      "amplitude": 0.1436265009763643,
+      "control": 2,
+      "control_spin": 0,
+      "coupling": -0.08179965949662339,
+      "denominator": -0.569530406579247,
+      "left": 9,
+      "right": 18,
+      "score": 0.1436265009763643,
+      "spin": 1
+    },
+    {
+      "amplitude": 0.12985304676237824,
+      "control": 1,
+      "control_spin": 0,
+      "coupling": -0.0672327918370982,
+      "denominator": -0.5177606033390143,
+      "left": 12,
+      "right": 17,
+      "score": 0.12985304676237824,
+      "spin": 1
+    },
+    {
+      "amplitude": 0.1281613934194409,
+      "control": 7,
+      "control_spin": 0,
+      "coupling": -0.0663569203816185,
+      "denominator": -0.5177606033390143,
+      "left": 12,
+      "right": 17,
+      "score": 0.1281613934194409,
+      "spin": 1
+    },
+    {
+      "amplitude": 0.12679122812926533,
+      "control": 7,
+      "control_spin": 0,
+      "coupling": -0.06783736773571461,
+      "denominator": -0.5350320265574959,
+      "left": 1,
+      "right": 15,
+      "score": 0.12679122812926533,
+      "spin": 1
+    },
+    {
+      "amplitude": 0.11619377057530265,
+      "control": 1,
+      "control_spin": 0,
+      "coupling": -0.06617588539772787,
+      "denominator": -0.569530406579247,
+      "left": 9,
+      "right": 18,
+      "score": 0.11619377057530265,
+      "spin": 1
+    },
+    {
+      "amplitude": 0.1117262895227116,
+      "control": 6,
+      "control_spin": 0,
+      "coupling": -0.05784747107210855,
+      "denominator": -0.5177606033390143,
+      "left": 12,
+      "right": 17,
+      "score": 0.1117262895227116,
+      "spin": 1
+    },
+    {
+      "amplitude": 0.10956301805770753,
+      "control": 1,
+      "control_spin": 0,
+      "coupling": -0.06483022194419265,
+      "denominator": -0.5917162843218335,
+      "left": 10,
+      "right": 19,
+      "score": 0.10956301805770753,
+      "spin": 1
+    },
+    {
+      "amplitude": 0.10925966055727883,
+      "control": 7,
+      "control_spin": 0,
+      "coupling": -0.06222669889989753,
+      "denominator": -0.569530406579247,
+      "left": 9,
+      "right": 18,
+      "score": 0.10925966055727883,
+      "spin": 1
+    },
+    {
+      "amplitude": 0.10789509400594575,
+      "control": 0,
+      "control_spin": 0,
+      "coupling": -0.05586382896983814,
+      "denominator": -0.5177606033390143,
+      "left": 12,
+      "right": 17,
+      "score": 0.10789509400594575,
+      "spin": 1
+    }
+  ],
+  "raw_sample_archive": "results/qat_phase_b5_2fe2s/local_sampling/density_assisted_hopping_g4_c16_screen.npz",
+  "recovery_policy": "frequency-ranked measured support only; no Hamiltonian-ranked padding",
+  "results": [
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "mixed_spin_valid_shots": 16,
+        "ranking": {
+          "first_seen_shot": {
+            "159743:159743": 69,
+            "159743:225271": 453,
+            "159743:294399": 664,
+            "159743:32767": 8,
+            "159743:556031": 908,
+            "159743:65533": 501,
+            "159743:96255": 434,
+            "159743:98295": 766,
+            "163583:159743": 440,
+            "192509:32767": 388,
+            "294399:32767": 25,
+            "32767:159743": 17,
+            "32767:163583": 253,
+            "32767:192509": 445,
+            "32767:223231": 827,
+            "32767:294399": 34,
+            "32767:32767": 0,
+            "32767:421375": 729,
+            "32767:556031": 40,
+            "32767:64511": 20,
+            "32767:65533": 274,
+            "32767:683007": 796,
+            "32767:96255": 304,
+            "556031:32767": 269,
+            "65533:159743": 332,
+            "65533:32767": 1,
+            "715773:32767": 708,
+            "96255:32767": 906,
+            "98271:32767": 423
+          },
+          "frequency": {
+            "159743:159743": 5,
+            "159743:225271": 1,
+            "159743:294399": 1,
+            "159743:32767": 57,
+            "159743:556031": 2,
+            "159743:65533": 1,
+            "159743:96255": 1,
+            "159743:98295": 2,
+            "163583:159743": 1,
+            "192509:32767": 1,
+            "294399:32767": 7,
+            "32767:159743": 54,
+            "32767:163583": 1,
+            "32767:192509": 1,
+            "32767:223231": 1,
+            "32767:294399": 12,
+            "32767:32767": 800,
+            "32767:421375": 1,
+            "32767:556031": 7,
+            "32767:64511": 1,
+            "32767:65533": 6,
+            "32767:683007": 1,
+            "32767:96255": 2,
+            "556031:32767": 9,
+            "65533:159743": 2,
+            "65533:32767": 20,
+            "715773:32767": 1,
+            "96255:32767": 1,
+            "98271:32767": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 1000,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 1000
+        },
+        "unique_valid_determinants": 29,
+        "valid_shots": 1000
+      },
+      "angle_scale": 0.15,
+      "candidate_id": "density_assisted_g4_c16_s0.15",
+      "givens_pairs": 4,
+      "operator_count_per_spin": 16,
+      "state_metrics": {
+        "controlled_hop_count": 32,
+        "givens_interactions": 16,
+        "max_probability": 0.7912125375663098,
+        "schedule": [
+          {
+            "control": 3,
+            "left": 1,
+            "right": 15,
+            "spin": 0,
+            "theta": 0.15
+          },
+          {
+            "control": 3,
+            "left": 1,
+            "right": 15,
+            "spin": 1,
+            "theta": 0.15
+          },
+          {
+            "control": 2,
+            "left": 12,
+            "right": 17,
+            "spin": 0,
+            "theta": 0.13343436810547302
+          },
+          {
+            "control": 2,
+            "left": 12,
+            "right": 17,
+            "spin": 1,
+            "theta": 0.13343436810547302
+          },
+          {
+            "control": 1,
+            "left": 9,
+            "right": 18,
+            "spin": 0,
+            "theta": 0.09120043275071033
+          },
+          {
+            "control": 1,
+            "left": 9,
+            "right": 18,
+            "spin": 1,
+            "theta": 0.09120043275071033
+          },
+          {
+            "control": 7,
+            "left": 10,
+            "right": 19,
+            "spin": 0,
+            "theta": 0.08061544718224002
+          },
+          {
+            "control": 7,
+            "left": 10,
+            "right": 19,
+            "spin": 1,
+            "theta": 0.08061544718224002
+          },
+          {
+            "control": 6,
+            "left": 11,
+            "right": 16,
+            "spin": 0,
+            "theta": 0.0501615798627491
+          },
+          {
+            "control": 6,
+            "left": 11,
+            "right": 16,
+            "spin": 1,
+            "theta": 0.0501615798627491
+          },
+          {
+            "control": 0,
+            "left": 8,
+            "right": 17,
+            "spin": 0,
+            "theta": -0.036814473829719384
+          },
+          {
+            "control": 0,
+            "left": 8,
+            "right": 17,
+            "spin": 1,
+            "theta": -0.036814473829719384
+          },
+          {
+            "control": 5,
+            "left": 5,
+            "right": 16,
+            "spin": 0,
+            "theta": -0.021121733308542966
+          },
+          {
+            "control": 5,
+            "left": 5,
+            "right": 16,
+            "spin": 1,
+            "theta": -0.021121733308542966
+          },
+          {
+            "control": 11,
+            "left": 10,
+            "right": 15,
+            "spin": 0,
+            "theta": 0.019384380737572867
+          },
+          {
+            "control": 11,
+            "left": 10,
+            "right": 15,
+            "spin": 1,
+            "theta": 0.019384380737572867
+          },
+          {
+            "control": 13,
+            "left": 7,
+            "right": 19,
+            "spin": 0,
+            "theta": 0.015133974178155317
+          },
+          {
+            "control": 13,
+            "left": 7,
+            "right": 19,
+            "spin": 1,
+            "theta": 0.015133974178155317
+          },
+          {
+            "control": 4,
+            "left": 6,
+            "right": 16,
+            "spin": 0,
+            "theta": -0.012090798676482741
+          },
+          {
+            "control": 4,
+            "left": 6,
+            "right": 16,
+            "spin": 1,
+            "theta": -0.012090798676482741
+          },
+          {
+            "control": 8,
+            "left": 14,
+            "right": 15,
+            "spin": 0,
+            "theta": 0.010512983832960286
+          },
+          {
+            "control": 8,
+            "left": 14,
+            "right": 15,
+            "spin": 1,
+            "theta": 0.010512983832960286
+          },
+          {
+            "control": 14,
+            "left": 8,
+            "right": 15,
+            "spin": 0,
+            "theta": 0.01018215899691276
+          },
+          {
+            "control": 14,
+            "left": 8,
+            "right": 15,
+            "spin": 1,
+            "theta": 0.01018215899691276
+          },
+          {
+            "control": 12,
+            "left": 0,
+            "right": 16,
+            "spin": 0,
+            "theta": -0.008417885461115408
+          },
+          {
+            "control": 12,
+            "left": 0,
+            "right": 16,
+            "spin": 1,
+            "theta": -0.008417885461115408
+          },
+          {
+            "control": 10,
+            "left": 12,
+            "right": 15,
+            "spin": 0,
+            "theta": -0.006142737684847649
+          },
+          {
+            "control": 10,
+            "left": 12,
+            "right": 15,
+            "spin": 1,
+            "theta": -0.006142737684847649
+          },
+          {
+            "control": 9,
+            "left": 4,
+            "right": 19,
+            "spin": 0,
+            "theta": 0.004816575270907113
+          },
+          {
+            "control": 9,
+            "left": 4,
+            "right": 19,
+            "spin": 1,
+            "theta": 0.004816575270907113
+          },
+          {
+            "control": 3,
+            "left": 12,
+            "right": 17,
+            "spin": 0,
+            "theta": 0.1391131520936832
+          },
+          {
+            "control": 3,
+            "left": 12,
+            "right": 17,
+            "spin": 1,
+            "theta": 0.1391131520936832
+          }
+        ],
+        "state_count": 1288801,
+        "state_norm": 1.0000000000000007
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 31.899961609
+    },
+    {
+      "angle_scale": 0.3,
+      "candidate_id": "density_assisted_g4_c16_s0.3",
+      "error": "RuntimeError: sparse state exceeded max_states=2000000 (2117164)",
+      "givens_pairs": 4,
+      "operator_count_per_spin": 16,
+      "status": "RUNTIME_OR_STATE_LIMIT",
+      "wall_time_s": 36.40671368299999
+    },
+    {
+      "angle_scale": 0.45,
+      "candidate_id": "density_assisted_g4_c16_s0.45",
+      "error": "RuntimeError: sparse state exceeded max_states=2000000 (2179544)",
+      "givens_pairs": 4,
+      "operator_count_per_spin": 16,
+      "status": "RUNTIME_OR_STATE_LIMIT",
+      "wall_time_s": 33.649933132
+    }
+  ],
+  "schema_version": 1,
+  "selection_policy": "canonical-FCIDUMP density-assisted hopping amplitudes ranked by opposite-spin-conditioned two-electron coupling; no target support used",
+  "shots_per_candidate": 1000,
+  "source_commit": "bd523f20410fbe6e04c14aab23631f5a28a1f6b3",
+  "status": "LOCAL_ZERO_HQC_DENSITY_ASSISTED_HOPPING_SCREEN",
+  "system": "2fe_2s_30e_20o",
+  "wall_time_s": 102.00993979399999
+}
