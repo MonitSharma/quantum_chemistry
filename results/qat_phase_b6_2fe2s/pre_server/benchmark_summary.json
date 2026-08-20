@@ -5,7 +5,7 @@
       "deterministic_match": true,
       "generated": 208,
       "source_count": 8,
-      "wall_time_s": 0.0018341999966651201,
+      "wall_time_s": 0.0012401000130921602,
       "workers": 1
     },
     {
@@ -13,7 +13,7 @@
       "deterministic_match": true,
       "generated": 208,
       "source_count": 8,
-      "wall_time_s": 1.080823700001929,
+      "wall_time_s": 1.1082070000120439,
       "workers": 2
     },
     {
@@ -21,7 +21,7 @@
       "deterministic_match": true,
       "generated": 208,
       "source_count": 8,
-      "wall_time_s": 0.8285705000162125,
+      "wall_time_s": 0.8398395999975037,
       "workers": 4
     },
     {
@@ -29,7 +29,7 @@
       "deterministic_match": true,
       "generated": 208,
       "source_count": 8,
-      "wall_time_s": 1.2397967000142671,
+      "wall_time_s": 1.2855999000021257,
       "workers": 8
     }
   ],
@@ -133,7 +133,7 @@
         0.002105263157894737,
         0.0020833333333333333
       ],
-      "candidate_hash": "8834dca845305d23a5109857cf6f962a91cd67a275c3d30dead6e7cc54d669d4",
+      "candidate_hash": "bfa6dbd8cedbf2afb05a116f3c1995c056882f18d701cc4abce20fc12aea30c7",
       "candidate_id": "dice_path_G128_L2_A0.2_G96",
       "generator_orbitals": [
         [
@@ -725,7 +725,7 @@
         31
       ],
       "source_ranking_rule": "transition_coefficient_mass",
-      "source_reference_hash": "results/qat_phase_b5_2fe2s/validation/dice_bit_convention_audit.json",
+      "source_reference_hash": "47bba897d1b8d217f1d4a2e459cea804d6e0e90df8cc54461dfE552690a97f12",
       "spin_labels": [
         [
           0,
@@ -1182,7 +1182,7 @@
         0.0031746031746031746,
         0.003125
       ],
-      "candidate_hash": "1d887d6409717bcb45148c11ae4c247821df74bb864be0a8aca51b7324323f17",
+      "candidate_hash": "fad5cb8795fb0693de90d9c3051dd9d0a1b846376ab7440ce13b49be0f49e587",
       "candidate_id": "dice_path_G128_L2_A0.2_G64",
       "generator_orbitals": [
         [
@@ -1582,7 +1582,7 @@
         31
       ],
       "source_ranking_rule": "transition_coefficient_mass",
-      "source_reference_hash": "results/qat_phase_b5_2fe2s/validation/dice_bit_convention_audit.json",
+      "source_reference_hash": "47bba897d1b8d217f1d4a2e459cea804d6e0e90df8cc54461dfE552690a97f12",
       "spin_labels": [
         [
           0,
@@ -1895,7 +1895,7 @@
         0.00425531914893617,
         0.004166666666666667
       ],
-      "candidate_hash": "75f6eb8c3bc4b5e4bfe4515a2de6c379caee156b91d32c8c074700d186355836",
+      "candidate_hash": "70d214fc78a3fc031b3ce3cb3c1544dab1f4a65b60776036867ddce4aeff9404",
       "candidate_id": "dice_path_G128_L2_A0.2_G48",
       "generator_orbitals": [
         [
@@ -2199,7 +2199,7 @@
         31
       ],
       "source_ranking_rule": "transition_coefficient_mass",
-      "source_reference_hash": "results/qat_phase_b5_2fe2s/validation/dice_bit_convention_audit.json",
+      "source_reference_hash": "47bba897d1b8d217f1d4a2e459cea804d6e0e90df8cc54461dfE552690a97f12",
       "spin_labels": [
         [
           0,
@@ -2432,7 +2432,7 @@
         0.0064516129032258064,
         0.00625
       ],
-      "candidate_hash": "70ed577b2bee8319b7a416558c2093350c630843b09431222e7d8276d6f31bae",
+      "candidate_hash": "fd099d6568fdca045051a450e5f118e3cdac8cb1dc2f153ef4716482a11cb616",
       "candidate_id": "dice_path_G128_L2_A0.2_G32",
       "generator_orbitals": [
         [
@@ -2640,7 +2640,7 @@
         31
       ],
       "source_ranking_rule": "transition_coefficient_mass",
-      "source_reference_hash": "results/qat_phase_b5_2fe2s/validation/dice_bit_convention_audit.json",
+      "source_reference_hash": "47bba897d1b8d217f1d4a2e459cea804d6e0e90df8cc54461dfE552690a97f12",
       "spin_labels": [
         [
           0,
@@ -2804,6 +2804,7 @@
   "provider_calls": 0,
   "schema_version": 1,
   "seed": 20260820,
+  "source_commit": "1cf5ac48cb6a0ec69f93562397a235f9fd4a1e41",
   "status": "PRE_SERVER_BOUNDED_BENCHMARK",
   "system": "2fe_2s_30e_20o"
 }
