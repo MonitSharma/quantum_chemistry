@@ -1,0 +1,43 @@
+# B7 matched-controls protocol
+
+B7 tests whether the corrected G128/Dice support identifies chemically useful determinants that matched classical proposal mechanisms do not identify at the same K=10,000 selected-space budget. B7 is a falsification-capable control study; it does not claim quantum advantage from an energy comparison alone.
+
+## Frozen reference
+
+C0_G128 is reference-only and is never rerun automatically. Its immutable values are in [B6_REFERENCE.json](../../results/qat_phase_b7_2fe2s/b6_reference/B6_REFERENCE.json): K10 energy `-116.44030825255558` Eh, basis hash `ee7136f51379df1f90d63800ead9e8ee145102a3e9d435584da8fc1a44e48610`, Hamiltonian SHA256 `bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7`, and zero provider/emulator/physical usage.
+
+## Controls
+
+### C1_G8_D32
+
+The audited historical artifact is `results/qat_phase_b5_2fe2s/local_sampling/canonical_givens_double_sparse_g8_d32_10k.npz`, candidate `canonical_g8_d32_s0.3`, SHA256 `98535891b5c3ecb98acdb5cc59c7a90fd969122a4cbd694f998f79f1eefe5ec8`. Its sidecar is the adjacent JSON, whose declared FCIDUMP SHA matches the canonical Hamiltonian and whose Givens source is `results/budget_sqd_2fe2s/circuit_generations.json` with the recorded source SHA. The audit is frozen in `results/qat_phase_b7_2fe2s/pre_server/C1_G8_D32.json`.
+
+C1 uses the B6 recovery policy where applicable: anchor 500, target 10,000, batch 1,000, coefficient core 1,000, EN_TOP_B, deterministic measured-support ordering, and server-controlled workers.
+
+### C2_RANK_SPIN_MATCHED_RANDOM
+
+C2 samples determinant identities from exact particle-sector spin pools using deterministic `numpy.default_rng(seed)` draws without replacement. The strata are `(total excitation rank, alpha excitation rank, beta excitation rank, mixed-spin status, n_alpha, n_beta)` relative to the 15/15 Hartree–Fock determinant. The generated 500-anchor histogram exactly matches the frozen G128 anchor histogram. Seeds 0–9 are reserved in `C2_SEEDS.json`; only one seed may be built or executed per invocation, and only seed 0 is currently materialized.
+
+### C3_HAMILTONIAN_PERTURBATIVE
+
+C3 is purely classical. Starting from Hartree–Fock, it enumerates exact Hamiltonian-connected candidates and ranks them by
+
+`abs(H_ai * c_i) / max(abs(E - H_aa), 1e-12)`
+
+with `c_i = 1` for the HF source, then breaks ties by determinant alpha/beta bitstrings. The proposal cost, candidate count, coupling evaluations, and diagonal evaluations are recorded in its manifest. C3 does not read the G128 archive or frozen K25 coefficients.
+
+## Fairness and gates
+
+All executed controls use the same Hamiltonian, 15/15 sector, 500 anchors, K=10,000 target, 1,000 batch, 1,000 coefficient core, EN_TOP_B policy, and deterministic merge/order policy. The B7 numerical gate requires returned basis size 10,000, terminal `target_reached`, residual below `1e-9`, exact Hamiltonian SHA, source/proposal hash, and zero provider/emulator/physical usage.
+
+There is no B7 K25 extension and no automatic K25 promotion. The launcher executes one control per invocation, defaults to dry-run, refuses unknown controls or missing artifacts, and uses `numactl --physcpubind=0-17 --membind=0` with BLAS/OpenMP threads set to one.
+
+Dry-run examples:
+
+```bash
+DRY_RUN=1 CONTROL=C1_G8_D32 TARGET=10000 MODE=independent bash scripts/qat_phase_b7/run_server_controls.sh
+DRY_RUN=1 CONTROL=C2_RANK_SPIN_MATCHED_RANDOM SEED=0 TARGET=10000 MODE=independent bash scripts/qat_phase_b7/run_server_controls.sh
+DRY_RUN=1 CONTROL=C3_HAMILTONIAN_PERTURBATIVE TARGET=10000 MODE=independent bash scripts/qat_phase_b7/run_server_controls.sh
+```
+
+No B7 server execution, provider call, emulator HQC, or physical HQC execution is performed by the pre-server package.
