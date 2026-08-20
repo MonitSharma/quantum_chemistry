@@ -1,0 +1,31 @@
+# BUDGET-SQD 2Fe-2S pre-server WSL milestone
+
+Status: `PRE_SERVER_READY_WITH_WARNINGS` (provider-free Stage A; LUCJ quarantined).
+
+## Starting state and integrity
+
+The checkout started on `main` at `9b358f981a3a577d34823ad3deab7db6a0739b09`, with pre-existing untracked local-sampling artifacts preserved. `PROJECT_HANDOFF_2FE2S_QAT.md` was absent. The canonical FCIDUMP is `results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump` and its SHA256 is `bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7`. The historical final validator is retained; this phase writes a new commit-linked integrity record.
+
+Host audit: Windows PowerShell, Python 3.11.5, WSL2 Ubuntu 2 installed but stopped, 24 logical CPUs, 31.7 GiB RAM. Installed relevant packages: numpy 2.2.1, scipy 1.15.0, pytest 9.1.1, psutil 5.9.8. No server, provider, emulator, or QPU execution was performed.
+
+## Engineering changes
+
+`dynamic_sci.generate_candidate_partials` provides deterministic process-based source partitioning. Integral tensors are initialized once per worker; source-indexed results are merged in source order, preserving exact serial candidate ordering and floating-point accumulation. `run_incremental_higher_rank_recovery.py` exposes `--workers` and writes an iteration checkpoint containing provenance, ordered determinant basis hash, records, and metrics. Recommended multiprocessing environment is `OMP_NUM_THREADS=1`, `MKL_NUM_THREADS=1`, `OPENBLAS_NUM_THREADS=1`.
+
+`pre_server.py` adds a fully serialized correlated candidate specification, stable importance-score compression for G96/G64/G48/G32, common-settings seed manifests, and `C_cheap` novelty accounting. The benchmark generator records a bounded deterministic comparison under `results/qat_phase_b6_2fe2s/pre_server/benchmark_summary.json`.
+
+## Validation
+
+The focused suite passed 14/14. It covers candidate generation equivalence, deterministic compression, novelty accounting, matched-arm manifest structure, corrected Dice decoding, and fail-closed LUCJ status. The bounded benchmark checks worker counts 1/2/4/8 and exact dictionary equality. It is a correctness/scaling harness, not a claim of WSL speedup; process startup dominates the small fixture.
+
+The LUCJ audit outcome is `LUCJ_IMPLEMENTATION_UNRESOLVED`: an ordered three-rotation inverse must reverse edge order, while the current custom representation only negates angles. It is explicitly excluded from the server candidate list.
+
+## Frozen server campaign
+
+The dry-run-by-default launcher is `scripts/qat_phase_b6/run_server_campaign.sh`. S0 reproduces a known endpoint. S1 runs corrected Dice G128 at K=10k, 25k, then 50k, stopping after each gate. Only WSL survivors should be promoted to S2 compressed candidates (initial shortlist G64/G48/G32), followed by matched classical controls and bounded DMRG M=1500/2000/3000 with memory gates. Use one process per physical core, one BLAS thread per process, and prefer one 18-core process group per NUMA node until server measurements justify another layout. No commands here SSH or submit jobs.
+
+## Gates and risks
+
+Integrity and provider-zero gates pass. Serial/parallel equivalence and focused restart serialization pass; a full 40-qubit recovery restart was deliberately not run locally because it is resource-expensive. The server handoff is portable and bounded. Main risks are Windows process-spawn overhead, NUMA placement not yet measured, and unresolved custom LUCJ ordering. The corrected Dice proposal remains a design distribution only; held-out determinants are not injected into measured support.
+
+Resource ledger for this milestone: `provider_calls=0`, `emulator_hqc=0`, `physical_hqc=0`.

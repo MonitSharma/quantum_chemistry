@@ -10,6 +10,7 @@ from chemistry.budget_sqd.dynamic_sci import (
     joint_matrix_element,
     run_dynamic_sci,
     _score_candidates,
+    generate_candidate_partials,
 )
 from chemistry.budget_sqd.slater_condon import build_hamiltonian_matrix
 
@@ -125,3 +126,32 @@ def test_dynamic_sci_rejects_invalid_controls():
         run_dynamic_sci([hf], batch_size=0, **kwargs)
     with pytest.raises(ValueError, match="max_iterations"):
         run_dynamic_sci([hf], max_iterations=0, **kwargs)
+
+
+def test_candidate_generation_serial_parallel_is_identical():
+    rng = np.random.default_rng(44)
+    norb = 4
+    h1e = rng.normal(size=(norb, norb)); h1e = (h1e + h1e.T) / 2
+    eri = rng.normal(size=(norb, norb, norb, norb))
+    hf = get_hf_determinant(2, 2)
+    sources = [(0, hf, 0.7)] + [(i + 1, d, 0.1 / (i + 1)) for i, d in enumerate(list(connected_determinants(hf, norb))[:2])]
+    serial, sstats = generate_candidate_partials(sources, norb, h1e, eri, 0.17, workers=1, current={hf})
+    parallel, pstats = generate_candidate_partials(sources, norb, h1e, eri, 2, workers=2, current={hf})
+    assert list(serial) == list(parallel)
+    assert serial == parallel
+    assert sstats["coupling_evaluations"] == pstats["coupling_evaluations"]
+
+
+def test_incremental_checkpoint_restart_round_trips(tmp_path):
+    from scripts.qat_phase_b5.run_incremental_higher_rank_recovery import run_recovery
+    rng = np.random.default_rng(45); norb = 4
+    h1e = rng.normal(size=(norb, norb)); h1e = (h1e + h1e.T) / 2
+    eri = rng.normal(size=(norb, norb, norb, norb)); hf = get_hf_determinant(2, 2)
+    checkpoint = tmp_path / "recovery.json"
+    provenance = {"case": "unit", "target_size": 8}
+    first = run_recovery([hf], h1e, eri, 0.0, method="EN_TOP_B", target_size=8, batch_size=3, coefficient_core=4, max_iterations=1, checkpoint=checkpoint, checkpoint_provenance=provenance)
+    payload = __import__("json").loads(checkpoint.read_text())
+    resumed = run_recovery([hf], h1e, eri, 0.0, method="EN_TOP_B", target_size=8, batch_size=3, coefficient_core=4, max_iterations=3, checkpoint=checkpoint, checkpoint_provenance=provenance, resume_payload=payload)
+    uninterrupted = run_recovery([hf], h1e, eri, 0.0, method="EN_TOP_B", target_size=8, batch_size=3, coefficient_core=4, max_iterations=3)
+    assert resumed[0] == uninterrupted[0]
+    assert abs(resumed[2] - uninterrupted[2]) <= 1e-10

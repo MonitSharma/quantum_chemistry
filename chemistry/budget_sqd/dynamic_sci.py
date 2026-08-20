@@ -8,6 +8,8 @@ deterministic batch selection, and sparse variational diagonalization.
 from __future__ import annotations
 
 import itertools
+import multiprocessing
+import sys
 import time
 from dataclasses import dataclass, asdict
 from typing import Iterable, Iterator, Literal, Sequence
@@ -278,6 +280,72 @@ class DynamicSCIRecord:
     stored_space_edges: int
     near_zero_denominator_candidates: int = 0
     termination_status: str = "iteration_in_progress"
+
+
+# The worker context is initialized once per process.  Keeping the integral
+# tensors out of every task payload is important on the later NUMA server.
+_CANDIDATE_CONTEXT: tuple[int, np.ndarray, np.ndarray, float] | None = None
+
+
+def _init_candidate_worker(norb: int, h1e: np.ndarray, eri: np.ndarray, ecore: float) -> None:
+    global _CANDIDATE_CONTEXT
+    _CANDIDATE_CONTEXT = (norb, h1e, eri, ecore)
+
+
+def _candidate_partials(task: tuple[int, Determinant, float]) -> tuple[int, int, list[tuple[Determinant, float, float]]]:
+    """Generate one source's external-candidate contributions.
+
+    The source index is returned so the parent can merge contributions in the
+    exact serial order.  This makes floating-point accumulation and tie
+    breaking reproducible across worker counts.
+    """
+    if _CANDIDATE_CONTEXT is None:
+        raise RuntimeError("candidate worker was not initialized")
+    norb, h1e, eri, ecore = _CANDIDATE_CONTEXT
+    source_index, source, coefficient = task
+    rows: list[tuple[Determinant, float, float]] = []
+    generated = 0
+    for candidate in connected_determinants(source, norb):
+        generated += 1
+        coupling = joint_matrix_element(candidate, source, norb, h1e, eri, ecore)
+        rows.append((candidate, abs(coupling * coefficient), coupling * coefficient))
+    return source_index, generated, rows
+
+
+def generate_candidate_partials(
+    sources: Sequence[tuple[int, Determinant, float]],
+    norb: int,
+    h1e: np.ndarray,
+    eri: np.ndarray,
+    ecore: float,
+    *,
+    workers: int = 1,
+    current: set[Determinant] | None = None,
+) -> tuple[dict[Determinant, tuple[float, float]], dict[str, int]]:
+    """Generate external candidates serially or with deterministic processes."""
+    if not isinstance(workers, int) or workers < 1:
+        raise ValueError("workers must be a positive integer")
+    current = current or set()
+    tasks = [(int(i), det, float(c)) for i, det, c in sources]
+    if workers == 1:
+        _init_candidate_worker(norb, h1e, eri, ecore)
+        results = [_candidate_partials(task) for task in tasks]
+    else:
+        ctx = multiprocessing.get_context("spawn" if multiprocessing.current_process().name == "MainProcess" and sys.platform == "win32" else None)
+        with ctx.Pool(processes=workers, initializer=_init_candidate_worker, initargs=(norb, h1e, eri, ecore)) as pool:
+            results = pool.map(_candidate_partials, tasks)
+    candidates: dict[Determinant, tuple[float, float]] = {}
+    generated = 0
+    couplings = 0
+    for _, count, rows in sorted(results, key=lambda item: item[0]):
+        generated += count
+        for candidate, hci, numerator in rows:
+            if candidate in current:
+                continue
+            couplings += 1
+            old_hci, old_num = candidates.get(candidate, (0.0, 0.0))
+            candidates[candidate] = (max(old_hci, hci), old_num + numerator)
+    return candidates, {"generated": generated, "coupling_evaluations": couplings, "source_count": len(tasks), "workers": workers}
 
 
 def solve_sparse_ground_state(matrix: csr_matrix, tolerance: float = 1e-8) -> tuple[float, np.ndarray, float]:

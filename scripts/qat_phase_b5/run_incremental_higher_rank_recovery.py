@@ -12,6 +12,7 @@ import argparse
 import hashlib
 import json
 import platform
+import os
 import subprocess
 import sys
 import time
@@ -29,6 +30,7 @@ from chemistry.budget_sqd.dynamic_sci import (
     _diagonal,
     _score_candidates,
     connected_determinants,
+    generate_candidate_partials,
     iter_connected_excitations,
     joint_matrix_element,
     records_to_dict,
@@ -55,10 +57,11 @@ def sha256(path: Path) -> str:
 class IncrementalHamiltonian:
     """Sparse selected-space Hamiltonian with append-only row construction."""
 
-    def __init__(self, determinants: list[Determinant], h1e, eri, ecore):
+    def __init__(self, determinants: list[Determinant], h1e, eri, ecore, norb: int = NORB):
         self.determinants = list(determinants)
         self.index = {det: i for i, det in enumerate(self.determinants)}
         self.h1e, self.eri, self.ecore = h1e, eri, ecore
+        self.norb = norb
         self.raw_connected = 0
         self.offdiagonal_edges = 0
         self.matrix_csr: csr_matrix | None = None
@@ -77,13 +80,13 @@ class IncrementalHamiltonian:
             i = offset
             rows.append(i)
             cols.append(self.index[det])
-            values.append(_diagonal(det, NORB, self.h1e, self.eri, self.ecore))
-            for excitation in iter_connected_excitations(det, NORB):
+            values.append(_diagonal(det, self.norb, self.h1e, self.eri, self.ecore))
+            for excitation in iter_connected_excitations(det, self.norb):
                 self.raw_connected += 1
                 j = self.index.get(excitation.target)
                 if j is None or (initial and j <= i):
                     continue
-                value = joint_matrix_element(det, excitation.target, NORB, self.h1e, self.eri, self.ecore)
+                value = joint_matrix_element(det, excitation.target, self.norb, self.h1e, self.eri, self.ecore)
                 if value == 0.0:
                     continue
                 global_i = self.index[det]
@@ -130,14 +133,16 @@ class IncrementalHamiltonian:
         }
 
 
-def run_recovery(anchor: list[Determinant], h1e, eri, ecore, *, method: str, target_size: int, batch_size: int, coefficient_core: int | None, max_iterations: int) -> tuple[list[Determinant], list[DynamicSCIRecord], dict[Determinant, float], list[dict]]:
+def run_recovery(anchor: list[Determinant], h1e, eri, ecore, *, method: str, target_size: int, batch_size: int, coefficient_core: int | None, max_iterations: int, workers: int = 1, checkpoint: Path | None = None, checkpoint_provenance: dict | None = None, resume_payload: dict | None = None) -> tuple[list[Determinant], list[DynamicSCIRecord], float, float, list[dict]]:
     started_all = time.perf_counter()
-    dets = list(anchor)
-    ham = IncrementalHamiltonian(dets, h1e, eri, ecore)
-    records: list[DynamicSCIRecord] = []
-    iteration_metrics: list[dict] = []
+    norb = int(h1e.shape[0])
+    dets = list(anchor) if resume_payload is None else [Determinant(int(x["alpha"]), int(x["beta"])) for x in resume_payload["determinants"]]
+    ham = IncrementalHamiltonian(dets, h1e, eri, ecore, norb=norb)
+    records: list[DynamicSCIRecord] = [DynamicSCIRecord(**x) for x in (resume_payload or {}).get("records", [])]
+    iteration_metrics: list[dict] = list((resume_payload or {}).get("iteration_metrics", []))
     diagonal_cache: dict[Determinant, float] = {}
-    for iteration in range(max_iterations):
+    start_iteration = int((resume_payload or {}).get("iteration", -1)) + 1
+    for iteration in range(start_iteration, max_iterations):
         matrix, stats = ham.matrix()
         started = time.perf_counter()
         energy, coefficients, residual = solve_sparse_ground_state(matrix)
@@ -146,21 +151,13 @@ def run_recovery(anchor: list[Determinant], h1e, eri, ecore, *, method: str, tar
         else:
             core_indices = np.argsort(-np.abs(coefficients))[: min(coefficient_core, len(dets))]
         current = set(dets)
-        candidates: dict[Determinant, tuple[float, float]] = {}
-        generated = 0
-        coupling_evaluations = 0
-        for index in core_indices:
-            source = dets[int(index)]
-            coefficient = float(coefficients[int(index)])
-            for candidate in connected_determinants(source, NORB):
-                generated += 1
-                if candidate in current:
-                    continue
-                coupling_evaluations += 1
-                coupling = joint_matrix_element(candidate, source, NORB, h1e, eri, ecore)
-                hci, numerator = candidates.get(candidate, (0.0, 0.0))
-                candidates[candidate] = (max(hci, abs(coupling * coefficient)), numerator + coupling * coefficient)
-        scored, near_zero = _score_candidates(candidates, energy, h1e, eri, ecore, NORB, method, diagonal_cache=diagonal_cache)
+        sources = [(int(index), dets[int(index)], float(coefficients[int(index)])) for index in core_indices]
+        candidates, generation_stats = generate_candidate_partials(
+            sources, norb, h1e, eri, ecore, workers=workers, current=current
+        )
+        generated = generation_stats["generated"]
+        coupling_evaluations = generation_stats["coupling_evaluations"]
+        scored, near_zero = _score_candidates(candidates, energy, h1e, eri, ecore, norb, method, diagonal_cache=diagonal_cache)
         passing = scored
         selected = scored[: min(batch_size, max(0, target_size - len(dets)))]
         selected_dets = [item[1] for item in selected]
@@ -193,7 +190,16 @@ def run_recovery(anchor: list[Determinant], h1e, eri, ecore, *, method: str, tar
             termination_status=termination,
         )
         records.append(record)
-        iteration_metrics.append({"iteration": iteration, "energy_Eh": energy, "residual_norm": residual, "matrix_build_s": stats["wall_time_s"], "selection_s": time.perf_counter() - started, "determinant_count_after": len(dets), "selected": len(selected_dets), "wall_time_total_s": time.perf_counter() - started_all})
+        iteration_metrics.append({"iteration": iteration, "energy_Eh": energy, "residual_norm": residual, "matrix_build_s": stats["wall_time_s"], "selection_s": time.perf_counter() - started, "determinant_count_after": len(dets), "selected": len(selected_dets), "wall_time_total_s": time.perf_counter() - started_all, "workers": workers, "coupling_evaluations": coupling_evaluations})
+        if checkpoint is not None:
+            checkpoint.parent.mkdir(parents=True, exist_ok=True)
+            checkpoint.write_text(json.dumps({
+                "schema_version": 1, "status": "CHECKPOINT",
+                "provenance": checkpoint_provenance or {}, "iteration": iteration,
+                "determinants": [{"alpha": int(d.alpha), "beta": int(d.beta)} for d in dets],
+                "records": records_to_dict(records), "iteration_metrics": iteration_metrics,
+                "basis_hash_ordered": ordered_determinant_hash(dets),
+            }, indent=2, sort_keys=True) + "\n", encoding="utf-8")
         if not selected_dets or len(dets) >= target_size:
             break
     matrix, final_stats = ham.matrix()
@@ -212,6 +218,9 @@ def main() -> int:
     parser.add_argument("--coefficient-core", type=int, default=500)
     parser.add_argument("--max-iterations", type=int, default=12)
     parser.add_argument("--method", choices=("EN_TOP_B", "ASCI_STYLE_TOP_B", "HCI_TOP_B"), default="EN_TOP_B")
+    parser.add_argument("--workers", type=int, default=1)
+    parser.add_argument("--checkpoint", type=Path, default=None)
+    parser.add_argument("--resume", action="store_true")
     parser.add_argument("--output", type=Path, default=DEFAULT_OUT)
     args = parser.parse_args()
     if min(args.anchor_size, args.target_size, args.batch_size, args.coefficient_core, args.max_iterations) <= 0 or args.anchor_size > args.target_size:
@@ -224,7 +233,20 @@ def main() -> int:
     anchor = ordering[: args.anchor_size]
     h1e, eri, ecore = load_integrals()
     started = time.perf_counter()
-    dets, records, final_energy, final_residual, iteration_metrics = run_recovery(anchor, h1e, eri, ecore, method=args.method, target_size=args.target_size, batch_size=args.batch_size, coefficient_core=args.coefficient_core, max_iterations=args.max_iterations)
+    if args.workers < 1:
+        parser.error("--workers must be positive")
+    checkpoint = args.checkpoint if args.checkpoint is None or args.checkpoint.is_absolute() else ROOT / args.checkpoint
+    provenance = {"canonical_fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7", "sample_archive_sha256": sha256(samples), "candidate": args.candidate, "method": args.method, "target_size": args.target_size, "batch_size": args.batch_size, "coefficient_core": args.coefficient_core, "workers": args.workers}
+    resume_payload = None
+    if args.resume:
+        if checkpoint is None or not checkpoint.exists():
+            parser.error("--resume requires an existing --checkpoint")
+        resume_payload = json.loads(checkpoint.read_text(encoding="utf-8"))
+        if resume_payload.get("provenance") != provenance:
+            raise RuntimeError("checkpoint provenance mismatch; refusing restart")
+        if resume_payload.get("basis_hash_ordered") != ordered_determinant_hash([Determinant(int(x["alpha"]), int(x["beta"])) for x in resume_payload["determinants"]]):
+            raise RuntimeError("checkpoint determinant hash mismatch; refusing restart")
+    dets, records, final_energy, final_residual, iteration_metrics = run_recovery(anchor, h1e, eri, ecore, method=args.method, target_size=args.target_size, batch_size=args.batch_size, coefficient_core=args.coefficient_core, max_iterations=args.max_iterations, workers=args.workers, checkpoint=checkpoint, checkpoint_provenance=provenance, resume_payload=resume_payload)
     basis_hash = ordered_determinant_hash(dets)
     hf = get_hf_determinant(*NELEC)
     manifest_path = output.with_name(output.stem + "_determinants.json")
@@ -247,6 +269,7 @@ def main() -> int:
         "batch_size": int(args.batch_size),
         "coefficient_core": int(args.coefficient_core),
         "max_iterations": int(args.max_iterations),
+        "workers": int(args.workers),
         "method": args.method,
         "proposal_policy": "first measured determinants from frozen frequency/first-seen ordering; no public or Hamiltonian-ranked padding",
         "recovery_policy": "same connected singles/doubles coefficient-dependent EN/HCI/ASCI selection as dynamic_sci, with incremental selected-space Hamiltonian construction",
@@ -261,6 +284,8 @@ def main() -> int:
         "records": records_to_dict(records),
         "new_emulator_hqc": 0,
         "new_physical_hqc": 0,
+        "emulator_hqc": 0,
+        "physical_hqc": 0,
         "provider_calls": 0,
         "command": " ".join(sys.argv),
         "source_commit": subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip(),
