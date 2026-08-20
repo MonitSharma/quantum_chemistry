@@ -1,5 +1,6 @@
 import json
 import os
+import shlex
 import subprocess
 import sys
 from pathlib import Path
@@ -22,6 +23,20 @@ def bash_path(path: Path) -> str:
 BASH_LAUNCHER = bash_path(LAUNCHER)
 
 
+def run_launcher(stage: str, output_dir: Path):
+    env = os.environ.copy()
+    env.update({"DRY_RUN": "1", "STAGE": stage, "QAT_B6_OUT": bash_path(output_dir)})
+    if os.name != "nt":
+        command = ["bash", BASH_LAUNCHER]
+    else:
+        assignments = " ".join(
+            f"{key}={shlex.quote(env[key])}"
+            for key in ("DRY_RUN", "STAGE", "QAT_B6_OUT")
+        )
+        command = ["bash", "-c", f"{assignments} bash {shlex.quote(BASH_LAUNCHER)}"]
+    return subprocess.run(command, cwd=ROOT, env=env, capture_output=True, text=True)
+
+
 def test_s1_g128_command_is_explicit_and_not_defaulted():
     text = LAUNCHER.read_text(encoding="utf-8")
     assert "STAGE=\"${STAGE:-S0}\"" in text
@@ -41,17 +56,18 @@ def test_bash_launcher_path_is_native_on_posix():
         assert BASH_LAUNCHER == str(LAUNCHER)
 
 
-def test_dry_run_s1_prints_explicit_g128_command():
-    result = subprocess.run(["bash", "-c", f"DRY_RUN=1 STAGE=S1_K10000 bash '{BASH_LAUNCHER}'"], cwd=ROOT, capture_output=True, text=True)
+def test_dry_run_s1_prints_explicit_g128_command(tmp_path):
+    result = run_launcher("S1_K10000", tmp_path)
     # It must fail closed before execution when S0 has not passed, but the
     # source-level regression above guarantees the generated command itself.
     assert result.returncode != 0
     assert "missing prerequisite gate" in result.stderr
+    assert "S0_PASS.json" in result.stderr
 
 
 def test_k25_and_k50_are_fail_closed_without_prior_go(tmp_path):
     for stage, gate in (("S1_K25000", "S1_K10000_GO.json"), ("S1_K50000", "S1_K25000_GO.json")):
-        result = subprocess.run(["bash", "-c", f"DRY_RUN=1 STAGE={stage} bash '{BASH_LAUNCHER}'"], cwd=ROOT, capture_output=True, text=True)
+        result = run_launcher(stage, tmp_path)
         assert result.returncode != 0
         assert gate in result.stderr
 
