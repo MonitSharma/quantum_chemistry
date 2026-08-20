@@ -57,6 +57,24 @@ def test_c3_uses_hamiltonian_proposals_without_frozen_k25_input():
     assert all(proposals[index]["score"] >= proposals[index + 1]["score"] for index in range(len(proposals) - 1))
 
 
+def test_cheap_classical_pool_is_prepared_but_not_executed():
+    from scripts.qat_phase_b7.build_cheap_classical_pool import main
+
+    output = ROOT / "results/qat_phase_b7_2fe2s/controls/.test_cheap_pool.json"
+    import sys
+    old = sys.argv
+    try:
+        sys.argv = ["build_cheap_classical_pool.py", "--c3-manifest", "results/qat_phase_b7_2fe2s/controls/C3_HAMILTONIAN_PERTURBATIVE.json", "--output", str(output), "--top-per-family", "10"]
+        assert main() == 0
+        payload = json.loads(output.read_text())
+        assert payload["control"] == "C_CHEAP"
+        assert payload["union_count"] > 0
+        assert payload["provider_calls"] == payload["emulator_hqc"] == payload["physical_hqc"] == 0
+    finally:
+        sys.argv = old
+        output.unlink(missing_ok=True)
+
+
 def test_b7_launcher_is_single_stage_physical_core_and_fail_closed():
     text = LAUNCHER.read_text(encoding="utf-8")
     assert 'DRY_RUN="${DRY_RUN:-1}"' in text

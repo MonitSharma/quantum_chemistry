@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT))
 
 from scripts.qat_phase_b7.b7_common import (
     ANCHOR_SIZE, B6_K10_MANIFEST, NELEC, NORB, canonical_sha256, determinant_dict,
-    determinants_from_manifest, excitation_key, overlap_metrics, rank_summary,
+    determinants_from_manifest, excitation_key, overlap_metrics, rank_summary, sha256_path,
 )
 from chemistry.budget_sqd.determinants import Determinant, get_hf_determinant
 from chemistry.budget_sqd.fixed_budget import ordered_determinant_hash
@@ -81,7 +81,7 @@ def main() -> int:
     samples = np.asarray([det.to_sqd_convention(NORB) for det in anchors], dtype=np.uint8)
     args.archive_output.parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(args.archive_output, **{archive_name: samples})
-    source = {"b6_k10_manifest": str(B6_K10_MANIFEST.relative_to(B6_K10_MANIFEST.parents[3])), "b6_k10_manifest_sha256": canonical_sha256(json.loads(B6_K10_MANIFEST.read_text(encoding="utf-8"))), "seed": args.seed, "stratification": "(total excitation rank, alpha excitation rank, beta excitation rank, mixed-spin, n_alpha, n_beta)", "stratum_counts": {"|".join(map(str, key)): count for key, count in sorted(((excitation_key(det, hf), 0) for det in g128), key=lambda item: item[0])}}
+    source = {"b6_k10_manifest": str(B6_K10_MANIFEST.relative_to(B6_K10_MANIFEST.parents[3])), "b6_k10_manifest_sha256": sha256_path(B6_K10_MANIFEST), "seed": args.seed, "stratification": "(total excitation rank, alpha excitation rank, beta excitation rank, mixed-spin, n_alpha, n_beta)", "stratum_counts": {"|".join(map(str, key)): count for key, count in sorted(((excitation_key(det, hf), 0) for det in g128), key=lambda item: item[0])}}
     source["stratum_counts"] = {"|".join(map(str, key)): sum(excitation_key(det, hf) == key for det in g128) for key in sorted({excitation_key(det, hf) for det in g128})}
     payload = {
         "schema_version": 1, "status": "B7_C2_RANDOM_ANCHOR_READY", "control": "C2_RANK_SPIN_MATCHED_RANDOM", "seed": args.seed,

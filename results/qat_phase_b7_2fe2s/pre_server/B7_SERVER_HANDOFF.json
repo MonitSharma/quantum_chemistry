@@ -21,7 +21,8 @@
     "C0_G128": {"status": "FROZEN_REFERENCE_ONLY", "reference": "results/qat_phase_b7_2fe2s/b6_reference/B6_REFERENCE.json"},
     "C1_G8_D32": {"manifest": "results/qat_phase_b7_2fe2s/pre_server/C1_G8_D32.json", "archive": "results/qat_phase_b5_2fe2s/local_sampling/canonical_givens_double_sparse_g8_d32_10k.npz", "candidate": "canonical_g8_d32_s0.3"},
     "C2_RANK_SPIN_MATCHED_RANDOM": {"seed_plan": "results/qat_phase_b7_2fe2s/pre_server/C2_SEEDS.json", "materialized_seed": 0, "manifest": "results/qat_phase_b7_2fe2s/controls/C2_RANK_SPIN_MATCHED_RANDOM_seed0.json"},
-    "C3_HAMILTONIAN_PERTURBATIVE": {"manifest": "results/qat_phase_b7_2fe2s/controls/C3_HAMILTONIAN_PERTURBATIVE.json", "score": "abs(H_ai*c_i)/max(abs(E-H_aa),1e-12), HF source c_i=1"}
+    "C3_HAMILTONIAN_PERTURBATIVE": {"manifest": "results/qat_phase_b7_2fe2s/controls/C3_HAMILTONIAN_PERTURBATIVE.json", "score": "abs(H_ai*c_i)/max(abs(E-H_aa),1e-12), HF source c_i=1"},
+    "C_CHEAP": {"manifest": "results/qat_phase_b7_2fe2s/controls/C_CHEAP.json", "status": "PREPARED_ONLY_NOT_EXECUTED"}
   },
   "launcher": "scripts/qat_phase_b7/run_server_controls.sh",
   "numerical_gate": "scripts/qat_phase_b7/validate_b7_gate.py",

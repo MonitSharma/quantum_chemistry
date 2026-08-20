@@ -26,6 +26,10 @@ C3 is purely classical. Starting from Hartree–Fock, it enumerates exact Hamilt
 
 with `c_i = 1` for the HF source, then breaks ties by determinant alpha/beta bitstrings. The proposal cost, candidate count, coupling evaluations, and diagonal evaluations are recorded in its manifest. C3 does not read the G128 archive or frozen K25 coefficients.
 
+### C_CHEAP
+
+`C_CHEAP` is prepared-only infrastructure. It unions bounded inexpensive families—strong Hamiltonian coupling, perturbative importance, and a low-cost connected pool—while retaining family membership and hashes. It is not a server control yet; later `S_G128 \\ C_CHEAP` analysis must use this frozen union without post-hoc adaptation.
+
 ## Fairness and gates
 
 All executed controls use the same Hamiltonian, 15/15 sector, 500 anchors, K=10,000 target, 1,000 batch, 1,000 coefficient core, EN_TOP_B policy, and deterministic merge/order policy. The B7 numerical gate requires returned basis size 10,000, terminal `target_reached`, residual below `1e-9`, exact Hamiltonian SHA, source/proposal hash, and zero provider/emulator/physical usage.

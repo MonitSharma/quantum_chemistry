@@ -13,6 +13,7 @@ C1 = ROOT / "results/qat_phase_b7_2fe2s/pre_server/C1_G8_D32.json"
 C2_SEEDS = ROOT / "results/qat_phase_b7_2fe2s/pre_server/C2_SEEDS.json"
 C3 = ROOT / "results/qat_phase_b7_2fe2s/controls/C3_HAMILTONIAN_PERTURBATIVE.json"
 C2 = ROOT / "results/qat_phase_b7_2fe2s/controls/C2_RANK_SPIN_MATCHED_RANDOM_seed0.json"
+C_CHEAP = ROOT / "results/qat_phase_b7_2fe2s/controls/C_CHEAP.json"
 EXPECTED_FCIDUMP = "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7"
 EXPECTED_C1 = "98535891b5c3ecb98acdb5cc59c7a90fd969122a4cbd694f998f79f1eefe5ec8"
 
@@ -42,9 +43,9 @@ def main() -> int:
     c1_archive = ROOT / c1["archive"]
     if sha(c1_archive) != EXPECTED_C1 or c1.get("archive_sha256") != EXPECTED_C1:
         errors.append("C1 archive hash mismatch")
-    if not C2.exists() or not C3.exists() or not C2_SEEDS.exists():
+    if not C2.exists() or not C3.exists() or not C_CHEAP.exists() or not C2_SEEDS.exists():
         errors.append("B7 control manifests are incomplete")
-    for artifact in (C1, C2_SEEDS, C2, C3):
+    for artifact in (C1, C2_SEEDS, C2, C3, C_CHEAP):
         payload = json.loads(artifact.read_text(encoding="utf-8"))
         if any(int(payload.get(key, 0)) != 0 for key in ("provider_calls", "emulator_hqc", "physical_hqc")):
             errors.append(f"{artifact.name} resource ledger is nonzero")
