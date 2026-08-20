@@ -61,6 +61,7 @@ def test_b7_launcher_is_single_stage_physical_core_and_fail_closed():
     text = LAUNCHER.read_text(encoding="utf-8")
     assert 'DRY_RUN="${DRY_RUN:-1}"' in text
     assert "numactl --physcpubind=0-17 --membind=0" in text
+    assert 'OUT="${QAT_B7_OUT:-$ROOT/results/qat_phase_b7_2fe2s/server}"' in text
     assert "for seed" not in text and "for SEED" not in text
     result = subprocess.run(["bash", "-c", f"CONTROL=UNKNOWN bash {shlex.quote(bash_path(LAUNCHER))}"], cwd=ROOT, capture_output=True, text=True)
     assert result.returncode != 0 and "unknown B7 control" in result.stderr
