@@ -20,7 +20,7 @@ C2 samples determinant identities from exact particle-sector spin pools using de
 
 ### C3_HAMILTONIAN_PERTURBATIVE
 
-C3 is purely classical. Starting from Hartree–Fock, it enumerates exact Hamiltonian-connected candidates and ranks them by
+C3 is a cheap single-reference Hamiltonian/perturbative control, not a strong ASCI/HCI/CIPSI baseline. Starting from Hartree–Fock, it enumerates exact Hamiltonian-connected candidates and ranks them by
 
 `abs(H_ai * c_i) / max(abs(E - H_aa), 1e-12)`
 
@@ -35,6 +35,8 @@ with `c_i = 1` for the HF source, then breaks ties by determinant alpha/beta bit
 All executed controls use the same Hamiltonian, 15/15 sector, 500 anchors, K=10,000 target, 1,000 batch, 1,000 coefficient core, EN_TOP_B policy, and deterministic merge/order policy. The B7 numerical gate requires returned basis size 10,000, terminal `target_reached`, residual below `1e-9`, exact Hamiltonian SHA, source/proposal hash, and zero provider/emulator/physical usage.
 
 There is no B7 K25 extension and no automatic K25 promotion. The launcher executes one control per invocation, defaults to dry-run, refuses unknown controls or missing artifacts, and uses `numactl --physcpubind=0-17 --membind=0` with BLAS/OpenMP threads set to one.
+
+A future C4 strong classical SCI baseline is mandatory before any quantum-discovery or quantum-advantage claim. B7 numerical completion is not scientific GO; K50 and provider/QPU execution remain HOLD.
 
 Dry-run examples:
 

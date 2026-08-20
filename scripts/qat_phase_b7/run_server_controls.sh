@@ -41,6 +41,10 @@ case "$CONTROL" in
     ;;
   *) echo "REFUSED: unknown B7 control $CONTROL" >&2; exit 2 ;;
 esac
+if [[ "$CONTROL" != "C2_RANK_SPIN_MATCHED_RANDOM" && "$SEED" != "0" ]]; then
+  echo "REFUSED: SEED is only meaningful for C2_RANK_SPIN_MATCHED_RANDOM" >&2
+  exit 2
+fi
 [[ -f "$SAMPLES" && -f "$SOURCE" ]] || { echo "REFUSED: missing control artifact $SAMPLES or $SOURCE" >&2; exit 2; }
 OUTPUT="$OUT/${CONTROL}_seed${SEED}.json"
 CHECKPOINT="$OUT/${CONTROL}_seed${SEED}.checkpoint.json"

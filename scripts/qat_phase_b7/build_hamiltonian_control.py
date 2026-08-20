@@ -42,26 +42,28 @@ def main() -> int:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--archive-output", type=Path, required=True)
     args = parser.parse_args()
+    output_path = (args.output if args.output.is_absolute() else ROOT / args.output).resolve()
+    archive_output = (args.archive_output if args.archive_output.is_absolute() else ROOT / args.archive_output).resolve()
     if sha256_path(FCIDUMP) != EXPECTED_FCIDUMP_SHA256:
         parser.error("canonical FCIDUMP hash mismatch")
     anchors, proposals = build_control()
     hf = get_hf_determinant(*NELEC)
     proposal_records = proposals
     archive_name = "C3_HAMILTONIAN_PERTURBATIVE"
-    args.archive_output.parent.mkdir(parents=True, exist_ok=True)
-    np.savez_compressed(args.archive_output, **{archive_name: np.asarray([det.to_sqd_convention(NORB) for det in anchors], dtype=np.uint8)})
+    archive_output.parent.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(archive_output, **{archive_name: np.asarray([det.to_sqd_convention(NORB) for det in anchors], dtype=np.uint8)})
     payload = {
         "schema_version": 1, "status": "B7_C3_HAMILTONIAN_CONTROL_READY", "control": "C3_HAMILTONIAN_PERTURBATIVE", "system": "2fe_2s_30e_20o",
         "canonical_fcidump_sha256": EXPECTED_FCIDUMP_SHA256, "anchor_size": ANCHOR_SIZE, "target_size": 10000, "batch_size": BATCH_SIZE, "coefficient_core": COEFFICIENT_CORE, "method": METHOD,
         "initial_anchor_hash": ordered_determinant_hash(anchors), "determinants": [determinant_dict(det) for det in anchors], "rank_summary": rank_summary(anchors, hf),
         "proposal_score": "abs(H_ai * c_i) / max(abs(E - H_aa), 1e-12), with i=HF, c_i=1; deterministic score desc then alpha/beta",
-        "proposal_cost": {"candidate_count": len(proposals), "coupling_evaluations": len(proposals), "diagonal_evaluations": len(proposals), "source": "exact canonical Hamiltonian only"},
-        "source_proposal_hash": canonical_sha256(proposal_records), "proposal_candidates": proposal_records, "overlap_against_c0_g128": overlap_metrics(anchors, determinants_from_manifest()[:ANCHOR_SIZE], hf),
-        "archive": str(args.archive_output), "archive_candidate": archive_name, "source_commit": subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip(), "environment": {"python": platform.python_version()},
+        "initial_proposal_cost": {"candidate_count": len(proposals), "coupling_evaluations": len(proposals), "diagonal_evaluations": len(proposals), "source": "exact canonical Hamiltonian only"},
+        "source_proposal_hash": canonical_sha256([determinant_dict(det) for det in anchors]), "proposal_list_sha256": canonical_sha256(proposal_records), "proposal_candidates": proposal_records, "overlap_against_c0_g128": overlap_metrics(anchors, determinants_from_manifest()[:ANCHOR_SIZE], hf),
+        "archive": str(archive_output.relative_to(ROOT)), "archive_candidate": archive_name, "archive_sha256": sha256_path(archive_output), "source_commit": subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip(), "environment": {"python": platform.python_version()},
         "provider_calls": 0, "emulator_hqc": 0, "physical_hqc": 0,
     }
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return 0
 
 

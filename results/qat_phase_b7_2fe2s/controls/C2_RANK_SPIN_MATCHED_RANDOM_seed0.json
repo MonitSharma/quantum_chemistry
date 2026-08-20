@@ -2,6 +2,7 @@
   "anchor_size": 500,
   "archive": "results\\qat_phase_b7_2fe2s\\controls\\C2_RANK_SPIN_MATCHED_RANDOM_seed0.npz",
   "archive_candidate": "C2_RANK_SPIN_MATCHED_RANDOM_seed0",
+  "archive_sha256": "cf811b004278cc997535eeff944fb108041e8b7762b8a49eea69ccc9227245ea",
   "batch_size": 1000,
   "canonical_fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
   "coefficient_core": 1000,
@@ -2014,6 +2015,10 @@
   },
   "g128_anchor_hash": "119d1aaad682fcf2abb6cb3f282e82e6c289f5ed90ecf633449c12f8564a0cb5",
   "initial_anchor_hash": "5b96502f9c7f4c3ca6ddde5f2b412f072fd086c27faf910dc9c4aa8dd18dfd4e",
+  "initial_proposal_cost": {
+    "candidate_evaluations": null,
+    "status": "external frozen random-anchor construction"
+  },
   "method": "EN_TOP_B",
   "overlap_against_c0_g128": {
     "anchor_intersection_count": 4,
@@ -2076,7 +2081,7 @@
   },
   "schema_version": 1,
   "seed": 0,
-  "source_commit": "550e951e8037c38a607a7dd3e97b7d9092003398",
+  "source_commit": "15e905c93af0b8f180609736719fa1de058ee02e",
   "source_proposal_hash": "dcc004493489e85abc4d34606dd8957f5aeb941fda5b62024e5972ea572f1f91",
   "source_provenance": {
     "b6_k10_manifest": "qat_phase_b7_2fe2s\\b6_reference\\k10\\s1_g128_k10000_determinants.json",

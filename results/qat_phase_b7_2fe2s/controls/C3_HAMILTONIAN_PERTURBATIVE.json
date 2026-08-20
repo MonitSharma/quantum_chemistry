@@ -2,6 +2,7 @@
   "anchor_size": 500,
   "archive": "results\\qat_phase_b7_2fe2s\\controls\\C3_HAMILTONIAN_PERTURBATIVE.npz",
   "archive_candidate": "C3_HAMILTONIAN_PERTURBATIVE",
+  "archive_sha256": "5c1f9644aa654f0ef38a5effe77cc8532f15bef6475e59b1d7d06a436d73055e",
   "batch_size": 1000,
   "canonical_fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
   "coefficient_core": 1000,
@@ -2013,6 +2014,12 @@
     "python": "3.11.5"
   },
   "initial_anchor_hash": "c4156f9b4222b883c0208e0fabadc410de9bca6691efa88788b715663897d4dc",
+  "initial_proposal_cost": {
+    "candidate_count": 7875,
+    "coupling_evaluations": 7875,
+    "diagonal_evaluations": 7875,
+    "source": "exact canonical Hamiltonian only"
+  },
   "method": "EN_TOP_B",
   "overlap_against_c0_g128": {
     "anchor_intersection_count": 20,
@@ -72937,12 +72944,7 @@
       "score": 4.319981032032843e-09
     }
   ],
-  "proposal_cost": {
-    "candidate_count": 7875,
-    "coupling_evaluations": 7875,
-    "diagonal_evaluations": 7875,
-    "source": "exact canonical Hamiltonian only"
-  },
+  "proposal_list_sha256": "6eea34b8e7aa19cfef876102232ae98e8e852eb6b93b4493dd93666f73b30558",
   "proposal_score": "abs(H_ai * c_i) / max(abs(E - H_aa), 1e-12), with i=HF, c_i=1; deterministic score desc then alpha/beta",
   "provider_calls": 0,
   "rank_summary": {
@@ -72958,8 +72960,8 @@
     }
   },
   "schema_version": 1,
-  "source_commit": "59fa641e185390f74ec3462a778f06ab0317484a",
-  "source_proposal_hash": "6eea34b8e7aa19cfef876102232ae98e8e852eb6b93b4493dd93666f73b30558",
+  "source_commit": "15e905c93af0b8f180609736719fa1de058ee02e",
+  "source_proposal_hash": "2388f530b6f668460ff8d25c707baf6440f0bab6a870c4b2d5937ffbe8b17ba6",
   "status": "B7_C3_HAMILTONIAN_CONTROL_READY",
   "system": "2fe_2s_30e_20o",
   "target_size": 10000

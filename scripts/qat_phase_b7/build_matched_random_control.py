@@ -74,13 +74,15 @@ def main() -> int:
     args = parser.parse_args()
     if args.seed < 0:
         parser.error("seed must be non-negative")
+    output_path = (args.output if args.output.is_absolute() else ROOT / args.output).resolve()
+    archive_output = (args.archive_output if args.archive_output.is_absolute() else ROOT / args.archive_output).resolve()
     g128 = determinants_from_manifest(B6_K10_MANIFEST)[:ANCHOR_SIZE]
     anchors = build_control(args.seed, g128)
     hf = get_hf_determinant(*NELEC)
     archive_name = f"C2_RANK_SPIN_MATCHED_RANDOM_seed{args.seed}"
     samples = np.asarray([det.to_sqd_convention(NORB) for det in anchors], dtype=np.uint8)
-    args.archive_output.parent.mkdir(parents=True, exist_ok=True)
-    np.savez_compressed(args.archive_output, **{archive_name: samples})
+    archive_output.parent.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(archive_output, **{archive_name: samples})
     source = {"b6_k10_manifest": str(B6_K10_MANIFEST.relative_to(B6_K10_MANIFEST.parents[3])), "b6_k10_manifest_sha256": sha256_path(B6_K10_MANIFEST), "seed": args.seed, "stratification": "(total excitation rank, alpha excitation rank, beta excitation rank, mixed-spin, n_alpha, n_beta)", "stratum_counts": {"|".join(map(str, key)): count for key, count in sorted(((excitation_key(det, hf), 0) for det in g128), key=lambda item: item[0])}}
     source["stratum_counts"] = {"|".join(map(str, key)): sum(excitation_key(det, hf) == key for det in g128) for key in sorted({excitation_key(det, hf) for det in g128})}
     payload = {
@@ -89,12 +91,13 @@ def main() -> int:
         "anchor_size": ANCHOR_SIZE, "target_size": 10000, "batch_size": 1000, "coefficient_core": 1000, "method": "EN_TOP_B", "workers_policy": "server-controlled; deterministic merge/order",
         "initial_anchor_hash": ordered_determinant_hash(anchors), "g128_anchor_hash": ordered_determinant_hash(g128), "determinants": [determinant_dict(det) for det in anchors],
         "rank_summary": rank_summary(anchors, hf), "source_provenance": source, "source_proposal_hash": canonical_sha256([determinant_dict(det) for det in anchors]),
-        "overlap_against_c0_g128": overlap_metrics(anchors, g128, hf), "archive": str(args.archive_output), "archive_candidate": archive_name,
+        "overlap_against_c0_g128": overlap_metrics(anchors, g128, hf), "archive": str(archive_output.relative_to(ROOT)), "archive_candidate": archive_name, "archive_sha256": sha256_path(archive_output),
+        "initial_proposal_cost": {"status": "external frozen random-anchor construction", "candidate_evaluations": None},
         "source_commit": subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip(), "environment": {"python": platform.python_version()},
         "provider_calls": 0, "emulator_hqc": 0, "physical_hqc": 0,
     }
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return 0
 
 

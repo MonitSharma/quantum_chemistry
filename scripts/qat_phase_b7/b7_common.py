@@ -16,6 +16,7 @@ ANCHOR_SIZE = 500
 BATCH_SIZE = 1_000
 COEFFICIENT_CORE = 1_000
 METHOD = "EN_TOP_B"
+EXECUTABLE_CONTROLS = {"C1_G8_D32", "C2_RANK_SPIN_MATCHED_RANDOM", "C3_HAMILTONIAN_PERTURBATIVE"}
 FCIDUMP = ROOT / "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump"
 G128_ARCHIVE = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/dice_guided_training_path_high_angle_screen_v2.npz"
 G8_D32_ARCHIVE = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/canonical_givens_double_sparse_g8_d32_10k.npz"
@@ -65,6 +66,60 @@ def load_archive_ordering(path: Path, candidate: str):
         raise ValueError(f"expected {2 * NORB}-bit samples, got {samples.shape}")
     canonical = np.asarray([Determinant.from_sqd_convention(row).to_bool_array(NORB) for row in samples], dtype=bool)
     return rank_quantum_samples(canonical, nelec=NELEC)[0]
+
+
+def validate_control_source(manifest_path: Path) -> dict:
+    """Bind one manifest to its actual NPZ bytes and decoded first-500 order."""
+    from chemistry.budget_sqd.fixed_budget import ordered_determinant_hash
+
+    manifest_path = manifest_path.resolve()
+    try:
+        manifest_rel = manifest_path.relative_to(ROOT)
+    except ValueError as exc:
+        raise ValueError("control manifest is outside repository") from exc
+    payload = json.loads(manifest_path.read_text(encoding="utf-8"))
+    control = payload.get("control")
+    if control not in EXECUTABLE_CONTROLS:
+        raise ValueError(f"control is not executable: {control}")
+    archive_value = payload.get("archive")
+    candidate = payload.get("archive_candidate")
+    expected_archive_sha = payload.get("archive_sha256")
+    expected_anchor_hash = payload.get("initial_anchor_hash")
+    expected_source_hash = payload.get("source_proposal_hash")
+    if not all((archive_value, candidate, expected_archive_sha, expected_anchor_hash, expected_source_hash)):
+        raise ValueError("control manifest is missing archive binding fields")
+    archive_path = Path(archive_value)
+    archive_path = (archive_path if archive_path.is_absolute() else ROOT / archive_path).resolve()
+    if not archive_path.exists():
+        raise ValueError(f"control archive is missing: {archive_path}")
+    actual_archive_sha = sha256_path(archive_path)
+    if actual_archive_sha != expected_archive_sha:
+        raise ValueError("control archive SHA256 does not match manifest")
+    ordering = load_archive_ordering(archive_path, candidate)
+    anchors = ordering[:ANCHOR_SIZE]
+    if len(anchors) != ANCHOR_SIZE or len(set(anchors)) != ANCHOR_SIZE:
+        raise ValueError("control archive has fewer than 500 unique valid anchors")
+    actual_anchor_hash = ordered_determinant_hash(anchors)
+    if actual_anchor_hash != expected_anchor_hash:
+        raise ValueError("decoded control anchor hash does not match manifest")
+    actual_source_hash = canonical_sha256([determinant_dict(det) for det in anchors])
+    if actual_source_hash != expected_source_hash:
+        raise ValueError("decoded control source/proposal hash does not match manifest")
+    manifest_determinants = payload.get("determinants")
+    if manifest_determinants is not None and manifest_determinants[:ANCHOR_SIZE] != [determinant_dict(det) for det in anchors]:
+        raise ValueError("manifest determinant ordering does not match decoded archive ordering")
+    return {
+        "control": control,
+        "control_manifest": manifest_rel.as_posix(),
+        "control_manifest_sha256": sha256_path(manifest_path),
+        "archive": archive_path.relative_to(ROOT).as_posix(),
+        "archive_sha256": actual_archive_sha,
+        "archive_candidate": candidate,
+        "verified_initial_anchor_hash": actual_anchor_hash,
+        "source_proposal_hash": actual_source_hash,
+        "initial_proposal_cost": payload.get("initial_proposal_cost", payload.get("proposal_cost")),
+        "overlap_against_c0_g128": payload.get("overlap_against_c0_g128"),
+    }
 
 
 def excitation_key(det, hf) -> tuple[int, int, int, int, int, int]:

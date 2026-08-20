@@ -1,11 +1,13 @@
 {
   "branch": "research/b7-matched-controls",
   "emulator_hqc": 0,
-  "errors": [],
-  "execution_commit": "bf07520f4cb633238b19fb39533338ac786d6ec8",
+  "errors": [
+    "handoff execution commit mismatch"
+  ],
+  "execution_commit": "15e905c93af0b8f180609736719fa1de058ee02e",
   "physical_hqc": 0,
   "provider_calls": 0,
   "schema_version": 1,
-  "status": "PASS",
-  "validated_head": "bf07520f4cb633238b19fb39533338ac786d6ec8"
+  "status": "FAIL",
+  "validated_head": "15e905c93af0b8f180609736719fa1de058ee02e"
 }

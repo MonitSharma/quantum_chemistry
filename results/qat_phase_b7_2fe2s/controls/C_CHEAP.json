@@ -6029,11 +6029,11 @@
     "strong_hamiltonian_coupling": 500
   },
   "physical_hqc": 0,
-  "policy": "union only; no execution or post-hoc selection; future S_G128\\S_C_cheap analysis must use this frozen source",
+  "policy": "union only; no execution or post-hoc selection; low_cost_connected_pool means excitation rank <= 2 relative to HF; future S_G128\\S_C_cheap analysis must use this frozen source",
   "provider_calls": 0,
   "schema_version": 1,
   "source": "C3_HAMILTONIAN_PERTURBATIVE",
-  "source_proposal_hash": "6eea34b8e7aa19cfef876102232ae98e8e852eb6b93b4493dd93666f73b30558",
+  "source_proposal_hash": "2388f530b6f668460ff8d25c707baf6440f0bab6a870c4b2d5937ffbe8b17ba6",
   "status": "B7_C_CHEAP_PREPARED",
   "top_per_family": 500,
   "union_count": 565,
