@@ -1,0 +1,45 @@
+"""Fail-closed validation and gate writing for frozen server stages."""
+from __future__ import annotations
+import json, sys
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[2]
+EXPECTED_FCIDUMP = "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7"
+EXPECTED_SAMPLE = "dc10eab91f9a320067723b87208565fb5369ad67a8795c59a48ee5164e4d7eb7"
+EXPECTED_E = -116.41886630099515
+EXPECTED_HASH = "aa938272e38572213745d7670edb275566326e55db52e1a018391c6696eecf3d"
+
+def load(path): return json.loads(Path(path).read_text(encoding="utf-8"))
+def fail(message): raise SystemExit(f"REFUSED: {message}")
+def validate_common(payload):
+    for key in ("provider_calls", "emulator_hqc", "physical_hqc"):
+        if int(payload.get(key, 0)) != 0: fail(f"{key} is nonzero")
+    if payload.get("canonical_fcidump_sha256") != EXPECTED_FCIDUMP: fail("FCIDUMP hash mismatch")
+    if payload.get("sample_archive_sha256") != EXPECTED_SAMPLE: fail("sample archive hash mismatch")
+    if payload.get("candidate") != "dice_path_G128_L2_A0.2": fail("candidate mismatch")
+    for key, value in {"anchor_size": 500, "batch_size": 1000, "coefficient_core": 1000, "method": "EN_TOP_B"}.items():
+        if payload.get(key) != value: fail(f"{key} mismatch")
+
+def main() -> int:
+    if len(sys.argv) < 3: fail("usage: validate_server_gate.py s0|gate|promotion path [gate-name]")
+    kind, path = sys.argv[1], Path(sys.argv[2])
+    if kind == "gate":
+        payload = load(path)
+        if payload.get("status") not in {"PASS", "GO"}: fail("gate artifact is not PASS/GO")
+        print(f"PASS {path}"); return 0
+    payload = load(path); validate_common(payload)
+    if kind == "s0":
+        if payload.get("target_size") != 5000 or abs(float(payload.get("final_energy_Eh")) - EXPECTED_E) > 1e-9: fail("S0 energy/target mismatch")
+        if payload.get("basis_hash_ordered") != EXPECTED_HASH: fail("S0 determinant hash mismatch")
+        output = path.parent / "gates" / "S0_PASS.json"; output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(json.dumps({"status": "PASS", "stage": "S0", "result": str(path.relative_to(ROOT)), "energy_Eh": payload["final_energy_Eh"], "basis_hash_ordered": payload["basis_hash_ordered"]}, indent=2) + "\n", encoding="utf-8")
+        print(f"S0 PASS {output}"); return 0
+    if kind == "promotion":
+        name = sys.argv[3] if len(sys.argv) > 3 else fail("promotion gate name required")
+        if payload.get("target_size") not in (10000, 25000): fail("unexpected promotion target")
+        if payload.get("final_residual_norm") is None or float(payload["final_residual_norm"]) >= 1e-9: fail("residual gate failed")
+        output = path.parent / "gates" / name; output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(json.dumps({"status": "GO", "stage": name, "result": str(path.relative_to(ROOT)), "target_size": payload["target_size"], "basis_hash_ordered": payload.get("basis_hash_ordered")}, indent=2) + "\n", encoding="utf-8")
+        print(f"GO {output}"); return 0
+    fail(f"unknown kind {kind}")
+
+if __name__ == "__main__": raise SystemExit(main())
