@@ -158,3 +158,22 @@ def test_incremental_checkpoint_restart_round_trips(tmp_path):
     assert first[4][0]["candidate_generation_s"] >= 0.0
     assert first[4][0]["merge_s"] >= 0.0
     assert first[4][0]["diagonalization_s"] >= 0.0
+
+
+def test_incremental_full_recovery_serial_parallel_match():
+    from scripts.qat_phase_b5.run_incremental_higher_rank_recovery import run_recovery
+    rng = np.random.default_rng(46); norb = 4
+    h1e = rng.normal(size=(norb, norb)); h1e = (h1e + h1e.T) / 2
+    eri = rng.normal(size=(norb, norb, norb, norb)); hf = get_hf_determinant(2, 2)
+    kwargs = dict(method="EN_TOP_B", target_size=12, batch_size=4, coefficient_core=4, max_iterations=3)
+    serial = run_recovery([hf], h1e, eri, 0.0, workers=1, **kwargs)
+    parallel = run_recovery([hf], h1e, eri, 0.0, workers=2, **kwargs)
+    assert serial[0] == parallel[0]
+    assert abs(serial[2] - parallel[2]) <= 1e-10
+    assert serial[3] == parallel[3]
+
+
+def test_invalid_checkpoint_provenance_fails_loudly():
+    from scripts.qat_phase_b5.run_incremental_higher_rank_recovery import validate_checkpoint_payload
+    with pytest.raises(RuntimeError, match="provenance mismatch"):
+        validate_checkpoint_payload({"provenance": {"commit": "old"}, "determinants": [], "basis_hash_ordered": ""}, {"commit": "new"})

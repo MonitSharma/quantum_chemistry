@@ -54,6 +54,15 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def validate_checkpoint_payload(payload: dict, provenance: dict) -> None:
+    """Fail closed before reconstructing a selected-CI restart."""
+    if payload.get("provenance") != provenance:
+        raise RuntimeError("checkpoint provenance mismatch; refusing restart")
+    determinants = [Determinant(int(x["alpha"]), int(x["beta"])) for x in payload.get("determinants", [])]
+    if payload.get("basis_hash_ordered") != ordered_determinant_hash(determinants):
+        raise RuntimeError("checkpoint determinant hash mismatch; refusing restart")
+
+
 class IncrementalHamiltonian:
     """Sparse selected-space Hamiltonian with append-only row construction."""
 
@@ -249,10 +258,7 @@ def main() -> int:
         if checkpoint is None or not checkpoint.exists():
             parser.error("--resume requires an existing --checkpoint")
         resume_payload = json.loads(checkpoint.read_text(encoding="utf-8"))
-        if resume_payload.get("provenance") != provenance:
-            raise RuntimeError("checkpoint provenance mismatch; refusing restart")
-        if resume_payload.get("basis_hash_ordered") != ordered_determinant_hash([Determinant(int(x["alpha"]), int(x["beta"])) for x in resume_payload["determinants"]]):
-            raise RuntimeError("checkpoint determinant hash mismatch; refusing restart")
+        validate_checkpoint_payload(resume_payload, provenance)
     dets, records, final_energy, final_residual, iteration_metrics = run_recovery(anchor, h1e, eri, ecore, method=args.method, target_size=args.target_size, batch_size=args.batch_size, coefficient_core=args.coefficient_core, max_iterations=args.max_iterations, workers=args.workers, checkpoint=checkpoint, checkpoint_provenance=provenance, resume_payload=resume_payload)
     basis_hash = ordered_determinant_hash(dets)
     hf = get_hf_determinant(*NELEC)
