@@ -7,6 +7,7 @@ EXPECTED_FCIDUMP = "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8
 EXPECTED_SAMPLE = "dc10eab91f9a320067723b87208565fb5369ad67a8795c59a48ee5164e4d7eb7"
 EXPECTED_E = -116.41886630099515
 EXPECTED_HASH = "aa938272e38572213745d7670edb275566326e55db52e1a018391c6696eecf3d"
+EXPECTED_K10_CHECKPOINT_SHA256 = "cfa66626bba8ad26abd8c9b75481a7f58b19dd25abde7a1a67d1a0a364f6d7f6"
 
 def load(path): return json.loads(Path(path).read_text(encoding="utf-8"))
 def fail(message): raise SystemExit(f"REFUSED: {message}")
@@ -21,6 +22,18 @@ def validate_common(payload):
     if candidate != "dice_path_G128_L2_A0.2": fail("candidate mismatch")
     for key, value in {"anchor_size": 500, "batch_size": 1000, "coefficient_core": 1000, "method": "EN_TOP_B"}.items():
         if payload.get(key) != value: fail(f"{key} mismatch")
+
+
+def validate_promotion(payload):
+    target_size = payload.get("target_size")
+    if target_size not in (10000, 25000): fail("unexpected promotion target")
+    if payload.get("final_residual_norm") is None or float(payload["final_residual_norm"]) >= 1e-9: fail("residual gate failed")
+    if target_size == 25000:
+        extension = payload.get("extension") or {}
+        if extension.get("parent_target_size") != 10000 or extension.get("target_size") != 25000: fail("K25 extension metadata mismatch")
+        if extension.get("parent_checkpoint_sha256") != EXPECTED_K10_CHECKPOINT_SHA256: fail("K25 parent checkpoint SHA mismatch")
+        if not extension.get("parent_basis_hash") or extension.get("parent_final_energy_Eh") is None or not extension.get("parent_iteration_history_sha256"):
+            fail("K25 extension provenance incomplete")
 
 def main() -> int:
     if len(sys.argv) < 3: fail("usage: validate_server_gate.py s0|gate|promotion path [gate-name]")
@@ -47,8 +60,7 @@ def main() -> int:
         print(f"S0 PASS {output}"); return 0
     if kind == "promotion":
         name = sys.argv[3] if len(sys.argv) > 3 else fail("promotion gate name required")
-        if payload.get("target_size") not in (10000, 25000): fail("unexpected promotion target")
-        if payload.get("final_residual_norm") is None or float(payload["final_residual_norm"]) >= 1e-9: fail("residual gate failed")
+        validate_promotion(payload)
         output = path.parent / "gates" / name; output.parent.mkdir(parents=True, exist_ok=True)
         output.write_text(json.dumps({"status": "GO", "stage": name, "result": str(relative_result), "target_size": payload["target_size"], "basis_hash_ordered": payload.get("basis_hash_ordered")}, indent=2) + "\n", encoding="utf-8")
         print(f"GO {output}"); return 0

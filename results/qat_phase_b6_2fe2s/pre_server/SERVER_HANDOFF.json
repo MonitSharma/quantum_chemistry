@@ -45,7 +45,7 @@
     "S1_K25000_requires": "S1_K10000_GO.json",
     "S1_K50000_requires": "S1_K25000_GO.json",
     "missing_gate_action": "REFUSE",
-    "promotion_policy": "independent_runs; no checkpoint target-size promotion is used"
+    "promotion_policy": "S1_K25000 requires certified --extend-from of the validated K10 checkpoint; fresh K25 recomputation is refused"
   },
   "compressed_candidates": {
     "G48": {"candidate": "dice_path_G48_L2_A0.2", "archive_stage": "S2_PROPOSALS", "archive": "results/qat_phase_b6_2fe2s/server/compressed_G48_G64_proposals.npz", "design_spec": "results/qat_phase_b6_2fe2s/pre_server/dice_compression_screen_1k.json"},

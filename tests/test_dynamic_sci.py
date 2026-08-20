@@ -160,6 +160,32 @@ def test_incremental_checkpoint_restart_round_trips(tmp_path):
     assert first[4][0]["diagonalization_s"] >= 0.0
 
 
+def test_certified_extension_matches_fresh_small_budget_path(tmp_path):
+    from scripts.qat_phase_b5.run_incremental_higher_rank_recovery import run_recovery
+
+    rng = np.random.default_rng(47); norb = 4
+    h1e = rng.normal(size=(norb, norb)); h1e = (h1e + h1e.T) / 2
+    eri = rng.normal(size=(norb, norb, norb, norb)); hf = get_hf_determinant(2, 2)
+    kwargs = dict(method="EN_TOP_B", batch_size=2, coefficient_core=4, max_iterations=8)
+    fresh = run_recovery([hf], h1e, eri, 0.0, target_size=11, **kwargs)
+    parent_checkpoint = tmp_path / "k7.checkpoint.json"
+    parent = run_recovery(
+        [hf], h1e, eri, 0.0, target_size=7, checkpoint=parent_checkpoint,
+        checkpoint_provenance={"target_size": 7, "deterministic_policy": "unit"},
+        **{**kwargs, "max_iterations": 4},
+    )
+    parent_payload = __import__("json").loads(parent_checkpoint.read_text())
+    extended = run_recovery(
+        [hf], h1e, eri, 0.0, target_size=11, resume_payload=parent_payload, **kwargs,
+    )
+    assert extended[0] == fresh[0]
+    assert abs(extended[2] - fresh[2]) < 1e-10
+    assert extended[3] == fresh[3]
+    assert [(r.iteration, r.retained_candidates, r.generated_candidates, r.scored_candidates) for r in extended[1]] == [
+        (r.iteration, r.retained_candidates, r.generated_candidates, r.scored_candidates) for r in fresh[1]
+    ]
+
+
 def test_incremental_full_recovery_serial_parallel_match():
     from scripts.qat_phase_b5.run_incremental_higher_rank_recovery import run_recovery
     rng = np.random.default_rng(46); norb = 4

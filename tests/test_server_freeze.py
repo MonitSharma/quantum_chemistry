@@ -1,5 +1,6 @@
 import json
 import os
+import pytest
 import shlex
 import subprocess
 import sys
@@ -49,6 +50,7 @@ def test_s1_g128_command_is_explicit_and_not_defaulted():
     assert "for k in 10000 25000 50000" not in text
     assert "numactl --physcpubind=0-17 --membind=0" in text
     assert "numactl --cpunodebind=0 --membind=0" not in text
+    assert "--extend-from \"$OUT/s1_g128_k10000.checkpoint.json\"" in text
 
 
 def test_bash_launcher_path_is_native_on_posix():
@@ -117,6 +119,33 @@ def test_gate_accepts_nested_candidate_metadata(tmp_path):
     payload.pop("candidate")
     payload["sample_metadata"] = {"candidate": "dice_path_G128_L2_A0.2"}
     validate_common(payload)
+
+
+def test_k25_gate_rejects_fresh_result_without_extension_metadata():
+    from scripts.qat_phase_b6.validate_server_gate import validate_common, validate_promotion
+
+    payload = _valid_promotion_payload()
+    payload["target_size"] = 25000
+    validate_common(payload)
+    with pytest.raises(SystemExit, match="K25 extension metadata mismatch"):
+        validate_promotion(payload)
+
+
+def test_k25_gate_accepts_certified_extension_metadata():
+    from scripts.qat_phase_b6.validate_server_gate import validate_common, validate_promotion
+
+    payload = _valid_promotion_payload()
+    payload["target_size"] = 25000
+    payload["extension"] = {
+        "parent_target_size": 10000,
+        "target_size": 25000,
+        "parent_checkpoint_sha256": "cfa66626bba8ad26abd8c9b75481a7f58b19dd25abde7a1a67d1a0a364f6d7f6",
+        "parent_basis_hash": "ee7136-test",
+        "parent_final_energy_Eh": -116.44030825255558,
+        "parent_iteration_history_sha256": "history-test",
+    }
+    validate_common(payload)
+    validate_promotion(payload)
 
 
 def test_gate_accepts_repository_relative_result_path(tmp_path):
