@@ -59,7 +59,7 @@ def main() -> int:
         "proposal_score": "abs(H_ai * c_i) / max(abs(E - H_aa), 1e-12), with i=HF, c_i=1; deterministic score desc then alpha/beta",
         "initial_proposal_cost": {"candidate_count": len(proposals), "coupling_evaluations": len(proposals), "diagonal_evaluations": len(proposals), "source": "exact canonical Hamiltonian only"},
         "source_proposal_hash": canonical_sha256([determinant_dict(det) for det in anchors]), "proposal_list_sha256": canonical_sha256(proposal_records), "proposal_candidates": proposal_records, "overlap_against_c0_g128": overlap_metrics(anchors, determinants_from_manifest()[:ANCHOR_SIZE], hf),
-        "archive": str(archive_output.relative_to(ROOT)), "archive_candidate": archive_name, "archive_sha256": sha256_path(archive_output), "source_commit": subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip(), "environment": {"python": platform.python_version()},
+        "archive": archive_output.relative_to(ROOT).as_posix(), "archive_candidate": archive_name, "archive_sha256": sha256_path(archive_output), "source_commit": subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip(), "environment": {"python": platform.python_version()},
         "provider_calls": 0, "emulator_hqc": 0, "physical_hqc": 0,
     }
     output_path.parent.mkdir(parents=True, exist_ok=True)

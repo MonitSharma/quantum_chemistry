@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import ntpath
 from collections import Counter
 from pathlib import Path
 
@@ -88,8 +89,16 @@ def validate_control_source(manifest_path: Path) -> dict:
     expected_source_hash = payload.get("source_proposal_hash")
     if not all((archive_value, candidate, expected_archive_sha, expected_anchor_hash, expected_source_hash)):
         raise ValueError("control manifest is missing archive binding fields")
+    if not isinstance(archive_value, str) or "\\" in archive_value:
+        raise ValueError("control archive path is not canonical POSIX")
+    if ntpath.splitdrive(archive_value)[0] or Path(archive_value).is_absolute():
+        raise ValueError("control archive path must be repository-relative")
     archive_path = Path(archive_value)
-    archive_path = (archive_path if archive_path.is_absolute() else ROOT / archive_path).resolve()
+    archive_path = (ROOT / archive_path).resolve()
+    try:
+        archive_path.relative_to(ROOT)
+    except ValueError as exc:
+        raise ValueError("control archive path is outside repository") from exc
     if not archive_path.exists():
         raise ValueError(f"control archive is missing: {archive_path}")
     actual_archive_sha = sha256_path(archive_path)

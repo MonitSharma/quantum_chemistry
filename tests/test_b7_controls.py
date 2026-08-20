@@ -37,6 +37,8 @@ def test_all_c2_seed_pairs_are_materialized_and_cryptographically_bound():
         manifest = ROOT / f"results/qat_phase_b7_2fe2s/controls/C2_RANK_SPIN_MATCHED_RANDOM_seed{seed}.json"
         archive = ROOT / f"results/qat_phase_b7_2fe2s/controls/C2_RANK_SPIN_MATCHED_RANDOM_seed{seed}.npz"
         assert manifest.exists() and archive.exists()
+        assert "\\" not in json.loads(manifest.read_text())["archive"]
+        assert not Path(json.loads(manifest.read_text())["archive"]).is_absolute()
         verified = validate_control_source(manifest)
         payload = json.loads(manifest.read_text())
         assert payload["archive_sha256"] == verified["archive_sha256"]
@@ -54,6 +56,39 @@ def test_c3_npz_ordering_and_sha_are_bound_to_manifest():
     payload = json.loads(manifest.read_text())
     assert payload["archive_sha256"] == verified["archive_sha256"]
     assert payload["initial_anchor_hash"] == verified["verified_initial_anchor_hash"]
+    assert "\\" not in payload["archive"]
+
+
+def test_all_executable_manifest_archive_paths_are_canonical_and_bound():
+    from scripts.qat_phase_b7.b7_common import validate_control_source
+
+    manifests = [ROOT / "results/qat_phase_b7_2fe2s/pre_server/C1_G8_D32.json"]
+    manifests += sorted((ROOT / "results/qat_phase_b7_2fe2s/controls").glob("C2_RANK_SPIN_MATCHED_RANDOM_seed*.json"))
+    manifests.append(ROOT / "results/qat_phase_b7_2fe2s/controls/C3_HAMILTONIAN_PERTURBATIVE.json")
+    for manifest in manifests:
+        payload = json.loads(manifest.read_text())
+        archive = payload["archive"]
+        assert "\\" not in archive
+        assert not Path(archive).is_absolute()
+        assert not Path(archive).drive
+        assert (ROOT / archive).resolve().is_file()
+        assert validate_control_source(manifest)["archive_sha256"] == payload["archive_sha256"]
+
+
+def test_validator_rejects_noncanonical_archive_paths(tmp_path):
+    from scripts.qat_phase_b7.b7_common import validate_control_source
+
+    source = ROOT / "results/qat_phase_b7_2fe2s/controls/C3_HAMILTONIAN_PERTURBATIVE.json"
+    payload = json.loads(source.read_text())
+    for archive in (payload["archive"].replace("/", "\\"), "../" + payload["archive"], str((ROOT / payload["archive"]).resolve())):
+        payload["archive"] = archive
+        candidate = ROOT / "results/qat_phase_b7_2fe2s/controls/.test_bad_control.json"
+        try:
+            candidate.write_text(json.dumps(payload), encoding="utf-8")
+            with pytest.raises(ValueError, match="canonical POSIX|repository-relative|outside repository"):
+                validate_control_source(candidate)
+        finally:
+            candidate.unlink(missing_ok=True)
 
 
 def test_c2_all_materialized_seeds_match_frozen_strata():

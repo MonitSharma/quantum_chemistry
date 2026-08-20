@@ -1,6 +1,6 @@
 {
   "anchor_size": 500,
-  "archive": "results\\qat_phase_b7_2fe2s\\controls\\C2_RANK_SPIN_MATCHED_RANDOM_seed6.npz",
+  "archive": "results/qat_phase_b7_2fe2s/controls/C2_RANK_SPIN_MATCHED_RANDOM_seed6.npz",
   "archive_candidate": "C2_RANK_SPIN_MATCHED_RANDOM_seed6",
   "archive_sha256": "b9903115cdb5280cba0e4e20a18a02e5e51cb3a8d561b8b853e0d128eb60ed81",
   "batch_size": 1000,
@@ -2084,7 +2084,7 @@
   "source_commit": "15e905c93af0b8f180609736719fa1de058ee02e",
   "source_proposal_hash": "8834e83aa3e0f5f386e8d6cb6c19aa08fd8edc2716f6df7fe26f6ea38f5f51df",
   "source_provenance": {
-    "b6_k10_manifest": "qat_phase_b7_2fe2s\\b6_reference\\k10\\s1_g128_k10000_determinants.json",
+    "b6_k10_manifest": "results/qat_phase_b7_2fe2s/b6_reference/k10/s1_g128_k10000_determinants.json",
     "b6_k10_manifest_sha256": "04d58859b4d38d35fe7ae32c9b3109e1627f62e7c0d0954ef2930a3b8451521e",
     "seed": 6,
     "stratification": "(total excitation rank, alpha excitation rank, beta excitation rank, mixed-spin, n_alpha, n_beta)",

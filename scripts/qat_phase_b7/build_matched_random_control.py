@@ -83,7 +83,7 @@ def main() -> int:
     samples = np.asarray([det.to_sqd_convention(NORB) for det in anchors], dtype=np.uint8)
     archive_output.parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(archive_output, **{archive_name: samples})
-    source = {"b6_k10_manifest": str(B6_K10_MANIFEST.relative_to(B6_K10_MANIFEST.parents[3])), "b6_k10_manifest_sha256": sha256_path(B6_K10_MANIFEST), "seed": args.seed, "stratification": "(total excitation rank, alpha excitation rank, beta excitation rank, mixed-spin, n_alpha, n_beta)", "stratum_counts": {"|".join(map(str, key)): count for key, count in sorted(((excitation_key(det, hf), 0) for det in g128), key=lambda item: item[0])}}
+    source = {"b6_k10_manifest": B6_K10_MANIFEST.relative_to(ROOT).as_posix(), "b6_k10_manifest_sha256": sha256_path(B6_K10_MANIFEST), "seed": args.seed, "stratification": "(total excitation rank, alpha excitation rank, beta excitation rank, mixed-spin, n_alpha, n_beta)", "stratum_counts": {"|".join(map(str, key)): count for key, count in sorted(((excitation_key(det, hf), 0) for det in g128), key=lambda item: item[0])}}
     source["stratum_counts"] = {"|".join(map(str, key)): sum(excitation_key(det, hf) == key for det in g128) for key in sorted({excitation_key(det, hf) for det in g128})}
     payload = {
         "schema_version": 1, "status": "B7_C2_RANDOM_ANCHOR_READY", "control": "C2_RANK_SPIN_MATCHED_RANDOM", "seed": args.seed,
@@ -91,7 +91,7 @@ def main() -> int:
         "anchor_size": ANCHOR_SIZE, "target_size": 10000, "batch_size": 1000, "coefficient_core": 1000, "method": "EN_TOP_B", "workers_policy": "server-controlled; deterministic merge/order",
         "initial_anchor_hash": ordered_determinant_hash(anchors), "g128_anchor_hash": ordered_determinant_hash(g128), "determinants": [determinant_dict(det) for det in anchors],
         "rank_summary": rank_summary(anchors, hf), "source_provenance": source, "source_proposal_hash": canonical_sha256([determinant_dict(det) for det in anchors]),
-        "overlap_against_c0_g128": overlap_metrics(anchors, g128, hf), "archive": str(archive_output.relative_to(ROOT)), "archive_candidate": archive_name, "archive_sha256": sha256_path(archive_output),
+        "overlap_against_c0_g128": overlap_metrics(anchors, g128, hf), "archive": archive_output.relative_to(ROOT).as_posix(), "archive_candidate": archive_name, "archive_sha256": sha256_path(archive_output),
         "initial_proposal_cost": {"status": "external frozen random-anchor construction", "candidate_evaluations": None},
         "source_commit": subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip(), "environment": {"python": platform.python_version()},
         "provider_calls": 0, "emulator_hqc": 0, "physical_hqc": 0,

@@ -47,3 +47,7 @@ DRY_RUN=1 CONTROL=C3_HAMILTONIAN_PERTURBATIVE TARGET=10000 MODE=independent bash
 ```
 
 No B7 server execution, provider call, emulator HQC, or physical HQC execution is performed by the pre-server package.
+
+## Portability audit
+
+Execution snapshot `964ab1b205abbfc63ba9529be53a8c5c9d195ed9` passed the local Windows validation, but Linux preflight exposed OS-dependent backslashes in persisted JSON provenance paths. No recovery or control execution occurred and no provider/QPU resource was used. The scientific C1/C2/C3 proposal artifacts and NPZ bytes were unchanged; the path serialization and validator checks were corrected before the first B7 server experiment.
