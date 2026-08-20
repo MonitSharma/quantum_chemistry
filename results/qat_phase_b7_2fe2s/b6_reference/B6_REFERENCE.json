@@ -1,0 +1,72 @@
+{
+  "b6_metadata_commit": "cda09107c3f82066a7ff5c6e7a88c409fa48b934",
+  "canonical_fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+  "k10": {
+    "basis_hash_ordered": "ee7136f51379df1f90d63800ead9e8ee145102a3e9d435584da8fc1a44e48610",
+    "basis_size": 10000,
+    "checkpoint_sha256": "cfa66626bba8ad26abd8c9b75481a7f58b19dd25abde7a1a67d1a0a364f6d7f6",
+    "determinant_manifest_sha256": "04d58859b4d38d35fe7ae32c9b3109e1627f62e7c0d0954ef2930a3b8451521e",
+    "energy_Eh": -116.44030825255558,
+    "execution_commit": "7c8f1b201dfe4d476d6f04b754860e23147b0ee8",
+    "gate_sha256": "cb5eff3f29824a80afd794370a4c702b85577bdeb180f84d8e9c11bf164176d6",
+    "rank_summary": {
+      "determinant_count": 10000,
+      "mixed_spin_count": 9695,
+      "rank_3_plus_count": 9178,
+      "rank_counts": {
+        "0": 1,
+        "1": 14,
+        "2": 807,
+        "3": 2035,
+        "4": 7143
+      }
+    },
+    "residual_norm": 1.89561968506461e-13,
+    "result_sha256": "0a0a6bf0dd2a6af32388239bd9f1e78700a501cfa6537cf67161f3aa02949e3f"
+  },
+  "k25": {
+    "basis_hash_ordered": "fe04c0d83ab24ae8468f1d4dd6514327335fa75684dc91478e87d9bef62f01b1",
+    "basis_size": 25000,
+    "checkpoint_sha256": "28a9885b5186fa3e05599c6e0e54d9e3b4d9ab399cc04a72a5564690f99680a0",
+    "determinant_manifest_sha256": "594084a46ed0fa12ffde1565065e4677f22214d20e4318f75352b27a12893cc1",
+    "energy_Eh": -116.46150972201595,
+    "execution_commit": "33868853067ab478f4487997b8dcc09d781599f0",
+    "extension": {
+      "parent_basis_hash": "ee7136f51379df1f90d63800ead9e8ee145102a3e9d435584da8fc1a44e48610",
+      "parent_checkpoint_sha256": "cfa66626bba8ad26abd8c9b75481a7f58b19dd25abde7a1a67d1a0a364f6d7f6",
+      "parent_final_energy_Eh": -116.44030825255558,
+      "parent_iteration_history_sha256": "b2537cd6bc9328c67be18584b13323f7b2dc709cc6ca9b8749343d523a56f515",
+      "parent_target_size": 10000,
+      "target_size": 25000
+    },
+    "gate_sha256": "cf018acdbc8befc26a3bf7498f6fa27c5e822c6feee8ef71f1b92381e1ac46e6",
+    "rank_summary": {
+      "determinant_count": 25000,
+      "mixed_spin_count": 24558,
+      "rank_3_plus_count": 23948,
+      "rank_counts": {
+        "0": 1,
+        "1": 20,
+        "2": 1031,
+        "3": 4472,
+        "4": 19476
+      }
+    },
+    "residual_norm": 1.875277895625217e-13,
+    "result_sha256": "cacd7d3a410b660eeb9d8d2ff7380c5c4dabe8e0c0eb38f91b120f4243bc5996"
+  },
+  "policy": {
+    "b6_status": "FROZEN",
+    "k50_status": "HOLD",
+    "next_phase": "B7_MATCHED_CONTROLS_K10"
+  },
+  "resource_accounting": {
+    "emulator_hqc": 0,
+    "physical_hqc": 0,
+    "provider_calls": 0
+  },
+  "sample_archive_sha256": "dc10eab91f9a320067723b87208565fb5369ad67a8795c59a48ee5164e4d7eb7",
+  "schema_version": 1,
+  "status": "FROZEN_B6_REFERENCE",
+  "system": "2fe_2s_30e_20o"
+}
