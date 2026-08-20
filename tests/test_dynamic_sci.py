@@ -155,3 +155,6 @@ def test_incremental_checkpoint_restart_round_trips(tmp_path):
     uninterrupted = run_recovery([hf], h1e, eri, 0.0, method="EN_TOP_B", target_size=8, batch_size=3, coefficient_core=4, max_iterations=3)
     assert resumed[0] == uninterrupted[0]
     assert abs(resumed[2] - uninterrupted[2]) <= 1e-10
+    assert first[4][0]["candidate_generation_s"] >= 0.0
+    assert first[4][0]["merge_s"] >= 0.0
+    assert first[4][0]["diagonalization_s"] >= 0.0

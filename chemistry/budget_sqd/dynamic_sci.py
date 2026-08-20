@@ -326,6 +326,7 @@ def generate_candidate_partials(
     if not isinstance(workers, int) or workers < 1:
         raise ValueError("workers must be a positive integer")
     current = current or set()
+    started = time.perf_counter()
     tasks = [(int(i), det, float(c)) for i, det, c in sources]
     if workers == 1:
         _init_candidate_worker(norb, h1e, eri, ecore)
@@ -334,6 +335,7 @@ def generate_candidate_partials(
         ctx = multiprocessing.get_context("spawn" if multiprocessing.current_process().name == "MainProcess" and sys.platform == "win32" else None)
         with ctx.Pool(processes=workers, initializer=_init_candidate_worker, initargs=(norb, h1e, eri, ecore)) as pool:
             results = pool.map(_candidate_partials, tasks)
+    generated_finished = time.perf_counter()
     candidates: dict[Determinant, tuple[float, float]] = {}
     generated = 0
     couplings = 0
@@ -345,7 +347,13 @@ def generate_candidate_partials(
             couplings += 1
             old_hci, old_num = candidates.get(candidate, (0.0, 0.0))
             candidates[candidate] = (max(old_hci, hci), old_num + numerator)
-    return candidates, {"generated": generated, "coupling_evaluations": couplings, "source_count": len(tasks), "workers": workers}
+    merged_finished = time.perf_counter()
+    try:
+        import psutil
+        peak_rss = int(psutil.Process().memory_info().rss)
+    except Exception:
+        peak_rss = None
+    return candidates, {"generated": generated, "coupling_evaluations": couplings, "source_count": len(tasks), "workers": workers, "candidate_generation_s": generated_finished - started, "merge_s": merged_finished - generated_finished, "peak_rss_bytes": peak_rss}
 
 
 def solve_sparse_ground_state(matrix: csr_matrix, tolerance: float = 1e-8) -> tuple[float, np.ndarray, float]:

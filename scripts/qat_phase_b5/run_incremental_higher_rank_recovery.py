@@ -145,7 +145,9 @@ def run_recovery(anchor: list[Determinant], h1e, eri, ecore, *, method: str, tar
     for iteration in range(start_iteration, max_iterations):
         matrix, stats = ham.matrix()
         started = time.perf_counter()
+        diagonalization_started = time.perf_counter()
         energy, coefficients, residual = solve_sparse_ground_state(matrix)
+        diagonalization_s = time.perf_counter() - diagonalization_started
         if coefficient_core is None:
             core_indices = np.arange(len(dets), dtype=int)
         else:
@@ -157,7 +159,9 @@ def run_recovery(anchor: list[Determinant], h1e, eri, ecore, *, method: str, tar
         )
         generated = generation_stats["generated"]
         coupling_evaluations = generation_stats["coupling_evaluations"]
+        scoring_started = time.perf_counter()
         scored, near_zero = _score_candidates(candidates, energy, h1e, eri, ecore, norb, method, diagonal_cache=diagonal_cache)
+        scoring_s = time.perf_counter() - scoring_started
         passing = scored
         selected = scored[: min(batch_size, max(0, target_size - len(dets)))]
         selected_dets = [item[1] for item in selected]
@@ -190,8 +194,9 @@ def run_recovery(anchor: list[Determinant], h1e, eri, ecore, *, method: str, tar
             termination_status=termination,
         )
         records.append(record)
-        iteration_metrics.append({"iteration": iteration, "energy_Eh": energy, "residual_norm": residual, "matrix_build_s": stats["wall_time_s"], "selection_s": time.perf_counter() - started, "determinant_count_after": len(dets), "selected": len(selected_dets), "wall_time_total_s": time.perf_counter() - started_all, "workers": workers, "coupling_evaluations": coupling_evaluations})
+        iteration_metrics.append({"iteration": iteration, "energy_Eh": energy, "residual_norm": residual, "matrix_build_s": stats["wall_time_s"], "diagonalization_s": diagonalization_s, "candidate_generation_s": generation_stats["candidate_generation_s"], "merge_s": generation_stats["merge_s"], "scoring_s": scoring_s, "selection_s": time.perf_counter() - started, "determinant_count_after": len(dets), "selected": len(selected_dets), "wall_time_total_s": time.perf_counter() - started_all, "workers": workers, "coupling_evaluations": coupling_evaluations, "peak_rss_bytes": generation_stats.get("peak_rss_bytes")})
         if checkpoint is not None:
+            checkpoint_started = time.perf_counter()
             checkpoint.parent.mkdir(parents=True, exist_ok=True)
             checkpoint.write_text(json.dumps({
                 "schema_version": 1, "status": "CHECKPOINT",
@@ -200,6 +205,7 @@ def run_recovery(anchor: list[Determinant], h1e, eri, ecore, *, method: str, tar
                 "records": records_to_dict(records), "iteration_metrics": iteration_metrics,
                 "basis_hash_ordered": ordered_determinant_hash(dets),
             }, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+            iteration_metrics[-1]["checkpoint_io_s"] = time.perf_counter() - checkpoint_started
         if not selected_dets or len(dets) >= target_size:
             break
     matrix, final_stats = ham.matrix()
@@ -236,7 +242,8 @@ def main() -> int:
     if args.workers < 1:
         parser.error("--workers must be positive")
     checkpoint = args.checkpoint if args.checkpoint is None or args.checkpoint.is_absolute() else ROOT / args.checkpoint
-    provenance = {"canonical_fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7", "sample_archive_sha256": sha256(samples), "candidate": args.candidate, "method": args.method, "target_size": args.target_size, "batch_size": args.batch_size, "coefficient_core": args.coefficient_core, "workers": args.workers}
+    source_commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
+    provenance = {"source_commit": source_commit, "canonical_fcidump_path": "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump", "canonical_fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7", "sample_archive_sha256": sha256(samples), "candidate": args.candidate, "method": args.method, "target_size": args.target_size, "batch_size": args.batch_size, "coefficient_core": args.coefficient_core, "workers": args.workers, "anchor_size": args.anchor_size, "python": platform.python_version()}
     resume_payload = None
     if args.resume:
         if checkpoint is None or not checkpoint.exists():
@@ -291,6 +298,7 @@ def main() -> int:
         "source_commit": subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip(),
         "environment": {"python": sys.version, "platform": platform.platform(), "numpy": np.__version__},
         "wall_time_s": float(time.perf_counter() - started),
+        "runtime_accounting": {"total_s": float(time.perf_counter() - started), "candidate_generation_s": float(sum(x.get("candidate_generation_s", 0.0) for x in iteration_metrics)), "merge_s": float(sum(x.get("merge_s", 0.0) for x in iteration_metrics)), "diagonalization_s": float(sum(x.get("diagonalization_s", 0.0) for x in iteration_metrics)), "checkpoint_io_s": float(sum(x.get("checkpoint_io_s", 0.0) for x in iteration_metrics)), "peak_rss_bytes": max((int(x.get("peak_rss_bytes") or 0) for x in iteration_metrics), default=0)},
     }
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
