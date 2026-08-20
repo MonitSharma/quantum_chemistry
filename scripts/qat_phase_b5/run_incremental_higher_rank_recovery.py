@@ -276,6 +276,7 @@ def main() -> int:
         "canonical_fcidump_file_sha256": sha256(ROOT / "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump"),
         "sample_source": str(samples.relative_to(ROOT)),
         "sample_archive_sha256": sha256(samples),
+        "candidate": args.candidate,
         "sample_metadata": sample_metadata,
         "anchor_size": int(args.anchor_size),
         "target_size": int(args.target_size),

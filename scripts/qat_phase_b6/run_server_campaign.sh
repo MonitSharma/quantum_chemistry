@@ -14,7 +14,7 @@ export OPENBLAS_NUM_THREADS="${OPENBLAS_NUM_THREADS:-1}"
 run() { if [[ "$DRY_RUN" == "1" ]]; then echo "DRY-RUN: $*"; else "$@"; fi; }
 require_gate() { local gate="$OUT/gates/$1"; [[ -f "$gate" ]] || { echo "REFUSED: missing prerequisite gate $gate" >&2; exit 2; }; "$PYTHON" "$ROOT/scripts/qat_phase_b6/validate_server_gate.py" gate "$gate"; }
 if [[ "$MODE" == "single-large-job" ]]; then workers=(--workers 72); NUMA=(numactl --interleave=all)
-elif [[ "$MODE" == "independent" ]]; then workers=(--workers 18); NUMA=(numactl --cpunodebind=0 --membind=0)
+elif [[ "$MODE" == "independent" ]]; then workers=(--workers 18); NUMA=(numactl --physcpubind=0-17 --membind=0)
 else echo "REFUSED: MODE must be independent or single-large-job" >&2; exit 2; fi
 echo "Stage=$STAGE DRY_RUN=$DRY_RUN MODE=$MODE"
 case "$STAGE" in

@@ -15,7 +15,10 @@ def validate_common(payload):
         if int(payload.get(key, 0)) != 0: fail(f"{key} is nonzero")
     if payload.get("canonical_fcidump_sha256") != EXPECTED_FCIDUMP: fail("FCIDUMP hash mismatch")
     if payload.get("sample_archive_sha256") != EXPECTED_SAMPLE: fail("sample archive hash mismatch")
-    if payload.get("candidate") != "dice_path_G128_L2_A0.2": fail("candidate mismatch")
+    candidate = payload.get("candidate")
+    if candidate is None:
+        candidate = (payload.get("sample_metadata") or {}).get("candidate")
+    if candidate != "dice_path_G128_L2_A0.2": fail("candidate mismatch")
     for key, value in {"anchor_size": 500, "batch_size": 1000, "coefficient_core": 1000, "method": "EN_TOP_B"}.items():
         if payload.get(key) != value: fail(f"{key} mismatch")
 

@@ -20,6 +20,8 @@ def test_s1_g128_command_is_explicit_and_not_defaulted():
     assert "--coefficient-core 1000" in text
     assert "--method EN_TOP_B" in text
     assert "for k in 10000 25000 50000" not in text
+    assert "numactl --physcpubind=0-17 --membind=0" in text
+    assert "numactl --cpunodebind=0 --membind=0" not in text
 
 
 def test_dry_run_s1_prints_explicit_g128_command():
@@ -46,3 +48,35 @@ def test_s0_gate_validator_rejects_mismatch(tmp_path):
     path = tmp_path / "bad.json"; path.write_text(json.dumps(payload))
     result = subprocess.run([sys.executable, str(GATE), "s0", str(path)], capture_output=True, text=True)
     assert result.returncode != 0 and "FCIDUMP hash mismatch" in result.stderr
+
+
+def _valid_promotion_payload():
+    return {
+        "provider_calls": 0,
+        "emulator_hqc": 0,
+        "physical_hqc": 0,
+        "canonical_fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+        "sample_archive_sha256": "dc10eab91f9a320067723b87208565fb5369ad67a8795c59a48ee5164e4d7eb7",
+        "candidate": "dice_path_G128_L2_A0.2",
+        "anchor_size": 500,
+        "batch_size": 1000,
+        "coefficient_core": 1000,
+        "method": "EN_TOP_B",
+        "target_size": 10000,
+        "final_residual_norm": 1e-13,
+    }
+
+
+def test_gate_accepts_top_level_candidate_metadata(tmp_path):
+    from scripts.qat_phase_b6.validate_server_gate import validate_common
+
+    validate_common(_valid_promotion_payload())
+
+
+def test_gate_accepts_nested_candidate_metadata(tmp_path):
+    from scripts.qat_phase_b6.validate_server_gate import validate_common
+
+    payload = _valid_promotion_payload()
+    payload.pop("candidate")
+    payload["sample_metadata"] = {"candidate": "dice_path_G128_L2_A0.2"}
+    validate_common(payload)
