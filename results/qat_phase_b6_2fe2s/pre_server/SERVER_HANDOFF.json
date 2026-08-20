@@ -24,7 +24,7 @@
   "launcher": "scripts/qat_phase_b6/run_server_campaign.sh",
   "validator": "scripts/validation/validate_pre_server_b6.py",
   "launcher_default": "DRY_RUN=1",
-  "commands": ["DRY_RUN=1 bash scripts/qat_phase_b6/run_server_campaign.sh", "DRY_RUN=0 bash scripts/qat_phase_b6/run_server_campaign.sh"],
+  "commands": ["DRY_RUN=1 MODE=independent bash scripts/qat_phase_b6/run_server_campaign.sh", "DRY_RUN=1 MODE=single-large-job bash scripts/qat_phase_b6/run_server_campaign.sh", "DRY_RUN=0 MODE=single-large-job bash scripts/qat_phase_b6/run_server_campaign.sh"],
   "resource_policy": {"physical_cores": 72, "sockets": 4, "numa_nodes": 4, "threads_per_process": 1, "recommended_workers_per_node": 18, "prefer_smt": false, "omp_num_threads": 1, "mkl_num_threads": 1, "openblas_num_threads": 1},
   "restart": "Validate checkpoint provenance and ordered basis hash before resuming; fail on any FCIDUMP, sample, candidate, method, K, core, or commit mismatch.",
   "stop_conditions": ["hash mismatch", "non-finite residual", "energy regression", "memory gate exceeded", "any provider/emulator/QPU request"],
