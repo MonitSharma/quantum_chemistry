@@ -24,7 +24,16 @@ def validate_common(payload):
 
 def main() -> int:
     if len(sys.argv) < 3: fail("usage: validate_server_gate.py s0|gate|promotion path [gate-name]")
-    kind, path = sys.argv[1], Path(sys.argv[2])
+    kind = sys.argv[1]
+    path = Path(sys.argv[2])
+    if not path.is_absolute():
+        path = (Path.cwd() / path).resolve()
+    else:
+        path = path.resolve()
+    try:
+        relative_result = path.relative_to(ROOT)
+    except ValueError:
+        fail("result path is outside repository")
     if kind == "gate":
         payload = load(path)
         if payload.get("status") not in {"PASS", "GO"}: fail("gate artifact is not PASS/GO")
@@ -34,14 +43,14 @@ def main() -> int:
         if payload.get("target_size") != 5000 or abs(float(payload.get("final_energy_Eh")) - EXPECTED_E) > 1e-9: fail("S0 energy/target mismatch")
         if payload.get("basis_hash_ordered") != EXPECTED_HASH: fail("S0 determinant hash mismatch")
         output = path.parent / "gates" / "S0_PASS.json"; output.parent.mkdir(parents=True, exist_ok=True)
-        output.write_text(json.dumps({"status": "PASS", "stage": "S0", "result": str(path.relative_to(ROOT)), "energy_Eh": payload["final_energy_Eh"], "basis_hash_ordered": payload["basis_hash_ordered"]}, indent=2) + "\n", encoding="utf-8")
+        output.write_text(json.dumps({"status": "PASS", "stage": "S0", "result": str(relative_result), "energy_Eh": payload["final_energy_Eh"], "basis_hash_ordered": payload["basis_hash_ordered"]}, indent=2) + "\n", encoding="utf-8")
         print(f"S0 PASS {output}"); return 0
     if kind == "promotion":
         name = sys.argv[3] if len(sys.argv) > 3 else fail("promotion gate name required")
         if payload.get("target_size") not in (10000, 25000): fail("unexpected promotion target")
         if payload.get("final_residual_norm") is None or float(payload["final_residual_norm"]) >= 1e-9: fail("residual gate failed")
         output = path.parent / "gates" / name; output.parent.mkdir(parents=True, exist_ok=True)
-        output.write_text(json.dumps({"status": "GO", "stage": name, "result": str(path.relative_to(ROOT)), "target_size": payload["target_size"], "basis_hash_ordered": payload.get("basis_hash_ordered")}, indent=2) + "\n", encoding="utf-8")
+        output.write_text(json.dumps({"status": "GO", "stage": name, "result": str(relative_result), "target_size": payload["target_size"], "basis_hash_ordered": payload.get("basis_hash_ordered")}, indent=2) + "\n", encoding="utf-8")
         print(f"GO {output}"); return 0
     fail(f"unknown kind {kind}")
 

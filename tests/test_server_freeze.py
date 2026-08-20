@@ -7,7 +7,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 LAUNCHER = ROOT / "scripts/qat_phase_b6/run_server_campaign.sh"
 GATE = ROOT / "scripts/qat_phase_b6/validate_server_gate.py"
-BASH_LAUNCHER = "/mnt/" + str(LAUNCHER)[0].lower() + str(LAUNCHER)[2:].replace("\\", "/")
+
+
+def bash_path(path: Path) -> str:
+    text = str(path)
+    if os.name != "nt":
+        return text
+    drive, rest = os.path.splitdrive(text)
+    if drive:
+        return f"/mnt/{drive[0].lower()}" + rest.replace("\\", "/")
+    return text.replace("\\", "/")
+
+
+BASH_LAUNCHER = bash_path(LAUNCHER)
 
 
 def test_s1_g128_command_is_explicit_and_not_defaulted():
@@ -22,6 +34,11 @@ def test_s1_g128_command_is_explicit_and_not_defaulted():
     assert "for k in 10000 25000 50000" not in text
     assert "numactl --physcpubind=0-17 --membind=0" in text
     assert "numactl --cpunodebind=0 --membind=0" not in text
+
+
+def test_bash_launcher_path_is_native_on_posix():
+    if os.name != "nt":
+        assert BASH_LAUNCHER == str(LAUNCHER)
 
 
 def test_dry_run_s1_prints_explicit_g128_command():
@@ -45,9 +62,13 @@ def test_s0_gate_validator_rejects_mismatch(tmp_path):
                "candidate": "wrong", "anchor_size": 500, "batch_size": 1000,
                "coefficient_core": 1000, "method": "EN_TOP_B", "target_size": 5000,
                "final_energy_Eh": -116.0, "basis_hash_ordered": "bad"}
-    path = tmp_path / "bad.json"; path.write_text(json.dumps(payload))
-    result = subprocess.run([sys.executable, str(GATE), "s0", str(path)], capture_output=True, text=True)
-    assert result.returncode != 0 and "FCIDUMP hash mismatch" in result.stderr
+    path = ROOT / "results/qat_phase_b6_2fe2s/.test_server_freeze_bad.json"
+    path.write_text(json.dumps(payload))
+    try:
+        result = subprocess.run([sys.executable, str(GATE), "s0", str(path)], capture_output=True, text=True)
+        assert result.returncode != 0 and "FCIDUMP hash mismatch" in result.stderr
+    finally:
+        path.unlink(missing_ok=True)
 
 
 def _valid_promotion_payload():
@@ -80,3 +101,27 @@ def test_gate_accepts_nested_candidate_metadata(tmp_path):
     payload.pop("candidate")
     payload["sample_metadata"] = {"candidate": "dice_path_G128_L2_A0.2"}
     validate_common(payload)
+
+
+def test_gate_accepts_repository_relative_result_path(tmp_path):
+    payload = _valid_promotion_payload()
+    payload.update({
+        "target_size": 5000,
+        "final_energy_Eh": -116.41886630099512,
+        "basis_hash_ordered": "aa938272e38572213745d7670edb275566326e55db52e1a018391c6696eecf3d",
+    })
+    path = ROOT / "results/qat_phase_b6_2fe2s/.test_server_freeze_relative.json"
+    gate = path.parent / "gates" / "S0_PASS.json"
+    path.write_text(json.dumps(payload))
+    try:
+        result = subprocess.run(
+            [sys.executable, str(GATE), "s0", str(path.relative_to(ROOT))],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+        )
+        assert result.returncode == 0, result.stderr
+        assert json.loads(gate.read_text())["result"] == str(path.relative_to(ROOT))
+    finally:
+        path.unlink(missing_ok=True)
+        gate.unlink(missing_ok=True)
