@@ -1,0 +1,511 @@
+{
+  "2fe_2s_30e_20o": {
+    "best_classical_variational": {
+      "computeResourcesClassical": "40 Node x Intel Xeon Platinum 8480+ (One node has 112 cores with 110 GiB memory) = 4480 cores",
+      "createdAt": "2026-06-16T05:08:32Z",
+      "energy": -116.605425,
+      "hamiltonian": "2fe_2s_30e_20o",
+      "institutions": "Qunova Computing, RIKEN",
+      "method": "HCI",
+      "name": "[2Fe-2S] (30e, 20o) HCI",
+      "runtimeClassical": 43422.66,
+      "url": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/187"
+    },
+    "best_quantum_hybrid": {
+      "computeResourcesClassical": "80 Node x AMD Epyc 7713 \\\"Rome\\\" (One node has 128 cores with 256 GiB memory) = 10240 cores",
+      "computeResourcesQuantum": "IBM Heron r2",
+      "createdAt": "2026-02-27T22:26:09Z",
+      "energy": -116.6046821,
+      "gates": 312,
+      "hamiltonian": "2fe_2s_30e_20o",
+      "institutions": "Qunova Computing, RIKEN",
+      "method": "HI-VQE",
+      "name": "[2Fe-2S] (30e, 20o) HI-VQE",
+      "qubits": 40,
+      "runtimeClassical": 41652,
+      "runtimeQuantum": 394,
+      "url": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/114"
+    },
+    "best_sqd_like": {
+      "computeResourcesClassical": "80 Node x AMD Epyc 7713 \\\"Rome\\\" (One node has 128 cores with 256 GiB memory) = 10240 cores",
+      "computeResourcesQuantum": "IBM Heron r2",
+      "createdAt": "2026-02-27T22:26:09Z",
+      "energy": -116.6046821,
+      "gates": 312,
+      "hamiltonian": "2fe_2s_30e_20o",
+      "institutions": "Qunova Computing, RIKEN",
+      "method": "HI-VQE",
+      "name": "[2Fe-2S] (30e, 20o) HI-VQE",
+      "qubits": 40,
+      "runtimeClassical": 41652,
+      "runtimeQuantum": 394,
+      "url": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/114"
+    },
+    "geometry_angstrom": null,
+    "submissions": [
+      {
+        "computeResourcesClassical": "80 Node x AMD Epyc 7713 \\\"Rome\\\" (One node has 128 cores with 256 GiB memory) = 10240 cores",
+        "computeResourcesQuantum": "IBM Heron r2",
+        "createdAt": "2026-02-27T22:26:09Z",
+        "energy": -116.6046821,
+        "gates": 312,
+        "hamiltonian": "2fe_2s_30e_20o",
+        "institutions": "Qunova Computing, RIKEN",
+        "method": "HI-VQE",
+        "name": "[2Fe-2S] (30e, 20o) HI-VQE",
+        "qubits": 40,
+        "runtimeClassical": 41652,
+        "runtimeQuantum": 394,
+        "url": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/114"
+      },
+      {
+        "computeResourcesClassical": "40 Node x Intel Xeon Platinum 8480+ (One node has 112 cores with 110 GiB memory) = 4480 cores",
+        "createdAt": "2026-06-16T05:08:32Z",
+        "energy": -116.605425,
+        "hamiltonian": "2fe_2s_30e_20o",
+        "institutions": "Qunova Computing, RIKEN",
+        "method": "HCI",
+        "name": "[2Fe-2S] (30e, 20o) HCI",
+        "runtimeClassical": 43422.66,
+        "url": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/187"
+      }
+    ],
+    "tracker_submission_count": 2
+  },
+  "4fe_4s_54e_36o": {
+    "best_classical_variational": {
+      "computeResourcesClassical": "12 Node \u00d7 2 \u00d7 AMD EPYC 7713 64C 2GHz = 1536 cores",
+      "createdAt": "2025-11-20T22:51:19Z",
+      "energy": -327.175,
+      "hamiltonian": "4fe_4s_54e_36o",
+      "institutions": "University of Wisconsin - Madison",
+      "method": "TrimCI",
+      "name": "TrimCI_202511_6e7",
+      "runtimeClassical": 50400,
+      "url": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/58"
+    },
+    "best_quantum_hybrid": {
+      "computeResourcesClassical": "76032 nodes of Fugaku (One node has a Fujitsu A64FX CPU with 48 cores and 32 GiB or memory)",
+      "computeResourcesQuantum": "IBM Heron r2 | LUCJ circuit (one layer) ~3500 2-qubit gates",
+      "createdAt": "2025-11-11T16:34:49Z",
+      "energy": -326.913,
+      "errorBoundHigh": -326.54741547274006,
+      "gates": 3500,
+      "hamiltonian": "4fe_4s_54e_36o",
+      "institutions": "IBM, RIKEN",
+      "method": "SQD with circuit and orbital optimization",
+      "name": "SQD [4Fe-4S] (54e, 36o)",
+      "qubits": 77,
+      "runtimeClassical": 36000,
+      "runtimeQuantum": 36000,
+      "url": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/8"
+    },
+    "best_sqd_like": {
+      "computeResourcesClassical": "76032 nodes of Fugaku (One node has a Fujitsu A64FX CPU with 48 cores and 32 GiB or memory)",
+      "computeResourcesQuantum": "IBM Heron r2 | LUCJ circuit (one layer) ~3500 2-qubit gates",
+      "createdAt": "2025-11-11T16:34:49Z",
+      "energy": -326.913,
+      "errorBoundHigh": -326.54741547274006,
+      "gates": 3500,
+      "hamiltonian": "4fe_4s_54e_36o",
+      "institutions": "IBM, RIKEN",
+      "method": "SQD with circuit and orbital optimization",
+      "name": "SQD [4Fe-4S] (54e, 36o)",
+      "qubits": 77,
+      "runtimeClassical": 36000,
+      "runtimeQuantum": 36000,
+      "url": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/8"
+    },
+    "geometry_angstrom": null,
+    "submissions": [
+      {
+        "computeResourcesClassical": "76032 nodes of Fugaku (One node has a Fujitsu A64FX CPU with 48 cores and 32 GiB or memory)",
+        "computeResourcesQuantum": "IBM Heron r2 | LUCJ circuit (one layer) ~3500 2-qubit gates",
+        "createdAt": "2025-11-11T16:34:49Z",
+        "energy": -326.913,
+        "errorBoundHigh": -326.54741547274006,
+        "gates": 3500,
+        "hamiltonian": "4fe_4s_54e_36o",
+        "institutions": "IBM, RIKEN",
+        "method": "SQD with circuit and orbital optimization",
+        "name": "SQD [4Fe-4S] (54e, 36o)",
+        "qubits": 77,
+        "runtimeClassical": 36000,
+        "runtimeQuantum": 36000,
+        "url": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/8"
+      },
+      {
+        "computeResourcesClassical": "Apple M1 Ultra, 20 cores",
+        "createdAt": "2025-11-20T22:46:25Z",
+        "energy": -326.81,
+        "hamiltonian": "4fe_4s_54e_36o",
+        "institutions": "University of Wisconsin - Madison",
+        "method": "TrimCI",
+        "name": "TrimCI_202511_1e3",
+        "url": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/56"
+      },
+      {
+        "computeResourcesClassical": "Apple M1 Ultra, 20 cores",
+        "createdAt": "2025-11-20T22:47:38Z",
+        "energy": -326.913,
+        "hamiltonian": "4fe_4s_54e_36o",
+        "institutions": "University of Wisconsin - Madison",
+        "method": "TrimCI",
+        "name": "TrimCI_202511_1e4",
+        "runtimeClassical": 900,
+        "url": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/57"
+      },
+      {
+        "computeResourcesClassical": "12 Node \u00d7 2 \u00d7 AMD EPYC 7713 64C 2GHz = 1536 cores",
+        "createdAt": "2025-11-20T22:51:19Z",
+        "energy": -327.175,
+        "hamiltonian": "4fe_4s_54e_36o",
+        "institutions": "University of Wisconsin - Madison",
+        "method": "TrimCI",
+        "name": "TrimCI_202511_6e7",
+        "runtimeClassical": 50400,
+        "url": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/58"
+      },
+      {
+        "createdAt": "2025-11-21T01:17:09Z",
+        "energy": -326.54741547585223,
+        "hamiltonian": "4fe_4s_54e_36o",
+        "institutions": "IBM, RIKEN",
+        "method": "Restricted Hartree-Fock",
+        "name": "[4Fe-4S] (54e, 36o) RHF",
+        "url": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/59"
+      },
+      {
+        "createdAt": "2025-11-21T01:19:59Z",
+        "energy": -326.7421234190204,
+        "hamiltonian": "4fe_4s_54e_36o",
+        "institutions": "IBM, RIKEN",
+        "method": "Configuration Interaction with singled and doubles",
+        "name": "[4Fe-4S] (54e, 36o) CISD",
+        "url": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/60"
+      }
+    ],
+    "tracker_submission_count": 6
+  },
+  "anderson_impurity_model_4i_28b_32e": {
+    "best_classical_variational": null,
+    "best_quantum_hybrid": {
+      "computeResourcesClassical": "AMD Epyc 7713 \"Trento\"",
+      "computeResourcesQuantum": "IBM Heron r2",
+      "createdAt": "2025-11-10T21:41:25Z",
+      "energy": -62.25668182839704,
+      "errorBoundHigh": -57.52492815,
+      "gates": 3281,
+      "hamiltonian": "anderson_impurity_model_4i_28b_32e",
+      "institutions": "IBM, ORNL, University of Maryland",
+      "method": "SKQD",
+      "name": "SKQD",
+      "qubits": 64,
+      "runtimeClassical": 345600,
+      "runtimeQuantum": 3600,
+      "url": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/5"
+    },
+    "best_sqd_like": null,
+    "geometry_angstrom": null,
+    "submissions": [
+      {
+        "computeResourcesClassical": "AMD Epyc 7713 \"Trento\"",
+        "computeResourcesQuantum": "IBM Heron r2",
+        "createdAt": "2025-11-10T21:41:25Z",
+        "energy": -62.25668182839704,
+        "errorBoundHigh": -57.52492815,
+        "gates": 3281,
+        "hamiltonian": "anderson_impurity_model_4i_28b_32e",
+        "institutions": "IBM, ORNL, University of Maryland",
+        "method": "SKQD",
+        "name": "SKQD",
+        "qubits": 64,
+        "runtimeClassical": 345600,
+        "runtimeQuantum": 3600,
+        "url": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/5"
+      }
+    ],
+    "tracker_submission_count": 1
+  },
+  "frozen_project_results": {
+    "2fe_2s_30e_20o": {
+      "C5_K10_Eh": -116.442601571925,
+      "DMRG_M1000_Eh": -116.6051498552224,
+      "G128_K25_Eh": -116.46150972201595
+    },
+    "4fe_4s_54e_36o": {
+      "local_DMRG_M500_Eh": -326.8330034080638,
+      "local_result_is_not_live_QAT_hash": true
+    },
+    "n2_pilot": {
+      "geometries": [
+        1.1,
+        1.5,
+        3.0
+      ],
+      "source": "results/three_geometry_campaign/N2_THREE_GEOMETRY_CAMPAIGN.json"
+    }
+  },
+  "guided_sparse_ground_state_problem_49Q_v1": {
+    "best_classical_variational": {
+      "authors": "William Kirby, Bibek Pokharel, Javier Robledo Moreno, Kevin C. Smith, Sergey Bravyi, Abhinav Deshpande, Constantinos Evangelinos, Bryce Fuller, James R. Garrison, Ben Jaderberg, Caleb Johnson, Petar Jurcevic, Su-un Lee, Simon Martiel, Mario Motta, Seetharami Seelam, Oles Shtanko, Kevin J. Sung, Minh Tran, Vinay Tripathi, Kazuhiro Seki, Kazuya Shinjo, Han Xu, Lukas Broers, Tomonori Shirakawa, Seiji Yunoki, Kunal Sharma, Antonio Mezzacapo",
+      "computeResourcesClassical": "Macbook Pro, Apple M1 Max chip, 10 cores",
+      "createdAt": "2026-03-05T14:48:50Z",
+      "energy": -85.58662506986455,
+      "hamiltonian": "guided_sparse_ground_state_problem_49Q_v1",
+      "institutions": "IBM, RIKEN, University of Chicago",
+      "method": "Truncated Arnoldi's method",
+      "name": "TAM_for_guided_sparse_ground_state_problem_49Q_v1",
+      "notes": "This is a synthetic spin Hamiltonian, so energies are not actually in Eh",
+      "qubits": 49,
+      "url": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/137"
+    },
+    "best_quantum_hybrid": {
+      "authors": "William Kirby, Bibek Pokharel, Javier Robledo Moreno, Kevin C. Smith, Sergey Bravyi, Abhinav Deshpande, Constantinos Evangelinos, Bryce Fuller, James R. Garrison, Ben Jaderberg, Caleb Johnson, Petar Jurcevic, Su-un Lee, Simon Martiel, Mario Motta, Seetharami Seelam, Oles Shtanko, Kevin J. Sung, Minh Tran, Vinay Tripathi, Kazuhiro Seki, Kazuya Shinjo, Han Xu, Lukas Broers, Tomonori Shirakawa, Seiji Yunoki, Kunal Sharma, Antonio Mezzacapo",
+      "computeResourcesClassical": "Mac Studio, Apple M3 Ultra chip, 32 cores",
+      "computeResourcesQuantum": "IBM Heron r3",
+      "createdAt": "2026-03-05T14:34:45Z",
+      "energy": -85.58662506986455,
+      "hamiltonian": "guided_sparse_ground_state_problem_49Q_v1",
+      "institutions": "IBM, RIKEN, University of Chicago",
+      "method": "SKQD",
+      "name": "SKQD_for_guided_sparse_ground_state_problem_49Q_v1",
+      "notes": "This is a synthetic spin Hamiltonian, so energies are not actually in Eh",
+      "qubits": 49,
+      "runtimeClassical": 593,
+      "runtimeQuantum": 68400,
+      "url": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/136"
+    },
+    "best_sqd_like": null,
+    "geometry_angstrom": null,
+    "submissions": [
+      {
+        "authors": "William Kirby, Bibek Pokharel, Javier Robledo Moreno, Kevin C. Smith, Sergey Bravyi, Abhinav Deshpande, Constantinos Evangelinos, Bryce Fuller, James R. Garrison, Ben Jaderberg, Caleb Johnson, Petar Jurcevic, Su-un Lee, Simon Martiel, Mario Motta, Seetharami Seelam, Oles Shtanko, Kevin J. Sung, Minh Tran, Vinay Tripathi, Kazuhiro Seki, Kazuya Shinjo, Han Xu, Lukas Broers, Tomonori Shirakawa, Seiji Yunoki, Kunal Sharma, Antonio Mezzacapo",
+        "computeResourcesClassical": "Mac Studio, Apple M3 Ultra chip, 32 cores",
+        "computeResourcesQuantum": "IBM Heron r3",
+        "createdAt": "2026-03-05T14:34:45Z",
+        "energy": -85.58662506986455,
+        "hamiltonian": "guided_sparse_ground_state_problem_49Q_v1",
+        "institutions": "IBM, RIKEN, University of Chicago",
+        "method": "SKQD",
+        "name": "SKQD_for_guided_sparse_ground_state_problem_49Q_v1",
+        "notes": "This is a synthetic spin Hamiltonian, so energies are not actually in Eh",
+        "qubits": 49,
+        "runtimeClassical": 593,
+        "runtimeQuantum": 68400,
+        "url": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/136"
+      },
+      {
+        "authors": "William Kirby, Bibek Pokharel, Javier Robledo Moreno, Kevin C. Smith, Sergey Bravyi, Abhinav Deshpande, Constantinos Evangelinos, Bryce Fuller, James R. Garrison, Ben Jaderberg, Caleb Johnson, Petar Jurcevic, Su-un Lee, Simon Martiel, Mario Motta, Seetharami Seelam, Oles Shtanko, Kevin J. Sung, Minh Tran, Vinay Tripathi, Kazuhiro Seki, Kazuya Shinjo, Han Xu, Lukas Broers, Tomonori Shirakawa, Seiji Yunoki, Kunal Sharma, Antonio Mezzacapo",
+        "computeResourcesClassical": "Macbook Pro, Apple M1 Max chip, 10 cores",
+        "createdAt": "2026-03-16T21:06:13Z",
+        "energy": -85.58662506986444,
+        "hamiltonian": "guided_sparse_ground_state_problem_49Q_v1",
+        "institutions": "IBM, RIKEN, University of Chicago",
+        "method": "DMRG",
+        "name": "DMRG solution of guided_sparse_ground_state_problem_49Q_v1",
+        "qubits": 49,
+        "runtimeClassical": 3063.32,
+        "url": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/142"
+      },
+      {
+        "authors": "William Kirby, Bibek Pokharel, Javier Robledo Moreno, Kevin C. Smith, Sergey Bravyi, Abhinav Deshpande, Constantinos Evangelinos, Bryce Fuller, James R. Garrison, Ben Jaderberg, Caleb Johnson, Petar Jurcevic, Su-un Lee, Simon Martiel, Mario Motta, Seetharami Seelam, Oles Shtanko, Kevin J. Sung, Minh Tran, Vinay Tripathi, Kazuhiro Seki, Kazuya Shinjo, Han Xu, Lukas Broers, Tomonori Shirakawa, Seiji Yunoki, Kunal Sharma, Antonio Mezzacapo",
+        "computeResourcesClassical": "Macbook Pro, Apple M1 Max chip, 10 cores",
+        "createdAt": "2026-03-05T14:48:50Z",
+        "energy": -85.58662506986455,
+        "hamiltonian": "guided_sparse_ground_state_problem_49Q_v1",
+        "institutions": "IBM, RIKEN, University of Chicago",
+        "method": "Truncated Arnoldi's method",
+        "name": "TAM_for_guided_sparse_ground_state_problem_49Q_v1",
+        "notes": "This is a synthetic spin Hamiltonian, so energies are not actually in Eh",
+        "qubits": 49,
+        "url": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/137"
+      },
+      {
+        "authors": "William Kirby, Bibek Pokharel, Javier Robledo Moreno, Kevin C. Smith, Sergey Bravyi, Abhinav Deshpande, Constantinos Evangelinos, Bryce Fuller, James R. Garrison, Ben Jaderberg, Caleb Johnson, Petar Jurcevic, Su-un Lee, Simon Martiel, Mario Motta, Seetharami Seelam, Oles Shtanko, Kevin J. Sung, Minh Tran, Vinay Tripathi, Kazuhiro Seki, Kazuya Shinjo, Han Xu, Lukas Broers, Tomonori Shirakawa, Seiji Yunoki, Kunal Sharma, Antonio Mezzacapo",
+        "computeResourcesClassical": "Intel Xeon Platinum 8260 CPU @ 2.40GHz. 96 cores. 2.95 TiB RAM",
+        "createdAt": "2026-03-16T21:24:47Z",
+        "energy": -85.55662506986455,
+        "hamiltonian": "guided_sparse_ground_state_problem_49Q_v1",
+        "institutions": "IBM, RIKEN, University of Chicago",
+        "method": "ASCI",
+        "name": "ASCI solution of guided_sparse_ground_state_problem_49Q_v1",
+        "qubits": 49,
+        "url": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/145"
+      },
+      {
+        "authors": "William Kirby, Bibek Pokharel, Javier Robledo Moreno, Kevin C. Smith, Sergey Bravyi, Abhinav Deshpande, Constantinos Evangelinos, Bryce Fuller, James R. Garrison, Ben Jaderberg, Caleb Johnson, Petar Jurcevic, Su-un Lee, Simon Martiel, Mario Motta, Seetharami Seelam, Oles Shtanko, Kevin J. Sung, Minh Tran, Vinay Tripathi, Kazuhiro Seki, Kazuya Shinjo, Han Xu, Lukas Broers, Tomonori Shirakawa, Seiji Yunoki, Kunal Sharma, Antonio Mezzacapo",
+        "computeResourcesClassical": "Intel Xeon Platinum 8260 CPU @ 2.40GHz. 96 cores. 2.95 TiB RAM",
+        "createdAt": "2026-03-16T21:16:11Z",
+        "energy": -85.57662506986455,
+        "hamiltonian": "guided_sparse_ground_state_problem_49Q_v1",
+        "institutions": "IBM, RIKEN, University of Chicago",
+        "method": "CIPSI",
+        "name": "CIPSI solution of guided_sparse_ground_state_problem_49Q_v1",
+        "qubits": 49,
+        "url": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/143"
+      },
+      {
+        "authors": "William Kirby, Bibek Pokharel, Javier Robledo Moreno, Kevin C. Smith, Sergey Bravyi, Abhinav Deshpande, Constantinos Evangelinos, Bryce Fuller, James R. Garrison, Ben Jaderberg, Caleb Johnson, Petar Jurcevic, Su-un Lee, Simon Martiel, Mario Motta, Seetharami Seelam, Oles Shtanko, Kevin J. Sung, Minh Tran, Vinay Tripathi, Kazuhiro Seki, Kazuya Shinjo, Han Xu, Lukas Broers, Tomonori Shirakawa, Seiji Yunoki, Kunal Sharma, Antonio Mezzacapo",
+        "computeResourcesClassical": "Intel Xeon Platinum 8260 CPU @ 2.40GHz. 96 cores. 2.95 TiB RAM",
+        "createdAt": "2026-03-16T21:20:27Z",
+        "energy": -85.57662506986455,
+        "hamiltonian": "guided_sparse_ground_state_problem_49Q_v1",
+        "institutions": "IBM, RIKEN, University of Chicago",
+        "method": "HCI",
+        "name": "HCI solution of guided_sparse_ground_state_problem_49Q_v1",
+        "qubits": 49,
+        "url": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/144"
+      }
+    ],
+    "tracker_submission_count": 6
+  },
+  "n2_0-80_14e_28o": {
+    "best_classical_variational": null,
+    "best_quantum_hybrid": null,
+    "best_sqd_like": null,
+    "geometry_angstrom": 0.8,
+    "submissions": [],
+    "tracker_submission_count": 0
+  },
+  "n2_0-90_14e_28o": {
+    "best_classical_variational": null,
+    "best_quantum_hybrid": null,
+    "best_sqd_like": null,
+    "geometry_angstrom": 0.9,
+    "submissions": [],
+    "tracker_submission_count": 0
+  },
+  "n2_1-00_14e_28o": {
+    "best_classical_variational": null,
+    "best_quantum_hybrid": null,
+    "best_sqd_like": null,
+    "geometry_angstrom": 1.0,
+    "submissions": [],
+    "tracker_submission_count": 0
+  },
+  "n2_1-10_14e_28o": {
+    "best_classical_variational": null,
+    "best_quantum_hybrid": null,
+    "best_sqd_like": null,
+    "geometry_angstrom": 1.1,
+    "submissions": [],
+    "tracker_submission_count": 0
+  },
+  "n2_1-20_14e_28o": {
+    "best_classical_variational": null,
+    "best_quantum_hybrid": null,
+    "best_sqd_like": null,
+    "geometry_angstrom": 1.2,
+    "submissions": [],
+    "tracker_submission_count": 0
+  },
+  "n2_1-50_14e_28o": {
+    "best_classical_variational": null,
+    "best_quantum_hybrid": null,
+    "best_sqd_like": null,
+    "geometry_angstrom": 1.5,
+    "submissions": [],
+    "tracker_submission_count": 0
+  },
+  "n2_2-00_14e_28o": {
+    "best_classical_variational": null,
+    "best_quantum_hybrid": null,
+    "best_sqd_like": null,
+    "geometry_angstrom": 2.0,
+    "submissions": [],
+    "tracker_submission_count": 0
+  },
+  "n2_2-50_14e_28o": {
+    "best_classical_variational": null,
+    "best_quantum_hybrid": null,
+    "best_sqd_like": null,
+    "geometry_angstrom": 2.5,
+    "submissions": [],
+    "tracker_submission_count": 0
+  },
+  "n2_3-00_14e_28o": {
+    "best_classical_variational": {
+      "computeResourcesClassical": "40 Node x Intel Xeon Platinum 8480+ (One node has 112 cores with 110 GiB memory) = 4480 cores",
+      "createdAt": "2026-06-16T05:10:21Z",
+      "energy": -108.9614962,
+      "hamiltonian": "n2_3-00_14e_28o",
+      "institutions": "Qunova Computing, RIKEN",
+      "method": "HCI",
+      "name": "[N_2] (14e, 28o) 3.0A HCI",
+      "runtimeClassical": 4844.57,
+      "url": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/188"
+    },
+    "best_quantum_hybrid": {
+      "computeResourcesClassical": "Intel Xeon 6740E 192 cores with 1024 GiB memory",
+      "computeResourcesQuantum": "IBM Heron r2",
+      "createdAt": "2026-02-27T22:29:15Z",
+      "energy": -108.9612287,
+      "gates": 440,
+      "hamiltonian": "n2_3-00_14e_28o",
+      "institutions": "Qunova Computing, RIKEN",
+      "method": "HI-VQE",
+      "name": "[N_2] (14e, 28o) 3.0A HI-VQE",
+      "qubits": 56,
+      "runtimeClassical": 23179,
+      "runtimeQuantum": 75,
+      "url": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/115"
+    },
+    "best_sqd_like": {
+      "computeResourcesClassical": "Intel Xeon 6740E 192 cores with 1024 GiB memory",
+      "computeResourcesQuantum": "IBM Heron r2",
+      "createdAt": "2026-02-27T22:29:15Z",
+      "energy": -108.9612287,
+      "gates": 440,
+      "hamiltonian": "n2_3-00_14e_28o",
+      "institutions": "Qunova Computing, RIKEN",
+      "method": "HI-VQE",
+      "name": "[N_2] (14e, 28o) 3.0A HI-VQE",
+      "qubits": 56,
+      "runtimeClassical": 23179,
+      "runtimeQuantum": 75,
+      "url": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/115"
+    },
+    "geometry_angstrom": 3.0,
+    "submissions": [
+      {
+        "computeResourcesClassical": "Intel Xeon 6740E 192 cores with 1024 GiB memory",
+        "computeResourcesQuantum": "IBM Heron r2",
+        "createdAt": "2026-02-27T22:29:15Z",
+        "energy": -108.9612287,
+        "gates": 440,
+        "hamiltonian": "n2_3-00_14e_28o",
+        "institutions": "Qunova Computing, RIKEN",
+        "method": "HI-VQE",
+        "name": "[N_2] (14e, 28o) 3.0A HI-VQE",
+        "qubits": 56,
+        "runtimeClassical": 23179,
+        "runtimeQuantum": 75,
+        "url": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/115"
+      },
+      {
+        "computeResourcesClassical": "40 Node x Intel Xeon Platinum 8480+ (One node has 112 cores with 110 GiB memory) = 4480 cores",
+        "createdAt": "2026-06-16T05:10:21Z",
+        "energy": -108.9614962,
+        "hamiltonian": "n2_3-00_14e_28o",
+        "institutions": "Qunova Computing, RIKEN",
+        "method": "HCI",
+        "name": "[N_2] (14e, 28o) 3.0A HCI",
+        "runtimeClassical": 4844.57,
+        "url": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/188"
+      }
+    ],
+    "tracker_submission_count": 2
+  },
+  "provenance": {
+    "emulator_hqc": 0,
+    "physical_hqc": 0,
+    "provider_calls": 0,
+    "qat_commit": "e4a922f447dbcc10a994a2a2ca8c86cf4a5989e1",
+    "qat_repository": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io",
+    "snapshot_files": {
+      "hamiltonians.json": "e88746829475beb992853e016ccc141fe09145e951be8be0984d6a7da2e1eef9",
+      "submissions.json": "2d06087590ecce49cffc2689810de17cca07f05b0a18397be8ea0e772037f6f9"
+    }
+  }
+}
