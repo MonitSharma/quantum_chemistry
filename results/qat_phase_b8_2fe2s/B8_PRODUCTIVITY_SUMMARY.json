@@ -1,0 +1,139 @@
+{
+  "emulator_hqc": 0,
+  "interpretation": "Top-parent concentration and rank/mixed-spin associations are descriptive mechanism evidence, not a new recovery optimization.",
+  "physical_hqc": 0,
+  "provider_calls": 0,
+  "schema_version": 1,
+  "sources": {
+    "C4": {
+      "max": 0.01639493524424234,
+      "metric": "sum_PT2_like_external",
+      "mixed_spin_fraction": 0.764,
+      "mixed_spin_mean_productivity": {
+        "mixed": 8.678266360829537e-05,
+        "non_mixed": 0.00030268844704788554
+      },
+      "non_hf_mixed_spin_mean_productivity": {
+        "mixed": 8.678266360829537e-05,
+        "non_mixed": 0.00016514787613169357
+      },
+      "non_hf_spearman_rank_vs_productivity": {
+        "pvalue": 1.3569476189888333e-16,
+        "rho": -0.35866077266631646
+      },
+      "non_hf_top_n_share": {
+        "10": 0.2142977371338352,
+        "100": 0.6869376563237685,
+        "25": 0.376437402691164,
+        "50": 0.5302069509609
+      },
+      "non_hf_total": 0.052473279005776974,
+      "parent_count": 500,
+      "rank_mean_productivity": {
+        "0": 0.01639493524424234,
+        "1": 0.0003400447516641211,
+        "2": 0.00012079316915740733,
+        "3": 3.250417659328671e-05,
+        "4": 3.35732578039775e-05
+      },
+      "spearman_rank_vs_productivity": {
+        "pvalue": 5.0764521468337856e-17,
+        "rho": -0.3630248999764572
+      },
+      "top_n_share": {
+        "10": 0.39088785418507915,
+        "100": 0.7595675316881267,
+        "25": 0.5175776089488521,
+        "50": 0.6386379593223086
+      },
+      "total": 0.06886821425001931
+    },
+    "C5": {
+      "max": 0.036033116655054924,
+      "metric": "sum_PT2_like_external",
+      "mixed_spin_fraction": 0.966,
+      "mixed_spin_mean_productivity": {
+        "mixed": 0.0007479781411222032,
+        "non_mixed": 0.0002234447071295369
+      },
+      "non_hf_mixed_spin_mean_productivity": {
+        "mixed": 0.0007479781411222032,
+        "non_mixed": 0.00023256025844581966
+      },
+      "non_hf_spearman_rank_vs_productivity": {
+        "pvalue": 2.9516366471449226e-11,
+        "rho": -0.2918750265179844
+      },
+      "non_hf_top_n_share": {
+        "10": 0.519557494334408,
+        "100": 0.847483109729229,
+        "25": 0.6457736279160043,
+        "50": 0.7464360293637643
+      },
+      "non_hf_total": 0.36499440629715724,
+      "parent_count": 500,
+      "rank_mean_productivity": {
+        "0": 7.759588606901255e-05,
+        "1": 5.211905453107866e-05,
+        "2": 0.005558357041338873,
+        "3": 0.00035554034042968634,
+        "4": 0.00029239097746582135,
+        "5": 2.9294406696096137e-05
+      },
+      "spearman_rank_vs_productivity": {
+        "pvalue": 4.075854208085266e-11,
+        "rho": -0.28959435923698285
+      },
+      "top_n_share": {
+        "10": 0.5194470626280717,
+        "100": 0.847302977584242,
+        "25": 0.6456363690285561,
+        "50": 0.7462773747292102
+      },
+      "total": 0.3650720021832263
+    },
+    "G128": {
+      "max": 0.12030894287053658,
+      "metric": "sum_PT2_like_external",
+      "mixed_spin_fraction": 0.98,
+      "mixed_spin_mean_productivity": {
+        "mixed": 0.000706658627304672,
+        "non_mixed": 0.012315113478699524
+      },
+      "non_hf_mixed_spin_mean_productivity": {
+        "mixed": 0.000706658627304672,
+        "non_mixed": 0.003170672007359828
+      },
+      "non_hf_spearman_rank_vs_productivity": {
+        "pvalue": 1.2731170801357493e-20,
+        "rho": -0.40024606049308786
+      },
+      "non_hf_top_n_share": {
+        "10": 0.8993318326203452,
+        "100": 0.9993506071688758,
+        "25": 0.975402395868955,
+        "50": 0.9941899599662328
+      },
+      "non_hf_total": 0.37479877544552764,
+      "parent_count": 500,
+      "rank_mean_productivity": {
+        "0": 0.09461508672075677,
+        "2": 0.0024632892851532643,
+        "4": 7.334730746108288e-05,
+        "6": 1.6569345925319453e-08
+      },
+      "spearman_rank_vs_productivity": {
+        "pvalue": 4.077243472442495e-21,
+        "rho": -0.4045942955271619
+      },
+      "top_n_share": {
+        "10": 0.908809428505778,
+        "100": 0.9994650728821113,
+        "25": 0.9792431593991742,
+        "50": 0.9950670294967031
+      },
+      "total": 0.46941386216628445
+    }
+  },
+  "status": "B8_PRODUCTIVITY_SUMMARY_READY"
+}
