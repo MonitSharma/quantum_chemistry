@@ -32,15 +32,18 @@
     },
     "C4_ASCI_CIPSI": {
       "manifest": "results/qat_phase_b7_2fe2s/controls/C4_ASCI_CIPSI.json",
-      "status": "SOURCE_GENERATION_DEFERRED_AFTER_LOCAL_FEASIBILITY_AUDIT",
-      "validation": "results/qat_phase_b7_2fe2s/pre_server/C4_PRE_SERVER_VALIDATION.json"
+      "status": "SOURCE_GENERATION_READY_SOURCE_NOT_YET_GENERATED",
+      "validation": "results/qat_phase_b7_2fe2s/pre_server/C4_PRE_SERVER_VALIDATION.json",
+      "canonical_integrals_npz_sha256": "60910788e7f606a21c7bf704b6ca43710b5e7602a39ad507b331d5999ddd26ba",
+      "source_generation_gate": "GO",
+      "k10_gate": "HOLD"
     },
     "C_CHEAP": {
       "manifest": "results/qat_phase_b7_2fe2s/controls/C_CHEAP.json",
       "status": "PREPARED_ONLY_NOT_EXECUTED"
     }
   },
-  "execution_commit": "9a3b58e40479e7210865f26a875e0997778414ef",
+  "execution_commit": "a5a86db68e4539c9293300fe66ff4a05e195fd7c",
   "fairness_contract": {
     "anchor_size": 500,
     "batch_size": 1000,
