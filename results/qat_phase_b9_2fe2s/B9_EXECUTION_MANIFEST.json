@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "status": "B9_EXECUTION_ARCHIVED",
+  "execution_commit": "47adf687ec9657e0e8124701010541d48d9c9567",
+  "wall_time_s": 2438.5891828592867,
+  "server_configuration": {
+    "host": "LHC-104-070",
+    "numa": "node 0",
+    "physical_cpu_binding": "0-17",
+    "workers": 1,
+    "omp_threads": 1,
+    "mkl_threads": 1,
+    "openblas_threads": 1
+  },
+  "result_sha256": "887c4d1efb1b9b93114433b22246550954ab7a83047708711888e231e9ace83",
+  "determinant_manifest_sha256": "b89f725526d9afc8aaa5ea5e2146144be748219eac175112b8b23b0116a92f623",
+  "archive": {
+    "path": "~/quantum_chem/qat_b8_b9_20260821.tar.gz",
+    "sha256": "0b20451961d2be8fd14ad19c3ef2bc13dfc5fad855a3901673d94f16d63f4cd5",
+    "readback_test": "tar -tzf succeeded"
+  },
+  "provider_calls": 0,
+  "emulator_hqc": 0,
+  "physical_hqc": 0
+}

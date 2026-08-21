@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "status": "B9_PRIMARY_STOPPED_K25_NOT_AUTHORIZED",
+  "execution_commit": "47adf687ec9657e0e8124701010541d48d9c9567",
+  "b9_k10_result": "results/qat_phase_b9_2fe2s/B9_K10_RESULT.json",
+  "baseline": {
+    "label": "C5_K10",
+    "energy_Eh": -116.442601571925,
+    "basis_hash_ordered": "4e081649a6702d6328ea3231e5614c54bb5ad3fd38cd55a72d11e9d60a8a5258"
+  },
+  "candidate": {
+    "label": "C5_PRODUCTIVITY_AWARE_PROTECTED_PARENT_K10",
+    "energy_Eh": -116.442601571925,
+    "residual_norm": 1.409115323070065e-13,
+    "basis_hash_ordered": "4e081649a6702d6328ea3231e5614c54bb5ad3fd38cd55a72d11e9d60a8a5258"
+  },
+  "improvement_mHa": 0.0,
+  "promotion_decision": "STOP_PRIMARY",
+  "k25": "NO-GO: improvement is below 10 mHa",
+  "k50": "FORBIDDEN: K25 was not authorized and no K50 criterion can be satisfied",
+  "remaining_gap_to_qat_accepted_hybrid_mHa": 162.08052807500004,
+  "resource_ledger": {
+    "provider_calls": 0,
+    "emulator_hqc": 0,
+    "physical_hqc": 0
+  },
+  "qpu_status": "HOLD"
+}
