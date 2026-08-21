@@ -1,0 +1,22 @@
+{
+  "finished_unix": 1787311594.5452337,
+  "n_failures": 1,
+  "profile": "smoke",
+  "runs": [
+    {
+      "benchmark": "2fe2s",
+      "converged": false,
+      "extrapolated_energy": null,
+      "final_variational_energy": null,
+      "instance": "2fe_2s_30e_20o",
+      "ordering": "fiedler",
+      "peak_rss_bytes": 1446215680,
+      "result_path": "/home/hclau/quantum_chem/quantinuum-challenge/results/weekend_budget_sqd/dmrg_smoke_2fe/2fe_2s_30e_20o/smoke_fiedler_seed1234/result.json",
+      "seed": 1234,
+      "status": "partial",
+      "wall_time_s": 954.678
+    }
+  ],
+  "schema_version": 2,
+  "started_unix": 1787310639.5095828
+}

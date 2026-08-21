@@ -1,0 +1,9 @@
+system,target_input,method,status,energy_Eh,determinants,wall_time_s,fcidump_sha256,variational_status,decision
+2Fe2S,live QAT 30e/20o,DMRG SU2 fiedler smoke,PARTIAL,-116.53571193060563,500,954.678,e95634a81468b14253fb4810f0cab616edda9921e59cde93b90a931749ce3414,variational control but unconverged,HOLD
+4Fe4S,live QAT 54e/36o,TrimCI explicit K10k,COMPLETED,-325.85931032257514,10512,41.154,6ab501c86d32d01d2194a7dbc74260483985f803f09bd032375633aef258a3af,reported CI energy; promotion pending,HOLD
+4Fe4S,supplied TrimCI reference,TrimCI explicit K20,REPRODUCTION_MISS,-326.1528101964366,21,1.132,7d5fd2095361266d9ed76d35dce2dadd1aa0f4e2732b991a6a408c665c698847,reported CI energy,REJECT_AS_REPRODUCTION
+N2,live QAT 1.10 A,TrimCI explicit K10k,COMPLETED,-108.53495673947693,10512,474.335,af0a4908868e1f69bcb552a42065282b014ba51cf28a3a404c94cc06bd8280c0,reported CI energy,HOLD
+N2,live QAT 1.50 A,TrimCI explicit K10k,COMPLETED,-108.85648028252382,10512,81.163,1a9e570dc5b4ceefaac10eca089b4112d225d942052c4722a84481676c17d724,reported CI energy,HOLD
+N2,live QAT 3.00 A,TrimCI explicit K10k,COMPLETED,-108.9187268911662,10512,20.613,ec6ce6eff33f73f521004a919fcbd8e2d38601fa0df44892529ce306a3862d0e,reported CI energy,HOLD
+N2,live QAT 3.00 A,TrimCI explicit K50k,FAIL_CLOSED,,,,ec6ce6eff33f73f521004a919fcbd8e2d38601fa0df44892529ce306a3862d0e,monotonicity failure,REJECT
+N2,live QAT 0.80-3.00 A,ML proposal,NOT_RUN,,,,,proposal only,HOLD

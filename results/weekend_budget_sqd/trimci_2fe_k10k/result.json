@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "method": "TrimCI_upstream",
+  "trimci_version": "0.2.0",
+  "fcidump": "inputs/hamiltonians/2fe_2s/2fe_2s_30e_20o.fcidump",
+  "fcidump_sha256": "e95634a81468b14253fb4810f0cab616edda9921e59cde93b90a931749ce3414",
+  "requested_n_dets": 10000,
+  "effort": 0.25,
+  "orbital_optimization": false,
+  "energy": -116.35255003582199,
+  "variational_energy": null,
+  "reported_n_dets": 10512,
+  "result_fields": [
+    "_checkpoint_integrals_cache",
+    "_orbopt_npz_cache",
+    "diagnostics",
+    "energies",
+    "fcidump_path",
+    "wavefunction"
+  ],
+  "wall_time_s": 36.95759105682373,
+  "resource_ledger": {
+    "provider_calls": 0,
+    "emulator_hqc": 0,
+    "physical_hqc": 0
+  }
+}
