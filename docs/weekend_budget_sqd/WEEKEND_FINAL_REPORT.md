@@ -1,6 +1,6 @@
-# Weekend Budget-SQD discovery report (interim closeout)
+# Weekend Budget-SQD discovery report (final decision)
 
-This report is deliberately marked interim while the 2Fe2S COO K50k optimizer is still running. Frozen B7/B8/B9 history is unchanged; all new numerical pilots use current-QAT FCIDUMP hashes recorded in `HAMILTONIAN_MANIFEST.json`.
+The approved bounded pilots are complete. Frozen B7/B8/B9 history is unchanged; all new numerical pilots use current-QAT FCIDUMP hashes recorded in `HAMILTONIAN_MANIFEST.json`.
 
 ## Current evidence
 
@@ -27,8 +27,10 @@ The energies above are reported by the upstream TrimCI result object and are not
 - ML/generative proposals: **HOLD**, no reproducible checkpoint or deterministic pilot yet.
 - RA-BSQD and all quantum circuits: **design only**; QPU, emulator, provider, and HQC usage remain zero.
 
-## Remaining closeout gates
+## Final recommendation
 
-1. Collect the running 2Fe2S COO K50k result or archive it as a runtime-limited HOLD if its checkpoint cannot complete safely.
-2. Update the cross-system decision matrix with the final 2Fe2S outcome and server archive SHA-256 values.
-3. Run the complete focused test set, verify the final branch/HPC commit alignment, and publish the final resource ledger.
+Use COO as the best classical representation candidate, but freeze it as **HOLD**, not as a QAT-winning result. The first future hardware demonstration should target N2 at 3.00 Å because it has the smallest observed campaign gap and a 56-qubit direct mapping. Before any hardware preparation, run a matched fixed-budget classical residual control and diagnose the N2 K50 monotonicity failure. Keep Helios preparation, emulator use, and physical QPU execution on HOLD.
+
+The machine-readable decision matrix is `results/weekend_budget_sqd/WEEKEND_FINAL_DECISION.json`; the archive hash is recorded in `HPC_ARCHIVE_MANIFEST.json`.
+
+The current HPC archive is `/home/hclau/quantum_chem/weekend_budget_sqd/archive/weekend_1bf0b4d_results.tar.gz`, SHA-256 `8ab0651896a2848c70c4a35ce566d16d53a1f42c90ac0ce99679be250f27f222`, recorded in `HPC_ARCHIVE_MANIFEST.json`.

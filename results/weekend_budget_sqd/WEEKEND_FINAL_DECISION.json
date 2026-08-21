@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "status": "FINAL_DECISION_PENDING_ONLY_DOCUMENTATION_SYNC",
+  "branch": "research/weekend-budget-sqd-discovery",
+  "execution_commit": "1bf0b4d426f7a470acde2b07902f6725c7526165",
+  "system_ranking_for_future_budget_sqd": ["N2_3.00A", "2Fe2S", "4Fe4S"],
+  "method_ranking": ["COO", "TrimCI", "DMRG_control", "QSCI_or_AFQMC_diagnostic", "ML_or_generative_proposal"],
+  "systems": {
+    "2Fe2S": {"best_campaign_core":{"method":"COO_K50k","energy_Eh":-116.52766829291882,"determinants":53158,"wall_time_s":1338.4546897411346,"fcidump_sha256":"e95634a81468b14253fb4810f0cab616edda9921e59cde93b90a931749ce3414"},"live_qat_hci_Eh":-116.605425,"gap_to_live_qat_hci_mHa":77.75670708118,"quantum_readiness":"HOLD","next_experiment":"matched classical residual proposal and fixed-budget QSCI replay"},
+    "N2_3.00A": {"best_campaign_core":{"method":"TrimCI_K10k","energy_Eh":-108.9187268911662,"determinants":10512,"wall_time_s":20.612508535260132,"fcidump_sha256":"ec6ce6eff33f73f521004a919fcbd8e2d38601fa0df44892529ce306a3862d0e"},"live_qat_hci_Eh":-108.9614962,"gap_to_live_qat_hci_mHa":42.7693088338,"quantum_readiness":"HOLD","next_experiment":"diagnose K50 monotonicity failure, then fixed-budget residual proposal"},
+    "4Fe4S": {"best_campaign_core":{"method":"COO_K50k","energy_Eh":-326.78602425014503,"determinants":53158,"wall_time_s":904.851964712143,"fcidump_sha256":"6ab501c86d32d01d2194a7dbc74260483985f803f09bd032375633aef258a3af"},"live_qat_hci_Eh":-327.175,"gap_to_live_qat_hci_mHa":388.97574985497,"quantum_readiness":"HOLD","next_experiment":"new representation or selected-space mechanism; no blind determinant scaling"}
+  },
+  "lanes": {
+    "TrimCI_COO":"HOLD: COO materially improves compactness but does not meet the current promotion target",
+    "AFQMC_SQD":"HOLD_DIAGNOSTIC_ONLY: not executed; never a final variational result",
+    "ML":"HOLD: no reproducible checkpoint or deterministic pilot",
+    "quantum_architecture":"HOLD_DESIGN_ONLY: resource estimates and RA-BSQD interface recorded",
+    "cross_system":"COMPLETE_FOR_APPROVED_PILOTS",
+    "RA_BSQD":"HOLD: classical core plus symmetry-recovered residual determinant interface"
+  },
+  "quantum_policy":{"provider_calls":0,"emulator_hqc":0,"physical_hqc":0,"helios_preparation":"HOLD","physical_qpu":"HOLD","future_shot_ladder":[100,250,500,1000],"hqc_cost":"unpriced; no submission authorized"},
+  "success_criterion":"At equal classical determinant budget and shot budget, recovered quantum residual support must lower the exact projected variational energy relative to a matched classical residual proposer; otherwise reject quantum incremental utility.",
+  "archive_manifest":"results/weekend_budget_sqd/HPC_ARCHIVE_MANIFEST.json"
+}
