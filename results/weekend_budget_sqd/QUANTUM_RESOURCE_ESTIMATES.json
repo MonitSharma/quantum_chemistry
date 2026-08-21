@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "status": "DESIGN_ONLY_NO_EXECUTION",
+  "assumptions": {
+    "mapping": "one qubit per spin orbital for a direct residual-SQD interface",
+    "measurement_basis": "computational-basis bitstring sampling followed by particle-number and MS2 recovery",
+    "shot_ladder": [100, 250, 500, 1000],
+    "hqc_cost_model": "not numerically priced; future cost is reported as circuits multiplied by the shot ladder and must be filled from an approved provider quotation before any submission",
+    "provider_calls": 0,
+    "emulator_hqc": 0,
+    "physical_hqc": 0
+  },
+  "targets": [
+    {"system":"2Fe2S","n_spatial_orbitals":20,"qubits_estimate":40,"ansatz":"number-conserving residual sampler seeded by COO/TrimCI determinant core","parameters_estimate":"core-dependent; no parameter optimization executed","two_qubit_gates_estimate":"200-500 design range","depth_estimate":"50-150 design range","measurement_basis":"computational basis plus symmetry recovery","expected_role":"discover residual determinant support absent from compact COO core","hqc_estimate":"HOLD / unpriced"},
+    {"system":"N2","n_spatial_orbitals":28,"qubits_estimate":56,"ansatz":"number-conserving residual sampler at representative geometry","parameters_estimate":"core-dependent; no circuit built or executed","two_qubit_gates_estimate":"300-600 design range","depth_estimate":"75-200 design range","measurement_basis":"computational basis plus particle-number/spin recovery","expected_role":"test geometry-transferable residual proposals","hqc_estimate":"HOLD / unpriced"},
+    {"system":"4Fe4S","n_spatial_orbitals":36,"qubits_estimate":72,"ansatz":"COO compact-core residual sampler; QAT SQD reference reports a 77-qubit implementation but this design uses the exact 72 spin-orbital mapping","parameters_estimate":"core-dependent; no circuit built or executed","two_qubit_gates_estimate":"1500-3500 design range","depth_estimate":"150-500 design range","measurement_basis":"computational basis plus particle-number/spin recovery","expected_role":"sample missing multiconfigurational support after classical COO compression","hqc_estimate":"HOLD / unpriced"}
+  ]
+}
