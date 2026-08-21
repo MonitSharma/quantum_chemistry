@@ -1,0 +1,51 @@
+{
+  "controls": [
+    {
+      "K10_energy_Eh": -116.44030825255558,
+      "control": "C0_G128",
+      "gap_to_G128_K10_mHa": 0.0,
+      "source_K": 500,
+      "source_energy_Eh": -116.2202399202337,
+      "source_type": "Dice-guided sampled support"
+    },
+    {
+      "K10_energy_Eh": -116.41278547061066,
+      "control": "C1_G8_D32",
+      "gap_to_G128_K10_mHa": 27.52278194492419,
+      "source_K": 500,
+      "source_type": "canonical sparse Givens"
+    },
+    {
+      "K10_energy_Eh": -116.41261686816273,
+      "control": "C2_RANK_SPIN_MATCHED_RANDOM",
+      "gap_to_G128_K10_mHa": 27.69138439285257,
+      "source_K": 500,
+      "source_type": "rank/spin matched random"
+    },
+    {
+      "K10_energy_Eh": -116.41308544710203,
+      "control": "C3_HAMILTONIAN_PERTURBATIVE",
+      "gap_to_G128_K10_mHa": 27.222805453547494,
+      "source_K": 500,
+      "source_type": "Hamiltonian perturbative"
+    },
+    {
+      "K10_energy_Eh": -116.41294421006539,
+      "K10_residual": 1.6350522398130882e-13,
+      "control": "C4_ASCI_CIPSI",
+      "gap_to_G128_K10_mHa": 27.36404249019131,
+      "source_K": 500,
+      "source_energy_Eh": -116.36873118051315,
+      "source_residual": 9.279040536547766e-14,
+      "source_type": "deterministic ASCI/CIPSI"
+    }
+  ],
+  "matched_by": "downstream selected-space budget, not total classical compute",
+  "resource_ledger": {
+    "emulator_hqc": 0,
+    "physical_hqc": 0,
+    "provider_calls": 0
+  },
+  "schema_version": 1,
+  "status": "B7_C0_C4_COMPARISON_FROZEN"
+}
