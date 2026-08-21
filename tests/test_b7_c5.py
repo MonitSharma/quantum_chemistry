@@ -19,3 +19,9 @@ def test_c5_stopping_rule_boundary_cases_are_exact():
 def test_c5_source_builder_refuses_forbidden_paths():
     source=(ROOT/'scripts/qat_phase_b7/build_c5_dice_training_attribution.py').read_text()
     assert 'local_sampling' not in source and 'b6_reference' not in source
+def test_c5_is_the_only_new_server_control_and_stays_k10_only():
+    launcher=(ROOT/'scripts/qat_phase_b7/run_server_controls.sh').read_text()
+    gate=(ROOT/'scripts/qat_phase_b7/validate_b7_gate.py').read_text()
+    assert 'C5_DICE_TRAINING_ATTRIBUTION' in launcher and 'C5_DICE_TRAINING_ATTRIBUTION' in gate
+    assert '--target-size 10000' in launcher
+    assert '--target-size 25000' not in launcher and '--target-size 50000' not in launcher

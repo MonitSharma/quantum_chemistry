@@ -44,6 +44,11 @@ case "$CONTROL" in
     CANDIDATE="C4_ASCI_CIPSI"
     SOURCE="$ROOT/results/qat_phase_b7_2fe2s/controls/C4_ASCI_CIPSI.json"
     ;;
+  C5_DICE_TRAINING_ATTRIBUTION)
+    SAMPLES="$ROOT/results/qat_phase_b7_2fe2s/c5/C5_DICE_TRAINING_ATTRIBUTION.npz"
+    CANDIDATE="C5_DICE_TRAINING_ATTRIBUTION"
+    SOURCE="$ROOT/results/qat_phase_b7_2fe2s/c5/C5_DICE_TRAINING_ATTRIBUTION.json"
+    ;;
   *) echo "REFUSED: unknown B7 control $CONTROL" >&2; exit 2 ;;
 esac
 if [[ "$CONTROL" != "C2_RANK_SPIN_MATCHED_RANDOM" && "$SEED" != "0" ]]; then
