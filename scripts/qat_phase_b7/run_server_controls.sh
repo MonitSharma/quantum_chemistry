@@ -39,6 +39,11 @@ case "$CONTROL" in
     CANDIDATE="C3_HAMILTONIAN_PERTURBATIVE"
     SOURCE="$ROOT/results/qat_phase_b7_2fe2s/controls/C3_HAMILTONIAN_PERTURBATIVE.json"
     ;;
+  C4_ASCI_CIPSI)
+    SAMPLES="$ROOT/results/qat_phase_b7_2fe2s/controls/C4_ASCI_CIPSI.npz"
+    CANDIDATE="C4_ASCI_CIPSI"
+    SOURCE="$ROOT/results/qat_phase_b7_2fe2s/controls/C4_ASCI_CIPSI.json"
+    ;;
   *) echo "REFUSED: unknown B7 control $CONTROL" >&2; exit 2 ;;
 esac
 if [[ "$CONTROL" != "C2_RANK_SPIN_MATCHED_RANDOM" && "$SEED" != "0" ]]; then

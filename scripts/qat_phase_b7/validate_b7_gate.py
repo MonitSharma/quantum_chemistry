@@ -24,7 +24,7 @@ def validate(payload: dict) -> None:
     if records[-1].get("termination_status") != "target_reached": fail("target was not reached")
     if payload.get("canonical_fcidump_sha256") != EXPECTED_FCIDUMP_SHA256: fail("Hamiltonian hash mismatch")
     control = payload.get("control")
-    if control not in {"C1_G8_D32", "C2_RANK_SPIN_MATCHED_RANDOM", "C3_HAMILTONIAN_PERTURBATIVE"}: fail("control is not executable")
+    if control not in {"C1_G8_D32", "C2_RANK_SPIN_MATCHED_RANDOM", "C3_HAMILTONIAN_PERTURBATIVE", "C4_ASCI_CIPSI"}: fail("control is not executable")
     manifest_value = payload.get("control_manifest")
     if not manifest_value: fail("control manifest missing")
     try:
