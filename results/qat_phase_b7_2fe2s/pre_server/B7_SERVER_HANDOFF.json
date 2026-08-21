@@ -1,5 +1,5 @@
 {
-  "branch": "research/b7-matched-controls",
+  "branch": "research/b7-c4-strong-classical",
   "controls": {
     "C0_G128": {
       "reference": "results/qat_phase_b7_2fe2s/b6_reference/B6_REFERENCE.json",
@@ -30,12 +30,17 @@
       "manifest": "results/qat_phase_b7_2fe2s/controls/C3_HAMILTONIAN_PERTURBATIVE.json",
       "score": "abs(H_ai*c_i)/max(abs(E-H_aa),1e-12), HF source c_i=1"
     },
+    "C4_ASCI_CIPSI": {
+      "manifest": "results/qat_phase_b7_2fe2s/controls/C4_ASCI_CIPSI.json",
+      "status": "SOURCE_GENERATION_DEFERRED_AFTER_LOCAL_FEASIBILITY_AUDIT",
+      "validation": "results/qat_phase_b7_2fe2s/pre_server/C4_PRE_SERVER_VALIDATION.json"
+    },
     "C_CHEAP": {
       "manifest": "results/qat_phase_b7_2fe2s/controls/C_CHEAP.json",
       "status": "PREPARED_ONLY_NOT_EXECUTED"
     }
   },
-  "execution_commit": "9a9836ef18be5bd739d0e1fb4b9895893513f5cf",
+  "execution_commit": "9a3b58e5bb12f148c3ec317f54085a9a3224eec2",
   "fairness_contract": {
     "anchor_size": 500,
     "batch_size": 1000,
@@ -67,7 +72,7 @@
     "openblas_num_threads": 1,
     "target_only": 10000
   },
-  "status": "B7_PRE_SERVER_READY",
+  "status": "B7_C4_PRE_SERVER_READY_DEFERRED",
   "system": "2fe_2s_30e_20o",
   "zero_resource_ledger": {
     "emulator_hqc": 0,

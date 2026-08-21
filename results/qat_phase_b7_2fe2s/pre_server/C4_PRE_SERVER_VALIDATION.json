@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "status": "DEFERRED_LOCAL_GENERATION",
+  "branch": "research/b7-c4-strong-classical",
+  "execution_commit": "9a3b58e5bb12f148c3ec317f54085a9a3224eec2",
+  "canonical_fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+  "control": "C4_ASCI_CIPSI",
+  "c4_manifest_sha256": null,
+  "c4_npz_sha256": null,
+  "c4_anchor_hash": null,
+  "source_proposal_hash": null,
+  "c4_anchor_energy_Eh": null,
+  "c4_residual": null,
+  "iteration_count": null,
+  "termination_status": null,
+  "proposal_cost": {
+    "local_feasibility_attempt": "exact all-parent expansion, no candidate cap",
+    "cpu_time_observed_seconds_at_stop": ">1500",
+    "private_memory_observed_bytes": ">2400000000",
+    "artifact_written": false
+  },
+  "tests": {
+    "c4_tests": 6,
+    "focused_regression_tests": 45
+  },
+  "provider_calls": 0,
+  "emulator_hqc": 0,
+  "physical_hqc": 0,
+  "errors": [
+    "exact local C4 proposal generation exceeded practical feasibility before producing a frozen source artifact"
+  ],
+  "server_generation_plan": "Run the unchanged c4_asci_cipsi.py exact all-parent generator on Linux, then independently replay the final 500-space Rayleigh energy and validate the resulting manifest through validate_control_source before any K=10000 recovery."
+}
