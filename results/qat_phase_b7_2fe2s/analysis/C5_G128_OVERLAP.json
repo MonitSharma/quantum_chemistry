@@ -1,0 +1,50 @@
+{
+  "control": "C5_DICE_TRAINING_ATTRIBUTION",
+  "g128_anchor_hash": "119d1aaad682fcf2abb6cb3f282e82e6c289f5ed90ecf633449c12f8564a0cb5",
+  "initial_anchor_hash": "4008e53b6cf4f7d755994a803d18ea7afff53c987f63e1f5c2fe121635c28a91",
+  "overlap_against_c0_g128": {
+    "anchor_intersection_count": 57,
+    "anchor_jaccard": 0.060445387062566275,
+    "control_only_anchors": 443,
+    "g128_only_anchors": 443,
+    "overlap_by_mixed_spin": {
+      "mixed": {
+        "control": 483,
+        "g128": 490,
+        "intersection": 52
+      },
+      "non_mixed": {
+        "control": 17,
+        "g128": 10,
+        "intersection": 5
+      }
+    },
+    "overlap_by_rank": {
+      "0": {
+        "control": 1,
+        "g128": 1,
+        "intersection": 1
+      },
+      "1": {
+        "control": 4,
+        "g128": 0,
+        "intersection": 0
+      },
+      "2": {
+        "control": 41,
+        "g128": 142,
+        "intersection": 25
+      },
+      "3": {
+        "control": 224,
+        "g128": 0,
+        "intersection": 0
+      },
+      "4": {
+        "control": 230,
+        "g128": 357,
+        "intersection": 31
+      }
+    }
+  }
+}
