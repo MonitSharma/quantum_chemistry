@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "status": "DISCOVERY_CONTINUES_NO_PROMOTED_WINNER",
+  "methods": [
+    {"method":"TrimCI","system":"4Fe4S","status":"GATED_NO_VERIFIED_IMPLEMENTATION","variational":true,"next_gate":"obtain and hash executable artifact; K10k exact live-QAT smoke"},
+    {"method":"COO","system":"4Fe4S","status":"GATED_ON_TRIMCI_AND_ORBITAL_CONVENTION","variational":true,"next_gate":"paired TrimCI/COO run on identical live FCIDUMP"},
+    {"method":"ph-AFQMC-SQD","system":"2Fe2S/N2","status":"DIAGNOSTIC_ONLY_NOT_RUN","variational":false,"next_gate":"record trial, phaseless, walker, timestep, and subspace provenance"},
+    {"method":"ML proposal","system":"N2 three geometries","status":"PROPOSAL_ONLY_NOT_RUN","variational":null,"next_gate":"reproducible checkpoint or deterministic baseline proposal"},
+    {"method":"DMRG control","system":"2Fe2S","status":"BLOCKED_DEPENDENCY","variational":true,"next_gate":"install or expose pyblock2 and numpy in approved HPC environment"}
+  ],
+  "resources": {"provider_calls": 0, "emulator_hqc": 0, "physical_hqc": 0}
+}
