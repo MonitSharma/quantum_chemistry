@@ -12,6 +12,8 @@ The ML lane is promising but immature for this repository. RCI uses a Transforme
 
 The practical conclusion is to prioritize an auditable TrimCI/COO artifact search and a bounded 4Fe4S pilot, while using current-repository selected-CI/DMRG tooling only as clearly labelled control measurements. No QPU, emulator, provider, or HQC execution is authorized.
 
+The QSCI literature reinforces the architecture choice: quantum samples should select a fixed, symmetry-recovered classical subspace, while the variational diagonalization remains classical. Recent independent audits also make duplicate suppression and an explicit classical diagonalization budget mandatory; a larger uncontrolled subspace cannot be counted as quantum advantage. Chemically motivated preselection is a promising future residual interface, but it has not been executed here.
+
 ## Primary sources
 
 - [From Random Determinants to the Ground State (TrimCI)](https://arxiv.org/abs/2511.14734)
@@ -21,3 +23,6 @@ The practical conclusion is to prioritize an auditable TrimCI/COO artifact searc
 - [Learning to Rank for Selected Configuration Interaction](https://arxiv.org/abs/2605.10348)
 - [Physics Informed Generative ML for accelerated quantum-centric supercomputing (PIGen-SQD)](https://arxiv.org/abs/2512.06858)
 - [Quantum Package 2.0](https://arxiv.org/abs/1902.08154), a mature open-source selected-CI control implementation
+- [Quantum-Selected Configuration Interaction](https://arxiv.org/abs/2302.11320)
+- [Exposing a Fatal Flaw in Sample-based Quantum Diagonalization Methods](https://arxiv.org/abs/2501.07231)
+- [QSCI-CMP](https://arxiv.org/abs/2608.05766)

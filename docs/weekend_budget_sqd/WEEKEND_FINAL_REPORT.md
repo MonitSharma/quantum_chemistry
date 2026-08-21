@@ -12,6 +12,7 @@ This report is deliberately marked interim while the 2Fe2S COO K50k optimizer is
 | 4Fe4S | COO K50k | −326.786024 | 53,158 | 904.9 s | HOLD; best current 4Fe4S pilot |
 | 2Fe2S | TrimCI K10k | −116.352550 | 10,512 | 37.0 s | HOLD |
 | 2Fe2S | COO K10k | −116.511617 | 10,512 | 92.3 s | HOLD |
+| 2Fe2S | COO K50k | −116.527668 | 53,158 | 1,338.5 s | HOLD; best current 2Fe2S pilot |
 | N2 1.10 Å | TrimCI K10k | −108.534957 | 10,512 | 474.3 s | HOLD |
 | N2 1.50 Å | TrimCI K10k | −108.856480 | 10,512 | 81.2 s | HOLD |
 | N2 3.00 Å | TrimCI K10k | −108.918727 | 10,512 | 20.6 s | HOLD; K50k failed closed |
