@@ -16,6 +16,8 @@ C1 uses the B6 recovery policy where applicable: anchor 500, target 10,000, batc
 
 ### C2_RANK_SPIN_MATCHED_RANDOM
 
+Seeds 0-9 are materialized and were executed in the completed matched-random campaign; only one seed may be built or executed per invocation. This supersedes stale historical wording in earlier handoff text.
+
 C2 samples determinant identities from exact particle-sector spin pools using deterministic `numpy.default_rng(seed)` draws without replacement. The strata are `(total excitation rank, alpha excitation rank, beta excitation rank, mixed-spin status, n_alpha, n_beta)` relative to the 15/15 Hartree–Fock determinant. The generated 500-anchor histogram exactly matches the frozen G128 anchor histogram. Seeds 0–9 are reserved in `C2_SEEDS.json`; only one seed may be built or executed per invocation, and only seed 0 is currently materialized.
 
 ### C3_HAMILTONIAN_PERTURBATIVE
@@ -37,6 +39,10 @@ All executed controls use the same Hamiltonian, 15/15 sector, 500 anchors, K=10,
 There is no B7 K25 extension and no automatic K25 promotion. The launcher executes one control per invocation, defaults to dry-run, refuses unknown controls or missing artifacts, and uses `numactl --physcpubind=0-17 --membind=0` with BLAS/OpenMP threads set to one.
 
 A future C4 strong classical SCI baseline is mandatory before any quantum-discovery or quantum-advantage claim. B7 numerical completion is not scientific GO; K50 and provider/QPU execution remain HOLD.
+
+Completed matched-control status: C1, all ten C2 seeds, and C3 have frozen K=10,000 numerical results; C4 source generation is code-ready but its production 500-anchor artifact has not yet been generated, so C4 K=10,000 remains HOLD.
+
+C4 has two distinct gates. The future Linux source-generation gate uses `scripts/qat_phase_b7/run_c4_source_generation.sh` with `C4_EXPECTED_EXECUTION_SHA` pinned to the hardened execution commit, `C4_WORKERS=18`, and an explicit checkpoint. It runs only the exact source generator, then `validate_c4_source.py`; it never chains into K=10,000 recovery. Only after manual review of the source gate may `run_server_controls.sh` be used for C4 K=10,000.
 
 Dry-run examples:
 
