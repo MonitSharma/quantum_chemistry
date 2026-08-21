@@ -1,0 +1,37 @@
+{
+  "archive": "results/qat_phase_b8_2fe2s/final_coefficients/B8_FINAL_COEFFICIENTS.npz",
+  "archive_sha256": "d7f5f429d78d9ec6a2100f8fe971fd37b77e17f05df47f3a3af3bda9cf9ee288",
+  "emulator_hqc": 0,
+  "method": "exact project sparse Hamiltonian plus eigsh on frozen determinant manifests",
+  "physical_hqc": 0,
+  "provider_calls": 0,
+  "schema_version": 1,
+  "source_commit": "ded5a2eefa41344ada00bc6dc57f1d09a37ba2bb",
+  "spaces": {
+    "C4_K10": {
+      "basis_hash": "97fb2c78b4a60ee10aa9ec5c8a48958043bc5c2e006ef3944a153406c442bb3a",
+      "count": 10000,
+      "elapsed_s": 1302.4596357559785,
+      "energy_Eh": -116.41294421006539,
+      "matrix_build_s": 446.02796622086316,
+      "residual_norm": 1.6350522398130882e-13
+    },
+    "C5_K10": {
+      "basis_hash": "4e081649a6702d6328ea3231e5614c54bb5ad3fd38cd55a72d11e9d60a8a5258",
+      "count": 10000,
+      "elapsed_s": 855.6841267510317,
+      "energy_Eh": -116.442601571925,
+      "matrix_build_s": 425.76780457096174,
+      "residual_norm": 1.409115323070065e-13
+    },
+    "G128_K10": {
+      "basis_hash": "ee7136f51379df1f90d63800ead9e8ee145102a3e9d435584da8fc1a44e48610",
+      "count": 10000,
+      "elapsed_s": 429.2194025660865,
+      "energy_Eh": -116.44030825255558,
+      "matrix_build_s": 428.50370579911396,
+      "residual_norm": 1.89561968506461e-13
+    }
+  },
+  "status": "B8_FINAL_COEFFICIENTS_RECONSTRUCTED"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "status": "B9_PRIMARY_PREREGISTERED",
+  "algorithm": "C5_PRODUCTIVITY_AWARE_PROTECTED_PARENT_MR_CIPSI",
+  "anchor": "frozen C5 source manifest, first 500 determinants",
+  "parent_core": "top 1000 current absolute coefficients union 100 protected C5 source parents",
+  "protected_parent_rule": "top 100 non-HF C5 source parents by B8 sum_PT2_like_external descending, source_index ascending tie-break",
+  "selection": "EN_TOP_B, connected singles/doubles, batch 1000, target K10, one worker",
+  "resource_ledger": {
+    "provider_calls": 0,
+    "emulator_hqc": 0,
+    "physical_hqc": 0
+  },
+  "gate": {
+    "baseline": "C5 K10 energy -116.442601571925 Eh",
+    "improvement_definition": "-1000 * (candidate_energy - baseline_energy) in mHa",
+    "less_than_10_mHa": "stop primary",
+    "10_to_30_mHa": "one K25 extension may be authorized",
+    "greater_than_30_mHa": "K25 GO",
+    "residual_requirement": "less than 1e-9"
+  }
+}

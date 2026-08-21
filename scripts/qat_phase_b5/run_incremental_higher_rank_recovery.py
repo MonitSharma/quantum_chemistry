@@ -173,7 +173,7 @@ class IncrementalHamiltonian:
         }
 
 
-def run_recovery(anchor: list[Determinant], h1e, eri, ecore, *, method: str, target_size: int, batch_size: int, coefficient_core: int | None, max_iterations: int, workers: int = 1, checkpoint: Path | None = None, checkpoint_provenance: dict | None = None, resume_payload: dict | None = None) -> tuple[list[Determinant], list[DynamicSCIRecord], float, float, list[dict]]:
+def run_recovery(anchor: list[Determinant], h1e, eri, ecore, *, method: str, target_size: int, batch_size: int, coefficient_core: int | None, max_iterations: int, workers: int = 1, checkpoint: Path | None = None, checkpoint_provenance: dict | None = None, resume_payload: dict | None = None, protected_parent_indices: list[int] | None = None) -> tuple[list[Determinant], list[DynamicSCIRecord], float, float, list[dict]]:
     started_all = time.perf_counter()
     norb = int(h1e.shape[0])
     dets = list(anchor) if resume_payload is None else [Determinant(int(x["alpha"]), int(x["beta"])) for x in resume_payload["determinants"]]
@@ -192,6 +192,9 @@ def run_recovery(anchor: list[Determinant], h1e, eri, ecore, *, method: str, tar
             core_indices = np.arange(len(dets), dtype=int)
         else:
             core_indices = np.argsort(-np.abs(coefficients))[: min(coefficient_core, len(dets))]
+            if protected_parent_indices:
+                protected = np.asarray([i for i in protected_parent_indices if 0 <= i < len(dets)], dtype=int)
+                core_indices = np.unique(np.concatenate((core_indices, protected)))
         current = set(dets)
         sources = [(int(index), dets[int(index)], float(coefficients[int(index)])) for index in core_indices]
         candidates, generation_stats = generate_candidate_partials(
