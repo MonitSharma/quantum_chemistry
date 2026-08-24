@@ -22,3 +22,12 @@ def test_reference_gate_is_predeclared():
     assert "DOCUMENTED_TARGET_EH = -2.1027484" in source
     assert "TARGET_TOLERANCE_EH = 1.0e-6" in source
     assert "UPSTREAM_REPRODUCTION_FAILED" in source
+
+
+def test_replay_certificate_is_independent_project_side():
+    replay = (SCRIPT.parent / "certify_reproduction.py").read_text(encoding="utf-8")
+    assert "build_hamiltonian_matrix" in replay
+    assert "INDEPENDENT_REPLAY.json" in replay
+    assert "WAVEFUNCTION_CERTIFICATE.json" in replay
+    assert "ORBITAL_CERTIFICATE.json" in replay
+    assert "trimci.ground_state" not in replay
