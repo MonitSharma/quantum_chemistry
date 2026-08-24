@@ -25,6 +25,8 @@ historical reproducibility. Future execution should fetch an exact GitHub
 `development` SHA, run in an isolated environment, and archive compact results
 without developing source independently on HPC. The HPC `origin` remote is now
 configured for authenticated GitHub SSH, and `git fetch origin` successfully
-resolved `origin/development` to `96752a7fc8ccbe2baf14a9516f63a07366948b70`.
+resolved `origin/development` to synchronization baseline
+`db96a2e242ab9f3ea452f28c69b8eb39b2b06e1e`; subsequent commits are
+documentation-only final-report updates.
 The checkout remains on the historical branch rather than switching because
 untracked scientific results require protection.
