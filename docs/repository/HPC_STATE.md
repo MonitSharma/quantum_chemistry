@@ -1,0 +1,26 @@
+# HPC state
+
+Server: `LHC-104-070`, account `hclau`.
+
+Repository: `/home/hclau/quantum_chem/quantinuum-challenge`.
+
+The audit observed the checkout at weekend head
+`6f53b03e05db97fdabcfc56c68f3b5a4c0325dc3`, on
+`research/weekend-budget-sqd-discovery`, with tracked files clean but many
+untracked B6/B7/B8/B9/weekend result trees. Those results are preservation
+sensitive and are classified `ARCHIVED` or `REDUNDANT_BUT_PRESERVE` pending a
+file-level inventory; none may be deleted by cleanup.
+
+Verified archives:
+
+- `~/quantum_chem/qat_b8_b9_20260821.tar.gz`, SHA-256
+  `0b20451961d2be8fd14ad19c3ef2bc13dfc5fad855a3901673d94f16d63f4cd5`.
+- `~/quantum_chem/weekend_budget_sqd/archive/weekend_1bf0b4d_results.tar.gz`,
+  SHA-256 `8ab0651896a2848c70c4a35ce566d16d53a1f42c90ac0ce99679be250f27f222`.
+
+Both passed `tar -tzf` readback. The account had no active chemistry process,
+Slurm job, or crontab during audit; only the remote IDE services were running.
+The isolated TrimCI environment and other virtual environments remain for
+historical reproducibility. Future execution should fetch an exact GitHub
+`development` SHA, run in an isolated environment, and archive compact results
+without developing source independently on HPC.
