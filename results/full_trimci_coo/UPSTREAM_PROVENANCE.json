@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-08-24",
+  "repository": "https://github.com/hao-zhang-quantum/TrimCI",
+  "frozen_commit": "438dafd51c1680a67cdcf85f2dd96497e004540a",
+  "frozen_commit_verified_as": "upstream main HEAD at audit time",
+  "pointed_tag": "v0.2.0-paper",
+  "project_version": "0.2.0",
+  "api_entry_point": "trimci.ground_state -> ground_state_from_fcidump",
+  "phase_contract": {
+    "phase0": "stochastic core discovery plus orbital optimization",
+    "phase1": "selected-space expansion plus orbital refinement",
+    "phase2": "final frozen-orbital expansion with optional PT2",
+    "full_workflow_requires": ["enable_phase1=true", "enable_phase2=true"]
+  },
+  "artifact_contract": {
+    "wavefunction": ["alpha_bits", "beta_bits", "coefficients"],
+    "energy": "Result.energies.var is variational total Hartree energy",
+    "orbitals": ["Phase-0 orbital_optimization_result*.npz", "checkpoint_integrals.bin U_total"],
+    "checkpoints": ["TCPT determinant checkpoints", "TCPI integral checkpoints"]
+  },
+  "qat_commit": "e4a922f447dbcc10a994a2a2ca8c86cf4a5989e1",
+  "qat_fcidump_sha256": {
+    "2fe_2s_30e_20o": "e95634a81468b14253fb4810f0cab616edda9921e59cde93b90a931749ce3414",
+    "4fe_4s_54e_36o": "6ab501c86d32d01d2194a7dbc74260483985f803f09bd032375633aef258a3af",
+    "n2_0-80_14e_28o": "b746f4343e5ebd670ea05f7346448bde00e0bc88229e8a280c3dcfe61fb75d54",
+    "n2_0-90_14e_28o": "3c45f4fcfad72abc12c9bc450c880f23287dc714030a01f185c7581d302e61a4",
+    "n2_1-00_14e_28o": "1a5dcc82bb07fce1e4bcd2be8f52dfb6f15ae7e202e6a3b5ca0121012d882525",
+    "n2_1-10_14e_28o": "af0a4908868e1f69bcb552a42065282b014ba51cf28a3a404c94cc06bd8280c0",
+    "n2_1-20_14e_28o": "56d5e824208aca5a665b3e2c2a174653b5fe85237a4ba23863d80f508a61023f",
+    "n2_1-50_14e_28o": "1a9e570dc5b4ceefaac10eca089b4112d225d942052c4722a84481676c17d724",
+    "n2_2-00_14e_28o": "f36afb43835798d38da75cd5fe58b873be3f359861c626a2f3fa20a06d273f2a",
+    "n2_2-50_14e_28o": "373ed359a9f5d5fc040a6ae9ea1fe6b163ac7e26f50d9b1e9ff383ea6a69a88e",
+    "n2_3-00_14e_28o": "ec6ce6eff33f73f521004a919fcbd8e2d38601fa0df44892529ce306a3862d0e"
+  },
+  "resource_ledger": {
+    "provider_calls": 0,
+    "emulator_hqc": 0,
+    "physical_hqc": 0
+  }
+}
