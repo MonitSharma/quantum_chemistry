@@ -135,7 +135,6 @@ def _build_H_matrix_numba(
                         r = occ_b[r_idx]
                         val += eri[p, q, r, r]
                     H[i, j] = val * phase
-                    H[j, i] = val * phase
                     
                 elif n_diff_b == 2:
                     # Beta single
@@ -155,7 +154,6 @@ def _build_H_matrix_numba(
                         r = occ_a[r_idx]
                         val += eri[p, q, r, r]
                     H[i, j] = val * phase
-                    H[j, i] = val * phase
                     
             elif n_diff_a + n_diff_b == 4:
                 # Double excitation
@@ -179,7 +177,6 @@ def _build_H_matrix_numba(
                     phase = parity(a_i, p, r) * parity(a_j, q, s)
                     val = eri[p, q, r, s] - eri[p, s, r, q]
                     H[i, j] = val * phase
-                    H[j, i] = val * phase
                     
                 elif n_diff_b == 4:
                     # Beta double
@@ -220,6 +217,9 @@ def _build_H_matrix_numba(
                     H[i, j] = val * phase
                     H[j, i] = val * phase
 
+    for i in prange(K):
+        for j in range(i + 1, K):
+            H[j, i] = H[i, j]
     return H
 
 def _validate_common_sector(
