@@ -7,6 +7,7 @@ Slater--Condon implementation from the persisted final integrals.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import platform
 import subprocess
@@ -35,6 +36,14 @@ def git_commit(path: Path) -> str | None:
 
 def write_json(path: Path, value: object) -> None:
     path.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+
+def sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for block in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
 
 
 def main() -> int:
@@ -154,6 +163,11 @@ def main() -> int:
     write_json(out / "INDEPENDENT_REPLAY.json", replay)
     write_json(out / "WAVEFUNCTION_CERTIFICATE.json", wavefunction_certificate)
     write_json(out / "ORBITAL_CERTIFICATE.json", orbital_certificate)
+    files = sorted(p for p in out.rglob("*") if p.is_file() and p.name != "SHA256SUMS.txt")
+    (out / "SHA256SUMS.txt").write_text(
+        "".join(f"{sha256(p)}  {p.relative_to(out).as_posix()}\n" for p in files),
+        encoding="utf-8",
+    )
     print(json.dumps({"replay": replay, "wavefunction": wavefunction_certificate,
                       "orbital": orbital_certificate}, indent=2, sort_keys=True))
     return 0 if overall == "PASS" else 3
