@@ -32,3 +32,12 @@ def test_replay_certificate_is_independent_project_side():
     assert "WAVEFUNCTION_CERTIFICATE.json" in replay
     assert "ORBITAL_CERTIFICATE.json" in replay
     assert "trimci.ground_state" not in replay
+
+
+def test_generic_qat_runner_preserves_full_coo_and_input_hash():
+    runner = (SCRIPT.parent / "run_full_coo_case.py").read_text(encoding="utf-8")
+    cert = (SCRIPT.parent / "certify_fcidump_case.py").read_text(encoding="utf-8")
+    assert 'WORKFLOW_LABEL = "FULL_COO"' in runner
+    assert "enable_phase1" in runner and "enable_phase2" in runner
+    assert "fcidump_sha256" in runner and "SHA256SUMS.txt" in runner
+    assert "build_hamiltonian_matrix" in cert
