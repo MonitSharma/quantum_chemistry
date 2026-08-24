@@ -41,3 +41,10 @@ def test_generic_qat_runner_preserves_full_coo_and_input_hash():
     assert "enable_phase1" in runner and "enable_phase2" in runner
     assert "fcidump_sha256" in runner and "SHA256SUMS.txt" in runner
     assert "build_hamiltonian_matrix" in cert
+
+
+def test_compactness_analysis_reports_required_mass_metrics():
+    analysis = (SCRIPT.parent / "analyze_compactness.py").read_text(encoding="utf-8")
+    assert "coefficient_mass_W_k" in analysis
+    assert "determinants_for_mass" in analysis
+    assert "mixed_spin_excitation_count" in analysis
