@@ -86,7 +86,7 @@ Verified archives, both passing `tar -tzf` readback:
 
 The HPC remote was updated from HTTPS to authenticated GitHub SSH. A post-push
 `git fetch origin` succeeded, and `origin/development` resolves exactly to
-`3d767cda4151e33f21b31501f7d9810d6e060343`. The server was intentionally not
+`eecd95a72a3d7aa9b9a12e13547d1435769d03c5`. The server was intentionally not
 switched because untracked scientific results require protection.
 
 ## Tests and readiness
