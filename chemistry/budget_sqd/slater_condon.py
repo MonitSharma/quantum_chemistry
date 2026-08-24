@@ -20,7 +20,7 @@ except ImportError:
 def popcount(x: np.uint64) -> int:
     count = 0
     while x:
-        x &= x - 1
+        x &= x - np.uint64(1)
         count += 1
     return count
 
