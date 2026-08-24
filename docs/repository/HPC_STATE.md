@@ -23,4 +23,7 @@ Slurm job, or crontab during audit; only the remote IDE services were running.
 The isolated TrimCI environment and other virtual environments remain for
 historical reproducibility. Future execution should fetch an exact GitHub
 `development` SHA, run in an isolated environment, and archive compact results
-without developing source independently on HPC.
+without developing source independently on HPC. The attempted `git fetch
+origin` after publication was blocked because the HPC HTTPS remote has no
+configured GitHub credentials; the server was therefore deliberately left on
+the historical branch rather than switched with untracked results present.
