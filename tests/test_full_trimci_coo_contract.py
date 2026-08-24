@@ -40,6 +40,8 @@ def test_generic_qat_runner_preserves_full_coo_and_input_hash():
     assert 'WORKFLOW_LABEL = "FULL_COO"' in runner
     assert "enable_phase1" in runner and "enable_phase2" in runner
     assert "fcidump_sha256" in runner and "SHA256SUMS.txt" in runner
+    assert "public_ground_state_split" in runner
+    assert "pt2_only_last=True" in runner
     assert "build_hamiltonian_matrix" in cert
 
 

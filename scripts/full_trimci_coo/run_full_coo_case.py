@@ -44,6 +44,17 @@ def git_commit(path: Path) -> str | None:
         return None
 
 
+def public_ground_state_split(n_dets: int) -> tuple[int, int, int]:
+    """Match the pinned upstream ground_state() public API split exactly."""
+    n = max(1, int(n_dets))
+    if n < 10:
+        return n, n, n
+    p2 = n
+    p0 = max(10, min(int(round(n ** 0.375)), 10_000))
+    p1 = max(p0 * 3, min(int(round(n ** 0.75)), p2))
+    return p0, min(p1, p2), p2
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--fcidump", required=True, type=Path)
@@ -52,6 +63,7 @@ def main() -> int:
     parser.add_argument("--output-dir", required=True, type=Path)
     parser.add_argument("--upstream-dir", type=Path, default=Path("/home/hclau/quantum_chem/upstream/TrimCI-438dafd"))
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--effort", type=float, default=0.4)
     args = parser.parse_args()
     out = args.output_dir.resolve()
     out.mkdir(parents=True, exist_ok=True)
@@ -64,7 +76,23 @@ def main() -> int:
         raise RuntimeError(f"unexpected TrimCI version: {trimci.__version__}")
     input_path = args.fcidump.resolve()
     input_hash = sha256(input_path)
-    config = trimci.Config(seed=args.seed, work_dir=str(work))
+    p0, p1, p2 = public_ground_state_split(args.n_dets)
+    num_runs = max(1, int(round(64 * max(0.05, args.effort))))
+    # This is the pinned upstream ground_state() public schedule, made
+    # deterministic by adding a seed. It keeps both expansion phases enabled.
+    config = trimci.Config(
+        seed=args.seed,
+        work_dir=str(work),
+        max_dets_phase0=p0,
+        max_dets_phase1=p1,
+        max_dets_phase2=p2,
+        num_runs=num_runs,
+        orbopt_cycles=5,
+        orbopt_max_iter=100,
+        tracking_dets=True,
+        loaded_dets_randomness=0.1,
+        pt2_only_last=True,
+    )
     write_json(out / "config.json", config.__dict__)
     started = time.time()
     started_iso = datetime.now(timezone.utc).isoformat()
@@ -97,6 +125,8 @@ def main() -> int:
         "trimci_version": trimci.__version__,
         "fcidump_sha256": input_hash,
         "requested_n_dets": args.n_dets,
+        "effort": args.effort,
+        "public_schedule": {"max_dets_phase0": p0, "max_dets_phase1": p1, "max_dets_phase2": p2, "num_runs": num_runs, "orbopt_cycles": 5, "tracking_dets": True, "pt2_only_last": True},
         "actual_n_dets": int(result.n_dets),
         "n_fci": result.diagnostics.n_fci,
         "reported_energy_eh": float(result.energy),
@@ -136,6 +166,8 @@ def main() -> int:
         "finished_utc": datetime.now(timezone.utc).isoformat(),
         "seed": args.seed,
         "requested_n_dets": args.n_dets,
+        "effort": args.effort,
+        "public_schedule": {"max_dets_phase0": p0, "max_dets_phase1": p1, "max_dets_phase2": p2, "num_runs": num_runs, "orbopt_cycles": 5, "tracking_dets": True, "pt2_only_last": True},
         "actual_n_dets": int(result.n_dets),
         "wall_time_s": elapsed,
         "maxrss_kb_delta": int(max(0, after.ru_maxrss - before.ru_maxrss)),
