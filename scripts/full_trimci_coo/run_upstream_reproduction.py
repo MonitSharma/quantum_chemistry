@@ -16,6 +16,7 @@ import resource
 import subprocess
 import sys
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 
 import numpy as np
@@ -105,6 +106,7 @@ def main() -> int:
     write_json(out / "config.json", config_dict)
 
     started = time.time()
+    started_iso = datetime.now(timezone.utc).isoformat()
     usage_before = resource.getrusage(resource.RUSAGE_SELF)
     result = trimci.ground_state((h1, eri, n_elec, e_nuc), n_dets=30, config=config)
     elapsed = time.time() - started
@@ -173,6 +175,37 @@ def main() -> int:
         "trimci_file": str(Path(trimci.__file__).resolve()),
     }
     write_json(out / "environment.json", environment)
+
+    write_json(out / "RUN_MANIFEST.json", {
+        "status": summary["energy_gate"],
+        "scientific_question": (
+            "Does the pinned official TrimCI three-phase workflow reproduce "
+            "the upstream tutorial Hubbard-ring reference?"
+        ),
+        "reference_label": REFERENCE_LABEL,
+        "upstream_commit": UPSTREAM_COMMIT,
+        "execution_git_commit": environment["execution_git_commit"],
+        "started_utc": started_iso,
+        "finished_utc": datetime.now(timezone.utc).isoformat(),
+        "wall_time_s": elapsed,
+        "seed": 42,
+        "threads": {
+            "omp_num_threads": os.environ.get("OMP_NUM_THREADS"),
+            "mkl_num_threads": os.environ.get("MKL_NUM_THREADS"),
+            "openblas_num_threads": os.environ.get("OPENBLAS_NUM_THREADS"),
+        },
+        "phase1_enabled": bool(cfg.enable_phase1),
+        "phase2_enabled": bool(cfg.enable_phase2),
+        "reported_energy_eh": float(result.energy),
+        "documented_target_eh": DOCUMENTED_TARGET_EH,
+        "energy_error_eh": float(result.energy - DOCUMENTED_TARGET_EH),
+        "maxrss_kb_delta": int(max(0, usage_after.ru_maxrss - usage_before.ru_maxrss)),
+        "required_artifacts": [
+            "config.json", "result.json", "determinants.npz", "coefficients.npy",
+            "wavefunction.npz", "orbital_rotation.npy", "environment.json",
+            "SHA256SUMS.txt",
+        ],
+    })
 
     files = sorted(p for p in out.rglob("*") if p.is_file() and p.name != "SHA256SUMS.txt")
     (out / "SHA256SUMS.txt").write_text(
