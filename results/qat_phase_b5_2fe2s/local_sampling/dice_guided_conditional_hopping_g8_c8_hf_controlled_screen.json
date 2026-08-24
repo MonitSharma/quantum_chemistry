@@ -1,0 +1,693 @@
+{
+  "angle_scales": [
+    0.15,
+    0.3,
+    0.45
+  ],
+  "backend": "exact sparse fixed-sector conditional hopping rotations",
+  "command": "scripts/qat_phase_b5/run_dice_guided_conditional_hopping_screen.py --shots 1000 --givens-pairs 8 --operator-count 8 --angle-scales 0.15 0.30 0.45 --max-states 2000000 --output results/qat_phase_b5_2fe2s/local_sampling/dice_guided_conditional_hopping_g8_c8_hf_controlled_screen.json",
+  "control_policy": "controls are restricted to orbitals occupied in both the training opposite-spin string and the frozen HF sector",
+  "environment": {
+    "numpy": "2.4.6",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "python": "3.11.13 (main, Jun  4 2025, 08:57:29) [GCC 11.4.0]"
+  },
+  "fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+  "fcidump_source": "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump",
+  "givens_pairs": 8,
+  "givens_source": "results/budget_sqd_2fe2s/circuit_generations.json",
+  "givens_source_sha256": "51a4a5d083bd66f1f8555b677d6addf6d835fbe93d9aed61a31f3a4dc3411547",
+  "max_states": 2000000,
+  "new_emulator_hqc": 0,
+  "new_physical_hqc": 0,
+  "operator_count_per_spin": 8,
+  "operator_definition": "n_control_opposite_spin times same-spin one-body anti-Hermitian hop",
+  "ordering": "U_dagger_training_controlled_hops_U",
+  "provider_calls": 0,
+  "ranked_training_records": {
+    "alpha_controlled_beta": [
+      {
+        "control": 6,
+        "left": 5,
+        "right": 6,
+        "score": 0.0007131447625982557,
+        "signed_score": -0.0007131447625982557,
+        "spin": 0,
+        "training_transition_count": 134
+      },
+      {
+        "control": 3,
+        "left": 5,
+        "right": 6,
+        "score": 0.0006868348158140196,
+        "signed_score": -0.000671257251716927,
+        "spin": 0,
+        "training_transition_count": 117
+      },
+      {
+        "control": 14,
+        "left": 5,
+        "right": 6,
+        "score": 0.0006859381304274588,
+        "signed_score": -0.0006748379855660444,
+        "spin": 0,
+        "training_transition_count": 187
+      },
+      {
+        "control": 7,
+        "left": 5,
+        "right": 6,
+        "score": 0.0006662869908506361,
+        "signed_score": -0.0006574048458487752,
+        "spin": 0,
+        "training_transition_count": 174
+      },
+      {
+        "control": 13,
+        "left": 5,
+        "right": 6,
+        "score": 0.0006063773736231881,
+        "signed_score": -0.0005963478156766496,
+        "spin": 0,
+        "training_transition_count": 172
+      },
+      {
+        "control": 11,
+        "left": 5,
+        "right": 6,
+        "score": 0.0004611262393555178,
+        "signed_score": -0.00045391382262760554,
+        "spin": 0,
+        "training_transition_count": 204
+      },
+      {
+        "control": 3,
+        "left": 14,
+        "right": 5,
+        "score": 0.0004459166487191616,
+        "signed_score": -0.00014766496498079773,
+        "spin": 0,
+        "training_transition_count": 117
+      },
+      {
+        "control": 7,
+        "left": 13,
+        "right": 5,
+        "score": 0.00042739124272215244,
+        "signed_score": -3.0202463162082305e-05,
+        "spin": 0,
+        "training_transition_count": 168
+      }
+    ],
+    "beta_controlled_alpha": [
+      {
+        "control": 3,
+        "left": 14,
+        "right": 5,
+        "score": 0.0005603223218166666,
+        "signed_score": -0.0003329604821948826,
+        "spin": 1,
+        "training_transition_count": 117
+      },
+      {
+        "control": 14,
+        "left": 5,
+        "right": 6,
+        "score": 0.0004437299072593272,
+        "signed_score": -0.00038616414270627636,
+        "spin": 1,
+        "training_transition_count": 192
+      },
+      {
+        "control": 7,
+        "left": 5,
+        "right": 6,
+        "score": 0.00039001366257574485,
+        "signed_score": -0.00034239665956996306,
+        "spin": 1,
+        "training_transition_count": 160
+      },
+      {
+        "control": 7,
+        "left": 14,
+        "right": 5,
+        "score": 0.0003785263416451594,
+        "signed_score": -0.0001620908340592388,
+        "spin": 1,
+        "training_transition_count": 123
+      },
+      {
+        "control": 3,
+        "left": 5,
+        "right": 6,
+        "score": 0.0003692154665460796,
+        "signed_score": -0.0002957345038150707,
+        "spin": 1,
+        "training_transition_count": 121
+      },
+      {
+        "control": 13,
+        "left": 5,
+        "right": 6,
+        "score": 0.0003690869813209331,
+        "signed_score": -0.000317073320370561,
+        "spin": 1,
+        "training_transition_count": 172
+      },
+      {
+        "control": 6,
+        "left": 14,
+        "right": 5,
+        "score": 0.0003176035038292336,
+        "signed_score": -0.0001324964647747073,
+        "spin": 1,
+        "training_transition_count": 154
+      },
+      {
+        "control": 7,
+        "left": 13,
+        "right": 5,
+        "score": 0.00030700268835427295,
+        "signed_score": -5.135264874764114e-05,
+        "spin": 1,
+        "training_transition_count": 149
+      }
+    ]
+  },
+  "raw_sample_archive": "results/qat_phase_b5_2fe2s/local_sampling/dice_guided_conditional_hopping_g8_c8_hf_controlled_screen.npz",
+  "raw_sample_archive_sha256": "6fdf48b228b7246c5e76fa204d7773fa7413a3d5d55fec51d3f8002d77af33d5",
+  "recovery_policy": "frequency-ranked measured support only; no Dice determinant appended",
+  "resource_policy": {
+    "controlled_hops": 16,
+    "givens_interactions": 32,
+    "logical_qubits": 40,
+    "native_decomposition_status": "NOT_MEASURED_PROVIDER_NATIVE"
+  },
+  "results": [
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "heldout_coefficient_mass_fraction": 0.0,
+        "heldout_unique_hits": 0,
+        "mixed_spin_valid_shots": 0,
+        "ranking": {
+          "first_seen_shot": {
+            "32767:32767": 0,
+            "32767:65503": 62,
+            "65471:32767": 385
+          },
+          "frequency": {
+            "32767:32767": 996,
+            "32767:65503": 2,
+            "65471:32767": 2
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 1000,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 1000
+        },
+        "unique_valid_determinants": 3,
+        "valid_shots": 1000
+      },
+      "angle_scale": 0.15,
+      "candidate_id": "dice_conditional_g8_c8_s0.15",
+      "givens_pairs": 8,
+      "operator_count_per_spin": 8,
+      "state_metrics": {
+        "controlled_hop_count": 16,
+        "givens_interactions": 32,
+        "max_probability": 0.9990507586624419,
+        "schedule": [
+          {
+            "control": 6,
+            "left": 5,
+            "right": 6,
+            "spin": 0,
+            "theta": -0.15
+          },
+          {
+            "control": 3,
+            "left": 14,
+            "right": 5,
+            "spin": 1,
+            "theta": -0.07003356814578189
+          },
+          {
+            "control": 3,
+            "left": 14,
+            "right": 5,
+            "spin": 0,
+            "theta": -0.03105925459849102
+          },
+          {
+            "control": 14,
+            "left": 5,
+            "right": 6,
+            "spin": 1,
+            "theta": -0.08122421203080869
+          },
+          {
+            "control": 7,
+            "left": 13,
+            "right": 5,
+            "spin": 0,
+            "theta": -0.006352664580759872
+          },
+          {
+            "control": 7,
+            "left": 13,
+            "right": 5,
+            "spin": 1,
+            "theta": -0.0108013095182549
+          },
+          {
+            "control": 14,
+            "left": 6,
+            "right": 5,
+            "spin": 0,
+            "theta": 0.045513826653885966
+          },
+          {
+            "control": 6,
+            "left": 6,
+            "right": 5,
+            "spin": 1,
+            "theta": 0.03743069323633365
+          },
+          {
+            "control": 5,
+            "left": 14,
+            "right": 6,
+            "spin": 0,
+            "theta": -0.01416011486988838
+          },
+          {
+            "control": 5,
+            "left": 14,
+            "right": 6,
+            "spin": 1,
+            "theta": 0.0006274501624260853
+          },
+          {
+            "control": 13,
+            "left": 14,
+            "right": 13,
+            "spin": 0,
+            "theta": -0.020695897200166857
+          },
+          {
+            "control": 13,
+            "left": 14,
+            "right": 13,
+            "spin": 1,
+            "theta": -0.02525815012230551
+          },
+          {
+            "control": 9,
+            "left": 6,
+            "right": 13,
+            "spin": 0,
+            "theta": -0.005598603853595679
+          },
+          {
+            "control": 2,
+            "left": 5,
+            "right": 13,
+            "spin": 1,
+            "theta": -0.014558436087175488
+          },
+          {
+            "control": 8,
+            "left": 7,
+            "right": 2,
+            "spin": 0,
+            "theta": 0.0040155890369872015
+          },
+          {
+            "control": 9,
+            "left": 6,
+            "right": 13,
+            "spin": 1,
+            "theta": -0.0064864318927537485
+          }
+        ],
+        "state_count": 1171,
+        "state_norm": 1.0000000000000007
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 0.37996798399999676
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "heldout_coefficient_mass_fraction": 0.0,
+        "heldout_unique_hits": 0,
+        "mixed_spin_valid_shots": 0,
+        "ranking": {
+          "first_seen_shot": {
+            "32767:32767": 0,
+            "32767:65503": 540,
+            "65471:32767": 479,
+            "65503:32767": 552
+          },
+          "frequency": {
+            "32767:32767": 995,
+            "32767:65503": 1,
+            "65471:32767": 2,
+            "65503:32767": 2
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 1000,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 1000
+        },
+        "unique_valid_determinants": 4,
+        "valid_shots": 1000
+      },
+      "angle_scale": 0.3,
+      "candidate_id": "dice_conditional_g8_c8_s0.3",
+      "givens_pairs": 8,
+      "operator_count_per_spin": 8,
+      "state_metrics": {
+        "controlled_hop_count": 16,
+        "givens_interactions": 32,
+        "max_probability": 0.9962523077541366,
+        "schedule": [
+          {
+            "control": 6,
+            "left": 5,
+            "right": 6,
+            "spin": 0,
+            "theta": -0.3
+          },
+          {
+            "control": 3,
+            "left": 14,
+            "right": 5,
+            "spin": 1,
+            "theta": -0.14006713629156378
+          },
+          {
+            "control": 3,
+            "left": 14,
+            "right": 5,
+            "spin": 0,
+            "theta": -0.06211850919698204
+          },
+          {
+            "control": 14,
+            "left": 5,
+            "right": 6,
+            "spin": 1,
+            "theta": -0.16244842406161739
+          },
+          {
+            "control": 7,
+            "left": 13,
+            "right": 5,
+            "spin": 0,
+            "theta": -0.012705329161519743
+          },
+          {
+            "control": 7,
+            "left": 13,
+            "right": 5,
+            "spin": 1,
+            "theta": -0.0216026190365098
+          },
+          {
+            "control": 14,
+            "left": 6,
+            "right": 5,
+            "spin": 0,
+            "theta": 0.09102765330777193
+          },
+          {
+            "control": 6,
+            "left": 6,
+            "right": 5,
+            "spin": 1,
+            "theta": 0.0748613864726673
+          },
+          {
+            "control": 5,
+            "left": 14,
+            "right": 6,
+            "spin": 0,
+            "theta": -0.02832022973977676
+          },
+          {
+            "control": 5,
+            "left": 14,
+            "right": 6,
+            "spin": 1,
+            "theta": 0.0012549003248521705
+          },
+          {
+            "control": 13,
+            "left": 14,
+            "right": 13,
+            "spin": 0,
+            "theta": -0.04139179440033371
+          },
+          {
+            "control": 13,
+            "left": 14,
+            "right": 13,
+            "spin": 1,
+            "theta": -0.05051630024461102
+          },
+          {
+            "control": 9,
+            "left": 6,
+            "right": 13,
+            "spin": 0,
+            "theta": -0.011197207707191358
+          },
+          {
+            "control": 2,
+            "left": 5,
+            "right": 13,
+            "spin": 1,
+            "theta": -0.029116872174350977
+          },
+          {
+            "control": 8,
+            "left": 7,
+            "right": 2,
+            "spin": 0,
+            "theta": 0.008031178073974403
+          },
+          {
+            "control": 9,
+            "left": 6,
+            "right": 13,
+            "spin": 1,
+            "theta": -0.012972863785507497
+          }
+        ],
+        "state_count": 1439,
+        "state_norm": 1.0000000000000002
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 0.38751346800000164
+    },
+    {
+      "analysis": {
+        "fixed_budget_variational": {
+          "100": {
+            "status": "support_shortfall"
+          },
+          "500": {
+            "status": "support_shortfall"
+          }
+        },
+        "heldout_coefficient_mass_fraction": 0.0,
+        "heldout_unique_hits": 0,
+        "mixed_spin_valid_shots": 0,
+        "ranking": {
+          "first_seen_shot": {
+            "32767:32767": 0,
+            "32767:65471": 670,
+            "65471:32767": 370,
+            "65503:32767": 231
+          },
+          "frequency": {
+            "32767:32767": 993,
+            "32767:65471": 2,
+            "65471:32767": 4,
+            "65503:32767": 1
+          },
+          "frequency_ordering": "frequency_descending,first_seen_ascending,alpha_ascending,beta_ascending",
+          "invalid_shots": 0,
+          "observed_shots": 1000,
+          "particle_valid_rate": 1.0,
+          "valid_shots": 1000
+        },
+        "unique_valid_determinants": 4,
+        "valid_shots": 1000
+      },
+      "angle_scale": 0.45,
+      "candidate_id": "dice_conditional_g8_c8_s0.45",
+      "givens_pairs": 8,
+      "operator_count_per_spin": 8,
+      "state_metrics": {
+        "controlled_hop_count": 16,
+        "givens_interactions": 32,
+        "max_probability": 0.9917325806195656,
+        "schedule": [
+          {
+            "control": 6,
+            "left": 5,
+            "right": 6,
+            "spin": 0,
+            "theta": -0.45
+          },
+          {
+            "control": 3,
+            "left": 14,
+            "right": 5,
+            "spin": 1,
+            "theta": -0.2101007044373457
+          },
+          {
+            "control": 3,
+            "left": 14,
+            "right": 5,
+            "spin": 0,
+            "theta": -0.09317776379547306
+          },
+          {
+            "control": 14,
+            "left": 5,
+            "right": 6,
+            "spin": 1,
+            "theta": -0.24367263609242612
+          },
+          {
+            "control": 7,
+            "left": 13,
+            "right": 5,
+            "spin": 0,
+            "theta": -0.019057993742279615
+          },
+          {
+            "control": 7,
+            "left": 13,
+            "right": 5,
+            "spin": 1,
+            "theta": -0.032403928554764705
+          },
+          {
+            "control": 14,
+            "left": 6,
+            "right": 5,
+            "spin": 0,
+            "theta": 0.1365414799616579
+          },
+          {
+            "control": 6,
+            "left": 6,
+            "right": 5,
+            "spin": 1,
+            "theta": 0.11229207970900096
+          },
+          {
+            "control": 5,
+            "left": 14,
+            "right": 6,
+            "spin": 0,
+            "theta": -0.04248034460966514
+          },
+          {
+            "control": 5,
+            "left": 14,
+            "right": 6,
+            "spin": 1,
+            "theta": 0.001882350487278256
+          },
+          {
+            "control": 13,
+            "left": 14,
+            "right": 13,
+            "spin": 0,
+            "theta": -0.062087691600500566
+          },
+          {
+            "control": 13,
+            "left": 14,
+            "right": 13,
+            "spin": 1,
+            "theta": -0.07577445036691653
+          },
+          {
+            "control": 9,
+            "left": 6,
+            "right": 13,
+            "spin": 0,
+            "theta": -0.016795811560787043
+          },
+          {
+            "control": 2,
+            "left": 5,
+            "right": 13,
+            "spin": 1,
+            "theta": -0.04367530826152647
+          },
+          {
+            "control": 8,
+            "left": 7,
+            "right": 2,
+            "spin": 0,
+            "theta": 0.012046767110961606
+          },
+          {
+            "control": 9,
+            "left": 6,
+            "right": 13,
+            "spin": 1,
+            "theta": -0.019459295678261247
+          }
+        ],
+        "state_count": 1617,
+        "state_norm": 1.0000000000000002
+      },
+      "status": "COMPLETED",
+      "wall_time_s": 0.38307036299999453
+    }
+  ],
+  "schema_version": 1,
+  "selection_policy": "training-half Dice same-spin single-excitation transitions weighted by coefficient products and canonical FCIDUMP coupling; no held-out or target determinant is inserted",
+  "shots_per_candidate": 1000,
+  "source_commit": "bd523f20410fbe6e04c14aab23631f5a28a1f6b3",
+  "split": {
+    "heldout_rows": 5000,
+    "policy": "alternating ranked Dice rows; training ranks controlled hops and heldout validates transfer",
+    "training_rows": 5000
+  },
+  "status": "LOCAL_ZERO_HQC_DICE_GUIDED_CONDITIONAL_HOPPING_SCREEN",
+  "support_sha256": "79b695b5a4db465eb43c93d7433f2cdafa6cca617a90c731d0790cda4ef4a769",
+  "support_source": "results/qat_phase_b5_2fe2s/dice/dice_top_10000.csv",
+  "system": "2fe_2s_30e_20o",
+  "training_record_counts": {
+    "alpha_controlled_beta": 2707,
+    "beta_controlled_alpha": 2782
+  },
+  "wall_time_s": 1.2234339050000003
+}
