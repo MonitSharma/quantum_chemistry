@@ -66,3 +66,8 @@ def test_production_manifest_contains_execution_and_resource_provenance():
         '"physical_hqc": 0',
     ):
         assert field in runner
+
+
+def test_generic_certificate_restores_compact_fcidump_eris():
+    cert = (SCRIPT.parent / "certify_fcidump_case.py").read_text(encoding="utf-8")
+    assert "ao2mo.restore(1" in cert

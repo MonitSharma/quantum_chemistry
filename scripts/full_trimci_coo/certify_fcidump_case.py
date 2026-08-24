@@ -10,6 +10,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+from pyscf import ao2mo
 from pyscf.tools import fcidump
 
 from chemistry.budget_sqd.determinants import Determinant
@@ -62,7 +63,10 @@ def main() -> int:
     reported = float(result["energies"]["var"])
     residual = float(np.linalg.norm(H @ c - replay * c))
     input_h1 = np.asarray(inp["H1"], dtype=float)
-    input_eri = np.asarray(inp["H2"], dtype=float)
+    # PySCF returns FCIDUMP ERIs in the file's compact symmetry representation
+    # for many real QAT inputs. Restore the explicit chemist-order tensor before
+    # applying the four-index orbital transformation.
+    input_eri = ao2mo.restore(1, np.asarray(inp["H2"], dtype=float), norb)
     h1_error = float(np.linalg.norm(np.einsum("pi,pq,qj->ij", U, input_h1, U) - h1))
     eri_error = float(np.linalg.norm(np.einsum("pa,qb,rc,sd,pqrs->abcd", U, U, U, U, input_eri) - eri))
     payload = {
