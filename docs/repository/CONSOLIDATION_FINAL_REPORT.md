@@ -8,7 +8,7 @@ Date: 2026-08-24
   and `research/weekend-budget-sqd-discovery`.
 - Final GitHub branches: exactly `main`, `development`, `autosqd`.
 - `main`: `78758b3dd3f107bab6eac414005fba418924c4a9` (unchanged).
-- `development`: `7f48e2f7efc464fa91ce134a4dcc0d4c1be98e07`.
+- `development`: `96752a7fc8ccbe2baf14a9516f63a07366948b70`.
 - `autosqd`: `8a9e10cf35574d45f222ecfbea87e51ca7b630a3` (history unchanged).
 - The unique main commit `78758b3 Updates on Plan` was merged into
   development by merge commit `d6755dccbf80df7fe669adb3a731fde7a950f7b0`.
@@ -86,7 +86,7 @@ Verified archives, both passing `tar -tzf` readback:
 
 The HPC remote was updated from HTTPS to authenticated GitHub SSH. A post-push
 `git fetch origin` succeeded, and `origin/development` resolves exactly to
-`eecd95a72a3d7aa9b9a12e13547d1435769d03c5`. The server was intentionally not
+`96752a7fc8ccbe2baf14a9516f63a07366948b70`. The server was intentionally not
 switched because untracked scientific results require protection.
 
 ## Tests and readiness
