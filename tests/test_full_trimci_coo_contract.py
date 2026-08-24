@@ -50,3 +50,19 @@ def test_compactness_analysis_reports_required_mass_metrics():
     assert "coefficient_mass_W_k" in analysis
     assert "determinants_for_mass" in analysis
     assert "mixed_spin_excitation_count" in analysis
+
+
+def test_production_manifest_contains_execution_and_resource_provenance():
+    runner = (SCRIPT.parent / "run_full_coo_case.py").read_text(encoding="utf-8")
+    for field in (
+        '"pid"',
+        '"command"',
+        '"cpu_affinity"',
+        '"numa_policy"',
+        '"checkpoint_path"',
+        '"resource_ledger"',
+        '"provider_calls": 0',
+        '"emulator_hqc": 0',
+        '"physical_hqc": 0',
+    ):
+        assert field in runner

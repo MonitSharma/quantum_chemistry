@@ -76,6 +76,16 @@ def main() -> int:
         raise RuntimeError(f"unexpected TrimCI version: {trimci.__version__}")
     input_path = args.fcidump.resolve()
     input_hash = sha256(input_path)
+    command = [str(item) for item in sys.argv]
+    try:
+        cpu_affinity = sorted(os.sched_getaffinity(0))
+    except (AttributeError, OSError):
+        cpu_affinity = None
+    numa_policy = {
+        "numactl": os.environ.get("NUMACTL_CMD"),
+        "slurm_cpus_per_task": os.environ.get("SLURM_CPUS_PER_TASK"),
+        "slurm_nodelist": os.environ.get("SLURM_JOB_NODELIST"),
+    }
     p0, p1, p2 = public_ground_state_split(args.n_dets)
     num_runs = max(1, int(round(64 * max(0.05, args.effort))))
     # This is the pinned upstream ground_state() public schedule, made
@@ -162,6 +172,8 @@ def main() -> int:
         "fcidump_sha256": input_hash,
         "upstream_commit": UPSTREAM_COMMIT,
         "execution_git_commit": environment["execution_git_commit"],
+        "pid": os.getpid(),
+        "command": command,
         "started_utc": started_iso,
         "finished_utc": datetime.now(timezone.utc).isoformat(),
         "seed": args.seed,
@@ -173,6 +185,18 @@ def main() -> int:
         "maxrss_kb_delta": int(max(0, after.ru_maxrss - before.ru_maxrss)),
         "phase1_enabled": bool(cfg.enable_phase1),
         "phase2_enabled": bool(cfg.enable_phase2),
+        "cpu_affinity": cpu_affinity,
+        "numa_policy": numa_policy,
+        "worker_thread_environment": {
+            "omp_num_threads": os.environ.get("OMP_NUM_THREADS"),
+            "mkl_num_threads": os.environ.get("MKL_NUM_THREADS"),
+            "openblas_num_threads": os.environ.get("OPENBLAS_NUM_THREADS"),
+        },
+        "memory_assumptions": {"host_ram_gib_nominal": 503, "numa_node_ram_gib_nominal": 128},
+        "output_path": str(out),
+        "checkpoint_path": str(work),
+        "log_path": str(out / "run.log"),
+        "resource_ledger": {"provider_calls": 0, "emulator_hqc": 0, "physical_hqc": 0},
     })
     files = sorted(p for p in out.rglob("*") if p.is_file() and p.name != "SHA256SUMS.txt")
     (out / "SHA256SUMS.txt").write_text("".join(f"{sha256(p)}  {p.relative_to(out).as_posix()}\n" for p in files), encoding="utf-8")
