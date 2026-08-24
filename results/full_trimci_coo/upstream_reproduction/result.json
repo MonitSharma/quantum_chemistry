@@ -1,0 +1,326 @@
+{
+  "energies": {
+    "var": -2.10274848346207,
+    "pt2_correction": null,
+    "nuclear": 0.0,
+    "history": [
+      -2.102748483462076,
+      -2.102748483462066,
+      -2.10274848346207
+    ],
+    "pt2_history": [
+      0.0,
+      -0.0
+    ]
+  },
+  "wavefunction": {
+    "alpha_bits": [
+      [
+        3
+      ],
+      [
+        3
+      ],
+      [
+        3
+      ],
+      [
+        3
+      ],
+      [
+        3
+      ],
+      [
+        3
+      ],
+      [
+        5
+      ],
+      [
+        5
+      ],
+      [
+        5
+      ],
+      [
+        5
+      ],
+      [
+        5
+      ],
+      [
+        5
+      ],
+      [
+        6
+      ],
+      [
+        6
+      ],
+      [
+        6
+      ],
+      [
+        6
+      ],
+      [
+        6
+      ],
+      [
+        6
+      ],
+      [
+        9
+      ],
+      [
+        9
+      ],
+      [
+        9
+      ],
+      [
+        9
+      ],
+      [
+        9
+      ],
+      [
+        9
+      ],
+      [
+        10
+      ],
+      [
+        10
+      ],
+      [
+        10
+      ],
+      [
+        10
+      ],
+      [
+        10
+      ],
+      [
+        10
+      ],
+      [
+        12
+      ],
+      [
+        12
+      ],
+      [
+        12
+      ],
+      [
+        12
+      ],
+      [
+        12
+      ],
+      [
+        12
+      ]
+    ],
+    "beta_bits": [
+      [
+        3
+      ],
+      [
+        5
+      ],
+      [
+        6
+      ],
+      [
+        9
+      ],
+      [
+        10
+      ],
+      [
+        12
+      ],
+      [
+        3
+      ],
+      [
+        5
+      ],
+      [
+        6
+      ],
+      [
+        9
+      ],
+      [
+        10
+      ],
+      [
+        12
+      ],
+      [
+        3
+      ],
+      [
+        5
+      ],
+      [
+        6
+      ],
+      [
+        9
+      ],
+      [
+        10
+      ],
+      [
+        12
+      ],
+      [
+        3
+      ],
+      [
+        5
+      ],
+      [
+        6
+      ],
+      [
+        9
+      ],
+      [
+        10
+      ],
+      [
+        12
+      ],
+      [
+        3
+      ],
+      [
+        5
+      ],
+      [
+        6
+      ],
+      [
+        9
+      ],
+      [
+        10
+      ],
+      [
+        12
+      ],
+      [
+        3
+      ],
+      [
+        5
+      ],
+      [
+        6
+      ],
+      [
+        9
+      ],
+      [
+        10
+      ],
+      [
+        12
+      ]
+    ],
+    "coefficients": [
+      0.051092995834927844,
+      0.12904491965335013,
+      1.0944748554555973e-09,
+      1.4026732231032646e-09,
+      -0.1290449185906802,
+      -0.24547856823598202,
+      0.12904491753767167,
+      7.562384784319609e-09,
+      -0.12904490233123672,
+      -0.12904490221932355,
+      -0.49095707730484556,
+      -0.12904491714256097,
+      -3.9525025121823034e-09,
+      -0.12904490482131112,
+      -0.051092986670547236,
+      -0.24547852464188194,
+      -0.12904490008630648,
+      3.998120224015905e-09,
+      -3.443420011830597e-09,
+      -0.12904490493307527,
+      -0.24547852429176684,
+      -0.05109298696437289,
+      -0.12904490110648356,
+      3.524789766320603e-09,
+      -0.1290449216524099,
+      -0.49095710707329343,
+      -0.12904490311612898,
+      -0.1290449033290621,
+      1.0667037445530603e-08,
+      0.12904492154886318,
+      -0.24547856824795222,
+      -0.12904492017295302,
+      -1.0222647807809484e-09,
+      -1.325162088767203e-09,
+      0.12904491940956994,
+      0.05109299603779867
+    ],
+    "n_orb": 4,
+    "is_complex": false
+  },
+  "diagnostics": {
+    "n_dets_phase0": 36,
+    "n_dets_final": 36,
+    "wall_phase0": 22.788799285888672,
+    "wall_expansion": 0.19262218475341797,
+    "expansion_rounds": 2,
+    "n_fci": 36,
+    "orbopt_dir": "trimci_orbopt_results/orbopt_integrals_4e_4o_20260824_125801360740_3754892",
+    "checkpoint_dir": "/home/hclau/quantum_chem/quantinuum-challenge-exec/results/full_trimci_coo/upstream_reproduction/work/checkpoints",
+    "config": {
+      "active": null,
+      "enable_phase1": true,
+      "enable_phase2": true,
+      "num_runs": 64,
+      "n_cpu_workers": 1,
+      "n_gpu_workers": 0,
+      "n_parallel": 1,
+      "orbopt": true,
+      "optimizer": "auto_bfgs",
+      "orbopt_cycles": 10,
+      "tracking_dets": false,
+      "loaded_dets_randomness": 0.0,
+      "max_dets_phase0": 100,
+      "threshold": 0.01,
+      "backend_phase0": "auto",
+      "max_dets_phase1": 1000000,
+      "growth_factor_phase1": 1.1,
+      "orbopt_phase1": true,
+      "orbopt_max_iter": 50,
+      "orbopt_grad_tol": 0.001,
+      "backend_phase1": "cpu",
+      "use_connection_cache_phase1": true,
+      "davidson_energy_tol_phase1": 0.0001,
+      "max_dets_phase2": 100000000,
+      "growth_factor_phase2": 2.0,
+      "pt2_correction": true,
+      "pt2_only_last": false,
+      "backend_phase2": "cpu",
+      "davidson_energy_tol_phase2": 1e-05,
+      "seed": 42,
+      "phase0_overrides": {},
+      "phase1_overrides": {},
+      "phase2_overrides": {},
+      "work_dir": "/home/hclau/quantum_chem/quantinuum-challenge-exec/results/full_trimci_coo/upstream_reproduction/work",
+      "verbosity": 1
+    }
+  },
+  "fcidump_path": null
+}

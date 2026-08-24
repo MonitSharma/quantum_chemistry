@@ -1,0 +1,33 @@
+{
+  "documented_target_eh": -2.1027484,
+  "energy_error_eh": -8.346207014398033e-08,
+  "execution_git_commit": "cb65b39acf0e7bf9381faa6500f90f7f95abfc2b",
+  "finished_utc": "2026-08-24T04:58:24.036114+00:00",
+  "maxrss_kb_delta": 147660,
+  "phase1_enabled": true,
+  "phase2_enabled": true,
+  "reference_label": "official_4_site_hubbard_ring_u4_t1",
+  "reported_energy_eh": -2.10274848346207,
+  "required_artifacts": [
+    "config.json",
+    "result.json",
+    "determinants.npz",
+    "coefficients.npy",
+    "wavefunction.npz",
+    "orbital_rotation.npy",
+    "environment.json",
+    "SHA256SUMS.txt"
+  ],
+  "scientific_question": "Does the pinned official TrimCI three-phase workflow reproduce the upstream tutorial Hubbard-ring reference?",
+  "seed": 42,
+  "started_utc": "2026-08-24T04:58:01.004829+00:00",
+  "status": "PASS",
+  "threads": {
+    "mkl_num_threads": "1",
+    "omp_num_threads": "1",
+    "openblas_num_threads": "1"
+  },
+  "upstream_commit": "438dafd51c1680a67cdcf85f2dd96497e004540a",
+  "wall_time_s": 23.01766800880432,
+  "workflow_label": "FULL_COO"
+}
