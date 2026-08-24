@@ -84,9 +84,10 @@ Verified archives, both passing `tar -tzf` readback:
 - `~/quantum_chem/weekend_budget_sqd/archive/weekend_1bf0b4d_results.tar.gz` —
   `8ab0651896a2848c70c4a35ce566d16d53a1f42c90ac0ce99679be250f27f222`.
 
-The HPC HTTPS Git remote could not authenticate during the post-push fetch
-(`could not read Username`). The server was intentionally not switched because
-untracked scientific results require protection.
+The HPC remote was updated from HTTPS to authenticated GitHub SSH. A post-push
+`git fetch origin` succeeded, and `origin/development` resolves exactly to
+`3d767cda4151e33f21b31501f7d9810d6e060343`. The server was intentionally not
+switched because untracked scientific results require protection.
 
 ## Tests and readiness
 
