@@ -12,6 +12,7 @@ def test_reproduction_script_requires_full_coo_phases():
     source = SCRIPT.read_text(encoding="utf-8")
     assert "enable_phase1" in source
     assert "enable_phase2" in source
+    assert 'WORKFLOW_LABEL = "FULL_COO"' in source
     assert "FULL_COO invariant violated" in source
     assert "wavefunction.npz" in source
     assert "orbital_rotation.npy" in source

@@ -24,6 +24,7 @@ import numpy as np
 
 UPSTREAM_COMMIT = "438dafd51c1680a67cdcf85f2dd96497e004540a"
 REFERENCE_LABEL = "official_4_site_hubbard_ring_u4_t1"
+WORKFLOW_LABEL = "FULL_COO"
 DOCUMENTED_TARGET_EH = -2.1027484
 TARGET_TOLERANCE_EH = 1.0e-6
 
@@ -113,7 +114,7 @@ def main() -> int:
     usage_after = resource.getrusage(resource.RUSAGE_SELF)
 
     cfg = result.diagnostics.config
-    if not cfg.enable_phase1 or not cfg.enable_phase2:
+    if WORKFLOW_LABEL == "FULL_COO" and (not cfg.enable_phase1 or not cfg.enable_phase2):
         raise RuntimeError("FULL_COO invariant violated: Phase 1 or Phase 2 disabled")
 
     wf = result.wavefunction
@@ -135,6 +136,7 @@ def main() -> int:
 
     summary = {
         "reference_label": REFERENCE_LABEL,
+        "workflow_label": WORKFLOW_LABEL,
         "upstream_commit": UPSTREAM_COMMIT,
         "trimci_version": trimci.__version__,
         "reported_energy_eh": float(result.energy),
@@ -183,6 +185,7 @@ def main() -> int:
             "the upstream tutorial Hubbard-ring reference?"
         ),
         "reference_label": REFERENCE_LABEL,
+        "workflow_label": WORKFLOW_LABEL,
         "upstream_commit": UPSTREAM_COMMIT,
         "execution_git_commit": environment["execution_git_commit"],
         "started_utc": started_iso,
