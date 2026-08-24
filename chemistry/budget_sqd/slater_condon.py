@@ -17,7 +17,7 @@ except ImportError:
     prange = range
 
 @njit
-def popcount(x: int) -> int:
+def popcount(x: np.uint64) -> int:
     count = 0
     while x:
         x &= x - 1
@@ -25,7 +25,7 @@ def popcount(x: int) -> int:
     return count
 
 @njit
-def parity(string: int, idx1: int, idx2: int) -> int:
+def parity(string: np.uint64, idx1: int, idx2: int) -> int:
     """Returns the parity of permutations needed to bring fermions at idx1 and idx2 together."""
     if idx1 > idx2:
         idx1, idx2 = idx2, idx1
@@ -37,12 +37,12 @@ def parity(string: int, idx1: int, idx2: int) -> int:
     return 1 if (popcount(string & mask) % 2 == 0) else -1
 
 @njit
-def parity_single(string: int, idx: int) -> int:
+def parity_single(string: np.uint64, idx: int) -> int:
     mask = (np.uint64(1) << np.uint64(idx)) - np.uint64(1)
     return 1 if (popcount(string & mask) % 2 == 0) else -1
 
 @njit
-def get_bit_positions(x: int, out: np.ndarray) -> int:
+def get_bit_positions(x: np.uint64, out: np.ndarray) -> int:
     count = 0
     idx = 0
     while x:
