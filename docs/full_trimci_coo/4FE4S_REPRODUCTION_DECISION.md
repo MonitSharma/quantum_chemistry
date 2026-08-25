@@ -49,6 +49,15 @@ public nominal-scale reference (approximately `-326.913 Eh`) and the exact
 full-COO comparability convention. The observed variational energy is
 `-327.0426859012167 Eh`, a material `129.686 mEh` below that nominal value.
 
+The live-QAT audit identifies the published references as method/scale-
+specific external entries: TrimCI at approximately `1e4` determinants is
+`-326.913 Eh`, while a much larger approximately `6e7` TrimCI result is
+`-327.175 Eh`. There is no published full-COO 10k reference in the retained
+snapshot. The present value lies between those entries, but that bracket alone
+does not establish an apples-to-apples reproduction. The hold is therefore a
+comparability limitation, not evidence that the replay or the variational
+energy is numerically invalid.
+
 ## Gate consequence
 
 Per the program specification, do not promote this case to
