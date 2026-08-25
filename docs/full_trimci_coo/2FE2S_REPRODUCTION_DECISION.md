@@ -1,6 +1,6 @@
 # Live-QAT 2Fe2S reproduction decision
 
-Status: **2FE2S_REPRODUCTION_PASS_JUSTIFIED_FOR_REPLAY; TARGET_LADDER_PENDING**
+Status: **2FE2S_REPRODUCTION_PASS_JUSTIFIED_FOR_REPLAY; K50_PROMOTION_HOLD**
 
 The authorized full-COO 2Fe2S K10k production run completed on HPC using the
 refreshed live-QAT FCIDUMP. The result is preserved, and the independent
@@ -42,10 +42,12 @@ reproduces that same stopping diagnostic. This supports
 ## Ladder consequence
 
 The K10k result is a valid classical baseline for the authorized ladder. It is
-not yet a target-system reproduction claim. Promotion to K50k requires the
-specified matched-baseline improvement test; the observed K10k variational
-energy is retained before any larger run is scheduled. No provider, emulator,
-QPU, or HQC call was made.
+not yet a target-system reproduction claim. Against the previously validated
+53,158-determinant Phase-0+OrbOpt baseline (`-116.52766829291882 Eh`), the
+K10k variational result is higher by `96.049674 mHa`, so it provides no
+positive improvement supporting K50 promotion. Per the ladder rule, K50 is
+held; absolute remaining error does not authorize a larger determinant cap.
+No provider, emulator, QPU, or HQC call was made.
 
 Compact evidence is mirrored under
 `results/full_trimci_coo/qat_2fe2s_k10k/`.
