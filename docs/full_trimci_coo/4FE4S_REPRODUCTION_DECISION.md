@@ -1,10 +1,12 @@
 # Live-QAT 4Fe4S reproduction decision
 
-Status: **4FE4S_REPRODUCTION_HOLD**
+Status: **4FE4S_REPRODUCTION_HOLD_PENDING_COMPARABILITY**
 
 The full three-phase COO production run completed on HPC from the refreshed
-live-QAT FCIDUMP. The production result is preserved, but the independent
-project-side certificate is fail-closed under the current residual rule.
+live-QAT FCIDUMP. The production result is preserved. The raw independent
+project-side certificate is fail-closed under the generic residual rule, but
+the upstream solver log independently shows that the same residual was the
+declared energy-tolerance stopping diagnostic.
 
 ## Provenance
 
@@ -36,19 +38,23 @@ obtained:
 - residual norm: `1.7352120e-03`
 
 The energy and orbital/integral transformations pass at numerical precision.
-However, the residual is above the current explicit `2e-6` qualification
-threshold. It is approximately `5.82%` of the `29.799 mEh` PT2 correction,
-so it is not defensible to silently relabel this as a strict certification
-pass. The result remains useful as a reproduced full-COO production artifact,
-but target-system validity is held pending residual qualification or a new
-solver-vector certification protocol.
+The raw residual is above the generic `2e-6` threshold, but the production
+log shows the final Davidson block explicitly stopped on `energy_tol` with
+`|dE|=3.99e-6 Eh` and `|r|=1.74e-3`; the independent replay reproduces that
+same residual. This supports `PASS_JUSTIFIED_FOR_REPLAY`, recorded in
+`RESIDUAL_QUALIFICATION.json`, but not a strict residual pass.
+
+The overall target-system gate remains HOLD pending reconciliation with the
+public nominal-scale reference (approximately `-326.913 Eh`) and the exact
+full-COO comparability convention. The observed variational energy is
+`-327.0426859012167 Eh`, a material `129.686 mEh` below that nominal value.
 
 ## Gate consequence
 
 Per the program specification, do not promote this case to
 `4FE4S_TRIMCI_REPRODUCTION_PASS` and do not begin the 2Fe2S performance ladder
-until the residual issue is resolved. No provider, emulator, QPU, or HQC call
-was made.
+until the comparability issue is resolved. No provider, emulator, QPU, or HQC
+call was made.
 
 Compact evidence is mirrored under
 `results/full_trimci_coo/qat_4fe4s_k10k/`.

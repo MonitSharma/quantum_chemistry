@@ -1,0 +1,19 @@
+{
+  "status": "PASS_JUSTIFIED_FOR_REPLAY",
+  "case_label": "qat_4fe4s_k10k_public_effort04",
+  "raw_certificate_status": "FAIL_CLOSED",
+  "replay_residual_norm": 0.0017352120358425126,
+  "raw_threshold": 2e-6,
+  "reported_energy_eh": -327.0426859012167,
+  "replay_energy_eh": -327.0426859012163,
+  "energy_error_eh": 3.979039320256561e-13,
+  "pt2_correction_eh": -0.029799087702756383,
+  "upstream_solver_evidence": {
+    "final_davidson_iterations": 2,
+    "final_davidson_residual_norm": 0.0017352120358425126,
+    "final_energy_change_eh": 3.99e-6,
+    "stopping_reason": "energy_tol",
+    "source": "HPC production run.log, final FE Round 0 Davidson block"
+  },
+  "interpretation": "The persisted upstream vector and independent project-side replay agree in energy and orbital/integral transforms at numerical precision. The residual is the upstream solver's declared energy-tolerance stopping diagnostic, not an independent replay discrepancy. It is therefore qualified for replay certification, while target-system promotion remains a separate comparability gate."
+}
