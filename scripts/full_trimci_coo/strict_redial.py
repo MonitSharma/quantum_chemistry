@@ -53,8 +53,8 @@ def main() -> int:
         result = json.loads((out / "result.json").read_text(encoding="utf-8"))
         summary = json.loads((out / "summary.json").read_text(encoding="utf-8"))
         with np.load(out / "wavefunction.npz", allow_pickle=False) as data:
-            alpha = np.asarray(data["alpha_bits"], dtype=np.uint64)
-            beta = np.asarray(data["beta_bits"], dtype=np.uint64)
+            alpha = np.asarray(data["alpha_bits"], dtype=np.uint64).reshape(-1)
+            beta = np.asarray(data["beta_bits"], dtype=np.uint64).reshape(-1)
             coefficients = np.asarray(data["coefficients"], dtype=float)
         inp = fcidump.read(str(out / "input.fcidump"), verbose=0)
         h1 = np.load(out / "final_h1.npy")
