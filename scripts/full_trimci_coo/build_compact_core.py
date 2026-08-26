@@ -32,6 +32,7 @@ def main() -> int:
     parser.add_argument("--output-dir", required=True, type=Path)
     parser.add_argument("--label", required=True)
     parser.add_argument("--k-values", nargs="+", type=int, default=[1, 10, 100])
+    parser.add_argument("--include-mass-thresholds", action="store_true")
     args = parser.parse_args()
     out = args.output_dir.resolve()
     with np.load(out / "wavefunction.npz", allow_pickle=False) as data:
@@ -50,8 +51,9 @@ def main() -> int:
     weights = np.abs(coeff) ** 2
     cumulative = np.cumsum(weights[order])
     requested = sorted(set(max(1, min(int(k), len(dets))) for k in args.k_values))
-    for threshold in (0.90, 0.95, 0.99, 0.999):
-        requested.append(int(np.searchsorted(cumulative, threshold, side="left") + 1))
+    if args.include_mass_thresholds:
+        for threshold in (0.90, 0.95, 0.99, 0.999):
+            requested.append(int(np.searchsorted(cumulative, threshold, side="left") + 1))
     requested = sorted(set(min(k, len(dets)) for k in requested))
 
     cores = []
