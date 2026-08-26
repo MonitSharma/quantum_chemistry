@@ -6,7 +6,7 @@ Status: **COMPLETE_WITH_GATES_RECORDED**
 
 2. **Final HEAD.** `19f2b8b6ccc38d1c92918dfd47fd1dcb665406ef` on `development`; local, GitHub, HPC development, and HPC execution mirrors were synchronized by fast-forward. `main` and `autosqd` were not changed.
 
-3. **Execution SHAs.** Frozen historical reproductions retain their recorded upstream/provenance commits; newly executed strict and overnight scripts ran from `19f2b8b6ccc38d1c92918dfd47fd1dcb665406ef`. The N2 3.00 run used upstream `438dafd51c1680a67cdcf85f2dd96497e004540a`.
+3. **Execution SHAs.** Frozen historical reproductions retain their recorded upstream/provenance commits; the strict/overnight scientific runs used `19f2b8b6ccc38d1c92918dfd47fd1dcb665406ef`, and the HPC test audit used `31837f78744f24a6574218723ec1ee345452e77b`. The N2 3.00 run used upstream `438dafd51c1680a67cdcf85f2dd96497e004540a`.
 
 4. **Corrections.** Corrected AFQMC status to not integrated, corrected ML interpretation, labelled the 4Fe protocol deviation, and separated retrospective K10-tail evidence from prospective residual generation.
 
