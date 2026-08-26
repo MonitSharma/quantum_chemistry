@@ -1,7 +1,7 @@
 # Quantinuum Challenge / Budget-SQD — Next-Phase Master Report
 
 Audit date: 2026-08-26  
-Development HEAD at final pre-report synchronization audit: `7065187db93b3b6b609bc0ee20691c8228b622d3`  
+Development HEAD at final pre-package synchronization audit: `6e9826a94fd132ee1f34a03f7f5e76b6521adde3`  
 Branch: `development`
 
 ## Executive decision
@@ -135,6 +135,12 @@ classical-preselection-plus-residual-exploration design. It freezes
 budgets 100/250/500/1000. Design resource ranges are recorded for 40-qubit
 2Fe2S, 56-qubit N2, and 72-qubit 4Fe4S mappings. Exact native compilation and
 pricing are intentionally deferred to provider preflight.
+
+A future Helios handoff is prepared in
+`docs/quantum_residual/FUTURE_HELIOS_EXPERIMENT_PACKAGE.md` and
+`results/quantum_residual/FUTURE_HELIOS_EXPERIMENT_PACKAGE.json`. It freezes
+the 2Fe2S K=100 core, matched classical controls, a 50–100-shot first
+physical tranche, and immediate stop rules. It is not submitted.
 
 ## 9. Resources, tests, and claims
 

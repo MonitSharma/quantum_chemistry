@@ -1,0 +1,35 @@
+# Future Helios experiment package
+
+Status: **READY_FOR_PROVIDER_PREFLIGHT; NOT_SUBMITTED**
+
+This package is a future handoff only. It does not authorize provider access,
+syntax validation, emulator execution, or physical execution.
+
+## Frozen classical handoff
+
+- Primary target: 2Fe2S live-QAT FCIDUMP, SHA-256
+  `e95634a81468b14253fb4810f0cab616edda9921e59cde93b90a931749ce3414`.
+- Frozen core: certified coefficient-ranked K=100 COO core.
+- Classical control: residual-utility proposer and strong-coefficient proposer
+  at matched budgets 100/250/500/1000.
+- Incremental metric: `DeltaE(B)=E(C union Q_B)-E(C)`.
+- Required sector recovery: `Nalpha=15`, `Nbeta=15`, determinant uniqueness,
+  and duplicate removal.
+
+## Future preflight and shot ladder
+
+Before any Helios request, obtain human approval and report exact circuit
+syntax, mapping, native gates, two-qubit count, depth, parameters, and cost.
+The prospective shot ladder is 100, 250, 500, then 1,000 shots. The first
+physical tranche should be 50–100 shots only after preflight and should be
+evaluated immediately against the matched classical control.
+
+## Decision rules
+
+- If `DeltaE_Q(B)` is not better than the matched classical residual proposer,
+  stop.
+- If useful incremental improvement is observed, permit at most one
+  preregistered follow-up tranche.
+- Do not infer utility from novelty count, entropy, or rank distributions alone.
+
+Current ledger is zero for provider calls, emulator HQCs, and physical HQCs.

@@ -1,0 +1,13 @@
+{
+  "status": "READY_FOR_PROVIDER_PREFLIGHT_NOT_SUBMITTED",
+  "target": "2Fe2S",
+  "fcidump_sha256": "e95634a81468b14253fb4810f0cab616edda9921e59cde93b90a931749ce3414",
+  "core_k": 100,
+  "qubits_design": 40,
+  "shot_ladder": [100, 250, 500, 1000],
+  "first_physical_tranche": [50, 100],
+  "primary_metric": "DeltaE_Q(B)=E(C union Q_B)-E(C)",
+  "matched_controls": ["residual_utility_control", "strong_coefficient_control"],
+  "provider_preflight_required": ["syntax", "native_gate_counts", "depth", "cost", "mapping"],
+  "resource_ledger": {"provider_calls": 0, "emulator_hqc": 0, "physical_hqc": 0}
+}
