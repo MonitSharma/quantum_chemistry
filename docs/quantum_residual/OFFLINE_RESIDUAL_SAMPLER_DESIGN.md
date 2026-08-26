@@ -1,11 +1,12 @@
 # Offline residual-sampler design
 
-Status: **OFFLINE_DESIGN_READY; PROVIDER_APPROVAL_REQUIRED**
+Status: **RESIDUAL_ARCHITECTURE_DEFINED; CIRCUIT_IMPLEMENTATION_REQUIRED; PROVIDER_PREFLIGHT_HOLD**
 
-The classical RA-BSQD falsification gate passed: a frozen K=100 2Fe2S core
+The retrospective classical RA-BSQD upper-bound test passed: a frozen K=100 2Fe2S core
 gained about 26.2 mHa from 100 residual determinants and about 51.0 mHa from
 1,000 retrospective residual determinants. The future quantum role is
-therefore narrowly defined: propose novel residual determinants beyond the
+therefore narrowly defined, but still requires an executable offline circuit
+and prospective gate: propose novel residual determinants beyond the
 fixed classical core, then compare the exact projected energy against a
 matched classical proposer at the same determinant and shot budgets.
 

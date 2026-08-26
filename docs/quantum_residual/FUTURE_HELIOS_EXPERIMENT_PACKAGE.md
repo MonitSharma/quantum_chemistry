@@ -1,8 +1,9 @@
 # Future Helios experiment package
 
-Status: **READY_FOR_PROVIDER_PREFLIGHT; NOT_SUBMITTED**
+Status: **RESIDUAL_ARCHITECTURE_DEFINED; CIRCUIT_IMPLEMENTATION_REQUIRED; PROVIDER_PREFLIGHT_HOLD**
 
-This package is a future handoff only. It does not authorize provider access,
+This package is a future handoff only and is not yet provider-preflight-ready.
+It does not authorize provider access,
 syntax validation, emulator execution, or physical execution.
 
 ## Frozen classical handoff

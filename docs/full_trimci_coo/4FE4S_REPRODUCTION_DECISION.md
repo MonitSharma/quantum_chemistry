@@ -65,6 +65,14 @@ Per the program specification, do not promote this case to
 until the comparability issue is resolved. No provider, emulator, QPU, or HQC
 call was made.
 
+## Protocol deviation record
+
+Subsequent 2Fe2S and N2 exploratory work proceeded before this 4Fe4S
+comparability hold was resolved. This was a **PROTOCOL_DEVIATION** from the
+sequence stated above. Those downstream results are retained with their own
+input hashes, execution SHAs, and gates; they must not be described as
+evidence that the 4Fe4S comparability question was resolved.
+
 Compact evidence is mirrored under
 `results/full_trimci_coo/qat_4fe4s_k10k/`.
 

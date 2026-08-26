@@ -14,7 +14,11 @@ Hamiltonian.
 | 250 | -108.86226269365625 | -108.89318216799325 | +30.919 |
 | 500 | -108.88762229845630 | -108.91125103042117 | +23.629 |
 
-The model also did not beat the random control at any budget. It is therefore
+Against the fixed random control, ML was slightly worse at B=100 but better by
+approximately 3.21 mHa at B=250 and 4.42 mHa at B=500. It nevertheless lost
+to the strong-coefficient control by approximately 23.9, 30.9, and 23.6 mHa.
+The correct conclusion is **LINEAR OCCUPATION-TRANSFER MODEL REJECTED** as the
+final proposer, not a rejection of ML methods in general. It is therefore
 archived as a measured negative result and not promoted. No ML prediction is
 treated as an energy, and no model checkpoint or test coefficient was used
 for training.
