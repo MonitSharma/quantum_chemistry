@@ -1,0 +1,77 @@
+{
+  "status": "PASS",
+  "method": "linear_occupation_feature_transfer_proposer",
+  "train_case_label": "n2_1-10_k1k_pilot",
+  "test_case_label": "n2_2-00_k1k_pilot",
+  "train_fcidump_sha256": "af0a4908868e1f69bcb552a42065282b014ba51cf28a3a404c94cc06bd8280c0",
+  "test_fcidump_sha256": "f36afb43835798d38da75cd5fe58b873be3f359861c626a2f3fa20a06d273f2a",
+  "feature_count": 58,
+  "training_count": 1000,
+  "test_core_k": 100,
+  "candidate_pool_size": 900,
+  "core_energy_eh": -108.83837456053958,
+  "budgets": [
+    100,
+    250,
+    500
+  ],
+  "proposals": {
+    "linear_transfer_model": [
+      {
+        "budget": 100,
+        "energy_eh": -108.84622197396386,
+        "delta_energy_vs_core_eh": -0.007847413424286742
+      },
+      {
+        "budget": 250,
+        "energy_eh": -108.86226269365625,
+        "delta_energy_vs_core_eh": -0.02388813311667093
+      },
+      {
+        "budget": 500,
+        "energy_eh": -108.8876222984563,
+        "delta_energy_vs_core_eh": -0.04924773791671555
+      }
+    ],
+    "strong_coefficient_control": [
+      {
+        "budget": 100,
+        "energy_eh": -108.87013732531608,
+        "delta_energy_vs_core_eh": -0.031762764776502195
+      },
+      {
+        "budget": 250,
+        "energy_eh": -108.89318216799325,
+        "delta_energy_vs_core_eh": -0.054807607453668084
+      },
+      {
+        "budget": 500,
+        "energy_eh": -108.91125103042117,
+        "delta_energy_vs_core_eh": -0.07287646988159224
+      }
+    ],
+    "random_control": [
+      {
+        "budget": 100,
+        "energy_eh": -108.84681890352849,
+        "delta_energy_vs_core_eh": -0.00844434298890917
+      },
+      {
+        "budget": 250,
+        "energy_eh": -108.85905240105826,
+        "delta_energy_vs_core_eh": -0.020677840518686708
+      },
+      {
+        "budget": 500,
+        "energy_eh": -108.88320667245654,
+        "delta_energy_vs_core_eh": -0.04483211191696057
+      }
+    ]
+  },
+  "leakage_control": "train geometry 1.10 A; test geometry 2.00 A; no test coefficients used for model fitting",
+  "resource_ledger": {
+    "provider_calls": 0,
+    "emulator_hqc": 0,
+    "physical_hqc": 0
+  }
+}
