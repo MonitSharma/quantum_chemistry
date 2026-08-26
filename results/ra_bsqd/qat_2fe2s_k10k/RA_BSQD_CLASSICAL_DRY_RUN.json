@@ -1,0 +1,131 @@
+{
+  "status": "PASS",
+  "method": "classical_retrospective_residual_dry_run",
+  "source_case_label": "qat_2fe2s_k10k_public_effort04",
+  "fcidump_sha256": "e95634a81468b14253fb4810f0cab616edda9921e59cde93b90a931749ce3414",
+  "core_k": 100,
+  "candidate_pool_size": 1000,
+  "core_energy_eh": -116.36171200435197,
+  "full_reported_energy_eh": -116.43161861936538,
+  "full_replay_energy_eh": -116.43161861936579,
+  "proposal_sources": [
+    "strong_coefficient_control",
+    "residual_utility_control",
+    "random_control"
+  ],
+  "budgets": [
+    100,
+    250,
+    500,
+    1000
+  ],
+  "proposals": {
+    "strong_coefficient_control": [
+      {
+        "budget": 100,
+        "novel_determinants": 100,
+        "novel_fraction": 1.0,
+        "useful_novelty_sum": 0.016414279067454608,
+        "energy_eh": -116.38069311469145,
+        "delta_energy_vs_core_eh": -0.018981110339481688
+      },
+      {
+        "budget": 250,
+        "novel_determinants": 250,
+        "novel_fraction": 1.0,
+        "useful_novelty_sum": 0.029309485387662964,
+        "energy_eh": -116.39476563948975,
+        "delta_energy_vs_core_eh": -0.03305363513777593
+      },
+      {
+        "budget": 500,
+        "novel_determinants": 500,
+        "novel_fraction": 1.0,
+        "useful_novelty_sum": 0.03546803834694981,
+        "energy_eh": -116.40377635020451,
+        "delta_energy_vs_core_eh": -0.0420643458525376
+      },
+      {
+        "budget": 1000,
+        "novel_determinants": 1000,
+        "novel_fraction": 1.0,
+        "useful_novelty_sum": 0.04048150073548427,
+        "energy_eh": -116.41266158355047,
+        "delta_energy_vs_core_eh": -0.05094957919850174
+      }
+    ],
+    "residual_utility_control": [
+      {
+        "budget": 100,
+        "novel_determinants": 100,
+        "novel_fraction": 1.0,
+        "useful_novelty_sum": 0.02596194331628063,
+        "energy_eh": -116.38786744890386,
+        "delta_energy_vs_core_eh": -0.026155444551889673
+      },
+      {
+        "budget": 250,
+        "novel_determinants": 250,
+        "novel_fraction": 1.0,
+        "useful_novelty_sum": 0.03496475088098493,
+        "energy_eh": -116.3981664671982,
+        "delta_energy_vs_core_eh": -0.03645446284622267
+      },
+      {
+        "budget": 500,
+        "novel_determinants": 500,
+        "novel_fraction": 1.0,
+        "useful_novelty_sum": 0.03888493603943687,
+        "energy_eh": -116.40519272251242,
+        "delta_energy_vs_core_eh": -0.043480718160452625
+      },
+      {
+        "budget": 1000,
+        "novel_determinants": 1000,
+        "novel_fraction": 1.0,
+        "useful_novelty_sum": 0.04048150073548426,
+        "energy_eh": -116.41266158355049,
+        "delta_energy_vs_core_eh": -0.05094957919851595
+      }
+    ],
+    "random_control": [
+      {
+        "budget": 100,
+        "novel_determinants": 100,
+        "novel_fraction": 1.0,
+        "useful_novelty_sum": 0.0028970543713759673,
+        "energy_eh": -116.36488733369556,
+        "delta_energy_vs_core_eh": -0.0031753293435912155
+      },
+      {
+        "budget": 250,
+        "novel_determinants": 250,
+        "novel_fraction": 1.0,
+        "useful_novelty_sum": 0.008266529820383079,
+        "energy_eh": -116.37147708141306,
+        "delta_energy_vs_core_eh": -0.009765077061089755
+      },
+      {
+        "budget": 500,
+        "novel_determinants": 500,
+        "novel_fraction": 1.0,
+        "useful_novelty_sum": 0.01810647533843853,
+        "energy_eh": -116.38326405031083,
+        "delta_energy_vs_core_eh": -0.02155204595885607
+      },
+      {
+        "budget": 1000,
+        "novel_determinants": 1000,
+        "novel_fraction": 1.0,
+        "useful_novelty_sum": 0.04048150073548427,
+        "energy_eh": -116.41266158355045,
+        "delta_energy_vs_core_eh": -0.050949579198473316
+      }
+    ]
+  },
+  "resource_ledger": {
+    "provider_calls": 0,
+    "emulator_hqc": 0,
+    "physical_hqc": 0
+  }
+}
