@@ -1,7 +1,7 @@
 {
   "status": "PARTIAL_EVIDENCE_ACTIVE_HPC_RUNS",
   "start_commit": "545c7758a866c66fbac2d79914dfa41b5f3398b0",
-  "current_development_commit": "31837f78744f24a6574218723ec1ee345452e77b",
+  "current_development_commit": "0aeb6671242afcc1d393298fafd01d261d204fdf",
   "strict_certification": {
     "4fe4s_k10k": "PASS",
     "2fe2s_k10k": "PASS",
@@ -11,6 +11,13 @@
   },
   "four_fe_comparability": "UNRESOLVED_EXTERNAL_METHOD_SCALE_CONVENTION",
   "two_fe_full_coo": "VALID_STRICT_BASELINE_K10; K50_HOLD",
+  "two_fe_core_size_study": {
+    "status": "PASS",
+    "k50_projected_energy_eh": -116.32786558217525,
+    "k100_projected_energy_eh": -116.36171200435201,
+    "k250_projected_energy_eh": -116.38645169386206,
+    "coefficient_mass_k50_k100_k250": [0.7906837881596198, 0.8507087391362828, 0.9155125074170816]
+  },
   "two_fe_diagnostics": {
     "seed7_eff04": {"status": "COMPLETED_AND_STRICT_CERTIFIED", "strict_energy_eh": -116.44337566441314},
     "seed42_eff10": {"status": "COMPLETED_AND_STRICT_CERTIFIED", "strict_energy_eh": -116.43183599078287}

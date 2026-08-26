@@ -3,7 +3,7 @@
 Status: **PARTIAL_EVIDENCE_N2_RUN_ACTIVE**
 
 The campaign began from `545c7758a866c66fbac2d79914dfa41b5f3398b0` and the
-current development source is `31837f78744f24a6574218723ec1ee345452e77b`.
+current development source is `0aeb6671242afcc1d393298fafd01d261d204fdf`.
 Local, GitHub, and the two HPC mirrors are synchronized. The historical HPC
 worktree was not modified or cleaned.
 
@@ -27,6 +27,12 @@ Two bounded 2Fe2S diagnostics completed. Seed 7 produced
 1.0 produced `-116.43183599078287 Eh`. The seed-7 result is the best observed
 variant, while neither authorizes K50 promotion because the result remains
 far above the external target/reference context.
+
+The coefficient-ranked compact-core study gave projected energies of
+`-116.32786558217525`, `-116.36171200435201`, and `-116.38645169386206` Eh
+for K=50/100/250, with coefficient masses 0.790684/0.850709/0.915513.
+This supports K=100 as the working cost/coverage compromise, while the
+full-COO K50 promotion gate remains HOLD.
 
 The prospective 2Fe2S residual campaign used a separately frozen K=100 core
 and core-only connected single/double generation. It generated 436,031
