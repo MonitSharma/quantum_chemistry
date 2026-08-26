@@ -1,0 +1,30 @@
+{
+  "actual_n_dets": 1000,
+  "case_label": "n2_3-00_k1k_overnight",
+  "checkpoint_dir": "/home/hclau/quantum_chem/quantinuum-challenge-exec/results/overnight/n2_3-00/run/work/checkpoints",
+  "effort": 0.4,
+  "energy_pt2_eh": -108.92006062844473,
+  "expansion_wall_s": 8.013256549835205,
+  "fcidump_sha256": "ec6ce6eff33f73f521004a919fcbd8e2d38601fa0df44892529ce306a3862d0e",
+  "maxrss_kb_delta": 5173860,
+  "n_fci": 1401950721600,
+  "orbopt_dir": "trimci_orbopt_results/orbopt_FCIDUMP_14e_28o_20260826_190536754516_965493",
+  "phase0_wall_s": 4562.6065492630005,
+  "phase1_enabled": true,
+  "phase2_enabled": true,
+  "public_schedule": {
+    "max_dets_phase0": 13,
+    "max_dets_phase1": 178,
+    "max_dets_phase2": 1000,
+    "num_runs": 26,
+    "orbopt_cycles": 5,
+    "pt2_only_last": true,
+    "tracking_dets": true
+  },
+  "reported_energy_eh": -108.79663834649212,
+  "requested_n_dets": 1000,
+  "trimci_version": "0.2.0",
+  "upstream_commit": "438dafd51c1680a67cdcf85f2dd96497e004540a",
+  "wall_time_s": 4570.673960208893,
+  "workflow_label": "FULL_COO"
+}

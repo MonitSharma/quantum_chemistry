@@ -1,74 +1,71 @@
 # Overnight scientific report
 
-Status: **PARTIAL_EVIDENCE_N2_RUN_ACTIVE**
+Status: **COMPLETE_WITH_GATES_RECORDED**
 
-The campaign began from `545c7758a866c66fbac2d79914dfa41b5f3398b0` and the
-current development source is `0aeb6671242afcc1d393298fafd01d261d204fdf`.
-Local, GitHub, and the two HPC mirrors are synchronized. The historical HPC
-worktree was not modified or cleaned.
+1. **Start HEAD.** `545c7758a866c66fbac2d79914dfa41b5f3398b0`.
 
-## Completed results
+2. **Final HEAD.** `19f2b8b6ccc38d1c92918dfd47fd1dcb665406ef` on `development`; local, GitHub, HPC development, and HPC execution mirrors were synchronized by fast-forward. `main` and `autosqd` were not changed.
 
-Strict re-diagonalization reused the frozen selected spaces with no search,
-basis, or orbital changes. The 4Fe4S K10k, 2Fe2S K10k, N₂ 1.10 Å K1k, and N₂
-2.00 Å K1k certificates pass the `1e-8` residual target. The strict energies
-are respectively `-327.0427023211641`, `-116.43163051966366`,
-`-108.92377831409783`, and `-108.91727800520293` Eh. Each is no higher than
-the prior variational energy. Certificates and logs are retained beside the
-HPC source results.
+3. **Execution SHAs.** Frozen historical reproductions retain their recorded upstream/provenance commits; newly executed strict and overnight scripts ran from `19f2b8b6ccc38d1c92918dfd47fd1dcb665406ef`. The N2 3.00 run used upstream `438dafd51c1680a67cdcf85f2dd96497e004540a`.
 
-The 4Fe4S value remains a valid full-COO result with external comparability
-unresolved; the nominal QAT references are method/scale-specific. A protocol
-deviation is recorded because downstream 2Fe2S/N₂ work proceeded before that
-hold was resolved.
+4. **Corrections.** Corrected AFQMC status to not integrated, corrected ML interpretation, labelled the 4Fe protocol deviation, and separated retrospective K10-tail evidence from prospective residual generation.
 
-Two bounded 2Fe2S diagnostics completed. Seed 7 produced
-`-116.44337566441314 Eh` after strict re-diagonalization; seed 42 with effort
-1.0 produced `-116.43183599078287 Eh`. The seed-7 result is the best observed
-variant, while neither authorizes K50 promotion because the result remains
-far above the external target/reference context.
+5. **Strict 4Fe energy/residual.** `-327.0427023211641 Eh`, residual `5.033e-13`; certificate PASS, frozen basis/input retained.
 
-The coefficient-ranked compact-core study gave projected energies of
-`-116.32786558217525`, `-116.36171200435201`, and `-116.38645169386206` Eh
-for K=50/100/250, with coefficient masses 0.790684/0.850709/0.915513.
-This supports K=100 as the working cost/coverage compromise, while the
-full-COO K50 promotion gate remains HOLD.
+6. **Strict 2Fe energy/residual.** `-116.43163051966366 Eh`, residual `7.332e-14`; certificate PASS.
 
-The prospective 2Fe2S residual campaign used a separately frozen K=100 core
-and core-only connected single/double generation. It generated 436,031
-external candidates without reading the known K10 tail during proposal
-generation. Multireference EN/PT2 gains were 26.155, 35.121, 41.917, and
-48.960 mHa at B=100/250/500/1000. This passes the prospective classical gate.
-The earlier K10-tail experiment remains labelled only as a retrospective
-residual upper-bound test.
+7. **Strict N2 energies/residuals.** N2 1.10: `-108.92377831409783 Eh`, `6.893e-14`; N2 2.00: `-108.91727800520293 Eh`, `9.952e-14`; N2 3.00: `-108.7966409586684 Eh`, `8.571e-14`. All strict certificates PASS the `1e-8` target.
 
-An executable 40-qubit number-preserving Givens/Jastrow circuit with a
-classical-mixture state-preparation model was built and sampled with an
-internal sparse ideal sampler. Its gains were only about 0.05–0.06 mHa at
-100–1000 shots versus the classical proposer, so provider preflight is
-`NO_GO`. Provider, emulator, QPU, and HQC ledgers remain zero.
+8. **4Fe comparability.** The full-COO result is numerically valid, but external QAT comparability remains unresolved because method/scale conventions are not certified equivalent. It is not presented as an externally validated accuracy claim.
 
-The AFQMC lane was corrected to `AFQMC_NOT_YET_INTEGRATED`; an isolated HPC
-environment now contains ipie 0.7.1, but no nonvariational production run was
-launched. The ML wording was corrected: the linear occupation-transfer model
-beats random at B=250/500 but loses the strong coefficient control and is
-rejected as the final proposer, not as ML generally.
+9. **2Fe failure mechanism.** The generic schedule encountered a large, inefficient external pool/trim path and did not recover the historical target; the failure is computational/proposer quality, not evidence that strict diagonalization is invalid.
 
-## Active bounded work
+10. **Diagnostic K10 variants.** Seed 7, effort 0.4: `-116.44337566441314 Eh` strict; seed 42, effort 1.0: `-116.43183599078287 Eh` strict. Both are valid diagnostics; seed 7 is best observed.
 
-One detached HPC job remains active: the N₂ 3.00 Å K1k pilot using the verified FCIDUMP hash
-`ec6ce6eff33f73f521004a919fcbd8e2d38601fa0df44892529ce306a3862d0e`.
-Their result files are not yet included in the final decision. They are
-CPU-active and safe to leave detached overnight.
+11. **Best 2Fe.** The seed-7 effort-0.4 diagnostic is the best observed bounded result, but it remains well above the external reference context.
 
-The authoritative test audit is in `results/overnight/HPC_TEST_AUDIT.json`:
-21 relevant tests pass; eight optional correlated-sampler tests are classified
-as environment failures because Qiskit/CUDA-Q are absent from the frozen
-environment. The completed evidence archive is recorded on HPC under
-`/home/hclau/quantum_chem/archives/overnight_completed_20260826/` with
-SHA-256 `e0ed1f9151db2481deda8e9a7dc2ee381a8e850e96a6c79f138a4692dffaaf88`.
+12. **K50 HOLD.** No full-COO K50 promotion is authorized. The compact-core study informs design only; K50 remains HOLD.
 
-The exact next-morning decision is: collect the two active result files,
-strict-certify them, archive and hash the full overnight tree, then retain
-provider `NO_GO` unless a new circuit demonstrates matched-budget incremental
-utility against the classical proposer.
+13. **Prospective RA-BSQD.** Core-only candidate generation produced 436,031 candidates without reading the known K10 tail; multireference EN/PT2 gains at B=100/250/500/1000 were 26.155/35.121/41.917/48.960 mHa. Gate PASS.
+
+14. **Retrospective versus prospective.** The older K10-tail proposal is retained only as a retrospective residual upper bound; the reported RA-BSQD gate is based on the independent core-only prospective pool.
+
+15. **Best proposer by budget.** At B=100/250/500/1000 the best recorded classical proposer is multireference EN/PT2 in each case. The linear occupation-transfer model improves over random at B=250/500 but loses coefficient control and is rejected as final proposer.
+
+16. **Core-size study.** K50/K100/K250 projected energies are `-116.32786558217525`, `-116.36171200435201`, `-116.38645169386206 Eh`; coefficient masses are 0.790684/0.850709/0.915513. K100 is the working cost/coverage compromise.
+
+17. **Actual circuit architecture.** The offline circuit is a 40-qubit number-preserving Givens/Jastrow residual circuit with 24 logical two-qubit interactions.
+
+18. **State preparation.** It uses classical-mixture preparation sampled from the frozen core coefficient probabilities; this is an explicit offline model, not a provider execution.
+
+19. **Ideal circuit sampling.** Internal sparse ideal shot sampling completed at B=100/250/500/1000 with 28/47/64/85 unique novel candidates, respectively.
+
+20. **Ideal quantum DeltaE(B).** Circuit-derived incremental gains were 0.058861/0.049984/0.058976/0.059988 mHa at B=100/250/500/1000.
+
+21. **Matched classical DeltaE(B).** The matched multireference EN/PT2 gains were 26.155/35.121/41.917/48.960 mHa; the ideal circuit does not provide competitive incremental utility.
+
+22. **Provider preflight.** Not justified: provider preflight is `NO_GO` because the offline circuit fails the matched-budget utility gate. No provider, emulator, QPU, or HQC call was made.
+
+23. **N2 3.00 result.** The K1k run reported `-108.79663834649212 Eh` and PT2 `-108.92006062844473 Eh`; strict re-diagonalization gives `-108.7966409586684 Eh` with residual `8.571e-14`. FCIDUMP SHA-256 is `ec6ce6eff33f73f521004a919fcbd8e2d38601fa0df44892529ce306a3862d0e`; phase-0 wall time was 4562.61 s.
+
+24. **AFQMC.** `ipie 0.7.1` was installed in an isolated environment, but no production AFQMC run was launched; status is `AFQMC_NOT_YET_INTEGRATED`.
+
+25. **Test audit.** The targeted current-path audit produced 21 passes and 8 optional correlated-sampler environment failures due absent Qiskit/CUDA-Q. The classification is recorded in `results/overnight/HPC_TEST_AUDIT.json`; frozen scientific semantics were not changed.
+
+26. **Resource usage.** The N2 3.00 run used the detached HPC process with 18 OpenMP threads and approximately 4562.61 s phase-0 wall time; disk remained ample. Its watcher completed strict certification and archival.
+
+27. **Provider/HQC ledger.** Provider calls: 0; emulator/HQC calls: 0; physical HQC calls: 0.
+
+28. **Negative results.** Generic 2Fe quality recovery, K50 promotion, linear occupation-transfer final proposer, and ideal quantum utility gates all failed or remained insufficient; these are recorded as negative evidence rather than omitted.
+
+29. **Current NO-GO paths.** No provider/QPU/emulator/HQC execution; no K50 full-COO promotion; no AFQMC production claim; no external 4Fe comparability claim; no claim that the offline circuit beats the classical proposer.
+
+30. **Exact next-morning decision.** Use K100 plus prospective multireference EN/PT2 as the current classical path; keep provider preflight and K50 on HOLD/NO-GO; resolve the 4Fe external protocol convention and prepare a real provider-compatible circuit/state-preparation implementation only after a new offline matched-budget utility gate passes.
+
+## Archive and provenance
+
+Full overnight results were archived on HPC at
+`/home/hclau/quantum_chem/archives/overnight_completed_20260826/budget_sqd_overnight_20260826_202300.tar.gz`.
+The SHA-256 is
+`ce5844dc3706dd6692e6acd9e5bde9bcf607af3c9be5cf0545042527eaf53ffc`.
+`tar -tzf` readback passed. No HPC result directories were deleted.
