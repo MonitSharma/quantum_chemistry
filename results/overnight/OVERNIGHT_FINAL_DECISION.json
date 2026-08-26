@@ -1,0 +1,32 @@
+{
+  "status": "PARTIAL_EVIDENCE_ACTIVE_HPC_RUNS",
+  "start_commit": "545c7758a866c66fbac2d79914dfa41b5f3398b0",
+  "current_development_commit": "31837f78744f24a6574218723ec1ee345452e77b",
+  "strict_certification": {
+    "4fe4s_k10k": "PASS",
+    "2fe2s_k10k": "PASS",
+    "n2_1_10_k1k": "PASS",
+    "n2_2_00_k1k": "PASS",
+    "n2_3_00_k1k": "PENDING_ACTIVE_RUN"
+  },
+  "four_fe_comparability": "UNRESOLVED_EXTERNAL_METHOD_SCALE_CONVENTION",
+  "two_fe_full_coo": "VALID_STRICT_BASELINE_K10; K50_HOLD",
+  "two_fe_diagnostics": {
+    "seed7_eff04": "COMPLETED_AND_STRICT_CERTIFIED",
+    "seed42_eff10": "PENDING_ACTIVE_RUN"
+  },
+  "prospective_ra_bsqd": "PASS_CORE_ONLY_GENERATION",
+  "prospective_ra_best_method": "multireference_en_pt2",
+  "prospective_ra_gate": "PASS",
+  "quantum_circuit": "BUILT_AND_IDEAL_SAMPLED",
+  "ideal_incremental_utility": "NO_GO",
+  "provider_preflight": "NO_GO",
+  "afqmc": "ISOLATED_IPIE_0_7_1_INSTALLED_NO_PRODUCTION_RUN",
+  "n2_generalization": "PENDING_3_00_RUN",
+  "test_audit": "results/overnight/HPC_TEST_AUDIT.json",
+  "resource_ledger": {
+    "provider_calls": 0,
+    "emulator_hqc": 0,
+    "physical_hqc": 0
+  }
+}

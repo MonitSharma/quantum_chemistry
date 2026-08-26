@@ -1,0 +1,26 @@
+{
+  "basis_hash": "fdf559b9891640d5ec8b9b6b87ff0d050b9e3b19336ce0578bf44f060c23c7b9",
+  "basis_size": 1000,
+  "case_label": "n2_1-10_k1k",
+  "delta_strict_minus_old_eh": -3.841158999762229e-06,
+  "execution_git_commit": "1c5196177c41d1700caf2dd802aa41aeece656b9",
+  "fcidump_sha256": "af0a4908868e1f69bcb552a42065282b014ba51cf28a3a404c94cc06bd8280c0",
+  "mkl_num_threads": "1",
+  "numpy_version": "2.5.2",
+  "old_coefficient_norm": 1.0000000000000009,
+  "old_energy_eh": -108.92377447293883,
+  "old_residual_norm": 0.0013827381152855562,
+  "omp_num_threads": "18",
+  "residual_target": 1e-08,
+  "sector": [
+    7,
+    7
+  ],
+  "solver": "scipy.linalg.eigh(driver=evr, subset_by_index=[0,0])",
+  "source_result_dir": "/home/hclau/quantum_chem/quantinuum-challenge-exec/results/full_trimci_coo/n2_pilots_20260825/k1k_1-10",
+  "status": "PASS",
+  "strict_coefficient_norm": 0.9999999999999998,
+  "strict_energy_eh": -108.92377831409783,
+  "strict_residual_norm": 6.892805609363006e-14,
+  "wall_seconds": 4.7633631229400635
+}
