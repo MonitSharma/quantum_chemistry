@@ -1,6 +1,6 @@
 # Overnight scientific report
 
-Status: **PARTIAL_EVIDENCE_ACTIVE_HPC_RUNS**
+Status: **PARTIAL_EVIDENCE_N2_RUN_ACTIVE**
 
 The campaign began from `545c7758a866c66fbac2d79914dfa41b5f3398b0` and the
 current development source is `31837f78744f24a6574218723ec1ee345452e77b`.
@@ -21,6 +21,12 @@ The 4Fe4S value remains a valid full-COO result with external comparability
 unresolved; the nominal QAT references are method/scale-specific. A protocol
 deviation is recorded because downstream 2Fe2S/N₂ work proceeded before that
 hold was resolved.
+
+Two bounded 2Fe2S diagnostics completed. Seed 7 produced
+`-116.44337566441314 Eh` after strict re-diagonalization; seed 42 with effort
+1.0 produced `-116.43183599078287 Eh`. The seed-7 result is the best observed
+variant, while neither authorizes K50 promotion because the result remains
+far above the external target/reference context.
 
 The prospective 2Fe2S residual campaign used a separately frozen K=100 core
 and core-only connected single/double generation. It generated 436,031
@@ -44,8 +50,7 @@ rejected as the final proposer, not as ML generally.
 
 ## Active bounded work
 
-Two detached HPC jobs remain active: the 2Fe2S seed-42 effort-1.0 diagnostic
-and the N₂ 3.00 Å K1k pilot using the verified FCIDUMP hash
+One detached HPC job remains active: the N₂ 3.00 Å K1k pilot using the verified FCIDUMP hash
 `ec6ce6eff33f73f521004a919fcbd8e2d38601fa0df44892529ce306a3862d0e`.
 Their result files are not yet included in the final decision. They are
 CPU-active and safe to leave detached overnight.

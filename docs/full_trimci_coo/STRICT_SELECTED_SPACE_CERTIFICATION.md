@@ -1,6 +1,6 @@
 # Strict selected-space certification
 
-Status: **STRICT_REDIAL_PASS_PENDING_ARTIFACT_SYNC**
+Status: **STRICT_REDIAL_PASS**
 
 The frozen determinant lists from the prior full-COO/replay artifacts were
 reused without search, trimming, orbital changes, or basis changes. Each
@@ -17,9 +17,11 @@ to be no higher than the prior variational energy; all completed cases pass.
 | N₂ 1.10 Å K1k | 1,000 | -108.9237744729388 | -108.9237783140978 | -0.003841 | 1.3827e-3 | 6.89e-14 | `af0a4908…` |
 | N₂ 2.00 Å K1k | 1,000 | -108.9172773504140 | -108.9172780052029 | -0.000655 | 7.5760e-4 | 9.95e-14 | `f36afb43…` |
 
-The 2Fe and 4Fe cases used the corrected execution SHA
-`1c5196177c41d1700caf2dd802aa41aeece656b9`; the N₂ values are likewise
-reproducible under that SHA. The complete machine-readable certificates and
+The original four cases use the synchronized execution SHA
+`1c5196177c41d1700caf2dd802aa41aeece656b9`; the 4Fe certificate was rerun
+under `faf2dc4e51554ff005d16e31ff8eeadf055d1f35`. The two diagnostic cases
+were strictly certified under `93bcf85774b6f2c5352ced5fd73aab0a827e5a81`.
+The complete machine-readable certificates and
 logs are stored beside each source result as
 `STRICT_REDIAL_CERTIFICATE.json` and `STRICT_REDIAL_LOG.txt`; the first-pass
 certificates are preserved as `*_PRE_FIX.json`/`*_PRE_FIX.txt`.

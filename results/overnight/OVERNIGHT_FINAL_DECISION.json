@@ -12,8 +12,8 @@
   "four_fe_comparability": "UNRESOLVED_EXTERNAL_METHOD_SCALE_CONVENTION",
   "two_fe_full_coo": "VALID_STRICT_BASELINE_K10; K50_HOLD",
   "two_fe_diagnostics": {
-    "seed7_eff04": "COMPLETED_AND_STRICT_CERTIFIED",
-    "seed42_eff10": "PENDING_ACTIVE_RUN"
+    "seed7_eff04": {"status": "COMPLETED_AND_STRICT_CERTIFIED", "strict_energy_eh": -116.44337566441314},
+    "seed42_eff10": {"status": "COMPLETED_AND_STRICT_CERTIFIED", "strict_energy_eh": -116.43183599078287}
   },
   "prospective_ra_bsqd": "PASS_CORE_ONLY_GENERATION",
   "prospective_ra_best_method": "multireference_en_pt2",
