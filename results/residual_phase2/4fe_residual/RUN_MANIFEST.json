@@ -1,0 +1,23 @@
+{
+  "job": "4fe_residual_scaling",
+  "pid": 1460169,
+  "execution_sha": "fb885093c948a42ea5de379a72159b31ec4c7c1c",
+  "command": "/home/hclau/quantum_chem/weekend_budget_sqd/.venv/bin/python -u scripts/residual_phase2/four_fe_residual_scaling.py --source-dir /home/hclau/quantum_chem/quantinuum-challenge-exec/results/full_trimci_coo/qat_4fe4s_k10k --core-json /home/hclau/quantum_chem/quantinuum-challenge-exec/results/residual_phase2/4fe_residual/COMPACT_CORE.json --output /home/hclau/quantum_chem/quantinuum-challenge-exec/results/residual_phase2/4fe_residual/FOUR_FE_SCALING.json",
+  "start_timestamp": "Thu Aug 27 11:51:40 2026",
+  "manifest_timestamp": "2026-08-27T14:45:27+0800",
+  "affinity_numa": "NUMA node 1",
+  "threads": "CPU-bound process; see command/environment",
+  "environment": {
+    "provider_calls": 0,
+    "emulator_hqc": 0,
+    "physical_hqc": 0
+  },
+  "seed": 20260827,
+  "output": "/home/hclau/quantum_chem/quantinuum-challenge-exec/results/residual_phase2/4fe_residual/FOUR_FE_SCALING.json",
+  "checkpoint": null,
+  "log": "/home/hclau/quantum_chem/quantinuum-challenge-exec/results/residual_phase2/4fe_residual/scaling.log",
+  "resource_ledger": {
+    "elapsed_s": "10426",
+    "rss_kb": "10425988"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "checks": [
+    {
+      "details": "repo=4914e24d1f59bf4438e2339509961092f47ab21a expected=4914e24d1f59bf4438e2339509961092f47ab21a",
+      "name": "current development vs execution HEAD",
+      "status": "PASS"
+    },
+    {
+      "details": "{\"status\": \"CURRENT_CIRCUIT_NO_GO\", \"next_status\": \"NEW_CIRCUIT_REQUIRED\", \"provider_preflight\": \"PROVIDER_PREFLIGHT_HOLD\"}",
+      "name": "stale provider preflight cannot survive NO_GO",
+      "status": "PASS"
+    },
+    {
+      "details": "C=0.0 M=2.0",
+      "name": "coherent vs incoherent numerator formula",
+      "status": "PASS"
+    },
+    {
+      "details": "",
+      "name": "relative phase preservation",
+      "status": "PASS"
+    },
+    {
+      "details": "",
+      "name": "coherent cluster normalization",
+      "status": "PASS"
+    },
+    {
+      "details": "",
+      "name": "particle number and spin sector",
+      "status": "PASS"
+    },
+    {
+      "details": "",
+      "name": "provider/emulator/physical HQC counts are zero",
+      "status": "PASS"
+    },
+    {
+      "details": "",
+      "name": "HEAD provenance fields are distinct and explicit",
+      "status": "PASS"
+    },
+    {
+      "details": "",
+      "name": "phase2 execution and test heads recorded",
+      "status": "PASS"
+    },
+    {
+      "details": "",
+      "name": "matched budget accounting",
+      "status": "PASS"
+    }
+  ],
+  "emulator_hqc": 0,
+  "execution_head": "4914e24d1f59bf4438e2339509961092f47ab21a",
+  "physical_hqc": 0,
+  "provider_calls": 0,
+  "scientific_head": "19f2b8b6ccc38d1c92918dfd47fd1dcb665406ef",
+  "status": "PASS",
+  "test_head": "31837f78744f24a6574218723ec1ee345452e77b"
+}

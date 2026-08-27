@@ -1,0 +1,994 @@
+{
+  "candidate_pool_size": 6342114,
+  "coherence_promotion_gate": "COHERENT_RESIDUAL_SAMPLING_PROMISING",
+  "core_energy_eh": -326.9673119996486,
+  "core_k": 100,
+  "deterministic_en_pt2": [
+    {
+      "budget": 100,
+      "gain_mha": 20.758823939331705,
+      "top_u_recall": 1.0
+    },
+    {
+      "budget": 250,
+      "gain_mha": 29.926537473613735,
+      "top_u_recall": 1.0
+    },
+    {
+      "budget": 500,
+      "gain_mha": 38.13228078610109,
+      "top_u_recall": 1.0
+    },
+    {
+      "budget": 1000,
+      "gain_mha": 46.77410242220503,
+      "top_u_recall": 1.0
+    }
+  ],
+  "distribution": "P_FO(a) proportional to |sum_i H_ai c_i|^2",
+  "fcidump_sha256": "6ab501c86d32d01d2194a7dbc74260483985f803f09bd032375633aef258a3af",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "status": "PASS",
+  "summary_by_budget": {
+    "100": {
+      "mean_gain_mha": 9.432341222073148,
+      "mean_top_u_recall": 0.2634375,
+      "median_gain_mha": 9.289306367264771,
+      "p10_gain_mha": 8.398335267287393,
+      "p90_gain_mha": 10.867489726615531
+    },
+    "1000": {
+      "mean_gain_mha": 34.494723449110865,
+      "mean_top_u_recall": 0.43940625,
+      "median_gain_mha": 34.349514838424966,
+      "p10_gain_mha": 33.92379517136419,
+      "p90_gain_mha": 35.15159211682999
+    },
+    "250": {
+      "mean_gain_mha": 17.54747341881213,
+      "mean_top_u_recall": 0.33562499999999995,
+      "median_gain_mha": 17.24122259491878,
+      "p10_gain_mha": 16.47944889789983,
+      "p90_gain_mha": 18.789522694248717
+    },
+    "500": {
+      "mean_gain_mha": 25.66567717056145,
+      "mean_top_u_recall": 0.3950625,
+      "median_gain_mha": 25.74724523913119,
+      "p10_gain_mha": 25.000084234608266,
+      "p90_gain_mha": 26.396101131837213
+    }
+  },
+  "trials": [
+    {
+      "budget": 100,
+      "gain_mha": 9.79779749940235,
+      "seed": 0,
+      "top_u_recall": 0.26,
+      "unique_candidates": 100
+    },
+    {
+      "budget": 250,
+      "gain_mha": 17.250714054171112,
+      "seed": 0,
+      "top_u_recall": 0.304,
+      "unique_candidates": 250
+    },
+    {
+      "budget": 500,
+      "gain_mha": 25.986797639063752,
+      "seed": 0,
+      "top_u_recall": 0.408,
+      "unique_candidates": 500
+    },
+    {
+      "budget": 1000,
+      "gain_mha": 35.179368275862544,
+      "seed": 0,
+      "top_u_recall": 0.446,
+      "unique_candidates": 1000
+    },
+    {
+      "budget": 100,
+      "gain_mha": 10.57069218251172,
+      "seed": 1,
+      "top_u_recall": 0.28,
+      "unique_candidates": 100
+    },
+    {
+      "budget": 250,
+      "gain_mha": 18.303376071003186,
+      "seed": 1,
+      "top_u_recall": 0.324,
+      "unique_candidates": 250
+    },
+    {
+      "budget": 500,
+      "gain_mha": 25.69923425807019,
+      "seed": 1,
+      "top_u_recall": 0.402,
+      "unique_candidates": 500
+    },
+    {
+      "budget": 1000,
+      "gain_mha": 34.455666635778925,
+      "seed": 1,
+      "top_u_recall": 0.437,
+      "unique_candidates": 1000
+    },
+    {
+      "budget": 100,
+      "gain_mha": 9.224301373649268,
+      "seed": 2,
+      "top_u_recall": 0.26,
+      "unique_candidates": 100
+    },
+    {
+      "budget": 250,
+      "gain_mha": 17.34830408435073,
+      "seed": 2,
+      "top_u_recall": 0.32,
+      "unique_candidates": 250
+    },
+    {
+      "budget": 500,
+      "gain_mha": 26.062472150101712,
+      "seed": 2,
+      "top_u_recall": 0.416,
+      "unique_candidates": 500
+    },
+    {
+      "budget": 1000,
+      "gain_mha": 35.10004586019022,
+      "seed": 2,
+      "top_u_recall": 0.457,
+      "unique_candidates": 1000
+    },
+    {
+      "budget": 100,
+      "gain_mha": 9.751829232754972,
+      "seed": 3,
+      "top_u_recall": 0.3,
+      "unique_candidates": 100
+    },
+    {
+      "budget": 250,
+      "gain_mha": 19.34184483138779,
+      "seed": 3,
+      "top_u_recall": 0.376,
+      "unique_candidates": 250
+    },
+    {
+      "budget": 500,
+      "gain_mha": 24.598766600547606,
+      "seed": 3,
+      "top_u_recall": 0.368,
+      "unique_candidates": 500
+    },
+    {
+      "budget": 1000,
+      "gain_mha": 34.136648639332634,
+      "seed": 3,
+      "top_u_recall": 0.423,
+      "unique_candidates": 1000
+    },
+    {
+      "budget": 100,
+      "gain_mha": 10.900338976398416,
+      "seed": 4,
+      "top_u_recall": 0.3,
+      "unique_candidates": 100
+    },
+    {
+      "budget": 250,
+      "gain_mha": 17.12638161831137,
+      "seed": 4,
+      "top_u_recall": 0.316,
+      "unique_candidates": 250
+    },
+    {
+      "budget": 500,
+      "gain_mha": 25.714452056092796,
+      "seed": 4,
+      "top_u_recall": 0.386,
+      "unique_candidates": 500
+    },
+    {
+      "budget": 1000,
+      "gain_mha": 33.8120434830671,
+      "seed": 4,
+      "top_u_recall": 0.425,
+      "unique_candidates": 1000
+    },
+    {
+      "budget": 100,
+      "gain_mha": 9.38995739005577,
+      "seed": 5,
+      "top_u_recall": 0.25,
+      "unique_candidates": 100
+    },
+    {
+      "budget": 250,
+      "gain_mha": 16.5920257662151,
+      "seed": 5,
+      "top_u_recall": 0.332,
+      "unique_candidates": 250
+    },
+    {
+      "budget": 500,
+      "gain_mha": 25.375303651401282,
+      "seed": 5,
+      "top_u_recall": 0.392,
+      "unique_candidates": 500
+    },
+    {
+      "budget": 1000,
+      "gain_mha": 34.833978731853676,
+      "seed": 5,
+      "top_u_recall": 0.454,
+      "unique_candidates": 1000
+    },
+    {
+      "budget": 100,
+      "gain_mha": 10.571846478569569,
+      "seed": 6,
+      "top_u_recall": 0.34,
+      "unique_candidates": 100
+    },
+    {
+      "budget": 250,
+      "gain_mha": 16.467869522102774,
+      "seed": 6,
+      "top_u_recall": 0.328,
+      "unique_candidates": 250
+    },
+    {
+      "budget": 500,
+      "gain_mha": 25.936567388612275,
+      "seed": 6,
+      "top_u_recall": 0.376,
+      "unique_candidates": 500
+    },
+    {
+      "budget": 1000,
+      "gain_mha": 33.72282381377545,
+      "seed": 6,
+      "top_u_recall": 0.422,
+      "unique_candidates": 1000
+    },
+    {
+      "budget": 100,
+      "gain_mha": 11.340235215641314,
+      "seed": 7,
+      "top_u_recall": 0.34,
+      "unique_candidates": 100
+    },
+    {
+      "budget": 250,
+      "gain_mha": 17.075044241266824,
+      "seed": 7,
+      "top_u_recall": 0.324,
+      "unique_candidates": 250
+    },
+    {
+      "budget": 500,
+      "gain_mha": 25.803291458032618,
+      "seed": 7,
+      "top_u_recall": 0.42,
+      "unique_candidates": 500
+    },
+    {
+      "budget": 1000,
+      "gain_mha": 34.113570333147436,
+      "seed": 7,
+      "top_u_recall": 0.43,
+      "unique_candidates": 1000
+    },
+    {
+      "budget": 100,
+      "gain_mha": 9.07546472615195,
+      "seed": 8,
+      "top_u_recall": 0.25,
+      "unique_candidates": 100
+    },
+    {
+      "budget": 250,
+      "gain_mha": 16.926443296938487,
+      "seed": 8,
+      "top_u_recall": 0.316,
+      "unique_candidates": 250
+    },
+    {
+      "budget": 500,
+      "gain_mha": 26.40389045069469,
+      "seed": 8,
+      "top_u_recall": 0.41,
+      "unique_candidates": 500
+    },
+    {
+      "budget": 1000,
+      "gain_mha": 34.36499520540792,
+      "seed": 8,
+      "top_u_recall": 0.441,
+      "unique_candidates": 1000
+    },
+    {
+      "budget": 100,
+      "gain_mha": 6.996824743737307,
+      "seed": 9,
+      "top_u_recall": 0.2,
+      "unique_candidates": 100
+    },
+    {
+      "budget": 250,
+      "gain_mha": 17.019445946118594,
+      "seed": 9,
+      "top_u_recall": 0.336,
+      "unique_candidates": 250
+    },
+    {
+      "budget": 500,
+      "gain_mha": 24.998863416897166,
+      "seed": 9,
+      "top_u_recall": 0.386,
+      "unique_candidates": 500
+    },
+    {
+      "budget": 1000,
+      "gain_mha": 34.746583214030125,
+      "seed": 9,
+      "top_u_recall": 0.452,
+      "unique_candidates": 1000
+    },
+    {
+      "budget": 100,
+      "gain_mha": 8.852992381662261,
+      "seed": 10,
+      "top_u_recall": 0.24,
+      "unique_candidates": 100
+    },
+    {
+      "budget": 250,
+      "gain_mha": 18.18542303351478,
+      "seed": 10,
+      "top_u_recall": 0.34,
+      "unique_candidates": 250
+    },
+    {
+      "budget": 500,
+      "gain_mha": 26.508726763381674,
+      "seed": 10,
+      "top_u_recall": 0.398,
+      "unique_candidates": 500
+    },
+    {
+      "budget": 1000,
+      "gain_mha": 33.92035506584534,
+      "seed": 10,
+      "top_u_recall": 0.424,
+      "unique_candidates": 1000
+    },
+    {
+      "budget": 100,
+      "gain_mha": 7.959638661702684,
+      "seed": 11,
+      "top_u_recall": 0.21,
+      "unique_candidates": 100
+    },
+    {
+      "budget": 250,
+      "gain_mha": 16.583663280073324,
+      "seed": 11,
+      "top_u_recall": 0.308,
+      "unique_candidates": 250
+    },
+    {
+      "budget": 500,
+      "gain_mha": 25.011071594008172,
+      "seed": 11,
+      "top_u_recall": 0.384,
+      "unique_candidates": 500
+    },
+    {
+      "budget": 1000,
+      "gain_mha": 35.65119496585112,
+      "seed": 11,
+      "top_u_recall": 0.447,
+      "unique_candidates": 1000
+    },
+    {
+      "budget": 100,
+      "gain_mha": 8.405774337063576,
+      "seed": 12,
+      "top_u_recall": 0.22,
+      "unique_candidates": 100
+    },
+    {
+      "budget": 250,
+      "gain_mha": 16.297663312684563,
+      "seed": 12,
+      "top_u_recall": 0.332,
+      "unique_candidates": 250
+    },
+    {
+      "budget": 500,
+      "gain_mha": 26.07317318876312,
+      "seed": 12,
+      "top_u_recall": 0.398,
+      "unique_candidates": 500
+    },
+    {
+      "budget": 1000,
+      "gain_mha": 35.567099168417826,
+      "seed": 12,
+      "top_u_recall": 0.441,
+      "unique_candidates": 1000
+    },
+    {
+      "budget": 100,
+      "gain_mha": 9.124625291406119,
+      "seed": 13,
+      "top_u_recall": 0.28,
+      "unique_candidates": 100
+    },
+    {
+      "budget": 250,
+      "gain_mha": 19.543975214730835,
+      "seed": 13,
+      "top_u_recall": 0.356,
+      "unique_candidates": 250
+    },
+    {
+      "budget": 500,
+      "gain_mha": 25.780038422169582,
+      "seed": 13,
+      "top_u_recall": 0.398,
+      "unique_candidates": 500
+    },
+    {
+      "budget": 1000,
+      "gain_mha": 34.06191710263329,
+      "seed": 13,
+      "top_u_recall": 0.434,
+      "unique_candidates": 1000
+    },
+    {
+      "budget": 100,
+      "gain_mha": 8.397508703978929,
+      "seed": 14,
+      "top_u_recall": 0.21,
+      "unique_candidates": 100
+    },
+    {
+      "budget": 250,
+      "gain_mha": 17.215264011610998,
+      "seed": 14,
+      "top_u_recall": 0.352,
+      "unique_candidates": 250
+    },
+    {
+      "budget": 500,
+      "gain_mha": 25.464646682735292,
+      "seed": 14,
+      "top_u_recall": 0.392,
+      "unique_candidates": 500
+    },
+    {
+      "budget": 1000,
+      "gain_mha": 34.740441936207844,
+      "seed": 14,
+      "top_u_recall": 0.447,
+      "unique_candidates": 1000
+    },
+    {
+      "budget": 100,
+      "gain_mha": 9.354311360880274,
+      "seed": 15,
+      "top_u_recall": 0.28,
+      "unique_candidates": 100
+    },
+    {
+      "budget": 250,
+      "gain_mha": 16.27681788323798,
+      "seed": 15,
+      "top_u_recall": 0.332,
+      "unique_candidates": 250
+    },
+    {
+      "budget": 500,
+      "gain_mha": 24.44184092399837,
+      "seed": 15,
+      "top_u_recall": 0.37,
+      "unique_candidates": 500
+    },
+    {
+      "budget": 1000,
+      "gain_mha": 34.04849913823682,
+      "seed": 15,
+      "top_u_recall": 0.436,
+      "unique_candidates": 1000
+    },
+    {
+      "budget": 100,
+      "gain_mha": 9.42129310215023,
+      "seed": 16,
+      "top_u_recall": 0.31,
+      "unique_candidates": 100
+    },
+    {
+      "budget": 250,
+      "gain_mha": 16.76915426025971,
+      "seed": 16,
+      "top_u_recall": 0.316,
+      "unique_candidates": 250
+    },
+    {
+      "budget": 500,
+      "gain_mha": 23.540649849053352,
+      "seed": 16,
+      "top_u_recall": 0.354,
+      "unique_candidates": 500
+    },
+    {
+      "budget": 1000,
+      "gain_mha": 35.15694845498274,
+      "seed": 16,
+      "top_u_recall": 0.468,
+      "unique_candidates": 1000
+    },
+    {
+      "budget": 100,
+      "gain_mha": 10.198738605708968,
+      "seed": 17,
+      "top_u_recall": 0.33,
+      "unique_candidates": 100
+    },
+    {
+      "budget": 250,
+      "gain_mha": 18.221293765293467,
+      "seed": 17,
+      "top_u_recall": 0.356,
+      "unique_candidates": 250
+    },
+    {
+      "budget": 500,
+      "gain_mha": 26.40952483847059,
+      "seed": 17,
+      "top_u_recall": 0.406,
+      "unique_candidates": 500
+    },
+    {
+      "budget": 1000,
+      "gain_mha": 34.12000907417223,
+      "seed": 17,
+      "top_u_recall": 0.432,
+      "unique_candidates": 1000
+    },
+    {
+      "budget": 100,
+      "gain_mha": 8.643510344029437,
+      "seed": 18,
+      "top_u_recall": 0.29,
+      "unique_candidates": 100
+    },
+    {
+      "budget": 250,
+      "gain_mha": 18.293984554475173,
+      "seed": 18,
+      "top_u_recall": 0.364,
+      "unique_candidates": 250
+    },
+    {
+      "budget": 500,
+      "gain_mha": 26.213611053492514,
+      "seed": 18,
+      "top_u_recall": 0.39,
+      "unique_candidates": 500
+    },
+    {
+      "budget": 1000,
+      "gain_mha": 34.18107112059943,
+      "seed": 18,
+      "top_u_recall": 0.427,
+      "unique_candidates": 1000
+    },
+    {
+      "budget": 100,
+      "gain_mha": 10.534086131940512,
+      "seed": 19,
+      "top_u_recall": 0.3,
+      "unique_candidates": 100
+    },
+    {
+      "budget": 250,
+      "gain_mha": 17.223446434400103,
+      "seed": 19,
+      "top_u_recall": 0.348,
+      "unique_candidates": 250
+    },
+    {
+      "budget": 500,
+      "gain_mha": 25.13190412463473,
+      "seed": 19,
+      "top_u_recall": 0.406,
+      "unique_candidates": 500
+    },
+    {
+      "budget": 1000,
+      "gain_mha": 35.06346578586772,
+      "seed": 19,
+      "top_u_recall": 0.444,
+      "unique_candidates": 1000
+    },
+    {
+      "budget": 100,
+      "gain_mha": 8.972942844195586,
+      "seed": 20,
+      "top_u_recall": 0.23,
+      "unique_candidates": 100
+    },
+    {
+      "budget": 250,
+      "gain_mha": 18.861413768092916,
+      "seed": 20,
+      "top_u_recall": 0.348,
+      "unique_candidates": 250
+    },
+    {
+      "budget": 500,
+      "gain_mha": 25.414135215839906,
+      "seed": 20,
+      "top_u_recall": 0.376,
+      "unique_candidates": 500
+    },
+    {
+      "budget": 1000,
+      "gain_mha": 34.064035325911846,
+      "seed": 20,
+      "top_u_recall": 0.435,
+      "unique_candidates": 1000
+    },
+    {
+      "budget": 100,
+      "gain_mha": 8.064683769362091,
+      "seed": 21,
+      "top_u_recall": 0.18,
+      "unique_candidates": 100
+    },
+    {
+      "budget": 250,
+      "gain_mha": 18.30489552344261,
+      "seed": 21,
+      "top_u_recall": 0.356,
+      "unique_candidates": 250
+    },
+    {
+      "budget": 500,
+      "gain_mha": 25.79894654564896,
+      "seed": 21,
+      "top_u_recall": 0.402,
+      "unique_candidates": 500
+    },
+    {
+      "budget": 1000,
+      "gain_mha": 34.33403447144201,
+      "seed": 21,
+      "top_u_recall": 0.427,
+      "unique_candidates": 1000
+    },
+    {
+      "budget": 100,
+      "gain_mha": 9.539248929911537,
+      "seed": 22,
+      "top_u_recall": 0.24,
+      "unique_candidates": 100
+    },
+    {
+      "budget": 250,
+      "gain_mha": 18.67884580349255,
+      "seed": 22,
+      "top_u_recall": 0.372,
+      "unique_candidates": 250
+    },
+    {
+      "budget": 500,
+      "gain_mha": 25.679544949753108,
+      "seed": 22,
+      "top_u_recall": 0.396,
+      "unique_candidates": 500
+    },
+    {
+      "budget": 1000,
+      "gain_mha": 34.04388468089792,
+      "seed": 22,
+      "top_u_recall": 0.432,
+      "unique_candidates": 1000
+    },
+    {
+      "budget": 100,
+      "gain_mha": 11.03810581213338,
+      "seed": 23,
+      "top_u_recall": 0.3,
+      "unique_candidates": 100
+    },
+    {
+      "budget": 250,
+      "gain_mha": 18.801820126554958,
+      "seed": 23,
+      "top_u_recall": 0.332,
+      "unique_candidates": 250
+    },
+    {
+      "budget": 500,
+      "gain_mha": 26.272323021771626,
+      "seed": 23,
+      "top_u_recall": 0.4,
+      "unique_candidates": 500
+    },
+    {
+      "budget": 1000,
+      "gain_mha": 34.90909425465816,
+      "seed": 23,
+      "top_u_recall": 0.439,
+      "unique_candidates": 1000
+    },
+    {
+      "budget": 100,
+      "gain_mha": 8.928039380407427,
+      "seed": 24,
+      "top_u_recall": 0.22,
+      "unique_candidates": 100
+    },
+    {
+      "budget": 250,
+      "gain_mha": 17.747127519157857,
+      "seed": 24,
+      "top_u_recall": 0.328,
+      "unique_candidates": 250
+    },
+    {
+      "budget": 500,
+      "gain_mha": 25.58947893066943,
+      "seed": 24,
+      "top_u_recall": 0.404,
+      "unique_candidates": 500
+    },
+    {
+      "budget": 1000,
+      "gain_mha": 34.29114843243042,
+      "seed": 24,
+      "top_u_recall": 0.428,
+      "unique_candidates": 1000
+    },
+    {
+      "budget": 100,
+      "gain_mha": 10.374614814679717,
+      "seed": 25,
+      "top_u_recall": 0.29,
+      "unique_candidates": 100
+    },
+    {
+      "budget": 250,
+      "gain_mha": 18.023536908629012,
+      "seed": 25,
+      "top_u_recall": 0.352,
+      "unique_candidates": 250
+    },
+    {
+      "budget": 500,
+      "gain_mha": 25.953476367078565,
+      "seed": 25,
+      "top_u_recall": 0.406,
+      "unique_candidates": 500
+    },
+    {
+      "budget": 1000,
+      "gain_mha": 33.639440784668295,
+      "seed": 25,
+      "top_u_recall": 0.441,
+      "unique_candidates": 1000
+    },
+    {
+      "budget": 100,
+      "gain_mha": 8.829553949510682,
+      "seed": 26,
+      "top_u_recall": 0.24,
+      "unique_candidates": 100
+    },
+    {
+      "budget": 250,
+      "gain_mha": 17.506362899553096,
+      "seed": 26,
+      "top_u_recall": 0.32,
+      "unique_candidates": 250
+    },
+    {
+      "budget": 500,
+      "gain_mha": 25.965393133333237,
+      "seed": 26,
+      "top_u_recall": 0.408,
+      "unique_candidates": 500
+    },
+    {
+      "budget": 1000,
+      "gain_mha": 34.09944917308394,
+      "seed": 26,
+      "top_u_recall": 0.425,
+      "unique_candidates": 1000
+    },
+    {
+      "budget": 100,
+      "gain_mha": 9.617818640265341,
+      "seed": 27,
+      "top_u_recall": 0.24,
+      "unique_candidates": 100
+    },
+    {
+      "budget": 250,
+      "gain_mha": 17.23173113566645,
+      "seed": 27,
+      "top_u_recall": 0.32,
+      "unique_candidates": 250
+    },
+    {
+      "budget": 500,
+      "gain_mha": 26.325997262119927,
+      "seed": 27,
+      "top_u_recall": 0.42,
+      "unique_candidates": 500
+    },
+    {
+      "budget": 1000,
+      "gain_mha": 34.38210811418685,
+      "seed": 27,
+      "top_u_recall": 0.446,
+      "unique_candidates": 1000
+    },
+    {
+      "budget": 100,
+      "gain_mha": 8.888304522145063,
+      "seed": 28,
+      "top_u_recall": 0.23,
+      "unique_candidates": 100
+    },
+    {
+      "budget": 250,
+      "gain_mha": 16.974068974036527,
+      "seed": 28,
+      "top_u_recall": 0.324,
+      "unique_candidates": 250
+    },
+    {
+      "budget": 500,
+      "gain_mha": 25.402883223989647,
+      "seed": 28,
+      "top_u_recall": 0.392,
+      "unique_candidates": 500
+    },
+    {
+      "budget": 1000,
+      "gain_mha": 35.10338507345523,
+      "seed": 28,
+      "top_u_recall": 0.462,
+      "unique_candidates": 1000
+    },
+    {
+      "budget": 100,
+      "gain_mha": 11.01239057550174,
+      "seed": 29,
+      "top_u_recall": 0.31,
+      "unique_candidates": 100
+    },
+    {
+      "budget": 250,
+      "gain_mha": 18.51704547891586,
+      "seed": 29,
+      "top_u_recall": 0.372,
+      "unique_candidates": 250
+    },
+    {
+      "budget": 500,
+      "gain_mha": 26.85516983223124,
+      "seed": 29,
+      "top_u_recall": 0.422,
+      "unique_candidates": 500
+    },
+    {
+      "budget": 1000,
+      "gain_mha": 34.98016028379425,
+      "seed": 29,
+      "top_u_recall": 0.455,
+      "unique_candidates": 1000
+    },
+    {
+      "budget": 100,
+      "gain_mha": 9.145625960115922,
+      "seed": 30,
+      "top_u_recall": 0.24,
+      "unique_candidates": 100
+    },
+    {
+      "budget": 250,
+      "gain_mha": 16.023901808182472,
+      "seed": 30,
+      "top_u_recall": 0.296,
+      "unique_candidates": 250
+    },
+    {
+      "budget": 500,
+      "gain_mha": 25.5587880203052,
+      "seed": 30,
+      "top_u_recall": 0.39,
+      "unique_candidates": 500
+    },
+    {
+      "budget": 1000,
+      "gain_mha": 33.954756121033824,
+      "seed": 30,
+      "top_u_recall": 0.438,
+      "unique_candidates": 1000
+    },
+    {
+      "budget": 100,
+      "gain_mha": 8.911823168716637,
+      "seed": 31,
+      "top_u_recall": 0.26,
+      "unique_candidates": 100
+    },
+    {
+      "budget": 250,
+      "gain_mha": 16.786264274117002,
+      "seed": 31,
+      "top_u_recall": 0.34,
+      "unique_candidates": 250
+    },
+    {
+      "budget": 500,
+      "gain_mha": 25.330706445004125,
+      "seed": 31,
+      "top_u_recall": 0.366,
+      "unique_candidates": 500
+    },
+    {
+      "budget": 1000,
+      "gain_mha": 35.05292765072454,
+      "seed": 31,
+      "top_u_recall": 0.446,
+      "unique_candidates": 1000
+    }
+  ],
+  "wall_seconds": 3010.40789155988
+}

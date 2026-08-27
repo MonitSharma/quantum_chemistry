@@ -1,0 +1,114 @@
+{
+  "coefficient_mass": 0.8931414859409159,
+  "coherence_hypothesis": "COHERENCE_HYPOTHESIS_SUPPORTED",
+  "coherent_rank_metrics": {
+    "spearman_vs_U": 0.994389166258153,
+    "top1000_overlap_vs_U": 0.855,
+    "top100_overlap_vs_U": 0.86,
+    "top250_overlap_vs_U": 0.816,
+    "top500_overlap_vs_U": 0.848
+  },
+  "core_energy_eh": -326.9673119996486,
+  "core_k": 100,
+  "energy_by_selection": {
+    "C": [
+      {
+        "budget": 100,
+        "energy_eh": -326.98761580185106,
+        "gain_mha": 20.303802202477073,
+        "selected": 100
+      },
+      {
+        "budget": 250,
+        "energy_eh": -326.996393980777,
+        "gain_mha": 29.081981128399548,
+        "selected": 250
+      },
+      {
+        "budget": 500,
+        "energy_eh": -327.0046536744318,
+        "gain_mha": 37.3416747831925,
+        "selected": 500
+      },
+      {
+        "budget": 1000,
+        "energy_eh": -327.01354350361146,
+        "gain_mha": 46.23150396287201,
+        "selected": 1000
+      }
+    ],
+    "M": [
+      {
+        "budget": 100,
+        "energy_eh": -326.98567742196445,
+        "gain_mha": 18.36542231586691,
+        "selected": 100
+      },
+      {
+        "budget": 250,
+        "energy_eh": -326.9945221198146,
+        "gain_mha": 27.210120165989338,
+        "selected": 250
+      },
+      {
+        "budget": 500,
+        "energy_eh": -327.002021874935,
+        "gain_mha": 34.7098752864099,
+        "selected": 500
+      },
+      {
+        "budget": 1000,
+        "energy_eh": -327.0113879425372,
+        "gain_mha": 44.075942888639474,
+        "selected": 1000
+      }
+    ],
+    "U": [
+      {
+        "budget": 100,
+        "energy_eh": -326.9880708235879,
+        "gain_mha": 20.758823939331705,
+        "selected": 100
+      },
+      {
+        "budget": 250,
+        "energy_eh": -326.9972385371222,
+        "gain_mha": 29.926537473613735,
+        "selected": 250
+      },
+      {
+        "budget": 500,
+        "energy_eh": -327.0054442804347,
+        "gain_mha": 38.13228078610109,
+        "selected": 500
+      },
+      {
+        "budget": 1000,
+        "energy_eh": -327.0140861020708,
+        "gain_mha": 46.77410242220503,
+        "selected": 1000
+      }
+    ]
+  },
+  "fcidump_sha256": "6ab501c86d32d01d2194a7dbc74260483985f803f09bd032375633aef258a3af",
+  "incoherent_rank_metrics": {
+    "spearman_vs_U": 0.9654867530334903,
+    "top1000_overlap_vs_U": 0.705,
+    "top100_overlap_vs_U": 0.62,
+    "top250_overlap_vs_U": 0.664,
+    "top500_overlap_vs_U": 0.668
+  },
+  "interference_factor": {
+    "fraction_gt_1": 0.08057344916852646,
+    "fraction_gt_10": 0.0,
+    "fraction_lt_0_1": 0.027416725716377852,
+    "median": 1.0,
+    "p90": 1.0,
+    "p99": 1.9961043813846542
+  },
+  "raw_generated_excitations": 8480700,
+  "status": "PASS",
+  "system_source": "/home/hclau/quantum_chem/quantinuum-challenge-exec/results/full_trimci_coo/qat_4fe4s_k10k",
+  "unique_external_candidates": 6342114,
+  "wall_seconds": 2849.782255464699
+}
