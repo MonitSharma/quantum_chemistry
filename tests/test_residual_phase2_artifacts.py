@@ -1,0 +1,59 @@
+"""Regression checks for completed offline residual-phase2 evidence."""
+
+import json
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def load(relative):
+    return json.loads((ROOT / relative).read_text())
+
+
+def test_two_fe_orbopt_replay_and_strict_certificate():
+    replay = load("results/residual_phase2/2fe_orbopt/primary/INDEPENDENT_REPLAY.json")
+    strict = load("results/residual_phase2/2fe_orbopt/primary/STRICT_REDIAL_CERTIFICATE.json")
+    assert replay["status"] == "PASS"
+    assert strict["status"] == "PASS"
+    assert replay["basis_size"] == 53158
+    assert strict["strict_residual_norm"] < 1e-10
+    assert strict["fcidump_sha256"] == (
+        "e95634a81468b14253fb4810f0cab616edda9921e59cde93b90a931749ce3414"
+    )
+
+
+def test_compact_core_is_deterministic_and_preserves_source_hash():
+    core = load("results/residual_phase2/2fe_orbopt/primary/COMPACT_CORE.json")
+    assert core["status"] == "PASS"
+    assert core["source_basis_size"] == 53158
+    assert core["fcidump_sha256"] == (
+        "e95634a81468b14253fb4810f0cab616edda9921e59cde93b90a931749ce3414"
+    )
+    rows = {int(row["k"]): row for row in core["cores"]}
+    assert {50, 100, 250}.issubset(rows)
+    for k in (50, 100, 250):
+        assert len(rows[k]["determinants"]) == k
+        assert rows[k]["coefficient_mass"] > 0
+
+
+def test_offline_quantum_artifacts_have_zero_external_usage():
+    paths = [
+        "results/residual_phase2/coherent_krylov/4fe_k100_v3/COHERENT_KRYLOV.json",
+        "results/residual_phase2/qsci_cmp/4fe_k100/QSCI_CMP.json",
+    ]
+    for path in paths:
+        payload = load(path)
+        assert payload["status"] == "PASS"
+        assert payload["provider_calls"] == 0
+        assert payload["emulator_hqc"] == 0
+        assert payload["physical_hqc"] == 0
+
+
+def test_coherence_and_first_order_gates_are_recorded():
+    coherence = load("results/residual_phase2/coherence/4fe_k100/COHERENCE.json")
+    first_order = load("results/residual_phase2/first_order/4fe_k100/FIRST_ORDER.json")
+    assert coherence["status"] == "PASS"
+    assert coherence["coherence_hypothesis"] == "COHERENCE_HYPOTHESIS_SUPPORTED"
+    assert first_order["status"] == "PASS"
+    assert first_order["coherence_promotion_gate"] == "COHERENT_RESIDUAL_SAMPLING_PROMISING"
