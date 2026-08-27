@@ -1,5 +1,7 @@
 {
-  "status": "READY_FOR_PROVIDER_PREFLIGHT_NOT_SUBMITTED",
+  "status": "CURRENT_CIRCUIT_NO_GO",
+  "next_status": "NEW_CIRCUIT_REQUIRED",
+  "provider_preflight": "PROVIDER_PREFLIGHT_HOLD",
   "target": "2Fe2S",
   "fcidump_sha256": "e95634a81468b14253fb4810f0cab616edda9921e59cde93b90a931749ce3414",
   "core_k": 100,

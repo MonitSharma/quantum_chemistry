@@ -1,7 +1,9 @@
 {
   "status": "COMPLETE_WITH_GATES_RECORDED",
   "start_commit": "545c7758a866c66fbac2d79914dfa41b5f3398b0",
-  "final_development_commit": "19f2b8b6ccc38d1c92918dfd47fd1dcb665406ef",
+  "scientific_execution_head": "19f2b8b6ccc38d1c92918dfd47fd1dcb665406ef",
+  "test_audit_head": "31837f78744f24a6574218723ec1ee345452e77b",
+  "current_development_head": "ef43f0604b33e53578cf45660ae77f32d9cd94b2",
   "execution_shas": ["19f2b8b6ccc38d1c92918dfd47fd1dcb665406ef", "31837f78744f24a6574218723ec1ee345452e77b"],
   "strict_certification": {
     "4fe4s_k10k": {"status": "PASS", "energy_eh": -327.0427023211641, "residual_norm": 5.033e-13},
