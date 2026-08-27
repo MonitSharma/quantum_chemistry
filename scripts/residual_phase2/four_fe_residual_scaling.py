@@ -49,7 +49,8 @@ def main() -> int:
     norb = h1.shape[0]
     ecore = float(inp.get("ECORE", 0.0))
     source_result = json.loads((source / "result.json").read_text())
-    result = {"status": "PASS", "execution_git_commit": git_head(), "fcidump_sha256": sha256(source / "input.fcidump"), "source_basis_size": int(source_result["wavefunction"]["n_dets"]), "cores": []}
+    source_size = len(np.asarray(np.load(source / "coefficients.npy")))
+    result = {"status": "PASS", "execution_git_commit": git_head(), "fcidump_sha256": sha256(source / "input.fcidump"), "source_basis_size": source_size, "cores": []}
     rng = np.random.default_rng(args.seed)
     for core_row in core_payload["cores"]:
         k = int(core_row["k"])
