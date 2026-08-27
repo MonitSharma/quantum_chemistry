@@ -1,0 +1,70 @@
+{
+  "architecture": "QSCI_CMP",
+  "candidate_pool_size": 6342114,
+  "core_energy_eh": -326.9673119996486,
+  "core_k": 100,
+  "emulator_hqc": 0,
+  "fcidump_sha256": "6ab501c86d32d01d2194a7dbc74260483985f803f09bd032375633aef258a3af",
+  "frozen_preselection": {
+    "energy_eh": -326.98761580185106,
+    "k": 100,
+    "rule": "top coherent numerator C_a from frozen core"
+  },
+  "interpretation": "QSCI_CMP_QUANTUM_COMPONENT_UNNECESSARY if frozen P leaves negligible incremental headroom; otherwise compare union against same-total classical space",
+  "physical_hqc": 0,
+  "provider_calls": 0,
+  "quantum_complement_distribution": "P_FO proportional to |g_a|^2 on candidates outside frozen P",
+  "results": [
+    {
+      "classical_same_total_energy_eh": -326.9946869056484,
+      "classical_same_total_gain_mha": 27.374905999806742,
+      "complement_top_u_recall": 0.03,
+      "preselection_energy_eh": -326.98761580185106,
+      "preselection_k": 100,
+      "quantum_budget": 100,
+      "quantum_incremental_gain_mha": 2.3725122879909577,
+      "union_energy_eh": -326.98998831413905,
+      "union_minus_classical_energy_mha": 4.698591509338712,
+      "unique_quantum_complement": 100
+    },
+    {
+      "classical_same_total_energy_eh": -327.00101712465363,
+      "classical_same_total_gain_mha": 33.70512500504219,
+      "complement_top_u_recall": 0.16,
+      "preselection_energy_eh": -326.98761580185106,
+      "preselection_k": 100,
+      "quantum_budget": 250,
+      "quantum_incremental_gain_mha": 5.306225437436751,
+      "union_energy_eh": -326.9929220272885,
+      "union_minus_classical_energy_mha": 8.095097365128368,
+      "unique_quantum_complement": 250
+    },
+    {
+      "classical_same_total_energy_eh": -327.0078119879312,
+      "classical_same_total_gain_mha": 40.49998828259049,
+      "complement_top_u_recall": 0.276,
+      "preselection_energy_eh": -326.98761580185106,
+      "preselection_k": 100,
+      "quantum_budget": 500,
+      "quantum_incremental_gain_mha": 9.39865806827811,
+      "union_energy_eh": -326.99701445991934,
+      "union_minus_classical_energy_mha": 10.797528011835311,
+      "unique_quantum_complement": 500
+    },
+    {
+      "classical_same_total_energy_eh": -327.01511543952836,
+      "classical_same_total_gain_mha": 47.80343987977176,
+      "complement_top_u_recall": 0.39,
+      "preselection_energy_eh": -326.98761580185106,
+      "preselection_k": 100,
+      "quantum_budget": 1000,
+      "quantum_incremental_gain_mha": 16.549129708380406,
+      "union_energy_eh": -327.00416493155944,
+      "union_minus_classical_energy_mha": 10.95050796891428,
+      "unique_quantum_complement": 1000
+    }
+  ],
+  "seed": 20260827,
+  "status": "PASS",
+  "wall_seconds": 2706.9607510836795
+}
