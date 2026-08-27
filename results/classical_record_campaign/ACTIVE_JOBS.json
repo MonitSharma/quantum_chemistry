@@ -1,0 +1,33 @@
+{
+  "jobs": [
+    {
+      "pid": 1705965,
+      "system": "2Fe2S",
+      "method": "residual scaling",
+      "execution_sha": "4914e24d1f59bf4438e2339509961092f47ab21a",
+      "numa": "node 3",
+      "memory_observed_gib": 84.37,
+      "state": "RUNNING"
+    },
+    {
+      "pid": 1988930,
+      "system": "N2",
+      "geometry": "3.00A",
+      "method": "DMRG",
+      "execution_sha": "4914e24d1f59bf4438e2339509961092f47ab21a",
+      "numa": "node 1 / CPUs 18-35",
+      "memory_guard_gib": 100,
+      "state": "RUNNING"
+    },
+    {
+      "pid": 1990792,
+      "system": "N2",
+      "geometry": "2.00A",
+      "method": "DMRG",
+      "execution_sha": "4914e24d1f59bf4438e2339509961092f47ab21a",
+      "numa": "node 2 / CPUs 36-53",
+      "memory_guard_gib": 100,
+      "state": "RUNNING"
+    }
+  ]
+}
