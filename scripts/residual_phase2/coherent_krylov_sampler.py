@@ -23,7 +23,7 @@ from chemistry.budget_sqd.slater_condon import build_hamiltonian_matrix
 
 
 BUDGETS = (100, 250, 500, 1000)
-TAUS = (0.01, 0.03, 0.06)  # frozen before inspecting energy results
+TAUS = (0.25, 0.50, 0.75)  # frozen before inspecting energy results
 
 
 def sha256(path: Path) -> str:
@@ -36,7 +36,7 @@ def main() -> int:
     ap.add_argument("--core-json", required=True, type=Path)
     ap.add_argument("--core-k", required=True, type=int)
     ap.add_argument("--output", required=True, type=Path)
-    ap.add_argument("--shots", type=int, default=1000)
+    ap.add_argument("--shots", type=int, default=100000)
     ap.add_argument("--seed", type=int, default=20260827)
     args = ap.parse_args()
     started = time.perf_counter()
