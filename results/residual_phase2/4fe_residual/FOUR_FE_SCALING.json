@@ -1,0 +1,469 @@
+{
+  "cores": [
+    {
+      "budget_results": [
+        {
+          "budget": 100,
+          "delta_energy_eh": -0.020758823939331705,
+          "energy_eh": -326.9880708235879,
+          "gain_mha": 20.758823939331705,
+          "method": "multireference_en_pt2",
+          "selected": 100
+        },
+        {
+          "budget": 250,
+          "delta_energy_eh": -0.029926537473613735,
+          "energy_eh": -326.9972385371222,
+          "gain_mha": 29.926537473613735,
+          "method": "multireference_en_pt2",
+          "selected": 250
+        },
+        {
+          "budget": 500,
+          "delta_energy_eh": -0.03813228078610109,
+          "energy_eh": -327.0054442804347,
+          "gain_mha": 38.13228078610109,
+          "method": "multireference_en_pt2",
+          "selected": 500
+        },
+        {
+          "budget": 1000,
+          "delta_energy_eh": -0.04677410242220503,
+          "energy_eh": -327.0140861020708,
+          "gain_mha": 46.77410242220503,
+          "method": "multireference_en_pt2",
+          "selected": 1000
+        },
+        {
+          "budget": 100,
+          "delta_energy_eh": -0.016112179051333442,
+          "energy_eh": -326.9834241786999,
+          "gain_mha": 16.11217905133344,
+          "method": "hci_like",
+          "selected": 100
+        },
+        {
+          "budget": 250,
+          "delta_energy_eh": -0.026818107243798295,
+          "energy_eh": -326.9941301068924,
+          "gain_mha": 26.818107243798295,
+          "method": "hci_like",
+          "selected": 250
+        },
+        {
+          "budget": 500,
+          "delta_energy_eh": -0.03402642204366657,
+          "energy_eh": -327.00133842169225,
+          "gain_mha": 34.02642204366657,
+          "method": "hci_like",
+          "selected": 500
+        },
+        {
+          "budget": 1000,
+          "delta_energy_eh": -0.04346273224456354,
+          "energy_eh": -327.01077473189315,
+          "gain_mha": 43.46273224456354,
+          "method": "hci_like",
+          "selected": 1000
+        },
+        {
+          "budget": 100,
+          "delta_energy_eh": -2.0569643766066292e-08,
+          "energy_eh": -326.96731202021823,
+          "gain_mha": 2.0569643766066292e-05,
+          "method": "random_connected",
+          "selected": 100
+        },
+        {
+          "budget": 250,
+          "delta_energy_eh": -4.455471901110286e-05,
+          "energy_eh": -326.9673565543676,
+          "gain_mha": 0.04455471901110286,
+          "method": "random_connected",
+          "selected": 250
+        },
+        {
+          "budget": 500,
+          "delta_energy_eh": -4.4613989189201675e-05,
+          "energy_eh": -326.9673566136378,
+          "gain_mha": 0.044613989189201675,
+          "method": "random_connected",
+          "selected": 500
+        },
+        {
+          "budget": 1000,
+          "delta_energy_eh": -5.890033344257972e-05,
+          "energy_eh": -326.96737089998203,
+          "gain_mha": 0.05890033344257972,
+          "method": "random_connected",
+          "selected": 1000
+        }
+      ],
+      "candidate_generation_cpu_hours": 0.05029519212833334,
+      "candidate_generation_cpu_s": 181.06269166200002,
+      "candidate_generation_wall_s": 180.26993892202154,
+      "coefficient_mass": 0.8931414859409159,
+      "core_energy_eh": -326.9673119996486,
+      "excitation_rank_distribution": {
+        "1": 48234,
+        "2": 8430344
+      },
+      "k": 100,
+      "numa_node": "numactl",
+      "peak_rss_kb": 4426828,
+      "raw_generated_excitations": 8480700,
+      "throughput_per_s": 47044.44928928751,
+      "unique_external_candidates": 6342114
+    },
+    {
+      "budget_results": [
+        {
+          "budget": 100,
+          "delta_energy_eh": -0.00853021419476363,
+          "energy_eh": -326.99826407229966,
+          "gain_mha": 8.53021419476363,
+          "method": "multireference_en_pt2",
+          "selected": 100
+        },
+        {
+          "budget": 250,
+          "delta_energy_eh": -0.014715387200283203,
+          "energy_eh": -327.0044492453052,
+          "gain_mha": 14.715387200283203,
+          "method": "multireference_en_pt2",
+          "selected": 250
+        },
+        {
+          "budget": 500,
+          "delta_energy_eh": -0.020858949620901512,
+          "energy_eh": -327.0105928077258,
+          "gain_mha": 20.858949620901512,
+          "method": "multireference_en_pt2",
+          "selected": 500
+        },
+        {
+          "budget": 1000,
+          "delta_energy_eh": -0.02778969808059628,
+          "energy_eh": -327.0175235561855,
+          "gain_mha": 27.78969808059628,
+          "method": "multireference_en_pt2",
+          "selected": 1000
+        },
+        {
+          "budget": 100,
+          "delta_energy_eh": -0.005899305246884978,
+          "energy_eh": -326.9956331633518,
+          "gain_mha": 5.899305246884978,
+          "method": "hci_like",
+          "selected": 100
+        },
+        {
+          "budget": 250,
+          "delta_energy_eh": -0.010524726497976644,
+          "energy_eh": -327.0002585846029,
+          "gain_mha": 10.524726497976644,
+          "method": "hci_like",
+          "selected": 250
+        },
+        {
+          "budget": 500,
+          "delta_energy_eh": -0.016228553489213482,
+          "energy_eh": -327.0059624115941,
+          "gain_mha": 16.228553489213482,
+          "method": "hci_like",
+          "selected": 500
+        },
+        {
+          "budget": 1000,
+          "delta_energy_eh": -0.02383092802659803,
+          "energy_eh": -327.0135647861315,
+          "gain_mha": 23.83092802659803,
+          "method": "hci_like",
+          "selected": 1000
+        },
+        {
+          "budget": 100,
+          "delta_energy_eh": -4.6521790864062496e-09,
+          "energy_eh": -326.9897338627571,
+          "gain_mha": 4.6521790864062496e-06,
+          "method": "random_connected",
+          "selected": 100
+        },
+        {
+          "budget": 250,
+          "delta_energy_eh": -1.0196646371696261e-07,
+          "energy_eh": -326.98973396007136,
+          "gain_mha": 0.00010196646371696261,
+          "method": "random_connected",
+          "selected": 250
+        },
+        {
+          "budget": 500,
+          "delta_energy_eh": -2.3726471454210696e-07,
+          "energy_eh": -326.9897340953696,
+          "gain_mha": 0.00023726471454210696,
+          "method": "random_connected",
+          "selected": 500
+        },
+        {
+          "budget": 1000,
+          "delta_energy_eh": -3.6715067608383833e-07,
+          "energy_eh": -326.9897342252556,
+          "gain_mha": 0.00036715067608383833,
+          "method": "random_connected",
+          "selected": 1000
+        }
+      ],
+      "candidate_generation_cpu_hours": 0.22382541118055554,
+      "candidate_generation_cpu_s": 805.77148025,
+      "candidate_generation_wall_s": 805.6621341132559,
+      "coefficient_mass": 0.9340474984514126,
+      "core_energy_eh": -326.9897338581049,
+      "excitation_rank_distribution": {
+        "1": 120404,
+        "2": 21073048
+      },
+      "k": 250,
+      "numa_node": "numactl",
+      "peak_rss_kb": 10392980,
+      "raw_generated_excitations": 21201750,
+      "throughput_per_s": 26315.932079066242,
+      "unique_external_candidates": 14881300
+    },
+    {
+      "budget_results": [
+        {
+          "budget": 100,
+          "delta_energy_eh": -0.004715115509213774,
+          "energy_eh": -327.00708205835906,
+          "gain_mha": 4.715115509213774,
+          "method": "multireference_en_pt2",
+          "selected": 100
+        },
+        {
+          "budget": 250,
+          "delta_energy_eh": -0.008885155693235447,
+          "energy_eh": -327.0112520985431,
+          "gain_mha": 8.885155693235447,
+          "method": "multireference_en_pt2",
+          "selected": 250
+        },
+        {
+          "budget": 500,
+          "delta_energy_eh": -0.013442952329455693,
+          "energy_eh": -327.0158098951793,
+          "gain_mha": 13.442952329455693,
+          "method": "multireference_en_pt2",
+          "selected": 500
+        },
+        {
+          "budget": 1000,
+          "delta_energy_eh": -0.019180536162764383,
+          "energy_eh": -327.0215474790126,
+          "gain_mha": 19.180536162764383,
+          "method": "multireference_en_pt2",
+          "selected": 1000
+        },
+        {
+          "budget": 100,
+          "delta_energy_eh": -0.002690819180656945,
+          "energy_eh": -327.0050577620305,
+          "gain_mha": 2.690819180656945,
+          "method": "hci_like",
+          "selected": 100
+        },
+        {
+          "budget": 250,
+          "delta_energy_eh": -0.00541220315449209,
+          "energy_eh": -327.00777914600434,
+          "gain_mha": 5.41220315449209,
+          "method": "hci_like",
+          "selected": 250
+        },
+        {
+          "budget": 500,
+          "delta_energy_eh": -0.009622674193963121,
+          "energy_eh": -327.0119896170438,
+          "gain_mha": 9.622674193963121,
+          "method": "hci_like",
+          "selected": 500
+        },
+        {
+          "budget": 1000,
+          "delta_energy_eh": -0.014593638436110723,
+          "energy_eh": -327.01696058128596,
+          "gain_mha": 14.593638436110723,
+          "method": "hci_like",
+          "selected": 1000
+        },
+        {
+          "budget": 100,
+          "delta_energy_eh": -4.956348220730433e-09,
+          "energy_eh": -327.0023669478062,
+          "gain_mha": 4.956348220730433e-06,
+          "method": "random_connected",
+          "selected": 100
+        },
+        {
+          "budget": 250,
+          "delta_energy_eh": -1.5784564766363474e-08,
+          "energy_eh": -327.0023669586344,
+          "gain_mha": 1.5784564766363474e-05,
+          "method": "random_connected",
+          "selected": 250
+        },
+        {
+          "budget": 500,
+          "delta_energy_eh": -1.1902485539394547e-06,
+          "energy_eh": -327.0023681330984,
+          "gain_mha": 0.0011902485539394547,
+          "method": "random_connected",
+          "selected": 500
+        },
+        {
+          "budget": 1000,
+          "delta_energy_eh": -1.352995809611457e-06,
+          "energy_eh": -327.00236829584566,
+          "gain_mha": 0.001352995809611457,
+          "method": "random_connected",
+          "selected": 1000
+        }
+      ],
+      "candidate_generation_cpu_hours": 0.2751142699383334,
+      "candidate_generation_cpu_s": 990.4113717780001,
+      "candidate_generation_wall_s": 990.509518140927,
+      "coefficient_mass": 0.954403444911641,
+      "core_energy_eh": -327.00236694284985,
+      "excitation_rank_distribution": {
+        "1": 240194,
+        "2": 42139730
+      },
+      "k": 500,
+      "numa_node": "numactl",
+      "peak_rss_kb": 20053868,
+      "raw_generated_excitations": 42403500,
+      "throughput_per_s": 42809.78549260841,
+      "unique_external_candidates": 27824301
+    },
+    {
+      "budget_results": [
+        {
+          "budget": 100,
+          "delta_energy_eh": -0.0024204732206385415,
+          "energy_eh": -327.01688361811426,
+          "gain_mha": 2.4204732206385415,
+          "method": "multireference_en_pt2",
+          "selected": 100
+        },
+        {
+          "budget": 250,
+          "delta_energy_eh": -0.0048112245518723284,
+          "energy_eh": -327.0192743694455,
+          "gain_mha": 4.8112245518723284,
+          "method": "multireference_en_pt2",
+          "selected": 250
+        },
+        {
+          "budget": 500,
+          "delta_energy_eh": -0.007829887957996107,
+          "energy_eh": -327.0222930328516,
+          "gain_mha": 7.829887957996107,
+          "method": "multireference_en_pt2",
+          "selected": 500
+        },
+        {
+          "budget": 1000,
+          "delta_energy_eh": -0.011975260798578802,
+          "energy_eh": -327.0264384056922,
+          "gain_mha": 11.975260798578802,
+          "method": "multireference_en_pt2",
+          "selected": 1000
+        },
+        {
+          "budget": 100,
+          "delta_energy_eh": -0.0010277213620497605,
+          "energy_eh": -327.0154908662557,
+          "gain_mha": 1.0277213620497605,
+          "method": "hci_like",
+          "selected": 100
+        },
+        {
+          "budget": 250,
+          "delta_energy_eh": -0.002556204160782727,
+          "energy_eh": -327.0170193490544,
+          "gain_mha": 2.556204160782727,
+          "method": "hci_like",
+          "selected": 250
+        },
+        {
+          "budget": 500,
+          "delta_energy_eh": -0.004629867665016718,
+          "energy_eh": -327.01909301255864,
+          "gain_mha": 4.629867665016718,
+          "method": "hci_like",
+          "selected": 500
+        },
+        {
+          "budget": 1000,
+          "delta_energy_eh": -0.008381640633842835,
+          "energy_eh": -327.02284478552747,
+          "gain_mha": 8.381640633842835,
+          "method": "hci_like",
+          "selected": 1000
+        },
+        {
+          "budget": 100,
+          "delta_energy_eh": -9.841237385899149e-06,
+          "energy_eh": -327.014472986131,
+          "gain_mha": 0.009841237385899149,
+          "method": "random_connected",
+          "selected": 100
+        },
+        {
+          "budget": 250,
+          "delta_energy_eh": -9.845826070886687e-06,
+          "energy_eh": -327.0144729907197,
+          "gain_mha": 0.009845826070886687,
+          "method": "random_connected",
+          "selected": 250
+        },
+        {
+          "budget": 500,
+          "delta_energy_eh": -1.2257703758677962e-05,
+          "energy_eh": -327.0144754025974,
+          "gain_mha": 0.012257703758677962,
+          "method": "random_connected",
+          "selected": 500
+        },
+        {
+          "budget": 1000,
+          "delta_energy_eh": -1.2397144928399939e-05,
+          "energy_eh": -327.01447554203855,
+          "gain_mha": 0.012397144928399939,
+          "method": "random_connected",
+          "selected": 1000
+        }
+      ],
+      "candidate_generation_cpu_hours": 0.5650721664650004,
+      "candidate_generation_cpu_s": 2034.2597992740011,
+      "candidate_generation_wall_s": 2034.569720262196,
+      "coefficient_mass": 0.971374817431724,
+      "core_energy_eh": -327.0144631448936,
+      "excitation_rank_distribution": {
+        "1": 479458,
+        "2": 84261142
+      },
+      "k": 1000,
+      "numa_node": "numactl",
+      "peak_rss_kb": 38151044,
+      "raw_generated_excitations": 84807000,
+      "throughput_per_s": 41683.0149173118,
+      "unique_external_candidates": 52168236
+    }
+  ],
+  "execution_git_commit": "2e3daebfac217b0acf71787247c1c226e9fd21cb",
+  "fcidump_sha256": "6ab501c86d32d01d2194a7dbc74260483985f803f09bd032375633aef258a3af",
+  "source_basis_size": 10000,
+  "status": "PASS",
+  "wall_seconds": 45628.08528137626
+}

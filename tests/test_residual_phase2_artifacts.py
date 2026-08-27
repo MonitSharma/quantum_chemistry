@@ -57,3 +57,19 @@ def test_coherence_and_first_order_gates_are_recorded():
     assert coherence["coherence_hypothesis"] == "COHERENCE_HYPOTHESIS_SUPPORTED"
     assert first_order["status"] == "PASS"
     assert first_order["coherence_promotion_gate"] == "COHERENT_RESIDUAL_SAMPLING_PROMISING"
+
+
+def test_four_fe_scaling_completed_and_is_provider_free():
+    scaling = load("results/residual_phase2/4fe_residual/FOUR_FE_SCALING.json")
+    assert scaling["status"] == "PASS"
+    assert scaling["source_basis_size"] == 10000
+    assert scaling["fcidump_sha256"] == (
+        "6ab501c86d32d01d2194a7dbc74260483985f803f09bd032375633aef258a3af"
+    )
+    assert scaling["wall_seconds"] > 40_000
+    rows = {int(row["k"]): row for row in scaling["cores"]}
+    assert {100, 250, 500, 1000} == set(rows)
+    for row in rows.values():
+        assert row["unique_external_candidates"] > row["k"]
+        assert row["candidate_generation_cpu_hours"] >= 0
+        assert len(row["budget_results"]) == 12
