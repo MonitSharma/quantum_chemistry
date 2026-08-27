@@ -22,9 +22,9 @@ remains stable and was not changed; `autosqd` remains isolated.
 
 | System | Best result | Status |
 |---|---|---|
-| 2Fe2S | -116.52766829291882 Eh, 53,158 determinants | bounded Phase-0 + OrbOpt pilot; HOLD |
+| 2Fe2S | -116.57890503641825 Eh, 53,158 determinants | strict OrbOpt replay PASS; residual scaling in progress |
 | N2 3.00 Å | -108.9187268911662 Eh, 10,512 determinants | TrimCI K10; K50 aborted by invalid non-nested gate |
-| 4Fe4S | -326.78602425014503 Eh, 53,158 determinants | bounded Phase-0 + OrbOpt pilot; HOLD |
+| 4Fe4S | -327.0427023211641 Eh, K10 selected determinants | strict compact control PASS; residual scaling in progress |
 
 The weekend energies are **upstream-reported variational energies**. They are
 not independently replayed project-side Rayleigh energies. The runner did not
@@ -44,13 +44,28 @@ is `ABORTED_BY_INVALID_NON_NESTED_GATE`: independently generated K10 and K50
 spaces need not be nested, so a monotonicity failure is not a scientific
 failure claim.
 
+## Phase2 status
+
+The residual-phase2 campaign has reproduced and strictly certified the stronger
+2Fe2S Phase-0 + OrbOpt state. Compact 2Fe and 4Fe cores, coherence,
+first-order, coherent-Krylov, and QSCI-CMP offline artifacts are preserved under
+`results/residual_phase2/`. The long-running 2Fe and 4Fe prospective
+residual-scaling jobs remain active on isolated HPC NUMA nodes; their final
+energy/gain outputs are not yet available.
+
+N2 status is `NUMERICAL_CERTIFICATION_PASS`, with
+`SCIENTIFIC_ACCURACY_AT_3A_INSUFFICIENT` and `FULL_CURVE_HOLD`. The strict
+numerical certificate must not be presented as an accurate dissociation result.
+
 ## Technical debt
 
 - Full TrimCI/COO reproduction and independent Rayleigh replay.
 - Persisted determinant/coefficient wavefunction artifacts.
 - N2 K50 redo only under valid nested-space semantics.
-- AFQMC diagnostic and ML pilot have not run.
-- No real quantum circuit has been built; HQC cost is unpriced.
+- AFQMC remains deferred because the frozen HPC environment lacks the required
+  production package; no production run is claimed.
+- The coherent-Krylov circuit is an offline ideal simulation only; no provider,
+  emulator HQC, or physical QPU call is authorized.
 
 ## Quantum status
 
@@ -58,5 +73,6 @@ failure claim.
 
 ## Next scientific program
 
-Perform a properly specified full TrimCI/COO reproduction and validation before
-any quantum preparation or new campaign.
+Complete the active residual-scaling jobs, independently validate their compact
+outputs, then assemble the final phase2 report and archive. Keep provider
+preflight on HOLD/NO_GO unless the preregistered offline promotion gate passes.

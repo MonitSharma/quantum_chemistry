@@ -2,6 +2,21 @@
 
 Server: `LHC-104-070`, account `hclau`.
 
+## Current phase2 execution
+
+The preservation-sensitive historical repository remains untouched. Current
+tracked execution uses:
+
+- development mirror: `/home/hclau/quantum_chem/quantinuum-challenge-dev`
+- exact-SHA execution clone: `/home/hclau/quantum_chem/quantinuum-challenge-exec`
+
+At the latest audit, the exact execution clone was running two detached,
+provider-free residual-scaling jobs: 2Fe2S on NUMA node 3 and 4Fe4S on NUMA
+node 1. They must not be interrupted or updated until their output artifacts
+are complete. The development mirror is synchronized to GitHub `development`
+commit `225c7194eb6313daba792ce9f24d439bd887594d`; the active scientific jobs
+retain their original exact execution SHA for provenance.
+
 Repository: `/home/hclau/quantum_chem/quantinuum-challenge`.
 
 The audit observed the checkout at weekend head
@@ -18,15 +33,16 @@ Verified archives:
 - `~/quantum_chem/weekend_budget_sqd/archive/weekend_1bf0b4d_results.tar.gz`,
   SHA-256 `8ab0651896a2848c70c4a35ce566d16d53a1f42c90ac0ce99679be250f27f222`.
 
-Both passed `tar -tzf` readback. The account had no active chemistry process,
-Slurm job, or crontab during audit; only the remote IDE services were running.
+Both passed `tar -tzf` readback. The earlier audit found no active chemistry
+process, Slurm job, or crontab; that observation predates the current detached
+phase2 jobs.
 The isolated TrimCI environment and other virtual environments remain for
 historical reproducibility. Future execution should fetch an exact GitHub
 `development` SHA, run in an isolated environment, and archive compact results
 without developing source independently on HPC. The HPC `origin` remote is now
 configured for authenticated GitHub SSH, and `git fetch origin` successfully
 resolved `origin/development` to synchronization baseline
-`db96a2e242ab9f3ea452f28c69b8eb39b2b06e1e`; subsequent commits are
-documentation-only final-report updates.
+`origin/development` now tracks the current phase2 commits. The execution
+clone is not fast-forwarded during active scientific runs.
 The checkout remains on the historical branch rather than switching because
 untracked scientific results require protection.
