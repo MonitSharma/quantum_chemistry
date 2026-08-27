@@ -88,14 +88,18 @@ def main() -> int:
         cluster_coeff = np.asarray([coeff[index[d]] for d in cluster], dtype=float)
         cluster_coeff /= np.linalg.norm(cluster_coeff)
         psi0[:kc] = cluster_coeff
-        # A conservative scale from the actually simulated logical subspace.
-        lam = float(np.max(np.sum(np.abs(hb), axis=1)))
+        # Remove the identity/global-energy offset before choosing a physical
+        # short-time scale.  It changes only the global phase and must not make
+        # tau effectively zero for a molecule whose total energy is hundreds
+        # of hartree below zero.
+        hb_shift = hb - core_energy * np.eye(len(basis))
+        lam = float(np.max(np.sum(np.abs(hb_shift), axis=1)))
         lam = max(lam, 1e-12)
         ext_index = {d: i + kc for i, d in enumerate(ext)}
         rng = np.random.default_rng(args.seed + kc)
         for tau in TAUS:
             t = tau / lam
-            psi = np.asarray(expm_multiply((-1j * t) * hb, psi0), dtype=complex)
+            psi = np.asarray(expm_multiply((-1j * t) * hb_shift, psi0), dtype=complex)
             probs = np.abs(psi) ** 2
             probs /= probs.sum()
             draws = rng.choice(len(basis), size=args.shots, replace=True, p=probs)
