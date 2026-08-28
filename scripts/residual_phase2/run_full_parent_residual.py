@@ -50,7 +50,12 @@ def main() -> int:
     for determinant in parents:
         determinant.validate(h1.shape[0], (15, 15))
     source_result = json.loads((source / "result.json").read_text())
-    energy = float(source_result.get("energy", source_result.get("reported_energy_eh")))
+    energy_value = source_result.get("energy", source_result.get("reported_energy_eh"))
+    if energy_value is None:
+        energy_value = source_result.get("energies", {}).get("var")
+    if energy_value is None:
+        raise ValueError("source result does not contain a variational energy")
+    energy = float(energy_value)
     result = accumulate_residual(parents, coefficients, energy, h1.shape[0], h1, eri, float(inp.get("ECORE", 0.0)))
     order = deterministic_order(result, "multireference_en_pt2")
     selected_indices = order[:args.batch_size]
