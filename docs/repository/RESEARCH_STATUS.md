@@ -22,9 +22,9 @@ remains stable and was not changed; `autosqd` remains isolated.
 
 | System | Best result | Status |
 |---|---|---|
-| 2Fe2S | -116.57890503641825 Eh, 53,158 determinants | strict OrbOpt replay PASS; residual scaling in progress |
+| 2Fe2S | -116.57910389491774 Eh, best recorded residual extension | OrbOpt strict replay PASS; residual scaling PASS with determinant-level replay limitation |
 | N2 3.00 Å | -108.9187268911662 Eh, 10,512 determinants | TrimCI K10; K50 aborted by invalid non-nested gate |
-| 4Fe4S | -327.0427023211641 Eh, K10 selected determinants | strict compact control PASS; residual scaling in progress |
+| 4Fe4S | -327.0427023211641 Eh, K10 selected determinants | strict compact control PASS; residual scaling PASS |
 
 The weekend energies are **upstream-reported variational energies**. They are
 not independently replayed project-side Rayleigh energies. The runner did not
@@ -47,11 +47,11 @@ failure claim.
 ## Phase2 status
 
 The residual-phase2 campaign has reproduced and strictly certified the stronger
-2Fe2S Phase-0 + OrbOpt state. Compact 2Fe and 4Fe cores, coherence,
-first-order, coherent-Krylov, and QSCI-CMP offline artifacts are preserved under
-`results/residual_phase2/`. The long-running 2Fe and 4Fe prospective
-residual-scaling jobs remain active on isolated HPC NUMA nodes; their final
-energy/gain outputs are not yet available.
+2Fe2S Phase-0 + OrbOpt state. Compact 2Fe and 4Fe cores, completed prospective
+residual scaling, coherence, first-order, coherent-Krylov, and QSCI-CMP offline
+artifacts are preserved under `results/residual_phase2/`. The 2Fe scaling
+output is aggregate-only and does not contain determinant-level selected-space
+replay data; the limitation is recorded in the final report.
 
 N2 status is `NUMERICAL_CERTIFICATION_PASS`, with
 `SCIENTIFIC_ACCURACY_AT_3A_INSUFFICIENT` and `FULL_CURVE_HOLD`. The strict
@@ -73,6 +73,6 @@ numerical certificate must not be presented as an accurate dissociation result.
 
 ## Next scientific program
 
-Complete the active residual-scaling jobs, independently validate their compact
-outputs, then assemble the final phase2 report and archive. Keep provider
-preflight on HOLD/NO_GO unless the preregistered offline promotion gate passes.
+Preserve determinant-level selection/checkpoint artifacts in any future scaling
+runner revision. Keep provider preflight on HOLD/NO_GO unless the preregistered
+offline promotion gate passes.

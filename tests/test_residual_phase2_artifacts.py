@@ -73,3 +73,39 @@ def test_four_fe_scaling_completed_and_is_provider_free():
         assert row["unique_external_candidates"] > row["k"]
         assert row["candidate_generation_cpu_hours"] >= 0
         assert len(row["budget_results"]) == 12
+
+
+def test_two_fe_scaling_completed_and_hash_linked():
+    scaling = load("results/residual_phase2/2fe_orbopt/primary/TWO_FE_SCALING.json")
+    manifest = load(
+        "results/residual_phase2/2fe_orbopt/primary/TWO_FE_SCALING_RUN_MANIFEST.json"
+    )
+    assert scaling["status"] == "PASS"
+    assert scaling["fcidump_sha256"] == (
+        "e95634a81468b14253fb4810f0cab616edda9921e59cde93b90a931749ce3414"
+    )
+    assert manifest["completion_status"] == "PASS"
+    assert manifest["output_sha256"] == (
+        "b3d2535421ba269d3a2f105825ede75c0d69b248d94be11928b55e80f541c959"
+    )
+    assert {int(row["k"]) for row in scaling["cores"]} == {
+        50,
+        100,
+        250,
+        3834,
+        7896,
+        23954,
+        44798,
+    }
+    assert all(len(row["budget_results"]) == 12 for row in scaling["cores"])
+    best = min(
+        (
+            entry | {"core_k": row["k"]}
+            for row in scaling["cores"]
+            for entry in row["budget_results"]
+        ),
+        key=lambda entry: entry["energy_eh"],
+    )
+    assert best["energy_eh"] == -116.57910389491774
+    assert best["method"] == "multireference_en_pt2"
+    assert best["core_k"] == 44798
