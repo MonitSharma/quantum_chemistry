@@ -109,3 +109,23 @@ def test_two_fe_scaling_completed_and_hash_linked():
     assert best["energy_eh"] == -116.57910389491774
     assert best["method"] == "multireference_en_pt2"
     assert best["core_k"] == 44798
+
+
+def test_two_fe_bounded_rerun_is_determinant_level_certified():
+    root = "results/residual_phase2/2fe_orbopt/rerun_60404e2"
+    scaling = load(f"{root}/TWO_FE_SCALING_RERUN_60404e2.json")
+    audit = load(f"{root}/TWO_FE_SCALING_RERUN_60404e2_AUDIT.json")
+    manifest = load(f"{root}/TWO_FE_SCALING_RERUN_60404e2_RUN_MANIFEST.json")
+    assert scaling["status"] == "PASS"
+    assert audit["status"] == "PASS"
+    assert audit["count"] == 36
+    assert manifest["completion_status"] == "PASS"
+    assert {int(core["k"]) for core in scaling["cores"]} == {50, 100, 250}
+    assert all(len(core["budget_results"]) == 12 for core in scaling["cores"])
+    assert all(
+        check["energy_match"]
+        and check["basis_hash_match"]
+        and check["file_hash_match"]
+        and check["residual_pass"]
+        for check in audit["checks"]
+    )

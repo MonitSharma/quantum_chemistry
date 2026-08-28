@@ -22,7 +22,7 @@ remains stable and was not changed; `autosqd` remains isolated.
 
 | System | Best result | Status |
 |---|---|---|
-| 2Fe2S | -116.57910389491774 Eh, best recorded residual extension | OrbOpt strict replay PASS; residual scaling PASS with determinant-level replay limitation |
+| 2Fe2S | -116.57910389491774 Eh, best recorded residual extension | OrbOpt strict replay PASS; bounded determinant-level rerun PASS |
 | N2 3.00 Å | -108.9187268911662 Eh, 10,512 determinants | TrimCI K10; K50 aborted by invalid non-nested gate |
 | 4Fe4S | -327.0427023211641 Eh, K10 selected determinants | strict compact control PASS; residual scaling PASS |
 
@@ -49,9 +49,11 @@ failure claim.
 The residual-phase2 campaign has reproduced and strictly certified the stronger
 2Fe2S Phase-0 + OrbOpt state. Compact 2Fe and 4Fe cores, completed prospective
 residual scaling, coherence, first-order, coherent-Krylov, and QSCI-CMP offline
-artifacts are preserved under `results/residual_phase2/`. The 2Fe scaling
-output is aggregate-only and does not contain determinant-level selected-space
-replay data; the limitation is recorded in the final report.
+artifacts are preserved under `results/residual_phase2/`. The historical deep
+2Fe scaling output is aggregate-only and does not contain determinant-level
+selected-space replay data; that limitation is recorded in the final report.
+A bounded rerun at K=50/100/250 now persists determinant-level
+selection/coefficient artifacts and independently replays PASS for all 36 cases.
 
 N2 status is `NUMERICAL_CERTIFICATION_PASS`, with
 `SCIENTIFIC_ACCURACY_AT_3A_INSUFFICIENT` and `FULL_CURVE_HOLD`. The strict
@@ -60,7 +62,8 @@ numerical certificate must not be presented as an accurate dissociation result.
 ## Technical debt
 
 - Full TrimCI/COO reproduction and independent Rayleigh replay.
-- Persisted determinant/coefficient wavefunction artifacts.
+- Broader persisted determinant/coefficient wavefunction coverage for the deep
+  2Fe scaling cores.
 - N2 K50 redo only under valid nested-space semantics.
 - AFQMC remains deferred because the frozen HPC environment lacks the required
   production package; no production run is claimed.
