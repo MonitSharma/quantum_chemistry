@@ -28,6 +28,15 @@
     "candidate_counts": [257121, 449796, 918762],
     "checks": ["candidate_keys", "g_a", "H_aa/EN inputs", "HCI scores"]
   },
+  "streaming_profile": {
+    "status": "PASS",
+    "core_k": 3834,
+    "candidate_count": 6917503,
+    "raw_connected": 30192750,
+    "peak_rss_kb": 2327708,
+    "wall_seconds": 1260.293804096058,
+    "execution_sha": "43b144b02bf6f9f9859d608d15565695e2b7d917"
+  },
   "active_jobs": [
     {
       "pid": 2133627,
@@ -36,15 +45,6 @@
       "numa": "node 3",
       "output": "TWO_FE_DEEP_REPLAY_4b54986.json",
       "log": "two_fe_deep_replay.log",
-      "detached": true
-    },
-    {
-      "pid": 2139420,
-      "job": "bounded streaming memory profile K=3834",
-      "execution_sha": "43b144b02bf6f9f9859d608d15565695e2b7d917",
-      "numa": "node 0",
-      "output": "STREAMING_PROFILE_K3834.json",
-      "log": "streaming_profile_k3834.log",
       "detached": true
     }
   ],
