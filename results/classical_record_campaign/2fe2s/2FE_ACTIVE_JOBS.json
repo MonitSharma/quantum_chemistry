@@ -1,0 +1,30 @@
+{
+  "audited_at": "2026-08-28T11:55:42+08:00",
+  "hpc_host": "LHC-104-070",
+  "account": "hclau",
+  "2fe_jobs": [],
+  "protected_n2_jobs": [
+    {
+      "pid": 2114342,
+      "geometry": "2.00A",
+      "method": "DMRG",
+      "working_directory": "/home/hclau/quantum_chem/quantinuum-challenge-exec",
+      "numa": "node 2 memory placement; CPUs 36-53 requested",
+      "rss_kib": 23365904,
+      "state": "Rl",
+      "execution_sha": "4914e24d1f59bf4438e2339509961092f47ab21a",
+      "protection": "do not interrupt or share aggressively"
+    },
+    {
+      "pid": 1988930,
+      "geometry": "3.00A",
+      "method": "DMRG",
+      "working_directory": "/home/hclau/quantum_chem/quantinuum-challenge-exec",
+      "numa": "node 1 memory placement; CPUs 18-35 requested",
+      "rss_kib": 86969688,
+      "state": "Rl",
+      "execution_sha": "4914e24d1f59bf4438e2339509961092f47ab21a",
+      "protection": "do not interrupt or share aggressively"
+    }
+  ]
+}

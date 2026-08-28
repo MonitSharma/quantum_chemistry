@@ -1,0 +1,31 @@
+{
+  "status": "RUNNING",
+  "development_head": "d0f364b6d2884558f25f2805712d06cfaf946dda",
+  "qat_commit": "e4a922f447dbcc10a994a2a2ca8c86cf4a5989e1",
+  "fcidump_sha256": "e95634a81468b14253fb4810f0cab616edda9921e59cde93b90a931749ce3414",
+  "target": {
+    "classical_energy_eh": -116.605425,
+    "record_threshold_eh": -116.605426,
+    "quantum_energy_eh": -116.6046821
+  },
+  "best_certified": {
+    "energy_eh": -116.57890503641825,
+    "method": "Phase0_OrbOpt",
+    "basis_size": 53158,
+    "residual_norm": 1.3786327997095e-13
+  },
+  "best_numerical": {
+    "energy_eh": -116.57910389491774,
+    "method": "residual scaling, K=44798, B=1000, multireference_en_pt2",
+    "certificate": "PENDING_DEEP_REPLAY"
+  },
+  "orbital_epoch": 1,
+  "active_method": "full-parent streaming residual engine engineering",
+  "active_jobs": [],
+  "protected_jobs": [2114342, 1988930],
+  "next_action": "Implement and validate exact streaming residual reduction on K50/K100/K250, then run S0=53158 plus B=2500 if memory-safe",
+  "provider_calls": 0,
+  "emulator_hqc": 0,
+  "physical_hqc": 0,
+  "last_resource_audit": "2026-08-28T11:55:42+08:00"
+}

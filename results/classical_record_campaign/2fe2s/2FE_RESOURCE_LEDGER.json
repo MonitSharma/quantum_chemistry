@@ -1,0 +1,14 @@
+{
+  "audited_at": "2026-08-28T11:55:42+08:00",
+  "host": "LHC-104-070",
+  "physical_numa_nodes": 4,
+  "node_memory_gib": 128,
+  "node_free_memory_gib": {"0": 103.6, "1": 19.2, "2": 92.0, "3": 116.8},
+  "protected_n2": {"node_1": "PID 1988930", "node_2": "PID 2114342"},
+  "safe_candidate_nodes": ["node_0", "node_3"],
+  "2fe_active_jobs": [],
+  "provider_calls": 0,
+  "emulator_hqc": 0,
+  "physical_hqc": 0,
+  "policy": "No 2Fe production launch until memory forecast and exact small-core streaming validation pass"
+}

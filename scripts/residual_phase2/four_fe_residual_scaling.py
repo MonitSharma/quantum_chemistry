@@ -68,6 +68,10 @@ def main() -> int:
     ap.add_argument("--seed", type=int, default=20260827)
     ap.add_argument("--core-k", action="append", dest="core_ks", type=int,
                     help="Restrict the run to one or more core sizes; may be repeated.")
+    ap.add_argument("--budget", type=int,
+                    help="Restrict the run to one budget; intended for targeted reproduction.")
+    ap.add_argument("--method", choices=("multireference_en_pt2", "hci_like", "random_connected"),
+                    help="Restrict the run to one selector; intended for targeted reproduction.")
     ap.add_argument("--persist-selections", action="store_true",
                     help="Persist determinant/coefficient vectors for every budget result.")
     ap.add_argument("--selection-dir", type=Path,
@@ -95,7 +99,11 @@ def main() -> int:
         if missing:
             raise ValueError(f"requested core sizes are absent from core JSON: {missing}")
     selection_dir = (args.selection_dir or (args.output.parent / f"{args.output.stem}_selections")).resolve()
-    result = {"status": "PASS", "execution_git_commit": git_head(), "fcidump_sha256": sha256(source / "input.fcidump"), "source_basis_size": source_size, "cores": [], "core_filter": sorted(int(row["k"]) for row in core_rows), "selection_persistence": bool(args.persist_selections), "selection_dir": str(selection_dir) if args.persist_selections else None}
+    budgets = (args.budget,) if args.budget is not None else (100, 250, 500, 1000)
+    if any(b <= 0 for b in budgets):
+        raise ValueError("budget must be positive")
+    methods = (args.method,) if args.method is not None else ("multireference_en_pt2", "hci_like", "random_connected")
+    result = {"status": "PASS", "execution_git_commit": git_head(), "fcidump_sha256": sha256(source / "input.fcidump"), "source_basis_size": source_size, "cores": [], "core_filter": sorted(int(row["k"]) for row in core_rows), "budget_filter": list(budgets), "method_filter": list(methods), "selection_persistence": bool(args.persist_selections), "selection_dir": str(selection_dir) if args.persist_selections else None}
     rng = np.random.default_rng(args.seed)
     for core_row in core_rows:
         k = int(core_row["k"])
@@ -125,10 +133,13 @@ def main() -> int:
         diag = {d: float(_diagonal(d, norb, h1, eri, ecore)) for d in candidates}
         en = {d: g[d] * g[d] / max(abs(core_energy - diag[d]), 1e-8) for d in candidates}
         hci = {d: max_hc[d] for d in candidates}
-        orders = {"multireference_en_pt2": sorted(candidates, key=lambda d: (-en[d], d.alpha, d.beta)), "hci_like": sorted(candidates, key=lambda d: (-hci[d], d.alpha, d.beta)), "random_connected": [candidates[int(i)] for i in rng.permutation(len(candidates))]}
+        all_orders = {"multireference_en_pt2": sorted(candidates, key=lambda d: (-en[d], d.alpha, d.beta)), "hci_like": sorted(candidates, key=lambda d: (-hci[d], d.alpha, d.beta)), "random_connected": [candidates[int(i)] for i in rng.permutation(len(candidates))]}
+        orders = {method: all_orders[method] for method in methods}
         rows = []
         for method, order in orders.items():
-            for budget in (100, 250, 500, 1000):
+            for budget in budgets:
+                if budget > len(order):
+                    raise ValueError(f"requested budget {budget} exceeds candidate count {len(order)} for K={k}")
                 selected = order[:min(budget, len(order))]
                 selected_basis = core + selected
                 H = build_hamiltonian_matrix(selected_basis, norb, h1, eri, ecore, nelec=(core[0].alpha.bit_count(), core[0].beta.bit_count()))
@@ -163,6 +174,8 @@ def main() -> int:
             "selection_persistence": result["selection_persistence"],
             "selection_dir": result["selection_dir"],
             "core_filter": result["core_filter"],
+            "budget_filter": result["budget_filter"],
+            "method_filter": result["method_filter"],
             "seed": args.seed,
             "wall_seconds": result["wall_seconds"],
             "peak_rss_kb": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
