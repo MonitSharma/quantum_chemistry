@@ -6,7 +6,7 @@
   "node_free_memory_gib": {"0": 103.6, "1": 19.2, "2": 92.0, "3": 116.8},
   "protected_n2": {"node_1": "PID 1988930", "node_2": "PID 2114342"},
   "safe_candidate_nodes": ["node_0", "node_3"],
-  "2fe_active_jobs": [{"pid": 2133627, "configuration": "K44798/B1000/multireference_en_pt2", "numa": "node_3", "execution_sha": "4b549863a3b10dc0bce842c82537b9dace4dbcee"}],
+  "2fe_active_jobs": [{"pid": 2133627, "configuration": "K44798/B1000/multireference_en_pt2", "numa": "node_3", "execution_sha": "4b549863a3b10dc0bce842c82537b9dace4dbcee"}, {"pid": 2162641, "configuration": "full-parent S0=53158/B=2500", "numa": "node_0", "execution_sha": "29dbd21d4228162f8e4fcb85aa0ecb4a5f8a1350"}],
   "provider_calls": 0,
   "emulator_hqc": 0,
   "physical_hqc": 0,

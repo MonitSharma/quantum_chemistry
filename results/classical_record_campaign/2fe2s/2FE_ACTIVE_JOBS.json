@@ -13,6 +13,17 @@
       "state": "RUNNING",
       "output": "TWO_FE_DEEP_REPLAY_4b54986.json",
       "log": "two_fe_deep_replay.log"
+    },
+    {
+      "pid": 2162641,
+      "method": "full-parent streaming residual accumulation",
+      "configuration": "S0=53158, B=2500, multireference_en_pt2",
+      "execution_sha": "29dbd21d4228162f8e4fcb85aa0ecb4a5f8a1350",
+      "working_directory": "/home/hclau/quantum_chem/quantinuum-challenge-dev",
+      "numa": "node 0",
+      "state": "RUNNING",
+      "output": "full_parent_20260828/FULL_PARENT_RESIDUAL.json",
+      "log": "full_parent_20260828/full_parent_residual.log"
     }
   ],
   "protected_n2_jobs": [
