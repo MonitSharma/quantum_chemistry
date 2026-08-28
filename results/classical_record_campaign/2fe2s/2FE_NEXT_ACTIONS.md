@@ -4,7 +4,7 @@
    move, restart, or share their occupied NUMA resources aggressively.
 2. Let the detached targeted K=44,798/B=1000/multireference EN/PT2 replay
    finish on NUMA node 3 and independently certify its determinant payload.
-3. Implement a deterministic memory-safe full-parent residual reducer from the
+3. Implement and profile a deterministic memory-safe full-parent residual reducer from the
    certified 53,158-determinant OrbOpt state.
 4. Validate streaming candidate keys, `g_a`, `H_aa`, EN/PT2 ranking, and top-B
    selection against the existing reference on K=50/100/250.

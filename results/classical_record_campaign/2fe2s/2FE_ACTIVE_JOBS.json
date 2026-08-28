@@ -13,6 +13,17 @@
       "state": "RUNNING",
       "output": "TWO_FE_DEEP_REPLAY_4b54986.json",
       "log": "two_fe_deep_replay.log"
+    },
+    {
+      "pid": 2139420,
+      "method": "streaming memory profile",
+      "configuration": "K=3834",
+      "execution_sha": "43b144b02bf6f9f9859d608d15565695e2b7d917",
+      "working_directory": "/home/hclau/quantum_chem/quantinuum-challenge-dev",
+      "numa": "node 0",
+      "state": "RUNNING",
+      "output": "STREAMING_PROFILE_K3834.json",
+      "log": "streaming_profile_k3834.log"
     }
   ],
   "protected_n2_jobs": [
