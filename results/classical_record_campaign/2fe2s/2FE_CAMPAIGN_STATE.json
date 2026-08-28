@@ -21,9 +21,19 @@
   },
   "orbital_epoch": 1,
   "active_method": "full-parent streaming residual engine engineering",
-  "active_jobs": [],
+  "active_jobs": [
+    {
+      "pid": 2133627,
+      "job": "targeted K44798/B1000 multireference_en_pt2 deep replay",
+      "execution_sha": "4b549863a3b10dc0bce842c82537b9dace4dbcee",
+      "numa": "node 3",
+      "output": "TWO_FE_DEEP_REPLAY_4b54986.json",
+      "log": "two_fe_deep_replay.log",
+      "detached": true
+    }
+  ],
   "protected_jobs": [2114342, 1988930],
-  "next_action": "Implement and validate exact streaming residual reduction on K50/K100/K250, then run S0=53158 plus B=2500 if memory-safe",
+  "next_action": "Monitor and independently certify the targeted K44798/B1000 reproduction before full-parent streaming",
   "provider_calls": 0,
   "emulator_hqc": 0,
   "physical_hqc": 0,
