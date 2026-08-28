@@ -48,19 +48,19 @@
       "detached": true
     },
     {
-      "pid": 2164614,
-      "job": "full-parent streaming residual accumulation",
-      "execution_sha": "518ed29ce5b9a09b669f854a8b57b93d369b6c11",
+      "pid": 2268188,
+      "job": "strict nested expansion S0=53158 + B=2500",
+      "execution_sha": "4d18e50779df0b9e3300ad101a720a33a5a8553c",
       "numa": "node 0",
-      "output": "full_parent_20260828/FULL_PARENT_RESIDUAL.json",
-      "log": "full_parent_20260828/full_parent_residual.log",
+      "output": "nested_b2500_20260828/S1_CERTIFICATE.json",
+      "log": "nested_b2500_20260828/nested.log",
       "detached": true
     }
   ],
   "protected_jobs": [2114342, 1988930],
-  "next_action": "Monitor deep replay and full-parent residual accumulation; persist top B=2500 and strictly solve the first nested expansion",
+  "next_action": "Monitor deep replay and strict S0+B2500 diagonalization; independently replay S1 when complete",
   "provider_calls": 0,
   "emulator_hqc": 0,
   "physical_hqc": 0,
-  "last_resource_audit": "2026-08-28T14:23:22+08:00"
+  "last_resource_audit": "2026-08-28T16:25:00+08:00"
 }

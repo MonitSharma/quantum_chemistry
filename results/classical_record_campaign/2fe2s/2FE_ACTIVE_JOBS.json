@@ -1,5 +1,5 @@
 {
-  "audited_at": "2026-08-28T14:23:22+08:00",
+  "audited_at": "2026-08-28T16:25:00+08:00",
   "hpc_host": "LHC-104-070",
   "account": "hclau",
   "2fe_jobs": [
@@ -15,15 +15,15 @@
       "log": "two_fe_deep_replay.log"
     },
     {
-      "pid": 2164614,
-      "method": "full-parent streaming residual accumulation",
-      "configuration": "S0=53158, B=2500, multireference_en_pt2",
-      "execution_sha": "518ed29ce5b9a09b669f854a8b57b93d369b6c11",
+      "pid": 2268188,
+      "method": "strict nested expansion",
+      "configuration": "S0=53158 + B=2500, multireference_en_pt2",
+      "execution_sha": "4d18e50779df0b9e3300ad101a720a33a5a8553c",
       "working_directory": "/home/hclau/quantum_chem/quantinuum-challenge-dev",
       "numa": "node 0",
       "state": "RUNNING",
-      "output": "full_parent_20260828/FULL_PARENT_RESIDUAL.json",
-      "log": "full_parent_20260828/full_parent_residual.log"
+      "output": "nested_b2500_20260828/S1_CERTIFICATE.json",
+      "log": "nested_b2500_20260828/nested.log"
     }
   ],
   "protected_n2_jobs": [
