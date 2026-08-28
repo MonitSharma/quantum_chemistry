@@ -1,6 +1,6 @@
 {
   "status": "RUNNING",
-  "development_head": "5821b0b00ab6bf9eafbd056ad5501ccb031efc9a",
+  "development_head": "707f078cf13853eb61b9ff5ede3d09d0e85056f9",
   "qat_commit": "e4a922f447dbcc10a994a2a2ca8c86cf4a5989e1",
   "provider_calls": 0,
   "emulator_hqc": 0,
@@ -12,8 +12,8 @@
       "method": "OrbOpt selected CI",
       "basis_size": 53158,
       "fcidump_sha256": "e95634a81468b14253fb4810f0cab616edda9921e59cde93b90a931749ce3414",
-      "active_jobs": [2133627, 2139420],
-      "next_action": "Finish targeted deep replay, then profile/launch full-parent nested OO-ARSCI only after memory validation"
+      "active_jobs": [2133627, 2164614],
+      "next_action": "Finish targeted deep replay and full-parent residual ranking, then strictly solve S0 plus the first B=2500 nested batch"
     },
     "4fe4s": {
       "status": "HOLD",
