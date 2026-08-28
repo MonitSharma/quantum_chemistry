@@ -1,12 +1,19 @@
 {
   "jobs": [
     {
-      "pid": 1705965,
+      "pid": 2133627,
       "system": "2Fe2S",
-      "method": "residual scaling",
-      "execution_sha": "4914e24d1f59bf4438e2339509961092f47ab21a",
+      "method": "targeted residual replay K44798/B1000/multireference_en_pt2",
+      "execution_sha": "4b549863a3b10dc0bce842c82537b9dace4dbcee",
       "numa": "node 3",
-      "memory_observed_gib": 84.37,
+      "state": "RUNNING"
+    },
+    {
+      "pid": 2139420,
+      "system": "2Fe2S",
+      "method": "compact streaming profile K3834",
+      "execution_sha": "43b144b02bf6f9f9859d608d15565695e2b7d917",
+      "numa": "node 0",
       "state": "RUNNING"
     },
     {
@@ -20,7 +27,7 @@
       "state": "RUNNING"
     },
     {
-      "pid": 1990792,
+      "pid": 2114342,
       "system": "N2",
       "geometry": "2.00A",
       "method": "DMRG",

@@ -1,7 +1,8 @@
 # Next actions
 
-1. Monitor and preserve the active 2Fe2S residual-scaling job on NUMA node 3.
-2. Let the N2 2.00 A and 3.00 A DMRG runs complete; validate finite-M variational energies and checkpoints.
-3. Refresh the complete nine-point QAT target ledger from the pinned QAT snapshot.
-4. Choose the next 4Fe4S variational escalation from measured residual/resource evidence.
-5. Keep all new jobs explicitly bound to NUMA node 1 or 2 and below the 120 GiB per-node safety limit.
+1. Monitor and preserve the targeted 2Fe replay on NUMA node 3 and the
+   streaming K3834 profile on NUMA node 0.
+2. Let the N2 2.00 A and 3.00 A DMRG runs complete; do not modify them.
+3. Independently certify the targeted 2Fe replay when its output appears.
+4. Use the streaming profile to decide whether full-parent 2Fe expansion is
+   memory-safe; keep 4Fe on hold.

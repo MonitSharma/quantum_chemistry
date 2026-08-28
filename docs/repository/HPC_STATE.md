@@ -10,12 +10,13 @@ tracked execution uses:
 - development mirror: `/home/hclau/quantum_chem/quantinuum-challenge-dev`
 - exact-SHA execution clone: `/home/hclau/quantum_chem/quantinuum-challenge-exec`
 
-At the latest audit, the exact execution clone was running two detached,
-provider-free residual-scaling jobs: 2Fe2S on NUMA node 3 and 4Fe4S on NUMA
-node 1. They must not be interrupted or updated until their output artifacts
-are complete. The development mirror is synchronized to GitHub `development`
-commit `225c7194eb6313daba792ce9f24d439bd887594d`; the active scientific jobs
-retain their original exact execution SHA for provenance.
+At the latest audit, two protected N₂ DMRG jobs were running in the
+preservation-sensitive exact execution clone: 3.00 A on NUMA node 1 (PID
+1988930) and 2.00 A on NUMA node 2 (PID 2114342). The active 2Fe campaign has a
+targeted replay on NUMA node 3 (PID 2133627) and a bounded streaming profile on
+NUMA node 0 (PID 2139420), both detached and provider-free. The development
+mirror is synchronized to GitHub `development` commit `5821b0b`; active
+scientific jobs retain their original exact execution SHAs for provenance.
 
 Repository: `/home/hclau/quantum_chem/quantinuum-challenge`.
 

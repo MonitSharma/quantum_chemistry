@@ -1,6 +1,6 @@
 {
   "status": "RUNNING",
-  "development_head": "9adc3a9",
+  "development_head": "5821b0b00ab6bf9eafbd056ad5501ccb031efc9a",
   "qat_commit": "e4a922f447dbcc10a994a2a2ca8c86cf4a5989e1",
   "provider_calls": 0,
   "emulator_hqc": 0,
@@ -12,20 +12,21 @@
       "method": "OrbOpt selected CI",
       "basis_size": 53158,
       "fcidump_sha256": "e95634a81468b14253fb4810f0cab616edda9921e59cde93b90a931749ce3414",
-      "active_job": 1705965,
-      "next_action": "Allow NUMA-3 residual scaling to finish; independently certify output"
+      "active_jobs": [2133627, 2139420],
+      "next_action": "Finish targeted deep replay, then profile/launch full-parent nested OO-ARSCI only after memory validation"
     },
     "4fe4s": {
-      "status": "ESCALATING",
+      "status": "HOLD",
       "best_verified_energy_eh": -327.0427023211641,
       "method": "full-COO selected CI",
       "basis_size": 10000,
       "fcidump_sha256": "6ab501c86d32d01d2194a7dbc74260483985f803f09bd032375633aef258a3af",
-      "next_action": "Select a record-capable variational expansion or orbital/DMRG escalation"
+      "next_action": "No new 4Fe work under the active 2Fe record campaign"
     },
     "n2": {
       "status": "RUNNING",
-      "next_action": "Complete 2.00 A and 3.00 A DMRG representative comparison, then extend across all nine geometries"
+      "active_jobs": [1988930, 2114342],
+      "next_action": "Protect and monitor existing 2.00 A and 3.00 A DMRG jobs; do not modify them"
     }
   }
 }
