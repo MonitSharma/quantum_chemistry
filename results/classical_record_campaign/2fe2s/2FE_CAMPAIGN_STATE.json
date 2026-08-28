@@ -1,5 +1,5 @@
 {
-  "status": "RUNNING",
+  "status": "PAUSED",
   "development_head": "6c4ea88ab68c8c99409dbe62818ce41f804689bd",
   "qat_commit": "e4a922f447dbcc10a994a2a2ca8c86cf4a5989e1",
   "fcidump_sha256": "e95634a81468b14253fb4810f0cab616edda9921e59cde93b90a931749ce3414",
@@ -29,7 +29,7 @@
     }
   },
   "orbital_epoch": 1,
-  "active_method": "strict nested residual-selected diagonalization",
+  "active_method": "paused after certified deep replay; awaiting fresh 2Fe run",
   "streaming_validation": {
     "status": "PASS",
     "execution_sha": "43b144b02bf6f9f9859d608d15565695e2b7d917",
@@ -54,7 +54,8 @@
     "wall_seconds": 18780.82699891925,
     "provider_calls": 0
   },
-  "active_jobs": [
+  "active_jobs": [],
+  "stopped_jobs": [
     {
       "pid": 2268188,
       "job": "strict nested expansion S0=53158 + B=2500",
@@ -62,11 +63,12 @@
       "numa": "node 0",
       "output": "nested_b2500_20260828/S1_CERTIFICATE.json",
       "log": "nested_b2500_20260828/nested.log",
-      "detached": true
+      "stop_signal": "SIGTERM",
+      "stopped_by_user": true
     }
   ],
   "protected_jobs": [2114342, 1988930],
-  "next_action": "Monitor strict S0+B2500 diagonalization; independently replay S1 when complete",
+  "next_action": "Prepare a fresh 2Fe run from the certified replay state; do not reuse the interrupted nested output as a result",
   "provider_calls": 0,
   "emulator_hqc": 0,
   "physical_hqc": 0,
