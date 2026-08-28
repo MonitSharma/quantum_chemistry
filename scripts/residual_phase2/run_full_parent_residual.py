@@ -44,7 +44,7 @@ def main() -> int:
     eri = np.load(source / "final_eri.npy")
     wf = np.load(source / "determinants.npz")
     coefficients = np.asarray(np.load(source / "coefficients.npy"), dtype=float)
-    parents = [Determinant(int(a), int(b)) for a, b in zip(wf["alpha_bits"], wf["beta_bits"])]
+    parents = [Determinant(int(np.asarray(a).reshape(-1)[0]), int(np.asarray(b).reshape(-1)[0])) for a, b in zip(wf["alpha_bits"], wf["beta_bits"])]
     if len(parents) != 53158 or len(coefficients) != len(parents):
         raise ValueError("full-parent input is not the certified 53,158-determinant OrbOpt state")
     for determinant in parents:
