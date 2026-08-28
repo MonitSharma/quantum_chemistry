@@ -1,8 +1,9 @@
 {
-  "audited_at": "2026-08-28T16:25:00+08:00",
+  "audited_at": "2026-08-28T22:02:20+08:00",
   "hpc_host": "LHC-104-070",
   "account": "hclau",
-  "2fe_jobs": [
+  "2fe_jobs": [],
+  "stopped_or_completed_2fe_jobs": [
     {
       "pid": 2133627,
       "method": "targeted residual replay",
@@ -10,7 +11,7 @@
       "execution_sha": "4b549863a3b10dc0bce842c82537b9dace4dbcee",
       "working_directory": "/home/hclau/quantum_chem/quantinuum-challenge-exec-deep-4b54986",
       "numa": "node 3",
-      "state": "RUNNING",
+      "state": "COMPLETED_CERTIFIED",
       "output": "TWO_FE_DEEP_REPLAY_4b54986.json",
       "log": "two_fe_deep_replay.log"
     },
@@ -21,7 +22,7 @@
       "execution_sha": "4d18e50779df0b9e3300ad101a720a33a5a8553c",
       "working_directory": "/home/hclau/quantum_chem/quantinuum-challenge-dev",
       "numa": "node 0",
-      "state": "RUNNING",
+      "state": "STOPPED_BY_USER",
       "output": "nested_b2500_20260828/S1_CERTIFICATE.json",
       "log": "nested_b2500_20260828/nested.log"
     }
