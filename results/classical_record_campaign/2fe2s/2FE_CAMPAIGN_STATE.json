@@ -1,6 +1,6 @@
 {
   "status": "RUNNING",
-  "development_head": "704937ebeabecb815ad9908af0ac30b2cf0327d3",
+  "development_head": "6c4ea88ab68c8c99409dbe62818ce41f804689bd",
   "qat_commit": "e4a922f447dbcc10a994a2a2ca8c86cf4a5989e1",
   "fcidump_sha256": "e95634a81468b14253fb4810f0cab616edda9921e59cde93b90a931749ce3414",
   "target": {
@@ -17,10 +17,19 @@
   "best_numerical": {
     "energy_eh": -116.57910389491774,
     "method": "residual scaling, K=44798, B=1000, multireference_en_pt2",
-    "certificate": "PENDING_DEEP_REPLAY"
+    "certificate": "PASS_INDEPENDENT_DETERMINANT_REPLAY",
+    "replay": {
+      "status": "PASS",
+      "energy_eh": -116.57910389491566,
+      "basis_size": 45798,
+      "residual_norm": 1.3400717599576505e-13,
+      "selection_sha256": "ad1c7672bd898aefab4a920e5610fb8bff4472c5274bda0599b1635412073d4f",
+      "fcidump_sha256": "e95634a81468b14253fb4810f0cab616edda9921e59cde93b90a931749ce3414",
+      "audit_artifact": "DEEP_REPLAY_INDEPENDENT_AUDIT.json"
+    }
   },
   "orbital_epoch": 1,
-  "active_method": "full-parent streaming residual engine engineering",
+  "active_method": "strict nested residual-selected diagonalization",
   "streaming_validation": {
     "status": "PASS",
     "execution_sha": "43b144b02bf6f9f9859d608d15565695e2b7d917",
@@ -37,16 +46,15 @@
     "wall_seconds": 1260.293804096058,
     "execution_sha": "43b144b02bf6f9f9859d608d15565695e2b7d917"
   },
+  "deep_replay_audit": {
+    "status": "PASS",
+    "execution_sha": "4b549863a3b10dc0bce842c82537b9dace4dbcee",
+    "output": "TWO_FE_DEEP_REPLAY_4b54986.json",
+    "audit_output": "DEEP_REPLAY_INDEPENDENT_AUDIT.json",
+    "wall_seconds": 18780.82699891925,
+    "provider_calls": 0
+  },
   "active_jobs": [
-    {
-      "pid": 2133627,
-      "job": "targeted K44798/B1000 multireference_en_pt2 deep replay",
-      "execution_sha": "4b549863a3b10dc0bce842c82537b9dace4dbcee",
-      "numa": "node 3",
-      "output": "TWO_FE_DEEP_REPLAY_4b54986.json",
-      "log": "two_fe_deep_replay.log",
-      "detached": true
-    },
     {
       "pid": 2268188,
       "job": "strict nested expansion S0=53158 + B=2500",
@@ -58,9 +66,9 @@
     }
   ],
   "protected_jobs": [2114342, 1988930],
-  "next_action": "Monitor deep replay and strict S0+B2500 diagonalization; independently replay S1 when complete",
+  "next_action": "Monitor strict S0+B2500 diagonalization; independently replay S1 when complete",
   "provider_calls": 0,
   "emulator_hqc": 0,
   "physical_hqc": 0,
-  "last_resource_audit": "2026-08-28T16:25:00+08:00"
+  "last_resource_audit": "2026-08-28T17:39:06+08:00"
 }
