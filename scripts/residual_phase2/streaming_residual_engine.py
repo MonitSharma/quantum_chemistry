@@ -8,9 +8,13 @@ be validated against the reference on small cores before full-parent use.
 """
 from __future__ import annotations
 
-import resource
 import time
 from dataclasses import dataclass
+
+try:
+    import resource
+except ImportError:  # pragma: no cover - Windows development host
+    resource = None
 
 import numpy as np
 
@@ -40,6 +44,12 @@ class StreamingResidualResult:
     wall_seconds: float
     cpu_seconds: float
     peak_rss_kb: int
+
+
+def peak_rss_kb() -> int:
+    if resource is None:
+        return 0
+    return int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
 
 
 def accumulate_residual(
@@ -91,7 +101,7 @@ def accumulate_residual(
         raw_connected=raw,
         wall_seconds=time.perf_counter() - started_wall,
         cpu_seconds=time.process_time() - started_cpu,
-        peak_rss_kb=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+        peak_rss_kb=peak_rss_kb(),
     )
 
 

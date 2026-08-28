@@ -129,3 +129,13 @@ def test_two_fe_bounded_rerun_is_determinant_level_certified():
         and check["residual_pass"]
         for check in audit["checks"]
     )
+
+
+def test_streaming_determinant_packing_is_reversible_and_sector_safe():
+    from chemistry.budget_sqd.determinants import Determinant
+    from scripts.residual_phase2.streaming_residual_engine import pack_determinant, unpack_determinant
+
+    original = Determinant((1 << 0) | (1 << 7) | (1 << 19), (1 << 2) | (1 << 8))
+    packed = pack_determinant(original, 20)
+    assert unpack_determinant(packed, 20) == original
+    assert pack_determinant(Determinant(original.alpha, original.beta), 20) == packed
