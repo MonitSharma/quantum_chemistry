@@ -7,7 +7,9 @@ import json
 import os
 import resource
 import subprocess
+import sys
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 
 import numpy as np
@@ -70,8 +72,11 @@ def main() -> int:
                     help="Persist determinant/coefficient vectors for every budget result.")
     ap.add_argument("--selection-dir", type=Path,
                     help="Directory for persisted selection NPZ files.")
+    ap.add_argument("--run-manifest", type=Path,
+                    help="Write a completion/provenance manifest after the result is saved.")
     args = ap.parse_args()
     started_all = time.perf_counter()
+    started_utc = datetime.now(timezone.utc).isoformat()
     source = args.source_dir.resolve()
     core_payload = json.loads(args.core_json.read_text())
     inp = fcidump.read(str(source / "input.fcidump"), verbose=0)
@@ -145,6 +150,26 @@ def main() -> int:
     result["wall_seconds"] = time.perf_counter() - started_all
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+    if args.run_manifest is not None:
+        manifest = {
+            "job": "residual_scaling",
+            "execution_sha": result["execution_git_commit"],
+            "command": sys.argv,
+            "started_utc": started_utc,
+            "completed_utc": datetime.now(timezone.utc).isoformat(),
+            "completion_status": result["status"],
+            "output": str(args.output.resolve()),
+            "output_sha256": sha256(args.output),
+            "selection_persistence": result["selection_persistence"],
+            "selection_dir": result["selection_dir"],
+            "core_filter": result["core_filter"],
+            "seed": args.seed,
+            "wall_seconds": result["wall_seconds"],
+            "peak_rss_kb": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+            "resource_ledger": {"provider_calls": 0, "emulator_hqc": 0, "physical_hqc": 0},
+        }
+        args.run_manifest.parent.mkdir(parents=True, exist_ok=True)
+        args.run_manifest.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
     print(json.dumps(result, indent=2, sort_keys=True))
     return 0
 
