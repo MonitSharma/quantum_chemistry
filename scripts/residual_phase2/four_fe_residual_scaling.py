@@ -12,6 +12,7 @@ from pathlib import Path
 
 import numpy as np
 from pyscf.tools import fcidump
+from scipy.linalg import eigh
 
 from chemistry.budget_sqd.determinants import Determinant
 from chemistry.budget_sqd.dynamic_sci import _diagonal, connected_determinants, joint_matrix_element
@@ -33,12 +34,42 @@ def git_head() -> str | None:
         return None
 
 
+def basis_hash(determinants: list[Determinant]) -> str:
+    payload = "".join(f"{d.alpha}:{d.beta}\n" for d in determinants).encode()
+    return hashlib.sha256(payload).hexdigest()
+
+
+def persist_selection(path: Path, determinants: list[Determinant], coefficients: np.ndarray,
+                      energy: float, method: str, core_k: int, budget: int,
+                      hamiltonian: np.ndarray) -> None:
+    residual = float(np.linalg.norm(hamiltonian @ coefficients - energy * coefficients))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(
+        path,
+        alpha=np.asarray([d.alpha for d in determinants], dtype=np.uint64),
+        beta=np.asarray([d.beta for d in determinants], dtype=np.uint64),
+        coefficients=np.asarray(coefficients, dtype=np.float64),
+        energy_eh=np.asarray(energy, dtype=np.float64),
+        residual_norm=np.asarray(residual, dtype=np.float64),
+        method=np.asarray(method),
+        core_k=np.asarray(core_k, dtype=np.int64),
+        budget=np.asarray(budget, dtype=np.int64),
+        basis_hash=np.asarray(basis_hash(determinants)),
+    )
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--source-dir", required=True, type=Path)
     ap.add_argument("--core-json", required=True, type=Path)
     ap.add_argument("--output", required=True, type=Path)
     ap.add_argument("--seed", type=int, default=20260827)
+    ap.add_argument("--core-k", action="append", dest="core_ks", type=int,
+                    help="Restrict the run to one or more core sizes; may be repeated.")
+    ap.add_argument("--persist-selections", action="store_true",
+                    help="Persist determinant/coefficient vectors for every budget result.")
+    ap.add_argument("--selection-dir", type=Path,
+                    help="Directory for persisted selection NPZ files.")
     args = ap.parse_args()
     started_all = time.perf_counter()
     source = args.source_dir.resolve()
@@ -50,9 +81,18 @@ def main() -> int:
     ecore = float(inp.get("ECORE", 0.0))
     source_result = json.loads((source / "result.json").read_text())
     source_size = len(np.asarray(np.load(source / "coefficients.npy")))
-    result = {"status": "PASS", "execution_git_commit": git_head(), "fcidump_sha256": sha256(source / "input.fcidump"), "source_basis_size": source_size, "cores": []}
+    core_rows = core_payload["cores"]
+    if args.core_ks is not None:
+        requested = set(args.core_ks)
+        core_rows = [row for row in core_rows if int(row["k"]) in requested]
+        found = {int(row["k"]) for row in core_rows}
+        missing = sorted(requested - found)
+        if missing:
+            raise ValueError(f"requested core sizes are absent from core JSON: {missing}")
+    selection_dir = (args.selection_dir or (args.output.parent / f"{args.output.stem}_selections")).resolve()
+    result = {"status": "PASS", "execution_git_commit": git_head(), "fcidump_sha256": sha256(source / "input.fcidump"), "source_basis_size": source_size, "cores": [], "core_filter": sorted(int(row["k"]) for row in core_rows), "selection_persistence": bool(args.persist_selections), "selection_dir": str(selection_dir) if args.persist_selections else None}
     rng = np.random.default_rng(args.seed)
-    for core_row in core_payload["cores"]:
+    for core_row in core_rows:
         k = int(core_row["k"])
         core = [Determinant(int(d["alpha"]), int(d["beta"])) for d in core_row["determinants"]]
         core_set = set(core)
@@ -85,9 +125,21 @@ def main() -> int:
         for method, order in orders.items():
             for budget in (100, 250, 500, 1000):
                 selected = order[:min(budget, len(order))]
-                H = build_hamiltonian_matrix(core + selected, norb, h1, eri, ecore, nelec=(core[0].alpha.bit_count(), core[0].beta.bit_count()))
-                energy = float(np.linalg.eigvalsh(H)[0])
-                rows.append({"method": method, "budget": budget, "selected": len(selected), "energy_eh": energy, "delta_energy_eh": energy - core_energy, "gain_mha": (core_energy - energy) * 1000})
+                selected_basis = core + selected
+                H = build_hamiltonian_matrix(selected_basis, norb, h1, eri, ecore, nelec=(core[0].alpha.bit_count(), core[0].beta.bit_count()))
+                if args.persist_selections:
+                    eigenvalues, eigenvectors = eigh(H, driver="evr", subset_by_index=[0, 0])
+                    energy = float(eigenvalues[0])
+                    coefficients = np.asarray(eigenvectors[:, 0], dtype=np.float64)
+                else:
+                    energy = float(np.linalg.eigvalsh(H)[0])
+                    coefficients = None
+                row = {"method": method, "budget": budget, "selected": len(selected), "basis_size": len(selected_basis), "energy_eh": energy, "delta_energy_eh": energy - core_energy, "gain_mha": (core_energy - energy) * 1000}
+                if args.persist_selections:
+                    artifact = selection_dir / f"core_k{k}_{method}_b{budget}.npz"
+                    persist_selection(artifact, selected_basis, coefficients, energy, method, k, budget, H)
+                    row.update({"selection_artifact": str(artifact), "selection_sha256": sha256(artifact), "basis_hash": basis_hash(selected_basis), "residual_norm": float(np.linalg.norm(H @ coefficients - energy * coefficients))})
+                rows.append(row)
         rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
         result["cores"].append({"k": k, "coefficient_mass": core_row["coefficient_mass"], "core_energy_eh": core_energy, "raw_generated_excitations": raw, "unique_external_candidates": len(candidates), "throughput_per_s": raw / max(generation_wall, 1e-12), "candidate_generation_wall_s": generation_wall, "candidate_generation_cpu_s": generation_cpu, "candidate_generation_cpu_hours": generation_cpu / 3600.0, "peak_rss_kb": rss, "numa_node": os.environ.get("NUMACTL_CMD", "unspecified"), "excitation_rank_distribution": rank_hist, "budget_results": rows})
     result["wall_seconds"] = time.perf_counter() - started_all
