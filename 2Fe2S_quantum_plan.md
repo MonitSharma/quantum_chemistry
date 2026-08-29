@@ -105,4 +105,3 @@ The result can be released as a defensible classical benchmark only after:
 5. the evidence is independently replayed.
 
 Until then, the correct label is **strong but provisional classical result**.
-

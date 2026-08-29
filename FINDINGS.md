@@ -1,7 +1,7 @@
 # 2Fe-2S Validation Findings
 
 **Date:** 2026-08-29  
-**Run:** `/home/hclau/quantum_chem/quantinuum-challenge-runs/2fe2s-20260828-225117`  
+**Run:** `/home/hclau/quantum_chem/quantinuum-challenge-runs/2fe2s-20260828-225117`
 **Host:** `LHC-104-070`
 
 ## Bottom line
@@ -56,4 +56,3 @@ The clean `M=2000` DMRG retry preserved a latest completed point of approximatel
 5. Use `nroots=2` and Kato-Temple analysis only if a reliable gap is obtained.
 
 No new 2Fe-2S quantum-sampling run should be started as a record-seeking activity, and the reserved node locks should not be released until the evidence is preserved and verified.
-
