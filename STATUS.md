@@ -1,6 +1,46 @@
 # Current project status
 
-Updated: 2026-08-15
+**Updated: 2026-08-29**
+
+> **This file is the historical BUDGET-SQD campaign ledger.** For current status start at
+> [`README.md`](README.md) or go straight to:
+>
+> | Document | Purpose |
+> |---|---|
+> | [`docs/status/CAMPAIGN_LEDGER.md`](docs/status/CAMPAIGN_LEDGER.md) | Master ledger — every approach, result, success, failure |
+> | [`docs/status/2FE2S_STATUS.md`](docs/status/2FE2S_STATUS.md) | 2Fe-2S detail |
+> | [`docs/status/N2_STATUS.md`](docs/status/N2_STATUS.md) | N2 detail |
+> | [`docs/status/4FE4S_STATUS.md`](docs/status/4FE4S_STATUS.md) | 4Fe-4S detail |
+> | [`docs/status/QUANTUM_SAMPLING_CLOSEOUT.md`](docs/status/QUANTUM_SAMPLING_CLOSEOUT.md) | The ~30 falsified sampler families |
+> | [`FINDINGS.md`](FINDINGS.md) | 2Fe-2S certificate |
+
+## Headline as of 2026-08-29
+
+The programme has pivoted from quantum-sampling determinant discovery to **exact classical
+solution** of the QAT Hamiltonians. That pivot has worked for 2Fe-2S.
+
+| System | Best energy (Eh) | vs QAT ref | Status |
+|---|---:|---:|---|
+| **2Fe-2S** | **-116.60560902657** | **-0.184 mEh** | Below reference; certification blocked on a lost CI vector |
+| N2 3.00 A | -108.9614556595 | +0.0405 mEh | Blocked on FCIDUMP provenance + memory wall |
+| N2 2.00 A | -108.98513296419 | n/a (no QAT submission) | Unconverged variational bound |
+| 4Fe-4S | -327.04270232116 | +132.30 mHa | On hold |
+
+**2Fe-2S CAS(30e,20o) is exactly solvable by conventional FCI** — 240,374,016 determinants,
+1.92 GB per CI vector. It is not a quantum-advantage target. The quantum-sampling axis
+(everything documented below) is closed as a negative result.
+
+Resource ledger: **113.77 HQC lifetime**, all historical H2-1. **Zero HQC in the current
+classical campaign.**
+
+---
+
+## Historical BUDGET-SQD record
+
+Everything below this line documents the quantum-sampling campaign, which is now closed.
+It is retained as the provenance record and as a publishable negative result. See
+[`docs/status/QUANTUM_SAMPLING_CLOSEOUT.md`](docs/status/QUANTUM_SAMPLING_CLOSEOUT.md) for
+the consolidated version.
 
 ## Scope
 

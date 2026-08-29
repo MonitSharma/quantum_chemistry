@@ -1,5 +1,27 @@
 # Repository map
 
+> **Updated 2026-08-29.** The programme has pivoted from quantum-sampling determinant
+> discovery to exact classical solution of the QAT Hamiltonians. Current status lives in
+> [`status/`](status/); see [`status/CAMPAIGN_LEDGER.md`](status/CAMPAIGN_LEDGER.md).
+
+## Current documentation directories
+
+| Path | Role |
+|---|---|
+| `docs/status/` | Current per-system status and the master campaign ledger |
+| `docs/handoff/` | Self-contained HPC session prompts |
+| `docs/reviews/` | Independent technical reviews |
+| `docs/archive/` | Superseded plans and protocols, retained for provenance |
+
+## Current classical campaign paths
+
+| Path | Role | Status |
+|---|---|---|
+| `chemistry/validate/` | FCI and DMRG runners, certification scripts | Active |
+| `scripts/residual_phase2/` | Streaming residual engine, nested expansion, replay drivers | Active |
+| `results/classical_record_campaign/` | Live campaign ledgers, target ledger, expert writeup | Active evidence |
+
+
 The repository contains two workflows and several generations of historical evidence. This map defines what is active on `main` and prevents old artifacts from being mistaken for current conclusions.
 
 ## Active BUDGET-SQD paths on `main`

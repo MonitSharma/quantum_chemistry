@@ -1,38 +1,133 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "instance": "2fe_2s_30e_20o",
+  "updated": "2026-08-29",
+  "status": "STRONG_RESULT_PENDING_CERTIFICATION",
   "run_worktree": "/home/hclau/quantum_chem/quantinuum-challenge-runs/2fe2s-20260828-225117",
   "host": "LHC-104-070",
   "fcidump_sha256": "e95634a81468b14253fb4810f0cab616edda9921e59cde93b90a931749ce3414",
+  "fcidump_sha256_independent_check": "e95634a81468b14253fb4810f0cab616edda9921e59cde93b90a931749ce3414",
+  "fcidump_matches_live_qat_snapshot": true,
   "header": {"NORB": 20, "NELEC": 30, "MS2": 0, "ISYM": 1},
+  "ecore_eh": -8.95570250938335,
+  "determinant_dimension": 240374016,
   "fci": {
     "method": "PySCF direct_spin1",
     "final_energy_eh": -116.60560902656542,
     "converged": false,
-    "status": "unconverged",
+    "status": "unconverged_at_cycle_limit",
     "max_cycle": 1000,
+    "max_space": 8,
+    "pspace_size": 1000,
     "reported_spin_square": 0.00012881776784338724,
     "reported_multiplicity": 1.0002576023562,
+    "triplet_admixture_fraction": 6.440888392169362e-05,
     "ci_checkpoints_written": 0,
     "ci_checkpoint_exists": false,
     "direct_rayleigh_quotient_recomputed": false,
     "direct_residual_recomputed": false
   },
+  "fci_trajectory": [
+    {"cycle": 200, "energy_eh": -116.60553498067942},
+    {"cycle": 500, "energy_eh": -116.60560296, "residual_norm": 4.59e-4},
+    {"cycle": 1000, "energy_eh": -116.60560902656542}
+  ],
+  "convergence_analysis": {
+    "delta_per_cycle_200_500": -2.266e-07,
+    "delta_per_cycle_500_1000": -1.213e-08,
+    "slowdown_factor": 18.7,
+    "geometric_extrapolated_remaining_eh": -5.944e-07,
+    "geometric_extrapolated_remaining_mha": -0.00059,
+    "remaining_as_fraction_of_margin": 0.0032,
+    "estimated_limit_eh": -116.6056096210
+  },
   "dmrg": {
+    "method": "Block2 DMRG, Fiedler ordering",
     "latest_completed_energy_eh": -116.6055614792,
     "bond_dimension": 2000,
     "latest_completed_sweep": 15,
     "discarded_weight": 0.0000117111,
+    "delta_sweep_9_to_15_eh": -1.579e-07,
     "status": "stopped_after_block2_memory_allocation_error"
   },
+  "cross_method": {
+    "fci_minus_dmrg_mha": -0.0475,
+    "ordering_correct": true,
+    "note": "finite-M DMRG is variationally above full-space FCI"
+  },
   "qat_reference_eh": -116.605425,
+  "qat_record_threshold_eh": -116.605426,
+  "qat_best_quantum_eh": -116.6046821,
   "qat_margin_millihartree": 0.18402656542,
-  "one_sided_variational_bound_established": false,
+  "claims": {
+    "claim_a_one_sided_upper_bound": {
+      "statement": "E_exact(Ms=0) <= -116.60560902656542 Eh < -116.605425 Eh (QAT HCI reference)",
+      "gap_independent": true,
+      "mathematically_valid": true,
+      "independently_verifiable_from_artifacts": false,
+      "blocker": "CI vector absent; rho and residual cannot be recomputed"
+    },
+    "claim_b_two_sided_bracket": {
+      "statement": "E_exact = -116.60561 +/- X",
+      "established": false,
+      "requires": "measured E_2 via nroots=2",
+      "kato_temple_breakeven_gap_eh": 0.001184,
+      "risk": "2Fe-2S has a low-lying spin ladder; the Ms=0 gap may fall below breakeven"
+    }
+  },
   "exact_or_converged_energy_claim_allowed": false,
   "blockers": [
-    "Final CI vector checkpoint is absent despite the path recorded in result.json",
-    "Reported S^2 narrowly exceeds the planned singlet gate",
-    "Final FCI run is unconverged at the cycle limit"
+    {
+      "id": 1,
+      "issue": "Final CI vector absent",
+      "severity": "REAL",
+      "root_cause": "--save-ci-vector not passed at launch; both periodic checkpoint and final save are gated on it at run_2fe2s_fci.py:524 and :617",
+      "recoverable": true,
+      "fix_cost_hours": 8
+    },
+    {
+      "id": 2,
+      "issue": "S^2 = 1.288e-4 exceeds the planned 1e-4 gate",
+      "severity": "OVER_WEIGHTED",
+      "rationale": "The variational bound does not depend on spin purity. E_exact(Ms=0) <= rho holds for any normalized trial vector in the sector. Triplet admixture is 0.0064% of probability and is decreasing (9.266e-3 at 200 cycles -> 1.288e-4 at 1000 cycles).",
+      "recoverable": true
+    },
+    {
+      "id": 3,
+      "issue": "Unconverged at the cycle limit",
+      "severity": "ENERGETICALLY_NEGLIGIBLE",
+      "rationale": "Extrapolated remaining energy 0.0006 mEh = 0.32% of the 0.184 mEh margin.",
+      "recoverable": true
+    }
   ],
-  "quantum_sampling_started": false
+  "code_defects": [
+    {
+      "file": "chemistry/validate/run_2fe2s_fci.py",
+      "line": 487,
+      "issue": "result['ci_checkpoint_path'] assigned unconditionally before the --save-ci-vector guard, so result.json advertises a checkpoint that was never written",
+      "fix": "gate the field on args.save_ci_vector or record null"
+    }
+  ],
+  "recommended_rerun": {
+    "solver": "spin0",
+    "max_space": 14,
+    "pspace_size": 1000,
+    "max_cycle": 500,
+    "save_ci_vector": true,
+    "checkpoint_min_interval_s": 1800,
+    "pyscf_tmpdir": "node-local scratch",
+    "expected_wall_hours": 8,
+    "expected_margin_mha": 0.176,
+    "rationale": "direct_spin0 removes the S^2 question by construction; max_space=8 was throttling convergence (1000-cycle run gained only 0.0075 mEh over the 200-cycle max_space=20 run for 5x the cycles)"
+  },
+  "memory_model": {
+    "bytes_per_ci_vector": 1922992128,
+    "gb_per_ci_vector": 1.923,
+    "resident_gb_by_max_space": {"8": 30.8, "14": 53.8, "16": 61.5, "20": 76.9},
+    "node_allocation_gb": 90
+  },
+  "quantum_sampling_started": false,
+  "provider_calls": 0,
+  "emulator_hqc": 0,
+  "physical_hqc": 0
 }

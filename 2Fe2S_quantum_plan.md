@@ -8,6 +8,11 @@ Project plan and status for the Quantum Advantage Tracker 2Fe-2S (30e, 20o) HCI 
 - Run worktree: `/home/hclau/quantum_chem/quantinuum-challenge-runs/2fe2s-20260828-225117`
 - Current phase: **classical result validation; no new quantum run**
 
+> **Canonical status lives in [`docs/status/2FE2S_STATUS.md`](docs/status/2FE2S_STATUS.md).**
+> This file is the narrative plan. For the certificate see [`FINDINGS.md`](FINDINGS.md);
+> for the full attempt history see [`docs/status/CAMPAIGN_LEDGER.md`](docs/status/CAMPAIGN_LEDGER.md);
+> for the HPC rerun instructions see [`docs/handoff/HPC_2FE2S_RERUN.md`](docs/handoff/HPC_2FE2S_RERUN.md).
+
 ## Executive summary
 
 The canonical QAT Hamiltonian was reproduced on the HPC system and evaluated with two classical methods: PySCF `direct_spin1` FCI and Block2 DMRG. Both reached energies below the public QAT reference. The FCI run has now stopped at its 1000-cycle limit and produced a scalar result, but it did not preserve the CI vector needed for independent certification. The DMRG run preserved its best point before a memory-allocation failure.
@@ -33,14 +38,34 @@ The hash in the FCI result and the independent HPC hash agree. `direct_spin1` se
 
 ## Energy record
 
-| Calculation | Energy (Eh) | Current interpretation |
-|---|---:|---|
-| Public QAT HCI reference | `-116.605425` | Public comparison value |
-| PySCF `direct_spin1`, 200 cycles | `-116.60553498067942` | Archived unconverged iterate |
-| DMRG, `M=2000`, sweep 15 | `-116.6055614792` | Best preserved DMRG point; provisional |
-| PySCF `direct_spin1`, 1000-cycle limit | `-116.60560902656542` | Unconverged scalar result; not certified |
+| Calculation | Energy (Eh) | vs QAT ref | Current interpretation |
+|---|---:|---:|---|
+| Public QAT HCI reference | `-116.605425` | — | Public comparison value |
+| PySCF FCI, archived | `-116.6054788854` | `-0.054 mEh` | Superseded |
+| PySCF `direct_spin0`, 200 cyc (historical hash `bd6ef317`) | `-116.60560149015` | `-0.176 mEh` | Corroboration only; not the live Hamiltonian |
+| PySCF `direct_spin1`, 200 cyc | `-116.60553498068` | `-0.110 mEh` | Superseded |
+| PySCF `direct_spin1`, 500 cyc | `-116.60560296000` | `-0.178 mEh` | Superseded |
+| **PySCF `direct_spin1`, 1000-cycle limit** | **`-116.60560902657`** | **`-0.184 mEh`** | **Best; unconverged, CI vector lost** |
+| DMRG `M=2000`, sweep 9 | `-116.6055613213` | `-0.136 mEh` | Superseded |
+| DMRG `M=2000`, sweep 15 | `-116.6055614792` | `-0.136 mEh` | Best DMRG; Block2 memory error at sweep 16 |
+| OrbOpt selected CI (53,158 dets) | `-116.57890503642` | `+26.520 mEh` | Certified, superseded |
+| Best quantum recovery (K=50,000) | `-116.42884505016` | `+176.58 mHa` | Closed, negative |
 
-The final FCI scalar is approximately `0.184 mEh` below the QAT reference. That comparison is numerically encouraging, but it does not replace checkpoint validation.
+Every exact-space calculation is below the QAT reference. FCI sits `0.048 mEh` below DMRG,
+which is the correct ordering — finite-`M` DMRG is variationally above full-space FCI. Two
+independent method families agreeing to `0.048 mEh` is genuine cross-validation.
+
+### Convergence
+
+| Cycle | Energy (Eh) | vs QAT ref | Delta per cycle |
+|---:|---:|---:|---:|
+| 200 | `-116.60553498068` | `-0.110 mEh` | — |
+| 500 | `-116.60560296000` | `-0.178 mEh` | `-2.27e-7` |
+| 1000 | `-116.60560902657` | `-0.184 mEh` | `-1.21e-8` |
+
+Improvement per cycle fell `18.7x` between blocks. Geometric extrapolation gives remaining
+energy about `5.9e-7 Eh = 0.0006 mEh`, which is `0.32%` of the margin already held. The
+*energy* is converged for practical purposes; the *residual* is not.
 
 ## What has been completed
 
@@ -53,10 +78,74 @@ The final FCI scalar is approximately `0.184 mEh` below the QAT reference. That 
 
 ## Current blockers
 
-1. The FCI result reports `ci_checkpoints_written: 0`; the referenced `ci_vector.npy` is absent.
-2. The reported `S^2` is `0.00012881776784338724`, narrowly above the planned `1e-4` singlet gate.
-3. Because the vector is absent, norm, density trace, Rayleigh quotient, and direct residual cannot be recomputed.
-4. DMRG cannot currently continue at the attempted memory setting without a revised memory strategy.
+| # | Blocker | Severity | Assessment |
+|---|---|---|---|
+| 1 | `ci_checkpoints_written: 0`; referenced `ci_vector.npy` absent | **REAL** | Blocks independent recomputation of `rho` and the residual |
+| 2 | `S^2 = 0.00012881776784338724` exceeds the planned `1e-4` gate | **OVER-WEIGHTED** | See below |
+| 3 | Unconverged at the 1000-cycle limit | **NEGLIGIBLE** | Extrapolated remaining energy is `0.32%` of the margin |
+| 4 | DMRG Block2 memory-allocation error at sweep 16 | Real | Needs a revised memory setting; DMRG is corroboration, not the primary track |
+
+### Root cause of blocker 1
+
+At `chemistry/validate/run_2fe2s_fci.py:524`:
+
+```python
+checkpoint_callback = (
+    davidson_checkpoint_callback if args.save_ci_vector else None
+)
+```
+
+Both the periodic checkpoint and the final save (line 617) are gated on `--save-ci-vector`.
+**The run was launched without that flag.** The vector existed in memory at the end —
+`solver.spin_square(civec, ...)` was computed from it — it was never persisted.
+
+**Code defect:** `result["ci_checkpoint_path"]` is assigned unconditionally at line 487,
+*before* the flag is consulted, so `result.json` advertises a checkpoint that was never
+written. That is what sent the audit chasing an absent file.
+
+### Why blocker 2 is over-weighted
+
+`S^2 = 1.288e-4` implies a triplet admixture of `S^2/2 = 6.44e-5`, i.e. `0.0064%` of the
+probability.
+
+**The variational bound does not depend on spin purity.** `E_exact(Ms=0) <= rho` holds for
+any normalized trial vector in the sector. Spin purity affects interpretation, not validity
+of the inequality.
+
+The contamination is also shrinking: `9.266e-3` at 200 cycles (`direct_spin0`) to `1.288e-4`
+at 1000 cycles (`direct_spin1`) — a `72x` reduction. A state converging *toward* a triplet
+would show `S^2` heading to 2. Oxidized [2Fe-2S] (Fe3+/Fe3+) has a textbook `S=0` ground
+state.
+
+The `1e-4` threshold comes from `certify_fci.sh`, written for a **converged singlet
+certification** — a strictly stronger claim than the one-sided bound.
+
+## Recommended rerun configuration
+
+| Flag | Value | Rationale |
+|---|---|---|
+| `--solver` | `spin0` | singlet-symmetric space; removes the `S^2` question by construction |
+| `--max-space` | `14` | about `53.8 GB` resident; `max_space=8` throttled the previous run |
+| `--pspace-size` | `1000` | matches `certify_fci.sh` |
+| `--max-cycle` | `500` | energy plateaus well before this |
+| `--save-ci-vector` | **required** | the entire point of the rerun |
+| `--checkpoint-min-interval-s` | `1800` | default `120 s` writes `1.92 GB` + fsync every other cycle |
+| `PYSCF_TMPDIR` | node-local scratch | not NFS |
+
+Expected: about `8 hours`, a certified vector, no spin ambiguity, about `0.176 mEh` margin.
+
+### Efficiency evidence
+
+| | production_fresh | live 2026-08-29 |
+|---|---|---|
+| Solver | `direct_spin0` | `direct_spin1` |
+| `max_space` | `20` | `8` |
+| Cycles | 200 | 1000 |
+| Energy (Eh) | `-116.60560149015` | `-116.60560902657` |
+| Wall | `7.6 h` | about `19.4 h` |
+
+The 1000-cycle run gained `0.0075 mEh` for `5x` the cycles and `2.6x` the wall time.
+`max_space=8` is a small Davidson subspace forcing frequent restarts.
 
 ## Revised execution plan
 
