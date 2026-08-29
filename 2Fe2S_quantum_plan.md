@@ -2,141 +2,142 @@
 
 Status and forward plan for the Quantum Advantage Tracker [2Fe–2S (30e, 20o) HCI benchmark](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/187).
 
-**Status timestamp:** 2026-08-29 12:36 (Singapore time)  
-**Status:** Classical campaign still running; no certified final energy yet.
+**Status timestamp:** 2026-08-29 13:19 (Singapore time)
+**Status:** The classical campaign has produced a verification-ready variational upper-bound candidate. Direct checkpoint diagnostics and provenance checks are now the priority; another record-seeking quantum run is not.
 
 ## Executive summary
 
-We have reproduced the benchmark Hamiltonian on the HPC system, stopped and archived the superseded nested selected-CI campaign, and launched two independent classical tracks:
+We reproduced the canonical QAT Hamiltonian on the isolated HPC worktree and launched two independent classical tracks:
 
 1. near-exact DMRG on node 0; and
-2. full-CI Davidson diagonalization in the singlet sector on node 3.
+2. full-CI Davidson diagonalization with PySCF `direct_spin1` on node 3.
 
-Both current jobs are still running. Their energies are already below the public QAT reference, but neither result is yet certified because the FCI residual and independent replay requirements are unfinished.
+Both jobs are still active. Their reported energies are below the public QAT reference. The important update from the technical review is that a Davidson iterate can be used as a rigorous Rayleigh–Ritz upper bound on the lowest eigenvalue in the searched sector, even before the residual reaches an arbitrary tight threshold—provided the checkpoint vector is explicitly validated, normalized, and its Rayleigh quotient is recomputed.
+
+Our immediate target is therefore a carefully scoped statement of the form:
+
+> The exact ground-state energy of this Hamiltonian in the verified `MS2=0` sector is at most the independently recomputed Rayleigh quotient `rho`.
+
+This is not a claim that the printed iterate is the exact energy. A two-sided energy interval would require additional evidence, such as a measured first-excited-state gap and a Kato–Temple bound or a substantially tighter residual.
 
 ## Hamiltonian and provenance
 
 - Hamiltonian: `2fe_2s_30e_20o`
 - FCIDUMP: `2fe_2s_30e_20o.fcidump`
 - Header: `NORB=20`, `NELEC=30`, `MS2=0`, `ISYM=1`
-- Active space: 30 electrons in 20 orbitals, singlet sector
+- Active space: 30 electrons in 20 orbitals
 - Full determinant dimension: `C(20,15)^2 = 240,374,016`
 - FCIDUMP SHA-256: `e95634a81468b14253fb4810f0cab616edda9921e59cde93b90a931749ce3414`
 - `ECORE`: `-8.95570250938335 Eh`
 - HPC host: `LHC-104-070`
 - Isolated run worktree: `/home/hclau/quantum_chem/quantinuum-challenge-runs/2fe2s-20260828-225117`
 
-The calculation is being performed in the verified isolated worktree and fallback environment containing PySCF and Block2/PySCF support. Node 0 and node 3 are reserved by the campaign while the runs are active.
+The calculation is being performed in the verified isolated worktree and fallback environment containing PySCF and Block2/PySCF support. Node 0 and node 3 remain reserved while the current jobs are active. The campaign has a hard constraint of no provider calls, emulator HQC, or physical HQC for this classical verification phase.
 
 ## Energies obtained so far
 
-All values below use the same FCIDUMP convention and are total energies unless explicitly noted.
+All values use the same FCIDUMP convention and are total energies unless explicitly noted.
 
 | Calculation | Energy (Eh) | Status | Notes |
 |---|---:|---|---|
-| Public QAT HCI reference | `-116.605425` | Public reference | QAT issue provides no public error bounds or convergence trace. |
-| Earlier PySCF direct-spin1 FCI, max cycle 200 | `-116.60553498067942` | Unconverged | Archived; stopped at the 200-cycle limit. |
-| DMRG clean retry, latest completed point | `-116.6055613213` | Provisional variational DMRG point | M=2000, zero noise, sweep 9; discarded weight `1.16849e-5`. |
-| Best observed completed DMRG segment | about `-116.6055615` | Provisional | Must be retained and checked against the final provenance record. |
-| Current PySCF direct-spin1 FCI iterate | `-116.60560296` | Unconverged provisional | Davidson cycle 500; residual approximately `4.59e-4`. |
+| Public QAT HCI reference | `-116.605425` | Public reference | No public error bounds or convergence trace were found in the benchmark material. |
+| Earlier PySCF `direct_spin1` FCI, max cycle 200 | `-116.60553498067942` | Archived unconverged iterate | Stopped at the 200-cycle limit. |
+| DMRG clean retry, latest previously completed point | `-116.6055613213` | Provisional variational point | `M=2000`, zero noise, sweep 9; discarded weight `1.16849e-5`. |
+| Best observed completed DMRG segment | about `-116.6055615` | Provisional | Must be checked against the final provenance record. |
+| Current PySCF `direct_spin1` FCI iterate | `-116.60560459` | Active, unverified | Davidson cycle 537; residual about `3.77e-4` at the latest snapshot. |
 
-Relative to the QAT reference, the current FCI iterate is lower by approximately `0.17796 mEh`, and the latest completed DMRG point is lower by approximately `0.13632 mEh`. The FCI and DMRG values differ by approximately `0.04164 mEh`, which is encouraging but is not by itself a convergence proof.
-
-## How the classical calculations work
-
-### DMRG
-
-The Block2 DMRG run uses the Fiedler orbital ordering, seed 1234, and the HPC bond-dimension schedule beginning at `M=500`, `1000`, `2000`, `4000`, and higher values where memory permits. The current clean retry uses a reduced 12 GB stack arena, single-threaded BLAS, and CPU/memory binding to node 0. At M=2000 it has completed the noisy sweeps and is now in zero-noise sweeps with a Davidson threshold of `1e-10`.
-
-DMRG supplies a variational approximation at fixed bond dimension, while discarded-weight extrapolation is an estimate rather than a strict variational bound. The current discarded weight is about `1.17e-5`; higher-M behavior is still required.
-
-### Full CI
-
-The FCI run uses PySCF `direct_spin1.FCI` in the `MS2=0` sector with `nroots=1`, `max_space=8`, `pspace_size=1000`, Davidson-only iterations, and approximately 90 GB of allowed memory. The production run is configured for 1000 cycles.
-
-The reported energy is improving slowly, but the residual is still around `10^-4`, whereas the certification target is below `1e-10`. The current runner also predates the residual-recording patch; a residual-aware runner has been prepared and compiled for the final validation/replay stage.
+The current FCI iterate is about `0.1796 mEh` below the QAT reference; the latest completed DMRG point is about `0.1363 mEh` below it. The FCI and DMRG values differ by roughly `0.043 mEh`, which is encouraging but not itself a certification.
 
 ## What has been done
 
-- Verified the HPC host, NUMA layout, isolated worktree, software fallback environment, and canonical FCIDUMP.
-- Recorded the FCIDUMP hash and header/convention information.
-- Confirmed the full-CI determinant count and the feasibility of a one-node calculation.
-- Identified the exact superseded nested `B=2500` process, terminated it gracefully, and archived its artifacts with `SUPERSEDED.md`.
+- Verified the HPC host, NUMA layout, isolated worktree, software environment, and canonical FCIDUMP.
+- Recorded the FCIDUMP hash, header, electron/orbital counts, core energy, and determinant count.
+- Identified, terminated gracefully, and archived the superseded nested selected-CI campaign with its partial evidence.
 - Preserved run logs, commands, scratch directories, and node-lock provenance.
 - Ran and archived multiple DMRG recovery attempts after memory/MKL-related failures without deleting partial evidence.
-- Launched the current clean DMRG retry and the extended full-CI Davidson calculation.
-- Prepared and compiled a residual-aware FCI runner for the final/replay stage.
+- Launched the current clean DMRG retry and extended full-CI Davidson calculation.
+- Prepared and compiled a residual-aware FCI runner for the validation/replay stage.
+- Reviewed the project plan against the HPC execution notes. That review changes the priority from “converge first, quantum second” to “verify the existing variational result first.”
 
 ## What is running now
 
 ### DMRG — node 0
 
 - Process: `2950648`
-- Command: `run_dmrg_benchmarks_retry_stack12.py`
 - Ordering: Fiedler
 - Bond dimension: `M=2000`
-- Current stage: zero-noise sweep 10 in progress
-- Latest completed energy: `-116.6055613213 Eh` (sweep 9)
+- Current stage: zero-noise sweeps; still CPU-active at the latest snapshot
+- Latest completed energy documented before the current sweep: `-116.6055613213 Eh` (sweep 9)
 - Latest completed discarded weight: `1.16849e-5`
-- Runtime at the status timestamp: about 1 hour 56 minutes
 
 ### FCI — node 3
 
 - Process: `2652252`
 - Solver: PySCF `direct_spin1.FCI`
-- Current cycle: 500
-- Current energy: `-116.60560296 Eh`
-- Current residual: approximately `4.59e-4`
+- Sector: `MS2=0`, `nroots=1`
+- Latest snapshot: Davidson cycle 537, energy `-116.60560459 Eh`, residual about `3.77e-4`
 - Configured maximum: 1000 Davidson cycles
-- Runtime at the status timestamp: about 9 hours 43 minutes
+- No final `result.json` has been produced by this active run yet.
 
-Both processes are CPU-active. No final `result.json` has been produced by either current run yet; the only result JSON currently present is the archived unconverged 200-cycle FCI result.
+The node locks must remain in place until the relevant checkpoints, logs, hashes, and validation artifacts are preserved and independently checked. Do not use the reserved nodes for the unrelated N2 campaign.
 
-## Current interpretation
+## Revised verification strategy
 
-The numerical values are good: both classical tracks are below the QAT reference, and they are close to one another. However, the result is not yet a certified ground-state energy. In particular:
+### 1. Validate the existing FCI checkpoint first
 
-- the FCI residual is not close to `1e-10`;
-- the DMRG calculation has not completed its higher-bond-dimension schedule;
-- the two methods have not yet been formally cross-validated;
-- an independent replay has not yet been completed; and
-- no quantum sampling run has started.
+Run non-destructive diagnostics against the newest usable CI vector:
 
-Therefore, the current numbers may be described as reproducible provisional classical results, not as an exact or fully solved benchmark.
+- verify `spin_square`, multiplicity, and the intended singlet sector;
+- verify the one-particle density-matrix trace is 30;
+- verify the CI-vector norm is one within tolerance;
+- recompute the Rayleigh quotient `rho = <c|H|c>/<c|c>` directly from the checkpoint;
+- recompute the true residual norm directly rather than trusting the log; and
+- record the exact executable, script, FCIDUMP hash, checkpoint path, and command.
 
-## Next steps
+`direct_spin1` searches the `MS2=0` space and is not automatically a pure singlet calculation. If the spin gate fails, stop the bound claim and use a singlet-projected/direct-spin0 cross-check before proceeding.
 
-### 1. Finish the classical baseline
+### 2. Make the claim match the evidence
 
-Let the current DMRG and FCI jobs reach a natural stopping point. Preserve every log and use unique output directories. If a run fails, archive the partial artifacts and document the exact failure before recovery.
+If the spin, normalization, provenance, and Rayleigh-quotient checks pass, freeze the one-sided result:
 
-### 2. Run residual-aware validation
+`E_exact(MS2=0) <= rho`.
 
-Run the prepared FCI script that records the explicit residual norm and full provenance. The acceptance target is residual `<1e-10`.
+Report the margin relative to the QAT reference and threshold, but do not label `rho` itself “exact” or “converged.” The current residual is not a reason to discard a valid variational upper bound; it only limits how tightly we can locate the eigenvalue.
 
-### 3. Complete DMRG cross-checks
+### 3. Optional stronger bound
 
-Record the largest-M variational energy, discarded-weight behavior, and reverse-schedule extrapolation. Run the GAOPT ordering if node availability and the current campaign state permit it.
+An `nroots=2` run is optional. If it provides a reliable gap, combine the measured gap and residual in a Kato–Temple analysis. The review estimates a break-even gap of approximately `1.184e-3 Eh` for the current residual and QAT margin. If the gap is too small or poorly resolved, retain the one-sided bound and do not manufacture a two-sided interval.
 
-### 4. Independent replay and audit
+### 4. Cross-check and audit
 
-Repeat the accepted classical calculation from the same FCIDUMP hash and compare energy, residual, discarded weight, package versions, and command provenance. Then write `FINDINGS.md` with the certified energy, QAT margin, wall time, and memory cost.
+Port `chemistry/validate/certify_fci.sh` to the HPC environment, replacing WSL-specific paths, using node-local scratch, and relaxing its hard convergence gate to the variational-bound check. Report the actual cross-solver difference rather than failing on an unjustified `1e-8` agreement requirement. Then produce `FINDINGS.md` and `FINDINGS.json` containing spin, trace, norm, Rayleigh quotient, residual, optional gap, DMRG comparison, provenance, and the exact claim wording.
 
-### 5. Start the quantum experiment
+An independent replay remains required for release-quality evidence, but it should replay the validated calculation and its diagnostics—not force an arbitrary residual target before any result can be reported.
 
-Only after the classical baseline is validated, use quantum sampling of determinants as a controlled enhancement rather than as a replacement for the baseline. The planned experiment is:
+## Quantum direction
 
-- sample determinants from a quantum-generated or quantum-assisted distribution;
-- combine the sampled support with HCI/selected-CI determinant selection;
-- compare against classical SQD/HCI at matched determinant budgets;
-- measure energy error, support size, shot cost, and robustness across seeds; and
-- keep the classical certified energy as the reference.
+No new 2Fe–2S quantum-sampling run has started within this current campaign. This wording is deliberate: prior physical/emulator sampling campaigns exist and are documented in `STATUS.md`; they are not being silently treated as absent.
 
-This is where a genuine contribution could arise: an auditable classical benchmark followed by a reproducible quantum-subsampling protocol that demonstrates whether quantum sampling improves determinant coverage or energy convergence for this specific 2Fe–2S Hamiltonian.
+The review recommends retiring 2Fe–2S quantum sampling as a record-seeking path. Earlier experiments falsified roughly 30 sampler architectures; the strongest verified zero-HQC recovery was `-116.42884505 Eh`, about `151 mEh` above the local classical gate, while the hardware campaign used `113.77 HQC` and produced no valid shots at the deep circuit. Therefore we will not spend new HQC on trying to beat the classical result.
+
+If quantum work is revived, it should be a bounded methods/calibration study against the validated classical reference: determinant-support coverage, matched-budget classical SQD/HCI comparisons, shot cost, seed robustness, and failure modes. Any improvement must be measured against the same Hamiltonian and a clearly stated determinant budget; it should not be presented as a replacement for the classical bound.
+
+## Separate N2 track
+
+N2 is frozen until its Hamiltonian identity is resolved. The historical `N2_quantum_approach.md` hash (`5c80…`) disagrees with the live manifest hash (`ec6ce…`), so the byte/integral difference must be identified before more N2 node-hours are spent. The `hpc_record` profile also needs to be committed to version control. The `M>=2500` memory wall is an implementation issue, not evidence that more blind runs will solve the problem; a small CAS(6,6) quantum-assisted initialization pilot can be considered only after provenance is fixed.
+
+## Revised execution order
+
+1. Preserve the active 2Fe–2S checkpoints and complete non-destructive spin, trace, norm, Rayleigh-quotient, and residual diagnostics.
+2. Validate the FCIDUMP hash and execution provenance; stop the bound claim if either fails.
+3. Freeze the one-sided variational result if the diagnostics pass.
+4. Optionally measure `nroots=2` and attempt a Kato–Temple/two-sided analysis.
+5. Port the certification script and perform a direct-spin0/cross-solver check where useful.
+6. Write `FINDINGS.md`/`FINDINGS.json`, then perform an independent replay.
+7. Keep new 2Fe–2S quantum sampling retired as a record-seeking activity; revisit only as a clearly labeled calibration study.
+8. Resolve N2 provenance and memory blockers separately.
+9. Release the node locks only after all evidence is preserved and verified.
 
 ## Submission position
 
-The current result could be submitted as a **provisional** lower-energy classical result if the destination accepts unconverged values and transparent labels. It should not yet be submitted as an exact/ certified FCI result. The recommended shareable claim after validation is:
-
-> Reproducible classical calculations on the exact QAT FCIDUMP produce an energy below the public HCI reference, with explicit convergence, residual, provenance, and independent-replay evidence.
-
+At present, the numbers are strong but provisional. After the checkpoint checks pass, the defensible submission is a variational upper-bound result below the public QAT reference—not an “exact FCI energy” claim. A stronger approximate-energy or exact-energy statement requires the additional two-sided evidence described above.
