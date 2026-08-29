@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "instance": "2fe_2s_30e_20o",
+  "run_worktree": "/home/hclau/quantum_chem/quantinuum-challenge-runs/2fe2s-20260828-225117",
+  "host": "LHC-104-070",
+  "fcidump_sha256": "e95634a81468b14253fb4810f0cab616edda9921e59cde93b90a931749ce3414",
+  "header": {"NORB": 20, "NELEC": 30, "MS2": 0, "ISYM": 1},
+  "fci": {
+    "method": "PySCF direct_spin1",
+    "final_energy_eh": -116.60560902656542,
+    "converged": false,
+    "status": "unconverged",
+    "max_cycle": 1000,
+    "reported_spin_square": 0.00012881776784338724,
+    "reported_multiplicity": 1.0002576023562,
+    "ci_checkpoints_written": 0,
+    "ci_checkpoint_exists": false,
+    "direct_rayleigh_quotient_recomputed": false,
+    "direct_residual_recomputed": false
+  },
+  "dmrg": {
+    "latest_completed_energy_eh": -116.6055614792,
+    "bond_dimension": 2000,
+    "latest_completed_sweep": 15,
+    "discarded_weight": 0.0000117111,
+    "status": "stopped_after_block2_memory_allocation_error"
+  },
+  "qat_reference_eh": -116.605425,
+  "qat_margin_millihartree": 0.18402656542,
+  "one_sided_variational_bound_established": false,
+  "exact_or_converged_energy_claim_allowed": false,
+  "blockers": [
+    "Final CI vector checkpoint is absent despite the path recorded in result.json",
+    "Reported S^2 narrowly exceeds the planned singlet gate",
+    "Final FCI run is unconverged at the cycle limit"
+  ],
+  "quantum_sampling_started": false
+}
