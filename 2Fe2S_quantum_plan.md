@@ -1,6 +1,6 @@
 # 2Fe–2S Classical Closeout and Quantum Plan
 
-**Last updated:** 2026-08-30  
+**Last updated:** 2026-08-30
 **Current phase:** classical closeout complete; human review; no new quantum run
 
 The purpose of this plan is to distinguish exact FCI as a finite-model method
