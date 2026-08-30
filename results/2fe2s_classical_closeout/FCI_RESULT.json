@@ -1,0 +1,19 @@
+{
+  "solver": "PySCF direct_spin0",
+  "status": "unconverged_at_cycle_limit",
+  "cycles": 499,
+  "max_cycle": 500,
+  "max_space": 14,
+  "pspace_size": 1000,
+  "logged_energy_eh": -116.60560899124758,
+  "converged": false,
+  "spin_square": 0.00017474645486424348,
+  "multiplicity": 1.0003494318584167,
+  "one_rdm_trace": 29.99999999745627,
+  "solver_wall_time_s": 28579.831,
+  "wall_time_s": 28627.55,
+  "cpu_time_s": 237857.33,
+  "peak_rss_bytes": 71880097792,
+  "fcidump_sha256": "e95634a81468b14253fb4810f0cab616edda9921e59cde93b90a931749ce3414",
+  "vector_sha256": "e748ecf8f9d94c317ed4d5430801fc4653c7bf9e6a6cf221de472f19b57876d7"
+}

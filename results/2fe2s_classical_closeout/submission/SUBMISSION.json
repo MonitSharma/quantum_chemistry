@@ -1,0 +1,14 @@
+{
+  "name": "2Fe-2S (30e,20o) classical variational FCI",
+  "hamiltonian": "2fe_2s_30e_20o",
+  "energy_eh": -116.60560899122787,
+  "method": "PySCF direct_spin0 full-space Davidson Ritz with independent fresh-action replay",
+  "fcidump_sha256": "e95634a81468b14253fb4810f0cab616edda9921e59cde93b90a931749ce3414",
+  "vector_sha256": "e748ecf8f9d94c317ed4d5430801fc4653c7bf9e6a6cf221de472f19b57876d7",
+  "residual_eh": 0.00009524221061736138,
+  "spin_square": 0.00017474645486424348,
+  "rdm_trace": 29.99999999745627,
+  "execution_sha": "a451077d8e5ce9af442d3cd7746259098ba90f78",
+  "status": "ready_for_human_review",
+  "public_posting": false
+}

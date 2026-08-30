@@ -1,5 +1,14 @@
 # BUDGET-SQD results index
 
+## 0. Completed 2Fe–2S classical closeout
+
+The current live-QAT `2Fe–2S (30e,20o)` Hamiltonian has an independently
+certified variational result `rho = -116.60560899122787 Eh`, with a durable
+normalized CI vector and fresh Hamiltonian-action replay. This is a one-sided
+bound, not an exact or fully converged eigenvalue claim. See the complete
+[closeout evidence package](../results/2fe2s_classical_closeout/),
+[FINDINGS.md](../FINDINGS.md), and [FINDINGS.json](../FINDINGS.json).
+
 This is the navigation page for the evidence on `main`. It separates scientific strata and distinguishes completed results from pending or historical material.
 
 ## 1. Executive conclusions

@@ -1,0 +1,16 @@
+{
+  "host": "LHC-104-070",
+  "platform": "Linux-6.8.0-134-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "numpy": "2.5.2",
+  "pyscf": "2.14.0",
+  "psutil": "7.2.2",
+  "physical_cpus": 72,
+  "logical_cpus": 144,
+  "numa_node": 3,
+  "threads": 18,
+  "omp_num_threads": 18,
+  "mkl_num_threads": 1,
+  "openblas_num_threads": 1,
+  "execution_sha": "a451077d8e5ce9af442d3cd7746259098ba90f78"
+}

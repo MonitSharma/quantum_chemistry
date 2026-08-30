@@ -3,10 +3,10 @@
 Project plan and status for the Quantum Advantage Tracker 2Fe-2S (30e, 20o) HCI benchmark.
 
 - Benchmark: [QAT issue 187](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/187)
-- Last updated: 2026-08-29
+- Last updated: 2026-08-30
 - HPC host: `LHC-104-070`
 - Run worktree: `/home/hclau/quantum_chem/quantinuum-challenge-runs/2fe2s-20260828-225117`
-- Current phase: **classical result validation; no new quantum run**
+- Current phase: **classical closeout complete; human review; no new quantum run**
 
 > **Canonical status lives in [`docs/status/2FE2S_STATUS.md`](docs/status/2FE2S_STATUS.md).**
 > This file is the narrative plan. For the certificate see [`FINDINGS.md`](FINDINGS.md);
@@ -15,9 +15,9 @@ Project plan and status for the Quantum Advantage Tracker 2Fe-2S (30e, 20o) HCI 
 
 ## Executive summary
 
-The canonical QAT Hamiltonian was reproduced on the HPC system and evaluated with two classical methods: PySCF `direct_spin1` FCI and Block2 DMRG. Both reached energies below the public QAT reference. The FCI run has now stopped at its 1000-cycle limit and produced a scalar result, but it did not preserve the CI vector needed for independent certification. The DMRG run preserved its best point before a memory-allocation failure.
+The canonical QAT Hamiltonian was reproduced on the HPC system and evaluated with PySCF full-space FCI and Block2 DMRG. The checkpoint-preserving `direct_spin0` run completed at its 500-cycle limit, and its durable CI vector passed independent certification. The DMRG run preserved its best point before a memory-allocation failure.
 
-The immediate deliverable is therefore not an exact energy claim. We must first obtain a validation-capable CI checkpoint, verify its spin and normalization, and recompute the Rayleigh quotient and residual. If those checks pass, we can report a one-sided variational statement:
+The completed deliverable is a validation-capable CI checkpoint with verified spin, normalization, fresh Hamiltonian action, Rayleigh quotient, residual, and 1-RDM trace. The defensible result is the one-sided variational statement:
 
 > The exact ground-state energy in the verified `MS2=0` sector is no greater than the independently recomputed Rayleigh quotient `rho`.
 

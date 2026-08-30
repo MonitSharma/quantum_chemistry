@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "RUNNING",
+  "status": "CERTIFIED_VARIATIONAL_RESULT",
   "execution_sha": "a451077d8e5ce9af442d3cd7746259098ba90f78",
   "branch": "codex/2fe2s-classical-closeout",
   "host": "LHC-104-070",
@@ -27,5 +27,13 @@
   "emulator_hqc": 0,
   "physical_hqc": 0,
   "hpc_pid": 3606948,
-  "output_root": "/home/hclau/quantum_chem/2fe2s-classical-closeout-a451077-a"
+  "output_root": "/home/hclau/quantum_chem/2fe2s-classical-closeout-a451077-a",
+  "completed_cycle": 499,
+  "solver_status": "unconverged_at_cycle_limit",
+  "logged_energy_eh": -116.60560899124758,
+  "peak_rss_bytes": 71880097792,
+  "wall_time_s": 28627.55,
+  "durable_vector_path": "/home/hclau/quantum_chem/2fe2s-classical-closeout-a451077/fci_spin0_ci_vector.npy",
+  "durable_vector_sha256": "e748ecf8f9d94c317ed4d5430801fc4653c7bf9e6a6cf221de472f19b57876d7",
+  "certificate_status": "PASS"
 }

@@ -1,0 +1,10 @@
+{
+  "terminal_status": "2FE2S_QAT_SUBMISSION_READY_FOR_HUMAN_REVIEW",
+  "claim_a": {
+    "allowed": true,
+    "statement": "For the current QAT 2Fe-2S (30e,20o) Hamiltonian SHA-256 e95634a8..., the explicit normalized CI vector has independently reconstructed Rayleigh quotient -116.60560899122787 Eh; therefore E0(MS=0) <= rho."
+  },
+  "claim_b_two_sided_enclosure": {"allowed": false, "reason": "No measured spectral gap / Kato-Temple enclosure"},
+  "not_claimed": ["exact eigenvalue", "fully converged FCI", "quantum advantage", "global molecular ground state across all sectors"],
+  "issue_239": "not directly compared because its reported FCIDUMP hash differs"
+}
