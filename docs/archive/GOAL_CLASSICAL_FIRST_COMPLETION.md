@@ -102,7 +102,7 @@ Prepare and cost those launch packets instead.
 - Do not claim the 72q problem is hardware-ready unless projected support fits
   the declared budget.
 
-### AI controller
+### ML controller
 
 - Keep immutable source snapshots and leakage-safe sample/geometry groups.
 - Define features, objectives, baselines and prospective evaluation before
@@ -148,4 +148,3 @@ The goal is complete only when:
 Do not mark the goal complete merely because a long calculation is difficult,
 the context is large or the budget is nearly exhausted. Continue with safe
 local work and produce resumable artifacts.
-

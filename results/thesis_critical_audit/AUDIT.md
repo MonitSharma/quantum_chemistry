@@ -26,7 +26,7 @@ complete*:
 | N2 Helios | in progress | one 2,000-shot ideal replication is submitted; matching noisy replication and 24q/28q MPS smokes are incomplete |
 | 2Fe-2S packet | packet complete, science incomplete | reference is external HCI, CCSD is unconverged, DMRG is absent, and the cost candidate has no ideal-sampling evidence |
 | 4Fe-4S packet | feasibility packet complete, not launch-ready | local circuit results are CAS(8e,8o) proxies; full 54e/36o support is unmeasured and the exact frozen HUGR requires recosting |
-| AI controller | dataset/interface complete, harness incomplete | readiness is false; no frozen objective/baseline/prospective evaluation program was found |
+| ML controller | dataset/interface complete, harness incomplete | readiness is false; no frozen objective/baseline/prospective evaluation program was found |
 | HQC control | passing with one unresolved commitment | 3,857.7 HQC is reserved by `GOAL-001`; actual new-goal cost is not yet known |
 | Real hardware | correctly blocked | zero hardware jobs were submitted; explicit user approval remains mandatory |
 

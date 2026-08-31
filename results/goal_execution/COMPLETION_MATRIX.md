@@ -20,9 +20,9 @@ evidence.
 | 4Fe-4S | Provenance and strongest classical comparison | complete | 54e/36o FCIDUMP verified; fresh DMRG M500 and legacy discrepancy are explicitly unconverged |
 | 4Fe-4S | Sparse/ensemble local design | complete | three-tree CAS(8e,8o) proxy improves support/error over S-chain; not a full-system claim |
 | 4Fe-4S | Cost/support launch packet | complete | 72q readiness is false; existing 50-shot S-r1 estimate is 993.12 HQC and full support is unmeasured |
-| AI | Immutable grouped dataset/interface | complete | controller v2: 700 rows, 131 leakage-safe groups |
-| AI | Frozen objectives/baselines/evaluation harness | complete | validator-only contract: 378 exact-FCI primary rows; external-HCI rows report-only; six leakage/reference gates pass |
-| AI | Train/select controller | blocked by evidence | noisy replication and shot-response readiness gate not met |
+| ML | Immutable grouped dataset/interface | complete | controller v2: 700 rows, 131 leakage-safe groups |
+| ML | Frozen objectives/baselines/evaluation harness | complete | validator-only contract: 378 exact-FCI primary rows; external-HCI rows report-only; six leakage/reference gates pass |
+| ML | Train/select controller | blocked by evidence | noisy replication and shot-response readiness gate not met |
 | Hardware | Hardware-ready packets | in progress | preparation only |
 | Hardware | Real Helios execution | blocked by authorization | zero submitted; explicit user approval required |
 | Audit | Tests, links, claims and independent audit | in progress | final integration gate |

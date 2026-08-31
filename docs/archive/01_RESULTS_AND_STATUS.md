@@ -10,13 +10,13 @@
 
 Before any Nexus execution, complete
 [`HELIOS_CHEMISTRY_PREFLIGHT_CHECKLIST.md`](HELIOS_CHEMISTRY_PREFLIGHT_CHECKLIST.md).
-For a classical-first persistent Codex run with hard HQC limits, use
+For a classical-first persistent research run with hard HQC limits, use
 [`GOAL_CLASSICAL_FIRST_COMPLETION.md`](GOAL_CLASSICAL_FIRST_COMPLETION.md).
 
 ## 1. What the project is becoming
 
 The project is no longer simply "run a chemistry ansatz and report an energy."
-It is becoming a reproducible, AI-directed, Helios-native sampling and recovery
+It is becoming a reproducible, model-directed, Helios-native sampling and recovery
 system for strongly correlated molecules:
 
 1. use classical chemistry to define the Hamiltonian, active space, orbital
@@ -112,7 +112,7 @@ thesis claim.
 - Fail-closed 24q/28q MPS-emulator smoke runners pass local schema, frozen
   source, HUGR and cost checks. No larger emulator job has been submitted.
 
-### Three-geometry and AI preparation
+### Three-geometry and ML preparation
 
 - Geometry-specific 16q and 24q RHF/CCSD/FCI packages exist at R=1.1, 1.5 and
   3.0 Angstrom.
@@ -141,7 +141,7 @@ intervals.
 | 24q/28q emulator execution | 20% | capped MPS smoke, then bond-dimension convergence |
 | Three-geometry campaign | 55% | real Helios data at all points |
 | Matched classical baselines | 45% | same Hamiltonian and same solver-space convention |
-| AI controller | 35% | response curve, frozen objective, training and prospective test |
+| ML controller | 35% | response curve, frozen objective, training and prospective test |
 | 2Fe-2S transfer | 25% | molecule-specific orbitals, open-shell recovery, finalist cost and emulator curve |
 | 4Fe-4S transfer | 15% | affordable truncated/ensemble sampler and stronger classical anchor |
 | Real Helios hardware evidence | 0% | gated by emulator replication, cost and reproducibility |
@@ -198,7 +198,7 @@ intervals.
    improve the physical state.
 9. **Chemical accuracy language:** 1.670 mHa is near the conventional 1.6 mHa
    threshold, not below it. Current Helios results are not chemically accurate.
-10. **AI leakage:** best-of rows, validation seeds, nested prefixes and
+10. **Selection leakage:** best-of rows, validation seeds, nested prefixes and
     raw/noisy views must not cross training/validation/test groups.
 
 ### Workstation checks
@@ -334,7 +334,7 @@ lucky energy:
 
 The strongest grand-project claim would then be:
 
-> An AI-directed, chemistry-informed Helios sampler can allocate shallow
+> A model-directed, chemistry-informed Helios sampler can allocate shallow
 > all-to-all circuits and shots to discover a compact, recoverable determinant
 > subspace for strongly correlated molecules, achieving a better
 > accuracy-per-HQC tradeoff than matched classical proposals and transferring

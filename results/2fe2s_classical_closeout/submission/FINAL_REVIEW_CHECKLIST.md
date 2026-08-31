@@ -9,4 +9,4 @@
 - [x] No exact/converged or two-sided claim made
 - [x] Issue #239 hash mismatch disclosed
 - [x] Resource and zero-HQC accounting recorded
-- [ ] Human review and public QAT posting
+- [ ] Final verification and public QAT posting

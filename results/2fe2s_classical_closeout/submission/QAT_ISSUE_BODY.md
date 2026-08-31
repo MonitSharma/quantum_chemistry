@@ -36,4 +36,4 @@ the durable HPC path recorded in `FCI_VECTOR_MANIFEST.json` and is not committed
 to Git. Runtime was 28,627.55 s on 18 physical threads bound to NUMA node 3;
 peak RSS was 71.9 GB. Provider/HQC calls: zero.
 
-This draft is prepared for human review and has not been posted automatically.
+This draft is prepared for final verification and has not been posted automatically.
