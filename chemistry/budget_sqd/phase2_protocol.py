@@ -6,7 +6,7 @@ import json
 import subprocess
 from pathlib import Path
 
-AUTH_PATH = Path("approvals/ALLOW_FE2S2_HELIOS_1E_PHASE2.json")
+AUTH_PATH = Path("docs/operations/approvals/ALLOW_FE2S2_HELIOS_1E_PHASE2.json")
 PILOT_COMMIT = "08f136ca5a38e0a07897fbffcd6cd8270dcd64c0"
 TARGET = "Helios-1E"
 HARD_CAP_HQC = 2500.0

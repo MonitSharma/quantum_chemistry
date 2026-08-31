@@ -62,6 +62,6 @@ output = {
     },
     "cost_results": results,
 }
-with open("analysis_56q/real_56q_cost_results.json", "w") as f:
+with open("results/historical/root_legacy/analysis_56q/real_56q_cost_results.json", "w") as f:
     json.dump(output, f, indent=2)
-print(f"\nSaved to: analysis_56q/real_56q_cost_results.json")
+print(f"\nSaved to: results/historical/root_legacy/analysis_56q/real_56q_cost_results.json")

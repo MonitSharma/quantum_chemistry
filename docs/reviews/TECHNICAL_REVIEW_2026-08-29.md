@@ -7,7 +7,7 @@
 > 1000-cycle run completed and before the CI-vector loss was discovered. Its analysis of the
 > Ritz-value argument, the N2 hash conflict, and the dense-matrix defect all still stand.
 > Its 2Fe–2S numbers are superseded by [`../status/2FE2S_STATUS.md`](../status/2FE2S_STATUS.md)
-> and [`../../FINDINGS.md`](../../FINDINGS.md). The Kato–Temple gap caveat in section 2.3 is
+> and [`../../results/2fe2s_classical_closeout/`](../../results/2fe2s_classical_closeout/). The Kato–Temple gap caveat in section 2.3 is
 > the corrected version.
 **Reviewed artifacts:** `2Fe2S_quantum_plan.md`, `N2_quantum_approach.md`,
 `results/classical_record_campaign/**`, `STATUS.md`, `docs/repository/HPC_STATE.md`,
@@ -244,7 +244,7 @@ higher-value decision is to retire it.
 
 ### 3.1 The FCIDUMP hash mismatch — resolve before spending another node-hour
 
-[`N2_quantum_approach.md:25`](../../N2_quantum_approach.md) states the frozen 3.00 Å FCIDUMP is:
+[`../archive/root_legacy/N2_quantum_approach.md:25`](../archive/root_legacy/N2_quantum_approach.md) states the frozen 3.00 Å FCIDUMP is:
 
 ```
 5c80d819ebedf73bfdc3c2a9c9507378aad82a15dd9b27096812194fee47e4fb
@@ -458,7 +458,7 @@ and documented separately in `STATUS.md`."
 
 1. **Check `⟨S²⟩` on the 2Fe–2S CI vector.** Minutes of work. Gates the entire claim.
 2. **Freeze the 2Fe–2S Ritz value as a bounded result** and stop chasing residual `1e-10`.
-   Write `FINDINGS.md` with Claim A (§2.3), full provenance, and the gap caveat stated
+   Write the 2Fe-2S closeout evidence with Claim A (§2.3), full provenance, and the gap caveat stated
    honestly.
 3. **Resolve the N2 FCIDUMP hash question** before another node-hour goes into that campaign.
 4. Measure `E₂` (`nroots=2`) if Claim B is wanted; otherwise skip it.

@@ -31,7 +31,7 @@
       },
       "best_known_literature": {"energy_eh": null, "source": null},
       "our_best_certified": {"energy_eh": -116.60560899122787, "method": "PySCF direct_spin0 with independent Rayleigh replay", "variational": true, "converged": false, "residual": 9.524221061736138e-05, "wavefunction_or_vector": true, "evidence": "results/2fe2s_classical_closeout/RAYLEIGH_CERTIFICATE.json"},
-      "our_best_exploratory": {"energy_eh": -116.60560902656542, "method": "PySCF direct FCI", "variational": false, "converged": false, "residual": null, "wavefunction_or_vector": false, "evidence": "FINDINGS.json"},
+      "our_best_exploratory": {"energy_eh": -116.60560902656542, "method": "PySCF direct FCI", "variational": false, "converged": false, "residual": null, "wavefunction_or_vector": false, "evidence": "docs/archive/root_legacy/FINDINGS.json"},
       "current_state": "2FE2S_CLASSICAL_VARIATIONAL_RECORD_CERTIFIED",
       "phase_1": {
         "state": "COMPLETE",

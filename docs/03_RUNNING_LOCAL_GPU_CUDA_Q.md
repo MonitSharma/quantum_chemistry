@@ -25,8 +25,8 @@ A 28-qubit statevector requires tracking 268 million amplitudes, requiring `~4.2
 ```bash
 # Execute the tournament across various ansatz types
 PYTHONUNBUFFERED=1 .venv-qtm/bin/python chemistry/reduced/run_n2_tournament.py \
-    --analysis-dir analysis/retained_mps_analysis \
-    --sizes 28q --out-dir analysis/tournament_results_gpu_28q_cudaq --shots 200
+    --analysis-dir results/historical/root_legacy/analysis/retained_mps_analysis \
+    --sizes 28q --out-dir results/historical/root_legacy/analysis/tournament_results_gpu_28q_cudaq --shots 200
 ```
 
 ### 2. The 40-Qubit (2Fe-2S) and 56-Qubit (N₂) Simulations (Matrix Product State)

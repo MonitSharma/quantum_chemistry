@@ -44,7 +44,7 @@ The repository contains two workflows and several generations of historical evid
 
 ## Historical paths
 
-`docs/archive/` contains old roadmaps, runbooks, and superseded plans. They are retained for provenance but are not current instructions. `analysis/`, `analysis_56q/`, and older top-level result files contain supporting or historical studies; the results index identifies the current source of truth.
+`docs/archive/` contains old roadmaps, runbooks, and superseded plans. They are retained for provenance but are not current instructions. `results/historical/root_legacy/` contains supporting or historical studies formerly exposed at the repository root; the results index identifies the current source of truth.
 
 ## Evidence hierarchy
 

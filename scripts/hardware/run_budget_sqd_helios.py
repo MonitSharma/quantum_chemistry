@@ -13,7 +13,7 @@ from chemistry.budget_sqd.hardware_safety import check_submission_safety, sha256
 from chemistry.budget_sqd.compile_helios_metrics import preflight
 
 def main():
-    p=argparse.ArgumentParser(); p.add_argument("--target",default=None); p.add_argument("--submit",action="store_true"); p.add_argument("--protocol",default="protocols/FE2S2_BUDGET_SQD_PROTOCOL.yaml"); p.add_argument("--system",default="results/fe2s2_classical/fe2s2_40q_rhf_basis.npz"); p.add_argument("--circuit-manifest",default="results/budget_sqd_2fe2s/circuit_pool_manifest.json"); p.add_argument("--pending",default="results/budget_sqd_2fe2s/pending_hardware_submission.json")
+    p=argparse.ArgumentParser(); p.add_argument("--target",default=None); p.add_argument("--submit",action="store_true"); p.add_argument("--protocol",default="docs/operations/protocols/FE2S2_BUDGET_SQD_PROTOCOL.yaml"); p.add_argument("--system",default="results/fe2s2_classical/fe2s2_40q_rhf_basis.npz"); p.add_argument("--circuit-manifest",default="results/budget_sqd_2fe2s/circuit_pool_manifest.json"); p.add_argument("--pending",default="results/budget_sqd_2fe2s/pending_hardware_submission.json")
     a=p.parse_args(); pf=preflight(); protocol_hash=sha256_file(a.protocol); system_hash=sha256_file(a.system); circuit_hash=sha256_file(a.circuit_manifest)
     candidate_hqc=[float(x["hqc_estimate"]["10"]) for x in pf["candidates"]]
     predicted=float(max(candidate_hqc, default=0.0)); campaign=float(sum(candidate_hqc))

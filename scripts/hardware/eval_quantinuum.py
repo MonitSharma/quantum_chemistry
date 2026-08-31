@@ -81,7 +81,7 @@ def evaluate_molecule(name, npz_path, shots_path):
         print(f"FINAL BEST SQD ERROR: {(best_energy - e_fci) * 1000.0:.3f} mHa")
 
 def main():
-    fe2s2_npz = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "analysis_fe2s2", "fe2s2_40q_rhf_basis.npz"))
+    fe2s2_npz = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "results", "historical", "root_legacy", "analysis_fe2s2", "fe2s2_40q_rhf_basis.npz"))
     quantinuum_shots = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "quantinuum_job_shots.npy"))
     evaluate_molecule("2Fe-2S (40 Qubits) on Quantinuum", fe2s2_npz, quantinuum_shots)
     

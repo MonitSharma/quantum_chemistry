@@ -182,7 +182,7 @@ ZNE fallback trial failed with `RuntimeJobMaxTimeoutError` (exceeded 8-minute al
 |---|---|---|
 | 1 | **2Fe–2S energy below the QAT HCI reference by 0.184 mEh** | four independent calculations, two method families |
 | 2 | FCI↔DMRG cross-validation agreeing to 0.048 mEh | §2.1 |
-| 3 | Exact Hamiltonian provenance for 2Fe–2S (live QAT hash verified twice) | `FINDINGS.json` |
+| 3 | Exact Hamiltonian provenance for 2Fe–2S (live QAT hash verified twice) | `results/project_state/CANONICAL_STATUS.json` |
 | 4 | N2 c1/d2h parser audit — exact zero difference in `h1e`, `g2e`, `ecore` | §3.3 |
 | 5 | Certification pipeline: SHA pinning, basis hashes, Hermiticity, monotonicity gates, independent determinant replay at 1e-13 residual | `scripts/residual_phase2/` |
 | 6 | Memory-efficient streaming residual engine: 6,917,503 candidates from 30,192,750 raw excitations at **2.2 GiB peak RSS** | `STREAMING_PROFILE_K3834.json` |
@@ -327,7 +327,7 @@ different-convention rather than a wrong Hamiltonian. The N2 diff must still be 
 | 1 | Rerun FCI with `--save-ci-vector`, `direct_spin0`, `max_space=14` | 2Fe–2S | ~8 h | **yes** |
 | 2 | Recompute ρ, residual, ⟨S²⟩, norm, 1-RDM trace from the vector | 2Fe–2S | minutes | **yes** |
 | 3 | Fix `ci_checkpoint_path` unconditional-record defect | code | minutes | no |
-| 4 | Write the certified `FINDINGS.md` with Claim A | 2Fe–2S | hours | no |
+| 4 | Write the certified 2Fe-2S closeout evidence with Claim A | 2Fe–2S | hours | no |
 | 5 | Integral-diff `5c80d819…` vs `ec6ce6ef…` | N2 | hours | **yes for N2** |
 | 6 | Commit `hpc_record` profile to version control | N2 | minutes | no |
 | 7 | Optional `nroots=2` gap measurement for Claim B | 2Fe–2S | hours | no |

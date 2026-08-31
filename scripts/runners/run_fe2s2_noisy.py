@@ -8,7 +8,7 @@ PROJECT_NAME = "mettleq-fe2s2-cost"
 project = qnx.projects.get_or_create(name=PROJECT_NAME)
 qnx.context.set_active_project(project)
 
-manifest_path = Path("analysis_fe2s2/FE2S2_CAMPAIGN_MANIFEST.json")
+manifest_path = Path("results/historical/root_legacy/analysis_fe2s2/FE2S2_CAMPAIGN_MANIFEST.json")
 manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
 candidate = manifest["frozen_candidate"]
 
@@ -56,11 +56,11 @@ results = qnx.jobs.results(job_ref)
 print("Job completed!")
 cost_data = results[0].download_result()
 
-with open("analysis_fe2s2/real_40q_noisy_results.json", "w") as f:
+with open("results/historical/root_legacy/analysis_fe2s2/real_40q_noisy_results.json", "w") as f:
     json.dump({
         "job_ref": str(job_ref),
         "status": "completed",
         "result_preview": str(cost_data)[:500]
     }, f, indent=2)
 
-print("Saved raw results to analysis_fe2s2/real_40q_noisy_results.json")
+print("Saved raw results to results/historical/root_legacy/analysis_fe2s2/real_40q_noisy_results.json")

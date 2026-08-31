@@ -7,7 +7,7 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUTS = (ROOT / "repository_manifest.json", ROOT / "docs/repository/CLEANUP_MANIFEST.json")
+OUTPUTS = (ROOT / "docs/repository/repository_manifest.json", ROOT / "docs/repository/CLEANUP_MANIFEST.json")
 
 
 def tracked_paths() -> list[str]:

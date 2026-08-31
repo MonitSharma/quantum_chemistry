@@ -20,6 +20,8 @@ Completed on branch `refactor/research-portfolio` from `development` at commit `
 3. Link exact evidence from `results/`, implementation from `scripts/` and `chemistry/`, and historical context from `docs/archive/`.
 4. Add per-programme method summaries without copying or rewriting immutable result artifacts.
 
+Root-level cleanup is complete on this branch. The root now exposes the README, configuration, and canonical code/test directories; legacy reports, diagnostics, approvals, and protocols are reached through `docs/` or `results/historical/root_legacy/`.
+
 ## Phase 2: audited migration
 
 Migration is deferred until each candidate path has an inventory entry, a destination, a compatibility check, and a preservation decision. Historical directories may remain in place permanently when moving them would risk provenance loss or break reproducibility.

@@ -67,7 +67,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--device", default=None, help="Explicit Helios target; required for any provider action")
     ap.add_argument("--submit", action="store_true", help="Enable provider execution; requires explicit human approval")
-    ap.add_argument("--approval-file", default="approvals/ALLOW_FE2S2_BUDGET_SQD_HARDWARE.txt")
+    ap.add_argument("--approval-file", default="docs/operations/approvals/ALLOW_FE2S2_BUDGET_SQD_HARDWARE.txt")
     ap.add_argument("--shots", type=int, default=4000)
     ap.add_argument("--depth", type=int, default=2)
     ap.add_argument("--list", action="store_true")

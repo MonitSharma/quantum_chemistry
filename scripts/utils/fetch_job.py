@@ -1,6 +1,6 @@
 import json
 import qnexus as qnx
-manifest = json.load(open("analysis_56q/helios_56q_spanning/HELIOS_16Q_MANIFEST.json"))
+manifest = json.load(open("results/historical/root_legacy/analysis_56q/helios_56q_spanning/HELIOS_16Q_MANIFEST.json"))
 ideal_stage = manifest["stages"]["ideal_2000"]
 job_id = ideal_stage["job_ref"]["id"]
 print("Fetching job ID:", job_id)

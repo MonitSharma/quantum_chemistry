@@ -2,6 +2,8 @@
 
 This map records where a new researcher should start. The listed directories remain immutable until an individually audited migration is approved.
 
+The original root-level paths were relocated on this branch while preserving their file content and, for diagnostic directories, their relative subdirectory structure. The baseline inventory in `CLEANUP_MANIFEST.json` records the pre-migration paths and hashes; regenerate the current inventory with `scripts/repository_manifest.py` after an approved migration.
+
 | Existing path family | Programme/lane | Canonical navigation | Treatment |
 |---|---|---|---|
 | `results/qat_phase_b1_2fe2s` through `results/qat_phase_b9_2fe2s` | 2Fe-2S | `research/2fe2s/` | Historical campaign evidence; retain in place |

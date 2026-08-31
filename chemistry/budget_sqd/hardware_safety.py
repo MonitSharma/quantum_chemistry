@@ -3,7 +3,7 @@ from __future__ import annotations
 import hashlib, json, re, math
 from pathlib import Path
 
-APPROVAL = Path("approvals/ALLOW_FE2S2_BUDGET_SQD_HARDWARE.txt")
+APPROVAL = Path("docs/operations/approvals/ALLOW_FE2S2_BUDGET_SQD_HARDWARE.txt")
 SHA256_RE = re.compile(r"^[0-9a-fA-F]{64}$")
 
 def sha256_file(path: str | Path) -> str:

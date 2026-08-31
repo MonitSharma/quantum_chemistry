@@ -200,7 +200,7 @@ Add a regression test.
 
 ## Task 6 — Update the findings artifacts
 
-Update `FINDINGS.md` and `FINDINGS.json` at the repository root with:
+Update the canonical project-state record and closeout evidence with:
 
 - Recomputed `rho`, `r`, `⟨S²⟩`, multiplicity, 1-RDM trace, norm².
 - The gap and Kato–Temple bound **if** Task 3 ran; explicit statement if it did not.
@@ -249,6 +249,6 @@ Also update `docs/status/2FE2S_STATUS.md` and `docs/status/CAMPAIGN_LEDGER.md`.
 2. `⟨S²⟩`, multiplicity, 1-RDM trace, norm².
 3. Whether `rho < -116.605426`.
 4. Gap and Kato–Temple bound, or explicit statement that Task 3 was skipped.
-5. Paths to the preserved CI vector, `FINDINGS.md`, `FINDINGS.json`.
+5. Paths to the preserved CI vector and the canonical closeout evidence.
 6. Wall time and peak RSS actually observed vs the ~8 h / 53.8 GB forecast.
 7. Anything contradicting the state above.
