@@ -1,6 +1,6 @@
 {
   "profile_name": "n2_production_v1",
-  "status": "defined_not_yet_authorized_for_full_curve",
+  "status": "authorized_for_bounded_full_curve_after_memory_gate",
   "system": "N2",
   "active_space": {"NORB": 28, "NELEC": 14, "Nalpha": 7, "Nbeta": 7, "MS2": 0},
   "symmetry": "SU2",
@@ -31,6 +31,7 @@
   "scratch_policy": "node-local scratch; preserve checkpoints and logs",
   "mps_storage": {"retain": true, "read_only_audit_before_restart": true, "hash_or_manifest_required": true},
   "rss_safety_gate": {"required": true, "forecast_margin": 1.2, "launch_ceiling_gib": 100.0},
+  "authorization_basis": "Representation tournament, M=1000 survivor continuation, retained M=2000 measurements, and the isolated stage-local 3.00A GAOPT resource run are complete. See results/n2_phase2/memory_benchmark/MEMORY_GATE_DECISION.json.",
   "restart_policy": "resume from retained MPS; never overwrite source checkpoint",
   "required_result_fields": ["status", "run_id", "git_sha", "config_hash", "fcidump_sha256", "geometry", "forward_stages", "latest_variational_energy", "discarded_weight", "peak_rss", "peak_scratch", "wall_time", "cpu_time", "mps_location", "warnings", "failure_reason"]
 }
