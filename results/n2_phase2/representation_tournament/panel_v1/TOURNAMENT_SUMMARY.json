@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "geometry_angstrom": 1.1,
+      "ordering": "fiedler",
+      "seed": 1234,
+      "fcidump_sha256": "af0a4908868e1f69bcb552a42065282b014ba51cf28a3a404c94cc06bd8280c0",
+      "completed_bond_dimensions": [
+        250,
+        500
+      ],
+      "latest_energy_eh": -109.28016859985159,
+      "latest_bond_dimension": 500,
+      "discarded_weight": 1.4489607599309055e-05,
+      "optimization_converged": false,
+      "peak_rss_bytes": 6208000000,
+      "peak_scratch_bytes": 13263487,
+      "wall_time_s": 399.909,
+      "cpu_time_s": 13219.91,
+      "status": "partial",
+      "result_path": "results\\n2_phase2\\representation_tournament\\panel_v1\\R1p1000\\fiedler_seed1234\\result.json"
+    },
+    {
+      "geometry_angstrom": 1.1,
+      "ordering": "gaopt",
+      "seed": 1234,
+      "fcidump_sha256": "af0a4908868e1f69bcb552a42065282b014ba51cf28a3a404c94cc06bd8280c0",
+      "completed_bond_dimensions": [
+        250,
+        500
+      ],
+      "latest_energy_eh": -109.28020890028044,
+      "latest_bond_dimension": 500,
+      "discarded_weight": 1.4555930359387161e-05,
+      "optimization_converged": false,
+      "peak_rss_bytes": 5714157568,
+      "peak_scratch_bytes": 13303511,
+      "wall_time_s": 622.688,
+      "cpu_time_s": 21433.57,
+      "status": "partial",
+      "result_path": "results\\n2_phase2\\representation_tournament\\panel_v1\\R1p1000\\gaopt_seed1234\\result.json"
+    },
+    {
+      "geometry_angstrom": 1.1,
+      "ordering": "none",
+      "seed": 1234,
+      "fcidump_sha256": "af0a4908868e1f69bcb552a42065282b014ba51cf28a3a404c94cc06bd8280c0",
+      "completed_bond_dimensions": [
+        250,
+        500
+      ],
+      "latest_energy_eh": -109.27936601766213,
+      "latest_bond_dimension": 500,
+      "discarded_weight": 2.169205726052911e-05,
+      "optimization_converged": false,
+      "peak_rss_bytes": 6460305408,
+      "peak_scratch_bytes": 494725543,
+      "wall_time_s": 411.481,
+      "cpu_time_s": 6618.8,
+      "status": "partial",
+      "result_path": "results\\n2_phase2\\representation_tournament\\panel_v1\\R1p1000\\none_seed1234\\result.json"
+    },
+    {
+      "geometry_angstrom": 2.0,
+      "ordering": "fiedler",
+      "seed": 1234,
+      "fcidump_sha256": "f36afb43835798d38da75cd5fe58b873be3f359861c626a2f3fa20a06d273f2a",
+      "completed_bond_dimensions": [
+        250,
+        500
+      ],
+      "latest_energy_eh": -108.98336700993202,
+      "latest_bond_dimension": 500,
+      "discarded_weight": 2.7732269078116137e-05,
+      "optimization_converged": false,
+      "peak_rss_bytes": 7069638656,
+      "peak_scratch_bytes": 12950431,
+      "wall_time_s": 499.337,
+      "cpu_time_s": 38870.98,
+      "status": "partial",
+      "result_path": "results\\n2_phase2\\representation_tournament\\panel_v1\\R2p0000\\fiedler_seed1234\\result.json"
+    },
+    {
+      "geometry_angstrom": 2.0,
+      "ordering": "gaopt",
+      "seed": 1234,
+      "fcidump_sha256": "f36afb43835798d38da75cd5fe58b873be3f359861c626a2f3fa20a06d273f2a",
+      "completed_bond_dimensions": [
+        250,
+        500
+      ],
+      "latest_energy_eh": -108.98335477883701,
+      "latest_bond_dimension": 500,
+      "discarded_weight": 2.030274067957593e-05,
+      "optimization_converged": false,
+      "peak_rss_bytes": 6246092800,
+      "peak_scratch_bytes": 411040739,
+      "wall_time_s": 534.284,
+      "cpu_time_s": 47156.329999999994,
+      "status": "partial",
+      "result_path": "results\\n2_phase2\\representation_tournament\\panel_v1\\R2p0000\\gaopt_seed1234\\result.json"
+    },
+    {
+      "geometry_angstrom": 2.0,
+      "ordering": "none",
+      "seed": 1234,
+      "fcidump_sha256": "f36afb43835798d38da75cd5fe58b873be3f359861c626a2f3fa20a06d273f2a",
+      "completed_bond_dimensions": [
+        250,
+        500
+      ],
+      "latest_energy_eh": -108.98104056685808,
+      "latest_bond_dimension": 500,
+      "discarded_weight": 7.999922799975947e-05,
+      "optimization_converged": false,
+      "peak_rss_bytes": 7033339904,
+      "peak_scratch_bytes": 13861659,
+      "wall_time_s": 641.63,
+      "cpu_time_s": 30762.21,
+      "status": "partial",
+      "result_path": "results\\n2_phase2\\representation_tournament\\panel_v1\\R2p0000\\none_seed1234\\result.json"
+    },
+    {
+      "geometry_angstrom": 3.0,
+      "ordering": "none",
+      "seed": 1234,
+      "fcidump_sha256": "ec6ce6eff33f73f521004a919fcbd8e2d38601fa0df44892529ce306a3862d0e",
+      "completed_bond_dimensions": [
+        250
+      ],
+      "latest_energy_eh": -108.95245878199219,
+      "latest_bond_dimension": 250,
+      "discarded_weight": 0.00025853101283928643,
+      "optimization_converged": false,
+      "peak_rss_bytes": 5228691456,
+      "peak_scratch_bytes": 3412831,
+      "wall_time_s": 87.778,
+      "cpu_time_s": 47161.810000000005,
+      "status": "running",
+      "result_path": "results\\n2_phase2\\representation_tournament\\panel_v1\\R3p0000\\none_seed1234\\result.json"
+    }
+  ]
+}
