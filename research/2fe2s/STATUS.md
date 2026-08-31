@@ -1,12 +1,12 @@
 # [2Fe-2S] status
 
 <!-- CANONICAL-STATUS:BEGIN -->
-- State: `classical_reference_hold`
+- State: `variational_record_certified_continuation_unsuccessful`
 - Hamiltonian: `2fe_2s_30e_20o`
-- Certified energy: `null`
+- Certified energy: `-116.60560899122787 Eh` (`PySCF direct_spin0` independent Rayleigh replay)
 - Exploratory energy: `-116.60560902656542 Eh` (`PySCF direct FCI`, unconverged)
-- Blocker: Final CI run is unconverged; CI vector checkpoint is absent; reported S^2 narrowly misses the planned singlet gate.
-- Next experiment: Re-establish a converged, replayable classical certificate before any new QPU campaign.
+- Blocker: The max_space=16 warm-start did not lower the independently replayed residual below 9.52e-5; no two-sided spectral enclosure has been established.
+- Next experiment: Stop record-seeking escalation; use the certified vector as a calibration reference and test new algorithms against it.
 <!-- CANONICAL-STATUS:END -->
 
 See `CANONICAL_STATUS.json` for provenance, resources, external references, and certification gates.
