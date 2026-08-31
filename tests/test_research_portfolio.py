@@ -83,3 +83,13 @@ def test_promoted_result_manifests_track_immutable_origins():
             assert promoted.is_file()
             assert origin.is_file()
             assert hashlib.sha256(origin.read_bytes()).hexdigest() == artifact["origin_sha256"]
+
+
+def test_methods_and_scripts_have_classification_layers():
+    assert (ROOT / "methods" / "README.md").is_file()
+    assert (ROOT / "scripts" / "README.md").is_file()
+    assert (ROOT / "scripts" / "legacy" / "README.md").is_file()
+    mapping = (ROOT / "docs" / "repository" / "METHODS_AND_SCRIPTS_MAP.md").read_text(encoding="utf-8")
+    for family in ("FCI", "DMRG", "Selected CI", "Orbital optimization", "SQD", "Residual SQD", "ML selection"):
+        assert f"| {family} |" in mapping
+    assert "Do not move or rename implementation files" in mapping
