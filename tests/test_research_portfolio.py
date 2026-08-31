@@ -123,3 +123,12 @@ def test_root_readme_uses_case_correct_programme_links():
         assert path in readme
     for stale_path in ("research/2Fe-2S/", "research/N2/", "research/4Fe-4S/"):
         assert stale_path not in readme
+
+
+def test_documentation_quality_gate_passes():
+    import pytest
+
+    pytest.importorskip("jsonschema")
+    from scripts.reporting.validate_docs import main
+
+    assert main() == 0
