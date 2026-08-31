@@ -19,7 +19,7 @@ The objective is to obtain the strongest reproducible solutions to selected Quan
 |---|---:|---:|---:|---|
 | 2Fe-2S | -116.605608991228 | -116.605425000000 | -0.183991 | Certified variational; unconverged |
 | N2 3.00 A | -108.918726891166 | -108.961496200000 | 42.769309 | Certified variational; unconverged |
-| 4Fe-4S | -327.072484988919 | -327.175000000000 | 102.515011 | Exploratory / unconverged |
+| 4Fe-4S | -327.042702321164 | -327.175000000000 | 132.297679 | Certified variational; converged |
 <!-- GENERATED:HEADLINE_RESULTS:END -->
 
 The table above is generated from [`results/project_state/CANONICAL_STATUS.json`](results/project_state/CANONICAL_STATUS.json). The validator rejects stale or hand-diverged values.

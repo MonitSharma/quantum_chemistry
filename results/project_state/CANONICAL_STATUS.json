@@ -97,10 +97,10 @@
       },
       "best_known_literature": {"energy_eh": null, "source": null},
       "our_best_certified": {"energy_eh": null, "method": null, "variational": null, "converged": null, "residual": null, "wavefunction_or_vector": false, "evidence": null},
-      "our_best_exploratory": {"energy_eh": -327.0724849889195, "method": "TrimCI_K10k PT2 estimate", "variational": false, "converged": false, "residual": null, "wavefunction_or_vector": false, "evidence": "results/full_trimci_coo/qat_4fe4s_k10k/summary.json"},
+      "our_best_exploratory": {"energy_eh": -327.0427023211641, "method": "TrimCI full-COO K=10,000 with strict replay", "variational": true, "converged": true, "residual": 5.033e-13, "wavefunction_or_vector": true, "evidence": "docs/full_trimci_coo/STRICT_SELECTED_SPACE_CERTIFICATION.md"},
       "current_state": "classical_first_hold",
-      "current_blocker": "The best available value is a PT2 estimate or unconverged DMRG, not a replayable variational certificate.",
-      "next_experiment": "Build the certified classical baseline and persist its vector/residual before any quantum work.",
+      "current_blocker": "The best replayable result is a 10,000-determinant selected-space certificate, still 132.298 mHa above the external TrimCI reference; a scalable representation or solver architecture is required.",
+      "next_experiment": "Design a scalable selected-CI/DMRG baseline with a larger representation, persisted vector, independent replay, residual, and resource accounting before any quantum work.",
       "resources": {"hpc": {"used": true, "summary": "TrimCI K10k and DMRG M=500 results recorded."}, "qpu": {"used": false, "hqc": 0}}
     }
   }
