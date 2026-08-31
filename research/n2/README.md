@@ -11,6 +11,22 @@ This programme follows molecular nitrogen as its bond is stretched. The benchmar
 
 At each geometry the Hamiltonian is a separate object with its own integral file and hash. Dissociation increases static correlation, so a compact representation that works near equilibrium may fail at stretched geometries. Provenance and geometry matching therefore matter as much as the energy number.
 
+## Geometry overview
+
+| R (Å) | FCIDUMP SHA | QAT HCI | QAT HI-VQE | Our DMRG | Our TrimCI | Status |
+|---:|---|---:|---:|---:|---:|---|
+| 0.80 | `b746f434...` | — | — | −108.6653887934 | — | Archived DMRG curve |
+| 0.90 | `3c45f4fc...` | — | — | −109.0622319704 | — | Archived DMRG curve |
+| 1.00 | `1a5dcc82...` | — | — | −109.2315256539 | — | Archived DMRG curve |
+| 1.10 | `af0a4908...` | — | — | −109.2801599652 | −108.5349567395 | TrimCI exploratory |
+| 1.20 | `56d5e824...` | — | — | −109.2674326858 | — | Archived DMRG curve |
+| 1.50 | `1a9e570d...` | — | — | −109.1268025627 | −108.8564802825 | TrimCI exploratory |
+| 2.00 | `f36afb43...` | — | — | −108.9833551079 | — | Archived DMRG curve |
+| 2.50 | `373ed359...` | — | — | −108.9627323416 | — | Archived DMRG curve |
+| 3.00 | `ec6ce6ef...` | −108.9614962 | −108.9612287 | −108.9612723893† | −108.9187268912 | Active comparison point |
+
+The DMRG values from 0.80–3.00 Å are an archived curve diagnostic. The dagger marks the separate 3.00 Å `hpc_record` value retained in the canonical status; the difference between that point and the archived curve is a provenance issue to resolve before treating the curve as a single production dataset. Full hashes are in [the geometry manifest](../../results/weekend_budget_sqd/HAMILTONIAN_MANIFEST.json).
+
 ## B. Benchmark definition
 
 | Property | Value |
@@ -65,3 +81,11 @@ The next scientific gate is a geometry-indexed, replayable comparison using matc
 - [Results and claim boundaries](RESULTS.md)
 - [Phase 2 plan](PLAN.md)
 - [HPC provenance notes](../../docs/handoff/HPC_N2_PROVENANCE.md)
+
+## Geometry figures
+
+- [N₂ dissociation curve](figures/n2_dissociation_curve.png)
+- [Error versus bond length](figures/n2_error_vs_bond_length.png)
+- [Required DMRG bond dimension](figures/n2_bond_dimension.png)
+- [Archived DMRG discarded weight](figures/n2_discarded_weight.png)
+- [Geometry-by-geometry notes](GEOMETRIES.md)

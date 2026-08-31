@@ -6,6 +6,12 @@ PROGRAMMES = ("2fe2s", "n2", "4fe4s")
 DOCUMENTS = ("README.md", "STATUS.md", "RESULTS.md", "METHODS.md", "HISTORY.md", "PLAN.md", "REPRODUCE.md")
 LANES = ("classical", "quantum", "hybrid", "certificates")
 FIGURES = ("overview.png", "energy_comparison.png", "convergence.png", "resource_scaling.png")
+N2_FIGURES = (
+    "n2_dissociation_curve.png",
+    "n2_error_vs_bond_length.png",
+    "n2_bond_dimension.png",
+    "n2_discarded_weight.png",
+)
 README_SECTIONS = (
     "## A. What is the problem?",
     "## B. Benchmark definition",
@@ -28,3 +34,14 @@ def test_each_research_programme_has_the_canonical_template():
         readme = (base / "README.md").read_text(encoding="utf-8")
         for section in README_SECTIONS:
             assert section in readme, f"missing human-readable README section in {programme}: {section}"
+
+
+def test_n2_has_geometry_centric_records_and_figures():
+    readme = (ROOT / "research" / "n2" / "README.md").read_text(encoding="utf-8")
+    geometries = (ROOT / "research" / "n2" / "GEOMETRIES.md").read_text(encoding="utf-8")
+    assert "## Geometry overview" in readme
+    assert "GEOMETRIES.md" in readme
+    for distance in ("0.80", "0.90", "1.00", "1.10", "1.20", "1.50", "2.00", "2.50", "3.00"):
+        assert f"R = {distance} Å" in geometries
+    for figure in N2_FIGURES:
+        assert (ROOT / "research" / "n2" / "figures" / figure).is_file(), f"missing N2 figure {figure}"
