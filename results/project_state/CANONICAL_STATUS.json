@@ -29,9 +29,10 @@
       "best_known_literature": {"energy_eh": null, "source": null},
       "our_best_certified": {"energy_eh": -116.60560899122787, "method": "PySCF direct_spin0 with independent Rayleigh replay", "variational": true, "converged": false, "residual": 9.524221061736138e-05, "wavefunction_or_vector": true, "evidence": "results/2fe2s_classical_closeout/RAYLEIGH_CERTIFICATE.json"},
       "our_best_exploratory": {"energy_eh": -116.60560902656542, "method": "PySCF direct FCI", "variational": false, "converged": false, "residual": null, "wavefunction_or_vector": false, "evidence": "FINDINGS.json"},
-      "current_state": "variational_record_certified_continuation_unsuccessful",
-      "current_blocker": "The max_space=16 warm-start did not lower the independently replayed residual below 9.52e-5; no two-sided spectral enclosure has been established.",
-      "next_experiment": "Stop record-seeking escalation; use the certified vector as a calibration reference and test new algorithms against it.",
+      "current_state": "2FE2S_CLASSICAL_VARIATIONAL_RECORD_CERTIFIED",
+      "numerical_convergence": "OPEN_NONPRIORITY",
+      "current_blocker": "The max_space=16 warm-start did not lower the independently replayed residual below 9.52e-5; tighter finite-CAS convergence and a two-sided spectral enclosure remain open questions.",
+      "next_experiment": "Use the certified vector as a calibration reference; revisit tighter numerical FCI only as a separate non-priority study.",
       "resources": {"hpc": {"used": true, "summary": "LHC-104-070; 18 physical threads, NUMA node 3, 90 GB limit, peak RSS 71.9 GB."}, "qpu": {"used": false, "hqc": 0}}
     },
     "n2": {
