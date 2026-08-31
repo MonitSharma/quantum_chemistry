@@ -123,21 +123,62 @@
     },
     {
       "geometry_angstrom": 3.0,
+      "ordering": "fiedler",
+      "seed": 1234,
+      "fcidump_sha256": "ec6ce6eff33f73f521004a919fcbd8e2d38601fa0df44892529ce306a3862d0e",
+      "completed_bond_dimensions": [
+        250,
+        500
+      ],
+      "latest_energy_eh": -108.959533049709,
+      "latest_bond_dimension": 500,
+      "discarded_weight": 2.6863076570253908e-05,
+      "optimization_converged": false,
+      "peak_rss_bytes": 8138448896,
+      "peak_scratch_bytes": 12775279,
+      "wall_time_s": 549.47,
+      "cpu_time_s": 65225.54,
+      "status": "partial",
+      "result_path": "results\\n2_phase2\\representation_tournament\\panel_v1\\R3p0000\\fiedler_seed1234\\result.json"
+    },
+    {
+      "geometry_angstrom": 3.0,
+      "ordering": "gaopt",
+      "seed": 1234,
+      "fcidump_sha256": "ec6ce6eff33f73f521004a919fcbd8e2d38601fa0df44892529ce306a3862d0e",
+      "completed_bond_dimensions": [
+        250,
+        500
+      ],
+      "latest_energy_eh": -108.96022570551297,
+      "latest_bond_dimension": 500,
+      "discarded_weight": 2.1489899588453975e-05,
+      "optimization_converged": false,
+      "peak_rss_bytes": 7083753472,
+      "peak_scratch_bytes": 12904199,
+      "wall_time_s": 560.335,
+      "cpu_time_s": 73961.70999999999,
+      "status": "partial",
+      "result_path": "results\\n2_phase2\\representation_tournament\\panel_v1\\R3p0000\\gaopt_seed1234\\result.json"
+    },
+    {
+      "geometry_angstrom": 3.0,
       "ordering": "none",
       "seed": 1234,
       "fcidump_sha256": "ec6ce6eff33f73f521004a919fcbd8e2d38601fa0df44892529ce306a3862d0e",
       "completed_bond_dimensions": [
-        250
+        250,
+        500
       ],
-      "latest_energy_eh": -108.95245878199219,
-      "latest_bond_dimension": 250,
-      "discarded_weight": 0.00025853101283928643,
+      "latest_energy_eh": -108.95728981266636,
+      "latest_bond_dimension": 500,
+      "discarded_weight": 6.0353171865660724e-05,
       "optimization_converged": false,
-      "peak_rss_bytes": 5228691456,
-      "peak_scratch_bytes": 3412831,
-      "wall_time_s": 87.778,
-      "cpu_time_s": 47161.810000000005,
-      "status": "running",
+      "peak_rss_bytes": 7308939264,
+      "peak_scratch_bytes": 13438491,
+      "wall_time_s": 553.23,
+      "cpu_time_s": 56228.46,
+      "status": "partial",
       "result_path": "results\\n2_phase2\\representation_tournament\\panel_v1\\R3p0000\\none_seed1234\\result.json"
     }
   ]

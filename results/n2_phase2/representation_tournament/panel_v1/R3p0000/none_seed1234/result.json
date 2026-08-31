@@ -1,11 +1,12 @@
 {
   "analysis_files": {},
   "completed_bond_dimensions": [
-    250
+    250,
+    500
   ],
   "config_hash": "b8cb91eb7b06e4b939e87bd692318285a9952532f86e92f859196da306483928",
   "converged": false,
-  "cpu_time_s": 47161.810000000005,
+  "cpu_time_s": 56228.46,
   "ecore": 8.64322777836,
   "environment": {
     "MKL_NUM_THREADS": "1",
@@ -161,6 +162,149 @@
         }
       ],
       "wall_time_s": 85.131
+    },
+    {
+      "converged": false,
+      "discarded_weight": 6.0353171865660724e-05,
+      "energy": -108.95728981266636,
+      "n_sweeps_completed": 12,
+      "phase": "forward",
+      "requested_bond_dimension": 500,
+      "sweep_history": [
+        {
+          "actual_bond_dimension": 500,
+          "delta_energy": null,
+          "discarded_weight": 2.6419520006103336e-06,
+          "energy": -108.95471665346561,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-06,
+          "requested_noise": 1e-05,
+          "stage_bond_dimension": 500,
+          "sweep_index": 1
+        },
+        {
+          "actual_bond_dimension": 500,
+          "delta_energy": -0.0013456230552719717,
+          "discarded_weight": 3.0760567618421284e-05,
+          "energy": -108.95606227652088,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-06,
+          "requested_noise": 1e-05,
+          "stage_bond_dimension": 500,
+          "sweep_index": 2
+        },
+        {
+          "actual_bond_dimension": 500,
+          "delta_energy": -0.00045115060682121566,
+          "discarded_weight": 3.7687422213097275e-05,
+          "energy": -108.9565134271277,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-06,
+          "requested_noise": 1e-05,
+          "stage_bond_dimension": 500,
+          "sweep_index": 3
+        },
+        {
+          "actual_bond_dimension": 500,
+          "delta_energy": -0.00042755303127250954,
+          "discarded_weight": 4.2837324245085605e-05,
+          "energy": -108.95694098015898,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-06,
+          "requested_noise": 1e-05,
+          "stage_bond_dimension": 500,
+          "sweep_index": 4
+        },
+        {
+          "actual_bond_dimension": 500,
+          "delta_energy": -4.9450110822135684e-05,
+          "discarded_weight": 5.095471288365164e-05,
+          "energy": -108.9569904302698,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-06,
+          "requested_noise": 1e-05,
+          "stage_bond_dimension": 500,
+          "sweep_index": 5
+        },
+        {
+          "actual_bond_dimension": 500,
+          "delta_energy": -0.00013562206447659264,
+          "discarded_weight": 5.234923428536411e-05,
+          "energy": -108.95712605233427,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-09,
+          "requested_noise": 0.0,
+          "stage_bond_dimension": 500,
+          "sweep_index": 6
+        },
+        {
+          "actual_bond_dimension": 500,
+          "delta_energy": -3.177688213895635e-05,
+          "discarded_weight": 5.677267306448979e-05,
+          "energy": -108.95715782921641,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-09,
+          "requested_noise": 0.0,
+          "stage_bond_dimension": 500,
+          "sweep_index": 7
+        },
+        {
+          "actual_bond_dimension": 500,
+          "delta_energy": -3.213967343640434e-05,
+          "discarded_weight": 5.667092280831832e-05,
+          "energy": -108.95718996888985,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-09,
+          "requested_noise": 0.0,
+          "stage_bond_dimension": 500,
+          "sweep_index": 8
+        },
+        {
+          "actual_bond_dimension": 500,
+          "delta_energy": -1.5372310258499056e-05,
+          "discarded_weight": 5.690639522407763e-05,
+          "energy": -108.95720534120011,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-09,
+          "requested_noise": 0.0,
+          "stage_bond_dimension": 500,
+          "sweep_index": 9
+        },
+        {
+          "actual_bond_dimension": 500,
+          "delta_energy": -4.543910412735386e-05,
+          "discarded_weight": 5.9113568624732344e-05,
+          "energy": -108.95725078030424,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-09,
+          "requested_noise": 0.0,
+          "stage_bond_dimension": 500,
+          "sweep_index": 10
+        },
+        {
+          "actual_bond_dimension": 500,
+          "delta_energy": -1.8484797323026214e-05,
+          "discarded_weight": 5.966529555746633e-05,
+          "energy": -108.95726926510156,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-09,
+          "requested_noise": 0.0,
+          "stage_bond_dimension": 500,
+          "sweep_index": 11
+        },
+        {
+          "actual_bond_dimension": 500,
+          "delta_energy": -2.054756480163178e-05,
+          "discarded_weight": 6.0353171865660724e-05,
+          "energy": -108.95728981266636,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-09,
+          "requested_noise": 0.0,
+          "stage_bond_dimension": 500,
+          "sweep_index": 12
+        }
+      ],
+      "wall_time_s": 465.382
     }
   ],
   "hardware": {
@@ -174,7 +318,7 @@
     "ram_bytes": 540384096256
   },
   "instance": "n2_R_3.0000",
-  "latest_variational_energy": -108.95245878199219,
+  "latest_variational_energy": -108.95728981266636,
   "mps_tag": "KET",
   "multiplicity": 1,
   "n_electrons": 14,
@@ -212,8 +356,8 @@
   ],
   "ordering_indices": null,
   "ordering_method": "none",
-  "peak_rss_bytes": 5228691456,
-  "peak_scratch_bytes": 3412831,
+  "peak_rss_bytes": 7308939264,
+  "peak_scratch_bytes": 13438491,
   "point_group": "c1",
   "requested_bond_dimensions": [
     250,
@@ -231,10 +375,10 @@
     "psutil": "7.2.2",
     "pyblock2": null
   },
-  "status": "running",
+  "status": "partial",
   "symmetry": "SU2",
   "traceback": null,
   "two_s": 0,
-  "wall_time_s": 87.778,
+  "wall_time_s": 553.23,
   "warnings": []
 }

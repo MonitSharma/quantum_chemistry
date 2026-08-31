@@ -611,6 +611,52 @@ def _rss_promotion_stop_message(
     )
 
 
+def _resume_compatible(
+    previous: DMRGResult,
+    *,
+    fcidump_sha256: str,
+    symm: str,
+    point_group: str,
+    reorder: str,
+    ordering_indices: Optional[list[int]],
+    seed: int,
+    n_threads: int,
+    scratch_path: Path,
+    mps_tag: str,
+    forward_dims: Sequence[int],
+    reverse_dims: Sequence[int],
+) -> bool:
+    """Check whether an existing MPS may be extended in place.
+
+    A bond-dimension extension intentionally changes the configuration hash,
+    but it is still a valid warm start when all Hamiltonian/solver identity
+    fields match and every completed stage is present in the new schedule.
+    This prevents an M=250,500 checkpoint from being discarded merely because
+    the caller requests M=1000.
+    """
+    completed = list(previous.completed_bond_dimensions)
+    requested = list(previous.requested_bond_dimensions)
+    forward = list(map(int, forward_dims))
+    reverse = list(map(int, reverse_dims))
+    return bool(
+        previous.fcidump_sha256 == fcidump_sha256
+        and previous.symmetry.upper() == symm.upper()
+        and previous.point_group.lower() == point_group.lower()
+        and previous.ordering_method.lower() == reorder.lower()
+        and previous.ordering_indices == ordering_indices
+        and previous.seed == int(seed)
+        and previous.n_threads == int(n_threads)
+        and Path(previous.scratch).resolve() == scratch_path
+        and previous.mps_tag == mps_tag
+        and completed == sorted(completed)
+        and all(stage in forward for stage in completed)
+        and all(stage in forward for stage in requested)
+        and all(stage in forward for stage in completed)
+        and not previous.reverse_stages
+        and not reverse
+    )
+
+
 def run_dmrg(
     fcidump_path: str | Path,
     instance: str,
@@ -648,8 +694,9 @@ def run_dmrg(
       tolerance is met during a zero-noise sweep.
     * ``minimum_sweeps`` is recorded and checked as part of the final status;
       block2 itself does not expose a separate minimum-sweep argument.
-    * Resume works only when the checkpoint, scratch directory, Hamiltonian,
-      and complete configuration hash match.
+    * Resume requires matching Hamiltonian/solver identity. A schedule may be
+      extended (for example M=250,500 to M=250,500,1000) without discarding
+      the existing MPS; the result record receives the new configuration hash.
     * When ``max_peak_rss_gib_before_next_stage`` is set, the runner
       checkpoints and returns a partial result instead of beginning another
       bond-dimension stage after the measured peak reaches that limit.
@@ -786,15 +833,32 @@ def run_dmrg(
         if (
             resume
             and previous is not None
-            and previous.config_hash == config_hash
-            and previous.fcidump_sha256 == fcidump_digest
-            and Path(previous.scratch).resolve() == scratch_path
+            and _resume_compatible(
+                previous,
+                fcidump_sha256=fcidump_digest,
+                symm=symm,
+                point_group=point_group,
+                reorder=reorder,
+                ordering_indices=ordering_indices,
+                seed=seed,
+                n_threads=n_threads,
+                scratch_path=scratch_path,
+                mps_tag=mps_tag,
+                forward_dims=forward_dims,
+                reverse_dims=reverse_dims,
+            )
         ):
             result = previous
+            result.config_hash = config_hash
+            result.requested_bond_dimensions = forward_dims
+            result.reverse_bond_dimensions = reverse_dims
             result.status = "running"
             result.error_message = None
             result.traceback = None
-            result.warnings.append("Resumed from existing checkpoint and scratch MPS")
+            result.warnings.append(
+                "Resumed from existing checkpoint and scratch MPS; "
+                "configuration schedule may have been extended"
+            )
             try:
                 ket = driver.load_mps(mps_tag, nroots=1)
                 driver.fix_restarting_mps(ket)
