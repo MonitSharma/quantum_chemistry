@@ -45,7 +45,7 @@ The benchmark Hamiltonian, particle/spin sector, method, vector availability, re
 ## Navigation
 
 - Start with the science: [`research/`](research/)
-- Reproduce results: [`docs/reproducibility/`](docs/reproducibility/)
+- Reproduce results: [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md)
 - Inspect raw evidence: [`results/`](results/)
 
 Additional implementation entry points are [`chemistry/`](chemistry/), [`methods/`](methods/), [`scripts/`](scripts/), and [`tests/`](tests/). Historical context is separated under [`docs/archive/`](docs/archive/).
