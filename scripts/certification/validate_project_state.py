@@ -45,6 +45,17 @@ def validate() -> list[str]:
         qat = item["qat_snapshot"]
         if not re.fullmatch(r"[0-9a-f]{64}", qat["sha256"]):
             fail(f"{name}: invalid QAT snapshot SHA-256")
+        external = item["accepted_external"]
+        if set(external) != {"classical", "quantum_hybrid"}:
+            fail(f"{name}: accepted_external must contain classical and quantum_hybrid records")
+        for lane in ("classical", "quantum_hybrid"):
+            record = external[lane]
+            if not isinstance(record, dict):
+                fail(f"{name}: accepted_external.{lane} must be an object")
+            if record.get("energy_eh") is not None and not record.get("method"):
+                fail(f"{name}: accepted_external.{lane} energy has no method")
+            if record.get("issue") is not None and not isinstance(record["issue"], int):
+                fail(f"{name}: accepted_external.{lane} issue must be an integer")
         for lane in ("our_best_certified", "our_best_exploratory"):
             record = item[lane]
             if record["energy_eh"] is not None and not record.get("method"):
