@@ -13,7 +13,8 @@ All tables use the accepted external classical HCI value at 3.00 Å, `−108.961
 
 | Method | Energy (Ha) | Δ ref (mHa) | Variational? | Converged? | Scale | Runtime | Status |
 |---|---:|---:|---|---|---|---|---|
-| DMRG / MPS pilot, 3.00 Å | −108.9612723893 | +0.224 | Yes | No | M=1000 | Not recorded | Historical pilot; not a family certificate |
+| DMRG / MPS HPC run, 3.00 Å | **−108.9614568676** | +0.039 | Yes | No | M=2000 | 6h47m wall; 54.1 GiB RSS | Exploratory; live-hash run |
+| DMRG / MPS HPC run, 2.00 Å | −108.9851329122 | — | Yes | No | M=2000 | 5h11m wall; 48.0 GiB RSS | Exploratory; live-hash run |
 
 ## 3. Selected-CI calculations
 
@@ -23,7 +24,7 @@ All tables use the accepted external classical HCI value at 3.00 Å, `−108.961
 
 ## 4. DMRG calculations
 
-The 3.00 Å DMRG/MPS value is a historical pilot and is not promoted as a result for the full geometry family. Runtime and convergence history were not retained in the canonical record.
+The 2.00 Å and 3.00 Å DMRG/MPS records are live-hash exploratory runs. They include sweep histories and resource metadata, but neither is converged or certified, and they do not establish a complete nine-geometry curve.
 
 ## 5. Quantum/hybrid experiments
 

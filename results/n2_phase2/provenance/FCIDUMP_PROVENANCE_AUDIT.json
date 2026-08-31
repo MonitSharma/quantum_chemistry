@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "system": "N2",
+  "geometry": "3.00A",
+  "audit_date": "2026-08-31",
+  "audit_git_sha": "511bd9f04f6429917f45a1fe80aca8605d3958ce",
+  "historical_sha256": "5c80d819ebedf73bfdc3c2a9c9507378aad82a15dd9b27096812194fee47e4fb",
+  "live_sha256": "ec6ce6eff33f73f521004a919fcbd8e2d38601fa0df44892529ce306a3862d0e",
+  "historical_paths_checked": [
+    "/home/hclau/quantum_chem/weekend_budget_sqd/inputs/hamiltonians/n2_ccpvdz/n2_3-00_14e_28o.fcidump",
+    "/home/hclau/quantum_chem/quantinuum-challenge-exec/results/overnight/n2_3-00/input.fcidump",
+    "/home/hclau/quantum_chem/archives/overnight_completed_20260826/hpc_untracked_before_sync/n2_3-00.runtime_copy/run/input.fcidump"
+  ],
+  "live_path": "/home/hclau/quantum_chem/weekend_budget_sqd/inputs/hamiltonians/n2_ccpvdz/n2_3-00_14e_28o.fcidump",
+  "live_file_observed": true,
+  "historical_file_observed": false,
+  "live_manifest": "results/weekend_budget_sqd/HAMILTONIAN_MANIFEST.json",
+  "live_manifest_sha256": "ec6ce6eff33f73f521004a919fcbd8e2d38601fa0df44892529ce306a3862d0e",
+  "live_hash_validation": {
+    "all_nine_geometry_files_present_on_hpc": true,
+    "all_nine_hashes_match_manifest": true,
+    "evidence": "sha256sum of the nine files under the HPC live N2 Hamiltonian directory"
+  },
+  "header_comparison": {
+    "historical": null,
+    "live": {"NORB": 28, "NELEC": 14, "MS2": 0, "ORBSYM": "all zero in completed run metadata", "ISYM": null, "Ecore": 8.64322777836}
+  },
+  "integral_comparison": {
+    "max_h1e_difference": null,
+    "max_g2e_difference": null,
+    "ecore_difference": null,
+    "test_state_energy_differences": null,
+    "reason": "The historical 5c80... FCIDUMP bytes were not found; hash-only comparison cannot establish physical equivalence."
+  },
+  "running_job_check": {
+    "checked_pids": [2146203, 1988930, 2114342],
+    "all_checked_pids_present": false,
+    "interpretation": "The pasted running-job state is stale. No N2 DMRG process matching the recorded jobs was present at audit time."
+  },
+  "completed_live_run": {
+    "run_manifest": "results/n2_phase2/production/3p00/hpc_3p00_completed/RUN_MANIFEST.json",
+    "result": "results/n2_phase2/production/3p00/hpc_3p00_completed/result.json",
+    "execution_sha": "4914e24d1f59bf4438e2339509961092f47ab21a",
+    "fcidump_sha256": "ec6ce6eff33f73f521004a919fcbd8e2d38601fa0df44892529ce306a3862d0e",
+    "completed_bond_dimensions": [250, 500, 1000, 1500, 2000],
+    "latest_variational_energy_eh": -108.96145686763388,
+    "discarded_weight": 1.0503226618986654e-06,
+    "converged": false,
+    "peak_rss_bytes": 58037981184,
+    "wall_time_s": 24447.51,
+    "cpu_time_s": 397434.58,
+    "mps_scratch": "/home/hclau/quantum_chem/quantinuum-challenge-exec/results/classical_record_campaign/n2_3p00_dmrg_node1/R3p0000/fiedler_seed1234/scratch",
+    "mps_present_on_hpc": true
+  },
+  "equivalence_interpretation": "The live 3.00A Hamiltonian is identified and the completed high-M run used it. Equivalence to the historical 5c80... file remains NOT_ESTABLISHED because the historical bytes are unavailable.",
+  "verdict": "NOT_ESTABLISHED"
+}

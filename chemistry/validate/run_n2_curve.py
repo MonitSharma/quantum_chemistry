@@ -82,6 +82,7 @@ def parse_args() -> argparse.Namespace:
             "overnight",
             "overnight_deep",
             "hpc_forward",
+            "n2_production_v1",
         ),
         default="laptop",
     )
@@ -157,6 +158,10 @@ def profile_settings(name: str) -> CurveProfile:
         # Clean forward-only continuation package for a >=128 GiB HPC node.
         # It deliberately omits the costly reverse schedule; convergence of
         # the measured variational states is the primary gate.
+        return CurveProfile((250, 500, 1000, 1500, 2000), (), 32.0)
+    if name == "n2_production_v1":
+        # Phase-2 production baseline: forward-only, measured on the HPC node,
+        # with no blind high-M escalation before the representation and memory gates.
         return CurveProfile((250, 500, 1000, 1500, 2000), (), 32.0)
     raise ValueError(name)
 

@@ -366,6 +366,17 @@ def main() -> None:
     print("Loading retained MPS (no optimization sweeps will be run)...")
     driver, ket = reopen_mps(meta, fcidump, scratch)
 
+    replayed_energy = None
+    replay_warning = None
+    try:
+        replayed_energy = float(
+            driver.expectation(
+                ket, driver.get_qc_mpo(driver.h1e, driver.g2e), ket
+            )
+        )
+    except Exception as exc:
+        replay_warning = f"independent MPS energy replay failed: {exc!r}"
+
     one_pdm = np.asarray(driver.get_1pdm(ket, iprint=0))
     np.save(out_dir / "one_pdm.npy", one_pdm)
     hermitian = 0.5 * (one_pdm + one_pdm.T.conj())
@@ -389,6 +400,8 @@ def main() -> None:
     )
 
     warnings = []
+    if replay_warning:
+        warnings.append(replay_warning)
     correlation_path = None
     if not args.skip_correlations:
         try:
@@ -421,6 +434,12 @@ def main() -> None:
         "source_result_json": str(result_json),
         "source_run_id": meta.get("run_id"),
         "source_variational_energy": meta.get("latest_variational_energy"),
+        "replayed_energy": replayed_energy,
+        "energy_difference_from_source": (
+            None
+            if replayed_energy is None or meta.get("latest_variational_energy") is None
+            else replayed_energy - float(meta["latest_variational_energy"])
+        ),
         "config_hash": meta["config_hash"],
         "fcidump_path": str(fcidump),
         "fcidump_sha256": meta["fcidump_sha256"],

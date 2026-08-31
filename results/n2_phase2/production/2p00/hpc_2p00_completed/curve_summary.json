@@ -1,0 +1,45 @@
+{
+  "best_curve": [
+    {
+      "best_extrapolated_energy": null,
+      "best_variational_energy": -108.98513291221623,
+      "bond_length_angstrom": 2.0,
+      "converged": false,
+      "is_bound_only": true,
+      "ordering": "fiedler",
+      "peak_rss_bytes": 51557294080,
+      "result_path": "/home/hclau/quantum_chem/quantinuum-challenge-exec/results/classical_record_campaign/n2_2p00_dmrg_node2/R2p0000/fiedler_seed1234/result.json",
+      "seed": 1234,
+      "wall_time_s": 18664.636
+    }
+  ],
+  "contains_unconverged_points": true,
+  "finished_unix": 1787884868.33448,
+  "finite_grid_dissociation_difference_hartree": null,
+  "grid_minimum": {
+    "bond_length_angstrom": 2.0,
+    "energy_hartree": -108.98513291221623
+  },
+  "instance": "n2_14e_28o_ccpvdz",
+  "n_failures": 1,
+  "profile": "hpc_forward",
+  "quadratic_minimum": null,
+  "runs": [
+    {
+      "bond_length_angstrom": 2.0,
+      "converged": false,
+      "extrapolated_energy": null,
+      "extrapolation_uncertainty": null,
+      "final_variational_energy": null,
+      "latest_variational_energy": -108.98513291221623,
+      "ordering": "fiedler",
+      "peak_rss_bytes": 51557294080,
+      "result_path": "/home/hclau/quantum_chem/quantinuum-challenge-exec/results/classical_record_campaign/n2_2p00_dmrg_node2/R2p0000/fiedler_seed1234/result.json",
+      "seed": 1234,
+      "status": "partial",
+      "wall_time_s": 18664.636
+    }
+  ],
+  "schema_version": 2,
+  "started_unix": 1787866203.0739834
+}

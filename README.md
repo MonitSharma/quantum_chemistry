@@ -18,7 +18,7 @@ The objective is to obtain the strongest reproducible solutions to selected Quan
 | System | Our best result (Eh) | Classical reference (Eh) | Difference (mHa) | Scientific label |
 |---|---:|---:|---:|---|
 | 2Fe-2S | -116.605608991228 | -116.605425000000 | -0.183991 | CERTIFIED |
-| N2 3.00 A | -108.918726891166 | -108.961496200000 | 42.769309 | EXPLORATORY |
+| N2 3.00 A | -108.961456867634 | -108.961496200000 | 0.039332 | EXPLORATORY |
 | 4Fe-4S | -327.042702321164 | -327.175000000000 | 132.297679 | VALIDATED |
 <!-- GENERATED:HEADLINE_RESULTS:END -->
 

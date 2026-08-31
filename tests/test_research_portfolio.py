@@ -132,3 +132,24 @@ def test_documentation_quality_gate_passes():
     from scripts.reporting.validate_docs import main
 
     assert main() == 0
+
+
+def test_n2_phase2_canonical_geometry_contract_and_profile():
+    state = json.loads((ROOT / "results/project_state/CANONICAL_STATUS.json").read_text(encoding="utf-8"))
+    n2 = state["systems"]["n2"]
+    expected = {"0.80A", "0.90A", "1.00A", "1.10A", "1.20A", "1.50A", "2.00A", "2.50A", "3.00A"}
+    assert set(n2["geometries"]) == expected
+    assert all(record["NORB"] == 28 and record["NELEC"] == 14 and record["MS2"] == 0 for record in n2["geometries"].values())
+    reference = json.loads((ROOT / "benchmarks/reference_results/N2_QAT_REFERENCE.json").read_text(encoding="utf-8"))
+    assert set(reference["geometries"]) == expected
+    profile = json.loads((ROOT / "research/n2/phase2/production/n2_production_v1.json").read_text(encoding="utf-8"))
+    assert profile["profile_name"] == "n2_production_v1"
+    assert profile["bond_dimension_schedule"] == [250, 500, 1000, 1500, 2000]
+    assert profile["rss_safety_gate"]["required"] is True
+
+
+def test_n2_phase2_provenance_is_explicitly_unresolved():
+    audit = json.loads((ROOT / "results/n2_phase2/provenance/FCIDUMP_PROVENANCE_AUDIT.json").read_text(encoding="utf-8"))
+    certificate = json.loads((ROOT / "research/n2/certificates/HAMILTONIAN_PROVENANCE_3P00.json").read_text(encoding="utf-8"))
+    assert audit["verdict"] == "NOT_ESTABLISHED"
+    assert certificate["verdict"] == "NOT_ESTABLISHED"

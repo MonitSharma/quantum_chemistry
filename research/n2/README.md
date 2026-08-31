@@ -21,11 +21,11 @@ At each geometry the Hamiltonian is a separate object with its own integral file
 | 1.10 | `af0a4908...` | — | — | −109.2801599652 | −108.5349567395 | TrimCI exploratory |
 | 1.20 | `56d5e824...` | — | — | −109.2674326858 | — | Archived DMRG curve |
 | 1.50 | `1a9e570d...` | — | — | −109.1268025627 | −108.8564802825 | TrimCI exploratory |
-| 2.00 | `f36afb43...` | — | — | −108.9833551079 | — | Archived DMRG curve |
+| 2.00 | `f36afb43...` | — | — | **−108.9851329122** | — | HPC DMRG, M=2000, exploratory |
 | 2.50 | `373ed359...` | — | — | −108.9627323416 | — | Archived DMRG curve |
-| 3.00 | `ec6ce6ef...` | −108.9614962 | −108.9612287 | −108.9612723893† | −108.9187268912 | Active comparison point |
+| 3.00 | `ec6ce6ef...` | −108.9614962 | −108.9612287 | **−108.9614568676** | −108.9187268912 | HPC DMRG, M=2000, exploratory |
 
-The DMRG values from 0.80–3.00 Å are an archived curve diagnostic. The dagger marks the separate 3.00 Å `hpc_record` value retained in the canonical status; the difference between that point and the archived curve is a provenance issue to resolve before treating the curve as a single production dataset. Full hashes are in [the geometry manifest](../../results/weekend_budget_sqd/HAMILTONIAN_MANIFEST.json).
+The 0.80–2.50 Å values remain archived curve diagnostics. The 2.00 Å and 3.00 Å values above are separate live-hash HPC runs and are exploratory, not convergence certificates. The historical `5c80...` versus live `ec6ce6...` 3.00 Å provenance equivalence remains not established. Full hashes are in [the geometry manifest](../../results/weekend_budget_sqd/HAMILTONIAN_MANIFEST.json), with the detailed [provenance audit](phase2/provenance/README.md).
 
 ## B. Benchmark definition
 
@@ -44,9 +44,9 @@ There is not yet a family-wide certified result. The current promoted value is a
 
 | Quantity | Value |
 |---|---|
-| Our best exploratory energy, 3.00 Å | **−108.9187268912 Ha** |
+| Our best exploratory energy, 3.00 Å | **−108.9614568676 Ha** |
 | External HCI benchmark, 3.00 Å | −108.9614962 Ha |
-| Difference, ours − HCI | +42.769 mHa |
+| Difference, ours − HCI | +0.039332 mHa |
 | Variational | Yes, for the selected-space result |
 | Solver converged | No |
 | Certified | No |
@@ -58,8 +58,9 @@ The next scientific gate is a geometry-indexed, replayable comparison using matc
 
 | Method | Best recorded value | Scale | Outcome |
 |---|---:|---|---|
-| TrimCI, `K=10k` | **−108.9187268912 Ha** | 3.00 Å selected space | Exploratory; not certified |
-| DMRG/MPS pilot | −108.9612723893 Ha | `M=1000`, 3.00 Å | Historical pilot; not a family certificate |
+| DMRG/MPS HPC run | **−108.9614568676 Ha** | `M=2000`, 3.00 Å | Exploratory; unconverged |
+| DMRG/MPS HPC run | −108.9851329122 Ha | `M=2000`, 2.00 Å | Exploratory; unconverged |
+| TrimCI, `K=10k` | −108.9187268912 Ha | 3.00 Å selected space | Historical exploratory; superseded as headline |
 | External HCI | −108.9614962 Ha | 3.00 Å | Accepted classical reference |
 | External HI-VQE | −108.9612287 Ha | 3.00 Å | Accepted quantum/hybrid reference |
 | Retained-MPS analysis | — | Representation study | Planned for Phase 2 |

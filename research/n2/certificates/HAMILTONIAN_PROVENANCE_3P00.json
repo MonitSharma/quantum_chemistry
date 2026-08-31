@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "system": "N2",
+  "geometry": "3.00A",
+  "verdict": "NOT_ESTABLISHED",
+  "summary": "The completed HPC DMRG run used the live ec6ce6... FCIDUMP. The historical 5c80... bytes were not found, so physical equivalence cannot be claimed.",
+  "evidence": "../../results/n2_phase2/provenance/FCIDUMP_PROVENANCE_AUDIT.json",
+  "live_sha256": "ec6ce6eff33f73f521004a919fcbd8e2d38601fa0df44892529ce306a3862d0e",
+  "historical_sha256": "5c80d819ebedf73bfdc3c2a9c9507378aad82a15dd9b27096812194fee47e4fb",
+  "historical_bytes_available": false
+}
