@@ -8,6 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 FILES = (
     ROOT / "README.md",
+    ROOT / "STATUS.md",
     ROOT / "REPRODUCIBILITY.md",
     ROOT / "methods/README.md",
     ROOT / "scripts/README.md",

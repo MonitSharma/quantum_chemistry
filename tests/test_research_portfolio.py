@@ -104,3 +104,22 @@ def test_generated_reporting_outputs_match_canonical_state():
     for name in PROGRAMMES:
         generated = ROOT / "generated" / f"{name}_results.md"
         assert generated.read_text(encoding="utf-8") == system_page(name, data["systems"][name])
+
+
+def test_root_status_is_current_and_uses_canonical_navigation():
+    status = (ROOT / "STATUS.md").read_text(encoding="utf-8")
+    assert "results/project_state/CANONICAL_STATUS.json" in status
+    assert "research/2fe2s/STATUS.md" in status
+    assert "research/n2/STATUS.md" in status
+    assert "research/4fe4s/STATUS.md" in status
+    assert "docs/archive/legacy_budget_sqd_status.md" in status
+    for stale_path in ("research/2Fe-2S/", "research/N2/", "research/4Fe-4S/"):
+        assert stale_path not in status
+
+
+def test_root_readme_uses_case_correct_programme_links():
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    for path in ("research/2fe2s/", "research/n2/", "research/4fe4s/"):
+        assert path in readme
+    for stale_path in ("research/2Fe-2S/", "research/N2/", "research/4Fe-4S/"):
+        assert stale_path not in readme
