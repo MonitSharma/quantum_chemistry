@@ -214,7 +214,7 @@ def main() -> int:
     replication = load("emulator_replication.json")
     if replication.get("target") != "Helios-1E" or replication.get("identical_hugr") is not True or replication.get("retuning") is not False:
         errors.append("independent replication provenance is incomplete")
-    if (OUT / "pending_hardware_submission.json").exists() or Path("approvals/ALLOW_FE2S2_BUDGET_SQD_HARDWARE.txt").exists():
+    if (OUT / "pending_hardware_submission.json").exists() or Path("docs/operations/approvals/ALLOW_FE2S2_BUDGET_SQD_HARDWARE.txt").exists():
         errors.append("hardware approval or pending submission artifact exists")
     for helper_name in (
         "run_helios_1e_campaign.py",

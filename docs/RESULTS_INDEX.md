@@ -7,7 +7,8 @@ certified variational result `rho = -116.60560899122787 Eh`, with a durable
 normalized CI vector and fresh Hamiltonian-action replay. This is a one-sided
 bound, not an exact or fully converged eigenvalue claim. See the complete
 [closeout evidence package](../results/2fe2s_classical_closeout/),
-[FINDINGS.md](../FINDINGS.md), and [FINDINGS.json](../FINDINGS.json).
+[canonical project state](../results/project_state/CANONICAL_STATUS.json) and the
+[closeout evidence package](../results/2fe2s_classical_closeout/).
 
 This is the navigation page for the evidence on `main`. It separates scientific strata and distinguishes completed results from pending or historical material.
 

@@ -13,7 +13,7 @@ from lucj import build_lucj
 
 def main():
     print("Loading 56-qubit N2 parameters from NPZ...")
-    data = np.load("analysis_56q/n2_56q_real.npz")
+    data = np.load("results/historical/root_legacy/analysis_56q/n2_56q_real.npz")
     
     norb = int(data["norb"])
     nelec = tuple(data["nelec"])
@@ -75,7 +75,7 @@ def main():
     
     print(f"Successfully sampled {len(shots_arr)} shots on N2 56q using tensornet-mps!")
     
-    out_dir = "analysis_56q/gpu_mps_results"
+    out_dir = "results/historical/root_legacy/analysis_56q/gpu_mps_results"
     os.makedirs(out_dir, exist_ok=True)
     np.save(os.path.join(out_dir, "raw_shots.npy"), shots_arr)
     print(f"Saved raw shots to {out_dir}/raw_shots.npy")

@@ -54,7 +54,7 @@ variational energy is `-108.98513296418952 Eh` with final sweep-to-sweep deltas 
 **There is an unresolved FCIDUMP provenance conflict. Resolve it before spending another
 node-hour on production DMRG.**
 
-`N2_quantum_approach.md` line 25 states the frozen 3.00 Å FCIDUMP in use is:
+The archived N2 approach record states the frozen 3.00 Å FCIDUMP in use is:
 
 ```
 5c80d819ebedf73bfdc3c2a9c9507378aad82a15dd9b27096812194fee47e4fb
@@ -107,7 +107,7 @@ should also be read as a provenance signal.
    - compare `norb`, `nelec`, `ms2`, `orbsym`
 4. **Decision rule:**
    - If the integrals are numerically identical → provenance is fine. Record the audit as a
-     JSON artifact, fix `N2_quantum_approach.md` to cite both hashes and explain the
+     JSON artifact, update the archived approach record to cite both hashes and explain the
      relationship, and continue.
    - If they differ at all → **the current 3.00 Å campaign is running against the wrong
      Hamiltonian.** Stop, report immediately, and do not restart production until the correct
@@ -120,7 +120,7 @@ paths, all comparison metrics, the git SHA of the audit code, and a plain-langua
 
 ### Task 2 — Commit the production profile to version control
 
-`N2_quantum_approach.md` specifies a profile named **`hpc_record`**:
+The archived N2 approach record specifies a profile named **`hpc_record`**:
 
 ```
 forward M   : 500, 1000, 2000, 3000, 4000

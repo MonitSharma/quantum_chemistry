@@ -11,7 +11,7 @@ from run_reduced import postselect_energy
 
 def main():
     print("Loading 56-qubit N2 parameters from NPZ...")
-    data_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "analysis_56q", "n2_56q_real.npz"))
+    data_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "results", "historical", "root_legacy", "analysis_56q", "n2_56q_real.npz"))
     data = np.load(data_path)
     
     norb = int(data["norb"])

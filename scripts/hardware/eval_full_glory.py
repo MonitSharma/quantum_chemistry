@@ -69,12 +69,12 @@ def evaluate_molecule(name, npz_path, shots_path):
 
 def main():
     # 1. 2Fe-2S
-    fe2s2_npz = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "analysis_fe2s2", "fe2s2_40q_rhf_basis.npz"))
+    fe2s2_npz = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "results", "historical", "root_legacy", "analysis_fe2s2", "fe2s2_40q_rhf_basis.npz"))
     fe2s2_shots = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "analysis", "ibm_results", "fe2s2_4000_shots.npy"))
     evaluate_molecule("2Fe-2S (40 Qubits)", fe2s2_npz, fe2s2_shots)
     
     # 2. N2
-    n2_npz = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "analysis_56q", "n2_56q_real.npz"))
+    n2_npz = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "results", "historical", "root_legacy", "analysis_56q", "n2_56q_real.npz"))
     n2_shots = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "analysis", "ibm_results", "n2_4000_shots.npy"))
     evaluate_molecule("N2 (56 Qubits)", n2_npz, n2_shots)
 

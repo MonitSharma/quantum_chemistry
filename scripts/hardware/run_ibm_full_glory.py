@@ -60,11 +60,11 @@ def main():
     print(f"Selected Backend: {backend.name} (Qubits: {backend.num_qubits})")
     
     # 1. 2Fe-2S (40q)
-    fe2s2_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "analysis_fe2s2", "fe2s2_spanning_r1.qpy"))
+    fe2s2_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "results", "historical", "root_legacy", "analysis_fe2s2", "fe2s2_spanning_r1.qpy"))
     qc_fe2s2 = prepare_fe2s2_circuit(fe2s2_path, "2Fe-2S")
     
     # 2. N2 (56q)
-    n2_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "analysis_56q", "n2_56q_real.npz"))
+    n2_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "results", "historical", "root_legacy", "analysis_56q", "n2_56q_real.npz"))
     qc_n2 = prepare_circuit(n2_path, "N2", reps=1)
     
     print("\nTranspiling circuits for IBM Heavy-Hex (Optimization Level 3)...")

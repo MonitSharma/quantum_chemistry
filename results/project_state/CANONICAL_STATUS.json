@@ -26,12 +26,12 @@
         "commit": "e4a922f447dbcc10a994a2a2ca8c86cf4a5989e1"
       },
       "accepted_external": {
-        "classical": {"method": "HCI", "energy_eh": -116.605425, "issue": 187, "source": "https://github.com/Quantinuum/quantinuum-challenge/issues/187"},
-        "quantum_hybrid": {"method": "HI-VQE", "energy_eh": -116.6046821, "issue": 114, "source": "https://github.com/Quantinuum/quantinuum-challenge/issues/114"}
+        "classical": {"method": "HCI", "energy_eh": -116.605425, "scientific_label": "VALIDATED", "issue": 187, "source": "https://github.com/Quantinuum/quantinuum-challenge/issues/187"},
+        "quantum_hybrid": {"method": "HI-VQE", "energy_eh": -116.6046821, "scientific_label": "VALIDATED", "issue": 114, "source": "https://github.com/Quantinuum/quantinuum-challenge/issues/114"}
       },
       "best_known_literature": {"energy_eh": null, "source": null},
-      "our_best_certified": {"energy_eh": -116.60560899122787, "method": "PySCF direct_spin0 with independent Rayleigh replay", "variational": true, "converged": false, "residual": 9.524221061736138e-05, "wavefunction_or_vector": true, "evidence": "results/2fe2s_classical_closeout/RAYLEIGH_CERTIFICATE.json"},
-      "our_best_exploratory": {"energy_eh": -116.60560902656542, "method": "PySCF direct FCI", "variational": false, "converged": false, "residual": null, "wavefunction_or_vector": false, "evidence": "FINDINGS.json"},
+      "our_best_certified": {"energy_eh": -116.60560899122787, "method": "PySCF direct_spin0 with independent Rayleigh replay", "scientific_label": "CERTIFIED", "variational": true, "converged": false, "residual": 9.524221061736138e-05, "wavefunction_or_vector": true, "evidence": "results/2fe2s_classical_closeout/RAYLEIGH_CERTIFICATE.json"},
+      "our_best_exploratory": {"energy_eh": -116.60560902656542, "method": "PySCF direct FCI", "scientific_label": "SUPERSEDED", "variational": false, "converged": false, "residual": null, "wavefunction_or_vector": false, "evidence": "docs/archive/root_legacy/FINDINGS.json"},
       "current_state": "2FE2S_CLASSICAL_VARIATIONAL_RECORD_CERTIFIED",
       "phase_1": {
         "state": "COMPLETE",
@@ -75,12 +75,12 @@
       },
       "qat_snapshot": {"sha256": "ec6ce6eff33f73f521004a919fcbd8e2d38601fa0df44892529ce306a3862d0e", "manifest": "results/weekend_budget_sqd/HAMILTONIAN_MANIFEST.json", "commit": "e4a922f447dbcc10a994a2a2ca8c86cf4a5989e1"},
       "accepted_external": {
-        "classical": {"method": "HCI", "energy_eh": -108.9614962, "geometry_angstrom": 3.0, "issue": 188, "source": "https://github.com/Quantinuum/quantinuum-challenge/issues/188"},
-        "quantum_hybrid": {"method": "HI-VQE", "energy_eh": -108.9612287, "geometry_angstrom": 3.0, "issue": 115, "source": "https://github.com/Quantinuum/quantinuum-challenge/issues/115"}
+        "classical": {"method": "HCI", "energy_eh": -108.9614962, "scientific_label": "VALIDATED", "geometry_angstrom": 3.0, "issue": 188, "source": "https://github.com/Quantinuum/quantinuum-challenge/issues/188"},
+        "quantum_hybrid": {"method": "HI-VQE", "energy_eh": -108.9612287, "scientific_label": "VALIDATED", "geometry_angstrom": 3.0, "issue": 115, "source": "https://github.com/Quantinuum/quantinuum-challenge/issues/115"}
       },
       "best_known_literature": {"energy_eh": null, "source": null},
       "our_best_certified": {"energy_eh": null, "method": null, "variational": null, "converged": null, "residual": null, "wavefunction_or_vector": false, "evidence": null},
-      "our_best_exploratory": {"energy_eh": -108.9187268911662, "method": "TrimCI_K10k at 3.00A", "variational": true, "converged": false, "residual": null, "wavefunction_or_vector": false, "evidence": "results/weekend_budget_sqd/trimci_2fe_k10k/../n2_3p00_k10k/result.json"},
+      "our_best_exploratory": {"energy_eh": -108.9187268911662, "method": "TrimCI_K10k at 3.00A", "scientific_label": "EXPLORATORY", "variational": true, "converged": false, "residual": null, "wavefunction_or_vector": false, "evidence": "results/weekend_budget_sqd/trimci_2fe_k10k/../n2_3p00_k10k/result.json"},
       "current_state": "geometry_family_provenance_frozen",
       "current_blocker": "The programme mixes geometry-specific active-space references and has no single replayable certified production result.",
       "next_experiment": "Freeze one geometry-indexed manifest and validate matched classical/quantum sectors before scaling.",
@@ -92,15 +92,15 @@
       "fcidump": {"canonical_path": null, "sha256": "6ab501c86d32d01d2194a7dbc74260483985f803f09bd032375633aef258a3af", "header": {"NORB": 36, "NELEC": 54, "MS2": 0, "Nalpha": 27, "Nbeta": 27}, "source": "live QAT snapshot recorded in results/weekend_budget_sqd/HAMILTONIAN_MANIFEST.json", "historical_hashes": ["4ef1d5750ddd9896bb418c5cec7ce89df4fe6da92c8ff772d4c5e19d06cd0e53"]},
       "qat_snapshot": {"sha256": "6ab501c86d32d01d2194a7dbc74260483985f803f09bd032375633aef258a3af", "manifest": "results/weekend_budget_sqd/HAMILTONIAN_MANIFEST.json", "commit": "e4a922f447dbcc10a994a2a2ca8c86cf4a5989e1"},
       "accepted_external": {
-        "classical": {"method": "TrimCI", "energy_eh": -327.175, "issue": 58, "source": "https://github.com/Quantinuum/quantinuum-challenge/issues/58"},
-        "quantum_hybrid": {"method": "SQD with circuit and orbital optimization", "energy_eh": -326.913, "issue": 8, "source": "https://github.com/Quantinuum/quantinuum-challenge/issues/8"}
+        "classical": {"method": "TrimCI", "energy_eh": -327.175, "scientific_label": "VALIDATED", "issue": 58, "source": "https://github.com/Quantinuum/quantinuum-challenge/issues/58"},
+        "quantum_hybrid": {"method": "SQD with circuit and orbital optimization", "energy_eh": -326.913, "scientific_label": "VALIDATED", "issue": 8, "source": "https://github.com/Quantinuum/quantinuum-challenge/issues/8"}
       },
       "best_known_literature": {"energy_eh": null, "source": null},
       "our_best_certified": {"energy_eh": null, "method": null, "variational": null, "converged": null, "residual": null, "wavefunction_or_vector": false, "evidence": null},
-      "our_best_exploratory": {"energy_eh": -327.0724849889195, "method": "TrimCI_K10k PT2 estimate", "variational": false, "converged": false, "residual": null, "wavefunction_or_vector": false, "evidence": "results/full_trimci_coo/qat_4fe4s_k10k/summary.json"},
+      "our_best_exploratory": {"energy_eh": -327.0427023211641, "method": "TrimCI full-COO K=10,000 with strict replay", "scientific_label": "VALIDATED", "variational": true, "converged": true, "residual": 5.033e-13, "wavefunction_or_vector": true, "evidence": "docs/full_trimci_coo/STRICT_SELECTED_SPACE_CERTIFICATION.md"},
       "current_state": "classical_first_hold",
-      "current_blocker": "The best available value is a PT2 estimate or unconverged DMRG, not a replayable variational certificate.",
-      "next_experiment": "Build the certified classical baseline and persist its vector/residual before any quantum work.",
+      "current_blocker": "The best replayable result is a 10,000-determinant selected-space certificate, still 132.298 mHa above the external TrimCI reference; a scalable representation or solver architecture is required.",
+      "next_experiment": "Design a scalable selected-CI/DMRG baseline with a larger representation, persisted vector, independent replay, residual, and resource accounting before any quantum work.",
       "resources": {"hpc": {"used": true, "summary": "TrimCI K10k and DMRG M=500 results recorded."}, "qpu": {"used": false, "hqc": 0}}
     }
   }

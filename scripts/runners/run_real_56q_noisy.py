@@ -47,11 +47,11 @@ print(f"Result data: {cost_data}")
 # Note: energy calculation needs the Hamiltonian. The result from Guppy is usually just the shots (measurements).
 # In `run_n2_56q.py`, they do post-processing on the shots to calculate energy.
 # I'll save the raw results to a file for now.
-with open("analysis_56q/real_56q_noisy_results.json", "w") as f:
+with open("results/historical/root_legacy/analysis_56q/real_56q_noisy_results.json", "w") as f:
     json.dump({
         "job_ref": str(job_ref),
         "status": "completed",
         "result_preview": str(cost_data)[:500]
     }, f, indent=2)
 
-print("Saved raw results to analysis_56q/real_56q_noisy_results.json")
+print("Saved raw results to results/historical/root_legacy/analysis_56q/real_56q_noisy_results.json")
