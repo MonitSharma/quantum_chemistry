@@ -147,10 +147,11 @@ def test_c4_source_launcher_refuses_overwrite(tmp_path):
         output.rmdir()
 
 
-def test_c4_k10_launcher_requires_frozen_source(tmp_path):
+def test_c4_k10_launcher_accepts_frozen_source_in_dry_run(tmp_path):
     result = subprocess.run(["bash", "-c", "CONTROL=C4_ASCI_CIPSI SEED=0 TARGET=10000 QAT_B7_OUT=\"$PWD/.c4-k10-test\" bash scripts/qat_phase_b7/run_server_controls.sh"], cwd=ROOT, capture_output=True, text=True)
-    assert result.returncode != 0
-    assert "missing control artifact" in result.stderr
+    assert result.returncode == 0
+    assert "DRY-RUN:" in result.stdout
+    assert "run_control_recovery.py" in result.stdout
 
 
 def test_c4_integral_sha_is_fail_closed(monkeypatch, tmp_path):
