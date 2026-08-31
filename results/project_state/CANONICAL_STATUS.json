@@ -33,9 +33,24 @@
       "our_best_certified": {"energy_eh": -116.60560899122787, "method": "PySCF direct_spin0 with independent Rayleigh replay", "variational": true, "converged": false, "residual": 9.524221061736138e-05, "wavefunction_or_vector": true, "evidence": "results/2fe2s_classical_closeout/RAYLEIGH_CERTIFICATE.json"},
       "our_best_exploratory": {"energy_eh": -116.60560902656542, "method": "PySCF direct FCI", "variational": false, "converged": false, "residual": null, "wavefunction_or_vector": false, "evidence": "FINDINGS.json"},
       "current_state": "2FE2S_CLASSICAL_VARIATIONAL_RECORD_CERTIFIED",
+      "phase_1": {
+        "state": "COMPLETE",
+        "variational_record": "CERTIFIED",
+        "hamiltonian_provenance": "PASS",
+        "wavefunction_preservation": "PASS",
+        "independent_rayleigh_replay": "PASS",
+        "particle_number_rdm_checks": "PASS",
+        "spin_check": "PASS",
+        "bounded_continuation": "NO IMPROVEMENT",
+        "numerical_eigensolver_convergence": "NOT ESTABLISHED",
+        "max_space_18_escalation": "NOT JUSTIFIED UNDER THIS PROTOCOL",
+        "further_record_seeking": "STOP",
+        "future_high_memory_fci_convergence_study": "DEFERRED / OPTIONAL",
+        "primary_future_role": "GROUND-TRUTH ALGORITHM CALIBRATION SYSTEM"
+      },
       "numerical_convergence": "OPEN_NONPRIORITY",
       "current_blocker": "The max_space=16 warm-start did not lower the independently replayed residual below 9.52e-5; tighter finite-CAS convergence and a two-sided spectral enclosure remain open questions.",
-      "next_experiment": "Primary: Use the certified full-CAS vector as the ground-truth calibration reference for determinant-selection, compression, orbital-basis, ML-proposal, and residual-sampling studies. Deferred: If tighter numerical FCI convergence later becomes scientifically necessary, reopen as a distinct high-memory eigensolver study rather than continuing the max_space=16→18 ladder.",
+      "next_experiment": "Phase 2: Freeze N2 geometry-indexed provenance and begin retained-MPS/representation analysis. Keep 2Fe production work frozen and use its certified full-CAS vector as the ground-truth calibration system for determinant-selection, compression, orbital-basis, ML-proposal, and residual-sampling studies. Deferred: If tighter numerical FCI convergence later becomes scientifically necessary, reopen as a distinct high-memory eigensolver study.",
       "resources": {"hpc": {"used": true, "summary": "LHC-104-070; 18 physical threads, NUMA node 3, 90 GB limit, peak RSS 71.9 GB."}, "qpu": {"used": false, "hqc": 0}}
     },
     "n2": {
