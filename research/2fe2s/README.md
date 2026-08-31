@@ -69,3 +69,13 @@ We have established a normalized trial state whose independently evaluated Rayle
 - [Campaign closeout](../../docs/BUDGET_SQD_2FE2S_FINAL_QAT_CAMPAIGN_REPORT.md)
 
 For the research plan, reproduction instructions, and lane summaries, see [STATUS.md](STATUS.md), [METHODS.md](METHODS.md), and [REPRODUCE.md](REPRODUCE.md).
+
+## Curated primary figures
+
+These five figures are the programme-level visual summary; the larger historical plot inventory remains archived in its original result directories.
+
+- [Energy ladder](figures/energy_ladder.png)
+- [Convergence toward final energy](figures/convergence_to_final_energy.png)
+- [Representation size versus energy error](figures/representation_size_vs_error.png)
+- [Historical sampler closeout](figures/sampler_closeout.png)
+- [Recorded resources versus achieved error](figures/resources_vs_error.png)

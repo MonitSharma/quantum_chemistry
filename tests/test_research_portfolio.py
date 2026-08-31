@@ -12,6 +12,13 @@ N2_FIGURES = (
     "n2_bond_dimension.png",
     "n2_discarded_weight.png",
 )
+PRIMARY_2FE_FIGURES = (
+    "energy_ladder.png",
+    "convergence_to_final_energy.png",
+    "representation_size_vs_error.png",
+    "sampler_closeout.png",
+    "resources_vs_error.png",
+)
 README_SECTIONS = (
     "## A. What is the problem?",
     "## B. Benchmark definition",
@@ -45,3 +52,11 @@ def test_n2_has_geometry_centric_records_and_figures():
         assert f"R = {distance} Å" in geometries
     for figure in N2_FIGURES:
         assert (ROOT / "research" / "n2" / "figures" / figure).is_file(), f"missing N2 figure {figure}"
+
+
+def test_2fe_has_curated_primary_figures():
+    readme = (ROOT / "research" / "2fe2s" / "README.md").read_text(encoding="utf-8")
+    assert "## Curated primary figures" in readme
+    for figure in PRIMARY_2FE_FIGURES:
+        assert figure in readme
+        assert (ROOT / "research" / "2fe2s" / "figures" / figure).is_file(), f"missing 2Fe figure {figure}"
