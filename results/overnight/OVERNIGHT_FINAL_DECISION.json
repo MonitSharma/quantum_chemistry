@@ -1,0 +1,27 @@
+{
+  "status": "COMPLETE_WITH_GATES_RECORDED",
+  "start_commit": "545c7758a866c66fbac2d79914dfa41b5f3398b0",
+  "scientific_execution_head": "19f2b8b6ccc38d1c92918dfd47fd1dcb665406ef",
+  "test_audit_head": "31837f78744f24a6574218723ec1ee345452e77b",
+  "current_development_head": "ef43f0604b33e53578cf45660ae77f32d9cd94b2",
+  "execution_shas": ["19f2b8b6ccc38d1c92918dfd47fd1dcb665406ef", "31837f78744f24a6574218723ec1ee345452e77b"],
+  "strict_certification": {
+    "4fe4s_k10k": {"status": "PASS", "energy_eh": -327.0427023211641, "residual_norm": 5.033e-13},
+    "2fe2s_k10k": {"status": "PASS", "energy_eh": -116.43163051966366, "residual_norm": 7.332e-14},
+    "n2_1_10_k1k": {"status": "PASS", "energy_eh": -108.92377831409783, "residual_norm": 6.893e-14},
+    "n2_2_00_k1k": {"status": "PASS", "energy_eh": -108.91727800520293, "residual_norm": 9.952e-14},
+    "n2_3_00_k1k": {"status": "PASS", "reported_energy_eh": -108.79663834649212, "pt2_energy_eh": -108.92006062844473, "energy_eh": -108.7966409586684, "residual_norm": 8.571e-14, "input_fcidump_sha256": "ec6ce6eff33f73f521004a919fcbd8e2d38601fa0df44892529ce306a3862d0e", "execution_commit": "19f2b8b6ccc38d1c92918dfd47fd1dcb665406ef"}
+  },
+  "four_fe_comparability": {"status": "UNRESOLVED", "claim": "valid full-COO numerical result; external method/scale comparability not certified"},
+  "two_fe": {"best_diagnostic": "seed7_eff04", "best_strict_energy_eh": -116.44337566441314, "k50": "HOLD"},
+  "two_fe_core_size_study": {"status": "PASS", "k50_projected_energy_eh": -116.32786558217525, "k100_projected_energy_eh": -116.36171200435201, "k250_projected_energy_eh": -116.38645169386206, "coefficient_mass_k50_k100_k250": [0.7906837881596198, 0.8507087391362828, 0.9155125074170816], "working_core": "K100"},
+  "prospective_ra": {"status": "PASS_CORE_ONLY_GENERATION", "candidate_pool_size": 436031, "best_method": "multireference_en_pt2", "gains_mha_B100_B250_B500_B1000": [26.155, 35.121, 41.917, 48.960], "candidate_generation_used_full_tail": false},
+  "circuit": {"status": "BUILT_AND_IDEAL_SAMPLED", "qubits": 40, "logical_two_qubit_interactions": 24, "state_preparation": "classical_mixture_from_core_coefficient_probabilities", "simulator": "internal_sparse_ideal_shot_sampler_not_provider_emulator"},
+  "utility": {"ideal_quantum_gains_mha_B100_B250_B500_B1000": [0.058861, 0.049984, 0.058976, 0.059988], "classical_gains_mha_B100_B250_B500_B1000": [26.155, 35.121, 41.917, 48.960], "provider_preflight": "NO_GO"},
+  "provider": {"decision": "NO_GO", "provider_calls": 0, "emulator_hqc": 0, "physical_hqc": 0},
+  "afqmc": {"status": "AFQMC_NOT_YET_INTEGRATED", "ipie_version": "0.7.1", "production_run": false},
+  "n2_generalization": {"status": "PASS_INTERNAL_THREE_POINT_STRICT_VALIDATION", "external_accuracy_claim": false, "points": [1.10, 2.00, 3.00]},
+  "test_audit": "results/overnight/HPC_TEST_AUDIT.json",
+  "archive": {"path": "/home/hclau/quantum_chem/archives/overnight_completed_20260826/budget_sqd_overnight_20260826_202300.tar.gz", "sha256": "ce5844dc3706dd6692e6acd9e5bde9bcf607af3c9be5cf0545042527eaf53ffc", "tar_readback": "PASS"},
+  "next_morning_decision": "Use K100 plus prospective multireference EN/PT2; keep provider preflight and K50 on HOLD/NO-GO; resolve 4Fe external protocol convention before any external accuracy claim."
+}

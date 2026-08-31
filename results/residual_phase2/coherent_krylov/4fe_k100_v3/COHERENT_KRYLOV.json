@@ -1,0 +1,458 @@
+{
+  "architecture": "COHERENT_RESIDUAL_KRYLOV_SAMPLER",
+  "circuit_manifest": {
+    "gate_counts_are_logical": true,
+    "hamiltonian_transition_layers": "one logical two-level transition operation per retained off-diagonal H element",
+    "provider_compilation_performed": false,
+    "state_prep_1q_gates_total_over_clusters": 11,
+    "state_prep_2q_gates_total_over_clusters": 11,
+    "state_prep_ancillas": 0,
+    "state_preparation": "binary-tree signed amplitude preparation on determinant-register basis"
+  },
+  "cluster_selection_rules": [
+    "largest signed projected-ground-state amplitudes"
+  ],
+  "cluster_sizes_tested": [
+    2,
+    4,
+    8
+  ],
+  "core_energy_eh": -326.9673119996489,
+  "core_k": 100,
+  "emulator_hqc": 0,
+  "evolution_method": "sparse exact expm_multiply reference for short-time H evolution",
+  "fcidump_sha256": "6ab501c86d32d01d2194a7dbc74260483985f803f09bd032375633aef258a3af",
+  "frozen_dimensionless_times_tau": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "n_qubits_logical": 72,
+  "physical_hqc": 0,
+  "provider_calls": 0,
+  "results": [
+    {
+      "cluster_k": 2,
+      "external_probability": 0.00023273579881824452,
+      "ideal_sampling": [
+        {
+          "budget": 100,
+          "energy_eh": -327.0013709898406,
+          "gain_mha": 34.05899019168146,
+          "novel_fraction": 1.0,
+          "sector_valid_fraction": 0.00021,
+          "shots": 100000,
+          "unique_valid_external": 20
+        },
+        {
+          "budget": 250,
+          "energy_eh": -327.0013709898406,
+          "gain_mha": 34.05899019168146,
+          "novel_fraction": 1.0,
+          "sector_valid_fraction": 0.00021,
+          "shots": 100000,
+          "unique_valid_external": 20
+        },
+        {
+          "budget": 500,
+          "energy_eh": -327.0013709898406,
+          "gain_mha": 34.05899019168146,
+          "novel_fraction": 1.0,
+          "sector_valid_fraction": 0.00021,
+          "shots": 100000,
+          "unique_valid_external": 20
+        },
+        {
+          "budget": 1000,
+          "energy_eh": -327.0013709898406,
+          "gain_mha": 34.05899019168146,
+          "novel_fraction": 1.0,
+          "sector_valid_fraction": 0.00021,
+          "shots": 100000,
+          "unique_valid_external": 20
+        }
+      ],
+      "lambda_scale": 5.7139799291561735,
+      "state_norm": 1.0000000000000007,
+      "tau": 0.25,
+      "time": 0.04375234129268623
+    },
+    {
+      "cluster_k": 2,
+      "external_probability": 0.0009302532471663931,
+      "ideal_sampling": [
+        {
+          "budget": 100,
+          "energy_eh": -327.14988867462966,
+          "gain_mha": 182.57667498073715,
+          "novel_fraction": 1.0,
+          "sector_valid_fraction": 0.00083,
+          "shots": 100000,
+          "unique_valid_external": 62
+        },
+        {
+          "budget": 250,
+          "energy_eh": -327.14988867462966,
+          "gain_mha": 182.57667498073715,
+          "novel_fraction": 1.0,
+          "sector_valid_fraction": 0.00083,
+          "shots": 100000,
+          "unique_valid_external": 62
+        },
+        {
+          "budget": 500,
+          "energy_eh": -327.14988867462966,
+          "gain_mha": 182.57667498073715,
+          "novel_fraction": 1.0,
+          "sector_valid_fraction": 0.00083,
+          "shots": 100000,
+          "unique_valid_external": 62
+        },
+        {
+          "budget": 1000,
+          "energy_eh": -327.14988867462966,
+          "gain_mha": 182.57667498073715,
+          "novel_fraction": 1.0,
+          "sector_valid_fraction": 0.00083,
+          "shots": 100000,
+          "unique_valid_external": 62
+        }
+      ],
+      "lambda_scale": 5.7139799291561735,
+      "state_norm": 1.0,
+      "tau": 0.5,
+      "time": 0.08750468258537246
+    },
+    {
+      "cluster_k": 2,
+      "external_probability": 0.002090485190357005,
+      "ideal_sampling": [
+        {
+          "budget": 100,
+          "energy_eh": -327.1907085040243,
+          "gain_mha": 223.39650437538694,
+          "novel_fraction": 1.0,
+          "sector_valid_fraction": 0.00209,
+          "shots": 100000,
+          "unique_valid_external": 100
+        },
+        {
+          "budget": 250,
+          "energy_eh": -327.1911456935951,
+          "gain_mha": 223.83369394617603,
+          "novel_fraction": 1.0,
+          "sector_valid_fraction": 0.00209,
+          "shots": 100000,
+          "unique_valid_external": 102
+        },
+        {
+          "budget": 500,
+          "energy_eh": -327.1911456935951,
+          "gain_mha": 223.83369394617603,
+          "novel_fraction": 1.0,
+          "sector_valid_fraction": 0.00209,
+          "shots": 100000,
+          "unique_valid_external": 102
+        },
+        {
+          "budget": 1000,
+          "energy_eh": -327.1911456935951,
+          "gain_mha": 223.83369394617603,
+          "novel_fraction": 1.0,
+          "sector_valid_fraction": 0.00209,
+          "shots": 100000,
+          "unique_valid_external": 102
+        }
+      ],
+      "lambda_scale": 5.7139799291561735,
+      "state_norm": 1.0,
+      "tau": 0.75,
+      "time": 0.1312570238780587
+    },
+    {
+      "cluster_k": 4,
+      "external_probability": 0.00022980150117943705,
+      "ideal_sampling": [
+        {
+          "budget": 100,
+          "energy_eh": -327.01666668232514,
+          "gain_mha": 49.354682676209904,
+          "novel_fraction": 1.0,
+          "sector_valid_fraction": 0.00025,
+          "shots": 100000,
+          "unique_valid_external": 18
+        },
+        {
+          "budget": 250,
+          "energy_eh": -327.01666668232514,
+          "gain_mha": 49.354682676209904,
+          "novel_fraction": 1.0,
+          "sector_valid_fraction": 0.00025,
+          "shots": 100000,
+          "unique_valid_external": 18
+        },
+        {
+          "budget": 500,
+          "energy_eh": -327.01666668232514,
+          "gain_mha": 49.354682676209904,
+          "novel_fraction": 1.0,
+          "sector_valid_fraction": 0.00025,
+          "shots": 100000,
+          "unique_valid_external": 18
+        },
+        {
+          "budget": 1000,
+          "energy_eh": -327.01666668232514,
+          "gain_mha": 49.354682676209904,
+          "novel_fraction": 1.0,
+          "sector_valid_fraction": 0.00025,
+          "shots": 100000,
+          "unique_valid_external": 18
+        }
+      ],
+      "lambda_scale": 5.475906456159951,
+      "state_norm": 0.9999999999999998,
+      "tau": 0.25,
+      "time": 0.04565454176427179
+    },
+    {
+      "cluster_k": 4,
+      "external_probability": 0.000918461923992002,
+      "ideal_sampling": [
+        {
+          "budget": 100,
+          "energy_eh": -327.07985931336435,
+          "gain_mha": 112.54731371542448,
+          "novel_fraction": 1.0,
+          "sector_valid_fraction": 0.00102,
+          "shots": 100000,
+          "unique_valid_external": 68
+        },
+        {
+          "budget": 250,
+          "energy_eh": -327.07985931336435,
+          "gain_mha": 112.54731371542448,
+          "novel_fraction": 1.0,
+          "sector_valid_fraction": 0.00102,
+          "shots": 100000,
+          "unique_valid_external": 68
+        },
+        {
+          "budget": 500,
+          "energy_eh": -327.07985931336435,
+          "gain_mha": 112.54731371542448,
+          "novel_fraction": 1.0,
+          "sector_valid_fraction": 0.00102,
+          "shots": 100000,
+          "unique_valid_external": 68
+        },
+        {
+          "budget": 1000,
+          "energy_eh": -327.07985931336435,
+          "gain_mha": 112.54731371542448,
+          "novel_fraction": 1.0,
+          "sector_valid_fraction": 0.00102,
+          "shots": 100000,
+          "unique_valid_external": 68
+        }
+      ],
+      "lambda_scale": 5.475906456159951,
+      "state_norm": 0.9999999999999999,
+      "tau": 0.5,
+      "time": 0.09130908352854358
+    },
+    {
+      "cluster_k": 4,
+      "external_probability": 0.00206375240140572,
+      "ideal_sampling": [
+        {
+          "budget": 100,
+          "energy_eh": -327.1104013835771,
+          "gain_mha": 143.08938392815662,
+          "novel_fraction": 1.0,
+          "sector_valid_fraction": 0.00172,
+          "shots": 100000,
+          "unique_valid_external": 89
+        },
+        {
+          "budget": 250,
+          "energy_eh": -327.1104013835771,
+          "gain_mha": 143.08938392815662,
+          "novel_fraction": 1.0,
+          "sector_valid_fraction": 0.00172,
+          "shots": 100000,
+          "unique_valid_external": 89
+        },
+        {
+          "budget": 500,
+          "energy_eh": -327.1104013835771,
+          "gain_mha": 143.08938392815662,
+          "novel_fraction": 1.0,
+          "sector_valid_fraction": 0.00172,
+          "shots": 100000,
+          "unique_valid_external": 89
+        },
+        {
+          "budget": 1000,
+          "energy_eh": -327.1104013835771,
+          "gain_mha": 143.08938392815662,
+          "novel_fraction": 1.0,
+          "sector_valid_fraction": 0.00172,
+          "shots": 100000,
+          "unique_valid_external": 89
+        }
+      ],
+      "lambda_scale": 5.475906456159951,
+      "state_norm": 1.0000000000000007,
+      "tau": 0.75,
+      "time": 0.13696362529281536
+    },
+    {
+      "cluster_k": 8,
+      "external_probability": 0.00022444805652866164,
+      "ideal_sampling": [
+        {
+          "budget": 100,
+          "energy_eh": -326.994162143832,
+          "gain_mha": 26.85014418307219,
+          "novel_fraction": 1.0,
+          "sector_valid_fraction": 0.00019,
+          "shots": 100000,
+          "unique_valid_external": 17
+        },
+        {
+          "budget": 250,
+          "energy_eh": -326.994162143832,
+          "gain_mha": 26.85014418307219,
+          "novel_fraction": 1.0,
+          "sector_valid_fraction": 0.00019,
+          "shots": 100000,
+          "unique_valid_external": 17
+        },
+        {
+          "budget": 500,
+          "energy_eh": -326.994162143832,
+          "gain_mha": 26.85014418307219,
+          "novel_fraction": 1.0,
+          "sector_valid_fraction": 0.00019,
+          "shots": 100000,
+          "unique_valid_external": 17
+        },
+        {
+          "budget": 1000,
+          "energy_eh": -326.994162143832,
+          "gain_mha": 26.85014418307219,
+          "novel_fraction": 1.0,
+          "sector_valid_fraction": 0.00019,
+          "shots": 100000,
+          "unique_valid_external": 17
+        }
+      ],
+      "lambda_scale": 5.17741738737262,
+      "state_norm": 0.9999999999999998,
+      "tau": 0.25,
+      "time": 0.04828662271072321
+    },
+    {
+      "cluster_k": 8,
+      "external_probability": 0.0008969715043971465,
+      "ideal_sampling": [
+        {
+          "budget": 100,
+          "energy_eh": -327.0551998916806,
+          "gain_mha": 87.8878920316879,
+          "novel_fraction": 1.0,
+          "sector_valid_fraction": 0.0011,
+          "shots": 100000,
+          "unique_valid_external": 67
+        },
+        {
+          "budget": 250,
+          "energy_eh": -327.0551998916806,
+          "gain_mha": 87.8878920316879,
+          "novel_fraction": 1.0,
+          "sector_valid_fraction": 0.0011,
+          "shots": 100000,
+          "unique_valid_external": 67
+        },
+        {
+          "budget": 500,
+          "energy_eh": -327.0551998916806,
+          "gain_mha": 87.8878920316879,
+          "novel_fraction": 1.0,
+          "sector_valid_fraction": 0.0011,
+          "shots": 100000,
+          "unique_valid_external": 67
+        },
+        {
+          "budget": 1000,
+          "energy_eh": -327.0551998916806,
+          "gain_mha": 87.8878920316879,
+          "novel_fraction": 1.0,
+          "sector_valid_fraction": 0.0011,
+          "shots": 100000,
+          "unique_valid_external": 67
+        }
+      ],
+      "lambda_scale": 5.17741738737262,
+      "state_norm": 0.9999999999999996,
+      "tau": 0.5,
+      "time": 0.09657324542144642
+    },
+    {
+      "cluster_k": 8,
+      "external_probability": 0.0020151124098329812,
+      "ideal_sampling": [
+        {
+          "budget": 100,
+          "energy_eh": -327.04671675971457,
+          "gain_mha": 79.40476006564268,
+          "novel_fraction": 1.0,
+          "sector_valid_fraction": 0.00202,
+          "shots": 100000,
+          "unique_valid_external": 100
+        },
+        {
+          "budget": 250,
+          "energy_eh": -327.0844502812093,
+          "gain_mha": 117.13828156035788,
+          "novel_fraction": 1.0,
+          "sector_valid_fraction": 0.00202,
+          "shots": 100000,
+          "unique_valid_external": 110
+        },
+        {
+          "budget": 500,
+          "energy_eh": -327.0844502812093,
+          "gain_mha": 117.13828156035788,
+          "novel_fraction": 1.0,
+          "sector_valid_fraction": 0.00202,
+          "shots": 100000,
+          "unique_valid_external": 110
+        },
+        {
+          "budget": 1000,
+          "energy_eh": -327.0844502812093,
+          "gain_mha": 117.13828156035788,
+          "novel_fraction": 1.0,
+          "sector_valid_fraction": 0.00202,
+          "shots": 100000,
+          "unique_valid_external": 110
+        }
+      ],
+      "lambda_scale": 5.17741738737262,
+      "state_norm": 0.9999999999999999,
+      "tau": 0.75,
+      "time": 0.14485986813216964
+    }
+  ],
+  "sector": [
+    27,
+    27
+  ],
+  "seed": 20260827,
+  "shots": 100000,
+  "simulation": "offline sparse determinant-space ideal Hamiltonian evolution",
+  "status": "PASS",
+  "wall_seconds": 29.832556765060872
+}

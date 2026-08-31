@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "control": "C5_DICE_TRAINING_ATTRIBUTION",
+  "frozen_before_c5_k10": true,
+  "reference": {"G128_K10_energy_Eh": -116.44030825255558},
+  "delta_definition": "Delta5_mHa = 1000 * (E_C5_K10 - E_G128_K10)",
+  "cases": [
+    {"name": "CASE_1", "condition": "Delta5_mHa <= 0", "interpretation": "C5 matches or beats G128", "action": "B7 closes; no C6; no C5 K25"},
+    {"name": "CASE_2", "condition": "0 < Delta5_mHa <= 10", "interpretation": "C5 is genuinely competitive", "action": "B7 closes; C5 K25 requires manual review and is not automatic"},
+    {"name": "CASE_3", "condition": "Delta5_mHa > 10", "interpretation": "C5 materially fails to reproduce G128", "action": "B7 closes; no C6; no C5 K25; proceed to B8/B9"}
+  ],
+  "resource_ledger": {"provider_calls": 0, "emulator_hqc": 0, "physical_hqc": 0}
+}

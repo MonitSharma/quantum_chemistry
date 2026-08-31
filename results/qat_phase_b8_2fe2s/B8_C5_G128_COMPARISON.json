@@ -1,0 +1,255 @@
+{
+  "conventions": {
+    "PT_like": "|H_ai*c_i|^2/max(|E_source-H_aa|,1e-12)",
+    "coefficients": "dense variational K500 reconstruction",
+    "edge": "iter_connected_excitations singles/doubles with abs(H)>1e-12"
+  },
+  "final_space_overlap": {
+    "C4_K10": 338,
+    "C5_K10": 10000,
+    "G128_K10": 8390,
+    "G128_K25": 9933
+  },
+  "schema_version": 1,
+  "source_metrics": {
+    "C4": {
+      "count": 500,
+      "mixed_spin_count": 382,
+      "rank_counts": {
+        "0": 1,
+        "1": 31,
+        "2": 302,
+        "3": 113,
+        "4": 53
+      },
+      "source": {
+        "basis_hash": "b5bcfc0ba630e264af81dfc1584293288e38d562902b504fe50990392fc5e759",
+        "energy_Eh": -116.36873118051318,
+        "residual_norm": 5.5258555905737525e-14
+      },
+      "top10_by_pt2": [
+        {
+          "mixed_spin": false,
+          "rank": 0,
+          "source_index": 0,
+          "sum_PT2_like_external": 0.01639493524424234
+        },
+        {
+          "mixed_spin": false,
+          "rank": 1,
+          "source_index": 1,
+          "sum_PT2_like_external": 0.0018698308468238208
+        },
+        {
+          "mixed_spin": false,
+          "rank": 1,
+          "source_index": 2,
+          "sum_PT2_like_external": 0.00184863222979796
+        },
+        {
+          "mixed_spin": true,
+          "rank": 2,
+          "source_index": 3,
+          "sum_PT2_like_external": 0.0013090119360708516
+        },
+        {
+          "mixed_spin": false,
+          "rank": 1,
+          "source_index": 4,
+          "sum_PT2_like_external": 0.001073898177088569
+        },
+        {
+          "mixed_spin": false,
+          "rank": 1,
+          "source_index": 5,
+          "sum_PT2_like_external": 0.0010606275822447665
+        },
+        {
+          "mixed_spin": false,
+          "rank": 1,
+          "source_index": 6,
+          "sum_PT2_like_external": 0.0009454884740952326
+        },
+        {
+          "mixed_spin": false,
+          "rank": 1,
+          "source_index": 7,
+          "sum_PT2_like_external": 0.0009395744052180401
+        },
+        {
+          "mixed_spin": true,
+          "rank": 2,
+          "source_index": 10,
+          "sum_PT2_like_external": 0.0007399290802571979
+        },
+        {
+          "mixed_spin": true,
+          "rank": 2,
+          "source_index": 11,
+          "sum_PT2_like_external": 0.0007378205139095587
+        }
+      ]
+    },
+    "C5": {
+      "count": 500,
+      "mixed_spin_count": 483,
+      "rank_counts": {
+        "0": 1,
+        "1": 4,
+        "2": 41,
+        "3": 224,
+        "4": 192
+      },
+      "source": {
+        "basis_hash": "4008e53b6cf4f7d755994a803d18ea7afff53c987f63e1f5c2fe121635c28a91",
+        "energy_Eh": -116.32135826304099,
+        "residual_norm": 1.1114747741373855e-13
+      },
+      "top10_by_pt2": [
+        {
+          "mixed_spin": true,
+          "rank": 2,
+          "source_index": 1,
+          "sum_PT2_like_external": 0.036033116655054924
+        },
+        {
+          "mixed_spin": true,
+          "rank": 2,
+          "source_index": 2,
+          "sum_PT2_like_external": 0.03243096762491265
+        },
+        {
+          "mixed_spin": true,
+          "rank": 2,
+          "source_index": 3,
+          "sum_PT2_like_external": 0.028308450913078653
+        },
+        {
+          "mixed_spin": true,
+          "rank": 2,
+          "source_index": 4,
+          "sum_PT2_like_external": 0.02829130084343208
+        },
+        {
+          "mixed_spin": true,
+          "rank": 2,
+          "source_index": 5,
+          "sum_PT2_like_external": 0.020979163297483533
+        },
+        {
+          "mixed_spin": true,
+          "rank": 2,
+          "source_index": 9,
+          "sum_PT2_like_external": 0.01151464388244821
+        },
+        {
+          "mixed_spin": true,
+          "rank": 2,
+          "source_index": 8,
+          "sum_PT2_like_external": 0.008489344335150702
+        },
+        {
+          "mixed_spin": true,
+          "rank": 2,
+          "source_index": 6,
+          "sum_PT2_like_external": 0.008026005235766765
+        },
+        {
+          "mixed_spin": true,
+          "rank": 2,
+          "source_index": 7,
+          "sum_PT2_like_external": 0.008025142374754919
+        },
+        {
+          "mixed_spin": true,
+          "rank": 2,
+          "source_index": 22,
+          "sum_PT2_like_external": 0.007537444019743454
+        }
+      ]
+    },
+    "G128": {
+      "count": 500,
+      "mixed_spin_count": 490,
+      "rank_counts": {
+        "0": 1,
+        "1": 0,
+        "2": 142,
+        "3": 0,
+        "4": 341
+      },
+      "source": {
+        "basis_hash": "119d1aaad682fcf2abb6cb3f282e82e6c289f5ed90ecf633449c12f8564a0cb5",
+        "energy_Eh": -116.22023992023371,
+        "residual_norm": 8.732783806699302e-14
+      },
+      "top10_by_pt2": [
+        {
+          "mixed_spin": true,
+          "rank": 2,
+          "source_index": 1,
+          "sum_PT2_like_external": 0.12030894287053658
+        },
+        {
+          "mixed_spin": false,
+          "rank": 0,
+          "source_index": 0,
+          "sum_PT2_like_external": 0.09461508672075677
+        },
+        {
+          "mixed_spin": true,
+          "rank": 2,
+          "source_index": 6,
+          "sum_PT2_like_external": 0.06572162620252245
+        },
+        {
+          "mixed_spin": true,
+          "rank": 2,
+          "source_index": 10,
+          "sum_PT2_like_external": 0.04863959572756637
+        },
+        {
+          "mixed_spin": true,
+          "rank": 2,
+          "source_index": 11,
+          "sum_PT2_like_external": 0.04859338287592276
+        },
+        {
+          "mixed_spin": false,
+          "rank": 2,
+          "source_index": 52,
+          "sum_PT2_like_external": 0.020676817721638888
+        },
+        {
+          "mixed_spin": true,
+          "rank": 2,
+          "source_index": 8,
+          "sum_PT2_like_external": 0.008204993568887422
+        },
+        {
+          "mixed_spin": false,
+          "rank": 2,
+          "source_index": 336,
+          "sum_PT2_like_external": 0.007301792459719301
+        },
+        {
+          "mixed_spin": true,
+          "rank": 4,
+          "source_index": 206,
+          "sum_PT2_like_external": 0.006854460323420542
+        },
+        {
+          "mixed_spin": true,
+          "rank": 2,
+          "source_index": 2,
+          "sum_PT2_like_external": 0.005691045337059861
+        }
+      ]
+    }
+  },
+  "source_overlap": {
+    "intersection": 57,
+    "jaccard": 0.060445387062566275
+  },
+  "status": "B8_C5_G128_COMPARISON_READY"
+}

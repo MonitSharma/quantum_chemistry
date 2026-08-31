@@ -484,7 +484,12 @@ def main() -> int:
             checkpoint_dir = analysis_dir
         checkpoint_dir.mkdir(parents=True, exist_ok=True)
         ci_checkpoint_path = checkpoint_dir / "ci_vector.npy"
-        result["ci_checkpoint_path"] = str(ci_checkpoint_path)
+        # Do not advertise a checkpoint that this invocation was not asked to
+        # create.  The previous unconditional path made a scalar-only run
+        # look independently auditable when no vector existed on disk.
+        result["ci_checkpoint_path"] = (
+            str(ci_checkpoint_path) if args.save_ci_vector else None
+        )
         checkpoint_state = {"last_write": 0.0, "count": 0}
 
         def davidson_checkpoint_callback(envs: dict[str, Any]) -> None:
@@ -617,8 +622,19 @@ def main() -> int:
 
         if args.save_ci_vector:
             vector_path = analysis_dir / "ci_vector.npy"
-            atomic_save_npy(vector_path, np.asarray(civec))
+            vector = np.asarray(civec)
+            atomic_save_npy(vector_path, vector)
             result["ci_vector_path"] = str(vector_path)
+            result["ci_vector_sha256"] = sha256_file(vector_path)
+            result["ci_vector_shape"] = list(vector.shape)
+            result["ci_vector_dtype"] = str(vector.dtype)
+            result["ci_vector_bytes"] = vector.nbytes
+        else:
+            result["ci_vector_path"] = None
+            result["ci_vector_sha256"] = None
+            result["ci_vector_shape"] = None
+            result["ci_vector_dtype"] = None
+            result["ci_vector_bytes"] = 0
 
         monitor.sample()
         result.update(

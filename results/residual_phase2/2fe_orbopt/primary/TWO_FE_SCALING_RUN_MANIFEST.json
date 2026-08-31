@@ -1,0 +1,29 @@
+{
+  "job": "2fe_residual_scaling",
+  "pid": 1705965,
+  "execution_sha": "4914e24d1f59bf4438e2339509961092f47ab21a",
+  "command": "/home/hclau/quantum_chem/weekend_budget_sqd/.venv/bin/python -u scripts/residual_phase2/four_fe_residual_scaling.py --source-dir /home/hclau/quantum_chem/quantinuum-challenge-exec/results/residual_phase2/2fe_orbopt/primary --core-json /home/hclau/quantum_chem/quantinuum-challenge-exec/results/residual_phase2/2fe_orbopt/primary/COMPACT_CORE.json --output /home/hclau/quantum_chem/quantinuum-challenge-exec/results/residual_phase2/2fe_orbopt/primary/TWO_FE_SCALING.json",
+  "start_timestamp": "Thu Aug 27 18:26:07 2026",
+  "manifest_timestamp": "2026-08-27T18:26:53+0800",
+  "affinity_numa": "NUMA node 3",
+  "threads": "CPU-bound process; see command/environment",
+  "environment": {
+    "provider_calls": 0,
+    "emulator_hqc": 0,
+    "physical_hqc": 0
+  },
+  "seed": 20260827,
+  "input_core": "/home/hclau/quantum_chem/quantinuum-challenge-exec/results/residual_phase2/2fe_orbopt/primary/COMPACT_CORE.json",
+  "input_fcidump": "/home/hclau/quantum_chem/quantinuum-challenge-exec/results/residual_phase2/2fe_orbopt/primary/input.fcidump",
+  "output": "/home/hclau/quantum_chem/quantinuum-challenge-exec/results/residual_phase2/2fe_orbopt/primary/TWO_FE_SCALING.json",
+  "checkpoint": null,
+  "completion_status": "PASS",
+  "completion_timestamp": "2026-08-28T10:50:00+0800",
+  "completion_wall_seconds": 59062.59558666311,
+  "output_sha256": "b3d2535421ba269d3a2f105825ede75c0d69b248d94be11928b55e80f541c959",
+  "log": "/home/hclau/quantum_chem/quantinuum-challenge-exec/results/residual_phase2/2fe_orbopt/primary/two_fe_scaling.log",
+  "resource_ledger": {
+    "elapsed_s": "45",
+    "rss_kb": "387164"
+  }
+}

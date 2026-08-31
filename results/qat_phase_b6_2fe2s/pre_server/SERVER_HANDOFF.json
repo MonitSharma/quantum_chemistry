@@ -1,35 +1,69 @@
 {
-  "schema_version": 1,
-  "status": "PRE_SERVER_READY_WITH_WARNINGS",
+  "schema_version": 2,
+  "status": "SERVER_FREEZE_READY",
   "system": "2fe_2s_30e_20o",
-  "source_commit": "bf19f41b4f42b6cd7167302ab8baf2a522a64349",
-  "canonical_fcidump": {"path": "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump", "sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7"},
-  "required_inputs": [
-    "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_best_10k.npz",
-    "results/qat_phase_b5_2fe2s/validation/dice_bit_convention_audit.json",
-    "results/qat_phase_b6_2fe2s/pre_server/dice_compression_screen_1k.json",
-    "results/qat_phase_b6_2fe2s/pre_server/matched_seed_harness.json",
-    "results/qat_phase_b6_2fe2s/pre_server/recovery_G32_K5000.json",
-    "results/qat_phase_b6_2fe2s/pre_server/recovery_G48_K2500.json",
-    "results/qat_phase_b6_2fe2s/pre_server/recovery_G64_K2500.json"
+  "server_freeze_commit": "33868853067ab478f4487997b8dcc09d781599f0",
+  "server_freeze_branch": "research/b6-server-freeze",
+  "exact_checkout": [
+    "git fetch --all",
+    "git checkout 33868853067ab478f4487997b8dcc09d781599f0",
+    "git status --short",
+    "git rev-parse HEAD",
+    "abort unless HEAD == 33868853067ab478f4487997b8dcc09d781599f0"
   ],
-  "experiments": [
-    {"id": "S0", "purpose": "canonical recovery reproduction", "target_sizes": [10000]},
-    {"id": "S1", "purpose": "corrected Dice G128/L2/A0.2", "target_sizes": [10000, 25000, 50000]},
-    {"id": "S2", "purpose": "promote only WSL survivors", "candidates": ["G64", "G48"], "diagnostic_only": ["G32"], "excluded": ["G96 state-limit diagnostic", "LUCJ unresolved"]},
-    {"id": "S3", "purpose": "matched classical seed controls"},
-    {"id": "S4", "purpose": "bounded DMRG scaling and M gates", "bond_dimensions": [1500, 2000, 3000]},
-    {"id": "S5", "purpose": "structural extraction from retained classical state"}
-  ],
-  "launcher": "scripts/qat_phase_b6/run_server_campaign.sh",
-  "validator": "scripts/validation/validate_pre_server_b6.py",
-  "launcher_default": "DRY_RUN=1",
-  "commands": ["DRY_RUN=1 MODE=independent bash scripts/qat_phase_b6/run_server_campaign.sh", "DRY_RUN=1 MODE=single-large-job bash scripts/qat_phase_b6/run_server_campaign.sh", "DRY_RUN=0 MODE=single-large-job bash scripts/qat_phase_b6/run_server_campaign.sh"],
-  "resource_policy": {"physical_cores": 72, "sockets": 4, "numa_nodes": 4, "threads_per_process": 1, "recommended_workers_per_node": 18, "prefer_smt": false, "omp_num_threads": 1, "mkl_num_threads": 1, "openblas_num_threads": 1},
-  "restart": "Validate checkpoint provenance and ordered basis hash before resuming; fail on any FCIDUMP, sample, candidate, method, K, core, or commit mismatch.",
-  "stop_conditions": ["hash mismatch", "non-finite residual", "energy regression", "memory gate exceeded", "any provider/emulator/QPU request"],
+  "canonical_fcidump": {
+    "path": "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump",
+    "sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7"
+  },
+  "g128_input": {
+    "sample_archive": "results/qat_phase_b5_2fe2s/local_sampling/dice_guided_training_path_high_angle_screen_v2.npz",
+    "sample_archive_sha256": "dc10eab91f9a320067723b87208565fb5369ad67a8795c59a48ee5164e4d7eb7",
+    "candidate": "dice_path_G128_L2_A0.2",
+    "anchor_size": 500,
+    "batch_size": 1000,
+    "coefficient_core": 1000,
+    "method": "EN_TOP_B"
+  },
+  "exact_commands": {
+    "S0_dry_run": "DRY_RUN=1 STAGE=S0 MODE=independent bash scripts/qat_phase_b6/run_server_campaign.sh",
+    "S1_K10000_dry_run": "DRY_RUN=1 STAGE=S1_K10000 MODE=independent bash scripts/qat_phase_b6/run_server_campaign.sh",
+    "S1_K25000_dry_run": "DRY_RUN=1 STAGE=S1_K25000 MODE=independent bash scripts/qat_phase_b6/run_server_campaign.sh",
+    "S1_K50000_dry_run": "DRY_RUN=1 STAGE=S1_K50000 MODE=independent bash scripts/qat_phase_b6/run_server_campaign.sh",
+    "S2_proposals_dry_run": "DRY_RUN=1 STAGE=S2_PROPOSALS MODE=independent bash scripts/qat_phase_b6/run_server_campaign.sh",
+    "S2_G48_dry_run": "DRY_RUN=1 STAGE=S2_G48 MODE=independent bash scripts/qat_phase_b6/run_server_campaign.sh",
+    "S2_G64_dry_run": "DRY_RUN=1 STAGE=S2_G64 MODE=independent bash scripts/qat_phase_b6/run_server_campaign.sh"
+  },
+  "expected_s0": {
+    "target_size": 5000,
+    "energy_Eh": -116.41886630099515,
+    "energy_tolerance_Eh": 1e-9,
+    "basis_hash_ordered": "aa938272e38572213745d7670edb275566326e55db52e1a018391c6696eecf3d",
+    "pass_artifact": "results/qat_phase_b6_2fe2s/server/gates/S0_PASS.json"
+  },
+  "gate_policy": {
+    "S1_K10000_requires": "S0_PASS.json",
+    "S1_K25000_requires": "S1_K10000_GO.json",
+    "S1_K50000_requires": "S1_K25000_GO.json",
+    "missing_gate_action": "REFUSE",
+    "promotion_policy": "S1_K25000 requires certified --extend-from of the validated K10 checkpoint; fresh K25 recomputation is refused"
+  },
+  "compressed_candidates": {
+    "G48": {"candidate": "dice_path_G48_L2_A0.2", "archive_stage": "S2_PROPOSALS", "archive": "results/qat_phase_b6_2fe2s/server/compressed_G48_G64_proposals.npz", "design_spec": "results/qat_phase_b6_2fe2s/pre_server/dice_compression_screen_1k.json"},
+    "G64": {"candidate": "dice_path_G64_L2_A0.2", "archive_stage": "S2_PROPOSALS", "archive": "results/qat_phase_b6_2fe2s/server/compressed_G48_G64_proposals.npz", "design_spec": "results/qat_phase_b6_2fe2s/pre_server/dice_compression_screen_1k.json"},
+    "G32": {"status": "DIAGNOSTIC_ONLY"},
+    "G96": {"status": "EXCLUDED_STATE_RUNTIME_LIMIT"}
+  },
+  "resource_policy": {
+    "numa_nodes": 4,
+    "physical_cores_total": 72,
+    "physical_cores_per_node": 18,
+    "ram_gib_total": 503,
+    "omp_num_threads": 1,
+    "mkl_num_threads": 1,
+    "openblas_num_threads": 1,
+    "first_benchmark": "18 workers bound to one NUMA node versus larger multi-NUMA counts; do not assume 72-worker interleaving is best"
+  },
   "lucj": {"status": "LUCJ_IMPLEMENTATION_UNRESOLVED", "server_candidate_allowed": false},
-  "provider_calls": 0,
-  "emulator_hqc": 0,
-  "physical_hqc": 0
+  "validator": "scripts/validation/validate_server_freeze.py",
+  "zero_resource_ledger": {"provider_calls": 0, "emulator_hqc": 0, "physical_hqc": 0}
 }

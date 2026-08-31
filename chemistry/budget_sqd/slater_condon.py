@@ -17,31 +17,32 @@ except ImportError:
     prange = range
 
 @njit
-def popcount(x: int) -> int:
+def popcount(x: np.uint64) -> int:
     count = 0
     while x:
-        x &= x - 1
+        x &= x - np.uint64(1)
         count += 1
     return count
 
 @njit
-def parity(string: int, idx1: int, idx2: int) -> int:
+def parity(string: np.uint64, idx1: int, idx2: int) -> int:
     """Returns the parity of permutations needed to bring fermions at idx1 and idx2 together."""
     if idx1 > idx2:
         idx1, idx2 = idx2, idx1
     # Count bits strictly between idx1 and idx2
-    mask = ((1 << idx2) - 1) ^ ((1 << (idx1 + 1)) - 1)
+    one = np.uint64(1)
+    mask = ((one << np.uint64(idx2)) - one) ^ ((one << np.uint64(idx1 + 1)) - one)
     if idx1 == idx2:
         return 1
     return 1 if (popcount(string & mask) % 2 == 0) else -1
 
 @njit
-def parity_single(string: int, idx: int) -> int:
-    mask = (1 << idx) - 1
+def parity_single(string: np.uint64, idx: int) -> int:
+    mask = (np.uint64(1) << np.uint64(idx)) - np.uint64(1)
     return 1 if (popcount(string & mask) % 2 == 0) else -1
 
 @njit
-def get_bit_positions(x: int, out: np.ndarray) -> int:
+def get_bit_positions(x: np.uint64, out: np.ndarray) -> int:
     count = 0
     idx = 0
     while x:
@@ -121,7 +122,7 @@ def _build_H_matrix_numba(
                     get_bit_positions(diff_a, a_holes)
                     p, q = a_holes[0], a_holes[1]
                     # Ensure p is the one in a_i and q is in a_j
-                    if (a_j & (1 << p)):
+                    if (a_j & (np.uint64(1) << np.uint64(p))):
                         p, q = q, p
                     
                     phase = parity(a_i, p, q)
@@ -134,14 +135,13 @@ def _build_H_matrix_numba(
                         r = occ_b[r_idx]
                         val += eri[p, q, r, r]
                     H[i, j] = val * phase
-                    H[j, i] = val * phase
                     
                 elif n_diff_b == 2:
                     # Beta single
                     b_holes = np.zeros(norb, dtype=np.int32)
                     get_bit_positions(diff_b, b_holes)
                     p, q = b_holes[0], b_holes[1]
-                    if (b_j & (1 << p)):
+                    if (b_j & (np.uint64(1) << np.uint64(p))):
                         p, q = q, p
                         
                     phase = parity(b_i, p, q)
@@ -154,7 +154,6 @@ def _build_H_matrix_numba(
                         r = occ_a[r_idx]
                         val += eri[p, q, r, r]
                     H[i, j] = val * phase
-                    H[j, i] = val * phase
                     
             elif n_diff_a + n_diff_b == 4:
                 # Double excitation
@@ -168,7 +167,7 @@ def _build_H_matrix_numba(
                     j_pos = []
                     for h_idx in range(4):
                         h = a_holes[h_idx]
-                        if (a_i & (1 << h)):
+                        if (a_i & (np.uint64(1) << np.uint64(h))):
                             i_pos.append(h)
                         else:
                             j_pos.append(h)
@@ -178,7 +177,6 @@ def _build_H_matrix_numba(
                     phase = parity(a_i, p, r) * parity(a_j, q, s)
                     val = eri[p, q, r, s] - eri[p, s, r, q]
                     H[i, j] = val * phase
-                    H[j, i] = val * phase
                     
                 elif n_diff_b == 4:
                     # Beta double
@@ -188,7 +186,7 @@ def _build_H_matrix_numba(
                     j_pos = []
                     for h_idx in range(4):
                         h = b_holes[h_idx]
-                        if (b_i & (1 << h)):
+                        if (b_i & (np.uint64(1) << np.uint64(h))):
                             i_pos.append(h)
                         else:
                             j_pos.append(h)
@@ -205,13 +203,13 @@ def _build_H_matrix_numba(
                     a_holes = np.zeros(norb, dtype=np.int32)
                     get_bit_positions(diff_a, a_holes)
                     p, q = a_holes[0], a_holes[1]
-                    if (a_j & (1 << p)):
+                    if (a_j & (np.uint64(1) << np.uint64(p))):
                         p, q = q, p
                         
                     b_holes = np.zeros(norb, dtype=np.int32)
                     get_bit_positions(diff_b, b_holes)
                     r, s = b_holes[0], b_holes[1]
-                    if (b_j & (1 << r)):
+                    if (b_j & (np.uint64(1) << np.uint64(r))):
                         r, s = s, r
                         
                     phase = parity(a_i, p, q) * parity(b_i, r, s)
@@ -219,6 +217,9 @@ def _build_H_matrix_numba(
                     H[i, j] = val * phase
                     H[j, i] = val * phase
 
+    for i in prange(K):
+        for j in range(i + 1, K):
+            H[j, i] = H[i, j]
     return H
 
 def _validate_common_sector(
@@ -248,8 +249,8 @@ def build_hamiltonian_matrix(
     """
     _validate_common_sector(determinants, norb, nelec)
     K = len(determinants)
-    alpha_ints = np.array([d.alpha for d in determinants], dtype=np.int64)
-    beta_ints = np.array([d.beta for d in determinants], dtype=np.int64)
+    alpha_ints = np.array([d.alpha for d in determinants], dtype=np.uint64)
+    beta_ints = np.array([d.beta for d in determinants], dtype=np.uint64)
     
     return _build_H_matrix_numba(alpha_ints, beta_ints, norb, h1e, eri, ecore)
 

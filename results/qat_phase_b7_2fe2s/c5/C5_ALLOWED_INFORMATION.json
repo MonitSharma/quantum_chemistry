@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "control": "C5_DICE_TRAINING_ATTRIBUTION",
+  "system": "2fe_2s_30e_20o",
+  "canonical_fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+  "canonical_integrals_npz_sha256": "60910788e7f606a21c7bf704b6ca43710b5e7602a39ad507b331d5999ddd26ba",
+  "allowed_artifacts": [
+    {"path": "results/qat_phase_b5_2fe2s/dice/dice_top_10000.csv", "sha256": "79b695b5a4db465eb43c93d7433f2cdafa6cca617a90c731d0790cda4ef4a769", "why": "pre-sampling Dice determinant identities, order, and coefficients used by G128 construction"},
+    {"path": "results/qat_phase_b5_2fe2s/dice/dice_export_manifest.json", "sha256": "f304ac065e5572604c3786d54d9c7a2ddfc46e24df824b7885f8516a5accb7af", "why": "immutable provenance for the classical Dice export"},
+    {"path": "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump", "sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7", "why": "canonical pre-sampling Hamiltonian"},
+    {"path": "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_rhf.npz", "sha256": "60910788e7f606a21c7bf704b6ca43710b5e7602a39ad507b331d5999ddd26ba", "why": "canonical pre-sampling integral representation"}
+  ],
+  "algorithm_boundary": "HF plus first 499 non-HF rows of the frozen Dice coefficient-ranked export; no randomness; deterministic CSV order",
+  "forbidden_information": [
+    "results/qat_phase_b5_2fe2s/local_sampling/dice_guided_training_path_high_angle_screen_v2.npz",
+    "G128 sampled determinant stream",
+    "G128 500-anchor determinant identities",
+    "G128 K10 determinant identities",
+    "G128 K10 coefficients",
+    "G128 K10 energy",
+    "G128 K25 determinants or coefficients",
+    "C4 outcome for parameter tuning",
+    "post-freeze G128 overlap analysis",
+    "any data generated after the G128 sampling boundary"
+  ],
+  "resource_ledger": {"provider_calls": 0, "emulator_hqc": 0, "physical_hqc": 0}
+}

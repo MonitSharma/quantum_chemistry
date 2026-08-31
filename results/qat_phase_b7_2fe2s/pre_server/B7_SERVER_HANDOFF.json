@@ -1,0 +1,85 @@
+{
+  "branch": "research/b7-c4-strong-classical",
+  "controls": {
+    "C0_G128": {
+      "reference": "results/qat_phase_b7_2fe2s/b6_reference/B6_REFERENCE.json",
+      "status": "FROZEN_REFERENCE_ONLY"
+    },
+    "C1_G8_D32": {
+      "archive": "results/qat_phase_b5_2fe2s/local_sampling/canonical_givens_double_sparse_g8_d32_10k.npz",
+      "candidate": "canonical_g8_d32_s0.3",
+      "manifest": "results/qat_phase_b7_2fe2s/pre_server/C1_G8_D32.json"
+    },
+    "C2_RANK_SPIN_MATCHED_RANDOM": {
+      "manifest": "results/qat_phase_b7_2fe2s/controls/C2_RANK_SPIN_MATCHED_RANDOM_seed0.json",
+      "materialized_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "seed_plan": "results/qat_phase_b7_2fe2s/pre_server/C2_SEEDS.json"
+    },
+    "C3_HAMILTONIAN_PERTURBATIVE": {
+      "manifest": "results/qat_phase_b7_2fe2s/controls/C3_HAMILTONIAN_PERTURBATIVE.json",
+      "score": "abs(H_ai*c_i)/max(abs(E-H_aa),1e-12), HF source c_i=1"
+    },
+    "C4_ASCI_CIPSI": {
+      "manifest": "results/qat_phase_b7_2fe2s/controls/C4_ASCI_CIPSI.json",
+      "status": "SOURCE_GENERATION_READY_SOURCE_NOT_YET_GENERATED",
+      "validation": "results/qat_phase_b7_2fe2s/pre_server/C4_PRE_SERVER_VALIDATION.json",
+      "canonical_integrals_npz_sha256": "60910788e7f606a21c7bf704b6ca43710b5e7602a39ad507b331d5999ddd26ba",
+      "source_generation_gate": "GO",
+      "k10_gate": "HOLD"
+    },
+    "C_CHEAP": {
+      "manifest": "results/qat_phase_b7_2fe2s/controls/C_CHEAP.json",
+      "status": "PREPARED_ONLY_NOT_EXECUTED"
+    }
+  },
+  "execution_commit": "a5a86db68e4539c9293300fe66ff4a05e195fd7c",
+  "fairness_contract": {
+    "anchor_size": 500,
+    "batch_size": 1000,
+    "canonical_fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+    "coefficient_core": 1000,
+    "deterministic_policy": "stable measured/proposal order and deterministic merge",
+    "electron_sector": [
+      15,
+      15
+    ],
+    "method": "EN_TOP_B",
+    "orbitals": 20,
+    "target_size": 10000,
+    "workers": "server-controlled, production 18 physical cores"
+  },
+  "frozen_b6_reference": "results/qat_phase_b7_2fe2s/b6_reference/B6_REFERENCE.json",
+  "launcher": "scripts/qat_phase_b7/run_server_controls.sh",
+  "numerical_gate": "scripts/qat_phase_b7/validate_b7_gate.py",
+  "schema_version": 1,
+  "server_executions": 0,
+  "server_policy": {
+    "dry_run_default": true,
+    "k25_extension": false,
+    "k50": "HOLD",
+    "mkl_num_threads": 1,
+    "numactl": "numactl --physcpubind=0-17 --membind=0",
+    "omp_num_threads": 1,
+    "one_control_per_invocation": true,
+    "openblas_num_threads": 1,
+    "target_only": 10000
+  },
+  "status": "B7_C4_PRE_SERVER_READY_DEFERRED",
+  "system": "2fe_2s_30e_20o",
+  "zero_resource_ledger": {
+    "emulator_hqc": 0,
+    "physical_hqc": 0,
+    "provider_calls": 0
+  }
+}

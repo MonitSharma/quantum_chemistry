@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "status": "B7_C1_AUDITED_READY",
+  "control": "C1_G8_D32",
+  "system": "2fe_2s_30e_20o",
+  "canonical_fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+  "archive": "results/qat_phase_b5_2fe2s/local_sampling/canonical_givens_double_sparse_g8_d32_10k.npz",
+  "archive_candidate": "canonical_g8_d32_s0.3",
+  "archive_sha256": "98535891b5c3ecb98acdb5cc59c7a90fd969122a4cbd694f998f79f1eefe5ec8",
+  "sidecar": "results/qat_phase_b5_2fe2s/local_sampling/canonical_givens_double_sparse_g8_d32_10k.json",
+  "sidecar_sha256": "5c49cab822ff4711f458016c7afb939aa4f31c9ac4a6ee807acb2bb334d1b772",
+  "sidecar_declared_givens_source": "results/budget_sqd_2fe2s/circuit_generations.json",
+  "sidecar_declared_givens_source_sha256": "51a4a5d083bd66f1f8555b677d6addf6d835fbe93d9aed61a31f3a4dc3411547",
+  "recovery_policy": "same EN_TOP_B selected-CI policy as B6, with measured support only and no Hamiltonian-ranked padding",
+  "anchor_size": 500,
+  "target_size": 10000,
+  "batch_size": 1000,
+  "coefficient_core": 1000,
+  "method": "EN_TOP_B",
+  "initial_anchor_hash": "6a197f04a8d32fd69c966999ed9fd5f049b095e137d509f3e2a64d95f85a2133",
+  "source_proposal_hash": "dcdeadac9f7a3b330cdec32fa786c96a1ea22fa979730c0b76e336de9484dd56",
+  "initial_proposal_cost": {"status": "external frozen measured-support artifact; generation cost not comparable", "candidate_evaluations": null},
+  "overlap_against_c0_g128": {
+    "anchor_intersection_count": 5,
+    "anchor_jaccard": 0.005025125628140704,
+    "g128_only_anchors": 495,
+    "control_only_anchors": 495,
+    "overlap_by_rank": {
+      "0": {"control": 1, "g128": 1, "intersection": 1},
+      "1": {"control": 18, "g128": 0, "intersection": 0},
+      "2": {"control": 88, "g128": 142, "intersection": 4},
+      "3": {"control": 224, "g128": 0, "intersection": 0},
+      "4": {"control": 169, "g128": 357, "intersection": 0}
+    },
+    "overlap_by_mixed_spin": {
+      "mixed": {"control": 457, "g128": 490, "intersection": 4},
+      "non_mixed": {"control": 43, "g128": 10, "intersection": 1}
+    }
+  },
+  "provider_calls": 0,
+  "emulator_hqc": 0,
+  "physical_hqc": 0
+}

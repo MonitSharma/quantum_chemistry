@@ -1,0 +1,89 @@
+{
+  "comparison": {
+    "C4_K10_energy_Eh": -116.41294421006539,
+    "C5_K10_energy_Eh": -116.442601571925,
+    "G128_K10_energy_Eh": -116.44030825255558
+  },
+  "observation": "C4 source energy is lower than G128/C5 source energies, but C4 K10 is worse than both.",
+  "schema_version": 1,
+  "source_metrics": {
+    "count": 500,
+    "mixed_spin_count": 382,
+    "rank_counts": {
+      "0": 1,
+      "1": 31,
+      "2": 302,
+      "3": 113,
+      "4": 53
+    },
+    "source": {
+      "basis_hash": "b5bcfc0ba630e264af81dfc1584293288e38d562902b504fe50990392fc5e759",
+      "energy_Eh": -116.36873118051318,
+      "residual_norm": 5.5258555905737525e-14
+    },
+    "top10_by_pt2": [
+      {
+        "mixed_spin": false,
+        "rank": 0,
+        "source_index": 0,
+        "sum_PT2_like_external": 0.01639493524424234
+      },
+      {
+        "mixed_spin": false,
+        "rank": 1,
+        "source_index": 1,
+        "sum_PT2_like_external": 0.0018698308468238208
+      },
+      {
+        "mixed_spin": false,
+        "rank": 1,
+        "source_index": 2,
+        "sum_PT2_like_external": 0.00184863222979796
+      },
+      {
+        "mixed_spin": true,
+        "rank": 2,
+        "source_index": 3,
+        "sum_PT2_like_external": 0.0013090119360708516
+      },
+      {
+        "mixed_spin": false,
+        "rank": 1,
+        "source_index": 4,
+        "sum_PT2_like_external": 0.001073898177088569
+      },
+      {
+        "mixed_spin": false,
+        "rank": 1,
+        "source_index": 5,
+        "sum_PT2_like_external": 0.0010606275822447665
+      },
+      {
+        "mixed_spin": false,
+        "rank": 1,
+        "source_index": 6,
+        "sum_PT2_like_external": 0.0009454884740952326
+      },
+      {
+        "mixed_spin": false,
+        "rank": 1,
+        "source_index": 7,
+        "sum_PT2_like_external": 0.0009395744052180401
+      },
+      {
+        "mixed_spin": true,
+        "rank": 2,
+        "source_index": 10,
+        "sum_PT2_like_external": 0.0007399290802571979
+      },
+      {
+        "mixed_spin": true,
+        "rank": 2,
+        "source_index": 11,
+        "sum_PT2_like_external": 0.0007378205139095587
+      }
+    ]
+  },
+  "status": "B8_C4_FAILURE_ANALYSIS_READY",
+  "testable_mechanism": "B8 measures whether C4 parents have weaker final-space descendant access or lower PT-like external utility despite strong source-space coefficients."
+}

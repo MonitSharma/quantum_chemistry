@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "k": 50,
+      "candidate_count": 257121,
+      "key_match": true,
+      "g_match": true,
+      "hci_match": true,
+      "status": "PASS"
+    },
+    {
+      "k": 100,
+      "candidate_count": 449796,
+      "key_match": true,
+      "g_match": true,
+      "hci_match": true,
+      "status": "PASS"
+    },
+    {
+      "k": 250,
+      "candidate_count": 918762,
+      "key_match": true,
+      "g_match": true,
+      "hci_match": true,
+      "status": "PASS"
+    }
+  ],
+  "fcidump_sha256": "e95634a81468b14253fb4810f0cab616edda9921e59cde93b90a931749ce3414"
+}

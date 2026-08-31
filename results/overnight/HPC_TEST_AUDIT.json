@@ -1,0 +1,15 @@
+{
+  "execution_sha": "31837f78744f24a6574218723ec1ee345452e77b",
+  "command": "pytest -q tests/test_slater_condon_random.py tests/test_fcidump_roundtrip.py tests/test_dynamic_sci.py tests/test_correlated_sampler.py",
+  "passed": 21,
+  "failed": 8,
+  "warnings": 8,
+  "classification": {
+    "scientific_core": "PASS",
+    "optional_quantum_backend": "ENVIRONMENT_NOT_PREPARED"
+  },
+  "failures": "correlated_sampler tests require optional Qiskit/CUDA-Q packages absent from the frozen TrimCI environment; no provider, emulator, QPU, or HQC job was run",
+  "provider_calls": 0,
+  "emulator_hqc": 0,
+  "physical_hqc": 0
+}

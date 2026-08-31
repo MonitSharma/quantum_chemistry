@@ -1,0 +1,37 @@
+{
+  "status": "RESIDUAL_ARCHITECTURE_DEFINED_CIRCUIT_IMPLEMENTATION_REQUIRED_PROVIDER_PREFLIGHT_HOLD",
+  "classical_gate": "RESIDUAL_BUDGET_SQD_PROMISING",
+  "architectures": [
+    {
+      "id": "residual_lucj_jastrow",
+      "role": "primary",
+      "mapping": "one qubit per spin orbital",
+      "measurement": "computational basis with particle-number and spin-sector recovery",
+      "objective": "expected residual utility times novelty/coverage penalty",
+      "offline_compilation": "abstract only; exact native compilation not executed",
+      "design_estimates": {
+        "2Fe2S": {"qubits": 40, "two_qubit_gate_range": [200, 500], "depth_range": [50, 150]},
+        "N2": {"qubits": 56, "two_qubit_gate_range": [300, 600], "depth_range": [75, 200]},
+        "4Fe4S": {"qubits": 72, "two_qubit_gate_range": [1500, 3500], "depth_range": [150, 500]}
+      }
+    },
+    {
+      "id": "preselected_residual_exploration",
+      "role": "secondary",
+      "mapping": "one qubit per spin orbital",
+      "purpose": "chemically preselect residual occupations before shallow exploration",
+      "offline_compilation": "not executed; retain only as a future comparison",
+      "provider_cost": "not estimated without provider preflight"
+    }
+  ],
+  "shot_budgets": [100, 250, 500, 1000],
+  "classical_controls": ["strong_coefficient_control", "residual_utility_control", "random_control"],
+  "frozen_artifacts": {
+    "2Fe2S_compact_core_sha256": "D40CA18B916FB5C1DB84868C843D4050A5D0B205D010145CB033E8EBC41F20F7",
+    "2Fe2S_ra_bsqd_sha256": "84049805BF85ACD7813DC26B9C138312281C4F67EC1B4679E90D4A4BEC8B9DD8",
+    "N2_1-10_compact_core_sha256": "F15655BF07E75C7024D2A894C528BF510DEDC1B67D356494B0E7B32F514D3288",
+    "N2_2-00_compact_core_sha256": "22B28998CB2E6078A329BE8BD16FEA99932FBEB71D58EEE854A33580220068D7"
+  },
+  "hqc_cost": "HQC_COST_REQUIRES_PROVIDER_PREFLIGHT",
+  "resource_ledger": {"provider_calls": 0, "emulator_hqc": 0, "physical_hqc": 0}
+}

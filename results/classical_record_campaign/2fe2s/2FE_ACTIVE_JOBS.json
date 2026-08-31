@@ -1,0 +1,54 @@
+{
+  "audited_at": "2026-08-28T22:02:20+08:00",
+  "hpc_host": "LHC-104-070",
+  "account": "hclau",
+  "2fe_jobs": [],
+  "stopped_or_completed_2fe_jobs": [
+    {
+      "pid": 2133627,
+      "method": "targeted residual replay",
+      "configuration": "K=44798, B=1000, multireference_en_pt2",
+      "execution_sha": "4b549863a3b10dc0bce842c82537b9dace4dbcee",
+      "working_directory": "/home/hclau/quantum_chem/quantinuum-challenge-exec-deep-4b54986",
+      "numa": "node 3",
+      "state": "COMPLETED_CERTIFIED",
+      "output": "TWO_FE_DEEP_REPLAY_4b54986.json",
+      "log": "two_fe_deep_replay.log"
+    },
+    {
+      "pid": 2268188,
+      "method": "strict nested expansion",
+      "configuration": "S0=53158 + B=2500, multireference_en_pt2",
+      "execution_sha": "4d18e50779df0b9e3300ad101a720a33a5a8553c",
+      "working_directory": "/home/hclau/quantum_chem/quantinuum-challenge-dev",
+      "numa": "node 0",
+      "state": "STOPPED_BY_USER",
+      "output": "nested_b2500_20260828/S1_CERTIFICATE.json",
+      "log": "nested_b2500_20260828/nested.log"
+    }
+  ],
+  "protected_n2_jobs": [
+    {
+      "pid": 2114342,
+      "geometry": "2.00A",
+      "method": "DMRG",
+      "working_directory": "/home/hclau/quantum_chem/quantinuum-challenge-exec",
+      "numa": "node 2 memory placement; CPUs 36-53 requested",
+      "rss_kib": 23365904,
+      "state": "Rl",
+      "execution_sha": "4914e24d1f59bf4438e2339509961092f47ab21a",
+      "protection": "do not interrupt or share aggressively"
+    },
+    {
+      "pid": 2146203,
+      "geometry": "3.00A",
+      "method": "DMRG",
+      "working_directory": "/home/hclau/quantum_chem/quantinuum-challenge-exec",
+      "numa": "node 1 memory placement; CPUs 18-35 requested",
+      "rss_kib": null,
+      "state": "RUNNING",
+      "execution_sha": "4914e24d1f59bf4438e2339509961092f47ab21a",
+      "protection": "do not interrupt or share aggressively"
+    }
+  ]
+}

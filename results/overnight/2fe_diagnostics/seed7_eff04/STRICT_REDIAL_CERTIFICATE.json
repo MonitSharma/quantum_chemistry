@@ -1,0 +1,26 @@
+{
+  "basis_hash": "316034ea9ac791751908ebaea763aefc8d1157b756ce4093626473872cd0da4e",
+  "basis_size": 10000,
+  "case_label": "qat_2fe2s_diag_seed7_eff04",
+  "delta_strict_minus_old_eh": -1.1233596296733594e-05,
+  "execution_git_commit": "31837f78744f24a6574218723ec1ee345452e77b",
+  "fcidump_sha256": "e95634a81468b14253fb4810f0cab616edda9921e59cde93b90a931749ce3414",
+  "mkl_num_threads": "1",
+  "numpy_version": "2.5.2",
+  "old_coefficient_norm": 1.0000000000000002,
+  "old_energy_eh": -116.44336443081684,
+  "old_residual_norm": null,
+  "omp_num_threads": "18",
+  "residual_target": 1e-08,
+  "sector": [
+    15,
+    15
+  ],
+  "solver": "scipy.linalg.eigh(driver=evr, subset_by_index=[0,0])",
+  "source_result_dir": "/home/hclau/quantum_chem/quantinuum-challenge-exec/results/overnight/2fe_diagnostics/seed7_eff04",
+  "status": "PASS",
+  "strict_coefficient_norm": 1.0000000000000004,
+  "strict_energy_eh": -116.44337566441314,
+  "strict_residual_norm": 1.5434858649806836e-13,
+  "wall_seconds": 127.91054272651672
+}

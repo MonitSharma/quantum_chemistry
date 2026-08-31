@@ -1,0 +1,12 @@
+{
+  "status": "BLOCKED_BY_HPC_ENVIRONMENT",
+  "date": "2026-08-26",
+  "hpc_python": "/home/hclau/quantum_chem/weekend_budget_sqd/.venv/bin/python",
+  "pyscf_available": true,
+  "pyscf_version": "2.14.0",
+  "ipie_available": false,
+  "afqmc_package_available": false,
+  "production_run": false,
+  "interpretation": "No AFQMC-SQD scientific result; any future output is diagnostic and nonvariational.",
+  "resource_ledger": {"provider_calls": 0, "emulator_hqc": 0, "physical_hqc": 0}
+}

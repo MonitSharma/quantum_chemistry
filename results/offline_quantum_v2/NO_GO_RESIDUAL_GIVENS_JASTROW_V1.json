@@ -1,0 +1,9 @@
+{
+  "status": "NO_GO_RESIDUAL_GIVENS_JASTROW_V1",
+  "provider_calls": 0,
+  "emulator_hqc": 0,
+  "physical_hqc": 0,
+  "reason": "offline ideal incremental utility is far below matched classical residual gains",
+  "gains_mha_B100_B250_B500_B1000": [0.058861, 0.049984, 0.058976, 0.059988],
+  "matched_classical_gains_mha_B100_B250_B500_B1000": [26.155, 35.121, 41.917, 48.960]
+}

@@ -1,0 +1,72 @@
+{
+  "e_nuc": 0.0,
+  "eri_nonzero": [
+    {
+      "indices": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "value": 4.0
+    },
+    {
+      "indices": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "value": 4.0
+    },
+    {
+      "indices": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "value": 4.0
+    },
+    {
+      "indices": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "value": 4.0
+    }
+  ],
+  "h1": [
+    [
+      0.0,
+      -1.0,
+      0.0,
+      -1.0
+    ],
+    [
+      -1.0,
+      0.0,
+      -1.0,
+      0.0
+    ],
+    [
+      0.0,
+      -1.0,
+      0.0,
+      -1.0
+    ],
+    [
+      -1.0,
+      0.0,
+      -1.0,
+      0.0
+    ]
+  ],
+  "ms2": 0,
+  "n_elec": 4,
+  "n_orb": 4,
+  "reference_label": "official_4_site_hubbard_ring_u4_t1",
+  "source": "TrimCI upstream tutorials/ground_state_tutorial.html Mode B"
+}

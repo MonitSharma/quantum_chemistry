@@ -1,0 +1,32 @@
+{
+  "emulator_hqc": 0,
+  "outputs": [
+    "B8_PRODUCTIVE_PARENTS.csv",
+    "B8_SOURCE_LINEAGE.csv",
+    "B8_C5_G128_COMPARISON.json",
+    "B8_C4_FAILURE_ANALYSIS.json"
+  ],
+  "physical_hqc": 0,
+  "provider_calls": 0,
+  "schema_version": 1,
+  "source_commit": "d0febdeaa84aa3da9011aa9641bd2e6fc7ebc39a",
+  "source_meta": {
+    "C4": {
+      "basis_hash": "b5bcfc0ba630e264af81dfc1584293288e38d562902b504fe50990392fc5e759",
+      "energy_Eh": -116.36873118051318,
+      "residual_norm": 5.5258555905737525e-14
+    },
+    "C5": {
+      "basis_hash": "4008e53b6cf4f7d755994a803d18ea7afff53c987f63e1f5c2fe121635c28a91",
+      "energy_Eh": -116.32135826304099,
+      "residual_norm": 1.1114747741373855e-13
+    },
+    "G128": {
+      "basis_hash": "119d1aaad682fcf2abb6cb3f282e82e6c289f5ed90ecf633449c12f8564a0cb5",
+      "energy_Eh": -116.22023992023371,
+      "residual_norm": 8.732783806699302e-14
+    }
+  },
+  "status": "B8_LINEAGE_ANALYSIS_READY",
+  "wall_time_s": 1553.1003569392487
+}

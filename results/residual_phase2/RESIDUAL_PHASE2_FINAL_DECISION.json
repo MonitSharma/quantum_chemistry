@@ -1,0 +1,93 @@
+{
+  "status": "COMPLETE_CLASSICAL_OFFLINE_WITH_BOUNDED_CERTIFIED_RERUN",
+  "campaign_start_head": "ef43f0604b33e53578cf45660ae77f32d9cd94b2",
+  "campaign_final_head_before_report": "50123c2",
+  "scientific_execution_shas": [
+    "4914e24d1f59bf4438e2339509961092f47ab21a",
+    "2e3daebfac217b0acf71787247c1c226e9fd21cb",
+    "19f2b8b6ccc38d1c92918dfd47fd1dcb665406ef",
+    "31837f78744f24a6574218723ec1ee345452e77b"
+  ],
+  "qat_snapshot": "e4a922f447dbcc10a994a2a2ca8c86cf4a5989e1",
+  "two_fe_orbopt": {
+    "status": "HISTORICAL_QUALITY_REPRODUCED",
+    "energy_eh": -116.57890503641825,
+    "residual_norm": 1.3786327997095e-13,
+    "basis_size": 53158,
+    "historical_target_eh": -116.52766829291882
+  },
+  "two_fe_residual": {
+    "status": "PROMISING_CLASSICAL_DIAGNOSTIC",
+    "best_energy_eh": -116.57910389491774,
+    "best_core_k": 44798,
+    "best_budget": 1000,
+    "best_method": "multireference_en_pt2",
+    "gain_vs_orbopt_mha": 0.1988584994876419,
+    "gap_to_qat_hci_mha": 26.321105082260488,
+    "candidate_pool_size": 38891996,
+    "determinant_level_replay": "NOT_AVAILABLE_FROM_AGGREGATE_OUTPUT",
+    "bounded_rerun": {
+      "execution_sha": "cd644a2b13361b2fd9a18532455c9eeb8021f572",
+      "status": "PASS",
+      "cases": 36,
+      "core_k": [50, 100, 250],
+      "budgets": [100, 250, 500, 1000],
+      "best_energy_eh": -116.41724510851743,
+      "best_core_k": 250,
+      "best_budget": 1000,
+      "best_method": "hci_like",
+      "best_basis_size": 1250,
+      "independent_audit": "PASS",
+      "max_replay_residual_norm": 1.2329925592208707e-13,
+      "fcidump_sha256": "e95634a81468b14253fb4810f0cab616edda9921e59cde93b90a931749ce3414"
+    }
+  },
+  "four_fe_residual": {
+    "status": "PASS",
+    "classical_bottleneck": "MODERATE",
+    "best_core_k": 100,
+    "candidate_pool_size": 6342114,
+    "candidate_generation_cpu_hours": 0.05029519212833334,
+    "gain_mha_b100_b250_b500_b1000": [20.758824,29.926537,38.132281,46.774102]
+  },
+  "coherence": {
+    "status": "SUPPORTED",
+    "coherent_vs_incoherent_rank_metrics": "preserved in results/residual_phase2/coherence/4fe_k100/COHERENCE.json",
+    "energy_results": "preserved in coherence artifact"
+  },
+  "first_order_sampler": {
+    "status": "PROMISING",
+    "fraction_of_classical_gain": "preserved in results/residual_phase2/first_order/4fe_k100/FIRST_ORDER.json"
+  },
+  "coherent_krylov": {
+    "status": "HOLD",
+    "cluster_k": 100,
+    "logical_2q_gates": null,
+    "depth": null,
+    "simulation": "offline sparse exact expm_multiply",
+    "provider_compilation": false
+  },
+  "qsci_cmp": {
+    "status": "QUANTUM_COMPONENT_UNNECESSARY_OR_HOLD",
+    "classical_preselection_k": 100,
+    "quantum_incremental_gains_mha": "preserved in results/residual_phase2/qsci_cmp/4fe_k100/QSCI_CMP.json"
+  },
+  "afqmc": {"status": "DEFERRED", "diagnostic_only": true},
+  "ml": "HOLD",
+  "best_budget_sqd_target": "2FE2S",
+  "provider_preflight": "NO_GO",
+  "provider_calls": 0,
+  "emulator_hqc": 0,
+  "physical_hqc": 0,
+  "test_summary": {"local_residual_artifact_tests": 20, "hpc_audit": "PASS"},
+  "archive": {
+    "path": "/home/hclau/quantum_chem/archives/budget_sqd_residual_phase2_20260828.tar.gz",
+    "sha256": "2234524b56d7d8b4d5a22406292809cedc30e365351633aee6999fa3b328fa87",
+    "tar_readback": "PASS"
+  },
+  "bounded_rerun_archive": {
+    "path": "/home/hclau/quantum_chem/archives/budget_sqd_residual_phase2_rerun_60404e2_20260828.tar.gz",
+    "sha256": "38be1400feb481aa9e8e8673c83e41621155027353ffdbaf4bb27e502e8f7a60",
+    "tar_readback": "PASS"
+  }
+}

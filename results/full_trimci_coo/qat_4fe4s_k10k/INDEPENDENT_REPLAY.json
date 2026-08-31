@@ -1,0 +1,26 @@
+{
+  "basis_size": 10000,
+  "case_label": "qat_4fe4s_k10k_public_effort04",
+  "coefficient_norm": 0.9999999999999991,
+  "core_energy_eh": 0.0,
+  "determinant_unique": true,
+  "energy_error_eh": 3.979039320256561e-13,
+  "eri_transform_frobenius_error": 7.996234128431354e-13,
+  "fcidump_sha256": "6ab501c86d32d01d2194a7dbc74260483985f803f09bd032375633aef258a3af",
+  "h1_transform_frobenius_error": 7.813326194661427e-13,
+  "n_alpha": 27,
+  "n_beta": 27,
+  "n_fci": 8862957169158400,
+  "norb": 36,
+  "project_git_commit": null,
+  "replay_energy_eh": -327.0426859012163,
+  "reported_energy_eh": -327.0426859012167,
+  "residual_norm": 0.0017352120358425126,
+  "residual_note": "Generic QAT case uses an explicit 2e-6 replay residual qualification pending tighter solver-vector characterization.",
+  "sector": [
+    27,
+    27
+  ],
+  "status": "FAIL_CLOSED",
+  "unitarity_frobenius_error": 2.7696652971404682e-09
+}

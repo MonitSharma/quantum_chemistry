@@ -1,0 +1,40 @@
+{
+  "jobs": [
+    {
+      "pid": 2133627,
+      "system": "2Fe2S",
+      "method": "targeted residual replay K44798/B1000/multireference_en_pt2",
+      "execution_sha": "4b549863a3b10dc0bce842c82537b9dace4dbcee",
+      "numa": "node 3",
+      "state": "RUNNING"
+    },
+    {
+      "pid": 2164614,
+      "system": "2Fe2S",
+      "method": "full-parent streaming residual accumulation S0=53158/B=2500",
+      "execution_sha": "518ed29ce5b9a09b669f854a8b57b93d369b6c11",
+      "numa": "node 0",
+      "state": "RUNNING"
+    },
+    {
+      "pid": 2146203,
+      "system": "N2",
+      "geometry": "3.00A",
+      "method": "DMRG",
+      "execution_sha": "4914e24d1f59bf4438e2339509961092f47ab21a",
+      "numa": "node 1 / CPUs 18-35",
+      "memory_guard_gib": 100,
+      "state": "RUNNING"
+    },
+    {
+      "pid": 2114342,
+      "system": "N2",
+      "geometry": "2.00A",
+      "method": "DMRG",
+      "execution_sha": "4914e24d1f59bf4438e2339509961092f47ab21a",
+      "numa": "node 2 / CPUs 36-53",
+      "memory_guard_gib": 100,
+      "state": "RUNNING"
+    }
+  ]
+}

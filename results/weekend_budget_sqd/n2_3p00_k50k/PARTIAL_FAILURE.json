@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "method": "TrimCI_upstream",
+  "status": "FAIL_CLOSED_MONOTONICITY",
+  "fcidump_sha256": "ec6ce6eff33f73f521004a919fcbd8e2d38601fa0df44892529ce306a3862d0e",
+  "requested_n_dets": 50000,
+  "completed_k10_reference_energy_Eh": -108.9187268911662,
+  "observed_k50_intermediate_energy_Eh": -94.240361,
+  "observed_nested_space_violation": true,
+  "final_energy": null,
+  "reason": "Intermediate K50 energy became less negative than the completed K10 result; process stopped before accepting a result.",
+  "resource_ledger": {"provider_calls": 0, "emulator_hqc": 0, "physical_hqc": 0}
+}

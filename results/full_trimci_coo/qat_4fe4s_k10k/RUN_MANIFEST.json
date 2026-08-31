@@ -1,0 +1,28 @@
+{
+  "actual_n_dets": 10000,
+  "case_label": "qat_4fe4s_k10k_public_effort04",
+  "effort": 0.4,
+  "execution_git_commit": "a7c8ddcd568d7fe72d35add9f9240f8363faef0e",
+  "fcidump_sha256": "6ab501c86d32d01d2194a7dbc74260483985f803f09bd032375633aef258a3af",
+  "finished_utc": "2026-08-24T08:00:54.433782+00:00",
+  "maxrss_kb_delta": 693876,
+  "phase1_enabled": true,
+  "phase2_enabled": true,
+  "public_schedule": {
+    "max_dets_phase0": 32,
+    "max_dets_phase1": 1000,
+    "max_dets_phase2": 10000,
+    "num_runs": 26,
+    "orbopt_cycles": 5,
+    "pt2_only_last": true,
+    "tracking_dets": true
+  },
+  "requested_n_dets": 10000,
+  "scientific_question": "Can the official full three-phase TrimCI/COO workflow reproduce this refreshed live-QAT input at the requested determinant scale?",
+  "seed": 42,
+  "started_utc": "2026-08-24T06:58:58.104855+00:00",
+  "status": "COMPLETED",
+  "upstream_commit": "438dafd51c1680a67cdcf85f2dd96497e004540a",
+  "wall_time_s": 3716.1142892837524,
+  "workflow_label": "FULL_COO"
+}

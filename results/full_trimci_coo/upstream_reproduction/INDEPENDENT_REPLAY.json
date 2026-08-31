@@ -1,0 +1,27 @@
+{
+  "basis_size": 36,
+  "coefficient_norm": 1.0,
+  "core_energy_eh": 0.0,
+  "determinant_unique": true,
+  "energy_error_eh": 8.881784197001252e-16,
+  "energy_tolerance_eh": 1e-08,
+  "execution_python": "/home/hclau/quantum_chem/weekend_budget_sqd/.venv/bin/python",
+  "method": "project chemistry.budget_sqd.slater_condon.build_hamiltonian_matrix",
+  "n_alpha": 2,
+  "n_beta": 2,
+  "n_fci": 36,
+  "norb": 4,
+  "platform": "Linux-6.8.0-134-generic-x86_64-with-glibc2.39",
+  "preferred_residual_norm": 1e-08,
+  "project_git_commit": "11d10284941d6af2569e863eed2ca39f5296b28d",
+  "replay_energy_eh": -2.102748483462069,
+  "reported_upstream_energy_eh": -2.10274848346207,
+  "residual_justification": "The upstream final Davidson vector has a 5e-8-scale eigen-residual; this is below the documented bounded solver-precision allowance of 2e-7 associated with the upstream Davidson tolerance, while the independent Rayleigh energy agrees at 1e-8 Eh.",
+  "residual_norm": 1.0662829843584681e-07,
+  "residual_status": "PASS_JUSTIFIED",
+  "sector": [
+    2,
+    2
+  ],
+  "status": "PASS"
+}

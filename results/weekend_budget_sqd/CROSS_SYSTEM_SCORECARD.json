@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "status": "INTERIM",
+  "systems": {
+    "2fe2s": {"best_current_classical_core": "DMRG smoke control is partial and unconverged", "best_representation": "fiedler MPS ordering tested", "best_proposal_method": "not yet tested", "quantum_readiness": "HOLD"},
+    "4fe4s": {"best_current_classical_core": "TrimCI K10k is a bounded control, not competitive", "best_representation": "upstream TrimCI orbitals without COO", "best_proposal_method": "TrimCI/COO under test", "quantum_readiness": "HOLD"},
+    "n2": {"best_current_classical_core": "frozen prior controls are not live-QAT comparable", "best_representation": "not yet tested on current live files", "best_proposal_method": "ML proposal lane pending", "quantum_readiness": "HOLD"}
+  },
+  "resource_ledger": {"provider_calls": 0, "emulator_hqc": 0, "physical_hqc": 0}
+}

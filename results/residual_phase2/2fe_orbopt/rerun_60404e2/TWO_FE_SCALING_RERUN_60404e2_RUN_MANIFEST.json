@@ -1,0 +1,46 @@
+{
+  "command": [
+    "scripts/residual_phase2/four_fe_residual_scaling.py",
+    "--source-dir",
+    "/home/hclau/quantum_chem/quantinuum-challenge-exec-rerun-cd644a2/results/residual_phase2/2fe_orbopt/primary",
+    "--core-json",
+    "/home/hclau/quantum_chem/quantinuum-challenge-exec-rerun-cd644a2/results/residual_phase2/2fe_orbopt/primary/COMPACT_CORE.json",
+    "--output",
+    "/home/hclau/quantum_chem/quantinuum-challenge-exec-rerun-cd644a2/results/residual_phase2/2fe_orbopt/primary/TWO_FE_SCALING_RERUN_60404e2.json",
+    "--seed",
+    "20260828",
+    "--core-k",
+    "50",
+    "--core-k",
+    "100",
+    "--core-k",
+    "250",
+    "--persist-selections",
+    "--selection-dir",
+    "/home/hclau/quantum_chem/quantinuum-challenge-exec-rerun-cd644a2/results/residual_phase2/2fe_orbopt/primary/TWO_FE_SCALING_RERUN_60404e2_selections",
+    "--run-manifest",
+    "/home/hclau/quantum_chem/quantinuum-challenge-exec-rerun-cd644a2/results/residual_phase2/2fe_orbopt/primary/TWO_FE_SCALING_RERUN_60404e2_RUN_MANIFEST.json"
+  ],
+  "completed_utc": "2026-08-28T03:33:46.909227+00:00",
+  "completion_status": "PASS",
+  "core_filter": [
+    50,
+    100,
+    250
+  ],
+  "execution_sha": "cd644a2b13361b2fd9a18532455c9eeb8021f572",
+  "job": "residual_scaling",
+  "output": "/home/hclau/quantum_chem/quantinuum-challenge-exec-rerun-cd644a2/results/residual_phase2/2fe_orbopt/primary/TWO_FE_SCALING_RERUN_60404e2.json",
+  "output_sha256": "0aec0efbead28fe70523e5a6ef9052fe5c07ecbf0503a52b929ea35f8f9085d0",
+  "peak_rss_kb": 928728,
+  "resource_ledger": {
+    "emulator_hqc": 0,
+    "physical_hqc": 0,
+    "provider_calls": 0
+  },
+  "seed": 20260828,
+  "selection_dir": "/home/hclau/quantum_chem/quantinuum-challenge-exec-rerun-cd644a2/results/residual_phase2/2fe_orbopt/primary/TWO_FE_SCALING_RERUN_60404e2_selections",
+  "selection_persistence": true,
+  "started_utc": "2026-08-28T03:23:51.763900+00:00",
+  "wall_seconds": 595.1374636469409
+}

@@ -1,0 +1,32 @@
+{
+  "actual_n_dets": 53158,
+  "case_label": "2fe_phase0_orbopt_primary",
+  "checkpoint_path": "/home/hclau/quantum_chem/quantinuum-challenge-exec/results/residual_phase2/2fe_orbopt/primary/work",
+  "command": [
+    "scripts/residual_phase2/reproduce_2fe_orbopt.py",
+    "--fcidump",
+    "/home/hclau/quantum_chem/quantinuum-challenge-exec/results/full_trimci_coo/qat_2fe2s_k10k/input.fcidump",
+    "--output-dir",
+    "/home/hclau/quantum_chem/quantinuum-challenge-exec/results/residual_phase2/2fe_orbopt/primary",
+    "--seed",
+    "1234",
+    "--effort",
+    "0.25"
+  ],
+  "execution_git_commit": "9626b032e6210c4766dc40959534abe449772c5b",
+  "finished_utc": "2026-08-27T04:06:49.096105+00:00",
+  "input_fcidump_sha256": "e95634a81468b14253fb4810f0cab616edda9921e59cde93b90a931749ce3414",
+  "output_path": "/home/hclau/quantum_chem/quantinuum-challenge-exec/results/residual_phase2/2fe_orbopt/primary",
+  "requested_n_dets": 50000,
+  "resource_ledger": {
+    "emulator_hqc": 0,
+    "physical_hqc": 0,
+    "provider_calls": 0
+  },
+  "scientific_question": "Can the historical 2Fe Phase-0+OrbOpt mechanism be reproduced with complete modern artifacts?",
+  "seed": 1234,
+  "started_utc": "2026-08-27T03:48:13.402440+00:00",
+  "status": "COMPLETED",
+  "upstream_commit": "438dafd51c1680a67cdcf85f2dd96497e004540a",
+  "wall_time_s": 1115.2779214382172
+}

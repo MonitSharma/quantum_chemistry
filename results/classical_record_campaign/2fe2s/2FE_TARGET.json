@@ -1,0 +1,13 @@
+{
+  "qat_commit": "e4a922f447dbcc10a994a2a2ca8c86cf4a5989e1",
+  "qat_issue": 187,
+  "system": "2Fe2S",
+  "hamiltonian": "2fe_2s_30e_20o",
+  "fcidump_sha256": "e95634a81468b14253fb4810f0cab616edda9921e59cde93b90a931749ce3414",
+  "best_classical_energy_eh": -116.605425,
+  "best_classical_method": "HCI / Dice",
+  "best_quantum_energy_eh": -116.6046821,
+  "record_threshold_eh": -116.605426,
+  "date_verified": "2026-08-28",
+  "verification": "QAT issue 187 and repository HEAD independently checked; no newer exact-Hamiltonian target found"
+}

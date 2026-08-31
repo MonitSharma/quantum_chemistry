@@ -1,0 +1,69 @@
+{
+  "archive_sha256": "d7f5f429d78d9ec6a2100f8fe971fd37b77e17f05df47f3a3af3bda9cf9ee288",
+  "comparisons": {
+    "C4_K10__C5_K10": {
+      "C4_K10_top_1000_mass_on_shared_basis": 0.5175450118281181,
+      "C4_K10_top_100_mass_on_shared_basis": 0.5111165128459274,
+      "C4_K10_top_5000_mass_on_shared_basis": 0.5188436541877803,
+      "C4_K10_top_500_mass_on_shared_basis": 0.5166457393401543,
+      "basis_intersection": 338,
+      "top_1000_coefficient_intersection": 14,
+      "top_1000_coefficient_jaccard": 0.007049345417925478,
+      "top_100_coefficient_intersection": 0,
+      "top_100_coefficient_jaccard": 0.0,
+      "top_5000_coefficient_intersection": 180,
+      "top_5000_coefficient_jaccard": 0.018329938900203666,
+      "top_500_coefficient_intersection": 9,
+      "top_500_coefficient_jaccard": 0.009081735620585268
+    },
+    "C4_K10__G128_K10": {
+      "C4_K10_top_1000_mass_on_shared_basis": 0.851311256762347,
+      "C4_K10_top_100_mass_on_shared_basis": 0.8041638923421071,
+      "C4_K10_top_5000_mass_on_shared_basis": 0.8537776528906006,
+      "C4_K10_top_500_mass_on_shared_basis": 0.846650773283396,
+      "basis_intersection": 701,
+      "top_1000_coefficient_intersection": 15,
+      "top_1000_coefficient_jaccard": 0.007556675062972292,
+      "top_100_coefficient_intersection": 0,
+      "top_100_coefficient_jaccard": 0.0,
+      "top_5000_coefficient_intersection": 191,
+      "top_5000_coefficient_jaccard": 0.019471913548781732,
+      "top_500_coefficient_intersection": 10,
+      "top_500_coefficient_jaccard": 0.010101010101010102
+    },
+    "C5_K10__G128_K10": {
+      "C5_K10_top_1000_mass_on_shared_basis": 0.9220395029878052,
+      "C5_K10_top_100_mass_on_shared_basis": 0.6953958599479225,
+      "C5_K10_top_5000_mass_on_shared_basis": 0.9883133282265497,
+      "C5_K10_top_500_mass_on_shared_basis": 0.8667635550230016,
+      "basis_intersection": 8390,
+      "top_1000_coefficient_intersection": 927,
+      "top_1000_coefficient_jaccard": 0.863932898415657,
+      "top_100_coefficient_intersection": 94,
+      "top_100_coefficient_jaccard": 0.8867924528301887,
+      "top_5000_coefficient_intersection": 4544,
+      "top_5000_coefficient_jaccard": 0.8328445747800587,
+      "top_500_coefficient_intersection": 469,
+      "top_500_coefficient_jaccard": 0.8832391713747646
+    }
+  },
+  "emulator_hqc": 0,
+  "physical_hqc": 0,
+  "provider_calls": 0,
+  "schema_version": 1,
+  "spaces": {
+    "C4_K10": {
+      "count": 10000,
+      "l2_norm": 0.9999999999999996
+    },
+    "C5_K10": {
+      "count": 10000,
+      "l2_norm": 1.0000000000000004
+    },
+    "G128_K10": {
+      "count": 10000,
+      "l2_norm": 0.9999999999999999
+    }
+  },
+  "status": "B8_FINAL_COEFFICIENT_COMPARISON_READY"
+}

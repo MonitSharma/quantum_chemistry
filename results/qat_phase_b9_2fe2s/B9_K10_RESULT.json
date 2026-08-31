@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "status": "B9_K10_RESULT_VALIDATED",
+  "source_result": "results/qat_phase_b9_2fe2s/B9_C5_PRODUCTIVITY_AWARE_K10.json",
+  "source_result_sha256": "887c4d1efb1b9b93114433b22246550954ab7a83047708711888e231e9ace83",
+  "execution_commit": "47adf687ec9657e0e8124701010541d48d9c9567",
+  "canonical_fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+  "canonical_integrals_npz_sha256": "60910788e7f606a21c7bf704b6ca43710b5e7602a39ad507b331d5999ddd26ba",
+  "algorithm": "C5_PRODUCTIVITY_AWARE_PROTECTED_PARENT_MR_CIPSI",
+  "parameters": {
+    "anchor_size": 500,
+    "target_size": 10000,
+    "batch_size": 1000,
+    "coefficient_core": 1000,
+    "protected_parent_count": 100,
+    "method": "EN_TOP_B",
+    "workers": 1
+  },
+  "server_configuration": {
+    "host": "LHC-104-070",
+    "numa": "node 0",
+    "physical_cpu_binding": "0-17",
+    "omp_threads": 1,
+    "mkl_threads": 1,
+    "openblas_threads": 1
+  },
+  "energy_Eh": -116.442601571925,
+  "residual_norm": 1.409115323070065e-13,
+  "returned_basis_size": 10000,
+  "basis_hash_ordered": "4e081649a6702d6328ea3231e5614c54bb5ad3fd38cd55a72d11e9d60a8a5258",
+  "determinant_manifest": "results/qat_phase_b9_2fe2s/B9_C5_PRODUCTIVITY_AWARE_K10_determinants.json",
+  "determinant_manifest_sha256": "b89f725526d9afc8aaa5ea5e2146144be748219eac175112b8b23b0116a92f623",
+  "wall_time_s": 2438.5891828592867,
+  "provider_calls": 0,
+  "emulator_hqc": 0,
+  "physical_hqc": 0,
+  "independent_variational_validation": "terminal sparse diagonalization; residual below 1e-9; basis hash matches C5 K10 baseline"
+}

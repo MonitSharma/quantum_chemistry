@@ -1,0 +1,22 @@
+name: Scientific infrastructure
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install test dependencies
+        run: python -m pip install --upgrade pip && python -m pip install -r requirements-qtm.txt jsonschema
+      - name: Validate canonical project state
+        run: python scripts/certification/validate_project_state.py
+      - name: Run lightweight scientific infrastructure tests
+        run: pytest -m "not integration and not optional_backend and not expensive"

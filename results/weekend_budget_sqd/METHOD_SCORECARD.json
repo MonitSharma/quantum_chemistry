@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "status": "DISCOVERY_CONTINUES_NO_PROMOTED_WINNER",
+  "methods": [
+    {"method":"TrimCI","system":"4Fe4S","status":"REJECTED_FOR_PROMOTION_AFTER_K10K_K50K","variational":true,"evidence":"K10k -325.85931032257514 Eh; K50k -326.37548838024105 Eh on live hash","next_gate":"none without a scientific change"},
+    {"method":"COO","system":"4Fe4S","status":"HOLD_AFTER_K10K_K50K","variational":true,"evidence":"K10k -326.70390839715253 Eh; K50k -326.78602425014503 Eh on live hash","next_gate":"no scale extension without a new scientific mechanism"},
+    {"method":"COO","system":"2Fe2S","status":"HOLD_AFTER_K10K_K50K","variational":true,"evidence":"K10k -116.511617153267 Eh; K50k -116.52766829291882 Eh on live hash","next_gate":"no scale extension without a new scientific mechanism"},
+    {"method":"ph-AFQMC-SQD","system":"2Fe2S/N2","status":"DIAGNOSTIC_ONLY_NOT_RUN","variational":false,"next_gate":"record trial, phaseless, walker, timestep, and subspace provenance"},
+    {"method":"TrimCI","system":"N2 1.10/1.50/3.00 A","status":"K10K_COMPLETE_K50K_FAIL_CLOSED","variational":true,"evidence":"K10k energies -108.53495673947693, -108.85648028252382, -108.9187268911662 Eh; 3.00 A K50k monotonicity failure","next_gate":"no scale retry without upstream semantic diagnosis"},
+    {"method":"ML proposal","system":"N2 three geometries","status":"PROPOSAL_ONLY_NOT_RUN","variational":null,"next_gate":"reproducible checkpoint or deterministic baseline proposal"},
+    {"method":"DMRG control","system":"2Fe2S","status":"PARTIAL_UNCONVERGED","variational":true,"evidence":"M=500 latest -116.53571193060563 Eh; 954.678 s; 1.446 GB RSS; live hash","next_gate":"no scale promotion from unconverged smoke"}
+  ],
+  "resources": {"provider_calls": 0, "emulator_hqc": 0, "physical_hqc": 0}
+}

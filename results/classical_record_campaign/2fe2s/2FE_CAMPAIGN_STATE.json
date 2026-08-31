@@ -1,0 +1,76 @@
+{
+  "status": "PAUSED",
+  "development_head": "6c4ea88ab68c8c99409dbe62818ce41f804689bd",
+  "qat_commit": "e4a922f447dbcc10a994a2a2ca8c86cf4a5989e1",
+  "fcidump_sha256": "e95634a81468b14253fb4810f0cab616edda9921e59cde93b90a931749ce3414",
+  "target": {
+    "classical_energy_eh": -116.605425,
+    "record_threshold_eh": -116.605426,
+    "quantum_energy_eh": -116.6046821
+  },
+  "best_certified": {
+    "energy_eh": -116.57890503641825,
+    "method": "Phase0_OrbOpt",
+    "basis_size": 53158,
+    "residual_norm": 1.3786327997095e-13
+  },
+  "best_numerical": {
+    "energy_eh": -116.57910389491774,
+    "method": "residual scaling, K=44798, B=1000, multireference_en_pt2",
+    "certificate": "PASS_INDEPENDENT_DETERMINANT_REPLAY",
+    "replay": {
+      "status": "PASS",
+      "energy_eh": -116.57910389491566,
+      "basis_size": 45798,
+      "residual_norm": 1.3400717599576505e-13,
+      "selection_sha256": "ad1c7672bd898aefab4a920e5610fb8bff4472c5274bda0599b1635412073d4f",
+      "fcidump_sha256": "e95634a81468b14253fb4810f0cab616edda9921e59cde93b90a931749ce3414",
+      "audit_artifact": "DEEP_REPLAY_INDEPENDENT_AUDIT.json"
+    }
+  },
+  "orbital_epoch": 1,
+  "active_method": "paused after certified deep replay; awaiting fresh 2Fe run",
+  "streaming_validation": {
+    "status": "PASS",
+    "execution_sha": "43b144b02bf6f9f9859d608d15565695e2b7d917",
+    "cores": [50, 100, 250],
+    "candidate_counts": [257121, 449796, 918762],
+    "checks": ["candidate_keys", "g_a", "H_aa/EN inputs", "HCI scores"]
+  },
+  "streaming_profile": {
+    "status": "PASS",
+    "core_k": 3834,
+    "candidate_count": 6917503,
+    "raw_connected": 30192750,
+    "peak_rss_kb": 2327708,
+    "wall_seconds": 1260.293804096058,
+    "execution_sha": "43b144b02bf6f9f9859d608d15565695e2b7d917"
+  },
+  "deep_replay_audit": {
+    "status": "PASS",
+    "execution_sha": "4b549863a3b10dc0bce842c82537b9dace4dbcee",
+    "output": "TWO_FE_DEEP_REPLAY_4b54986.json",
+    "audit_output": "DEEP_REPLAY_INDEPENDENT_AUDIT.json",
+    "wall_seconds": 18780.82699891925,
+    "provider_calls": 0
+  },
+  "active_jobs": [],
+  "stopped_jobs": [
+    {
+      "pid": 2268188,
+      "job": "strict nested expansion S0=53158 + B=2500",
+      "execution_sha": "4d18e50779df0b9e3300ad101a720a33a5a8553c",
+      "numa": "node 0",
+      "output": "nested_b2500_20260828/S1_CERTIFICATE.json",
+      "log": "nested_b2500_20260828/nested.log",
+      "stop_signal": "SIGTERM",
+      "stopped_by_user": true
+    }
+  ],
+  "protected_jobs": [2114342, 1988930],
+  "next_action": "Prepare a fresh 2Fe run from the certified replay state; do not reuse the interrupted nested output as a result",
+  "provider_calls": 0,
+  "emulator_hqc": 0,
+  "physical_hqc": 0,
+  "last_resource_audit": "2026-08-28T17:39:06+08:00"
+}

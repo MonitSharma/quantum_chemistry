@@ -1,0 +1,26 @@
+{
+  "basis_hash": "41e6c937f4d8ac3899802835ad2cb0cbe0465a026167df378484dca2869e534a",
+  "basis_size": 53158,
+  "case_label": "2fe_phase0_orbopt_primary",
+  "delta_strict_minus_old_eh": -9.663381206337363e-13,
+  "execution_git_commit": "9626b032e6210c4766dc40959534abe449772c5b",
+  "fcidump_sha256": "e95634a81468b14253fb4810f0cab616edda9921e59cde93b90a931749ce3414",
+  "mkl_num_threads": null,
+  "numpy_version": "2.5.2",
+  "old_coefficient_norm": 0.9999999999999994,
+  "old_energy_eh": -116.57890503641728,
+  "old_residual_norm": 9.475568810881797e-07,
+  "omp_num_threads": null,
+  "residual_target": 1e-08,
+  "sector": [
+    15,
+    15
+  ],
+  "solver": "scipy.linalg.eigh(driver=evr, subset_by_index=[0,0])",
+  "source_result_dir": "/home/hclau/quantum_chem/quantinuum-challenge-exec/results/residual_phase2/2fe_orbopt/primary",
+  "status": "PASS",
+  "strict_coefficient_norm": 1.0000000000000004,
+  "strict_energy_eh": -116.57890503641825,
+  "strict_residual_norm": 1.3786327997095e-13,
+  "wall_seconds": 4463.729177951813
+}

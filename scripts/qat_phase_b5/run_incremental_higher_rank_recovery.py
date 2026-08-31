@@ -44,6 +44,11 @@ NELEC = (15, 15)
 NORB = 20
 DEFAULT_SAMPLES = ROOT / "results/qat_phase_b5_2fe2s/local_sampling/correlated_sampler_best_10k.npz"
 DEFAULT_OUT = ROOT / "results/qat_phase_b5_2fe2s/recovery/incremental_higher_rank_recovery.json"
+DETERMINISTIC_POLICY = "measured-first-seen-order; connected-singles-doubles; stable-score-order; workers-fixed"
+EXPECTED_K10_CHECKPOINT_SHA256 = "cfa66626bba8ad26abd8c9b75481a7f58b19dd25abde7a1a67d1a0a364f6d7f6"
+EXPECTED_K10_TARGET = 10000
+EXPECTED_K25_TARGET = 25000
+EXPECTED_K10_ENERGY = -116.44030825255558
 
 
 def sha256(path: Path) -> str:
@@ -61,6 +66,32 @@ def validate_checkpoint_payload(payload: dict, provenance: dict) -> None:
     determinants = [Determinant(int(x["alpha"]), int(x["beta"])) for x in payload.get("determinants", [])]
     if payload.get("basis_hash_ordered") != ordered_determinant_hash(determinants):
         raise RuntimeError("checkpoint determinant hash mismatch; refusing restart")
+
+
+def checkpoint_history_sha256(payload: dict) -> str:
+    history = {"records": payload.get("records", []), "iteration_metrics": payload.get("iteration_metrics", [])}
+    encoded = json.dumps(history, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(encoded).hexdigest()
+
+
+def validate_extension_checkpoint(payload: dict, parent_provenance: dict, checkpoint_sha256: str) -> list[Determinant]:
+    """Validate the certified K10 parent before permitting a K25 continuation."""
+    if checkpoint_sha256 != EXPECTED_K10_CHECKPOINT_SHA256:
+        raise RuntimeError("unexpected K10 parent checkpoint SHA256; refusing extension")
+    validate_checkpoint_payload(payload, parent_provenance)
+    records = payload.get("records", [])
+    iteration_metrics = payload.get("iteration_metrics", [])
+    if not records or len(records) != len(iteration_metrics):
+        raise RuntimeError("K10 checkpoint iteration history is incomplete; refusing extension")
+    if payload.get("iteration") != records[-1].get("iteration"):
+        raise RuntimeError("K10 checkpoint iteration history is inconsistent; refusing extension")
+    for record, metrics in zip(records, iteration_metrics):
+        if record.get("iteration") != metrics.get("iteration"):
+            raise RuntimeError("K10 checkpoint iteration history is inconsistent; refusing extension")
+    determinants = [Determinant(int(x["alpha"]), int(x["beta"])) for x in payload["determinants"]]
+    if len(determinants) != EXPECTED_K10_TARGET:
+        raise RuntimeError("K10 parent checkpoint target is not 10000; refusing extension")
+    return determinants
 
 
 class IncrementalHamiltonian:
@@ -142,7 +173,7 @@ class IncrementalHamiltonian:
         }
 
 
-def run_recovery(anchor: list[Determinant], h1e, eri, ecore, *, method: str, target_size: int, batch_size: int, coefficient_core: int | None, max_iterations: int, workers: int = 1, checkpoint: Path | None = None, checkpoint_provenance: dict | None = None, resume_payload: dict | None = None) -> tuple[list[Determinant], list[DynamicSCIRecord], float, float, list[dict]]:
+def run_recovery(anchor: list[Determinant], h1e, eri, ecore, *, method: str, target_size: int, batch_size: int, coefficient_core: int | None, max_iterations: int, workers: int = 1, checkpoint: Path | None = None, checkpoint_provenance: dict | None = None, resume_payload: dict | None = None, protected_parent_indices: list[int] | None = None) -> tuple[list[Determinant], list[DynamicSCIRecord], float, float, list[dict]]:
     started_all = time.perf_counter()
     norb = int(h1e.shape[0])
     dets = list(anchor) if resume_payload is None else [Determinant(int(x["alpha"]), int(x["beta"])) for x in resume_payload["determinants"]]
@@ -161,6 +192,9 @@ def run_recovery(anchor: list[Determinant], h1e, eri, ecore, *, method: str, tar
             core_indices = np.arange(len(dets), dtype=int)
         else:
             core_indices = np.argsort(-np.abs(coefficients))[: min(coefficient_core, len(dets))]
+            if protected_parent_indices:
+                protected = np.asarray([i for i in protected_parent_indices if 0 <= i < len(dets)], dtype=int)
+                core_indices = np.unique(np.concatenate((core_indices, protected)))
         current = set(dets)
         sources = [(int(index), dets[int(index)], float(coefficients[int(index)])) for index in core_indices]
         candidates, generation_stats = generate_candidate_partials(
@@ -236,6 +270,7 @@ def main() -> int:
     parser.add_argument("--workers", type=int, default=1)
     parser.add_argument("--checkpoint", type=Path, default=None)
     parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--extend-from", type=Path, default=None, help="certified K10 checkpoint to extend to K25")
     parser.add_argument("--output", type=Path, default=DEFAULT_OUT)
     args = parser.parse_args()
     if min(args.anchor_size, args.target_size, args.batch_size, args.coefficient_core, args.max_iterations) <= 0 or args.anchor_size > args.target_size:
@@ -250,10 +285,47 @@ def main() -> int:
     started = time.perf_counter()
     if args.workers < 1:
         parser.error("--workers must be positive")
+    if args.extend_from is not None:
+        if args.resume:
+            parser.error("--extend-from cannot be combined with --resume")
+        if args.target_size != EXPECTED_K25_TARGET:
+            parser.error("--extend-from only permits target-size 25000")
+        if args.checkpoint is None:
+            parser.error("--extend-from requires --checkpoint for the extended checkpoint")
     checkpoint = args.checkpoint if args.checkpoint is None or args.checkpoint.is_absolute() else ROOT / args.checkpoint
+    extend_from = args.extend_from if args.extend_from is None or args.extend_from.is_absolute() else ROOT / args.extend_from
+    if extend_from is not None and checkpoint.resolve() == extend_from.resolve():
+        parser.error("--extend-from and --checkpoint must be different files")
     source_commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
-    provenance = {"source_commit": source_commit, "canonical_fcidump_path": "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump", "canonical_fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7", "sample_archive_sha256": sha256(samples), "candidate": args.candidate, "method": args.method, "target_size": args.target_size, "batch_size": args.batch_size, "coefficient_core": args.coefficient_core, "workers": args.workers, "anchor_size": args.anchor_size, "python": platform.python_version()}
+    provenance = {"source_commit": source_commit, "canonical_fcidump_path": "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump", "canonical_fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7", "sample_archive_sha256": sha256(samples), "candidate": args.candidate, "method": args.method, "target_size": args.target_size, "batch_size": args.batch_size, "coefficient_core": args.coefficient_core, "workers": args.workers, "anchor_size": args.anchor_size, "deterministic_policy": DETERMINISTIC_POLICY, "python": platform.python_version()}
     resume_payload = None
+    extension = None
+    parent_determinants = None
+    parent_final_energy = None
+    parent_checkpoint_sha256 = None
+    if extend_from is not None:
+        if not extend_from.exists():
+            parser.error("--extend-from requires an existing checkpoint")
+        parent_checkpoint_sha256 = sha256(extend_from)
+        parent_payload = json.loads(extend_from.read_text(encoding="utf-8"))
+        parent_provenance = dict(provenance)
+        parent_provenance["target_size"] = EXPECTED_K10_TARGET
+        # K10 checkpoints written before this extension mode predate the
+        # explicit policy field; all other provenance remains exact.
+        stored_provenance = dict(parent_payload.get("provenance", {}))
+        stored_provenance.setdefault("deterministic_policy", DETERMINISTIC_POLICY)
+        for key in ("source_commit", "python"):
+            if key in stored_provenance:
+                parent_provenance[key] = stored_provenance[key]
+        parent_payload["provenance"] = stored_provenance
+        parent_determinants = validate_extension_checkpoint(parent_payload, parent_provenance, parent_checkpoint_sha256)
+        parent_ham = IncrementalHamiltonian(parent_determinants, h1e, eri, ecore, norb=int(h1e.shape[0]))
+        parent_matrix, _ = parent_ham.matrix()
+        parent_coefficients = solve_sparse_ground_state(parent_matrix)[1]
+        parent_final_energy = float(np.dot(parent_coefficients, parent_matrix @ parent_coefficients))
+        if abs(parent_final_energy - EXPECTED_K10_ENERGY) > 1e-10:
+            raise RuntimeError("K10 parent energy mismatch; refusing extension")
+        resume_payload = parent_payload
     if args.resume:
         if checkpoint is None or not checkpoint.exists():
             parser.error("--resume requires an existing --checkpoint")
@@ -261,6 +333,8 @@ def main() -> int:
         validate_checkpoint_payload(resume_payload, provenance)
     dets, records, final_energy, final_residual, iteration_metrics = run_recovery(anchor, h1e, eri, ecore, method=args.method, target_size=args.target_size, batch_size=args.batch_size, coefficient_core=args.coefficient_core, max_iterations=args.max_iterations, workers=args.workers, checkpoint=checkpoint, checkpoint_provenance=provenance, resume_payload=resume_payload)
     basis_hash = ordered_determinant_hash(dets)
+    if extend_from is not None:
+        extension = {"parent_target_size": EXPECTED_K10_TARGET, "target_size": EXPECTED_K25_TARGET, "parent_checkpoint_sha256": parent_checkpoint_sha256, "parent_basis_hash": ordered_determinant_hash(parent_determinants), "parent_final_energy_Eh": parent_final_energy, "parent_iteration_history_sha256": checkpoint_history_sha256(resume_payload)}
     hf = get_hf_determinant(*NELEC)
     manifest_path = output.with_name(output.stem + "_determinants.json")
     manifest_path.parent.mkdir(parents=True, exist_ok=True)
@@ -276,6 +350,7 @@ def main() -> int:
         "canonical_fcidump_file_sha256": sha256(ROOT / "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump"),
         "sample_source": str(samples.relative_to(ROOT)),
         "sample_archive_sha256": sha256(samples),
+        "candidate": args.candidate,
         "sample_metadata": sample_metadata,
         "anchor_size": int(args.anchor_size),
         "target_size": int(args.target_size),
@@ -306,6 +381,8 @@ def main() -> int:
         "wall_time_s": float(time.perf_counter() - started),
         "runtime_accounting": {"total_s": float(time.perf_counter() - started), "candidate_generation_s": float(sum(x.get("candidate_generation_s", 0.0) for x in iteration_metrics)), "merge_s": float(sum(x.get("merge_s", 0.0) for x in iteration_metrics)), "diagonalization_s": float(sum(x.get("diagonalization_s", 0.0) for x in iteration_metrics)), "checkpoint_io_s": float(sum(x.get("checkpoint_io_s", 0.0) for x in iteration_metrics)), "peak_rss_bytes": max((int(x.get("peak_rss_bytes") or 0) for x in iteration_metrics), default=0)},
     }
+    if extension is not None:
+        payload["extension"] = extension
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps({"status": payload["status"], "energy_Eh": final_energy, "residual": final_residual, "returned_basis": len(dets), "wall_time_s": payload["wall_time_s"], "output": str(output.relative_to(ROOT))}, indent=2))

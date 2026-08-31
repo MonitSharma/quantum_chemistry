@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "repositories": [
+    {"name":"TrimCI","url":"https://github.com/hao-zhang-quantum/TrimCI","commit":"438dafd51c1680a67cdcf85f2dd96497e004540a","license":"MIT","installed":true,"used_for":"bounded TrimCI/COO pilots"},
+    {"name":"Quantum Advantage Tracker","url":"https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io","commit":"e4a922f447dbcc10a994a2a2ca8c86cf4a5989e1","license":"repository metadata","installed":false,"used_for":"QAT snapshot and FCIDUMP source"},
+    {"name":"Qiskit SQD documentation","url":"https://quantum.cloud.ibm.com/docs/en/tutorials/sample-based-quantum-diagonalization","commit":null,"license":"documentation","installed":false,"used_for":"future architecture reference"},
+    {"name":"Active-space model for Iron-Sulfur Clusters","url":"https://github.com/zhendongli2008/Active-space-model-for-Iron-Sulfur-Clusters","commit":null,"license":"external data repository","installed":false,"used_for":"contextual reference only"}
+  ],
+  "resource_ledger": {"provider_calls": 0, "emulator_hqc": 0, "physical_hqc": 0}
+}

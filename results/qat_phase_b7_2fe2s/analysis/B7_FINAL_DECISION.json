@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "status": "CLOSED_NOT_SUPPORTED",
+  "control": "C5_DICE_TRAINING_ATTRIBUTION",
+  "execution_commit": "cbfae2fa1438a81dad23ce204c6e63fc9164e673",
+  "c5_k10_energy_Eh": -116.442601571925,
+  "c5_k10_residual_norm": 1.4091153230700649e-13,
+  "c5_k10_basis_size": 10000,
+  "g128_k10_energy_Eh": -116.44030825255558,
+  "delta5_mHa": -2.29331936941435,
+  "stopping_case": "CASE_1",
+  "interpretation": "C5 matches or beats G128; the distinctive quantum-sampled-support hypothesis is not supported by this attribution test.",
+  "action": "Close B7 permanently; no C5 K25, no C6, no K50, no emulator, no QPU.",
+  "c5_source": {"energy_Eh": -116.32135826304103, "residual_norm": 1.5079565757013425e-13, "ordered_anchor_hash": "4008e53b6cf4f7d755994a803d18ea7afff53c987f63e1f5c2fe121635c28a91", "source_proposal_hash": "5d4a3fb65d6305b2a5511ad1e6a7c9a7109409f95e9155f9f1fb100a323e5f73"},
+  "c5_g128_overlap": {"intersection": 57, "jaccard": 0.060445387062566275},
+  "resource_ledger": {"provider_calls": 0, "emulator_hqc": 0, "physical_hqc": 0},
+  "archive_sha256": "41e3f30d3121ad50abb39fa9eff8cb88fcc4f1abc25639dd1fc363002231bf8d",
+  "c5_result_sha256": "c368da51807ff67aa62730747e48fdbd0dd0d43a75d629e93b58d2f5453f5d5c"
+}
