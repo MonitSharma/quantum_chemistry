@@ -1,38 +1,34 @@
 {
-  "schema_version": 1,
+  "schema_version": 3,
   "instance": "2fe_2s_30e_20o",
-  "run_worktree": "/home/hclau/quantum_chem/quantinuum-challenge-runs/2fe2s-20260828-225117",
-  "host": "LHC-104-070",
+  "status": "2FE2S_QAT_SUBMISSION_READY_FOR_HUMAN_REVIEW",
   "fcidump_sha256": "e95634a81468b14253fb4810f0cab616edda9921e59cde93b90a931749ce3414",
   "header": {"NORB": 20, "NELEC": 30, "MS2": 0, "ISYM": 1},
-  "fci": {
-    "method": "PySCF direct_spin1",
-    "final_energy_eh": -116.60560902656542,
-    "converged": false,
-    "status": "unconverged",
-    "max_cycle": 1000,
-    "reported_spin_square": 0.00012881776784338724,
-    "reported_multiplicity": 1.0002576023562,
-    "ci_checkpoints_written": 0,
-    "ci_checkpoint_exists": false,
-    "direct_rayleigh_quotient_recomputed": false,
-    "direct_residual_recomputed": false
+  "determinant_dimension": 240374016,
+  "execution_sha": "a451077d8e5ce9af442d3cd7746259098ba90f78",
+  "solver": "PySCF direct_spin0",
+  "cycles": 499,
+  "converged": false,
+  "rayleigh_quotient_eh": -116.60560899122787,
+  "qat_verified_hci_reference_eh": -116.605425,
+  "margin_vs_qat_reference_mEh": 0.18399122787116085,
+  "residual_norm_eh": 0.00009524221061736138,
+  "norm_squared": 1.0000000000011522,
+  "spin_square": 0.00017474645486424348,
+  "multiplicity": 1.0003494318584167,
+  "one_rdm_trace": 29.99999999745627,
+  "vector": {
+    "path": "/home/hclau/quantum_chem/2fe2s-classical-closeout-a451077/fci_spin0_ci_vector.npy",
+    "sha256": "e748ecf8f9d94c317ed4d5430801fc4653c7bf9e6a6cf221de472f19b57876d7",
+    "shape": [15504, 15504],
+    "dtype": "float64",
+    "bytes": 1922992128
   },
-  "dmrg": {
-    "latest_completed_energy_eh": -116.6055614792,
-    "bond_dimension": 2000,
-    "latest_completed_sweep": 15,
-    "discarded_weight": 0.0000117111,
-    "status": "stopped_after_block2_memory_allocation_error"
-  },
-  "qat_reference_eh": -116.605425,
-  "qat_margin_millihartree": 0.18402656542,
-  "one_sided_variational_bound_established": false,
-  "exact_or_converged_energy_claim_allowed": false,
-  "blockers": [
-    "Final CI vector checkpoint is absent despite the path recorded in result.json",
-    "Reported S^2 narrowly exceeds the planned singlet gate",
-    "Final FCI run is unconverged at the cycle limit"
-  ],
-  "quantum_sampling_started": false
+  "independent_certificate": "PASS",
+  "claim_a_one_sided_bound": true,
+  "claim_b_two_sided_enclosure": false,
+  "provider_calls": 0,
+  "emulator_hqc": 0,
+  "physical_hqc": 0,
+  "qat_issue_239_direct_comparison": false
 }

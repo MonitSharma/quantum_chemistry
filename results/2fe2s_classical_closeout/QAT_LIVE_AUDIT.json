@@ -1,0 +1,12 @@
+{
+  "qat_snapshot_commit": "e4a922f447dbcc10a994a2a2ca8c86cf4a5989e1",
+  "instance": "2fe_2s_30e_20o",
+  "live_fcidump_sha256": "e95634a81468b14253fb4810f0cab616edda9921e59cde93b90a931749ce3414",
+  "accepted_hci_issue": "#187",
+  "accepted_hci_energy_eh": -116.605425,
+  "open_davidson_issue": "#239",
+  "open_davidson_energy_eh": -116.60560912042631,
+  "issue_239_fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+  "issue_239_directly_comparable": false,
+  "note": "The current closeout solves the live QAT hash; the open issue reports a different hash."
+}

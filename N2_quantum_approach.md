@@ -1,5 +1,17 @@
 # N2 quantum approach
 
+> **Canonical status lives in [`docs/status/N2_STATUS.md`](docs/status/N2_STATUS.md).**
+> This file is the narrative approach document. For the full attempt history see
+> [`docs/status/CAMPAIGN_LEDGER.md`](docs/status/CAMPAIGN_LEDGER.md); for the HPC
+> instructions see [`docs/handoff/HPC_N2_PROVENANCE.md`](docs/handoff/HPC_N2_PROVENANCE.md).
+>
+> **BLOCKING ISSUE:** the SHA-256 quoted below (`5c80d819...`) is the *historical frozen*
+> hash. The live QAT 3.00 A Hamiltonian is `ec6ce6ef...`, and
+> `results/weekend_budget_sqd/HAMILTONIAN_MANIFEST.json` records
+> `matches_historical_frozen_hash: false`. `EXPERT_WRITEUP.md` section 7 refers to
+> "our `ec6ce6...` FCIDUMP", so the campaign documents contradict each other. The margin
+> being chased is `0.0405 mEh`. Resolve this before spending further node-hours.
+
 ## Executive summary
 
 This document describes a hybrid quantum–HPC approach for the stretched N2 / cc-pVDZ benchmark. The full 14-electron, 28-orbital problem should remain on HPC. Quantinuum hardware should be used only for the difficult, strongly correlated valence sector near the dissociation region, with the resulting information supplied to the full-space DMRG calculation as an improved starting point or orbital/configuration guide.

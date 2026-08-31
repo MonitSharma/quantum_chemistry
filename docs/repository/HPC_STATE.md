@@ -2,6 +2,15 @@
 
 Server: `LHC-104-070`, account `hclau`.
 
+## Current 2Fe–2S closeout state (2026-08-30)
+
+The isolated closeout run completed normally at Davidson cycle 499/500 on NUMA
+node 3. Its durable CI vector and independent certificate are recorded in
+`results/2fe2s_classical_closeout/`; the vector remains outside Git at
+`/home/hclau/quantum_chem/2fe2s-classical-closeout-a451077/fci_spin0_ci_vector.npy`.
+The closeout lock must remain held until the evidence package is safely
+preserved; no quantum/HQC, N₂, or 4Fe–4S work was started by this campaign.
+
 ## Current phase2 execution
 
 The preservation-sensitive historical repository remains untouched. Current
