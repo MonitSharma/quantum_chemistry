@@ -162,3 +162,13 @@ def test_n2_retained_mps_replay_preserves_source_and_independent_values():
     assert replay["replayed_energy"] == audit["replayed_energy_eh"]
     assert replay["fcidump_sha256"] == audit["fcidump_sha256"]
     assert abs(replay["energy_difference_from_source"] - audit["energy_difference_eh"]) < 1e-15
+
+
+def test_n2_phase2_reporter_reads_machine_result_records(tmp_path):
+    from scripts.reporting.build_n2_phase2_report import rows, render
+
+    source = ROOT / "results/n2_phase2/production/3p00/hpc_3p00_completed"
+    records = rows(source)
+    assert len(records) == 1
+    assert records[0]["fcidump_sha256"].startswith("ec6ce6")
+    assert "3.00" in render(records)
