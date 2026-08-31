@@ -187,6 +187,78 @@ def atomic_save_npy(path: Path, array: Any) -> None:
     os.replace(temporary, path)
 
 
+def _first_scalar(value: Any) -> float | None:
+    """Return the first finite scalar from a Davidson callback value."""
+    import numpy as np
+
+    if value is None:
+        return None
+    array = np.asarray(value)
+    if array.size == 0:
+        return None
+    scalar = float(array.reshape(-1)[0])
+    return scalar if math.isfinite(scalar) else None
+
+
+def _callback_residual_norm(value: Any) -> float | None:
+    """Normalize PySCF's scalar, root-list, or vector residual callback forms."""
+    import numpy as np
+
+    if value is None:
+        return None
+    array = np.asarray(value)
+    if array.size == 0:
+        return None
+    if array.ndim == 0 or array.size == 1:
+        residual = float(array.reshape(-1)[0])
+    elif array.ndim == 1:
+        residual = float(np.linalg.norm(array))
+    else:
+        residual = float(np.linalg.norm(array[0]))
+    return residual if math.isfinite(residual) else None
+
+
+def record_best_ritz_vector(
+    envs: dict[str, Any],
+    best_state: dict[str, Any],
+    best_vector_path: Path,
+    best_cycle_path: Path,
+    best_hash_path: Path,
+) -> bool:
+    """Persist a newly improved internal Ritz vector and replay metadata."""
+    import numpy as np
+
+    residual = _callback_residual_norm(envs.get("residual"))
+    vectors = envs.get("x0")
+    if residual is None or vectors is None:
+        return False
+    try:
+        current = np.asarray(vectors[0])
+    except (IndexError, KeyError, TypeError):
+        return False
+    if current.ndim != 1 or current.size == 0:
+        return False
+    previous = best_state.get("residual")
+    if previous is not None and residual >= previous:
+        return False
+    atomic_save_npy(best_vector_path, current)
+    vector_sha = sha256_file(best_vector_path)
+    metadata = {
+        "cycle": envs.get("icyc"),
+        "energy_eh": _first_scalar(envs.get("e")),
+        "internal_residual_norm_eh": residual,
+        "vector_path": str(best_vector_path),
+        "vector_sha256": vector_sha,
+        "vector_shape": list(current.shape),
+        "vector_dtype": str(current.dtype),
+    }
+    atomic_write_json(best_cycle_path, metadata)
+    best_hash_path.write_text(f"{vector_sha}  {best_vector_path.name}\n", encoding="utf-8")
+    best_state.update(metadata)
+    best_state["residual"] = residual
+    return True
+
+
 class ProcessMonitor:
     def __init__(self, interval_s: float = 0.5) -> None:
         self.interval_s = interval_s
@@ -484,6 +556,9 @@ def main() -> int:
             checkpoint_dir = analysis_dir
         checkpoint_dir.mkdir(parents=True, exist_ok=True)
         ci_checkpoint_path = checkpoint_dir / "ci_vector.npy"
+        best_vector_path = checkpoint_dir / "best_ci_vector.npy"
+        best_cycle_path = checkpoint_dir / "best_cycle.json"
+        best_hash_path = checkpoint_dir / "best_vector.sha256"
         # Do not advertise a checkpoint that this invocation was not asked to
         # create.  The previous unconditional path made a scalar-only run
         # look independently auditable when no vector existed on disk.
@@ -491,6 +566,7 @@ def main() -> int:
             str(ci_checkpoint_path) if args.save_ci_vector else None
         )
         checkpoint_state = {"last_write": 0.0, "count": 0}
+        best_state: dict[str, Any] = {"residual": None}
 
         def davidson_checkpoint_callback(envs: dict[str, Any]) -> None:
             # lib.davidson1 exposes the current Ritz vectors as ``x0`` and has
@@ -506,6 +582,21 @@ def main() -> int:
                 return
             if current.ndim != 1 or current.size == 0:
                 return
+            try:
+                if record_best_ritz_vector(
+                    envs,
+                    best_state,
+                    best_vector_path,
+                    best_cycle_path,
+                    best_hash_path,
+                ):
+                    logger.info(
+                        "Best Ritz vector updated at Davidson cycle %s: residual=%s",
+                        envs.get("icyc"),
+                        best_state["residual"],
+                    )
+            except Exception:
+                logger.warning("Best Ritz vector write failed", exc_info=True)
             now = time.perf_counter()
             elapsed = now - checkpoint_state["last_write"]
             if checkpoint_state["count"] and elapsed < args.checkpoint_min_interval_s:
@@ -591,6 +682,16 @@ def main() -> int:
         )
 
         result["ci_checkpoints_written"] = checkpoint_state["count"]
+        result["best_ritz_vector_path"] = (
+            str(best_vector_path) if args.save_ci_vector else None
+        )
+        result["best_ritz_cycle_path"] = (
+            str(best_cycle_path) if args.save_ci_vector else None
+        )
+        result["best_ritz_vector_sha256_path"] = (
+            str(best_hash_path) if args.save_ci_vector else None
+        )
+        result["best_ritz_internal_residual_eh"] = best_state.get("residual")
 
         if not args.skip_rdm:
             rdm_started = time.perf_counter()
