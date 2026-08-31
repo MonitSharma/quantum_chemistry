@@ -1,5 +1,15 @@
 # QAT Chemistry Benchmark Campaign
 
+## Research portfolio
+
+The project is organized as a research story across three benchmark systems:
+
+- [2Fe-2S](research/2Fe-2S/) — open-shell classical certification and the evidence required before a quantum claim.
+- [N₂](research/N2/) — stretched-bond representation diagnostics and the bounded quantum-assisted HPC strategy.
+- [4Fe-4S](research/4Fe-4S/) — larger-system scaling, reduced-space proxies, and replay-qualified classical pilots.
+
+Start with the [portfolio map](research/) for the shared methodology, confidence labels, and next gates. The system pages link back to canonical plans and machine-readable artifacts so the narrative remains auditable.
+
 This repository records classical and quantum investigations of the QAT
 chemistry benchmarks. The 2Fe–2S classical campaign is now complete and ready
 for human review; no new quantum/HQC run is planned.
