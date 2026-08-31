@@ -27,12 +27,12 @@
       },
       "accepted_external": {"classical_energy_eh": null, "quantum_hybrid_energy_eh": -116.605425, "source": "QAT HCI reference; external"},
       "best_known_literature": {"energy_eh": null, "source": null},
-      "our_best_certified": {"energy_eh": null, "method": null, "variational": null, "converged": null, "residual": null, "wavefunction_or_vector": false, "evidence": null},
+      "our_best_certified": {"energy_eh": -116.60560899122787, "method": "PySCF direct_spin0 with independent Rayleigh replay", "variational": true, "converged": false, "residual": 9.524221061736138e-05, "wavefunction_or_vector": true, "evidence": "results/2fe2s_classical_closeout/RAYLEIGH_CERTIFICATE.json"},
       "our_best_exploratory": {"energy_eh": -116.60560902656542, "method": "PySCF direct FCI", "variational": false, "converged": false, "residual": null, "wavefunction_or_vector": false, "evidence": "FINDINGS.json"},
-      "current_state": "classical_reference_hold",
-      "current_blocker": "Final CI run is unconverged; CI vector checkpoint is absent; reported S^2 narrowly misses the planned singlet gate.",
-      "next_experiment": "Re-establish a converged, replayable classical certificate before any new QPU campaign.",
-      "resources": {"hpc": {"used": true, "summary": "LHC-104-070; FCI cycle-limited and DMRG stopped at memory allocation."}, "qpu": {"used": false, "hqc": 0}}
+      "current_state": "variational_record_certified_continuation_unsuccessful",
+      "current_blocker": "The max_space=16 warm-start did not lower the independently replayed residual below 9.52e-5; no two-sided spectral enclosure has been established.",
+      "next_experiment": "Stop record-seeking escalation; use the certified vector as a calibration reference and test new algorithms against it.",
+      "resources": {"hpc": {"used": true, "summary": "LHC-104-070; 18 physical threads, NUMA node 3, 90 GB limit, peak RSS 71.9 GB."}, "qpu": {"used": false, "hqc": 0}}
     },
     "n2": {
       "display_name": "N₂ dissociation programme",

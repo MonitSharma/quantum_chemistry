@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "status": "BOUNDED_CONTINUATION_DID_NOT_IMPROVE",
+  "host": "LHC-104-070",
+  "solver": "direct_spin0",
+  "max_space": 16,
+  "pspace_size": 1000,
+  "max_cycle": 500,
+  "residual_target_eh": 1e-6,
+  "threads": 18,
+  "numa_policy": "NUMA node 3 CPU/memory binding",
+  "memory_limit_mb": 90000,
+  "fcidump_sha256": "e95634a81468b14253fb4810f0cab616edda9921e59cde93b90a931749ce3414",
+  "initial_vector_sha256": "e748ecf8f9d94c317ed4d5430801fc4653c7bf9e6a6cf221de472f19b57876d7",
+  "checkpoint_vector_sha256": "e748ecf8f9d94c317ed4d5430801fc4653c7bf9e6a6cf221de472f19b57876d7",
+  "observed_cycles": 16,
+  "observed_residual_range_eh": [6.66e-5, 2.5e-4],
+  "checkpoint_replay": {
+    "rayleigh_quotient_eh": -116.60560899124427,
+    "residual_norm_eh": 9.524221061743431e-5,
+    "norm_squared": 1.0,
+    "one_rdm_trace": 29.99999999745628,
+    "spin_square": 0.00017474645486424296,
+    "status": "PASS"
+  },
+  "interpretation": "The max_space=16 warm-start reached its first restart boundary without improving the independently replayed vector. No max_space=18 escalation was performed.",
+  "continuation_output_path_hpc": "/home/hclau/quantum_chem/2fe2s-phase1-maxspace16/result.json",
+  "checkpoint_path_hpc": "/tmp/hclau-2fe2s-phase1-maxspace16/ci_vector.npy"
+}
