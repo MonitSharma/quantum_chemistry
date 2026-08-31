@@ -1,0 +1,134 @@
+from pathlib import Path
+import hashlib
+import json
+
+
+ROOT = Path(__file__).resolve().parents[1]
+PROGRAMMES = ("2fe2s", "n2", "4fe4s")
+DOCUMENTS = ("README.md", "STATUS.md", "RESULTS.md", "METHODS.md", "HISTORY.md", "PLAN.md", "REPRODUCE.md")
+LANES = ("classical", "quantum", "hybrid", "certificates")
+FIGURES = ("overview.png", "energy_comparison.png", "convergence.png", "resource_scaling.png")
+N2_FIGURES = (
+    "n2_dissociation_curve.png",
+    "n2_error_vs_bond_length.png",
+    "n2_bond_dimension.png",
+    "n2_discarded_weight.png",
+)
+PRIMARY_2FE_FIGURES = (
+    "energy_ladder.png",
+    "convergence_to_final_energy.png",
+    "representation_size_vs_error.png",
+    "sampler_closeout.png",
+    "resources_vs_error.png",
+)
+README_SECTIONS = (
+    "## A. What is the problem?",
+    "## B. Benchmark definition",
+    "## C. Current answer",
+    "## D. What methods did we try?",
+    "## E. What did we learn?",
+    "## F. Evidence",
+)
+
+
+def test_each_research_programme_has_the_canonical_template():
+    for programme in PROGRAMMES:
+        base = ROOT / "research" / programme
+        for document in DOCUMENTS:
+            assert (base / document).is_file(), f"missing {programme}/{document}"
+        for lane in LANES:
+            assert (base / lane / "README.md").is_file(), f"missing {programme}/{lane}/README.md"
+        for figure in FIGURES:
+            assert (base / "figures" / figure).is_file(), f"missing {programme}/figures/{figure}"
+        readme = (base / "README.md").read_text(encoding="utf-8")
+        for section in README_SECTIONS:
+            assert section in readme, f"missing human-readable README section in {programme}: {section}"
+
+
+def test_n2_has_geometry_centric_records_and_figures():
+    readme = (ROOT / "research" / "n2" / "README.md").read_text(encoding="utf-8")
+    geometries = (ROOT / "research" / "n2" / "GEOMETRIES.md").read_text(encoding="utf-8")
+    assert "## Geometry overview" in readme
+    assert "GEOMETRIES.md" in readme
+    for distance in ("0.80", "0.90", "1.00", "1.10", "1.20", "1.50", "2.00", "2.50", "3.00"):
+        assert f"R = {distance} Å" in geometries
+    for figure in N2_FIGURES:
+        assert (ROOT / "research" / "n2" / "figures" / figure).is_file(), f"missing N2 figure {figure}"
+
+
+def test_2fe_has_curated_primary_figures():
+    readme = (ROOT / "research" / "2fe2s" / "README.md").read_text(encoding="utf-8")
+    assert "## Curated primary figures" in readme
+    for figure in PRIMARY_2FE_FIGURES:
+        assert figure in readme
+        assert (ROOT / "research" / "2fe2s" / "figures" / figure).is_file(), f"missing 2Fe figure {figure}"
+
+
+def test_2fe_history_is_a_compact_archaeology_index():
+    history = (ROOT / "research" / "2fe2s" / "HISTORY.md").read_text(encoding="utf-8")
+    for era in ("B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "B9", "Classical closeout"):
+        assert f"| {era} |" in history
+    assert "Raw result paths are intentionally not moved" in history
+
+
+def test_promoted_result_manifests_track_immutable_origins():
+    for scope, expected_status in (("certified/2fe2s", "CERTIFIED"), ("promoted/n2", "PROMOTED"), ("promoted/4fe4s", "PROMOTED")):
+        base = ROOT / "results" / scope
+        manifest = json.loads((base / "PROMOTION_MANIFEST.json").read_text(encoding="utf-8"))
+        assert manifest["promotion_date"] == "2026-08-31"
+        assert manifest["scientific_status"] == expected_status
+        assert manifest["scientific_label"] in {"CERTIFIED", "VALIDATED", "EXPLORATORY", "DIAGNOSTIC", "NEGATIVE", "SUPERSEDED", "INVALID"}
+        for artifact in manifest["artifacts"]:
+            promoted = base / artifact["path"]
+            origin = ROOT / artifact["origin_path"]
+            assert promoted.is_file()
+            assert origin.is_file()
+            assert hashlib.sha256(origin.read_bytes()).hexdigest() == artifact["origin_sha256"]
+
+
+def test_methods_and_scripts_have_classification_layers():
+    assert (ROOT / "methods" / "README.md").is_file()
+    assert (ROOT / "scripts" / "README.md").is_file()
+    assert (ROOT / "scripts" / "legacy" / "README.md").is_file()
+    mapping = (ROOT / "docs" / "repository" / "METHODS_AND_SCRIPTS_MAP.md").read_text(encoding="utf-8")
+    for family in ("FCI", "DMRG", "Selected CI", "Orbital optimization", "SQD", "Residual SQD", "ML selection"):
+        assert f"| {family} |" in mapping
+    assert "Do not move or rename implementation files" in mapping
+
+
+def test_generated_reporting_outputs_match_canonical_state():
+    from scripts.reporting.build_portfolio_tables import portfolio, system_page
+
+    data = json.loads((ROOT / "results" / "project_state" / "CANONICAL_STATUS.json").read_text(encoding="utf-8"))
+    assert (ROOT / "generated" / "portfolio_summary.md").read_text(encoding="utf-8") == portfolio(data)
+    for name in PROGRAMMES:
+        generated = ROOT / "generated" / f"{name}_results.md"
+        assert generated.read_text(encoding="utf-8") == system_page(name, data["systems"][name])
+
+
+def test_root_status_is_current_and_uses_canonical_navigation():
+    status = (ROOT / "STATUS.md").read_text(encoding="utf-8")
+    assert "results/project_state/CANONICAL_STATUS.json" in status
+    assert "research/2fe2s/STATUS.md" in status
+    assert "research/n2/STATUS.md" in status
+    assert "research/4fe4s/STATUS.md" in status
+    assert "docs/archive/legacy_budget_sqd_status.md" in status
+    for stale_path in ("research/2Fe-2S/", "research/N2/", "research/4Fe-4S/"):
+        assert stale_path not in status
+
+
+def test_root_readme_uses_case_correct_programme_links():
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    for path in ("research/2fe2s/", "research/n2/", "research/4fe4s/"):
+        assert path in readme
+    for stale_path in ("research/2Fe-2S/", "research/N2/", "research/4Fe-4S/"):
+        assert stale_path not in readme
+
+
+def test_documentation_quality_gate_passes():
+    import pytest
+
+    pytest.importorskip("jsonschema")
+    from scripts.reporting.validate_docs import main
+
+    assert main() == 0

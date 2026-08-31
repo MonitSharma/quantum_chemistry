@@ -9,7 +9,7 @@ PROJECT_NAME = "mettleq-fe2s2-cost"
 project = qnx.projects.get_or_create(name=PROJECT_NAME)
 qnx.context.set_active_project(project)
 
-manifest_path = Path("analysis_fe2s2/FE2S2_CAMPAIGN_MANIFEST.json")
+manifest_path = Path("results/historical/root_legacy/analysis_fe2s2/FE2S2_CAMPAIGN_MANIFEST.json")
 manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
 candidate = manifest["frozen_candidate"]
 
@@ -47,11 +47,11 @@ job_ref = qnx.start_execute_job(
 print(f"Job submitted to hardware queue: {job_ref}")
 print("Saving job reference...")
 
-with open("analysis_fe2s2/hardware_40q_job.json", "w") as f:
+with open("results/historical/root_legacy/analysis_fe2s2/hardware_40q_job.json", "w") as f:
     json.dump({
         "job_ref": str(job_ref),
         "status": "submitted",
         "timestamp": time.time(),
     }, f, indent=2)
 
-print("Saved job reference to analysis_fe2s2/hardware_40q_job.json")
+print("Saved job reference to results/historical/root_legacy/analysis_fe2s2/hardware_40q_job.json")

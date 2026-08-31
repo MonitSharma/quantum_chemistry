@@ -18,7 +18,7 @@ from chemistry.budget_sqd.determinants import get_hf_determinant
 
 def run_fe2s2_test():
     print("1. Loading 2Fe-2S (30e, 20o) Hamiltonian...")
-    npz_path = os.path.join("analysis_fe2s2", "fe2s2_40q_rhf_basis.npz")
+    npz_path = os.path.join("results", "historical", "root_legacy", "analysis_fe2s2", "fe2s2_40q_rhf_basis.npz")
     
     EXPECTED_HASH = "39c838309423ca7ce0eb0793023aedcb3ad4eaddf692b043c86a2f4e65228973"
     

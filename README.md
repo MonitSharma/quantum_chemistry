@@ -1,55 +1,55 @@
-# QAT Chemistry Benchmark Campaign
+# Quantum Advantage Tracker Chemistry Benchmarks
 
-## Research portfolio
+Classical, quantum, and hybrid approaches to strongly correlated electronic-structure problems.
 
-The project is organized as a research story across three benchmark systems:
+The objective is to obtain the strongest reproducible solutions to selected Quantum Advantage Tracker electronic-structure benchmarks, using classical, quantum, or hybrid methods as appropriate.
 
-- [2Fe-2S](research/2Fe-2S/) — open-shell classical certification and the evidence required before a quantum claim.
-- [N₂](research/N2/) — stretched-bond representation diagnostics and the bounded quantum-assisted HPC strategy.
-- [4Fe-4S](research/4Fe-4S/) — larger-system scaling, reduced-space proxies, and replay-qualified classical pilots.
+## Three benchmark systems
 
-Start with the [portfolio map](research/) for the shared methodology, confidence labels, and next gates. The system pages link back to canonical plans and machine-readable artifacts so the narrative remains auditable.
+| Problem | Active space | Hilbert-space challenge | Current project status |
+|---|---|---|---|
+| **[2Fe-2S](research/2fe2s/)** | CAS(30e,20o) | 240,374,016 MS=0, MS=0 determinants | Certified variational record |
+| **[N2 dissociation](research/n2/)** | CAS(14e,28o) x 9 geometries | Strong correlation grows on dissociation | Active |
+| **[4Fe-4S](research/4fe4s/)** | CAS(54e,36o) | Enormous many-body space | Hard frontier |
 
-This repository records classical and quantum investigations of the QAT
-chemistry benchmarks. The 2Fe–2S classical campaign is now complete and ready
-for final verification; no new quantum/HQC run is planned.
+## Current headline results
 
-## 2Fe–2S result
+<!-- GENERATED:HEADLINE_RESULTS:BEGIN -->
+| System | Our best result (Eh) | Classical reference (Eh) | Difference (mHa) | Scientific label |
+|---|---:|---:|---:|---|
+| 2Fe-2S | -116.605608991228 | -116.605425000000 | -0.183991 | CERTIFIED |
+| N2 3.00 A | -108.918726891166 | -108.961496200000 | 42.769309 | EXPLORATORY |
+| 4Fe-4S | -327.042702321164 | -327.175000000000 | 132.297679 | VALIDATED |
+<!-- GENERATED:HEADLINE_RESULTS:END -->
 
-For the current live QAT `2fe_2s_30e_20o` Hamiltonian
-(`e95634a81468b14253fb4810f0cab616edda9921e59cde93b90a931749ce3414`), the
-independent certificate gives:
+The table above is generated from [`results/project_state/CANONICAL_STATUS.json`](results/project_state/CANONICAL_STATUS.json). The validator rejects stale or hand-diverged values.
+
+## Scientific approach
 
 ```text
-rho = -116.60560899122787 Eh
-E0(MS=0) <= rho
+Benchmark Hamiltonian
+        |
+        +-- FCI
+        +-- DMRG
+        +-- selected CI / TrimCI / SHCI
+        +-- orbital optimization
+        +-- ML determinant proposal
+        +-- quantum / SQD
+                |
+                v
+        Variational certification
 ```
 
-This is `0.183991 mEh` below the accepted QAT HCI reference
-`-116.605425 Eh`. The result is a variational upper bound, not an exact or
-fully converged eigenvalue claim: the Davidson solver stopped at its 500-cycle
-limit with `converged=false`.
+The benchmark Hamiltonian, particle/spin sector, method, vector availability, residual, and replay evidence are recorded before a result is promoted. Exploratory, negative, diagnostic, and historical results remain visible with explicit claim boundaries.
 
-The saved vector is `15504 x 15504` float64, has SHA-256
-`e748ecf8f9d94c317ed4d5430801fc4653c7bf9e6a6cf221de472f19b57876d7`, and is
-stored durably on HPC rather than committed to Git.
+## Navigation
 
-## Status by system
+- Start with the science: [`research/`](research/)
+- Reproduce results: [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md)
+- Inspect raw evidence: [`results/`](results/)
 
-| System | Status |
-|---|---|
-| 2Fe–2S | `2FE2S_QAT_SUBMISSION_READY_FOR_HUMAN_REVIEW` |
-| Quantum sampling for 2Fe–2S | `CLOSED_NEGATIVE` |
-| N₂ | Preserved historical campaign; untouched by this closeout |
-| 4Fe–4S | No new work in this closeout |
+Additional implementation entry points are [`chemistry/`](chemistry/), [`methods/`](methods/), [`scripts/`](scripts/), and [`tests/`](tests/). Historical context is separated under [`docs/archive/`](docs/archive/).
 
-Provider/HQC calls for this closeout: zero.
+## Current programme direction
 
-## Evidence and documentation
-
-- [FINDINGS.md](FINDINGS.md) and [FINDINGS.json](FINDINGS.json)
-- [2Fe–2S evidence package](results/2fe2s_classical_closeout/)
-- [QAT issue draft](results/2fe2s_classical_closeout/submission/QAT_ISSUE_BODY.md)
-- [2Fe–2S status](docs/status/2FE2S_STATUS.md)
-- [2Fe–2S plan](2Fe2S_quantum_plan.md)
-- [Campaign ledger](docs/status/CAMPAIGN_LEDGER.md)
+2Fe-2S Phase 1 is closed as a certified variational record and is now the ground-truth calibration system for selection, compression, orbital-basis, ML-proposal, residual-sampling, and representation studies. Phase 2 prioritizes N2 Hamiltonian provenance and retained-MPS/representation analysis. Further 2Fe FCI convergence is deferred and optional.

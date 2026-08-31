@@ -14,7 +14,7 @@ from sqd_recovery import score_recovery
 
 def main():
     print("Loading 40-qubit 2Fe-2S circuit from QPY...")
-    with open("analysis_fe2s2/fe2s2_spanning_r1.qpy", "rb") as f:
+    with open("results/historical/root_legacy/analysis_fe2s2/fe2s2_spanning_r1.qpy", "rb") as f:
         qc = qpy.load(f)[0]
         
     print(f"Loaded circuit with {qc.num_qubits} qubits.")
@@ -52,7 +52,7 @@ def main():
     print(f"Successfully sampled {len(shots_arr)} shots on 2Fe-2S using tensornet-mps!")
     
     # Let's save the raw shots
-    out_dir = "analysis_fe2s2/gpu_mps_results"
+    out_dir = "results/historical/root_legacy/analysis_fe2s2/gpu_mps_results"
     os.makedirs(out_dir, exist_ok=True)
     np.save(os.path.join(out_dir, "raw_shots.npy"), shots_arr)
     print(f"Saved raw shots to {out_dir}/raw_shots.npy")

@@ -64,7 +64,7 @@ def _load_ledger(auth: dict) -> dict:
     ledger = {
         "schema_version": 2,
         "target": TARGET,
-        "authorization_file": str(Path("approvals/ALLOW_FE2S2_HELIOS_1E_PHASE2.json")),
+        "authorization_file": str(Path("docs/operations/approvals/ALLOW_FE2S2_HELIOS_1E_PHASE2.json")),
         "starting_reported_balance_hqc": auth["starting_reported_balance_hqc"],
         "preferred_campaign_cap_hqc": auth["preferred_campaign_cap_hqc"],
         "hard_campaign_cap_hqc": HARD_CAP_HQC,

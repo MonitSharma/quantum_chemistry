@@ -2,9 +2,9 @@ name: Scientific infrastructure
 
 on:
   push:
-    branches: [main, master]
+    branches: [main, master, development]
   pull_request:
-    branches: [main, master]
+    branches: [main, master, development]
 
 jobs:
   validation:
@@ -18,5 +18,9 @@ jobs:
         run: python -m pip install --upgrade pip && python -m pip install -r requirements-qtm.txt jsonschema pytest==8.4.2
       - name: Validate canonical project state
         run: python scripts/certification/validate_project_state.py
+      - name: Validate documentation and promoted evidence
+        run: python scripts/reporting/validate_docs.py
+      - name: Validate Markdown links
+        run: python scripts/reporting/validate_links.py
       - name: Run lightweight scientific infrastructure tests
         run: python -m pytest -m "not integration and not optional_backend and not expensive"

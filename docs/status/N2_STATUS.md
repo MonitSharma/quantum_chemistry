@@ -37,7 +37,7 @@ gap should be quoted.
 
 ## BLOCKER: FCIDUMP provenance conflict
 
-`N2_quantum_approach.md` states the frozen 3.00 Å FCIDUMP is:
+The archived N2 approach record states the frozen 3.00 Å FCIDUMP is:
 
 ```
 5c80d819ebedf73bfdc3c2a9c9507378aad82a15dd9b27096812194fee47e4fb
@@ -59,7 +59,7 @@ The two most recent documents contradict each other:
 
 | Document | Claims the campaign uses |
 |---|---|
-| `N2_quantum_approach.md` | `5c80d819…` (historical frozen) |
+| `docs/archive/root_legacy/N2_quantum_approach.md` | `5c80d819…` (historical frozen) |
 | `EXPERT_WRITEUP.md` §7 | "our `ec6ce6...` FCIDUMP" |
 
 **The margin being fought for is 0.0405 mEh.** A regenerated or reformatted integral file can
@@ -198,7 +198,7 @@ This is an implementation project, not a parameter change or a queue-time proble
 
 ## Reproducibility gap
 
-`N2_quantum_approach.md` specifies a profile named **`hpc_record`**:
+The archived N2 approach record specifies a profile named **`hpc_record`**:
 
 ```
 forward M   : 500, 1000, 2000, 3000, 4000

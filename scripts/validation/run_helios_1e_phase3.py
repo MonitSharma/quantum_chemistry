@@ -39,7 +39,7 @@ def _candidate(candidate_id):
 
 def _load_ledger(auth):
     if LEDGER_PATH.is_file(): return json.loads(LEDGER_PATH.read_text(encoding="utf-8"))
-    return {"schema_version": 1, "target": TARGET, "authorization_file": str(Path("approvals/ALLOW_FE2S2_HELIOS_1E_PHASE3.json")),
+    return {"schema_version": 1, "target": TARGET, "authorization_file": str(Path("docs/operations/approvals/ALLOW_FE2S2_HELIOS_1E_PHASE3.json")),
             "phase2_completion_commit": auth["phase2_completion_commit"], "preferred_additional_spend_hqc": auth["preferred_additional_spend_hqc"],
             "hard_additional_spend_cap_hqc": HARD_CAP_HQC, "per_job_hard_cap_hqc": PER_JOB_HARD_CAP_HQC,
             "minimum_cost_confidence_percent": MIN_CONFIDENCE, "events": [], "jobs": [], "submitted_jobs": 0,

@@ -1,0 +1,14 @@
+{
+  "promotion_date": "2026-08-31",
+  "scientific_status": "CERTIFIED",
+  "scientific_label": "CERTIFIED",
+  "system": "2fe2s",
+  "artifacts": [
+    {"path": "result.json", "origin_path": "results/2fe2s_classical_closeout/FCI_RESULT.json", "origin_sha256": "518bb4e4e2f1b1893925fe42aed4de053628078aa0dc9d1357b3a0e1c9746db7"},
+    {"path": "rayleigh_certificate.json", "origin_path": "results/2fe2s_classical_closeout/RAYLEIGH_CERTIFICATE.json", "origin_sha256": "2fb07745a537e7963d97e2e34e86902839b20e8cc328b55a29edcdf468954eed"},
+    {"path": "hamiltonian_certificate.json", "origin_path": "results/2fe2s_classical_closeout/HAMILTONIAN_CERTIFICATE.json", "origin_sha256": "0e57667b09703ac82bd84cb846bfc376cadc8095a2c4ef3ca04ceae57d31e7cb"},
+    {"path": "vector_manifest.json", "origin_path": "results/2fe2s_classical_closeout/FCI_VECTOR_MANIFEST.json", "origin_sha256": "f9e70e07f28fbe5d5d388e700a5e42d10ed2b190aebcb438a4db0a448902092e"},
+    {"path": "resource_manifest.json", "origin_path": "results/2fe2s_classical_closeout/RESOURCE_ACCOUNTING.json", "origin_sha256": "16ec55b00c92bdda2868a10e5972bc4f1e58a9caf21a811fad5a507e1b806908"},
+    {"path": "provenance.json", "origin_path": "results/2fe2s_classical_closeout/HAMILTONIAN_PROVENANCE_AUDIT.json", "origin_sha256": "2f48b2200c9b595b275e6a8c38687524d3a24de14893392efbca401a423f7e38"}
+  ]
+}

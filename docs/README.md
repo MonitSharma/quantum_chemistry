@@ -16,8 +16,8 @@ They are **not current instructions** unless linked in the "Current" sections be
 | [`status/N2_STATUS.md`](status/N2_STATUS.md) | N2: provenance conflict, memory wall, nine-point schedule |
 | [`status/4FE4S_STATUS.md`](status/4FE4S_STATUS.md) | 4Fe–4S: hold rationale, what a credible attack needs |
 | [`status/QUANTUM_SAMPLING_CLOSEOUT.md`](status/QUANTUM_SAMPLING_CLOSEOUT.md) | ~30 falsified sampler families, hardware ledger, negative ablations |
-| [`../FINDINGS.md`](../FINDINGS.md) | 2Fe–2S certificate |
-| [`../FINDINGS.json`](../FINDINGS.json) | Machine-readable disposition |
+| [`../results/project_state/CANONICAL_STATUS.json`](../results/project_state/CANONICAL_STATUS.json) | Current machine-readable disposition |
+| [`../results/2fe2s_classical_closeout/`](../results/2fe2s_classical_closeout/) | 2Fe–2S certificate |
 
 ## HPC handoff
 
@@ -83,7 +83,7 @@ superseded by the `status/` directory.
 When documents disagree, use this order:
 
 1. [`status/CAMPAIGN_LEDGER.md`](status/CAMPAIGN_LEDGER.md) and the per-system `status/` pages.
-2. [`../FINDINGS.json`](../FINDINGS.json) and the machine-readable campaign ledgers under
+2. [`../results/project_state/CANONICAL_STATUS.json`](../results/project_state/CANONICAL_STATUS.json) and the machine-readable campaign ledgers under
    `results/classical_record_campaign/`.
 3. Validation output from the repository scripts.
 4. Older narrative reports and archived plans.

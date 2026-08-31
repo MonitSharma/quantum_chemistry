@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Canonical benchmark project state",
+  "type": "object",
+  "required": ["schema_version", "systems"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "generated_by": {"type": "string"},
+    "last_reviewed": {"type": "string"},
+    "policy": {"type": "object"},
+    "systems": {
+      "type": "object",
+      "required": ["2fe2s", "n2", "4fe4s"],
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[a-z0-9]+$": {
+          "type": "object",
+          "required": [
+            "hamiltonian_id", "fcidump", "qat_snapshot", "accepted_external",
+            "best_known_literature", "our_best_certified", "our_best_exploratory",
+            "current_state", "current_blocker", "next_experiment", "resources"
+          ],
+          "properties": {
+            "hamiltonian_id": {"type": "string", "minLength": 1},
+            "fcidump": {"type": "object", "required": ["header"], "additionalProperties": true},
+            "qat_snapshot": {"type": "object", "required": ["sha256"], "additionalProperties": true},
+            "accepted_external": {"type": "object", "required": ["classical", "quantum_hybrid"], "additionalProperties": true},
+            "best_known_literature": {"type": "object"},
+            "our_best_certified": {"type": "object"},
+            "our_best_exploratory": {"type": "object"},
+            "current_state": {"type": "string", "minLength": 1},
+            "current_blocker": {"type": "string"},
+            "next_experiment": {"type": "string"},
+            "resources": {"type": "object"}
+          },
+          "additionalProperties": true
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

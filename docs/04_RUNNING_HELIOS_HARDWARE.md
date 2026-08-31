@@ -44,7 +44,7 @@ must retain the same protocol/system/circuit hashes and pass the safety gate.
 ### 3. Physical hardware execution (requires human approval)
 The current task must not submit. A future run requires an explicit `--submit`,
 an explicit target, the exact predicted HQC, and the human-created approval file
-`approvals/ALLOW_FE2S2_BUDGET_SQD_HARDWARE.txt`. Do not create that file here.
+`docs/operations/approvals/ALLOW_FE2S2_BUDGET_SQD_HARDWARE.txt`. Do not create that file here.
 
 ```bash
 .venv-qtm/bin/python scripts/hardware/run_fe2s2_hardware.py

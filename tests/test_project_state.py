@@ -14,3 +14,7 @@ def test_external_references_have_explicit_method_lanes():
     for record in state["systems"].values():
         assert set(record["accepted_external"]) == {"classical", "quantum_hybrid"}
         assert all(record["accepted_external"][lane]["method"] for lane in ("classical", "quantum_hybrid"))
+
+
+def test_readme_headline_is_generated_from_canonical_state():
+    validate()

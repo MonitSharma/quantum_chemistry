@@ -17,9 +17,9 @@ FCIDUMP_PATH = Path(
     "qat-peaked-p11-p12/quantum-advantage-tracker.github.io-main/"
     "data/variational-problems/hamiltonians/n2_ccpvdz/n2_3-00_14e_28o.fcidump"
 )
-OUTPUT_NPZ = WORKSPACE / "analysis_56q" / "n2_56q_real.npz"
-FROZEN_OPERATOR = WORKSPACE / "analysis_56q" / "helios_56q_spanning" / "n2_56q_spanning_real_frozen.npz"
-GUPPY_SOURCE = WORKSPACE / "analysis_56q" / "helios_56q_spanning" / "n2_56q_spanning_real_guppy.py"
+OUTPUT_NPZ = WORKSPACE / "results" / "historical" / "root_legacy" / "analysis_56q" / "n2_56q_real.npz"
+FROZEN_OPERATOR = WORKSPACE / "results" / "historical" / "root_legacy" / "analysis_56q" / "helios_56q_spanning" / "n2_56q_spanning_real_frozen.npz"
+GUPPY_SOURCE = WORKSPACE / "results" / "historical" / "root_legacy" / "analysis_56q" / "helios_56q_spanning" / "n2_56q_spanning_real_guppy.py"
 
 # ── Step 1: Read FCIDUMP and run CCSD ──────────────────────────────
 print("=" * 60)
@@ -258,7 +258,7 @@ for r in results:
         print(f"  {r['shots']:5d} shots: ERROR")
 
 # Save results
-output_json = WORKSPACE / "analysis_56q" / "real_56q_cost_results.json"
+output_json = WORKSPACE / "results" / "historical" / "root_legacy" / "analysis_56q" / "real_56q_cost_results.json"
 json.dump({
     "system": {
         "norb": norb,
