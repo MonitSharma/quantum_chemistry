@@ -11,9 +11,9 @@
 | Scientific label | `EXPLORATORY` |
 | Variational | True |
 | Converged | False |
-| Current state | `phase2_provenance_audit_complete_retained_mps_gate_pending` |
-| Current blocker | Historical 5c80... and live ec6ce6... 3.00A FCIDUMP equivalence is not established because the historical bytes are unavailable; retained-MPS replay is pending. |
-| Next experiment | Audit the retained 3.00A MPS read-only and replay its energy, then run the 1.10A/2.00A/3.00A M=500 representation panel. |
+| Current state | `phase2_provenance_audit_retained_mps_gate_complete_m500_tournament_complete` |
+| Current blocker | Historical 5c80... and live ec6ce6... 3.00A FCIDUMP equivalence is not established because the historical bytes are unavailable. M=500 tournament records are partial finite-M bounds; M=1000 survivor continuation is pending. |
+| Next experiment | Warm-start the selected fiedler and gaopt survivors from M=250,500 to M=1000 at 1.10A, 2.00A, and 3.00A after verifying checkpoint compatibility and live HPC state. |
 
 | Promotion scope | Scientific label | Packaging status | Artifacts |
 |---|---|---|---:|

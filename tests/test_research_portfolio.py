@@ -2,6 +2,8 @@ from pathlib import Path
 import hashlib
 import json
 
+from chemistry.validate.dmrg import DMRGResult, _resume_compatible
+
 
 ROOT = Path(__file__).resolve().parents[1]
 PROGRAMMES = ("2fe2s", "n2", "4fe4s")
@@ -172,3 +174,57 @@ def test_n2_phase2_reporter_reads_machine_result_records(tmp_path):
     assert len(records) == 1
     assert records[0]["fcidump_sha256"].startswith("ec6ce6")
     assert "3.00" in render(records)
+
+
+def test_dmrg_resume_allows_only_safe_schedule_extensions(tmp_path):
+    scratch = tmp_path / "scratch"
+    previous = DMRGResult(
+        schema_version=2,
+        run_id="fixture",
+        instance="n2_R_1.1000",
+        status="partial",
+        converged=False,
+        error_message=None,
+        traceback=None,
+        fcidump_path="fixture.fcidump",
+        fcidump_sha256="abc123",
+        config_hash="old",
+        symmetry="SU2",
+        point_group="c1",
+        n_sites=28,
+        n_electrons=14,
+        two_s=0,
+        multiplicity=1,
+        ecore=0.0,
+        orbital_symmetries=[0] * 28,
+        ordering_method="fiedler",
+        ordering_indices=list(range(28)),
+        requested_bond_dimensions=[250, 500],
+        completed_bond_dimensions=[250, 500],
+        reverse_bond_dimensions=[],
+        seed=1234,
+        n_threads=18,
+        scratch=str(scratch),
+        mps_tag="KET",
+    )
+    common = {
+        "fcidump_sha256": "abc123",
+        "symm": "SU2",
+        "point_group": "c1",
+        "reorder": "fiedler",
+        "ordering_indices": list(range(28)),
+        "seed": 1234,
+        "n_threads": 18,
+        "scratch_path": scratch.resolve(),
+        "mps_tag": "KET",
+        "reverse_dims": [],
+    }
+    assert _resume_compatible(
+        previous, forward_dims=[250, 500, 1000], **common
+    )
+    assert not _resume_compatible(
+        previous, forward_dims=[250, 1000], **common
+    )
+    assert not _resume_compatible(
+        previous, forward_dims=[250, 500, 1000], seed=7, **{k: v for k, v in common.items() if k != "seed"}
+    )
