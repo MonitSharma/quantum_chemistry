@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "decision": "PASS_WITH_EXPLICIT_CEILING_FOR_M1500_M2000",
+  "geometry": 3.0,
+  "configuration": "n2_production_v1-compatible 18-thread single-node DMRG",
+  "safe_memory_ceiling_gib": 100.0,
+  "safety_factor": 1.2,
+  "measured_stage_local_m1000_peak_gib": 29.554,
+  "measured_m2000_run_peak_gib": 54.08,
+  "guarded_m2000_peak_gib": 64.896,
+  "hpc_available_memory_gib_at_check": 484.0,
+  "evidence": [
+    "results/n2_phase2/memory_benchmark/representative_3p00_gaopt_v2/R3p0000/gaopt_seed1234/result.json",
+    "results/n2_phase2/production/3p00/hpc_3p00_completed/result.json"
+  ],
+  "interpretation": "The measured evidence supports bounded M=1500/M=2000 work under the 100 GiB ceiling. The guarded value is based on measured M=2000 RSS, not an unvalidated scaling law.",
+  "m_above_2000": "DEFERRED",
+  "recorded_date": "2026-08-31"
+}

@@ -16,3 +16,7 @@ The largest tournament aggregate peak was 28.62 GiB at 3.00 Å with GAOPT. Older
 retained-production M=2000 runs measured 48.03 GiB at 2.00 Å and 54.08 GiB at
 3.00 Å. The next decision is whether M=1500/M=2000 is safe under an explicit
 margin using the measured configuration; no M>2000 launch is implied.
+
+The explicit gate decision is recorded in
+`MEMORY_GATE_DECISION.json`: bounded M=1500/M=2000 work is provisionally
+allowed under the 100 GiB ceiling, while M>2000 remains deferred.
