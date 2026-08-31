@@ -1,4 +1,5 @@
 import numpy as np
+import pytest
 
 from chemistry.budget_sqd.correlated_sampler import (
     CorrelatedSamplerSpec,
@@ -49,6 +50,7 @@ def test_interleaved_local_layout_preserves_logical_measurement_order():
     assert sector_counts(rows)["valid_particle_sector_shots"] == 16
 
 
+@pytest.mark.optional_backend
 def test_cudaq_tensornet_direct_path_preserves_particle_sector():
     rows = sample_with_cudaq_direct_tensornet(_small_spec(), shots=2, seed=29)
     assert rows.shape == (2, 40)
@@ -127,6 +129,7 @@ def test_secondary_paired_double_is_unitary_and_number_preserving():
     assert paired_resource_metrics(spec)["native_decomposition_status"] == "NOT_MEASURED_DENSE_UNITARY_GATE"
 
 
+@pytest.mark.optional_backend
 def test_direct_cudaq_givens_convention_matches_qiskit_small_oracle():
     import cudaq
     from qiskit import QuantumCircuit
