@@ -1,44 +1,55 @@
-# QAT chemistry benchmark portfolio
+# Quantum Advantage Tracker Chemistry Benchmarks
 
-This repository studies classical, quantum, and hybrid algorithms for strongly correlated molecular Hamiltonians. The central question is how determinant selection, orbital representations, tensor-network compression, and quantum sampling behave when the active space is difficult but the Hamiltonian and claim boundaries are explicit.
+Classical, quantum, and hybrid approaches to strongly correlated electronic-structure problems.
 
-## Start here
+The objective is to obtain the strongest reproducible solutions to selected Quantum Advantage Tracker electronic-structure benchmarks, using classical, quantum, or hybrid methods as appropriate.
 
-| Programme | Problem | Current best project result | Claim status | Next priority |
-|---|---|---:|---|---|
-| [2Fe-2S](research/2fe2s/) | Open-shell CAS(30e,20o), 30 electrons in 20 orbitals | `-116.60560899122787 Eh` | Certified variational; unconverged eigensolver | Ground-truth algorithm calibration |
-| [N2](research/n2/) | Geometry-indexed N2/cc-pVDZ dissociation family | `-108.9187268911662 Eh` exploratory at 3.00 A | Provenance and production certification open | Freeze geometry/Hamiltonian provenance; retained-MPS analysis |
-| [4Fe-4S](research/4fe4s/) | Larger open-shell CAS(54e,36o) | `-327.0724849889195 Eh` exploratory PT2 estimate | No certified project result | Build a replayable classical baseline |
+## Three benchmark systems
 
-The machine-readable source of truth is [`results/project_state/CANONICAL_STATUS.json`](results/project_state/CANONICAL_STATUS.json). It separates external classical and quantum/hybrid references from project results and records variational, convergence, residual, provenance, and resource metadata.
+| Problem | Active space | Hilbert-space challenge | Current project status |
+|---|---|---|---|
+| **[2Fe-2S](research/2fe2s/)** | CAS(30e,20o) | 240,374,016 MS=0, MS=0 determinants | Certified variational record |
+| **[N2 dissociation](research/n2/)** | CAS(14e,28o) x 9 geometries | Strong correlation grows on dissociation | Active |
+| **[4Fe-4S](research/4fe4s/)** | CAS(54e,36o) | Enormous many-body space | Hard frontier |
 
-## Why these problems are difficult
+## Current headline results
 
-The active spaces have large determinant sectors, strong correlation, basis and geometry sensitivity, and competing memory/runtime constraints. A lower energy is not automatically a certified result: the Hamiltonian identity, particle/spin sector, vector availability, Rayleigh replay, residual, and method assumptions must all be recorded.
+<!-- GENERATED:HEADLINE_RESULTS:BEGIN -->
+| System | Our best result (Eh) | Classical reference (Eh) | Difference (mHa) | Certification |
+|---|---:|---:|---:|---|
+| 2Fe-2S | -116.605608991228 | -116.605425000000 | -0.183991 | Certified variational; unconverged |
+| N2 3.00 A | -108.918726891166 | -108.961496200000 | 42.769309 | Certified variational; unconverged |
+| 4Fe-4S | -327.072484988919 | -327.175000000000 | 102.515011 | Exploratory / unconverged |
+<!-- GENERATED:HEADLINE_RESULTS:END -->
 
-## What has been tried
+The table above is generated from [`results/project_state/CANONICAL_STATUS.json`](results/project_state/CANONICAL_STATUS.json). The validator rejects stale or hand-diverged values.
 
-The portfolio includes FCI and selected-CI methods, HCI/TrimCI, DMRG and retained-MPS representations, orbital optimization, SQD, residual-driven selection, ML proposal studies, and quantum/hybrid sampling experiments. Results are classified as certified, exploratory, negative, diagnostic, or historical.
-
-The main negative lesson so far is that several fixed-budget sampling and recovery designs produce too little chemically relevant support at practical determinant budgets. The 2Fe-2S full-CAS vector now provides the ground truth needed to measure why.
-
-## Current direction
-
-Phase 1 is closed for 2Fe-2S. Its preserved full-CAS vector is the calibration dataset for determinant-selection, compression, orbital-basis, ML-proposal, residual-sampling, and representation studies. Phase 2 moves to N2 Hamiltonian provenance and retained-MPS/representation analysis. Further 2Fe FCI convergence is deferred and optional.
-
-## Reproducibility map
-
-- Programme understanding: [`research/README.md`](research/README.md) and [`research/<problem>/`](research/)
-- Exact current state: [`results/project_state/`](results/project_state/)
-- Certified and exploratory evidence: [`results/`](results/)
-- Methods and execution: [`chemistry/`](chemistry/), [`methods/`](methods/), and [`scripts/`](scripts/)
-- Scientific infrastructure tests: [`tests/`](tests/)
-- Historical context: [`docs/archive/`](docs/archive/)
-- Repository organization and legacy mapping: [`docs/repository/`](docs/repository/)
-
-Run the lightweight checks with:
+## Scientific approach
 
 ```text
-python scripts/certification/validate_project_state.py
-python -m pytest -m "not integration and not optional_backend and not expensive"
+Benchmark Hamiltonian
+        |
+        +-- FCI
+        +-- DMRG
+        +-- selected CI / TrimCI / SHCI
+        +-- orbital optimization
+        +-- ML determinant proposal
+        +-- quantum / SQD
+                |
+                v
+        Variational certification
 ```
+
+The benchmark Hamiltonian, particle/spin sector, method, vector availability, residual, and replay evidence are recorded before a result is promoted. Exploratory, negative, diagnostic, and historical results remain visible with explicit claim boundaries.
+
+## Navigation
+
+- Start with the science: [`research/`](research/)
+- Reproduce results: [`docs/reproducibility/`](docs/reproducibility/)
+- Inspect raw evidence: [`results/`](results/)
+
+Additional implementation entry points are [`chemistry/`](chemistry/), [`methods/`](methods/), [`scripts/`](scripts/), and [`tests/`](tests/). Historical context is separated under [`docs/archive/`](docs/archive/).
+
+## Current programme direction
+
+2Fe-2S Phase 1 is closed as a certified variational record and is now the ground-truth calibration system for selection, compression, orbital-basis, ML-proposal, residual-sampling, and representation studies. Phase 2 prioritizes N2 Hamiltonian provenance and retained-MPS/representation analysis. Further 2Fe FCI convergence is deferred and optional.

@@ -9,6 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 STATE = ROOT / "results/project_state/CANONICAL_STATUS.json"
+README = ROOT / "README.md"
 SYSTEMS = ("2fe2s", "n2", "4fe4s")
 STATUS_FILES = {name: ROOT / "research" / name / "STATUS.md" for name in SYSTEMS}
 REQUIRED = ("hamiltonian_id", "fcidump", "qat_snapshot", "accepted_external", "best_known_literature", "our_best_certified", "our_best_exploratory", "current_state", "current_blocker", "next_experiment", "resources")
@@ -22,8 +23,23 @@ def fail(message: str) -> None:
     raise AssertionError(message)
 
 
+def validate_readme_headline(data: dict) -> None:
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    from scripts.certification.generate_readme import BEGIN, END, render_table
+
+    text = README.read_text(encoding="utf-8")
+    pattern = re.compile(re.escape(BEGIN) + r"\n(.*?)\n" + re.escape(END), re.DOTALL)
+    match = pattern.search(text)
+    if not match or pattern.search(text, match.end()):
+        fail("README generated headline markers are missing or duplicated")
+    if match.group(1) != render_table(data):
+        fail("README headline results are stale relative to CANONICAL_STATUS.json")
+
+
 def validate() -> list[str]:
     data = json.loads(STATE.read_text(encoding="utf-8"))
+    validate_readme_headline(data)
     if data.get("schema_version") != 1:
         fail("unsupported schema_version")
     systems = data.get("systems")
