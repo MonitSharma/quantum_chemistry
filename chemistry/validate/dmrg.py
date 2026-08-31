@@ -131,6 +131,11 @@ class ResourceMonitor:
         self.peak_rss_bytes = 0
         self.peak_scratch_bytes = 0
         self.cpu_time_s = 0.0
+        self.current_rss_bytes = 0
+        self.current_scratch_bytes = 0
+        self.stage_peak_rss_bytes = 0
+        self.stage_peak_scratch_bytes = 0
+        self.stage_start_cpu_time_s = 0.0
         self._stop = threading.Event()
         self._thread: Optional[threading.Thread] = None
         self._process: Any = None
@@ -172,15 +177,23 @@ class ResourceMonitor:
                         pass
                 self.peak_rss_bytes = max(self.peak_rss_bytes, int(total_rss))
                 self.cpu_time_s = max(self.cpu_time_s, float(total_cpu))
+                self.current_rss_bytes = int(total_rss)
             except Exception:
                 pass
         try:
-            self.peak_scratch_bytes = max(
-                self.peak_scratch_bytes,
-                directory_size_bytes(self.scratch),
-            )
+            current_scratch = directory_size_bytes(self.scratch)
+            self.current_scratch_bytes = current_scratch
+            self.peak_scratch_bytes = max(self.peak_scratch_bytes, current_scratch)
+            self.stage_peak_scratch_bytes = max(self.stage_peak_scratch_bytes, current_scratch)
+            self.stage_peak_rss_bytes = max(self.stage_peak_rss_bytes, self.current_rss_bytes)
         except Exception:
             pass
+
+    def reset_stage(self) -> None:
+        """Begin stage-local accounting without resetting run totals."""
+        self.stage_peak_rss_bytes = self.current_rss_bytes
+        self.stage_peak_scratch_bytes = self.current_scratch_bytes
+        self.stage_start_cpu_time_s = self.cpu_time_s
 
     def stop(self) -> None:
         self._stop.set()
@@ -223,6 +236,9 @@ class StageResult:
     n_sweeps_completed: int
     converged: bool
     sweep_history: list[SweepRecord] = field(default_factory=list)
+    peak_rss_bytes: Optional[int] = None
+    peak_scratch_bytes: Optional[int] = None
+    cpu_time_s: Optional[float] = None
 
 
 @dataclass
@@ -478,6 +494,9 @@ def _parse_stage(
     thresholds: Sequence[float],
     energy_tolerance: float,
     n_stable_sweeps: int = 3,
+    peak_rss_bytes: Optional[int] = None,
+    peak_scratch_bytes: Optional[int] = None,
+    cpu_time_s: Optional[float] = None,
 ) -> StageResult:
     bond_dimensions, discarded_weights, energies = driver.get_dmrg_results()
     bond_dimensions = np.asarray(bond_dimensions, dtype=int).ravel()
@@ -547,6 +566,9 @@ def _parse_stage(
         n_sweeps_completed=n,
         converged=converged,
         sweep_history=records,
+        peak_rss_bytes=peak_rss_bytes,
+        peak_scratch_bytes=peak_scratch_bytes,
+        cpu_time_s=cpu_time_s,
     )
 
 
@@ -967,6 +989,7 @@ def run_dmrg(
                 early_davidson_threshold,
             )
             stage_start = time.perf_counter()
+            monitor.reset_stage()
             driver.dmrg(
                 mpo,
                 ket,
@@ -986,6 +1009,9 @@ def run_dmrg(
                 thresholds=thresholds,
                 energy_tolerance=energy_tolerance,
                 n_stable_sweeps=n_stable_sweeps,
+                peak_rss_bytes=(monitor.sample() or monitor.stage_peak_rss_bytes),
+                peak_scratch_bytes=monitor.stage_peak_scratch_bytes,
+                cpu_time_s=max(0.0, monitor.cpu_time_s - monitor.stage_start_cpu_time_s),
             )
             result.forward_stages.append(stage)
             result.completed_bond_dimensions.append(bond_dimension)
@@ -1026,6 +1052,7 @@ def run_dmrg(
             reverse_thresholds = [float(final_davidson_threshold)] * maximum_sweeps
             for bond_dimension in reverse_dims:
                 stage_start = time.perf_counter()
+                monitor.reset_stage()
                 driver.dmrg(
                     mpo,
                     reverse_ket,
@@ -1045,6 +1072,9 @@ def run_dmrg(
                     thresholds=reverse_thresholds,
                     energy_tolerance=energy_tolerance,
                     n_stable_sweeps=n_stable_sweeps,
+                    peak_rss_bytes=(monitor.sample() or monitor.stage_peak_rss_bytes),
+                    peak_scratch_bytes=monitor.stage_peak_scratch_bytes,
+                    cpu_time_s=max(0.0, monitor.cpu_time_s - monitor.stage_start_cpu_time_s),
                 )
                 result.reverse_stages.append(stage)
                 result.wall_time_s = round(time.perf_counter() - start_time, 3)

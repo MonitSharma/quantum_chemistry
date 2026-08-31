@@ -12,6 +12,16 @@ def rows(root: Path) -> list[dict]:
         data = json.loads(path.read_text(encoding="utf-8"))
         stages = data.get("forward_stages", [])
         latest = stages[-1] if stages else {}
+        stage_resources = [
+            {
+                "bond_dimension": stage.get("requested_bond_dimension"),
+                "peak_rss_bytes": stage.get("peak_rss_bytes"),
+                "peak_scratch_bytes": stage.get("peak_scratch_bytes"),
+                "cpu_time_s": stage.get("cpu_time_s"),
+                "wall_time_s": stage.get("wall_time_s"),
+            }
+            for stage in stages
+        ]
         output.append(
             {
                 "geometry_angstrom": float(data["instance"].split("_")[-1]),
@@ -27,6 +37,7 @@ def rows(root: Path) -> list[dict]:
                 "peak_scratch_bytes": data.get("peak_scratch_bytes"),
                 "wall_time_s": data.get("wall_time_s"),
                 "cpu_time_s": data.get("cpu_time_s"),
+                "stage_resources": stage_resources,
                 "status": data.get("status"),
                 "result_path": str(path),
             }
