@@ -92,9 +92,9 @@
       "best_known_literature": {"energy_eh": null, "source": null},
       "our_best_certified": {"energy_eh": null, "method": null, "variational": null, "converged": null, "residual": null, "wavefunction_or_vector": false, "evidence": null},
       "our_best_exploratory": {"energy_eh": -108.96145686763388, "method": "HPC DMRG hpc_forward at 3.00A, M=2000, fiedler", "scientific_label": "EXPLORATORY", "variational": true, "converged": false, "residual": null, "wavefunction_or_vector": true, "evidence": "results/n2_phase2/production/3p00/hpc_3p00_completed/result.json"},
-      "current_state": "phase2_provenance_audit_retained_mps_gate_complete_m500_tournament_complete",
-      "current_blocker": "Historical 5c80... and live ec6ce6... 3.00A FCIDUMP equivalence is not established because the historical bytes are unavailable. M=500 tournament records are partial finite-M bounds; M=1000 survivor continuation is pending.",
-      "next_experiment": "Warm-start the selected fiedler and gaopt survivors from M=250,500 to M=1000 at 1.10A, 2.00A, and 3.00A after verifying checkpoint compatibility and live HPC state.",
+  "current_state": "phase2_provenance_audit_retained_mps_gate_complete_m1000_survivors_complete_memory_points_recorded",
+  "current_blocker": "Historical 5c80... and live ec6ce6... 3.00A FCIDUMP equivalence is not established because the historical bytes are unavailable. M=1000 survivor results are finite-M exploratory bounds; stage-local RSS is unavailable, so no M>2000 forecast is justified.",
+  "next_experiment": "Instrument stage-local RSS and scratch usage in a representative N2 run, then decide whether bounded production can be extended across the remaining geometries.",
       "resources": {"hpc": {"used": true, "summary": "N₂ geometry and matched-comparison pilots recorded."}, "qpu": {"used": false, "hqc": 0}}
     },
     "4fe4s": {

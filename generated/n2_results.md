@@ -11,9 +11,9 @@
 | Scientific label | `EXPLORATORY` |
 | Variational | True |
 | Converged | False |
-| Current state | `phase2_provenance_audit_retained_mps_gate_complete_m500_tournament_complete` |
-| Current blocker | Historical 5c80... and live ec6ce6... 3.00A FCIDUMP equivalence is not established because the historical bytes are unavailable. M=500 tournament records are partial finite-M bounds; M=1000 survivor continuation is pending. |
-| Next experiment | Warm-start the selected fiedler and gaopt survivors from M=250,500 to M=1000 at 1.10A, 2.00A, and 3.00A after verifying checkpoint compatibility and live HPC state. |
+| Current state | `phase2_provenance_audit_retained_mps_gate_complete_m1000_survivors_complete_memory_points_recorded` |
+| Current blocker | Historical 5c80... and live ec6ce6... 3.00A FCIDUMP equivalence is not established because the historical bytes are unavailable. M=1000 survivor results are finite-M exploratory bounds; stage-local RSS is unavailable, so no M>2000 forecast is justified. |
+| Next experiment | Instrument stage-local RSS and scratch usage in a representative N2 run, then decide whether bounded production can be extended across the remaining geometries. |
 
 | Promotion scope | Scientific label | Packaging status | Artifacts |
 |---|---|---|---:|
