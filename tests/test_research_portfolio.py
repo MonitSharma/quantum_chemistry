@@ -93,3 +93,13 @@ def test_methods_and_scripts_have_classification_layers():
     for family in ("FCI", "DMRG", "Selected CI", "Orbital optimization", "SQD", "Residual SQD", "ML selection"):
         assert f"| {family} |" in mapping
     assert "Do not move or rename implementation files" in mapping
+
+
+def test_generated_reporting_outputs_match_canonical_state():
+    from scripts.reporting.build_portfolio_tables import portfolio, system_page
+
+    data = json.loads((ROOT / "results" / "project_state" / "CANONICAL_STATUS.json").read_text(encoding="utf-8"))
+    assert (ROOT / "generated" / "portfolio_summary.md").read_text(encoding="utf-8") == portfolio(data)
+    for name in PROGRAMMES:
+        generated = ROOT / "generated" / f"{name}_results.md"
+        assert generated.read_text(encoding="utf-8") == system_page(name, data["systems"][name])
