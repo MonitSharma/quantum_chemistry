@@ -2,51 +2,51 @@
   "best_curve": [
     {
       "best_extrapolated_energy": null,
-      "best_variational_energy": -109.28020890028044,
+      "best_variational_energy": -109.28090436765432,
       "bond_length_angstrom": 1.1,
       "converged": false,
       "is_bound_only": true,
       "ordering": "gaopt",
-      "peak_rss_bytes": 5714157568,
+      "peak_rss_bytes": 21525860352,
       "result_path": "/home/hclau/quantum_chem/quantinuum-challenge-exec/results/n2_phase2/representation_tournament/panel_v1/R1p1000/gaopt_seed1234/result.json",
       "seed": 1234,
-      "wall_time_s": 622.688
+      "wall_time_s": 1708.443
     },
     {
       "best_extrapolated_energy": null,
-      "best_variational_energy": -108.98336700993202,
+      "best_variational_energy": -108.98478990387802,
       "bond_length_angstrom": 2.0,
       "converged": false,
       "is_bound_only": true,
-      "ordering": "fiedler",
-      "peak_rss_bytes": 7069638656,
-      "result_path": "/home/hclau/quantum_chem/quantinuum-challenge-exec/results/n2_phase2/representation_tournament/panel_v1/R2p0000/fiedler_seed1234/result.json",
+      "ordering": "gaopt",
+      "peak_rss_bytes": 25243435008,
+      "result_path": "/home/hclau/quantum_chem/quantinuum-challenge-exec/results/n2_phase2/representation_tournament/panel_v1/R2p0000/gaopt_seed1234/result.json",
       "seed": 1234,
-      "wall_time_s": 499.337
+      "wall_time_s": 2033.583
     },
     {
       "best_extrapolated_energy": null,
-      "best_variational_energy": -108.96022570551297,
+      "best_variational_energy": -108.96126897885172,
       "bond_length_angstrom": 3.0,
       "converged": false,
       "is_bound_only": true,
       "ordering": "gaopt",
-      "peak_rss_bytes": 7083753472,
+      "peak_rss_bytes": 30732169216,
       "result_path": "/home/hclau/quantum_chem/quantinuum-challenge-exec/results/n2_phase2/representation_tournament/panel_v1/R3p0000/gaopt_seed1234/result.json",
       "seed": 1234,
-      "wall_time_s": 560.335
+      "wall_time_s": 2185.997
     }
   ],
   "contains_unconverged_points": true,
-  "finished_unix": 1788164812.3391697,
+  "finished_unix": 1788176913.8214028,
   "finite_grid_dissociation_difference_hartree": null,
   "grid_minimum": {
     "bond_length_angstrom": 1.1,
-    "energy_hartree": -109.28020890028044
+    "energy_hartree": -109.28090436765432
   },
   "instance": "n2_14e_28o_ccpvdz",
-  "n_failures": 9,
-  "profile": "smoke",
+  "n_failures": 6,
+  "profile": "overnight",
   "quadratic_minimum": null,
   "runs": [
     {
@@ -55,27 +55,13 @@
       "extrapolated_energy": null,
       "extrapolation_uncertainty": null,
       "final_variational_energy": null,
-      "latest_variational_energy": -109.27936601766213,
-      "ordering": "none",
-      "peak_rss_bytes": 6460305408,
-      "result_path": "/home/hclau/quantum_chem/quantinuum-challenge-exec/results/n2_phase2/representation_tournament/panel_v1/R1p1000/none_seed1234/result.json",
-      "seed": 1234,
-      "status": "partial",
-      "wall_time_s": 411.481
-    },
-    {
-      "bond_length_angstrom": 1.1,
-      "converged": false,
-      "extrapolated_energy": null,
-      "extrapolation_uncertainty": null,
-      "final_variational_energy": null,
-      "latest_variational_energy": -109.28016859985159,
+      "latest_variational_energy": -109.28089275073025,
       "ordering": "fiedler",
-      "peak_rss_bytes": 6208000000,
+      "peak_rss_bytes": 19291217920,
       "result_path": "/home/hclau/quantum_chem/quantinuum-challenge-exec/results/n2_phase2/representation_tournament/panel_v1/R1p1000/fiedler_seed1234/result.json",
       "seed": 1234,
       "status": "partial",
-      "wall_time_s": 399.909
+      "wall_time_s": 1653.915
     },
     {
       "bond_length_angstrom": 1.1,
@@ -83,13 +69,13 @@
       "extrapolated_energy": null,
       "extrapolation_uncertainty": null,
       "final_variational_energy": null,
-      "latest_variational_energy": -109.28020890028044,
+      "latest_variational_energy": -109.28090436765432,
       "ordering": "gaopt",
-      "peak_rss_bytes": 5714157568,
+      "peak_rss_bytes": 21525860352,
       "result_path": "/home/hclau/quantum_chem/quantinuum-challenge-exec/results/n2_phase2/representation_tournament/panel_v1/R1p1000/gaopt_seed1234/result.json",
       "seed": 1234,
       "status": "partial",
-      "wall_time_s": 622.688
+      "wall_time_s": 1708.443
     },
     {
       "bond_length_angstrom": 2.0,
@@ -97,27 +83,13 @@
       "extrapolated_energy": null,
       "extrapolation_uncertainty": null,
       "final_variational_energy": null,
-      "latest_variational_energy": -108.98104056685808,
-      "ordering": "none",
-      "peak_rss_bytes": 7033339904,
-      "result_path": "/home/hclau/quantum_chem/quantinuum-challenge-exec/results/n2_phase2/representation_tournament/panel_v1/R2p0000/none_seed1234/result.json",
-      "seed": 1234,
-      "status": "partial",
-      "wall_time_s": 641.63
-    },
-    {
-      "bond_length_angstrom": 2.0,
-      "converged": false,
-      "extrapolated_energy": null,
-      "extrapolation_uncertainty": null,
-      "final_variational_energy": null,
-      "latest_variational_energy": -108.98336700993202,
+      "latest_variational_energy": -108.98477147252555,
       "ordering": "fiedler",
-      "peak_rss_bytes": 7069638656,
+      "peak_rss_bytes": 27238092800,
       "result_path": "/home/hclau/quantum_chem/quantinuum-challenge-exec/results/n2_phase2/representation_tournament/panel_v1/R2p0000/fiedler_seed1234/result.json",
       "seed": 1234,
       "status": "partial",
-      "wall_time_s": 499.337
+      "wall_time_s": 1890.793
     },
     {
       "bond_length_angstrom": 2.0,
@@ -125,13 +97,13 @@
       "extrapolated_energy": null,
       "extrapolation_uncertainty": null,
       "final_variational_energy": null,
-      "latest_variational_energy": -108.98335477883701,
+      "latest_variational_energy": -108.98478990387802,
       "ordering": "gaopt",
-      "peak_rss_bytes": 6246092800,
+      "peak_rss_bytes": 25243435008,
       "result_path": "/home/hclau/quantum_chem/quantinuum-challenge-exec/results/n2_phase2/representation_tournament/panel_v1/R2p0000/gaopt_seed1234/result.json",
       "seed": 1234,
       "status": "partial",
-      "wall_time_s": 534.284
+      "wall_time_s": 2033.583
     },
     {
       "bond_length_angstrom": 3.0,
@@ -139,27 +111,13 @@
       "extrapolated_energy": null,
       "extrapolation_uncertainty": null,
       "final_variational_energy": null,
-      "latest_variational_energy": -108.95728981266636,
-      "ordering": "none",
-      "peak_rss_bytes": 7308939264,
-      "result_path": "/home/hclau/quantum_chem/quantinuum-challenge-exec/results/n2_phase2/representation_tournament/panel_v1/R3p0000/none_seed1234/result.json",
-      "seed": 1234,
-      "status": "partial",
-      "wall_time_s": 553.23
-    },
-    {
-      "bond_length_angstrom": 3.0,
-      "converged": false,
-      "extrapolated_energy": null,
-      "extrapolation_uncertainty": null,
-      "final_variational_energy": null,
-      "latest_variational_energy": -108.959533049709,
+      "latest_variational_energy": -108.96116082951319,
       "ordering": "fiedler",
-      "peak_rss_bytes": 8138448896,
+      "peak_rss_bytes": 28713672704,
       "result_path": "/home/hclau/quantum_chem/quantinuum-challenge-exec/results/n2_phase2/representation_tournament/panel_v1/R3p0000/fiedler_seed1234/result.json",
       "seed": 1234,
       "status": "partial",
-      "wall_time_s": 549.47
+      "wall_time_s": 2147.707
     },
     {
       "bond_length_angstrom": 3.0,
@@ -167,15 +125,15 @@
       "extrapolated_energy": null,
       "extrapolation_uncertainty": null,
       "final_variational_energy": null,
-      "latest_variational_energy": -108.96022570551297,
+      "latest_variational_energy": -108.96126897885172,
       "ordering": "gaopt",
-      "peak_rss_bytes": 7083753472,
+      "peak_rss_bytes": 30732169216,
       "result_path": "/home/hclau/quantum_chem/quantinuum-challenge-exec/results/n2_phase2/representation_tournament/panel_v1/R3p0000/gaopt_seed1234/result.json",
       "seed": 1234,
       "status": "partial",
-      "wall_time_s": 560.335
+      "wall_time_s": 2185.997
     }
   ],
   "schema_version": 2,
-  "started_unix": 1788160036.7870705
+  "started_unix": 1788165290.6921146
 }

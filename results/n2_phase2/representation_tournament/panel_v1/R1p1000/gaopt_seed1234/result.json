@@ -2,11 +2,12 @@
   "analysis_files": {},
   "completed_bond_dimensions": [
     250,
-    500
+    500,
+    1000
   ],
-  "config_hash": "12f63aaf50288d029cf7a128b9540140f2d15c19eacafbd9abe9bb659b8b8eaa",
+  "config_hash": "7dc4ba55d56b7aa165731bdeaea396cc50aaa3bf5d0911f3f7f2e8b1332801b3",
   "converged": false,
-  "cpu_time_s": 21433.57,
+  "cpu_time_s": 52723.79,
   "ecore": 23.57243939552727,
   "environment": {
     "MKL_NUM_THREADS": "1",
@@ -305,6 +306,149 @@
         }
       ],
       "wall_time_s": 476.307
+    },
+    {
+      "converged": false,
+      "discarded_weight": 3.639116828146084e-06,
+      "energy": -109.28090436765432,
+      "n_sweeps_completed": 12,
+      "phase": "forward",
+      "requested_bond_dimension": 1000,
+      "sweep_history": [
+        {
+          "actual_bond_dimension": 1000,
+          "delta_energy": null,
+          "discarded_weight": 1.2956118065575999e-06,
+          "energy": -109.28068512900107,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-06,
+          "requested_noise": 1e-05,
+          "stage_bond_dimension": 1000,
+          "sweep_index": 1
+        },
+        {
+          "actual_bond_dimension": 1000,
+          "delta_energy": -0.000147118928140344,
+          "discarded_weight": 3.159996842333546e-06,
+          "energy": -109.28083224792921,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-06,
+          "requested_noise": 1e-05,
+          "stage_bond_dimension": 1000,
+          "sweep_index": 2
+        },
+        {
+          "actual_bond_dimension": 1000,
+          "delta_energy": -3.6554557084400585e-05,
+          "discarded_weight": 3.539095899168465e-06,
+          "energy": -109.2808688024863,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-06,
+          "requested_noise": 1e-05,
+          "stage_bond_dimension": 1000,
+          "sweep_index": 3
+        },
+        {
+          "actual_bond_dimension": 1000,
+          "delta_energy": -2.1391912582657824e-05,
+          "discarded_weight": 3.670025591545511e-06,
+          "energy": -109.28089019439888,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-06,
+          "requested_noise": 1e-05,
+          "stage_bond_dimension": 1000,
+          "sweep_index": 4
+        },
+        {
+          "actual_bond_dimension": 1000,
+          "delta_energy": -1.2122983434892376e-06,
+          "discarded_weight": 3.676475281872519e-06,
+          "energy": -109.28089140669722,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-06,
+          "requested_noise": 1e-05,
+          "stage_bond_dimension": 1000,
+          "sweep_index": 5
+        },
+        {
+          "actual_bond_dimension": 1000,
+          "delta_energy": -7.718742637052856e-06,
+          "discarded_weight": 3.6022727417231954e-06,
+          "energy": -109.28089912543986,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-09,
+          "requested_noise": 0.0,
+          "stage_bond_dimension": 1000,
+          "sweep_index": 6
+        },
+        {
+          "actual_bond_dimension": 1000,
+          "delta_energy": -1.7018207643104688e-06,
+          "discarded_weight": 3.6109776254284634e-06,
+          "energy": -109.28090082726062,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-09,
+          "requested_noise": 0.0,
+          "stage_bond_dimension": 1000,
+          "sweep_index": 7
+        },
+        {
+          "actual_bond_dimension": 1000,
+          "delta_energy": -2.0260235089608614e-06,
+          "discarded_weight": 3.6281297530440587e-06,
+          "energy": -109.28090285328413,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-09,
+          "requested_noise": 0.0,
+          "stage_bond_dimension": 1000,
+          "sweep_index": 8
+        },
+        {
+          "actual_bond_dimension": 1000,
+          "delta_energy": -3.1115831689021434e-08,
+          "discarded_weight": 3.6272037546225354e-06,
+          "energy": -109.28090288439996,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-09,
+          "requested_noise": 0.0,
+          "stage_bond_dimension": 1000,
+          "sweep_index": 9
+        },
+        {
+          "actual_bond_dimension": 1000,
+          "delta_energy": -8.101060871013033e-07,
+          "discarded_weight": 3.6333051409510266e-06,
+          "energy": -109.28090369450605,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-09,
+          "requested_noise": 0.0,
+          "stage_bond_dimension": 1000,
+          "sweep_index": 10
+        },
+        {
+          "actual_bond_dimension": 1000,
+          "delta_energy": -1.250461423296656e-08,
+          "discarded_weight": 3.633185807140985e-06,
+          "energy": -109.28090370701067,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-09,
+          "requested_noise": 0.0,
+          "stage_bond_dimension": 1000,
+          "sweep_index": 11
+        },
+        {
+          "actual_bond_dimension": 1000,
+          "delta_energy": -6.606436500078416e-07,
+          "discarded_weight": 3.639116828146084e-06,
+          "energy": -109.28090436765432,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-09,
+          "requested_noise": 0.0,
+          "stage_bond_dimension": 1000,
+          "sweep_index": 12
+        }
+      ],
+      "wall_time_s": 1681.026
     }
   ],
   "hardware": {
@@ -318,7 +462,7 @@
     "ram_bytes": 540384096256
   },
   "instance": "n2_R_1.1000",
-  "latest_variational_energy": -109.28020890028044,
+  "latest_variational_energy": -109.28090436765432,
   "mps_tag": "KET",
   "multiplicity": 1,
   "n_electrons": 14,
@@ -385,12 +529,13 @@
     0
   ],
   "ordering_method": "gaopt",
-  "peak_rss_bytes": 5714157568,
-  "peak_scratch_bytes": 13303511,
+  "peak_rss_bytes": 21525860352,
+  "peak_scratch_bytes": 45660543,
   "point_group": "c1",
   "requested_bond_dimensions": [
     250,
-    500
+    500,
+    1000
   ],
   "reverse_bond_dimensions": [],
   "reverse_stages": [],
@@ -408,6 +553,8 @@
   "symmetry": "SU2",
   "traceback": null,
   "two_s": 0,
-  "wall_time_s": 622.688,
-  "warnings": []
+  "wall_time_s": 1708.443,
+  "warnings": [
+    "Resumed from existing checkpoint and scratch MPS; configuration schedule may have been extended"
+  ]
 }

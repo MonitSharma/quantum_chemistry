@@ -2,11 +2,12 @@
   "analysis_files": {},
   "completed_bond_dimensions": [
     250,
-    500
+    500,
+    1000
   ],
-  "config_hash": "69a3c0d4e4953275c2757d898dcee0afa2b60a7ef256daa374120b90976ade37",
+  "config_hash": "809a23e55dd9c15702980d092925bf0b587bf1f648a53b59189403e531c2872a",
   "converged": false,
-  "cpu_time_s": 38870.98,
+  "cpu_time_s": 81929.77,
   "ecore": 12.96484166754,
   "environment": {
     "MKL_NUM_THREADS": "1",
@@ -305,6 +306,138 @@
         }
       ],
       "wall_time_s": 369.402
+    },
+    {
+      "converged": false,
+      "discarded_weight": 7.2306601307151136e-06,
+      "energy": -108.98477147252555,
+      "n_sweeps_completed": 11,
+      "phase": "forward",
+      "requested_bond_dimension": 1000,
+      "sweep_history": [
+        {
+          "actual_bond_dimension": 1000,
+          "delta_energy": null,
+          "discarded_weight": 1.8405115394565226e-06,
+          "energy": -108.98427268609835,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-06,
+          "requested_noise": 1e-05,
+          "stage_bond_dimension": 1000,
+          "sweep_index": 1
+        },
+        {
+          "actual_bond_dimension": 1000,
+          "delta_energy": -0.00034199952435187697,
+          "discarded_weight": 5.856316998016437e-06,
+          "energy": -108.9846146856227,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-06,
+          "requested_noise": 1e-05,
+          "stage_bond_dimension": 1000,
+          "sweep_index": 2
+        },
+        {
+          "actual_bond_dimension": 1000,
+          "delta_energy": -0.00010620234773739412,
+          "discarded_weight": 6.795969843877296e-06,
+          "energy": -108.98472088797044,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-06,
+          "requested_noise": 1e-05,
+          "stage_bond_dimension": 1000,
+          "sweep_index": 3
+        },
+        {
+          "actual_bond_dimension": 1000,
+          "delta_energy": -2.6311114169175198e-05,
+          "discarded_weight": 7.618026420915284e-06,
+          "energy": -108.98474719908461,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-06,
+          "requested_noise": 1e-05,
+          "stage_bond_dimension": 1000,
+          "sweep_index": 4
+        },
+        {
+          "actual_bond_dimension": 1000,
+          "delta_energy": -1.115940888496425e-05,
+          "discarded_weight": 7.450557528043146e-06,
+          "energy": -108.9847583584935,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-06,
+          "requested_noise": 1e-05,
+          "stage_bond_dimension": 1000,
+          "sweep_index": 5
+        },
+        {
+          "actual_bond_dimension": 1000,
+          "delta_energy": -4.889755885528757e-06,
+          "discarded_weight": 7.180139700395318e-06,
+          "energy": -108.98476324824938,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-09,
+          "requested_noise": 0.0,
+          "stage_bond_dimension": 1000,
+          "sweep_index": 6
+        },
+        {
+          "actual_bond_dimension": 1000,
+          "delta_energy": -7.4991533551838074e-06,
+          "discarded_weight": 7.230083110465671e-06,
+          "energy": -108.98477074740273,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-09,
+          "requested_noise": 0.0,
+          "stage_bond_dimension": 1000,
+          "sweep_index": 7
+        },
+        {
+          "actual_bond_dimension": 1000,
+          "delta_energy": -4.4088560002819577e-07,
+          "discarded_weight": 7.22633524524354e-06,
+          "energy": -108.98477118828833,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-09,
+          "requested_noise": 0.0,
+          "stage_bond_dimension": 1000,
+          "sweep_index": 8
+        },
+        {
+          "actual_bond_dimension": 1000,
+          "delta_energy": -1.2679419114647317e-07,
+          "discarded_weight": 7.229046062693476e-06,
+          "energy": -108.98477131508253,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-09,
+          "requested_noise": 0.0,
+          "stage_bond_dimension": 1000,
+          "sweep_index": 9
+        },
+        {
+          "actual_bond_dimension": 1000,
+          "delta_energy": -1.4748036392120412e-07,
+          "discarded_weight": 7.230064835098115e-06,
+          "energy": -108.98477146256289,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-09,
+          "requested_noise": 0.0,
+          "stage_bond_dimension": 1000,
+          "sweep_index": 10
+        },
+        {
+          "actual_bond_dimension": 1000,
+          "delta_energy": -9.962661806639517e-09,
+          "discarded_weight": 7.2306601307151136e-06,
+          "energy": -108.98477147252555,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-09,
+          "requested_noise": 0.0,
+          "stage_bond_dimension": 1000,
+          "sweep_index": 11
+        }
+      ],
+      "wall_time_s": 1889.172
     }
   ],
   "hardware": {
@@ -318,7 +451,7 @@
     "ram_bytes": 540384096256
   },
   "instance": "n2_R_2.0000",
-  "latest_variational_energy": -108.98336700993202,
+  "latest_variational_energy": -108.98477147252555,
   "mps_tag": "KET",
   "multiplicity": 1,
   "n_electrons": 14,
@@ -385,12 +518,13 @@
     1
   ],
   "ordering_method": "fiedler",
-  "peak_rss_bytes": 7069638656,
-  "peak_scratch_bytes": 12950431,
+  "peak_rss_bytes": 27238092800,
+  "peak_scratch_bytes": 44287319,
   "point_group": "c1",
   "requested_bond_dimensions": [
     250,
-    500
+    500,
+    1000
   ],
   "reverse_bond_dimensions": [],
   "reverse_stages": [],
@@ -408,6 +542,8 @@
   "symmetry": "SU2",
   "traceback": null,
   "two_s": 0,
-  "wall_time_s": 499.337,
-  "warnings": []
+  "wall_time_s": 1890.793,
+  "warnings": [
+    "Resumed from existing checkpoint and scratch MPS; configuration schedule may have been extended"
+  ]
 }
