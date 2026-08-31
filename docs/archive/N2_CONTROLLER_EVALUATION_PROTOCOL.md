@@ -1,4 +1,4 @@
-# N2 AI controller: frozen evaluation protocol
+# N2 ML controller: frozen evaluation protocol
 
 The controller lane is now **evaluation-ready but intentionally not
 training-ready**. The executable contract is

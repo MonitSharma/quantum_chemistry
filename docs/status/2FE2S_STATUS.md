@@ -42,7 +42,7 @@ HQC usage were zero. N₂ and 4Fe–4S were not touched by this closeout.
 
 ## Next action
 
-The evidence is prepared for human review. Public QAT posting, any vector
+The evidence is prepared for final verification. Public QAT posting, any vector
 archive release, and any stronger two-sided eigenvalue claim require separate
 human approval/evidence; no quantum sampling is being started.
 

@@ -1,7 +1,7 @@
 # 2Fe–2S Classical Closeout and Quantum Plan
 
 **Last updated:** 2026-08-30
-**Current phase:** classical closeout complete; human review; no new quantum run
+**Current phase:** classical closeout complete; final verification; no new quantum run
 
 The purpose of this plan is to distinguish exact FCI as a finite-model method
 from the numerical status of a particular iterative run.
@@ -50,5 +50,5 @@ so no direct comparison to that result is claimed.
 
 The 2Fe–2S quantum record-seeking/sampling track is closed. No Quantinuum,
 emulator, or provider calls were used in this closeout. N₂ and 4Fe–4S were not
-touched. The next action is human review of the prepared QAT submission draft;
-public posting is not automatic.
+touched. The next action is final verification of the prepared QAT submission
+draft; public posting is not automatic.

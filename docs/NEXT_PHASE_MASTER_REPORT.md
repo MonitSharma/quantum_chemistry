@@ -169,7 +169,7 @@ Resource ledger throughout: `provider_calls=0`, `emulator_hqc=0`,
 
 ## 10. Recommended next action
 
-Human review of this report and, only if desired, an explicit provider
+Final verification of this report and, only if desired, an explicit provider
 preflight approval. The exact preflight must compile the frozen offline
 architecture, report native gate/depth/resource data, and preserve the
 matched classical `DeltaE(B)` controls. No provider, emulator, or QPU command

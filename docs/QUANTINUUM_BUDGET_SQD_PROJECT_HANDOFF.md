@@ -3,7 +3,7 @@
 **Status date:** 2026-08-24  
 **Repository:** `https://github.com/MonitSharma/quantinuum-challenge`  
 **Canonical active branch:** `development`  
-**Purpose of this file:** provide a self-contained technical and scientific handoff so a new ChatGPT/Codex session can understand what has already been done, what was falsified, what is still unresolved, and what should happen next without repeating old work.
+**Purpose of this file:** provide a self-contained technical and scientific handoff so a new project session can understand what has already been done, what was falsified, what is still unresolved, and what should happen next without repeating old work.
 
 ---
 
@@ -1267,9 +1267,9 @@ Promotion condition:
 
 ---
 
-# 13. AI / ML lane
+# 13. ML lane
 
-AI should be used only where it solves a clearly identified bottleneck.
+ML should be used only where it solves a clearly identified bottleneck.
 
 Potential useful roles:
 
@@ -1495,13 +1495,13 @@ syntax checker
         ↓
 HQC cost estimate
         ↓
-human review
+final verification
         ↓
 Helios-1E
         ↓
 emulator analysis
         ↓
-human review
+final verification
         ↓
 small physical sentinel
         ↓
@@ -1815,7 +1815,7 @@ Priority order:
 - syntax-check,
 - estimate HQCs,
 - create matched classical residual sampler,
-- run emulator only after human review.
+- run emulator only after final verification.
 
 ---
 

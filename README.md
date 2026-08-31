@@ -12,7 +12,7 @@ Start with the [portfolio map](research/) for the shared methodology, confidence
 
 This repository records classical and quantum investigations of the QAT
 chemistry benchmarks. The 2Fe–2S classical campaign is now complete and ready
-for human review; no new quantum/HQC run is planned.
+for final verification; no new quantum/HQC run is planned.
 
 ## 2Fe–2S result
 
