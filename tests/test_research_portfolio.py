@@ -60,3 +60,10 @@ def test_2fe_has_curated_primary_figures():
     for figure in PRIMARY_2FE_FIGURES:
         assert figure in readme
         assert (ROOT / "research" / "2fe2s" / "figures" / figure).is_file(), f"missing 2Fe figure {figure}"
+
+
+def test_2fe_history_is_a_compact_archaeology_index():
+    history = (ROOT / "research" / "2fe2s" / "HISTORY.md").read_text(encoding="utf-8")
+    for era in ("B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "B9", "Classical closeout"):
+        assert f"| {era} |" in history
+    assert "Raw result paths are intentionally not moved" in history
