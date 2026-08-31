@@ -369,10 +369,22 @@ def main() -> None:
     replayed_energy = None
     replay_warning = None
     try:
+        n_sites = int(driver.n_sites)
+        replay_h1e = np.asarray(driver.h1e)
+        replay_g2e = driver.unpack_g2e(driver.g2e, n_sites=n_sites)
+        if str(meta.get("ordering_method", "none")).lower() != "none":
+            ordering = np.asarray(meta["ordering_indices"], dtype=int)
+            replay_h1e = replay_h1e[np.ix_(ordering, ordering)]
+            replay_g2e = replay_g2e[np.ix_(ordering, ordering, ordering, ordering)]
+        replay_mpo = driver.get_qc_mpo(
+            h1e=replay_h1e,
+            g2e=replay_g2e,
+            ecore=float(meta.get("ecore", 0.0)),
+            unpack_g2e=False,
+            iprint=0,
+        )
         replayed_energy = float(
-            driver.expectation(
-                ket, driver.get_qc_mpo(driver.h1e, driver.g2e), ket
-            )
+            driver.expectation(ket, replay_mpo, ket)
         )
     except Exception as exc:
         replay_warning = f"independent MPS energy replay failed: {exc!r}"

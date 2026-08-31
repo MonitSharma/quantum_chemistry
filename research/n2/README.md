@@ -47,6 +47,8 @@ There is not yet a family-wide certified result. The current promoted value is a
 | Our best exploratory energy, 3.00 Å | **−108.9614568676 Ha** |
 | External HCI benchmark, 3.00 Å | −108.9614962 Ha |
 | Difference, ours − HCI | +0.039332 mHa |
+| Independent retained-MPS replay | −108.9614476662 Ha |
+| Source/checkpoint energy difference | 0.009201 mHa |
 | Variational | Yes, for the selected-space result |
 | Solver converged | No |
 | Certified | No |

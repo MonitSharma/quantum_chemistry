@@ -10,9 +10,11 @@ The completed read-only audit produced a 28x28 1-RDM with trace
 the `1e-4` coefficient cutoff, capturing `0.999301290148901` of the enumerated
 weight. The live FCIDUMP and configuration hashes match the source result.
 
-The independent energy replay remains `NOT_ESTABLISHED`: the source energy is
-retained, but the MPO replay attempt did not finish. It must be completed before
-the state is treated as a replay-certified Phase 2 input. Details are in
+The independent energy replay now passes after reconstructing the recorded
+Fiedler ordering, live integrals, and core energy. It gives
+`-108.96144766622879 Ha`, versus `-108.96145686763388 Ha` in the source result,
+a difference of `9.2014e-6 Ha`. This checkpoint/source discrepancy is retained
+for follow-up rather than hidden. Details are in
 `results/n2_phase2/retained_mps/3p00/RETAINED_MPS_AUDIT.json`.
 
 The original HPC scratch tree is not modified by this repository audit.

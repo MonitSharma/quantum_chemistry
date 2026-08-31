@@ -153,3 +153,12 @@ def test_n2_phase2_provenance_is_explicitly_unresolved():
     certificate = json.loads((ROOT / "research/n2/certificates/HAMILTONIAN_PROVENANCE_3P00.json").read_text(encoding="utf-8"))
     assert audit["verdict"] == "NOT_ESTABLISHED"
     assert certificate["verdict"] == "NOT_ESTABLISHED"
+
+
+def test_n2_retained_mps_replay_preserves_source_and_independent_values():
+    audit = json.loads((ROOT / "results/n2_phase2/retained_mps/3p00/RETAINED_MPS_AUDIT.json").read_text(encoding="utf-8"))
+    replay = json.loads((ROOT / audit["replay_summary"]).read_text(encoding="utf-8"))
+    assert audit["independent_energy_replay"] == "PASS"
+    assert replay["replayed_energy"] == audit["replayed_energy_eh"]
+    assert replay["fcidump_sha256"] == audit["fcidump_sha256"]
+    assert abs(replay["energy_difference_from_source"] - audit["energy_difference_eh"]) < 1e-15
