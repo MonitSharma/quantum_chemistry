@@ -29,6 +29,8 @@ def format_energy(value: float | None) -> str:
 
 
 def certification(record: dict) -> str:
+    if record.get("scientific_label"):
+        return str(record["scientific_label"])
     if record.get("energy_eh") is None:
         return "Not established"
     if record.get("variational") and record.get("converged"):
@@ -40,7 +42,7 @@ def certification(record: dict) -> str:
 
 def render_table(data: dict) -> str:
     rows = [
-        "| System | Our best result (Eh) | Classical reference (Eh) | Difference (mHa) | Certification |",
+        "| System | Our best result (Eh) | Classical reference (Eh) | Difference (mHa) | Scientific label |",
         "|---|---:|---:|---:|---|",
     ]
     for name in ("2fe2s", "n2", "4fe4s"):

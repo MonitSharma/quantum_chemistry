@@ -77,6 +77,7 @@ def test_promoted_result_manifests_track_immutable_origins():
         manifest = json.loads((base / "PROMOTION_MANIFEST.json").read_text(encoding="utf-8"))
         assert manifest["promotion_date"] == "2026-08-31"
         assert manifest["scientific_status"] == expected_status
+        assert manifest["scientific_label"] in {"CERTIFIED", "VALIDATED", "EXPLORATORY", "DIAGNOSTIC", "NEGATIVE", "SUPERSEDED", "INVALID"}
         for artifact in manifest["artifacts"]:
             promoted = base / artifact["path"]
             origin = ROOT / artifact["origin_path"]

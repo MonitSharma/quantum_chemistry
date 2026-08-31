@@ -13,3 +13,5 @@ This is the method-family navigation layer. It classifies the scientific approac
 | [ML selection](ml_selection/README.md) | Learned determinant proposals and transfer tests | `scripts/ml_proposal/`, `chemistry/screening/` |
 
 See the [repository methods and scripts map](../docs/repository/METHODS_AND_SCRIPTS_MAP.md) for the complete classification and the deferred move plan.
+
+Result claims use the controlled vocabulary in [SCIENTIFIC_LABELS.md](../docs/repository/SCIENTIFIC_LABELS.md).

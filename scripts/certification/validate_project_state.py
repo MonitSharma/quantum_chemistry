@@ -13,6 +13,7 @@ README = ROOT / "README.md"
 SYSTEMS = ("2fe2s", "n2", "4fe4s")
 STATUS_FILES = {name: ROOT / "research" / name / "STATUS.md" for name in SYSTEMS}
 REQUIRED = ("hamiltonian_id", "fcidump", "qat_snapshot", "accepted_external", "best_known_literature", "our_best_certified", "our_best_exploratory", "current_state", "current_blocker", "next_experiment", "resources")
+SCIENTIFIC_LABELS = {"CERTIFIED", "VALIDATED", "EXPLORATORY", "DIAGNOSTIC", "NEGATIVE", "SUPERSEDED", "INVALID"}
 
 
 def sha256(path: Path) -> str:
@@ -72,12 +73,16 @@ def validate() -> list[str]:
                 fail(f"{name}: accepted_external.{lane} energy has no method")
             if record.get("issue") is not None and not isinstance(record["issue"], int):
                 fail(f"{name}: accepted_external.{lane} issue must be an integer")
+            if record.get("scientific_label") not in SCIENTIFIC_LABELS:
+                fail(f"{name}: accepted_external.{lane} has invalid scientific_label")
         for lane in ("our_best_certified", "our_best_exploratory"):
             record = item[lane]
             if record["energy_eh"] is not None and not record.get("method"):
                 fail(f"{name}: {lane} energy has no method")
             if lane == "our_best_certified" and record["energy_eh"] is not None and not record.get("wavefunction_or_vector"):
                 fail(f"{name}: certified energy lacks vector/wavefunction availability")
+            if record.get("energy_eh") is not None and record.get("scientific_label") not in SCIENTIFIC_LABELS:
+                fail(f"{name}: {lane} has invalid scientific_label")
         status = STATUS_FILES[name].read_text(encoding="utf-8")
         exploratory = item["our_best_exploratory"]
         certified_energy = item["our_best_certified"]["energy_eh"]
