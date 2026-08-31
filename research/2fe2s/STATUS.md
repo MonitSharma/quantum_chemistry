@@ -7,7 +7,7 @@
 - Certified energy: `-116.60560899122787 Eh` (`PySCF direct_spin0` independent Rayleigh replay)
 - Exploratory energy: `-116.60560902656542 Eh` (`PySCF direct FCI`, unconverged)
 - Blocker: The max_space=16 warm-start did not lower the independently replayed residual below 9.52e-5; tighter finite-CAS convergence and a two-sided spectral enclosure remain open questions.
-- Next experiment: Use the certified vector as a calibration reference; revisit tighter numerical FCI only as a separate non-priority study.
+- Next experiment: Primary: Use the certified full-CAS vector as the ground-truth calibration reference for determinant-selection, compression, orbital-basis, ML-proposal, and residual-sampling studies. Deferred: If tighter numerical FCI convergence later becomes scientifically necessary, reopen as a distinct high-memory eigensolver study rather than continuing the max_space=16→18 ladder.
 <!-- CANONICAL-STATUS:END -->
 
 See `CANONICAL_STATUS.json` for provenance, resources, external references, and certification gates.

@@ -35,7 +35,7 @@
       "current_state": "2FE2S_CLASSICAL_VARIATIONAL_RECORD_CERTIFIED",
       "numerical_convergence": "OPEN_NONPRIORITY",
       "current_blocker": "The max_space=16 warm-start did not lower the independently replayed residual below 9.52e-5; tighter finite-CAS convergence and a two-sided spectral enclosure remain open questions.",
-      "next_experiment": "Use the certified vector as a calibration reference; revisit tighter numerical FCI only as a separate non-priority study.",
+      "next_experiment": "Primary: Use the certified full-CAS vector as the ground-truth calibration reference for determinant-selection, compression, orbital-basis, ML-proposal, and residual-sampling studies. Deferred: If tighter numerical FCI convergence later becomes scientifically necessary, reopen as a distinct high-memory eigensolver study rather than continuing the max_space=16→18 ladder.",
       "resources": {"hpc": {"used": true, "summary": "LHC-104-070; 18 physical threads, NUMA node 3, 90 GB limit, peak RSS 71.9 GB."}, "qpu": {"used": false, "hqc": 0}}
     },
     "n2": {
