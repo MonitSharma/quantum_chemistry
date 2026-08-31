@@ -1,4 +1,6 @@
 from pathlib import Path
+import hashlib
+import json
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -67,3 +69,17 @@ def test_2fe_history_is_a_compact_archaeology_index():
     for era in ("B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "B9", "Classical closeout"):
         assert f"| {era} |" in history
     assert "Raw result paths are intentionally not moved" in history
+
+
+def test_promoted_result_manifests_track_immutable_origins():
+    for scope, expected_status in (("certified/2fe2s", "CERTIFIED"), ("promoted/n2", "PROMOTED"), ("promoted/4fe4s", "PROMOTED")):
+        base = ROOT / "results" / scope
+        manifest = json.loads((base / "PROMOTION_MANIFEST.json").read_text(encoding="utf-8"))
+        assert manifest["promotion_date"] == "2026-08-31"
+        assert manifest["scientific_status"] == expected_status
+        for artifact in manifest["artifacts"]:
+            promoted = base / artifact["path"]
+            origin = ROOT / artifact["origin_path"]
+            assert promoted.is_file()
+            assert origin.is_file()
+            assert hashlib.sha256(origin.read_bytes()).hexdigest() == artifact["origin_sha256"]
