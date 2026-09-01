@@ -16,9 +16,17 @@
       "fcidump": {
         "canonical_path": null,
         "sha256": "e95634a81468b14253fb4810f0cab616edda9921e59cde93b90a931749ce3414",
-        "header": {"NORB": 20, "NELEC": 30, "MS2": 0, "Nalpha": 15, "Nbeta": 15},
+        "header": {
+          "NORB": 20,
+          "NELEC": 30,
+          "MS2": 0,
+          "Nalpha": 15,
+          "Nbeta": 15
+        },
         "source": "live QAT snapshot recorded in results/weekend_budget_sqd/HAMILTONIAN_MANIFEST.json",
-        "historical_hashes": ["bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7"]
+        "historical_hashes": [
+          "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7"
+        ]
       },
       "qat_snapshot": {
         "sha256": "e95634a81468b14253fb4810f0cab616edda9921e59cde93b90a931749ce3414",
@@ -26,12 +34,45 @@
         "commit": "e4a922f447dbcc10a994a2a2ca8c86cf4a5989e1"
       },
       "accepted_external": {
-        "classical": {"method": "HCI", "energy_eh": -116.605425, "scientific_label": "VALIDATED", "issue": 187, "source": "https://github.com/Quantinuum/quantinuum-challenge/issues/187"},
-        "quantum_hybrid": {"method": "HI-VQE", "energy_eh": -116.6046821, "scientific_label": "VALIDATED", "issue": 114, "source": "https://github.com/Quantinuum/quantinuum-challenge/issues/114"}
+        "classical": {
+          "method": "HCI",
+          "energy_eh": -116.605425,
+          "scientific_label": "VALIDATED",
+          "issue": 187,
+          "source": "https://github.com/Quantinuum/quantinuum-challenge/issues/187"
+        },
+        "quantum_hybrid": {
+          "method": "HI-VQE",
+          "energy_eh": -116.6046821,
+          "scientific_label": "VALIDATED",
+          "issue": 114,
+          "source": "https://github.com/Quantinuum/quantinuum-challenge/issues/114"
+        }
       },
-      "best_known_literature": {"energy_eh": null, "source": null},
-      "our_best_certified": {"energy_eh": -116.60560899122787, "method": "PySCF direct_spin0 with independent Rayleigh replay", "scientific_label": "CERTIFIED", "variational": true, "converged": false, "residual": 9.524221061736138e-05, "wavefunction_or_vector": true, "evidence": "results/2fe2s_classical_closeout/RAYLEIGH_CERTIFICATE.json"},
-      "our_best_exploratory": {"energy_eh": -116.60560902656542, "method": "PySCF direct FCI", "scientific_label": "SUPERSEDED", "variational": false, "converged": false, "residual": null, "wavefunction_or_vector": false, "evidence": "docs/archive/root_legacy/FINDINGS.json"},
+      "best_known_literature": {
+        "energy_eh": null,
+        "source": null
+      },
+      "our_best_certified": {
+        "energy_eh": -116.60560899122787,
+        "method": "PySCF direct_spin0 with independent Rayleigh replay",
+        "scientific_label": "CERTIFIED",
+        "variational": true,
+        "converged": false,
+        "residual": 9.524221061736138e-05,
+        "wavefunction_or_vector": true,
+        "evidence": "results/2fe2s_classical_closeout/RAYLEIGH_CERTIFICATE.json"
+      },
+      "our_best_exploratory": {
+        "energy_eh": -116.60560902656542,
+        "method": "PySCF direct FCI",
+        "scientific_label": "SUPERSEDED",
+        "variational": false,
+        "converged": false,
+        "residual": null,
+        "wavefunction_or_vector": false,
+        "evidence": "docs/archive/root_legacy/FINDINGS.json"
+      },
       "current_state": "2FE2S_CLASSICAL_VARIATIONAL_RECORD_CERTIFIED",
       "phase_1": {
         "state": "COMPLETE",
@@ -51,26 +92,349 @@
       "numerical_convergence": "OPEN_NONPRIORITY",
       "current_blocker": "The max_space=16 warm-start did not lower the independently replayed residual below 9.52e-5; tighter finite-CAS convergence and a two-sided spectral enclosure remain open questions.",
       "next_experiment": "Phase 2: Freeze N2 geometry-indexed provenance and begin retained-MPS/representation analysis. Keep 2Fe production work frozen and use its certified full-CAS vector as the ground-truth calibration system for determinant-selection, compression, orbital-basis, ML-proposal, and residual-sampling studies. Deferred: If tighter numerical FCI convergence later becomes scientifically necessary, reopen as a distinct high-memory eigensolver study.",
-      "resources": {"hpc": {"used": true, "summary": "LHC-104-070; 18 physical threads, NUMA node 3, 90 GB limit, peak RSS 71.9 GB."}, "qpu": {"used": false, "hqc": 0}}
+      "resources": {
+        "hpc": {
+          "used": true,
+          "summary": "LHC-104-070; 18 physical threads, NUMA node 3, 90 GB limit, peak RSS 71.9 GB."
+        },
+        "qpu": {
+          "used": false,
+          "hqc": 0
+        }
+      }
     },
     "n2": {
       "geometries": {
-        "0.80A": {"geometry_angstrom": 0.8, "hamiltonian_id": "n2_0-80_14e_28o", "fcidump_sha256": "b746f4343e5ebd670ea05f7346448bde00e0bc88229e8a280c3dcfe61fb75d54", "NORB": 28, "NELEC": 14, "MS2": 0, "external_hci": {"availability_status": "not_found", "energy_eh": null}, "external_hivqe": {"availability_status": "not_found", "energy_eh": null}, "our_best_variational": {"energy_eh": -108.6653887934, "method": "archived DMRG curve", "bond_dimension": 500, "discarded_weight": 2.2812e-6, "optimization_converged": false, "representation_converged": false, "certified": false, "scientific_label": "HISTORICAL", "result_path": "results/n2_dissociation_curve.json", "mps_available": false, "resource_record": null}},
-        "0.90A": {"geometry_angstrom": 0.9, "hamiltonian_id": "n2_0-90_14e_28o", "fcidump_sha256": "3c45f4fcfad72abc12c9bc450c880f23287dc714030a01f185c7581d302e61a4", "NORB": 28, "NELEC": 14, "MS2": 0, "external_hci": {"availability_status": "not_found", "energy_eh": null}, "external_hivqe": {"availability_status": "not_found", "energy_eh": null}, "our_best_variational": {"energy_eh": -109.0622319704, "method": "archived DMRG curve", "bond_dimension": 500, "discarded_weight": 5.0085e-6, "optimization_converged": false, "representation_converged": false, "certified": false, "scientific_label": "HISTORICAL", "result_path": "results/n2_dissociation_curve.json", "mps_available": false, "resource_record": null}},
-        "1.00A": {"geometry_angstrom": 1.0, "hamiltonian_id": "n2_1-00_14e_28o", "fcidump_sha256": "1a5dcc82bb07fce1e4bcd2be8f52dfb6f15ae7e202e6a3b5ca0121012d882525", "NORB": 28, "NELEC": 14, "MS2": 0, "external_hci": {"availability_status": "not_found", "energy_eh": null}, "external_hivqe": {"availability_status": "not_found", "energy_eh": null}, "our_best_variational": {"energy_eh": -109.2315256539, "method": "archived DMRG curve", "bond_dimension": 500, "discarded_weight": 1.295e-5, "optimization_converged": false, "representation_converged": false, "certified": false, "scientific_label": "HISTORICAL", "result_path": "results/n2_dissociation_curve.json", "mps_available": false, "resource_record": null}},
-        "1.10A": {"geometry_angstrom": 1.1, "hamiltonian_id": "n2_1-10_14e_28o", "fcidump_sha256": "af0a4908868e1f69bcb552a42065282b014ba51cf28a3a404c94cc06bd8280c0", "NORB": 28, "NELEC": 14, "MS2": 0, "external_hci": {"availability_status": "not_found", "energy_eh": null}, "external_hivqe": {"availability_status": "not_found", "energy_eh": null}, "our_best_variational": {"energy_eh": -109.2801599652, "method": "archived DMRG curve", "bond_dimension": 500, "discarded_weight": 1.4427e-5, "optimization_converged": false, "representation_converged": false, "certified": false, "scientific_label": "HISTORICAL", "result_path": "results/n2_dissociation_curve.json", "mps_available": false, "resource_record": null}},
-        "1.20A": {"geometry_angstrom": 1.2, "hamiltonian_id": "n2_1-20_14e_28o", "fcidump_sha256": "56d5e824208aca5a665b3e2c2a174653b5fe85237a4ba23863d80f508a61023f", "NORB": 28, "NELEC": 14, "MS2": 0, "external_hci": {"availability_status": "not_found", "energy_eh": null}, "external_hivqe": {"availability_status": "not_found", "energy_eh": null}, "our_best_variational": {"energy_eh": -109.2674326858, "method": "archived DMRG curve", "bond_dimension": 500, "discarded_weight": 1.8589e-5, "optimization_converged": false, "representation_converged": false, "certified": false, "scientific_label": "HISTORICAL", "result_path": "results/n2_dissociation_curve.json", "mps_available": false, "resource_record": null}},
-        "1.50A": {"geometry_angstrom": 1.5, "hamiltonian_id": "n2_1-50_14e_28o", "fcidump_sha256": "1a9e570dc5b4ceefaac10eca089b4112d225d942052c4722a84481676c17d724", "NORB": 28, "NELEC": 14, "MS2": 0, "external_hci": {"availability_status": "not_found", "energy_eh": null}, "external_hivqe": {"availability_status": "not_found", "energy_eh": null}, "our_best_variational": {"energy_eh": -109.1268025627, "method": "archived DMRG curve", "bond_dimension": 500, "discarded_weight": 2.636e-5, "optimization_converged": false, "representation_converged": false, "certified": false, "scientific_label": "HISTORICAL", "result_path": "results/n2_dissociation_curve.json", "mps_available": false, "resource_record": null}},
-        "2.00A": {"geometry_angstrom": 2.0, "hamiltonian_id": "n2_2-00_14e_28o", "fcidump_sha256": "f36afb43835798d38da75cd5fe58b873be3f359861c626a2f3fa20a06d273f2a", "NORB": 28, "NELEC": 14, "MS2": 0, "external_hci": {"availability_status": "not_found", "energy_eh": null}, "external_hivqe": {"availability_status": "not_found", "energy_eh": null}, "our_best_variational": {"energy_eh": -108.9851329122, "method": "HPC DMRG hpc_forward", "bond_dimension": 2000, "discarded_weight": 1.505448491383698e-6, "optimization_converged": false, "representation_converged": false, "certified": false, "scientific_label": "EXPLORATORY", "result_path": "results/n2_phase2/production/2p00/hpc_2p00_completed/result.json", "mps_available": true, "resource_record": "results/n2_phase2/production/2p00/hpc_2p00_completed/result.json"}},
-        "2.50A": {"geometry_angstrom": 2.5, "hamiltonian_id": "n2_2-50_14e_28o", "fcidump_sha256": "373ed359a9f5d5fc040a6ae9ea1fe6b163ac7e26f50d9b1e9ff383ea6a69a88e", "NORB": 28, "NELEC": 14, "MS2": 0, "external_hci": {"availability_status": "not_found", "energy_eh": null}, "external_hivqe": {"availability_status": "not_found", "energy_eh": null}, "our_best_variational": {"energy_eh": -108.9627323416, "method": "archived DMRG curve", "bond_dimension": 500, "discarded_weight": 1.536e-5, "optimization_converged": false, "representation_converged": false, "certified": false, "scientific_label": "HISTORICAL", "result_path": "results/n2_dissociation_curve.json", "mps_available": false, "resource_record": null}},
-        "3.00A": {"geometry_angstrom": 3.0, "hamiltonian_id": "n2_3-00_14e_28o", "fcidump_sha256": "ec6ce6eff33f73f521004a919fcbd8e2d38601fa0df44892529ce306a3862d0e", "NORB": 28, "NELEC": 14, "MS2": 0, "external_hci": {"availability_status": "available", "energy_eh": -108.9614962, "method": "HCI", "issue": 188}, "external_hivqe": {"availability_status": "available", "energy_eh": -108.9612287, "method": "HI-VQE", "issue": 115}, "our_best_variational": {"energy_eh": -108.96145686763388, "independent_replay_energy_eh": -108.96144766622879, "energy_difference_eh": 9.201405092085224e-6, "method": "HPC DMRG hpc_forward", "bond_dimension": 2000, "discarded_weight": 1.0503226618986654e-6, "optimization_converged": false, "representation_converged": false, "certified": false, "scientific_label": "EXPLORATORY", "result_path": "results/n2_phase2/production/3p00/hpc_3p00_completed/result.json", "mps_available": true, "resource_record": "results/n2_phase2/retained_mps/3p00/RETAINED_MPS_AUDIT.json"}}
+        "0.80A": {
+          "geometry_angstrom": 0.8,
+          "hamiltonian_id": "n2_0-80_14e_28o",
+          "fcidump_sha256": "b746f4343e5ebd670ea05f7346448bde00e0bc88229e8a280c3dcfe61fb75d54",
+          "NORB": 28,
+          "NELEC": 14,
+          "MS2": 0,
+          "external_hci": {
+            "availability_status": "available",
+            "energy_eh": -108.6659613,
+            "method": "HCI",
+            "issue": 196,
+            "source": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/196"
+          },
+          "external_hivqe": {
+            "availability_status": "available",
+            "energy_eh": -108.6659061,
+            "method": "HI-VQE",
+            "issue": 123,
+            "source": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/123"
+          },
+          "our_best_variational": {
+            "energy_eh": -108.6653887934,
+            "method": "archived DMRG curve",
+            "bond_dimension": 500,
+            "discarded_weight": 2.2812e-06,
+            "optimization_converged": false,
+            "representation_converged": false,
+            "certified": false,
+            "scientific_label": "HISTORICAL",
+            "result_path": "results/n2_dissociation_curve.json",
+            "mps_available": false,
+            "resource_record": null
+          }
+        },
+        "0.90A": {
+          "geometry_angstrom": 0.9,
+          "hamiltonian_id": "n2_0-90_14e_28o",
+          "fcidump_sha256": "3c45f4fcfad72abc12c9bc450c880f23287dc714030a01f185c7581d302e61a4",
+          "NORB": 28,
+          "NELEC": 14,
+          "MS2": 0,
+          "external_hci": {
+            "availability_status": "available",
+            "energy_eh": -109.0626004,
+            "method": "HCI",
+            "issue": 195,
+            "source": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/195"
+          },
+          "external_hivqe": {
+            "availability_status": "available",
+            "energy_eh": -109.0625337,
+            "method": "HI-VQE",
+            "issue": 122,
+            "source": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/122"
+          },
+          "our_best_variational": {
+            "energy_eh": -109.0622319704,
+            "method": "archived DMRG curve",
+            "bond_dimension": 500,
+            "discarded_weight": 5.0085e-06,
+            "optimization_converged": false,
+            "representation_converged": false,
+            "certified": false,
+            "scientific_label": "HISTORICAL",
+            "result_path": "results/n2_dissociation_curve.json",
+            "mps_available": false,
+            "resource_record": null
+          }
+        },
+        "1.00A": {
+          "geometry_angstrom": 1.0,
+          "hamiltonian_id": "n2_1-00_14e_28o",
+          "fcidump_sha256": "1a5dcc82bb07fce1e4bcd2be8f52dfb6f15ae7e202e6a3b5ca0121012d882525",
+          "NORB": 28,
+          "NELEC": 14,
+          "MS2": 0,
+          "external_hci": {
+            "availability_status": "available",
+            "energy_eh": -109.2323757,
+            "method": "HCI",
+            "issue": 194,
+            "source": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/194"
+          },
+          "external_hivqe": {
+            "availability_status": "available",
+            "energy_eh": -109.2322559,
+            "method": "HI-VQE",
+            "issue": 121,
+            "source": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/121"
+          },
+          "our_best_variational": {
+            "energy_eh": -109.2315256539,
+            "method": "archived DMRG curve",
+            "bond_dimension": 500,
+            "discarded_weight": 1.295e-05,
+            "optimization_converged": false,
+            "representation_converged": false,
+            "certified": false,
+            "scientific_label": "HISTORICAL",
+            "result_path": "results/n2_dissociation_curve.json",
+            "mps_available": false,
+            "resource_record": null
+          }
+        },
+        "1.10A": {
+          "geometry_angstrom": 1.1,
+          "hamiltonian_id": "n2_1-10_14e_28o",
+          "fcidump_sha256": "af0a4908868e1f69bcb552a42065282b014ba51cf28a3a404c94cc06bd8280c0",
+          "NORB": 28,
+          "NELEC": 14,
+          "MS2": 0,
+          "external_hci": {
+            "availability_status": "available",
+            "energy_eh": -109.2811222,
+            "method": "HCI",
+            "issue": 193,
+            "source": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/193"
+          },
+          "external_hivqe": {
+            "availability_status": "available",
+            "energy_eh": -109.2810451,
+            "method": "HI-VQE",
+            "issue": 120,
+            "source": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/120"
+          },
+          "our_best_variational": {
+            "energy_eh": -109.2801599652,
+            "method": "archived DMRG curve",
+            "bond_dimension": 500,
+            "discarded_weight": 1.4427e-05,
+            "optimization_converged": false,
+            "representation_converged": false,
+            "certified": false,
+            "scientific_label": "HISTORICAL",
+            "result_path": "results/n2_dissociation_curve.json",
+            "mps_available": false,
+            "resource_record": null
+          }
+        },
+        "1.20A": {
+          "geometry_angstrom": 1.2,
+          "hamiltonian_id": "n2_1-20_14e_28o",
+          "fcidump_sha256": "56d5e824208aca5a665b3e2c2a174653b5fe85237a4ba23863d80f508a61023f",
+          "NORB": 28,
+          "NELEC": 14,
+          "MS2": 0,
+          "external_hci": {
+            "availability_status": "available",
+            "energy_eh": -109.2685746,
+            "method": "HCI",
+            "issue": 192,
+            "source": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/192"
+          },
+          "external_hivqe": {
+            "availability_status": "available",
+            "energy_eh": -109.2684836,
+            "method": "HI-VQE",
+            "issue": 119,
+            "source": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/119"
+          },
+          "our_best_variational": {
+            "energy_eh": -109.2674326858,
+            "method": "archived DMRG curve",
+            "bond_dimension": 500,
+            "discarded_weight": 1.8589e-05,
+            "optimization_converged": false,
+            "representation_converged": false,
+            "certified": false,
+            "scientific_label": "HISTORICAL",
+            "result_path": "results/n2_dissociation_curve.json",
+            "mps_available": false,
+            "resource_record": null
+          }
+        },
+        "1.50A": {
+          "geometry_angstrom": 1.5,
+          "hamiltonian_id": "n2_1-50_14e_28o",
+          "fcidump_sha256": "1a9e570dc5b4ceefaac10eca089b4112d225d942052c4722a84481676c17d724",
+          "NORB": 28,
+          "NELEC": 14,
+          "MS2": 0,
+          "external_hci": {
+            "availability_status": "available",
+            "energy_eh": -109.128547,
+            "method": "HCI",
+            "issue": 191,
+            "source": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/191"
+          },
+          "external_hivqe": {
+            "availability_status": "available",
+            "energy_eh": -109.1284202,
+            "method": "HI-VQE",
+            "issue": 118,
+            "source": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/118"
+          },
+          "our_best_variational": {
+            "energy_eh": -109.1268025627,
+            "method": "archived DMRG curve",
+            "bond_dimension": 500,
+            "discarded_weight": 2.636e-05,
+            "optimization_converged": false,
+            "representation_converged": false,
+            "certified": false,
+            "scientific_label": "HISTORICAL",
+            "result_path": "results/n2_dissociation_curve.json",
+            "mps_available": false,
+            "resource_record": null
+          }
+        },
+        "2.00A": {
+          "geometry_angstrom": 2.0,
+          "hamiltonian_id": "n2_2-00_14e_28o",
+          "fcidump_sha256": "f36afb43835798d38da75cd5fe58b873be3f359861c626a2f3fa20a06d273f2a",
+          "NORB": 28,
+          "NELEC": 14,
+          "MS2": 0,
+          "external_hci": {
+            "availability_status": "available",
+            "energy_eh": -108.9851887,
+            "method": "HCI",
+            "issue": 190,
+            "source": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/190"
+          },
+          "external_hivqe": {
+            "availability_status": "available",
+            "energy_eh": -108.9849804,
+            "method": "HI-VQE",
+            "issue": 117,
+            "source": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/117"
+          },
+          "our_best_variational": {
+            "energy_eh": -108.9851329122,
+            "method": "HPC DMRG hpc_forward",
+            "bond_dimension": 2000,
+            "discarded_weight": 1.505448491383698e-06,
+            "optimization_converged": false,
+            "representation_converged": false,
+            "certified": false,
+            "scientific_label": "EXPLORATORY",
+            "result_path": "results/n2_phase2/production/2p00/hpc_2p00_completed/result.json",
+            "mps_available": true,
+            "resource_record": "results/n2_phase2/production/2p00/hpc_2p00_completed/result.json"
+          }
+        },
+        "2.50A": {
+          "geometry_angstrom": 2.5,
+          "hamiltonian_id": "n2_2-50_14e_28o",
+          "fcidump_sha256": "373ed359a9f5d5fc040a6ae9ea1fe6b163ac7e26f50d9b1e9ff383ea6a69a88e",
+          "NORB": 28,
+          "NELEC": 14,
+          "MS2": 0,
+          "external_hci": {
+            "availability_status": "available",
+            "energy_eh": -108.9641991,
+            "method": "HCI",
+            "issue": 189,
+            "source": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/189"
+          },
+          "external_hivqe": {
+            "availability_status": "available",
+            "energy_eh": -108.9640293,
+            "method": "HI-VQE",
+            "issue": 116,
+            "source": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/116"
+          },
+          "our_best_variational": {
+            "energy_eh": -108.9627323416,
+            "method": "archived DMRG curve",
+            "bond_dimension": 500,
+            "discarded_weight": 1.536e-05,
+            "optimization_converged": false,
+            "representation_converged": false,
+            "certified": false,
+            "scientific_label": "HISTORICAL",
+            "result_path": "results/n2_dissociation_curve.json",
+            "mps_available": false,
+            "resource_record": null
+          }
+        },
+        "3.00A": {
+          "geometry_angstrom": 3.0,
+          "hamiltonian_id": "n2_3-00_14e_28o",
+          "fcidump_sha256": "ec6ce6eff33f73f521004a919fcbd8e2d38601fa0df44892529ce306a3862d0e",
+          "NORB": 28,
+          "NELEC": 14,
+          "MS2": 0,
+          "external_hci": {
+            "availability_status": "available",
+            "energy_eh": -108.9614962,
+            "method": "HCI",
+            "issue": 188,
+            "source": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/188"
+          },
+          "external_hivqe": {
+            "availability_status": "available",
+            "energy_eh": -108.9612287,
+            "method": "HI-VQE",
+            "issue": 115,
+            "source": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/115"
+          },
+          "our_best_variational": {
+            "energy_eh": -108.96145686763388,
+            "independent_replay_energy_eh": -108.96144766622879,
+            "energy_difference_eh": 9.201405092085224e-06,
+            "method": "HPC DMRG hpc_forward",
+            "bond_dimension": 2000,
+            "discarded_weight": 1.0503226618986654e-06,
+            "optimization_converged": false,
+            "representation_converged": false,
+            "certified": false,
+            "scientific_label": "EXPLORATORY",
+            "result_path": "results/n2_phase2/production/3p00/hpc_3p00_completed/result.json",
+            "mps_available": true,
+            "resource_record": "results/n2_phase2/retained_mps/3p00/RETAINED_MPS_AUDIT.json"
+          }
+        }
       },
       "display_name": "N₂ dissociation programme",
       "hamiltonian_id": "n2_ccpvdz_geometry_family",
       "fcidump": {
         "canonical_path": null,
         "sha256": null,
-        "header": {"NORB": 28, "NELEC": 14, "MS2": 0, "Nalpha": 7, "Nbeta": 7},
+        "header": {
+          "NORB": 28,
+          "NELEC": 14,
+          "MS2": 0,
+          "Nalpha": 7,
+          "Nbeta": 7
+        },
         "source": "results/weekend_budget_sqd/HAMILTONIAN_MANIFEST.json; geometry-specific instances below",
         "instances": {
           "0.80A": "b746f4343e5ebd670ea05f7346448bde00e0bc88229e8a280c3dcfe61fb75d54",
@@ -84,35 +448,141 @@
           "3.00A": "ec6ce6eff33f73f521004a919fcbd8e2d38601fa0df44892529ce306a3862d0e"
         }
       },
-      "qat_snapshot": {"sha256": "ec6ce6eff33f73f521004a919fcbd8e2d38601fa0df44892529ce306a3862d0e", "manifest": "results/weekend_budget_sqd/HAMILTONIAN_MANIFEST.json", "commit": "e4a922f447dbcc10a994a2a2ca8c86cf4a5989e1"},
-      "accepted_external": {
-        "classical": {"method": "HCI", "energy_eh": -108.9614962, "scientific_label": "VALIDATED", "geometry_angstrom": 3.0, "issue": 188, "source": "https://github.com/Quantinuum/quantinuum-challenge/issues/188"},
-        "quantum_hybrid": {"method": "HI-VQE", "energy_eh": -108.9612287, "scientific_label": "VALIDATED", "geometry_angstrom": 3.0, "issue": 115, "source": "https://github.com/Quantinuum/quantinuum-challenge/issues/115"}
+      "qat_snapshot": {
+        "sha256": "ec6ce6eff33f73f521004a919fcbd8e2d38601fa0df44892529ce306a3862d0e",
+        "manifest": "results/weekend_budget_sqd/HAMILTONIAN_MANIFEST.json",
+        "commit": "e4a922f447dbcc10a994a2a2ca8c86cf4a5989e1"
       },
-      "best_known_literature": {"energy_eh": null, "source": null},
-      "our_best_certified": {"energy_eh": null, "method": null, "variational": null, "converged": null, "residual": null, "wavefunction_or_vector": false, "evidence": null},
-      "our_best_exploratory": {"energy_eh": -108.96145686763388, "method": "HPC DMRG hpc_forward at 3.00A, M=2000, fiedler", "scientific_label": "EXPLORATORY", "variational": true, "converged": false, "residual": null, "wavefunction_or_vector": true, "evidence": "results/n2_phase2/production/3p00/hpc_3p00_completed/result.json"},
-  "current_state": "phase2_provenance_audit_retained_mps_gate_complete_m1000_survivors_complete_memory_gate_passed_bounded_production_pending",
-  "current_blocker": "Historical 5c80... and live ec6ce6... 3.00A FCIDUMP equivalence is not established because the historical bytes are unavailable. N2 finite-M results remain exploratory until independent replay and geometry-specific certification are complete.",
-  "next_experiment": "Launch n2_production_v1 only after a fresh HPC availability check, using per-stage RSS safety gates and the measured M=1500/M=2000 ceiling; preserve each geometry independently.",
-      "resources": {"hpc": {"used": true, "summary": "N₂ geometry and matched-comparison pilots recorded."}, "qpu": {"used": false, "hqc": 0}}
+      "accepted_external": {
+        "classical": {
+          "method": "HCI",
+          "energy_eh": -108.9614962,
+          "scientific_label": "VALIDATED",
+          "geometry_angstrom": 3.0,
+          "issue": 188,
+          "source": "https://github.com/Quantinuum/quantinuum-challenge/issues/188"
+        },
+        "quantum_hybrid": {
+          "method": "HI-VQE",
+          "energy_eh": -108.9612287,
+          "scientific_label": "VALIDATED",
+          "geometry_angstrom": 3.0,
+          "issue": 115,
+          "source": "https://github.com/Quantinuum/quantinuum-challenge/issues/115"
+        }
+      },
+      "best_known_literature": {
+        "energy_eh": null,
+        "source": null
+      },
+      "our_best_certified": {
+        "energy_eh": null,
+        "method": null,
+        "variational": null,
+        "converged": null,
+        "residual": null,
+        "wavefunction_or_vector": false,
+        "evidence": null
+      },
+      "our_best_exploratory": {
+        "energy_eh": -108.96145686763388,
+        "method": "HPC DMRG hpc_forward at 3.00A, M=2000, fiedler",
+        "scientific_label": "EXPLORATORY",
+        "variational": true,
+        "converged": false,
+        "residual": null,
+        "wavefunction_or_vector": true,
+        "evidence": "results/n2_phase2/production/3p00/hpc_3p00_completed/result.json"
+      },
+      "current_state": "phase2_provenance_audit_retained_mps_gate_complete_m1000_survivors_complete_memory_gate_passed_bounded_production_pending",
+      "current_blocker": "Historical 5c80... and live ec6ce6... 3.00A FCIDUMP equivalence is not established because the historical bytes are unavailable. N2 finite-M results remain exploratory until independent replay and geometry-specific certification are complete.",
+      "next_experiment": "Launch n2_production_v1 only after a fresh HPC availability check, using per-stage RSS safety gates and the measured M=1500/M=2000 ceiling; preserve each geometry independently.",
+      "resources": {
+        "hpc": {
+          "used": true,
+          "summary": "N₂ geometry and matched-comparison pilots recorded."
+        },
+        "qpu": {
+          "used": false,
+          "hqc": 0
+        }
+      }
     },
     "4fe4s": {
       "display_name": "[4Fe-4S]",
       "hamiltonian_id": "4fe_4s_54e_36o",
-      "fcidump": {"canonical_path": null, "sha256": "6ab501c86d32d01d2194a7dbc74260483985f803f09bd032375633aef258a3af", "header": {"NORB": 36, "NELEC": 54, "MS2": 0, "Nalpha": 27, "Nbeta": 27}, "source": "live QAT snapshot recorded in results/weekend_budget_sqd/HAMILTONIAN_MANIFEST.json", "historical_hashes": ["4ef1d5750ddd9896bb418c5cec7ce89df4fe6da92c8ff772d4c5e19d06cd0e53"]},
-      "qat_snapshot": {"sha256": "6ab501c86d32d01d2194a7dbc74260483985f803f09bd032375633aef258a3af", "manifest": "results/weekend_budget_sqd/HAMILTONIAN_MANIFEST.json", "commit": "e4a922f447dbcc10a994a2a2ca8c86cf4a5989e1"},
-      "accepted_external": {
-        "classical": {"method": "TrimCI", "energy_eh": -327.175, "scientific_label": "VALIDATED", "issue": 58, "source": "https://github.com/Quantinuum/quantinuum-challenge/issues/58"},
-        "quantum_hybrid": {"method": "SQD with circuit and orbital optimization", "energy_eh": -326.913, "scientific_label": "VALIDATED", "issue": 8, "source": "https://github.com/Quantinuum/quantinuum-challenge/issues/8"}
+      "fcidump": {
+        "canonical_path": null,
+        "sha256": "6ab501c86d32d01d2194a7dbc74260483985f803f09bd032375633aef258a3af",
+        "header": {
+          "NORB": 36,
+          "NELEC": 54,
+          "MS2": 0,
+          "Nalpha": 27,
+          "Nbeta": 27
+        },
+        "source": "live QAT snapshot recorded in results/weekend_budget_sqd/HAMILTONIAN_MANIFEST.json",
+        "historical_hashes": [
+          "4ef1d5750ddd9896bb418c5cec7ce89df4fe6da92c8ff772d4c5e19d06cd0e53"
+        ]
       },
-      "best_known_literature": {"energy_eh": null, "source": null},
-      "our_best_certified": {"energy_eh": null, "method": null, "variational": null, "converged": null, "residual": null, "wavefunction_or_vector": false, "evidence": null},
-      "our_best_exploratory": {"energy_eh": -327.0427023211641, "method": "TrimCI full-COO K=10,000 with strict replay", "scientific_label": "VALIDATED", "variational": true, "converged": true, "residual": 5.033e-13, "wavefunction_or_vector": true, "evidence": "docs/full_trimci_coo/STRICT_SELECTED_SPACE_CERTIFICATION.md"},
+      "qat_snapshot": {
+        "sha256": "6ab501c86d32d01d2194a7dbc74260483985f803f09bd032375633aef258a3af",
+        "manifest": "results/weekend_budget_sqd/HAMILTONIAN_MANIFEST.json",
+        "commit": "e4a922f447dbcc10a994a2a2ca8c86cf4a5989e1"
+      },
+      "accepted_external": {
+        "classical": {
+          "method": "TrimCI",
+          "energy_eh": -327.175,
+          "scientific_label": "VALIDATED",
+          "issue": 58,
+          "source": "https://github.com/Quantinuum/quantinuum-challenge/issues/58"
+        },
+        "quantum_hybrid": {
+          "method": "SQD with circuit and orbital optimization",
+          "energy_eh": -326.913,
+          "scientific_label": "VALIDATED",
+          "issue": 8,
+          "source": "https://github.com/Quantinuum/quantinuum-challenge/issues/8"
+        }
+      },
+      "best_known_literature": {
+        "energy_eh": null,
+        "source": null
+      },
+      "our_best_certified": {
+        "energy_eh": null,
+        "method": null,
+        "variational": null,
+        "converged": null,
+        "residual": null,
+        "wavefunction_or_vector": false,
+        "evidence": null
+      },
+      "our_best_exploratory": {
+        "energy_eh": -327.0427023211641,
+        "method": "TrimCI full-COO K=10,000 with strict replay",
+        "scientific_label": "VALIDATED",
+        "variational": true,
+        "converged": true,
+        "residual": 5.033e-13,
+        "wavefunction_or_vector": true,
+        "evidence": "docs/full_trimci_coo/STRICT_SELECTED_SPACE_CERTIFICATION.md"
+      },
       "current_state": "classical_first_hold",
       "current_blocker": "The best replayable result is a 10,000-determinant selected-space certificate, still 132.298 mHa above the external TrimCI reference; a scalable representation or solver architecture is required.",
       "next_experiment": "Design a scalable selected-CI/DMRG baseline with a larger representation, persisted vector, independent replay, residual, and resource accounting before any quantum work.",
-      "resources": {"hpc": {"used": true, "summary": "TrimCI K10k and DMRG M=500 results recorded."}, "qpu": {"used": false, "hqc": 0}}
+      "resources": {
+        "hpc": {
+          "used": true,
+          "summary": "TrimCI K10k and DMRG M=500 results recorded."
+        },
+        "qpu": {
+          "used": false,
+          "hqc": 0
+        }
+      }
     }
   }
 }

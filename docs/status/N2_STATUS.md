@@ -29,9 +29,9 @@ The nine-point deliverable is at 2 of 9 points, both unconverged.
 | QAT quantum best | −108.9612287 Eh (HI-VQE) |
 | Runtime of reference | 4,844.57 s classical |
 
-**Only 3.00 Å has a published QAT submission.** The other eight geometries have `null`
-thresholds in `TARGET_LEDGER.json`; no record claim is possible for them and no benchmark
-gap should be quoted.
+**All nine geometries have published QAT HCI and HI-VQE submissions.** The complete
+geometry-indexed reference curve is maintained in `benchmarks/reference_results/N2_QAT_REFERENCE.json`.
+Benchmark gaps must always be computed against the reference at the same bond length.
 
 ---
 

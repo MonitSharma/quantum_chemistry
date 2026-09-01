@@ -1,13 +1,29 @@
 # N₂ dissociation results
 
-All tables use the accepted external classical HCI value at 3.00 Å, `−108.9614962 Ha`, as the reference for `Δ ref`. The programme does not yet have a single certified result across all nine geometries.
+All tables use the accepted external classical HCI value at the same geometry as the reference for `Δ ref`. The programme does not yet have a single certified result across all nine geometries.
 
 ## 1. External reference results
 
 | Method | Energy (Ha) | Δ ref (mHa) | Variational? | Converged? | Scale | Runtime | Status |
 |---|---:|---:|---|---|---|---|---|
-| HCI, 3.00 Å, QAT issue 188 | −108.9614962 | 0 | — | — | External selected CI | Not recorded | Accepted classical reference |
-| HI-VQE, 3.00 Å, QAT issue 115 | −108.9612287 | +0.268 | — | — | External hybrid | Not recorded | Accepted quantum/hybrid reference |
+| HCI, 0.80 Å, QAT issue 196 | -108.6659613 | 0 | — | — | External selected CI | QAT record | Accepted classical reference |
+| HI-VQE, 0.80 Å, QAT issue 123 | -108.6659061 | — | — | — | External hybrid | QAT record | Accepted quantum/hybrid reference |
+| HCI, 0.90 Å, QAT issue 195 | -109.0626004 | 0 | — | — | External selected CI | QAT record | Accepted classical reference |
+| HI-VQE, 0.90 Å, QAT issue 122 | -109.0625337 | — | — | — | External hybrid | QAT record | Accepted quantum/hybrid reference |
+| HCI, 1.00 Å, QAT issue 194 | -109.2323757 | 0 | — | — | External selected CI | QAT record | Accepted classical reference |
+| HI-VQE, 1.00 Å, QAT issue 121 | -109.2322559 | — | — | — | External hybrid | QAT record | Accepted quantum/hybrid reference |
+| HCI, 1.10 Å, QAT issue 193 | -109.2811222 | 0 | — | — | External selected CI | QAT record | Accepted classical reference |
+| HI-VQE, 1.10 Å, QAT issue 120 | -109.2810451 | — | — | — | External hybrid | QAT record | Accepted quantum/hybrid reference |
+| HCI, 1.20 Å, QAT issue 192 | -109.2685746 | 0 | — | — | External selected CI | QAT record | Accepted classical reference |
+| HI-VQE, 1.20 Å, QAT issue 119 | -109.2684836 | — | — | — | External hybrid | QAT record | Accepted quantum/hybrid reference |
+| HCI, 1.50 Å, QAT issue 191 | -109.1285470 | 0 | — | — | External selected CI | QAT record | Accepted classical reference |
+| HI-VQE, 1.50 Å, QAT issue 118 | -109.1284202 | — | — | — | External hybrid | QAT record | Accepted quantum/hybrid reference |
+| HCI, 2.00 Å, QAT issue 190 | -108.9851887 | 0 | — | — | External selected CI | QAT record | Accepted classical reference |
+| HI-VQE, 2.00 Å, QAT issue 117 | -108.9849804 | — | — | — | External hybrid | QAT record | Accepted quantum/hybrid reference |
+| HCI, 2.50 Å, QAT issue 189 | -108.9641991 | 0 | — | — | External selected CI | QAT record | Accepted classical reference |
+| HI-VQE, 2.50 Å, QAT issue 116 | -108.9640293 | — | — | — | External hybrid | QAT record | Accepted quantum/hybrid reference |
+| HCI, 3.00 Å, QAT issue 188 | -108.9614962 | 0 | — | — | External selected CI | QAT record | Accepted classical reference |
+| HI-VQE, 3.00 Å, QAT issue 115 | -108.9612287 | — | — | — | External hybrid | QAT record | Accepted quantum/hybrid reference |
 
 ## 2. Classical calculations
 
