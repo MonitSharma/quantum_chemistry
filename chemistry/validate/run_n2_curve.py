@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
+import json
 import logging
 import os
 import re
@@ -125,6 +127,11 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--no-resume", action="store_true")
     parser.add_argument("--force", action="store_true")
+    parser.add_argument(
+        "--allow-profile-override",
+        action="store_true",
+        help="Allow CLI values to override the frozen production profile",
+    )
     parser.add_argument("--iprint", type=int, default=1)
     return parser.parse_args()
 
@@ -171,6 +178,57 @@ def profile_settings(name: str) -> CurveProfile:
         # with no blind high-M escalation before the representation and memory gates.
         return CurveProfile((250, 500, 1000, 1500, 2000), (), 32.0)
     raise ValueError(name)
+
+
+def load_frozen_production_profile() -> dict[str, object]:
+    path = Path(__file__).resolve().parents[2] / "research/n2/phase2/production/n2_production_v1.json"
+    with path.open(encoding="utf-8") as handle:
+        return json.load(handle)
+
+
+def profile_hash(profile: dict[str, object]) -> str:
+    encoded = json.dumps(profile, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(encoded).hexdigest()
+
+
+def enforce_production_profile(args: argparse.Namespace) -> dict[str, object] | None:
+    if args.profile != "n2_production_v1":
+        return None
+    frozen = load_frozen_production_profile()
+    sweeps = frozen["sweeps"]
+    davidson = frozen["davidson"]
+    rss_gate = frozen["rss_safety_gate"]
+    expected = {
+        "orderings": [str(frozen["orbital_ordering"])],
+        "threads": int(frozen["threads"]),
+        "seeds": [int(frozen["seed"])],
+        "point_group": str(frozen["point_group"]),
+        "min_sweeps": int(sweeps["minimum"]),
+        "max_sweeps": int(sweeps["maximum"]),
+        "zero_noise_sweeps": int(sweeps["zero_noise_sweeps"]),
+        "energy_tol": float(davidson["energy_tolerance"]),
+        "davidson_tol": float(davidson["final_threshold"]),
+        "early_davidson_tol": float(davidson["early_threshold"]),
+        "max_rss_before_next_bond_gib": float(rss_gate["launch_ceiling_gib"]),
+    }
+    conflicts = []
+    for key, value in expected.items():
+        actual = getattr(args, key)
+        if isinstance(value, float):
+            matches = abs(float(actual) - value) <= max(1e-15, abs(value) * 1e-12)
+        else:
+            matches = actual == value
+        if not matches:
+            conflicts.append(f"{key}: CLI={actual!r}, profile={value!r}")
+    if conflicts and not args.allow_profile_override:
+        raise SystemExit(
+            "n2_production_v1 CLI conflicts with the frozen profile; "
+            "use --allow-profile-override only for an explicitly non-production run:\n"
+            + "\n".join(f"  - {item}" for item in conflicts)
+        )
+    for key, value in expected.items():
+        setattr(args, key, value)
+    return frozen
 
 
 def setup_logging(results_dir: Path) -> logging.Logger:
@@ -289,10 +347,18 @@ def write_curve_csv(path: Path, rows: Iterable[dict[str, object]]) -> None:
 
 def main() -> int:
     args = parse_args()
+    frozen_profile = enforce_production_profile(args)
     configure_threads(args.threads)
     results_dir = args.results_dir.expanduser().resolve()
     logger = setup_logging(results_dir)
     profile = profile_settings(args.profile)
+    frozen_profile_sha = profile_hash(frozen_profile) if frozen_profile else None
+    if frozen_profile is not None:
+        profile = CurveProfile(
+            tuple(int(value) for value in frozen_profile["bond_dimension_schedule"]),
+            tuple(int(value) for value in frozen_profile["reverse_schedule"]),
+            float(frozen_profile["stack_memory_gib"]),
+        )
 
     allowed_orderings = {"none", "fiedler", "gaopt"}
     invalid = [item for item in args.orderings if item.lower() not in allowed_orderings]
@@ -306,6 +372,7 @@ def main() -> int:
         "schema_version": 2,
         "instance": "n2_14e_28o_ccpvdz",
         "profile": args.profile,
+        "profile_sha256": profile_hash(frozen_profile) if frozen_profile else None,
         "started_unix": time.time(),
         "runs": [],
         "best_curve": [],
@@ -349,6 +416,7 @@ def main() -> int:
                         max_peak_rss_gib_before_next_stage=(
                             args.max_rss_before_next_bond_gib
                         ),
+                        experiment_profile_sha256=frozen_profile_sha,
                         resume=not args.no_resume,
                         skip_if_complete=not args.force,
                         compute_observables=args.compute_observables,

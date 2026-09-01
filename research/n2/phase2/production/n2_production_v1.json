@@ -7,7 +7,8 @@
   "point_group": "c1",
   "orbital_representation": "live FCIDUMP orbitals",
   "orbital_ordering": "fiedler",
-  "ordering_hash": null,
+  "ordering_hash": "computed_per_geometry_from_ordering_indices",
+  "ordering_hash_algorithm": "sha256(canonical_json({ordering_indices: permutation}))",
   "geometry_fcidump_sha256": {
     "0.80A": "b746f4343e5ebd670ea05f7346448bde00e0bc88229e8a280c3dcfe61fb75d54",
     "0.90A": "3c45f4fcfad72abc12c9bc450c880f23287dc714030a01f185c7581d302e61a4",

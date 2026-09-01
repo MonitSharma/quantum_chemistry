@@ -186,6 +186,16 @@ def test_n2_replay_semantics_are_separate_from_checkpoint_load():
     assert "retained_checkpoint_replay" in runner
 
 
+def test_n2_production_profile_is_executable_and_hashes_ordering():
+    runner = (ROOT / "chemistry/validate/run_n2_curve.py").read_text(encoding="utf-8")
+    dmrg = (ROOT / "chemistry/validate/dmrg.py").read_text(encoding="utf-8")
+    assert "load_frozen_production_profile" in runner
+    assert "--allow-profile-override" in runner
+    assert "ordering_sha256" in dmrg
+    profile = json.loads((ROOT / "research/n2/phase2/production/n2_production_v1.json").read_text(encoding="utf-8"))
+    assert profile["ordering_hash"] is not None
+
+
 def test_dmrg_resume_allows_only_safe_schedule_extensions(tmp_path):
     scratch = tmp_path / "scratch"
     previous = DMRGResult(

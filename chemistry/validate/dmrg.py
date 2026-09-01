@@ -288,6 +288,7 @@ class DMRGResult:
     n_threads: int
     scratch: str
     mps_tag: str
+    ordering_sha256: Optional[str] = None
 
     forward_stages: list[StageResult] = field(default_factory=list)
     reverse_stages: list[StageResult] = field(default_factory=list)
@@ -601,6 +602,7 @@ def _result_config_payload(
     final_davidson_threshold: float,
     early_davidson_threshold: float,
     max_peak_rss_gib_before_next_stage: Optional[float],
+    experiment_profile_sha256: Optional[str] = None,
 ) -> dict[str, Any]:
     payload = {
         "fcidump_sha256": fcidump_sha256,
@@ -624,6 +626,8 @@ def _result_config_payload(
         payload["max_peak_rss_gib_before_next_stage"] = float(
             max_peak_rss_gib_before_next_stage
         )
+    if experiment_profile_sha256 is not None:
+        payload["experiment_profile_sha256"] = str(experiment_profile_sha256)
     return payload
 
 
@@ -713,6 +717,7 @@ def run_dmrg(
     early_davidson_threshold: float = 1e-6,
     stack_mem_gb: float = 8.0,
     max_peak_rss_gib_before_next_stage: Optional[float] = None,
+    experiment_profile_sha256: Optional[str] = None,
     resume: bool = True,
     skip_if_complete: bool = True,
     compute_observables: bool = False,
@@ -782,6 +787,7 @@ def run_dmrg(
         final_davidson_threshold=final_davidson_threshold,
         early_davidson_threshold=early_davidson_threshold,
         max_peak_rss_gib_before_next_stage=max_peak_rss_gib_before_next_stage,
+        experiment_profile_sha256=experiment_profile_sha256,
     )
     config_hash = stable_hash(config_payload)
 
@@ -849,6 +855,7 @@ def run_dmrg(
             if orbital_symmetries is not None:
                 orbital_symmetries = [orbital_symmetries[index] for index in indices]
             ordering_indices = indices.tolist()
+        ordering_sha256 = stable_hash({"ordering_indices": ordering_indices or list(range(n_sites))})
 
         driver.initialize_system(
             n_sites=n_sites,
@@ -878,6 +885,7 @@ def run_dmrg(
                 n_threads=n_threads,
                 scratch_path=scratch_path,
                 mps_tag=mps_tag,
+                ordering_sha256=ordering_sha256,
                 forward_dims=forward_dims,
                 reverse_dims=reverse_dims,
             )
@@ -941,6 +949,7 @@ def run_dmrg(
                 n_threads=n_threads,
                 scratch=str(scratch_path),
                 mps_tag=mps_tag,
+                ordering_sha256=None,
                 hardware=detect_hardware(),
                 software=package_versions(),
                 environment={
