@@ -294,6 +294,18 @@ class DMRGResult:
 
     latest_variational_energy: Optional[float] = None
     final_variational_energy: Optional[float] = None
+    # These fields deliberately distinguish a historical sweep minimum from
+    # the state that was actually retained.  A sweep minimum is not promotable
+    # unless the corresponding MPS is persisted and replayed.
+    best_sweep_energy: Optional[float] = None
+    best_sweep_stage_bond_dimension: Optional[int] = None
+    best_sweep_index: Optional[int] = None
+    final_in_memory_energy: Optional[float] = None
+    persisted_checkpoint_energy: Optional[float] = None
+    persisted_checkpoint_path: Optional[str] = None
+    replayed_checkpoint_energy: Optional[float] = None
+    replay_tolerance_eh: Optional[float] = None
+    energy_match: Optional[bool] = None
     extrapolation: Optional[ExtrapolationResult] = None
 
     wall_time_s: Optional[float] = None
@@ -1016,6 +1028,21 @@ def run_dmrg(
             result.forward_stages.append(stage)
             result.completed_bond_dimensions.append(bond_dimension)
             result.latest_variational_energy = stage.energy
+            result.final_in_memory_energy = stage.energy
+            sweep_candidates = [
+                (sweep.energy, stage.requested_bond_dimension, sweep.sweep_index)
+                for completed_stage in result.forward_stages
+                for sweep in completed_stage.sweep_history
+            ]
+            if sweep_candidates:
+                best = min(sweep_candidates, key=lambda item: item[0])
+                result.best_sweep_energy = float(best[0])
+                result.best_sweep_stage_bond_dimension = int(best[1])
+                result.best_sweep_index = int(best[2])
+            # The checkpoint now contains the in-memory end-of-stage state, but
+            # its expectation value is intentionally not called a replay until
+            # an independent read-only evaluation has been performed.
+            result.persisted_checkpoint_path = str(checkpoint)
             result.wall_time_s = round(time.perf_counter() - start_time, 3)
             result.peak_rss_bytes = monitor.peak_rss_bytes
             result.peak_scratch_bytes = monitor.peak_scratch_bytes
@@ -1032,6 +1059,7 @@ def run_dmrg(
         )
         if forward_converged:
             result.final_variational_energy = final_stage.energy
+            result.final_in_memory_energy = final_stage.energy
             try:
                 driver.copy_mps(ket, f"{mps_tag}_BEST")
             except Exception as exc:

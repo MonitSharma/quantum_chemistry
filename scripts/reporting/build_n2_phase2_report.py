@@ -1,4 +1,4 @@
-"""Build a machine-derived N2 representation-tournament report."""
+"""Build a machine-derived N2 orbital-ordering-tournament report."""
 from __future__ import annotations
 
 import argparse
@@ -47,9 +47,9 @@ def rows(root: Path) -> list[dict]:
 
 def render(records: list[dict]) -> str:
     lines = [
-        "# N₂ representation tournament",
+        "# N₂ orbital-ordering tournament",
         "",
-        "This table is generated from the machine-readable result records.",
+        "This table compares orbital orderings on the same live orbital basis; it is not a full orbital-representation comparison.",
         "",
         "| R (Å) | Ordering | Completed M | Energy (Ha) | Discarded weight | Peak RSS (GiB) | Wall time (h) | Status |",
         "|---:|---|---|---:|---:|---:|---:|---|",

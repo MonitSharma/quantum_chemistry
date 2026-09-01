@@ -1,6 +1,6 @@
-# N₂ representation tournament
+# N₂ orbital-ordering tournament
 
-This table is generated from the machine-readable result records.
+This table compares orbital orderings on the same live orbital basis; it is not a full orbital-representation comparison.
 
 | R (Å) | Ordering | Completed M | Energy (Ha) | Discarded weight | Peak RSS (GiB) | Wall time (h) | Status |
 |---:|---|---|---:|---:|---:|---:|---|

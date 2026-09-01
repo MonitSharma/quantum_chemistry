@@ -13,6 +13,8 @@ import logging
 import os
 import re
 import shutil
+import subprocess
+import sys
 import time
 from dataclasses import dataclass
 from pathlib import Path
@@ -107,6 +109,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--early-davidson-tol", type=float, default=1e-6)
     parser.add_argument("--compute-observables", action="store_true")
     parser.add_argument("--sample-csfs", type=int, default=0)
+    parser.add_argument(
+        "--post-run-replay",
+        action="store_true",
+        help="Automatically replay each retained checkpoint after its DMRG run",
+    )
     parser.add_argument(
         "--max-rss-before-next-bond-gib",
         type=float,
@@ -348,6 +355,29 @@ def main() -> int:
                         sample_csf_count=args.sample_csfs,
                         iprint=args.iprint,
                     )
+                    if args.post_run_replay and result.completed_bond_dimensions:
+                        replay_dir = run_dir / "retained_checkpoint_replay"
+                        replay = subprocess.run(
+                            [
+                                sys.executable,
+                                str(Path(__file__).resolve().with_name("run_n2_analysis.py")),
+                                "--results-dir", str(run_dir),
+                                "--replay-only",
+                                "--out-dir", str(replay_dir),
+                            ],
+                            check=False,
+                            capture_output=True,
+                            text=True,
+                        )
+                        if replay.returncode != 0:
+                            result.warnings.append(
+                                f"post-run retained-checkpoint replay failed (exit {replay.returncode})"
+                            )
+                        else:
+                            result.analysis_files["retained_checkpoint_replay"] = str(
+                                replay_dir / "REPLAY_REPORT.json"
+                            )
+                        result.save(checkpoint)
                     entry = {
                         "bond_length_angstrom": bond,
                         "ordering": ordering,

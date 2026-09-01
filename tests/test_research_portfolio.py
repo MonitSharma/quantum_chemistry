@@ -160,10 +160,11 @@ def test_n2_phase2_provenance_is_explicitly_unresolved():
 def test_n2_retained_mps_replay_preserves_source_and_independent_values():
     audit = json.loads((ROOT / "results/n2_phase2/retained_mps/3p00/RETAINED_MPS_AUDIT.json").read_text(encoding="utf-8"))
     replay = json.loads((ROOT / audit["replay_summary"]).read_text(encoding="utf-8"))
-    assert audit["independent_energy_replay"] == "PASS"
-    assert replay["replayed_energy"] == audit["replayed_energy_eh"]
+    assert audit["checkpoint_load"] == "PASS"
+    assert audit["energy_match"] == "FAIL"
+    assert replay["replayed_checkpoint_energy"] == audit["replayed_checkpoint_energy_eh"]
     assert replay["fcidump_sha256"] == audit["fcidump_sha256"]
-    assert abs(replay["energy_difference_from_source"] - audit["energy_difference_eh"]) < 1e-15
+    assert abs(replay["absolute_difference_eh"] - audit["absolute_difference_eh"]) < 1e-15
 
 
 def test_n2_phase2_reporter_reads_machine_result_records(tmp_path):
@@ -174,6 +175,15 @@ def test_n2_phase2_reporter_reads_machine_result_records(tmp_path):
     assert len(records) == 1
     assert records[0]["fcidump_sha256"].startswith("ec6ce6")
     assert "3.00" in render(records)
+
+
+def test_n2_replay_semantics_are_separate_from_checkpoint_load():
+    source = (ROOT / "chemistry/validate/run_n2_analysis.py").read_text(encoding="utf-8")
+    runner = (ROOT / "chemistry/validate/run_n2_curve.py").read_text(encoding="utf-8")
+    assert "--replay-only" in source
+    assert '"energy_match"' in source
+    assert "--post-run-replay" in runner
+    assert "retained_checkpoint_replay" in runner
 
 
 def test_dmrg_resume_allows_only_safe_schedule_extensions(tmp_path):
