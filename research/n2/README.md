@@ -18,7 +18,7 @@ This programme follows CAS(14e,28o) N2 from 0.80 A to 3.00 A. Each geometry has 
 | 2.50 | `373ed359...` | -108.9641991 | -108.9640293 | -108.9627323416 | HISTORICAL |
 | 3.00 | `ec6ce6ef...` | -108.9614962 | -108.9612287 | -108.9614568676 | EXPLORATORY |
 
-The QAT HCI references are issues #188-#196 and the HI-VQE references are issues #115-#123. The live values above are `latest_variational_energy` snapshots from the HPC run; they are not final retained-state energies and do not replace canonical records until replay succeeds.
+The QAT HCI references are issues #188-#196 and the HI-VQE references are issues #115-#123. The live values above are `latest_variational_energy` snapshots from the HPC run; they are not final retained-state energies and do not replace canonical records until replay succeeds. The same active run has since reached 2.00 Å with a partial snapshot of `-108.9833752413 Ha`; this is also not yet a final result.
 
 The historical `5c80...` versus live `ec6ce6...` 3.00 A FCIDUMP equivalence remains unresolved. Full hashes and method/status fields are in [CANONICAL_STATUS.json](../../results/project_state/CANONICAL_STATUS.json).
 
