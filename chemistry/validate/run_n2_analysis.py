@@ -396,7 +396,9 @@ def main() -> None:
 
     if args.replay_only:
         recorded_energy = (
-            meta.get("final_variational_energy")
+            meta.get("persisted_checkpoint_energy")
+            if meta.get("persisted_checkpoint_energy") is not None
+            else meta.get("final_variational_energy")
             if meta.get("final_variational_energy") is not None
             else meta.get("latest_variational_energy")
         )
@@ -483,17 +485,22 @@ def main() -> None:
         "schema_version": 2,
         "source_result_json": str(result_json),
         "source_run_id": meta.get("run_id"),
-        "recorded_energy": meta.get("final_variational_energy")
+        "recorded_energy": meta.get("persisted_checkpoint_energy")
+        if meta.get("persisted_checkpoint_energy") is not None
+        else meta.get("final_variational_energy")
         if meta.get("final_variational_energy") is not None
         else meta.get("latest_variational_energy"),
         "replayed_checkpoint_energy": replayed_energy,
         "absolute_difference_eh": (
             None
             if replayed_energy is None
-            or (meta.get("final_variational_energy") is None
+            or (meta.get("persisted_checkpoint_energy") is None
+                and meta.get("final_variational_energy") is None
                 and meta.get("latest_variational_energy") is None)
             else abs(replayed_energy - float(
-                meta.get("final_variational_energy")
+                meta.get("persisted_checkpoint_energy")
+                if meta.get("persisted_checkpoint_energy") is not None
+                else meta.get("final_variational_energy")
                 if meta.get("final_variational_energy") is not None
                 else meta["latest_variational_energy"]
             ))
@@ -502,11 +509,14 @@ def main() -> None:
         "energy_match": (
             replayed_energy is not None
             and (
-                meta.get("final_variational_energy") is not None
+                meta.get("persisted_checkpoint_energy") is not None
+                or meta.get("final_variational_energy") is not None
                 or meta.get("latest_variational_energy") is not None
             )
             and abs(replayed_energy - float(
-                meta.get("final_variational_energy")
+                meta.get("persisted_checkpoint_energy")
+                if meta.get("persisted_checkpoint_energy") is not None
+                else meta.get("final_variational_energy")
                 if meta.get("final_variational_energy") is not None
                 else meta["latest_variational_energy"]
             )) < 1e-8

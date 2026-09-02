@@ -585,6 +585,73 @@ def _parse_stage(
     )
 
 
+def _run_stage_with_best_checkpoint(
+    driver: Any,
+    mpo: Any,
+    ket: Any,
+    *,
+    bond_dimension: int,
+    noises: Sequence[float],
+    thresholds: Sequence[float],
+    tol: float,
+    iprint: int,
+    best_tag: str,
+    best_energy: Optional[float],
+    copy_warnings: list[str],
+) -> tuple[list[SweepRecord], Optional[float]]:
+    """Run a stage one sweep at a time and persist its best Ritz state.
+
+    ``DMRGDriver.dmrg`` only exposes sweep statistics after a multi-sweep call,
+    by which time the in-memory ket is the final sweep.  Calling it one sweep
+    at a time lets us copy the actual best state immediately, preventing a
+    better state from disappearing at a restart boundary.
+    """
+    records: list[SweepRecord] = []
+    previous: Optional[float] = None
+    for index, (noise, threshold) in enumerate(zip(noises, thresholds), start=1):
+        driver.dmrg(
+            mpo,
+            ket,
+            n_sweeps=1,
+            bond_dims=[bond_dimension],
+            noises=[noise],
+            thrds=[threshold],
+            iprint=iprint,
+            tol=tol,
+        )
+        _bond_dims, discarded_weights, energies = driver.get_dmrg_results()
+        energy_array = np.asarray(energies, dtype=float)
+        if energy_array.ndim > 1:
+            energy_array = energy_array[:, 0]
+        energy = float(energy_array[-1])
+        discarded = None
+        if len(discarded_weights) and math.isfinite(float(discarded_weights[-1])):
+            discarded = float(discarded_weights[-1])
+        records.append(
+            SweepRecord(
+                phase="forward",
+                stage_bond_dimension=int(bond_dimension),
+                sweep_index=index,
+                actual_bond_dimension=int(bond_dimension),
+                energy=energy,
+                delta_energy=None if previous is None else energy - previous,
+                discarded_weight=discarded,
+                requested_noise=float(noise),
+                requested_davidson_threshold=float(threshold),
+            )
+        )
+        previous = energy
+        if best_energy is None or energy < best_energy:
+            try:
+                driver.copy_mps(ket, best_tag)
+                best_energy = energy
+            except Exception as exc:
+                copy_warnings.append(
+                    f"Could not persist best MPS at sweep {index} of M={bond_dimension}: {exc!r}"
+                )
+    return records, best_energy
+
+
 def _result_config_payload(
     *,
     fcidump_sha256: str,
@@ -1011,25 +1078,39 @@ def run_dmrg(
             )
             stage_start = time.perf_counter()
             monitor.reset_stage()
-            driver.dmrg(
+            stage_records, result.best_sweep_energy = _run_stage_with_best_checkpoint(
+                driver,
                 mpo,
                 ket,
-                n_sweeps=maximum_sweeps,
-                bond_dims=[bond_dimension] * maximum_sweeps,
-                noises=noises,
-                thrds=thresholds,
-                iprint=iprint,
-                tol=energy_tolerance,
-            )
-            stage = _parse_stage(
-                driver,
-                phase="forward",
-                requested_bond_dimension=bond_dimension,
-                wall_time_s=time.perf_counter() - stage_start,
+                bond_dimension=bond_dimension,
                 noises=noises,
                 thresholds=thresholds,
-                energy_tolerance=energy_tolerance,
-                n_stable_sweeps=n_stable_sweeps,
+                tol=energy_tolerance,
+                iprint=iprint,
+                best_tag=f"{mps_tag}_BEST",
+                best_energy=result.best_sweep_energy,
+                copy_warnings=result.warnings,
+            )
+            stage_energies = np.asarray([record.energy for record in stage_records])
+            stage_deltas = np.diff(stage_energies)
+            stage_converged = bool(
+                len(stage_records) >= max(int(n_stable_sweeps), 1) + 1
+                and all(
+                    record.requested_noise == 0.0
+                    for record in stage_records[-max(int(n_stable_sweeps), 1):]
+                )
+                and np.max(np.abs(stage_deltas[-max(int(n_stable_sweeps), 1):]))
+                <= energy_tolerance
+            )
+            stage = StageResult(
+                phase="forward",
+                requested_bond_dimension=int(bond_dimension),
+                energy=float(stage_records[-1].energy),
+                discarded_weight=stage_records[-1].discarded_weight,
+                wall_time_s=round(time.perf_counter() - stage_start, 3),
+                n_sweeps_completed=len(stage_records),
+                converged=stage_converged,
+                sweep_history=stage_records,
                 peak_rss_bytes=(monitor.sample() or monitor.stage_peak_rss_bytes),
                 peak_scratch_bytes=monitor.stage_peak_scratch_bytes,
                 cpu_time_s=max(0.0, monitor.cpu_time_s - monitor.stage_start_cpu_time_s),
@@ -1039,7 +1120,7 @@ def run_dmrg(
             result.latest_variational_energy = stage.energy
             result.final_in_memory_energy = stage.energy
             sweep_candidates = [
-                (sweep.energy, stage.requested_bond_dimension, sweep.sweep_index)
+                (sweep.energy, completed_stage.requested_bond_dimension, sweep.sweep_index)
                 for completed_stage in result.forward_stages
                 for sweep in completed_stage.sweep_history
             ]
@@ -1048,8 +1129,16 @@ def run_dmrg(
                 result.best_sweep_energy = float(best[0])
                 result.best_sweep_stage_bond_dimension = int(best[1])
                 result.best_sweep_index = int(best[2])
-            # The checkpoint now contains the in-memory end-of-stage state, but
-            # its expectation value is intentionally not called a replay until
+            # Make the canonical KET tag refer to the best state, so existing
+            # replay and resume paths load the state whose energy is recorded.
+            try:
+                best_ket = driver.load_mps(f"{mps_tag}_BEST", nroots=1)
+                driver.copy_mps(best_ket, mps_tag)
+                ket = best_ket
+                result.persisted_checkpoint_energy = result.best_sweep_energy
+            except Exception as exc:
+                result.warnings.append(f"Could not install best MPS as canonical checkpoint: {exc!r}")
+            # The checkpoint energy is intentionally not called a replay until
             # an independent read-only evaluation has been performed.
             result.persisted_checkpoint_path = str(checkpoint)
             result.wall_time_s = round(time.perf_counter() - start_time, 3)
