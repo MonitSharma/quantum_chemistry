@@ -46,7 +46,8 @@ must be independently replayed before replacing a canonical value.
 | 1.10 Å | -109.2810850961 | -109.2811222 | +0.0371 | 250–2000 | Partial |
 | 1.20 Å | -109.2685276493 | -109.2685746 | +0.0470 | 250–2000 | Partial |
 | 1.50 Å | -109.1284768421 | -109.1285470 | +0.0702 | 250–2000 | Partial; completed |
-| 2.00 Å | -108.9850460722 | -108.9851887 | +0.1426 | 250–2000 | Running |
+| 2.00 Å | -108.9851329566 | -108.9851887 | +0.0557 | 250–2000 | Partial; completed |
+| 2.50 Å | — | -108.9641991 | — | 250–2000 | Running; no energy yet |
 
 ## 3. Selected-CI calculations
 
