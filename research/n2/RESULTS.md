@@ -32,11 +32,11 @@ All tables use the accepted external classical HCI value at the same geometry as
 | DMRG / MPS HPC run, 3.00 Å | **−108.9614568676** | +0.039 | Yes | No | M=2000 | 6h47m wall; 54.1 GiB RSS | Exploratory; live-hash run; replay −108.9614476662 |
 | DMRG / MPS HPC run, 2.00 Å | −108.9851329122 | — | Yes | No | M=2000 | 5h11m wall; 48.0 GiB RSS | Exploratory; live-hash run |
 
-### Live bounded-production snapshots
+### Original production snapshots
 
-These are current `latest_variational_energy` values from the active HPC
-campaign. They are partial snapshots, not final retained-state results; each
-must be independently replayed before replacing a canonical value.
+These are the source `latest_variational_energy` values before independent
+checkpoint replay. They are retained for provenance and are not the promoted
+energies.
 
 | Geometry | Latest energy (Ha) | QAT HCI (Ha) | Δ HCI (mHa) | M schedule | Status |
 |---:|---:|---:|---:|---|---|
@@ -48,6 +48,25 @@ must be independently replayed before replacing a canonical value.
 | 1.50 Å | -109.1284768421 | -109.1285470 | +0.0702 | 250–2000 | Partial; completed |
 | 2.00 Å | -108.9851329566 | -108.9851887 | +0.0557 | 250–2000 | Partial; completed |
 | 2.50 Å | -108.9641089538 | -108.9641991 | +0.0901 | 250–2000 | Running |
+
+### Retained-checkpoint replay results
+
+The nine retained checkpoints were independently loaded and evaluated without
+optimization sweeps. Hamiltonian, sector, and ordering checks passed for every
+geometry. Every source/checkpoint energy comparison fails the `1e-8 Ha`
+match gate, so all results remain exploratory.
+
+| Geometry | Replayed energy (Ha) | QAT HCI (Ha) | Delta HCI (mHa) | Source energy (Ha) | Match | Status |
+|---:|---:|---:|---:|---:|---|---|
+| 0.80 A | -108.6659408354 | -108.6659613 | +0.0205 | -108.6659427338 | FAIL | EXPLORATORY |
+| 0.90 A | -109.0625994822 | -109.0626004 | +0.0009 | -109.0626017266 | FAIL | EXPLORATORY |
+| 1.00 A | -109.2323403098 | -109.2323757 | +0.0354 | -109.2323494552 | FAIL | EXPLORATORY |
+| 1.10 A | -109.2810750718 | -109.2811222 | +0.0471 | -109.2810850961 | FAIL | EXPLORATORY |
+| 1.20 A | -109.2685163866 | -109.2685746 | +0.0582 | -109.2685276493 | FAIL | EXPLORATORY |
+| 1.50 A | -109.1284588166 | -109.1285470 | +0.0882 | -109.1284768421 | FAIL | EXPLORATORY |
+| 2.00 A | -108.9851195621 | -108.9851887 | +0.0691 | -108.9851329566 | FAIL | EXPLORATORY |
+| 2.50 A | -108.9641580445 | -108.9641991 | +0.0411 | -108.9641662341 | FAIL | EXPLORATORY |
+| 3.00 A | -108.9614475463 | -108.9614962 | +0.0487 | -108.9614566106 | FAIL | EXPLORATORY |
 
 ## 3. Selected-CI calculations
 

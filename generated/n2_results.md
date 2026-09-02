@@ -11,9 +11,9 @@
 | Scientific label | `EXPLORATORY` |
 | Variational | True |
 | Converged | False |
-| Current state | `phase2_bounded_fiedler_production_running` |
-| Current blocker | Historical 5c80... and live ec6ce6... 3.00A FCIDUMP equivalence is not established because the historical bytes are unavailable. N2 finite-M results remain exploratory until independent replay and geometry-specific certification are complete. |
-| Next experiment | Allow the live nine-geometry Fiedler campaign to finish, then independently replay every retained checkpoint before ranking or promoting any energy. |
+| Current state | `phase2_baseline_curve_complete_replay_energy_match_failed` |
+| Current blocker | The nine live Fiedler checkpoints replay successfully for Hamiltonian, sector, ordering, and expectation evaluation, but every source/checkpoint energy comparison fails the 1e-8 Ha match gate. Results remain exploratory and no HCI crossing is claim-ready. |
+| Next experiment | Repair best-checkpoint persistence so the promoted source energy corresponds to the retained state, then rerun the targeted near-HCI campaign beginning with 0.90A and 3.00A. |
 
 | Promotion scope | Scientific label | Packaging status | Artifacts |
 |---|---|---|---:|
