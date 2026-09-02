@@ -32,6 +32,21 @@ All tables use the accepted external classical HCI value at the same geometry as
 | DMRG / MPS HPC run, 3.00 Å | **−108.9614568676** | +0.039 | Yes | No | M=2000 | 6h47m wall; 54.1 GiB RSS | Exploratory; live-hash run; replay −108.9614476662 |
 | DMRG / MPS HPC run, 2.00 Å | −108.9851329122 | — | Yes | No | M=2000 | 5h11m wall; 48.0 GiB RSS | Exploratory; live-hash run |
 
+### Live bounded-production snapshots
+
+These are current `latest_variational_energy` values from the active HPC
+campaign. They are partial snapshots, not final retained-state results; each
+must be independently replayed before replacing a canonical value.
+
+| Geometry | Latest energy (Ha) | QAT HCI (Ha) | Δ HCI (mHa) | M schedule | Status |
+|---:|---:|---:|---:|---|---|
+| 0.80 Å | -108.6659427338 | -108.6659613 | +0.0186 | 250–2000 | Partial |
+| 0.90 Å | -109.0626017266 | -109.0626004 | -0.0013 | 250–2000 | Partial; replay required |
+| 1.00 Å | -109.2323494552 | -109.2323757 | +0.0262 | 250–2000 | Partial |
+| 1.10 Å | -109.2810850961 | -109.2811222 | +0.0371 | 250–2000 | Partial |
+| 1.20 Å | -109.2685276493 | -109.2685746 | +0.0470 | 250–2000 | Partial |
+| 1.50 Å | -109.1283888563 | -109.1285470 | +0.1581 | 250–2000 | Running |
+
 ## 3. Selected-CI calculations
 
 | Method | Energy (Ha) | Δ ref (mHa) | Variational? | Converged? | Scale | Runtime | Status |

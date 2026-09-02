@@ -8,17 +8,17 @@ This programme follows CAS(14e,28o) N2 from 0.80 A to 3.00 A. Each geometry has 
 
 | R (A) | FCIDUMP SHA | QAT HCI | QAT HI-VQE | Our recorded/current | Status |
 |---:|---|---:|---:|---:|---|
-| 0.80 | `b746f434...` | -108.6659613 | -108.6659061 | -108.6653887934 | HISTORICAL |
-| 0.90 | `3c45f4fc...` | -109.0626004 | -109.0625337 | -109.0622319704 | HISTORICAL |
-| 1.00 | `1a5dcc82...` | -109.2323757 | -109.2322559 | -109.2315256539 | HISTORICAL |
-| 1.10 | `af0a4908...` | -109.2811222 | -109.2810451 | -109.2801599652 | HISTORICAL |
-| 1.20 | `56d5e824...` | -109.2685746 | -109.2684836 | -109.2674326858 | HISTORICAL |
-| 1.50 | `1a9e570d...` | -109.1285470 | -109.1284202 | -109.1268025627 | HISTORICAL |
+| 0.80 | `b746f434...` | -108.6659613 | -108.6659061 | -108.6659427338 | LIVE PARTIAL |
+| 0.90 | `3c45f4fc...` | -109.0626004 | -109.0625337 | -109.0626017266 | LIVE PARTIAL |
+| 1.00 | `1a5dcc82...` | -109.2323757 | -109.2322559 | -109.2323494552 | LIVE PARTIAL |
+| 1.10 | `af0a4908...` | -109.2811222 | -109.2810451 | -109.2810850961 | LIVE PARTIAL |
+| 1.20 | `56d5e824...` | -109.2685746 | -109.2684836 | -109.2685276493 | LIVE PARTIAL |
+| 1.50 | `1a9e570d...` | -109.1285470 | -109.1284202 | -109.1283888563 | LIVE / RUNNING |
 | 2.00 | `f36afb43...` | -108.9851887 | -108.9849804 | -108.9851329122 | EXPLORATORY |
 | 2.50 | `373ed359...` | -108.9641991 | -108.9640293 | -108.9627323416 | HISTORICAL |
 | 3.00 | `ec6ce6ef...` | -108.9614962 | -108.9612287 | -108.9614568676 | EXPLORATORY |
 
-The QAT HCI references are issues #188-#196 and the HI-VQE references are issues #115-#123. The current sequential production run may supersede the recorded values as each geometry completes.
+The QAT HCI references are issues #188-#196 and the HI-VQE references are issues #115-#123. The live values above are `latest_variational_energy` snapshots from the HPC run; they are not final retained-state energies and do not replace canonical records until replay succeeds.
 
 The historical `5c80...` versus live `ec6ce6...` 3.00 A FCIDUMP equivalence remains unresolved. Full hashes and method/status fields are in [CANONICAL_STATUS.json](../../results/project_state/CANONICAL_STATUS.json).
 
