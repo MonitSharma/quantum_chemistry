@@ -11,9 +11,9 @@
 | Scientific label | `EXPLORATORY` |
 | Variational | True |
 | Converged | False |
-| Current state | `phase2_provenance_audit_retained_mps_gate_complete_m1000_survivors_complete_memory_gate_passed_bounded_production_pending` |
+| Current state | `phase2_bounded_fiedler_production_running` |
 | Current blocker | Historical 5c80... and live ec6ce6... 3.00A FCIDUMP equivalence is not established because the historical bytes are unavailable. N2 finite-M results remain exploratory until independent replay and geometry-specific certification are complete. |
-| Next experiment | Launch n2_production_v1 only after a fresh HPC availability check, using per-stage RSS safety gates and the measured M=1500/M=2000 ceiling; preserve each geometry independently. |
+| Next experiment | Allow the live nine-geometry Fiedler campaign to finish, then independently replay every retained checkpoint before ranking or promoting any energy. |
 
 | Promotion scope | Scientific label | Packaging status | Artifacts |
 |---|---|---|---:|
