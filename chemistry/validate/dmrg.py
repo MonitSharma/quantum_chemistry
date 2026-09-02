@@ -23,6 +23,7 @@ import os
 import platform
 import shutil
 import socket
+import subprocess
 import sys
 import threading
 import time
@@ -106,6 +107,16 @@ def package_versions() -> dict[str, Optional[str]]:
         except Exception:
             versions[package] = None
     return versions
+
+
+def current_git_sha() -> Optional[str]:
+    """Return the execution checkout revision when the run has one."""
+    try:
+        return subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], text=True, stderr=subprocess.DEVNULL
+        ).strip()
+    except (OSError, subprocess.CalledProcessError):
+        return os.environ.get("DMRG_GIT_SHA") or os.environ.get("GIT_SHA")
 
 
 def directory_size_bytes(path: str | Path) -> int:
@@ -319,6 +330,17 @@ class DMRGResult:
     environment: dict[str, Optional[str]] = field(default_factory=dict)
     analysis_files: dict[str, str] = field(default_factory=dict)
     warnings: list[str] = field(default_factory=list)
+
+    # Explicit Phase-2 provenance fields.  Defaults preserve compatibility with
+    # result records written before this schema extension.
+    git_sha: Optional[str] = None
+    orbital_transform_sha256: Optional[str] = None
+    zero_noise_spread: Optional[float] = None
+    optimization_converged: Optional[bool] = None
+    representation_converged: Optional[bool] = None
+    mps_location: Optional[str] = None
+    mps_manifest: Optional[str] = None
+    failure_reason: Optional[str] = None
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -1035,6 +1057,11 @@ def run_dmrg(
                 nroots=1,
             )
 
+        result.git_sha = result.git_sha or current_git_sha()
+        result.mps_location = f"{scratch_path}::{mps_tag}"
+        result.optimization_converged = result.converged
+        result.representation_converged = False
+        result.failure_reason = result.error_message
         result.save(checkpoint)
         completed = set(result.completed_bond_dimensions)
 
@@ -1348,6 +1375,21 @@ def run_dmrg(
         result.peak_rss_bytes = monitor.peak_rss_bytes
         result.peak_scratch_bytes = monitor.peak_scratch_bytes
         result.cpu_time_s = monitor.cpu_time_s
+        result.git_sha = result.git_sha or current_git_sha()
+        result.optimization_converged = result.converged
+        result.representation_converged = False
+        result.failure_reason = result.error_message
+        zero_noise_energies = [
+            sweep.energy
+            for stage in result.forward_stages
+            for sweep in stage.sweep_history
+            if sweep.requested_noise == 0.0
+        ]
+        result.zero_noise_spread = (
+            float(max(zero_noise_energies) - min(zero_noise_energies))
+            if zero_noise_energies
+            else None
+        )
         result.save(checkpoint)
         return result
 
@@ -1396,6 +1438,9 @@ def run_dmrg(
         result.peak_rss_bytes = monitor.peak_rss_bytes
         result.peak_scratch_bytes = monitor.peak_scratch_bytes
         result.cpu_time_s = monitor.cpu_time_s
+        result.git_sha = result.git_sha or current_git_sha()
+        result.mps_location = f"{scratch_path}::{mps_tag}"
+        result.failure_reason = result.error_message
         result.save(checkpoint)
         raise
 
