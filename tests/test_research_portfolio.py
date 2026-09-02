@@ -2,7 +2,13 @@ from pathlib import Path
 import hashlib
 import json
 
-from chemistry.validate.dmrg import DMRGResult, _resume_compatible
+import numpy as np
+
+from chemistry.validate.dmrg import (
+    DMRGResult,
+    _resume_compatible,
+    _run_stage_with_best_checkpoint,
+)
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -194,6 +200,40 @@ def test_n2_production_profile_is_executable_and_hashes_ordering():
     assert "ordering_sha256" in dmrg
     profile = json.loads((ROOT / "research/n2/phase2/production/n2_production_v1.json").read_text(encoding="utf-8"))
     assert profile["ordering_hash"] is not None
+
+
+def test_dmrg_stage_persists_each_new_best_ritz_state():
+    class FakeDriver:
+        def __init__(self):
+            self.energies = iter((-1.0, -2.0, -1.5))
+            self.copies = []
+
+        def dmrg(self, *args, **kwargs):
+            self.current = next(self.energies)
+
+        def get_dmrg_results(self):
+            return [250], [0.1], np.asarray([self.current])
+
+        def copy_mps(self, ket, tag):
+            self.copies.append(tag)
+
+    driver = FakeDriver()
+    records, best = _run_stage_with_best_checkpoint(
+        driver,
+        object(),
+        object(),
+        bond_dimension=250,
+        noises=[1e-4, 0.0, 0.0],
+        thresholds=[1e-6, 1e-9, 1e-9],
+        tol=1e-8,
+        iprint=0,
+        best_tag="KET_BEST",
+        best_energy=None,
+        copy_warnings=[],
+    )
+    assert [record.energy for record in records] == [-1.0, -2.0, -1.5]
+    assert best == -2.0
+    assert driver.copies == ["KET_BEST", "KET_BEST"]
 
 
 def test_dmrg_resume_allows_only_safe_schedule_extensions(tmp_path):
