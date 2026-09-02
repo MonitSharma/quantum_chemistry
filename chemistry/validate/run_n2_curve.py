@@ -442,9 +442,24 @@ def main() -> int:
                                 f"post-run retained-checkpoint replay failed (exit {replay.returncode})"
                             )
                         else:
+                            replay_report_path = replay_dir / "REPLAY_REPORT.json"
                             result.analysis_files["retained_checkpoint_replay"] = str(
-                                replay_dir / "REPLAY_REPORT.json"
+                                replay_report_path
                             )
+                            try:
+                                with replay_report_path.open(encoding="utf-8") as handle:
+                                    replay_report = json.load(handle)
+                                result.replayed_checkpoint_energy = replay_report.get(
+                                    "replayed_checkpoint_energy"
+                                )
+                                result.replay_tolerance_eh = replay_report.get(
+                                    "replay_tolerance_eh"
+                                )
+                                result.energy_match = replay_report.get("energy_match")
+                            except (OSError, json.JSONDecodeError) as exc:
+                                result.warnings.append(
+                                    f"could not load post-run replay metadata ({exc!r})"
+                                )
                         result.save(checkpoint)
                     entry = {
                         "bond_length_angstrom": bond,
@@ -454,6 +469,14 @@ def main() -> int:
                         "converged": result.converged,
                         "final_variational_energy": result.final_variational_energy,
                         "latest_variational_energy": result.latest_variational_energy,
+                        "persisted_checkpoint_energy": result.persisted_checkpoint_energy,
+                        "replayed_checkpoint_energy": result.replayed_checkpoint_energy,
+                        "replay_tolerance_eh": result.replay_tolerance_eh,
+                        "energy_match": result.energy_match,
+                        "optimization_converged": result.optimization_converged,
+                        "representation_converged": result.representation_converged,
+                        "git_sha": result.git_sha,
+                        "config_hash": result.config_hash,
                         "extrapolated_energy": (
                             result.extrapolation.energy_at_zero_discarded_weight
                             if result.extrapolation and result.extrapolation.accepted
