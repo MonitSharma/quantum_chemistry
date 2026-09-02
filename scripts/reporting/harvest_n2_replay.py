@@ -7,6 +7,7 @@ EXPLORATORY and is never promoted to CERTIFIED.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
@@ -16,6 +17,11 @@ GEOMETRIES = {
     "1p1000": "1.10A", "1p2000": "1.20A", "1p5000": "1.50A",
     "2p0000": "2.00A", "2p5000": "2.50A", "3p0000": "3.00A",
 }
+
+
+def stable_hash(payload: object) -> str:
+    encoded = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return hashlib.sha256(encoded.encode("utf-8")).hexdigest()
 
 
 def harvest(state_path: Path, production_root: Path) -> int:
@@ -34,6 +40,12 @@ def harvest(state_path: Path, production_root: Path) -> int:
             continue
         stages = result.get("forward_stages") or []
         last_stage = stages[-1] if stages else {}
+        ordering_indices = result.get("ordering_indices")
+        derived_ordering_sha256 = (
+            stable_hash({"ordering_indices": ordering_indices})
+            if ordering_indices is not None
+            else None
+        )
         record = records[geometry]
         record["our_best_variational"] = {
             "energy_eh": replayed,
@@ -47,6 +59,8 @@ def harvest(state_path: Path, production_root: Path) -> int:
             "result_path": str(result_path).replace("\\", "/"),
             "mps_available": True,
             "resource_record": str(result_path).replace("\\", "/"),
+            "ordering_sha256": derived_ordering_sha256,
+            "source_ordering_sha256": result.get("ordering_sha256"),
             "independent_replay_energy_eh": replayed,
             "replay_energy_match": replay.get("energy_match"),
             "replay_report": str(replay_path).replace("\\", "/"),
