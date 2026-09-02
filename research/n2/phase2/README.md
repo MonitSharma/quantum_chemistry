@@ -13,8 +13,17 @@ with discarded weight `1.0503e-6` and peak RSS about `54.1 GiB`. It was not
 converged. The historical `5c80...` FCIDUMP bytes were not found on the server,
 so equivalence is not established.
 
-Do not start another high-M job until the provenance disposition and retained-MPS
-audit are complete. The current HPC node also has an unrelated high-CPU process.
+The original bounded Fiedler curve is complete and independently replayed, but
+all nine source/checkpoint energy-match gates failed at `1e-8 Ha`. The replay
+work therefore remains exploratory and no HCI crossing is claim-ready. The
+historical `5c80...` FCIDUMP bytes were not found, so equivalence to the live
+`ec6ce6...` file is not established.
+
+The DMRG driver now persists the best Ritz MPS after each sweep and reports
+`persisted_checkpoint_energy`. A fresh bounded corrective run at `0.90 A` and
+`3.00 A` is active with automatic replay. Neither point will be promoted until
+the persisted state reproduces its recorded energy. See
+[EXECUTION_AUDIT.md](EXECUTION_AUDIT.md).
 
 ## Work packages
 
