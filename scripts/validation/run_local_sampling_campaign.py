@@ -26,15 +26,15 @@ def _raw_alpha_beta(stream):
     return np.asarray([d.to_bool_array(20) for d in _dets(stream)], dtype=bool)
 
 def main():
-    ap=argparse.ArgumentParser(); ap.add_argument("--system",default="results/fe2s2_classical/fe2s2_40q_rhf_basis.npz"); ap.add_argument("--shots",type=int,default=10); ap.add_argument("--noise",type=float,default=0.05); args=ap.parse_args()
-    OUT.mkdir(parents=True,exist_ok=True); system=CanonicalSystem.load(args.system); pool=build_circuit_pool()
+    ap=argparse.ArgumentParser(); ap.add_argument("--system",default="results/fe2s2_classical/fe2s2_40q_rhf_basis.npz"); ap.add_argument("--shots",type=int,default=10); ap.add_argument("--noise",type=float,default=0.05); ap.add_argument("--output",default=str(OUT)); args=ap.parse_args()
+    output_dir=Path(args.output); output_dir.mkdir(parents=True,exist_ok=True); system=CanonicalSystem.load(args.system); pool=build_circuit_pool()
     ideal=sample_pool(pool,args.shots,41,0.0,system.sha256); noisy=sample_pool(pool,args.shots,1041,args.noise,system.sha256)
     analyses=[]
     for mode, streams in (("ideal",ideal),("noisy",noisy)):
         for s in streams:
             a=analyze_samples(s, classical_sets={}); a.update({"mode":mode,"candidate_id":s["circuit_hash"],"backend":s["backend"],"raw_data_hash":s["raw_data_hash"]}); analyses.append(a)
     payload={"schema_version":1,"system_hash":system.sha256,"shots_per_circuit":args.shots,"noise_bit_flip_probability":args.noise,"submitted_jobs":0,"streams":analyses}
-    (OUT/"local_sampling_results.json").write_text(json.dumps(payload,indent=2)+"\n")
+    (output_dir/"local_sampling_results.json").write_text(json.dumps(payload,indent=2)+"\n")
 
     # One frozen S-CORE iteration, with raw, particle-postselected, and recovered
     # supports reported separately.  The addon is optional but installed in WSL.
@@ -52,7 +52,7 @@ def main():
         score.update({"status":"ok","policy":policy.to_dict(),"one_iteration":primary,"multi_iteration_ablation":recovery["ablations"],"selection_rule":recovery["selection_rule"],"wall_time_s":time.perf_counter()-t})
     except Exception as exc:
         score["error"]=f"{type(exc).__name__}: {exc}"
-    (OUT/"score_ablation.json").write_text(json.dumps(score,indent=2)+"\n")
+    (output_dir/"score_ablation.json").write_text(json.dumps(score,indent=2)+"\n")
 
     # Matched exact-joint augmentation at K=100.  The anchor is frozen from the
     # diagonal-connected baseline; candidates are ranked in their fixed generator order.
@@ -64,19 +64,19 @@ def main():
     q_score=q_raw
     # Recovery is an ablation; the qiskit-addon output is not currently exposed as
     # ordered determinants, so raw and recovered energy are kept separate.
-    out=[]
+    rows_out=[]
     strict_out=[]
     for r in (1,2,5,10,20,50):
         anchor=anchor_full[:100-r]
         qadd=augment(anchor,q_raw,r,fallback=classical,mode="diagnostic_with_fallback")
         cadd=augment(anchor,classical,r,fallback=q_raw,mode="diagnostic_with_fallback")
         row=evaluate_augmentation(anchor,qadd,cadd,r,system.h1e,system.eri,system.ecore,system.nelec)
-        row.update({"target_K":100,"quantum_source":"noisy_raw_valid_with_uniform_fallback","classical_source":"uniform_seed_9001","fallback_used":True}); out.append(row)
+        row.update({"target_K":100,"quantum_source":"noisy_raw_valid_with_uniform_fallback","classical_source":"uniform_seed_9001","fallback_used":True}); rows_out.append(row)
         strict_q=evaluate_strict_augmentation(anchor,q_raw,r,system.h1e,system.eri,system.ecore,system.nelec,proposal_source="noisy_raw_valid",anchor_method="diagonal_connected")
         strict_q.update({"target_K":100,"quantum_stream":"noisy","postselection":"particle_sector","s_core_status":"not_applied"})
         strict_out.append(strict_q)
-    (OUT/"augmentation_diagnostic_with_fallback.json").write_text(json.dumps({"schema_version":1,"mode":"diagnostic_with_fallback","K":100,"rows":out,"submitted_jobs":0},indent=2)+"\n")
-    (OUT/"strict_no_fallback_augmentation.json").write_text(json.dumps({"schema_version":1,"mode":"strict_primary","K":100,"rows":strict_out,"submitted_jobs":0},indent=2)+"\n")
-    (OUT/"strict_no_fallback_augmentation.md").write_text("# Strict no-fallback augmentation\n\nRows with insufficient novel quantum support are reported as `support_shortfall`; no determinant padding is used. The prior fallback campaign is retained separately as `augmentation_diagnostic_with_fallback.json`.\n")
+    (output_dir/"augmentation_diagnostic_with_fallback.json").write_text(json.dumps({"schema_version":1,"mode":"diagnostic_with_fallback","K":100,"rows":rows_out,"submitted_jobs":0},indent=2)+"\n")
+    (output_dir/"strict_no_fallback_augmentation.json").write_text(json.dumps({"schema_version":1,"mode":"strict_primary","K":100,"rows":strict_out,"submitted_jobs":0},indent=2)+"\n")
+    (output_dir/"strict_no_fallback_augmentation.md").write_text("# Strict no-fallback augmentation\n\nRows with insufficient novel quantum support are reported as `support_shortfall`; no determinant padding is used. The prior fallback campaign is retained separately as `augmentation_diagnostic_with_fallback.json`.\n")
 
 if __name__=="__main__": main()
