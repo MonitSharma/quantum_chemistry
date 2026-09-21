@@ -2,6 +2,8 @@
 
 Status: `SCIENTIFICALLY_JUSTIFIED_TO_PREPARE; PROVIDER_PREFLIGHT_REQUIRED; NO_EXECUTION_AUTHORIZED`
 
+Implementation status: the first zero-HQC milestone is complete. [`chemistry/budget_sqd/external_residual.py`](../../../chemistry/budget_sqd/external_residual.py) now evaluates the omitted full-CAS residual from Hamiltonian-connected external determinants, and its correctness is covered by [`tests/test_budget_sqd_core.py`](../../../tests/test_budget_sqd_core.py). The new circuit builder, matched time-evolution proposal runner, and provider preflight remain future milestones.
+
 This plan turns the recent 2Fe–2S quantum analysis into a falsifiable experiment. The goal is not to claim that Helios solves the 2Fe–2S benchmark. The goal is to test whether a small quantum sampling budget contributes useful configuration information beyond a frozen classical solver and a matched classical proposal mechanism.
 
 ## Decision

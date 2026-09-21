@@ -38,3 +38,9 @@ is used only for oracle-only diagnostics such as coefficient-weight recall and
 residual capture. The first physical tranche, if all gates pass, is 50–100 shots
 with explicit preflight and human approval; this document still authorizes no
 provider, emulator, or physical execution.
+
+The first implementation milestone is complete: the reusable
+`chemistry/budget_sqd/external_residual.py` evaluator computes the external and
+full-CAS residual without scanning the 240-million-determinant sector. Its
+small-Hilbert-space reference test passes locally. The circuit and emulator
+milestones remain blocked on zero-HQC implementation and preflight work.
