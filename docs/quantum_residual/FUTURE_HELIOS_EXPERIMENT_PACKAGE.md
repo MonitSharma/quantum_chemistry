@@ -1,6 +1,6 @@
 # Future Helios experiment package
 
-Status: **RESIDUAL_ARCHITECTURE_DEFINED; CIRCUIT_IMPLEMENTATION_REQUIRED; PROVIDER_PREFLIGHT_HOLD**
+Status: **RESIDUAL_ARCHITECTURE_DEFINED; SENTINEL_PLAN_ADOPTED; CIRCUIT_IMPLEMENTATION_REQUIRED; PROVIDER_PREFLIGHT_HOLD**
 
 This package is a future handoff only and is not yet provider-preflight-ready.
 It does not authorize provider access,
@@ -24,6 +24,13 @@ syntax, mapping, native gates, two-qubit count, depth, parameters, and cost.
 The prospective shot ladder is 100, 250, 500, then 1,000 shots. The first
 physical tranche should be 50–100 shots only after preflight and should be
 evaluated immediately against the matched classical control.
+
+The full-CAS trial vector is an evaluation oracle only. It must not be used to
+choose circuit parameters, tune the decoder, or decide when to stop before the
+sample manifest is frozen. The headline metric is the matched incremental
+utility difference `X_Q(B) = G_Q(B) - G_C(B)`, not novelty count or final energy
+alone. The detailed design and approval gates are in
+[`research/2fe2s/hybrid/QUANTUM_SENTINEL_PLAN.md`](../../research/2fe2s/hybrid/QUANTUM_SENTINEL_PLAN.md).
 
 ## Decision rules
 

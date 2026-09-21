@@ -1,6 +1,6 @@
 # Offline residual-sampler design
 
-Status: **RESIDUAL_ARCHITECTURE_DEFINED; CIRCUIT_IMPLEMENTATION_REQUIRED; PROVIDER_PREFLIGHT_HOLD**
+Status: **RESIDUAL_ARCHITECTURE_DEFINED; SENTINEL_PLAN_ADOPTED; CIRCUIT_IMPLEMENTATION_REQUIRED; PROVIDER_PREFLIGHT_HOLD**
 
 The retrospective classical RA-BSQD upper-bound test passed: a frozen K=100 2Fe2S core
 gained about 26.2 mHa from 100 residual determinants and about 51.0 mHa from
@@ -30,3 +30,11 @@ does not constitute quantum utility.
 Prospective budgets are 100, 250, 500, and 1,000 shots. No circuit was sent to
 a provider, emulator, or QPU. Exact native-gate compilation and pricing remain
 provider-preflight tasks.
+
+The next phase is a bounded 2Fe–2S sentinel, not a production SQD campaign. Its
+primary comparison is `X_Q(B) = G_Q(B) - G_C(B)` at the same decoder and proposal
+budget. The retained full-CAS trial vector is hidden until samples are frozen and
+is used only for oracle-only diagnostics such as coefficient-weight recall and
+residual capture. The first physical tranche, if all gates pass, is 50–100 shots
+with explicit preflight and human approval; this document still authorizes no
+provider, emulator, or physical execution.

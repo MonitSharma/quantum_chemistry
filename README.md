@@ -44,6 +44,9 @@ The benchmark Hamiltonian, particle/spin sector, method, vector availability, re
 
 ## Navigation
 
+- Programme review v2: [external review of the repository’s results, diagnosis, and recommended twelve-week research sequence](https://claude.ai/code/artifact/da13cb10-f6c7-4d54-b2bc-610d6c01d311)
+- Project context and executive direction: [`PROJECT_CONTEXT.md`](PROJECT_CONTEXT.md)
+
 - Start with the science: [`research/`](research/)
 - Reproduce results: [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md)
 - Inspect raw evidence: [`results/`](results/)
