@@ -6,6 +6,16 @@
 - HCI, selected-CI, Dice/SHCI, ASCI/CIPSI, and TrimCI-style recovery were tested at reduced determinant budgets.
 - DMRG and retained-MPS representations were used as exploratory representation and sampling inputs.
 
+## Block2 MPS reference ladder
+
+The server-side Block2 lane uses a fixed FCIDUMP, Fiedler ordering, and SU(2)
+singlet. M=1000 and M=2000 direct persisted-MPS checkpoints have replay
+records; the M=4000 trajectory began from the certified M=2000 `KET_BEST` and
+is still in progress in the linked snapshot. The bond dimension `M` describes
+an MPS representation, not quantum resources. See the [ladder guide](classical/BLOCK2_DMRG_LADDER.md)
+for Ritz-versus-direct-energy definitions, checkpoint provenance, and the
+Hamiltonian hash caveat.
+
 ## Quantum and hybrid
 
 - HI-VQE and SQD references are external comparison points.

@@ -31,3 +31,13 @@ primary_future_role: GROUND-TRUTH ALGORITHM CALIBRATION SYSTEM
 2Fe-2S production work is frozen. The retained full-CAS vector is now a reference dataset for algorithm research; tighter FCI convergence is a separate optional study.
 
 See `CANONICAL_STATUS.json` for provenance, resources, external references, and certification gates.
+
+## Separate Block2 MPS reference work
+
+A later, exploratory Block2 MPS ladder is being run on the FCIDUMP identified by
+SHA-256 `bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7`.
+It does not change the Phase 1 FCI certificate or its frozen disposition. The
+M=4000 resource probe passed and production is in progress. The DMRG FCIDUMP hash
+differs from the hash recorded in the older FCI closeout (`e95634…`); until that
+identity difference is reconciled, cross-artifact DMRG-to-FCI gaps are
+provisional. See [the MPS ladder guide](classical/BLOCK2_DMRG_LADDER.md).

@@ -12,6 +12,13 @@ bound, not an exact or fully converged eigenvalue claim. See the complete
 
 This is the navigation page for the evidence on `main`. It separates scientific strata and distinguishes completed results from pending or historical material.
 
+## 0.1 2Fe–2S Block2 DMRG / MPS ladder
+
+The M=1000 and M=2000 reference records and the live M=4000 resource probe are
+summarized in the [Block2 DMRG ladder and quantum exploration guide](../research/2fe2s/classical/BLOCK2_DMRG_LADDER.md).
+The M=4000 production history is live on the HPC server; consult the guide's
+status command rather than treating a committed progress snapshot as current.
+
 ## 1. Executive conclusions
 
 ### Active continuation: B5 correlated-support gate

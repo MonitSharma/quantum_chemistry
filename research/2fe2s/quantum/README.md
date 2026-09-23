@@ -1,3 +1,15 @@
 # 2Fe-2S quantum lane
 
-Quantum experiments are historical or external comparison points for the current programme. The accepted external HI-VQE reference is recorded in the canonical status JSON; no new production QPU campaign is currently authorized.
+This page is the entry point for exploring quantum and hybrid approaches to
+the CAS(30e,20o) benchmark. The DMRG ladder is a **classical** MPS reference;
+it can help assess determinant support and proposal utility, but it is not a
+quantum result or evidence of quantum advantage.
+
+Start with the [quantum exploration guide](EXPLORATION_GUIDE.md) and its pinned Hamiltonian identity caveat, then read the
+[quantum residual-utility sentinel plan](../hybrid/QUANTUM_SENTINEL_PLAN.md).
+The plan calls for a frozen classical core, a matched classical proposer, and
+an immutable sample decoder before any quantum comparison. Existing historical
+and external quantum results are indexed in [the 2Fe–2S results page](../RESULTS.md).
+
+No provider, emulator, or physical-QPU execution is authorized by this
+reference update. Any such run requires its separate preflight and approval.

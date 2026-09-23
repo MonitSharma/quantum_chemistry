@@ -40,18 +40,27 @@ That is large enough to make ordinary dense diagonalization impossible, while st
 
 We have established a normalized trial state whose independently evaluated Rayleigh quotient lies below the accepted HCI benchmark. This is a rigorous one-sided variational statement, but not an exact eigenvalue or two-sided FCI error bound.
 
-## D. What methods did we try?
+## DMRG and quantum bridge
+
+The MPS ladder is a classical representation study on the pinned QAT FCIDUMP.
+It is a useful reference for quantum-sampling and SQD proposal utility, but it
+is not a quantum result. The Hamiltonian identity caveat and the live M=4000
+probe/trajectory are documented in the [Block2 ladder and quantum exploration
+guide](classical/BLOCK2_DMRG_LADDER.md). The exploratory quantum pathway and
+its matched-control requirements are in the [quantum sentinel plan](hybrid/QUANTUM_SENTINEL_PLAN.md).
+
+## E. What methods did we try?
 
 | Method | Best energy (Eh) | Scale | Outcome |
 |---|---:|---|---|
 | FCI / Davidson | **`-116.6056089912`** | Full CAS | Best certified variational result; residual not converged |
-| DMRG / block2 | `-116.6051498552` | M=1000 | Strong diagnostic; not fully converged |
+| DMRG / Block2 | `-116.6056065095` | M=1000→2000→4000 | M=2000 cycle-converged; M=4000 interim MPS point is not yet replay-certified; see the [MPS ladder](classical/BLOCK2_DMRG_LADDER.md) |
 | OrbOpt selected CI | `-116.5789050364` | 53,158 determinants | Converged selected space; superseded by full-CAS result |
 | Dice / SHCI | `-116.5277641310` | 1,573,366 determinants | Memory-limited |
 | BUDGET-SQD recovery | `-116.4213899080` | K=25,000 | Negative support/recovery result |
 | HI-VQE | `-116.6046821` | External QAT reference | Comparison point, not our result |
 
-## E. What did we learn?
+## F. What did we learn?
 
 - Full CAS is tractable on the available CPU/HPC configuration, but the eigensolver residual remains open.
 - Orbital optimization can substantially improve compact selected spaces.
@@ -59,7 +68,7 @@ We have established a normalized trial state whose independently evaluated Rayle
 - Strong classical controls exceeded the apparent sampling advantage.
 - 2Fe-2S is now primarily a ground-truth calibration system for new algorithms.
 
-## F. Evidence
+## G. Evidence
 
 - [Canonical status](../../results/project_state/CANONICAL_STATUS.json)
 - [Rayleigh certificate](../../results/2fe2s_classical_closeout/RAYLEIGH_CERTIFICATE.json)

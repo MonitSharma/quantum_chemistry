@@ -23,9 +23,39 @@ All tables use the accepted external classical HCI value, `−116.605425 Ha`, as
 | Orbital-optimized selected CI | −116.5789050364 | +26.520 | Yes | Yes, selected space | 53,158 determinants | Not recorded | Superseded by full CAS |
 | Dice / SHCI | −116.5277641310 | +77.661 | Yes | No | 1,573,366 determinants | Memory-limited | Exploratory |
 
-## 4. DMRG calculations
+## 4. Block2 DMRG / MPS ladder
 
-The DMRG row is listed in the classical table above because it is the only promoted DMRG value. It remains a diagnostic rather than a converged reference.
+This is a classical matrix-product-state (MPS) calculation, useful as a compact
+reference for later SQD and quantum-sampling studies. The current runs pin the
+FCIDUMP SHA-256 `bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7`
+and the same Fiedler ordering. Ritz and direct persisted-MPS energies are
+recorded separately; the latter is the energy attached to each saved finite-M
+state.
+
+| M | Best direct MPS energy (Eh) | Δ HCI (mEh) | Discarded weight | State |
+|---:|---:|---:|---:|---|
+| 1000 | −116.6050357755166 | +0.389224 | 7.62179e−5 | KET_BEST replay-certified; source refinement did not meet its convergence target |
+| 2000 | −116.60554090347244 | −0.115903 | 1.20560e−5 | 24 sweeps; two-cycle convergence; KET and KET_BEST fresh-process replays passed |
+| 4000 | −116.60560650953288 | −0.181510 | 2.75556e−7 | In progress; best through sweep 6 in the timestamped snapshot; cycle convergence not yet reached |
+
+The first M=4000 sweep passed its predeclared resource gate: 730.6 s DMRG time,
+896.9 s end-to-end, 106.3 GiB peak RSS, and a clean persisted-checkpoint reload
+(1.42e−14 Eh energy difference). Subsequent sweeps have reached a peak RSS of
+183.1 GiB in the current snapshot. At sweep 6 the same-parity deltas were `1.2693e−8 Eh` and `6.3318e−8 Eh`, so the trajectory had not met its
+cycle criterion; live progress is on the server and may be newer than the
+committed snapshot.
+
+**Hamiltonian identity caveat:** the DMRG ladder uses the `bd6ef…` FCIDUMP
+above. The older full-CAS closeout page records a different FCIDUMP SHA-256
+(`e95634a81468b14253fb4810f0cab616edda9921e59cde93b90a931749ce3414`). The
+DMRG workflow carries the same numerical full-CAS reference value, but the
+hash difference has not been reconciled here. Treat DMRG-to-full-CAS gaps as
+provisional cross-artifact comparisons until the two Hamiltonian files are
+compared; comparisons within this DMRG ladder use one pinned FCIDUMP.
+
+See the [DMRG ladder and quantum exploration guide](classical/BLOCK2_DMRG_LADDER.md),
+[probe record](../../results/2fe2s_dmrg_m4000_production/probe_result.json), and
+[M=2000 replay certificate](../../results/2fe2s_dmrg_m2000_production/replay_certification.json).
 
 ## 5. Quantum/hybrid experiments
 

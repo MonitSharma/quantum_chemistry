@@ -1,0 +1,65 @@
+{
+  "snapshot_utc": "2026-09-23T12:23:36.488741+00:00",
+  "note": "Immutable publication snapshot; live production_history.json on the HPC server continues changing.",
+  "workflow_state": "production",
+  "sweeps_completed": 6,
+  "consecutive_stable_cycles": 0,
+  "best_direct_energy_eh": -116.60560650953288,
+  "latest_cycle": {
+    "cycle_end_sweep": 6,
+    "cycle_sweeps": [
+      5,
+      6
+    ],
+    "same_parity_delta_e_n_vs_n_minus_2_eh": 1.2693348594439158e-08,
+    "same_parity_delta_e_n_minus_1_vs_n_minus_3_eh": 6.331789847990876e-08,
+    "stable": false
+  },
+  "latest": {
+    "sweep": 6,
+    "bond_dimension": 4000,
+    "ritz_energy_eh": -116.60560710268689,
+    "ritz_delta_eh": -5.380130119192472e-09,
+    "direct_persisted_mps_energy_eh": -116.60560650953288,
+    "direct_energy_delta_eh": -1.1945786582145956e-08,
+    "norm": 1.0000000000000004,
+    "discarded_weight": 2.7555645210865835e-07,
+    "dmrg_wall_time_s": 1111.185733286664,
+    "expectation_wall_time_s": 182.83370887767524,
+    "sweep_end_to_end_s": 1294.0194421643391,
+    "peak_rss_kib": 192011652,
+    "peak_rss_gib": 183.11658096313477,
+    "scratch_size_bytes": 723986779
+  },
+  "probe_result": {
+    "sweep": 1,
+    "starting_m2000_direct_energy_eh": -116.60554090347244,
+    "ritz_energy_eh": -116.60559787924345,
+    "post_sweep_direct_energy_eh": -116.60559787924348,
+    "discarded_weight": 1.323430520974225e-07,
+    "dmrg_wall_time_s": 730.601382904686,
+    "expectation_wall_time_s": 166.2721498934552,
+    "end_to_end_s": 896.8735327981412,
+    "peak_rss_gib": 106.2628288269043,
+    "mem_total_gib": 503.2719078063965,
+    "mem_available_before_gib": 489.4248275756836,
+    "mem_available_after_setup_before_sweep_gib": 483.6171569824219,
+    "mem_available_after_gib": 468.45113372802734,
+    "available_memory_required_gib": 159.39424324035645,
+    "scratch_size_bytes": 659492039,
+    "disk_free_gib": 5240.906158447266,
+    "checkpoint_reload_energy_eh": -116.60559787924349,
+    "checkpoint_reload_norm": 0.9999999999999993,
+    "checkpoint_reload_difference_eh": 1.4210854715202004e-14,
+    "gates": {
+      "runtime_pass": true,
+      "peak_rss_pass": true,
+      "memory_headroom_pass": true,
+      "variational_pass": true,
+      "no_large_worsening_pass": true,
+      "checkpoint_integrity_pass": true,
+      "durable_checkpoint_pass": true
+    },
+    "safe_to_continue": true
+  }
+}

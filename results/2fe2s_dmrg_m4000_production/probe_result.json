@@ -1,0 +1,31 @@
+{
+  "sweep": 1,
+  "starting_m2000_direct_energy_eh": -116.60554090347244,
+  "ritz_energy_eh": -116.60559787924345,
+  "post_sweep_direct_energy_eh": -116.60559787924348,
+  "discarded_weight": 1.323430520974225e-07,
+  "dmrg_wall_time_s": 730.601382904686,
+  "expectation_wall_time_s": 166.2721498934552,
+  "end_to_end_s": 896.8735327981412,
+  "peak_rss_gib": 106.2628288269043,
+  "mem_total_gib": 503.2719078063965,
+  "mem_available_before_gib": 489.4248275756836,
+  "mem_available_after_setup_before_sweep_gib": 483.6171569824219,
+  "mem_available_after_gib": 468.45113372802734,
+  "available_memory_required_gib": 159.39424324035645,
+  "scratch_size_bytes": 659492039,
+  "disk_free_gib": 5240.906158447266,
+  "checkpoint_reload_energy_eh": -116.60559787924349,
+  "checkpoint_reload_norm": 0.9999999999999993,
+  "checkpoint_reload_difference_eh": 1.4210854715202004e-14,
+  "gates": {
+    "runtime_pass": true,
+    "peak_rss_pass": true,
+    "memory_headroom_pass": true,
+    "variational_pass": true,
+    "no_large_worsening_pass": true,
+    "checkpoint_integrity_pass": true,
+    "durable_checkpoint_pass": true
+  },
+  "safe_to_continue": true
+}
