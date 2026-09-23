@@ -8,11 +8,11 @@ Stop record-seeking escalation under the current protocol. A future high-memory 
 
 ## Separate MPS reference work
 
-A later Block2 MPS ladder is being characterized separately from the frozen
-Phase 1 FCI record. Its M=4000 resource probe passed and production is running;
-this does not change the certified FCI vector, its Hamiltonian provenance, or
-the Phase 1 claim. The [MPS ladder guide](classical/BLOCK2_DMRG_LADDER.md)
-records the separate FCIDUMP identity and pending cross-hash reconciliation.
+A later Block2 MPS ladder is characterized separately from the frozen Phase 1
+FCI record. Its M=4000 run finished with two-cycle convergence; this does not
+change the certified FCI vector or the Phase 1 claim. The [MPS ladder
+guide](classical/BLOCK2_DMRG_LADDER.md) records the terminal result and the
+resolved FCIDUMP line-ending identity.
 
 ## Primary future role
 

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "generated_by": "scripts/certification/validate_project_state.py",
-  "last_reviewed": "2026-08-31",
+  "last_reviewed": "2026-09-23",
   "policy": {
     "energy_units": "Eh",
     "lower_energy_is_better": true,
@@ -26,12 +26,26 @@
         "source": "live QAT snapshot recorded in results/weekend_budget_sqd/HAMILTONIAN_MANIFEST.json",
         "historical_hashes": [
           "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7"
-        ]
+        ],
+        "line_ending_equivalent_sha256": {
+          "lf": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+          "crlf": "e95634a81468b14253fb4810f0cab616edda9921e59cde93b90a931749ce3414"
+        },
+        "identity_reconciliation": {
+          "status": "RESOLVED_SAME_HAMILTONIAN",
+          "verdict": "BYTE_IDENTICAL_AFTER_LINE_ENDING_NORMALIZATION",
+          "summary": "The certified e95634 file is the upstream bd6ef file with CRLF line endings (Windows git checkout). h1, ERI and ECORE (0.0) are exactly equal. FCI certificate, Block2 DMRG ladder and QAT issue #239 are on the same Hamiltonian.",
+          "evidence": "results/2fe2s_hamiltonian_reconciliation/RECONCILIATION_CERTIFICATE.json",
+          "tool": "chemistry/validate/compare_fcidump.py",
+          "reviewed": "2026-09-23"
+        }
       },
       "qat_snapshot": {
         "sha256": "e95634a81468b14253fb4810f0cab616edda9921e59cde93b90a931749ce3414",
         "manifest": "results/weekend_budget_sqd/HAMILTONIAN_MANIFEST.json",
-        "commit": "e4a922f447dbcc10a994a2a2ca8c86cf4a5989e1"
+        "commit": "e4a922f447dbcc10a994a2a2ca8c86cf4a5989e1",
+        "upstream_served_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+        "upstream_check": "Tracker at commit e4a922f serves the LF serialization (bd6ef...); confirmed by download on LHC-104-070, 2026-09-23."
       },
       "accepted_external": {
         "classical": {

@@ -25,32 +25,30 @@ on the server and are not tracked by Git.
 
 The DMRG production metadata adopts `−116.60560899122787 Eh` as its full-CAS
 comparison reference. Gaps below are `E_MPS − E_reference`; positive is above
-the reference. The M=4000 row is a timestamped in-progress snapshot, not a
-converged result.
+the reference. M=4000 completed and met its configured two-cycle convergence
+criterion.
 
 | Bond dimension M | Best direct persisted-MPS energy (Eh) | Gap to adopted reference (mEh) | Discarded weight | State |
 |---:|---:|---:|---:|---|
 | 1000 | −116.6050357755166 | 0.573216 | 7.62179×10⁻⁵ | KET_BEST replay-certified; refinement did not meet its convergence target |
 | 2000 | −116.60554090347244 | 0.068088 | 1.20560×10⁻⁵ | 24 sweeps; two stable complete cycles; KET and KET_BEST fresh-process replay passed |
-| 4000 | −116.60560650953288 | 0.002482 | 2.75556×10⁻⁷ | Best through sweep 6 in the progress snapshot; production still running |
+| 4000 | −116.60560651330825 | 0.002478 | 2.75644×10⁻⁷ | 10 sweeps; two consecutive stable cycles; cycle-converged |
 
-The sweep-6 energy is about `0.0025 mEh` above the workflow's adopted
-full-CAS number. This is already close to the `0.01–0.02 mEh` scale discussed
-for deciding whether still larger M is worthwhile, but it is not the final
-M=4000 value and has not passed cycle convergence or independent replay.
+M=4000 finished with direct energy `−116.60560651330825 Eh` and Ritz energy
+`−116.60560710796017 Eh`. The two stable same-parity cycle checks ended at
+sweeps 8 and 10, with maximum late-sweep delta below `2.0×10⁻⁹ Eh`. Peak RSS
+was 183.3 GiB. The final M=4000 state has not been independently replayed in a
+fresh process, so cycle convergence should not be described as replay
+certification.
 
-### Hamiltonian identity caveat
+### Hamiltonian identity
 
-The older FCI closeout records a different FCIDUMP SHA-256:
-`e95634a81468b14253fb4810f0cab616edda9921e59cde93b90a931749ce3414`.
-The MPS workflow carries the same numerical full-CAS reference value, but the
-hash difference has not been reconciled in this documentation update. For
-that reason, treat gaps from this MPS series to the older FCI closeout as
-**provisional cross-artifact comparisons** until the two integral files are
-shown to represent the same Hamiltonian. The MPS-to-MPS trend is internally
-comparable because M=1000, 2000, and 4000 use the pinned `bd6ef…` Hamiltonian.
-Do not relabel the FCI certificate or promote the M=4000 in-progress point as
-a ground-state result.
+The certificate's `e95634…` hash is reproduced by converting the canonical
+`bd6ef…` FCIDUMP from LF to CRLF. The comparison tool reports exact h1, ERI,
+and ECORE equality at zero tolerance for that reconstructed serialization.
+Thus the two hashes represent the same integral content; cross-artifact
+DMRG-to-FCI gaps are direct comparisons. The [reconciliation record](../../../results/2fe2s_hamiltonian_reconciliation/README.md)
+contains the hashes, method, and limitations.
 
 ## M=4000 resource probe
 
@@ -67,12 +65,9 @@ trajectory. It passed all continuation gates:
 | Probe direct energy | −116.60559787924348 Eh | Above adopted reference: pass |
 | Checkpoint / disk | 630 MiB scratch; 5.1 TiB free | Durable checkpoint: pass |
 
-Later completed sweeps raised the recorded process peak RSS to **183.1 GiB**.
-At the progress snapshot, complete cycles 4 and 6 were not stable; the latest
-same-parity deltas were `1.2693e-8 Eh` and `6.3318e-8 Eh`; the required stop
-condition is two consecutive complete cycles with both same-parity direct
-energy deltas ≤`1e-8 Eh`. The latest Ritz energy (`−116.60560710268689 Eh`) and direct persisted-MPS
-expectation (`−116.60560650953288 Eh`) are distinct quantities and must remain separately labelled.
+The final result records a peak RSS of **183.3 GiB**. The production result
+metadata preserves each sweep's Ritz and direct persisted-MPS energy separately,
+as well as discarded weights, cycle checks, and runtime.
 
 ## Quantum-side reading path
 
@@ -101,12 +96,11 @@ cd /home/hclau/quantum_chemistry
 bash scripts/status_2fe2s_dmrg_m4000.sh
 ```
 
-Stable probe artifacts are in
+Probe and completed-run metadata are in
 [`results/2fe2s_dmrg_m4000_production/`](../../../results/2fe2s_dmrg_m4000_production/).
-The [immutable publication snapshot](../../../results/2fe2s_dmrg_m4000_production/progress_snapshot.json) records the sweep count at the time of this update. The live, atomically updated `production_history.json`, current stdout, and
-scratch/checkpoints remain on the server; consult them for current state rather
-than the Git progress snapshot. Other useful records are the [M=2000
-production report](../../../results/2fe2s_dmrg_m2000_production/REPORT.md),
+`production_result.json` records the terminal 10-sweep result and convergence
+checks. Checkpoints and scratch remain on the server. Other useful records are
+the [M=2000 production report](../../../results/2fe2s_dmrg_m2000_production/REPORT.md),
 [M=2000 replay certificate](../../../results/2fe2s_dmrg_m2000_production/replay_certification.json),
 [M=2000 core-scaling report](../../../results/2fe2s_dmrg_m2000_core_benchmark/REPORT.md),
 and [M=4000 resource-probe JSON](../../../results/2fe2s_dmrg_m4000_production/probe_result.json).

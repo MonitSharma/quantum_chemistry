@@ -44,17 +44,18 @@ We have established a normalized trial state whose independently evaluated Rayle
 
 The MPS ladder is a classical representation study on the pinned QAT FCIDUMP.
 It is a useful reference for quantum-sampling and SQD proposal utility, but it
-is not a quantum result. The Hamiltonian identity caveat and the live M=4000
-probe/trajectory are documented in the [Block2 ladder and quantum exploration
-guide](classical/BLOCK2_DMRG_LADDER.md). The exploratory quantum pathway and
-its matched-control requirements are in the [quantum sentinel plan](hybrid/QUANTUM_SENTINEL_PLAN.md).
+is not a quantum result. M=4000 completed a 10-sweep, two-cycle-converged run;
+its terminal result and the Hamiltonian line-ending reconciliation are
+summarized in the [Block2 ladder guide](classical/BLOCK2_DMRG_LADDER.md). The
+exploratory quantum pathway and matched-control requirements are in the
+[quantum sentinel plan](hybrid/QUANTUM_SENTINEL_PLAN.md).
 
 ## E. What methods did we try?
 
 | Method | Best energy (Eh) | Scale | Outcome |
 |---|---:|---|---|
 | FCI / Davidson | **`-116.6056089912`** | Full CAS | Best certified variational result; residual not converged |
-| DMRG / Block2 | `-116.6056065095` | M=1000→2000→4000 | M=2000 cycle-converged; M=4000 interim MPS point is not yet replay-certified; see the [MPS ladder](classical/BLOCK2_DMRG_LADDER.md) |
+| DMRG / Block2 | `-116.6056065133` | M=1000→2000→4000 | M=4000 cycle-converged after 10 sweeps; final checkpoint not independently replayed; see the [MPS ladder](classical/BLOCK2_DMRG_LADDER.md) |
 | OrbOpt selected CI | `-116.5789050364` | 53,158 determinants | Converged selected space; superseded by full-CAS result |
 | Dice / SHCI | `-116.5277641310` | 1,573,366 determinants | Memory-limited |
 | BUDGET-SQD recovery | `-116.4213899080` | K=25,000 | Negative support/recovery result |

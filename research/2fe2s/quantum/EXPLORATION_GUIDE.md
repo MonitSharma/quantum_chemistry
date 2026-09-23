@@ -34,10 +34,10 @@ For a saved finite-M state, this project records two energies:
   post-truncation checkpoint. This is the energy attached to the saved state.
 
 The M=1000 and M=2000 MPS checkpoints replay in fresh processes. M=4000 started
-from the certified M=2000 `KET_BEST`. Its first production sweep passed the
-resource gate. A timestamped progress snapshot records the first six M=4000
-sweeps; the live history and checkpoint files remain on the HPC server until
-the run and final replays finish. See the [MPS ladder page](../classical/BLOCK2_DMRG_LADDER.md).
+from the certified M=2000 `KET_BEST`, completed 10 sweeps, and met its two-cycle
+convergence criterion. Its best direct energy is `−116.60560651330825 Eh`.
+The final M=4000 checkpoint has not been independently replayed in a fresh
+process. See the [MPS ladder page](../classical/BLOCK2_DMRG_LADDER.md).
 
 ## A practical SQD / sampling question
 
@@ -72,20 +72,18 @@ calculation is quantum work.
 | What is the proposed quantum test? | [Residual-utility sentinel](../hybrid/QUANTUM_SENTINEL_PLAN.md) |
 | What classical baselines are available? | [Block2 MPS ladder](../classical/BLOCK2_DMRG_LADDER.md), [M=2000 report](../../../results/2fe2s_dmrg_m2000_production/REPORT.md), and [core-scaling report](../../../results/2fe2s_dmrg_m2000_core_benchmark/REPORT.md) |
 | Where is the Hamiltonian? | `results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump` on the server; verify the hash above |
-| How do I check the active M=4000 job? | `ssh lhc-server 'cd /home/hclau/quantum_chemistry && bash scripts/status_2fe2s_dmrg_m4000.sh'` |
+| How do I inspect the M=4000 run on the server? | `ssh lhc-server 'cd /home/hclau/quantum_chemistry && bash scripts/status_2fe2s_dmrg_m4000.sh'` |
 
 Large MPS/FCI vectors and Block2 scratch are not committed. The Git snapshot
 contains lightweight metadata and reports only. This documentation update does
 not authorize a new emulator, provider, or hardware job; follow the separate
 provider-preflight and human-approval gates in the sentinel plan.
 
-## Provenance caveat
+## Hamiltonian identity
 
-The historical full-CAS closeout page records FCIDUMP hash
-`e95634a81468b14253fb4810f0cab616edda9921e59cde93b90a931749ce3414`, while the
-current MPS ladder uses `bd6ef…`. The MPS workflow adopts the same printed
-full-CAS reference energy, but this page does not assume the two byte-distinct
-Hamiltonian files are identical. Treat cross-artifact MPS-to-FCI gaps as
-provisional until their integral content is reconciled. The internal MPS ladder
-is pinned to a single FCIDUMP and remains suitable for within-ladder trend
-analysis.
+The FCI certificate hash `e95634…` is reproduced by converting the DMRG
+FCIDUMP (`bd6ef…`) from LF to CRLF. The reconstructed serialization compares
+with exact h1, ERI, and ECORE equality at zero tolerance. Thus the quantum
+exploration path and classical FCI/DMRG references use the same Hamiltonian
+content. The hashes and reconciliation method are documented in the
+[identity record](../../../results/2fe2s_hamiltonian_reconciliation/README.md).

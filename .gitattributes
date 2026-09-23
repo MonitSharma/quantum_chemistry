@@ -3,3 +3,5 @@
 # "$'\r': command not found". Keep anything executed under Linux at LF.
 *.sh text eol=lf
 *.py text eol=lf
+# Hamiltonian files are hash-pinned: never convert line endings
+*.fcidump -text

@@ -9,12 +9,13 @@
 ## Block2 MPS reference ladder
 
 The server-side Block2 lane uses a fixed FCIDUMP, Fiedler ordering, and SU(2)
-singlet. M=1000 and M=2000 direct persisted-MPS checkpoints have replay
-records; the M=4000 trajectory began from the certified M=2000 `KET_BEST` and
-is still in progress in the linked snapshot. The bond dimension `M` describes
-an MPS representation, not quantum resources. See the [ladder guide](classical/BLOCK2_DMRG_LADDER.md)
-for Ritz-versus-direct-energy definitions, checkpoint provenance, and the
-Hamiltonian hash caveat.
+singlet. The M=4000 trajectory began from the certified M=2000 `KET_BEST` and
+finished 10 sweeps with two consecutive stable cycles. Its terminal result is
+recorded in the linked `production_result.json`; the final M=4000 state has not
+been independently replayed in a fresh process. The bond dimension `M`
+describes an MPS representation, not quantum resources. See the [ladder
+guide](classical/BLOCK2_DMRG_LADDER.md) for Ritz-versus-direct-energy
+definitions, checkpoint provenance, and Hamiltonian identity evidence.
 
 ## Quantum and hybrid
 
