@@ -1,0 +1,44 @@
+{
+  "physical_cores": 18,
+  "numa_nodes": [
+    0
+  ],
+  "block2_n_threads": 18,
+  "bond_dimension": 1000,
+  "starting_energy": -114.14230818351972,
+  "sweeps": [
+    {
+      "sweep": 1,
+      "seconds": 39.53890819102526,
+      "energy": -116.24508380128745,
+      "actual_bond_dimension": 1000,
+      "discarded_weight": 7.605633450779136e-11
+    },
+    {
+      "sweep": 2,
+      "seconds": 112.55613046977669,
+      "energy": -116.50466156519039,
+      "actual_bond_dimension": 1000,
+      "discarded_weight": 1.4026391814510155e-05
+    }
+  ],
+  "final_energy": -116.50466156519039,
+  "timed_sweep_seconds": 152.09503866080195,
+  "mean_seconds_per_sweep": 76.04751933040097,
+  "peak_rss_bytes": 11400368128,
+  "peak_rss_gib": 10.617420196533203,
+  "command_wall_time_seconds": 164.99,
+  "gnu_time_cpu_percent": 1619,
+  "cpu_binding": "0-17",
+  "memory_binding": "0",
+  "sweep_directions": [
+    "forward",
+    "backward"
+  ],
+  "environment": {
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "OMP_NUM_THREADS": "18"
+  }
+}

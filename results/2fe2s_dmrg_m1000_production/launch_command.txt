@@ -1,0 +1,3 @@
+cd /home/hclau/quantum_chemistry
+nohup bash scripts/run_2fe2s_dmrg_m1000_nohup.sh > results/2fe2s_dmrg_m1000_production/nohup.log 2>&1 < /dev/null &
+echo $! > results/2fe2s_dmrg_m1000_production/job.pid

@@ -1,0 +1,41 @@
+
+Sweep =    0 | Direction =  forward | Bond dimension = 1000 | Noise =  1.00e-05 | Dav threshold =  1.00e-06
+Time elapsed =     28.520 | E =    -116.2450838013 | DW = 7.60563e-11
+
+ATTENTION: DMRG is not converged to desired tolerance of 1.00000e-08
+{"sweep": 1, "seconds": 39.53890819102526, "energy": -116.24508380128745, "actual_bond_dimension": 1000, "discarded_weight": 7.605633450779136e-11}
+
+Sweep =    0 | Direction = backward | Bond dimension = 1000 | Noise =  1.00e-05 | Dav threshold =  1.00e-06
+Time elapsed =     99.578 | E =    -116.5046615652 | DW = 1.40264e-05
+
+ATTENTION: DMRG is not converged to desired tolerance of 1.00000e-08
+{"sweep": 2, "seconds": 112.55613046977669, "energy": -116.50466156519039, "actual_bond_dimension": 1000, "discarded_weight": 1.4026391814510155e-05}
+{
+  "physical_cores": 18,
+  "numa_nodes": [
+    0
+  ],
+  "block2_n_threads": 18,
+  "bond_dimension": 1000,
+  "starting_energy": -114.14230818351972,
+  "sweeps": [
+    {
+      "sweep": 1,
+      "seconds": 39.53890819102526,
+      "energy": -116.24508380128745,
+      "actual_bond_dimension": 1000,
+      "discarded_weight": 7.605633450779136e-11
+    },
+    {
+      "sweep": 2,
+      "seconds": 112.55613046977669,
+      "energy": -116.50466156519039,
+      "actual_bond_dimension": 1000,
+      "discarded_weight": 1.4026391814510155e-05
+    }
+  ],
+  "final_energy": -116.50466156519039,
+  "timed_sweep_seconds": 152.09503866080195,
+  "mean_seconds_per_sweep": 76.04751933040097,
+  "peak_rss_bytes": 9181917184
+}
