@@ -1,0 +1,2 @@
+OMP_NUM_THREADS=36 OMP_PROC_BIND=close OMP_PLACES=cores MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 BLIS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+numactl --physcpubind=0-35 --membind=0,1 /usr/bin/time -v -o results/2fe2s_dmrg_m2000_production/timing.txt .venv/bin/python -u results/2fe2s_dmrg_m2000_production/run_m2000_production.py
