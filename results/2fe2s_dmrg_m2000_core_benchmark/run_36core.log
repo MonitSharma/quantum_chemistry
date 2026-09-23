@@ -1,0 +1,11 @@
+
+Sweep =    0 | Direction = backward | Bond dimension = 2000 | Noise =  0.00e+00 | Dav threshold =  1.00e-09
+Time elapsed =    166.382 | E =    -116.6054551659 | DW = 3.59289e-06
+
+BENCHMARK_SWEEP {"sweep": 1, "target_M": 2000, "actual_bond_dimension": 2000, "ritz_energy_eh": -116.60545516588894, "direct_persisted_mps_energy_eh": -116.60545516588876, "norm": 1.0000000000000007, "discarded_weight": 3.5928948592348776e-06, "dmrg_wall_time_s": 178.49591454863548, "direct_energy_eval_wall_time_s": 41.91433507949114, "sweep_end_to_end_s": 220.41024962812662}
+
+Sweep =    0 | Direction =  forward | Bond dimension = 2000 | Noise =  0.00e+00 | Dav threshold =  1.00e-09
+Time elapsed =    297.173 | E =    -116.6055309461 | DW = 1.10584e-05
+
+BENCHMARK_SWEEP {"sweep": 2, "target_M": 2000, "actual_bond_dimension": 2000, "ritz_energy_eh": -116.6055309460772, "direct_persisted_mps_energy_eh": -116.60553094607722, "norm": 0.9999999999999993, "discarded_weight": 1.1058361463373267e-05, "dmrg_wall_time_s": 343.8727970002219, "direct_energy_eval_wall_time_s": 41.317518562078476, "sweep_end_to_end_s": 385.1903155623004}
+BENCHMARK_RUN_COMPLETE {"cores": 36, "mean_dmrg_sweep_s": 261.1843557744287, "scratch_bytes_after": 227050207}

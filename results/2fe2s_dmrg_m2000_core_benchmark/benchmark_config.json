@@ -1,0 +1,24 @@
+{
+  "problem": "canonical 2Fe-2S (30e,20o)",
+  "fcidump": "/home/hclau/quantum_chemistry/results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump",
+  "fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+  "ordering_indices": [3,2,18,17,19,16,12,13,9,10,8,5,4,6,7,1,14,11,0,15],
+  "electrons": 30,
+  "orbitals": 20,
+  "spin": 0,
+  "point_group": "c1",
+  "symmetry": "SU2",
+  "block2": "0.5.3",
+  "target_bond_dimension": 2000,
+  "sweeps": 2,
+  "noise": 0.0,
+  "davidson_threshold": 1e-9,
+  "source_scratch": "/home/hclau/quantum_chemistry/results/2fe2s_dmrg_m1000_production/scratch_refinement",
+  "source_checkpoint": "KET_BEST",
+  "source_expected_direct_energy_eh": -116.6050357755166,
+  "source_certification": "/home/hclau/quantum_chemistry/results/2fe2s_dmrg_m1000_production/m1000_replay_certification.json",
+  "configurations": {
+    "18": {"physical_cores":18,"numa_nodes":[0],"cpu_ids":"0-17","membind":"0","n_threads":18},
+    "36": {"physical_cores":36,"numa_nodes":[0,1],"cpu_ids":"0-35","membind":"0,1","n_threads":36}
+  }
+}
