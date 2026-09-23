@@ -2,24 +2,20 @@
 set -euo pipefail
 ROOT=/home/hclau/quantum_chemistry
 D="$ROOT/results/2fe2s_dmrg_m1000_production"
-cd "$ROOT"
-if [[ ! -f "$D/job.pid" ]]; then echo "No saved job.pid"; exit 1; fi
-pid=$(cat "$D/job.pid")
-echo "PID: $pid"
-if kill -0 "$pid" 2>/dev/null; then echo "Process: running"; ps -fp "$pid"; else echo "Process: not running"; fi
-if [[ -f "$D/result.json" ]]; then
-  "$ROOT/.venv/bin/python" - "$D/result.json" <<'PY'
+if [[ -f "$D/refinement_job.pid" ]]; then
+ pid=$(cat "$D/refinement_job.pid"); echo "PID: $pid"
+ if kill -0 "$pid" 2>/dev/null; then echo "Process: running"; ps -fp "$pid"; else echo "Process: not running"; fi
+else echo "No refinement_job.pid"; fi
+if [[ -f "$D/refinement_history.json" ]]; then
+ "$ROOT/.venv/bin/python" - "$D/refinement_history.json" <<'PY'
 import json,sys
-x=json.load(open(sys.argv[1])); stages=x.get('forward_stages',[])
-rows=[(s.get('requested_bond_dimension'),z.get('sweep_index'),z.get('energy'),z.get('delta_energy')) for s in stages for z in s.get('sweep_history',[])]
-print('Latest recorded sweep:', rows[-1] if rows else 'none in result JSON yet')
-print('Completed M:', x.get('completed_bond_dimensions'))
-print('Checkpoint:', x.get('mps_location') or x.get('scratch','')+'::'+x.get('mps_tag','KET'))
+x=json.load(open(sys.argv[1])); r=x.get('latest') or {}
+print('Status:',x.get('status')); print('Refinement sweep:',r.get('refinement_sweep','none'))
+print('Ritz energy Eh:',r.get('dmrg_ritz_energy_eh','not recorded'))
+print('Direct checkpoint energy Eh:',r.get('saved_mps_expectation_eh',x.get('final_checkpoint_expectation_eh','not recorded')))
+print('Checkpoint delta Eh:',r.get('saved_mps_delta_eh','not recorded')); print('Discarded weight:',r.get('discarded_weight','not recorded'))
+print('Consecutive stable sweeps:',x.get('consecutive_stable_sweeps',0)); print('Best checkpoint Eh:',x.get('best_checkpoint_expectation_eh','not recorded'))
 PY
-else
-  echo "Latest log sweep/energy:"
-  grep -E 'Sweep =|Time elapsed =|PRODUCTION_COMPLETE' "$D/dmrg_stdout.log" 2>/dev/null | tail -4 || true
-fi
-if [[ -f "$D/dmrg_stdout.log" ]]; then echo "Latest DMRG log sweep/energy:"; grep -E 'Sweep =|Time elapsed =|PRODUCTION_COMPLETE' "$D/dmrg_stdout.log" | tail -4 || true; fi
+else echo "Refinement has not written history yet."; fi
 if [[ -f "$D/workflow_complete.json" ]]; then cat "$D/workflow_complete.json"; fi
-echo "Checkpoint: $D/scratch::KET"
+echo "Log: tail -f $D/refinement_nohup.log"
