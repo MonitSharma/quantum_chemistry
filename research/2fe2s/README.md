@@ -48,9 +48,11 @@ is not a quantum result. M=4000 completed a 10-sweep, two-cycle-converged run;
 its terminal result and the Hamiltonian line-ending reconciliation are
 summarized in the [Block2 ladder guide](classical/BLOCK2_DMRG_LADDER.md). The
 exploratory quantum pathway and matched-control requirements are in the
-[quantum sentinel plan](hybrid/QUANTUM_SENTINEL_PLAN.md).
+[quantum sentinel plan](hybrid/QUANTUM_SENTINEL_PLAN.md). The [closing plan](CLOSING_PLAN.md) sets out the route to a two-sided
+energy enclosure and a hybrid entry, and the [Helios core-embedding
+plan](hybrid/HELIOS_CORE_EMBEDDING_PLAN.md) details the quantum stage.
 
-## E. What methods did we try?
+## D. What methods did we try?
 
 | Method | Best energy (Eh) | Scale | Outcome |
 |---|---:|---|---|
@@ -61,7 +63,7 @@ exploratory quantum pathway and matched-control requirements are in the
 | BUDGET-SQD recovery | `-116.4213899080` | K=25,000 | Negative support/recovery result |
 | HI-VQE | `-116.6046821` | External QAT reference | Comparison point, not our result |
 
-## F. What did we learn?
+## E. What did we learn?
 
 - Full CAS is tractable on the available CPU/HPC configuration, but the eigensolver residual remains open.
 - Orbital optimization can substantially improve compact selected spaces.
@@ -69,7 +71,7 @@ exploratory quantum pathway and matched-control requirements are in the
 - Strong classical controls exceeded the apparent sampling advantage.
 - 2Fe-2S is now primarily a ground-truth calibration system for new algorithms.
 
-## G. Evidence
+## F. Evidence
 
 - [Canonical status](../../results/project_state/CANONICAL_STATUS.json)
 - [Rayleigh certificate](../../results/2fe2s_classical_closeout/RAYLEIGH_CERTIFICATE.json)
@@ -82,10 +84,11 @@ For the research plan, reproduction instructions, and lane summaries, see [STATU
 
 ## Curated primary figures
 
-These five figures are the programme-level visual summary; the larger historical plot inventory remains archived in its original result directories.
+These six figures are the programme-level visual summary; regenerate them with `python scripts/analysis/generate_2fe_primary_figures.py`. The larger historical plot inventory remains archived in its original result directories.
 
 - [Energy ladder](figures/energy_ladder.png)
 - [Convergence toward final energy](figures/convergence_to_final_energy.png)
+- [DMRG error versus discarded weight](figures/dmrg_discarded_weight.png)
 - [Representation size versus energy error](figures/representation_size_vs_error.png)
 - [Historical sampler closeout](figures/sampler_closeout.png)
 - [Recorded resources versus achieved error](figures/resources_vs_error.png)

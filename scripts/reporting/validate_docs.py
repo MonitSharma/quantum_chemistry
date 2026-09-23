@@ -13,7 +13,7 @@ SCHEMA = ROOT / "results/project_state/CANONICAL_STATUS.schema.json"
 PROGRAMMES = ("2fe2s", "n2", "4fe4s")
 FIGURES = ("overview.png", "energy_comparison.png", "convergence.png", "resource_scaling.png")
 EXTRA_FIGURES = {
-    "2fe2s": ("energy_ladder.png", "convergence_to_final_energy.png", "representation_size_vs_error.png", "sampler_closeout.png", "resources_vs_error.png"),
+    "2fe2s": ("energy_ladder.png", "convergence_to_final_energy.png", "dmrg_discarded_weight.png", "representation_size_vs_error.png", "sampler_closeout.png", "resources_vs_error.png"),
     "n2": ("n2_dissociation_curve.png", "n2_error_vs_bond_length.png", "n2_bond_dimension.png", "n2_discarded_weight.png"),
 }
 

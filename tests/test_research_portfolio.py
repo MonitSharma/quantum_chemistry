@@ -25,6 +25,7 @@ N2_FIGURES = (
 PRIMARY_2FE_FIGURES = (
     "energy_ladder.png",
     "convergence_to_final_energy.png",
+    "dmrg_discarded_weight.png",
     "representation_size_vs_error.png",
     "sampler_closeout.png",
     "resources_vs_error.png",
