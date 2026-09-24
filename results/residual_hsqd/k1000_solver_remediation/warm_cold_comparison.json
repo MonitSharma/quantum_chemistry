@@ -1,0 +1,46 @@
+{
+  "100": {
+    "both_converged": true,
+    "cold_energy": -116.32894235282394,
+    "cold_matvecs": 201,
+    "cold_residual": 9.662359755011168e-14,
+    "cold_wall": 0.030824374873191118,
+    "warm_energy": -116.32894235282394,
+    "warm_matvecs": 201,
+    "warm_residual": 8.370039517735222e-14,
+    "warm_wall": 0.03103341697715223
+  },
+  "1000": {
+    "both_converged": true,
+    "cold_energy": -116.32894235676153,
+    "cold_matvecs": 201,
+    "cold_residual": 1.3161206509289995e-13,
+    "cold_wall": 0.03901333315297961,
+    "warm_energy": -116.32894235676154,
+    "warm_matvecs": 201,
+    "warm_residual": 8.052673577417219e-14,
+    "warm_wall": 0.039241041988134384
+  },
+  "250": {
+    "both_converged": true,
+    "cold_energy": -116.32894235282394,
+    "cold_matvecs": 201,
+    "cold_residual": 1.270515113932542e-13,
+    "cold_wall": 0.03223441704176366,
+    "warm_energy": -116.32894235282386,
+    "warm_matvecs": 201,
+    "warm_residual": 1.3246265253902838e-13,
+    "warm_wall": 0.03256550012156367
+  },
+  "500": {
+    "both_converged": true,
+    "cold_energy": -116.32894235282401,
+    "cold_matvecs": 201,
+    "cold_residual": 1.3561686125376755e-13,
+    "cold_wall": 0.03619799995794892,
+    "warm_energy": -116.32894235282406,
+    "warm_matvecs": 201,
+    "warm_residual": 1.2212129845081825e-13,
+    "warm_wall": 0.036100999917835
+  }
+}

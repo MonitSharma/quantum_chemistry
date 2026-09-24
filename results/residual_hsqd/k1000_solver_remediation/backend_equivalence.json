@@ -1,0 +1,55 @@
+{
+  "K1000_core": {
+    "backends": [
+      {
+        "backend": "dense_numba",
+        "eigenvector_overlap_abs": null,
+        "energy_Eh": -116.3289423528178,
+        "energy_error_vs_dense_Eh": 0,
+        "matrix_symmetry_max_abs": 0.0,
+        "pass": true,
+        "residual_norm_Eh": 7.568580880729395e-14
+      },
+      {
+        "backend": "csr_numba",
+        "eigenvector_overlap_abs": 1.0000000000000002,
+        "energy_Eh": -116.32894235281773,
+        "energy_error_vs_dense_Eh": 7.105427357601002e-14,
+        "matrix_symmetry_max_abs": null,
+        "pass": true,
+        "residual_norm_Eh": 1.7714529617617881e-13
+      },
+      {
+        "backend": "sparse_connected",
+        "eigenvector_overlap_abs": 1.0,
+        "energy_Eh": -116.32894235281779,
+        "energy_error_vs_dense_Eh": 1.4210854715202004e-14,
+        "matrix_symmetry_max_abs": null,
+        "pass": true,
+        "residual_norm_Eh": 2.1267097570253976e-13
+      }
+    ],
+    "core_hash": "b5fda58727e63135567bae926624c60a11812367ebce81a79e6e3d9fd6f03f81",
+    "reference_backend": "dense_numba"
+  },
+  "oracle_access": false,
+  "overall_pass": true,
+  "provider_calls": 0,
+  "schema_version": 1,
+  "status": "NUMERICAL_EQUIVALENCE_PASS",
+  "thresholds": {
+    "energy_abs_error_Eh": 1e-10,
+    "matrix_symmetry_max_abs": 1e-12,
+    "residual_norm_Eh": 1e-09
+  },
+  "toy_reference": {
+    "all_four_backends_tested": true,
+    "basis_size": 19,
+    "cached_direct_matrix_and_nested_slice_checked": true,
+    "cold_warm_energy_equivalence_checked": true,
+    "eigenvector_overlap_up_to_global_sign_checked": true,
+    "matrix_symmetry_checked": true,
+    "rectangular_block_slice_checked": true,
+    "support_prefix_invariant_checked": true
+  }
+}

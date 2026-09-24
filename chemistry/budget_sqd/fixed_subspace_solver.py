@@ -192,6 +192,13 @@ class ExactJointSCIResult:
     peak_python_allocated_bytes: int | None = None
     peak_rss_sampling_interval_ms: float | None = None
     peak_rss_sampling_method: str | None = None
+    backend_name: str = "legacy_auto"
+    matrix_build_seconds: float | None = None
+    eigensolver_iterations: int | None = None
+    matrix_nnz: int | None = None
+    matrix_bytes: int | None = None
+    ncv: int | None = None
+    warm_start_used: bool = False
 
 def solve_exact_joint_subspace(
     determinants: Sequence[Determinant],
@@ -201,6 +208,8 @@ def solve_exact_joint_subspace(
     nelec: Tuple[int, int],
     tolerance: float = 1e-8,
     dense_limit: int = 500,
+    backend: str = "legacy_auto",
+    initial_vector: np.ndarray | None = None,
 ) -> ExactJointSCIResult:
     """
     Primary matched solver.
@@ -210,6 +219,23 @@ def solve_exact_joint_subspace(
         raise ValueError("tolerance must be a finite positive number")
     if not isinstance(dense_limit, int) or dense_limit <= 0:
         raise ValueError("dense_limit must be a positive integer")
+    if backend != "legacy_auto":
+        from .projected_solver_backends import BACKENDS, solve_projected
+        if backend not in BACKENDS:
+            raise ValueError(f"backend must be 'legacy_auto' or one of {BACKENDS}")
+        norb = h1e.shape[0]
+        solved = solve_projected(determinants,norb,h1e,eri,ecore,nelec,backend=backend,
+                                 tolerance=tolerance,v0=initial_vector)
+        return ExactJointSCIResult(
+            variational_energy=solved.energy,coefficients=solved.coefficients,
+            basis_size=len(determinants),wall_time_seconds=solved.wall_seconds,
+            cpu_time_seconds=solved.cpu_seconds,peak_rss_bytes=get_process_rss_bytes(),
+            residual_acceptance_tolerance=tolerance,effective_eigensolver_tolerance=tolerance,
+            residual_norm=solved.residual_norm,converged=solved.converged,
+            nonzero_count=solved.matrix_nnz,backend_name=solved.backend,
+            matrix_build_seconds=solved.matrix_build_seconds,
+            eigensolver_iterations=solved.matvec_count,matrix_nnz=solved.matrix_nnz,
+            matrix_bytes=solved.matrix_bytes,ncv=solved.ncv,warm_start_used=solved.warm_start_used)
     wall_start = time.time()
     cpu_start = time.process_time()
     rss_start = get_process_rss_bytes()
@@ -318,4 +344,5 @@ def solve_exact_joint_subspace(
         peak_python_allocated_bytes=int(peak_python_allocated),
         peak_rss_sampling_interval_ms=rss_sampler.interval_seconds * 1000.0,
         peak_rss_sampling_method="psutil_background_sampler" if rss_sampler.process is not None else "start_end_snapshot",
+        backend_name="legacy_auto",
     )
