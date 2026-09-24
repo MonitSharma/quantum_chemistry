@@ -21,6 +21,9 @@ by Git. Compact manifests, the final root-level JSON/CSV/Markdown summaries, and
 independent verification JSON are suitable for version control. Runtime stage
 workdirs and logs are ignored. See `execution_manifest.json` and `preflight.json`.
 
-Phase B must be explicitly launched later using
-`scripts/run_2fe2s_davidson_phase_b_block.sh` and its acknowledgement variable;
-the Phase A runner never invokes it.
+Phase B is an optional standalone workflow; the Phase A runner never invokes it. The completed Phase B continuation and verified safe-stop outcome are documented in `phase_B/report.md`.
+
+
+## Phase B closeout
+
+Phase B continued from the frozen Phase-A vector. Its best saved vector was independently verified and lowered the direct Rayleigh energy by only 0.0025 nEh while reducing the residual by about 7×. The run safely stopped after PySCF reported a linearly dependent Davidson trial subspace; the 1e-8 Eh residual target was not reached and conditional max_space=96 was not eligible. See [`phase_B/report.md`](phase_B/report.md) and the compact records in that directory. Phase-A artifacts remain unchanged.

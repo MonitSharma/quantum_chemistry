@@ -1,0 +1,30 @@
+{
+  "continuation_status": "STOP_PRESERVE_VERIFIED",
+  "energy_delta_vs_phase_a_eh": -2.5011104298755527e-12,
+  "energy_delta_vs_phase_a_microeh": -2.5011104298755527e-06,
+  "energy_delta_vs_phase_a_nanoeh": -0.0025011104298755527,
+  "energy_variance_eh2": 9.731642527275594e-15,
+  "fresh_verification_path": "/home/hclau/quantum_chemistry/results/2fe2s_davidson_issue239_reproduction/phase_B/verification/best_state/publication_state_verification.json",
+  "norm2": 0.9999999999999993,
+  "rayleigh_energy_eh": -116.60560912042881,
+  "rdm_direct_abs_difference_eh": 3.979039320256561e-13,
+  "rdm_energy_eh": -116.60560912042841,
+  "residual_norm_eh": 9.864908781775731e-08,
+  "residual_reduction_factor_vs_phase_a": 6.9960684470525445,
+  "residual_reduction_percent_vs_phase_a": 85.7062576278638,
+  "residual_target_reached": false,
+  "schema_version": 1,
+  "source": "B64 block 003 partial endpoint",
+  "spin_square": 5.963512644759244e-11,
+  "vector_path": "/home/hclau/quantum_chemistry/results/2fe2s_davidson_issue239_reproduction/phase_B/maxspace64/block_003/attempt_001/fci_ritz_vector.npy",
+  "vector_sha256": "1afb972c2f3b8e255e9f55b8a9d095b30705511b1497741e9117817b39e2f347",
+  "verification_checks": {
+    "fcidump_hash": true,
+    "norm": true,
+    "phase_a_unchanged": true,
+    "rdm_direct_energy": true,
+    "vector_hash": true
+  },
+  "verification_wall_s": 159.2548325061798,
+  "verified_at": "2026-09-24T16:36:33.292050+00:00"
+}

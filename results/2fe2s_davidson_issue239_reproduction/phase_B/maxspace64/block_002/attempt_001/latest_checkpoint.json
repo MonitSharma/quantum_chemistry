@@ -1,0 +1,16 @@
+{
+  "checkpoint_every": 8,
+  "checkpoint_saves": 4,
+  "cycle": 31,
+  "delta_energy_eh": 0.0,
+  "elapsed_s": 3295.8097174167633,
+  "energy_eh": -116.60560912042878,
+  "fresh_start_next": false,
+  "residual_norm_eh": 1.6845427728837703e-07,
+  "save_and_hash_wall_s": 11.799915075302124,
+  "schema_version": "2fe2s-fci-callback-checkpoint/v1",
+  "space": 32,
+  "vector_bytes": 1922992256,
+  "vector_path": "/home/hclau/quantum_chemistry/results/2fe2s_davidson_issue239_reproduction/phase_B/maxspace64/block_002/attempt_001/latest_checkpoint.npy",
+  "vector_sha256": "7861eacc7ff7a92a44974ce668d7f35e7376e259575b6276ae804a470d13c132"
+}
