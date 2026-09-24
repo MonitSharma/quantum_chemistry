@@ -49,7 +49,13 @@ if [[ "$(printenv DRY_RUN || true)" == 1 ]]; then
 fi
 exec 9>"$RUN/.launch.lock"
 flock -n 9 || { echo "launch lock held" >&2; exit 40; }
-[[ ! -e "$RUN/logs/nohup.log" ]] || { echo "nohup log already exists; refusing to overwrite/relaunch" >&2; exit 41; }
+if [[ -e "$RUN/logs/nohup.log" && -e "$RUN/job.pid" ]]; then
+  OLD_PID=$(cat "$RUN/job.pid")
+  if ps -p "$OLD_PID" -o args= 2>/dev/null | grep -Fq "$RUNNER"; then
+    echo "recorded Phase A process is still running: $OLD_PID" >&2; exit 41
+  fi
+  echo "resuming from saved stage checkpoints; appending to existing nohup log"
+fi
 export OMP_NUM_THREADS=64 MKL_NUM_THREADS=64 OPENBLAS_NUM_THREADS=64 NUMEXPR_NUM_THREADS=64 PYSCF_MAX_MEMORY=450000
 "$REPO/.venv-2fe2s-davidson-repro/bin/python" - <<'PY' > "$RUN/environment.txt"
 import os,sys,numpy,scipy,h5py,pyscf
@@ -80,8 +86,7 @@ d.update(status="PHASE_A_RUNNING",phase_A_launched=True,phase_B_launched=False,r
  cpu_binding=cpu,memory_policy="interleave=all",mem_available_kb_at_launch=int(sys.argv[4]),disk_available_bytes_at_launch=int(sys.argv[5]),
  launch_command=f"nohup numactl --physcpubind={cpu['cpu_list']} --interleave=all bash /home/hclau/quantum_chemistry/scripts/run_2fe2s_davidson_issue239_reproduction.sh",
  thread_environment={"OMP_NUM_THREADS":"64","MKL_NUM_THREADS":"64","OPENBLAS_NUM_THREADS":"64","NUMEXPR_NUM_THREADS":"64","PYSCF_MAX_MEMORY":"450000"})
-p.write_text(json.dumps(d,indent=2,sort_keys=True)+"
-")
+p.write_text(json.dumps(d,indent=2,sort_keys=True)+chr(10))
 PY
 sleep 3
 if ! kill -0 "$PID" 2>/dev/null; then echo "launch process exited; inspect nohup log" >&2; tail -80 "$RUN/logs/nohup.log" >&2; exit 42; fi

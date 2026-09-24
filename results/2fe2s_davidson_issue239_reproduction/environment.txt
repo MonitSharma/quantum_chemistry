@@ -1,10 +1,11 @@
-Dedicated reproduction environment, separate from the existing DMRG project venv:
-Python 3.12.3
-numpy==2.5.1
-scipy==1.18.0
-h5py==3.14.0
-pyscf==2.14.0
-
-Runtime threading: OMP_NUM_THREADS=64, MKL_NUM_THREADS=64,
-OPENBLAS_NUM_THREADS=64, NUMEXPR_NUM_THREADS=64, PYSCF_MAX_MEMORY=450000.
-The full launch environment is captured in ignored logs/launch_environment.txt.
+python 3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]
+numpy 2.5.1
+scipy 1.18.0
+h5py 3.14.0
+pyscf 2.14.0
+OMP_NUM_THREADS=64
+MKL_NUM_THREADS=64
+OPENBLAS_NUM_THREADS=64
+NUMEXPR_NUM_THREADS=64
+PYSCF_MAX_MEMORY=450000
+pyscf_threads 64
