@@ -9,12 +9,14 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass
 import hashlib
 import json
+import time
 from typing import Any, Mapping, Sequence
 
 import numpy as np
 
 from .determinants import Determinant, hash_determinant_set
 from .external_residual import ExternalResidualResult
+from .dynamic_sci import connected_determinants
 
 FEATURE_SCHEMA_VERSION = "residual-features-v1"
 _FORBIDDEN_KEYS = {
@@ -96,6 +98,31 @@ def _excitation_class(det: Determinant, core: Sequence[Determinant]) -> str:
         return "alpha_beta_double"
     return "other_connected"
 
+def _class_name(rank: int, da: int, db: int) -> str:
+    if rank==1: return "alpha_single" if da else "beta_single"
+    return "alpha_alpha_double" if da==2 else "beta_beta_double" if db==2 else "alpha_beta_double"
+
+def _indexed_excitation_classes(candidates: Sequence[Determinant], core: Sequence[Determinant], norb: int):
+    """Build nearest-parent classes by traversing connected targets once per core parent.
+
+    External residual candidates are all connected to at least one core parent.
+    Updating their best ``(rank, da, db)`` key reproduces the legacy all-core
+    minimum exactly, while replacing O(n_candidates*n_core) comparisons with
+    O(sum connected determinants from core) dictionary lookups.
+    """
+    index={det:i for i,det in enumerate(candidates)}
+    best=[None]*len(candidates)
+    for parent in core:
+        for target in connected_determinants(parent,norb):
+            k=index.get(target)
+            if k is None: continue
+            da=(target.alpha^parent.alpha).bit_count()//2
+            db=(target.beta^parent.beta).bit_count()//2
+            key=(da+db,da,db)
+            if best[k] is None or key<best[k]: best[k]=key
+    return [_class_name(*key) if key is not None else _excitation_class(det,core)
+            for det,key in zip(candidates,best)]
+
 
 def compress_external_residual(
     result: ExternalResidualResult,
@@ -104,6 +131,7 @@ def compress_external_residual(
     norb: int,
     nelec: tuple[int, int],
     hamiltonian_hash: str | None = None,
+    _timings: dict[str, float] | None = None,
 ) -> ResidualFeatureArtifact:
     """Compress determinant-level external residuals into aggregate moments.
 
@@ -140,14 +168,22 @@ def compress_external_residual(
     classes = {name: 0.0 for name in (
         "alpha_single", "beta_single", "alpha_alpha_double",
         "beta_beta_double", "alpha_beta_double", "other_connected")}
-    for det, weight in zip(result.candidate_determinants, weights):
+    class_start=time.perf_counter()
+    class_names=_indexed_excitation_classes(result.candidate_determinants,core,norb)
+    class_s=time.perf_counter()-class_start
+    agg_s=0.0
+    for det, weight, class_name in zip(result.candidate_determinants, weights,class_names):
+        tick = time.perf_counter()
         ao = np.fromiter(((det.alpha >> p) & 1 for p in range(norb)), dtype=np.float64, count=norb)
         bo = np.fromiter(((det.beta >> p) & 1 for p in range(norb)), dtype=np.float64, count=norb)
         alpha += weight * ao
         beta += weight * bo
         apair += weight * np.outer(ao, ao)
         bpair += weight * np.outer(bo, bo)
-        classes[_excitation_class(det, core)] += float(weight)
+        agg_s += time.perf_counter() - tick
+        classes[class_name] += float(weight)
+    if _timings is not None:
+        _timings.update(occupation_pair_seconds=agg_s, excitation_classification_seconds=class_s)
     definition = (
         ("weight", "|r_D|^2 / sum_D |r_D|^2; all zeros when norm is zero"),
         ("moments", "weighted n_p and n_p*n_q, including diagonal p=q"),
@@ -180,3 +216,11 @@ def compress_external_residual(
     )
     validate_public_feature_payload(artifact.to_dict())
     return artifact
+
+def compress_external_residual_profiled(*args, **kwargs):
+    """Return canonical v1 artifact plus compression phase timings."""
+    timings: dict[str, float] = {}
+    start = time.perf_counter()
+    artifact = compress_external_residual(*args, _timings=timings, **kwargs)
+    timings["feature_compression_seconds"] = time.perf_counter() - start
+    return artifact, timings

@@ -12,6 +12,7 @@ from .determinants import Determinant
 from .half_space import SpinString
 from .half_space_decoder import SpinSampleStream
 from .residual_features import ResidualFeatureArtifact
+from .residual_move_scores import edge_score, normalized_move_weights
 
 
 @dataclass(frozen=True)
@@ -26,30 +27,34 @@ class HalfSpaceProposal:
 def _sample_feature_spin(reference_bits: Sequence[int], *, samples: int, norb: int,
                          nelec: int, marginal: tuple[float, ...],
                          pair_moments: tuple[tuple[float, ...], ...],
-                         rng: np.random.Generator) -> tuple[int, ...]:
+                         rng: np.random.Generator, features: ResidualFeatureArtifact | None = None,
+                         spin: str | None = None,
+                         reference_sequence: Sequence[int] | None = None) -> tuple[int, ...]:
     if not reference_bits:
         raise ValueError("at least one declared core reference spin string is required")
     if samples < 0:
         raise ValueError("samples must be non-negative")
+    # The compatibility arguments remain for callers; scoring itself is shared
+    # with the coherent circuit builder through edge_score().
     marginal_array = np.asarray(marginal, dtype=float)
     pair_array = np.asarray(pair_moments, dtype=float)
     output: list[int] = []
-    for _ in range(samples):
-        bits = int(reference_bits[int(rng.integers(len(reference_bits)))])
+    if reference_sequence is not None and len(reference_sequence) != samples:
+        raise ValueError("reference sequence length must equal samples")
+    for index in range(samples):
+        bits = int(reference_sequence[index] if reference_sequence is not None
+                   else reference_bits[int(rng.integers(len(reference_bits)))])
         SpinString(bits).validate(norb, nelec)
         occupied = [p for p in range(norb) if (bits >> p) & 1]
         virtual = [p for p in range(norb) if not ((bits >> p) & 1)]
         if occupied and virtual:
             moves = [(i, j) for i in occupied for j in virtual]
-            scores = []
-            for i, j in moves:
-                cooccupied_support = [q for q in occupied if q != i]
-                pair_support = (float(np.mean([pair_array[j, q] for q in cooccupied_support]))
-                                if cooccupied_support else 0.0)
-                target_weight = 0.5 * marginal_array[j] + 0.5 * pair_support
-                scores.append(max(1e-12, (1.0 - marginal_array[i]) * target_weight))
-            scores = np.asarray(scores, dtype=float)
-            scores /= scores.sum()
+            raw = ([edge_score(features, bits, spin or "", i, j) for i, j in moves]
+                   if features is not None else
+                   [(1.0 - marginal_array[i]) * (0.5 * marginal_array[j] + 0.5 *
+                    (float(np.mean([pair_array[j, q] for q in occupied if q != i]))
+                     if len(occupied) > 1 else 0.0)) for i, j in moves])
+            scores = normalized_move_weights(raw)
             i, j = moves[int(rng.choice(len(moves), p=scores))]
             bits = bits ^ (1 << i) ^ (1 << j)
         SpinString(bits).validate(norb, nelec)
@@ -63,6 +68,7 @@ def propose_matched_feature_classical(
     *,
     samples_per_spin: int,
     seed: int,
+    reference_manifest=None,
 ) -> HalfSpaceProposal:
     """Sample particle-number-preserving spin strings using aggregate features.
 
@@ -87,11 +93,13 @@ def propose_matched_feature_classical(
     alpha_samples = _sample_feature_spin(
         a_refs, samples=samples_per_spin, norb=features.norb, nelec=features.nelec[0],
         marginal=features.alpha_marginals, pair_moments=features.alpha_pair_moments,
-        rng=np.random.default_rng(a_seed))
+        rng=np.random.default_rng(a_seed), features=features, spin="alpha",
+        reference_sequence=None if reference_manifest is None else reference_manifest.alpha)
     beta_samples = _sample_feature_spin(
         b_refs, samples=samples_per_spin, norb=features.norb, nelec=features.nelec[1],
         marginal=features.beta_marginals, pair_moments=features.beta_pair_moments,
-        rng=np.random.default_rng(b_seed))
+        rng=np.random.default_rng(b_seed), features=features, spin="beta",
+        reference_sequence=None if reference_manifest is None else reference_manifest.beta)
     metadata = (("feature_hash", features.feature_hash),
                 ("core_hash", features.core_hash),
                 ("moves_per_sample", 1),
