@@ -72,7 +72,7 @@ def embed_all(core_dets,core,env,norb):
 def core_fci(path,manifest,h1,eri,ecore):
  from pyscf import fci
  from pyscf.fci import cistring,spin_op
- core=manifest["canonical_orbitals"]; nc=len(core); na=manifest["nalpha_core"]; nb=manifest["nbeta_core"]
+ core=manifest["canonical_orbitals"]; nc=len(core); na=manifest["nalpha"]; nb=manifest["nbeta"]
  he,ge,ce=__import__("chemistry.embedding.core_hamiltonian",fromlist=["frozen_environment_integrals"]).frozen_environment_integrals(
   h1,eri,ecore,core,manifest["environment_occupied_doubly"])
  dim=math.comb(nc,na)*math.comb(nc,nb)
