@@ -20,7 +20,8 @@ export EXPECTED_FCIDUMP_SHA256="$EXPECTED"
 printf '%s\n' "phase_a_started=$(date -Is)" "repo_commit=$(git rev-parse HEAD)" "fcidump=$FCIDUMP" "fcidump_sha256=$EXPECTED" "threads=64" "PYSCF_MAX_MEMORY=450000" "cpu_affinity=$(taskset -pc $$ 2>&1)" "numa=$(numactl --show 2>&1 | tr '\n' ';')" > "$RUN/current_stage.txt"
 run_continuation() {
   local label="$1" maxcycle="$2" checkpoint_every="$3" input="$4"
-  local basedir="$RUN/phase_A/$label" attempt="$basedir/attempt_001" prev latest completed left out
+  local basedir="$RUN/phase_A/$label" prev latest completed left out
+  local attempt="$basedir/attempt_001"
   mkdir -p "$basedir"
   if [[ -f "$basedir/complete.json" ]]; then return; fi
   if [[ -e "$attempt" ]]; then

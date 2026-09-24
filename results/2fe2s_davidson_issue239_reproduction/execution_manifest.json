@@ -89,6 +89,7 @@
   },
   "current_mem_available_kib": 489297616,
   "dimension": 240374016,
+  "disk_available_bytes_at_launch": 5622928572416,
   "disk_available_bytes_prelaunch": 5626774016000,
   "dmrg_m4000_energy_eh": -116.60560651330825,
   "environment": {
@@ -138,8 +139,9 @@
   "host": "LHC-104-070",
   "launch_command": "nohup numactl --physcpubind=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69 --interleave=all bash /home/hclau/quantum_chemistry/scripts/run_2fe2s_davidson_issue239_reproduction.sh",
   "launch_note": "Launcher manifest serialization failed after detaching the child; job PID and child were independently verified alive, and the manifest was repaired. No restart occurred.",
-  "launch_pid": 3583776,
-  "launch_timestamp": "2026-09-24T08:32:40+08:00",
+  "launch_pid": 3690831,
+  "launch_timestamp": "2026-09-24T13:43:45+08:00",
+  "mem_available_kb_at_launch": 513352260,
   "mem_available_kb_prelaunch": 513375088,
   "memory_policy": "interleave=all",
   "method": "PySCF direct_spin1 full-space Davidson Ritz",
@@ -149,6 +151,8 @@
     "2": 3996.58,
     "3": 3997.72
   },
+  "phase_A_completed": true,
+  "phase_A_completed_at": "2026-09-24T13:20:22.712499+00:00",
   "phase_A_launched": true,
   "phase_A_schedule": {
     "A": {
@@ -184,11 +188,11 @@
   "reference_energy_eh": -116.60560912042631,
   "reference_license": "No license file found; execute upstream scripts in separate checkout, do not copy them.",
   "reference_residual_eh": 6.901557706123275e-07,
-  "repo_commit_at_launch": "ed09fee88028e45c8456dccbdcc552038dc0ca5d",
+  "repo_commit_at_launch": "21aefd91bdb8718b9b72031fa205c41c8a09761e",
   "repository_commit_before_work": "e3dc498addfe55a6a569f58d454dbc9f6ebc5c67",
   "run_root": "/home/hclau/quantum_chemistry/results/2fe2s_davidson_issue239_reproduction",
   "schema_version": 1,
-  "status": "PHASE_A_RUNNING",
+  "status": "PHASE_A_COMPLETE",
   "thread_diagnostics_at_2026-09-24T08:36+08:00": {
     "cpu_affinity_physical_cpus": 64,
     "interpretation": "Thread pools create more Linux threads than assigned cores, but at sample time observed CPU use was about 31 cores and affinity excludes SMT/logical siblings. This is a potential oversubscription signal to monitor; published thread env is being preserved.",
@@ -207,5 +211,6 @@
     "OMP_NUM_THREADS": "64",
     "OPENBLAS_NUM_THREADS": "64",
     "PYSCF_MAX_MEMORY": "450000"
-  }
+  },
+  "verification_path": "/home/hclau/quantum_chemistry/results/2fe2s_davidson_issue239_reproduction/verification/publication_state_verification.json"
 }
