@@ -9,6 +9,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import subprocess
 import time
 from pathlib import Path
 from typing import Any
@@ -119,6 +120,8 @@ def prepare_science(root:Path,output:Path)->dict:
     root=root.resolve(); output=output.resolve()
     if (output/'rows').exists() and any((output/'rows').rglob('*.json')):
         raise RuntimeError('science rows already exist; preparation must not rewrite frozen experiment inputs')
+    if (output/'proposal_freeze.json').exists():
+        raise RuntimeError('proposal freeze already exists; never regenerate or replace frozen supports')
     amendment=json.loads((root/'research/2fe2s/hybrid/RESIDUAL_HSQD_K1000_EXECUTION_PREREGISTRATION_v1_1.json').read_text())
     if amendment['primary_seeds']!=list(PRIMARY) or amendment['replication_seeds']!=list(REPLICATION): raise RuntimeError('frozen seed panels mismatch')
     system=CanonicalSystem.load(root/'results/fe2s2_classical/fe2s2_40q_rhf_basis.npz')
@@ -219,8 +222,11 @@ def execute_science(root:Path,output:Path,repo_head:str)->dict:
     root=root.resolve(); output=output.resolve(); auth_path=root/AUTH_PATH
     if not auth_path.exists(): raise RuntimeError('science authorization artifact is required')
     auth=json.loads(auth_path.read_text())
-    if auth.get('status')!='AUTHORIZED_OFFLINE_FROZEN_PANEL' or auth.get('proposal_freeze_commit') not in repo_head:
-        raise RuntimeError('authorization status/commit does not match current repository HEAD')
+    auth_content=dict(auth); auth_digest=auth_content.pop('authorization_hash',None)
+    if auth.get('status')!='AUTHORIZED_OFFLINE_FROZEN_PANEL' or auth_digest!=digest(auth_content):
+        raise RuntimeError('science authorization status/checksum is invalid')
+    ancestor=subprocess.run(['git','merge-base','--is-ancestor',auth['proposal_freeze_commit'],repo_head],cwd=root,check=False)
+    if ancestor.returncode!=0: raise RuntimeError('proposal-freeze commit is not an ancestor of current HEAD')
     freeze=json.loads((output/'proposal_freeze.json').read_text())
     validate_proposal_freeze(freeze)
     if freeze['status']!='PROPOSALS_FROZEN_NO_AUGMENTED_ENERGIES' or len(freeze['frozen_rows'])!=200:
@@ -228,6 +234,12 @@ def execute_science(root:Path,output:Path,repo_head:str)->dict:
     if auth['proposal_freeze_hash']!=freeze['proposal_freeze_hash'] or auth['core_hash']!=CORE_HASH or auth['feature_hash']!=freeze['feature_hash']:
         raise RuntimeError('authorization hashes do not match proposal freeze')
     if auth['solver_backend']!='csr_numba' or auth['solver_tolerance']!=TOL: raise RuntimeError('solver differs from authorization')
+    if auth.get('hamiltonian_sha256')!=HAMILTONIAN_HASH or auth.get('proposer_families')!=list(FAMILIES):
+        raise RuntimeError('authorization scientific settings differ from the frozen protocol')
+    if auth.get('seed_panels')!={'primary':list(PRIMARY),'replication':list(REPLICATION)} or auth.get('budgets')!=list(BUDGETS):
+        raise RuntimeError('authorization seed or budget panel mismatch')
+    if auth.get('projected_solver_sha256')!=sha256_bytes((root/'chemistry/budget_sqd/projected_solver_backends.py').read_bytes()):
+        raise RuntimeError('projected solver implementation changed after authorization')
     system=CanonicalSystem.load(root/'results/fe2s2_classical/fe2s2_40q_rhf_basis.npz')
     if system.sha256!=HAMILTONIAN_HASH: raise RuntimeError('Hamiltonian hash mismatch')
     core_payload=json.loads((output/'core_manifest.json').read_text())
@@ -237,6 +249,9 @@ def execute_science(root:Path,output:Path,repo_head:str)->dict:
         hamiltonian_hash=system.sha256,tolerance=TOL,backend='csr_numba')
     if abs(cache.core_energy-float(core_payload['energy_Eh']))>1e-10 or cache.backend_metadata['core_residual_norm']>TOL:
         raise RuntimeError('reconstructed frozen core energy/residual mismatch')
+    feature_payload=json.loads((output/'residual_features.json').read_text())
+    if feature_payload.get('feature_hash')!=freeze['feature_hash'] or core_payload.get('feature_hash')!=freeze['feature_hash']:
+        raise RuntimeError('persisted aggregate feature artifact does not match the freeze')
     allrows=[]
     for seed in SEEDS:
         ref=json.loads((output/'references'/f'{seed}.json').read_text())
