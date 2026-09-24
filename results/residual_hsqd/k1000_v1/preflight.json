@@ -1,0 +1,65 @@
+{
+  "B": [
+    100,
+    250,
+    500,
+    1000
+  ],
+  "HQC": 0,
+  "amendment": "research/2fe2s/hybrid/RESIDUAL_HSQD_K1000_EXECUTION_PREREGISTRATION_v1_1.json",
+  "branch": "2fe2s-quantum",
+  "cloud_calls": 0,
+  "commit_at_preflight": "1c482ee",
+  "core_hash": "b5fda58727e63135567bae926624c60a11812367ebce81a79e6e3d9fd6f03f81",
+  "core_size": 1000,
+  "emulator_calls": 0,
+  "execution_gate": "HOLD",
+  "external_candidate_count": null,
+  "external_residual_norm_Eh": null,
+  "feature_hash": null,
+  "full_energy_table_produced": false,
+  "gate_reasons": [
+    "K_C=1000 core matrix-free rediagonalization was interrupted for resource safety without a convergence result after more than eight minutes.",
+    "The flat conservative lower-bound projection across 200 full-study solves is 26.7 hours, above the frozen 12-hour execution envelope.",
+    "Required K=1100, 1500, and 2000 converged solver probes were not run."
+  ],
+  "hamiltonian_sha256": "60910788e7f606a21c7bf704b6ca43710b5e7602a39ad507b331d5999ddd26ba",
+  "hardware_calls": 0,
+  "oracle_access": false,
+  "primary_seeds": [
+    20261001,
+    20261002,
+    20261003
+  ],
+  "provider_calls": 0,
+  "replication_seeds": [
+    20261004,
+    20261005,
+    20261006,
+    20261007,
+    20261008,
+    20261009,
+    20261010
+  ],
+  "repository_audit": {
+    "branch": "2fe2s-quantum",
+    "commit_at_preflight": "1c482ee",
+    "historical_pre_quantum_source_hash_mismatches": [
+      "chemistry/budget_sqd/matched_feature_proposer.py",
+      "chemistry/budget_sqd/residual_features.py"
+    ],
+    "k1000_erratum_v1_1_sha256": "c8f82c818e356f15cd2ac7d988f70450eb00d0000f453d5a776000891bcf9ea9",
+    "k1000_execution_freeze_sha256": "1b459aafd524df1410cd0218706ef6a7d112ca688fead7ab0dd4f09cb39c5672",
+    "mismatch_explanation": "These two files changed in commit 485a4da when the quantum stage was implemented. The v1 quantum-stage amendment source hashes match both current files; no unexplained current-v1 source mismatch.",
+    "original_preregistration_sha256": "071596cc53145ee355ca79fee7be381fc9830af43716414a7d4c60acca64a573",
+    "pinned_hamiltonian_sha256": "60910788e7f606a21c7bf704b6ca43710b5e7602a39ad507b331d5999ddd26ba",
+    "quantum_stage_preregistration_sha256": "079e2d10e1ea704a0cfb6b1d69a5252de87d0ed0c8c75489201033bcf4f84936",
+    "worktree_at_preflight": "implementation and tests uncommitted; exact source hashes checked against v1.1 erratum",
+    "worktree_before_task": "clean"
+  },
+  "retained_full_cas_access": false,
+  "schema_version": 1,
+  "solver_probes_completed": [],
+  "status": "PREFLIGHT_HOLD",
+  "tracker_239_access": false
+}

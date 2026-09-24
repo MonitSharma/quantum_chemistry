@@ -1,0 +1,37 @@
+{
+  "status": "PREFLIGHT_HOLD",
+  "machine_physical_memory_bytes": 38654705664,
+  "core_construction": {
+    "K_C": 1000,
+    "method": "fixed-iteration ASCI proposal generation",
+    "seed": 0,
+    "search_size": 500,
+    "iterations": 1,
+    "returned_items": 1000,
+    "unique_items": 1000,
+    "core_hash": "b5fda58727e63135567bae926624c60a11812367ebce81a79e6e3d9fd6f03f81",
+    "wall_seconds": 49.01343800011091,
+    "cpu_seconds": 48.808182,
+    "peak_rss_bytes": 84639744
+  },
+  "core_rediagonalization": {
+    "basis_size": 1000,
+    "route": "matrix-free LinearOperator + eigsh",
+    "wall_time_lower_bound_seconds": 480,
+    "status": "interrupted_without_convergence_result",
+    "projected_residual_norm": null,
+    "peak_rss_bytes": null
+  },
+  "external_residual_construction": "not_started_core_solver_not_completed",
+  "feature_compression": "not_started",
+  "proposal_streams": "not_started",
+  "K_1100_1500_2000_resource_probes": "not_started",
+  "full_solver_calls_estimate": 200,
+  "frozen_full_study_wall_limit_seconds": 43200,
+  "conservative_flat_cost_projection_seconds": 96000,
+  "execution_gate": "HOLD",
+  "gate_reason": "The required K=1000 core matrix-free rediagonalization did not return a convergence result after more than eight minutes. Repeating even that observed lower-bound cost across 200 augmented solves exceeds the frozen 12-hour envelope, and the three required augmented matrix-free probes could not be completed safely.",
+  "oracle_access": false,
+  "provider_calls": 0,
+  "hardware_calls": 0
+}
