@@ -16,3 +16,8 @@ classical MPS references to SQD/quantum-sampling questions.
 Large MPS files and scratch trees are intentionally not committed. Compact
 configuration, probe, history snapshots, reports, and replay certificates are
 linked from the guide and `results/`.
+
+
+## Full-space Davidson reference
+
+The separate full-space Davidson Phase A/B record provides an explicit CI-vector benchmark alongside this MPS ladder. Phase B reduced the Phase-A residual about sevenfold, then stopped safely when PySCF found a linearly dependent trial subspace; it did not meet the `1e−8 Ha` residual target. See the [Phase B report](../../results/2fe2s_davidson_issue239_reproduction/phase_B/report.md), [trajectory](../figures/davidson_phase_b_progress.png), and [resource plot](../figures/davidson_phase_b_block_resources.png).

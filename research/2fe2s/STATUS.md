@@ -45,3 +45,10 @@ separate MPS study does not change the frozen Phase 1 FCI disposition.
 The older FCI certificate's `e95634…` hash is reproduced by converting the
 `bd6ef…` FCIDUMP from LF to CRLF; the exact integral comparison is recorded in
 the [Hamiltonian reconciliation](../../results/2fe2s_hamiltonian_reconciliation/README.md).
+
+
+## Later full-space Davidson follow-up
+
+The canonical Phase-1 `direct_spin0` disposition above remains preserved. A later, separate Phase-A run exactly reproduced QAT issue #239 from the canonical FCIDUMP; controlled Phase B then continued that explicit `direct_spin1` vector. The best fresh-verified Phase-B Rayleigh value is `−116.60560912042881 Eh` with residual `9.8649e−8 Ha`, norm² `0.9999999999999993`, RDM/direct difference `3.98e−13 Ha`, and ⟨S²⟩ `5.96e−11`. The energy shift from Phase A is only `−2.50e−12 Ha`; the material gain is the roughly sevenfold residual reduction.
+
+Phase B completed two 32-update max-space-64 blocks and eight updates of block 3 before PySCF reported a linearly dependent trial subspace. A fresh restart returned zero updates, so the workflow stopped safely. The `1e−8 Ha` residual target was not met. Max-space-96 was not launched because the specified B64 stall/cap condition was not satisfied. Phase A and the Hamiltonian remain unchanged. Full compact record: [Phase B report](../../results/2fe2s_davidson_issue239_reproduction/phase_B/report.md).

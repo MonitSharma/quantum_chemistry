@@ -13,8 +13,12 @@ All tables use the accepted external classical HCI value, `−116.605425 Ha`, as
 
 | Method | Energy (Ha) | Δ ref (mHa) | Variational? | Converged? | Scale | Runtime | Status |
 |---|---:|---:|---|---|---|---|---|
-| PySCF direct-spin-0 FCI replay | −116.6056089912 | −0.184 | Yes | No | Full CAS | HPC metadata in manifest | Best certified project result |
-| DMRG / block2 | −116.6051498552 | +0.275 | Yes | No | M=1000 | Not recorded | Strong diagnostic |
+| Phase B PySCF direct-spin-1 Davidson | −116.60560912042881 | −0.184120 | Yes | No; residual `9.8649e−8 Ha` | Full CAS; 72 recorded updates | 2.02 h; peak RSS 128.7 GiB | Best independently rechecked explicit state; stopped on linear dependence before target |
+| Phase A / QAT issue #239 exact-hash reproduction | −116.60560912042631 | −0.184120 | Yes | No; residual `6.9016e−7 Ha` | Full CAS | See Phase B manifest | Frozen starting vector; unchanged |
+| PySCF direct-spin-0 FCI replay | −116.60560899122787 | −0.183991 | Yes | No; residual `9.5242e−5 Ha` | Full CAS | HPC metadata in manifest | Earlier certified project state |
+| DMRG / Block2 M=4000 | −116.60560651330825 | −0.181513 | Yes | Cycle-converged | M=4000 | 3.59 h; peak RSS 183.3 GiB | Finite-M result; final checkpoint replay not recorded |
+
+Phase B lowered the Phase-A Rayleigh value by only `2.5011e−12 Ha` (`0.002501 nEh`), but reduced its residual about sevenfold. Fresh verification passed the Hamiltonian/vector hashes, norm², RDM/direct agreement (`3.98e−13 Ha`), and spin check. Block 3 stopped after eight updates on a linearly dependent trial subspace; a restart added zero updates. The residual target `1e−8 Ha` was not reached. B96 was not eligible under the prescribed gate. See the [Phase B report](../../results/2fe2s_davidson_issue239_reproduction/phase_B/report.md).
 
 ## 3. Selected-CI calculations
 

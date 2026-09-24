@@ -28,17 +28,21 @@ That is large enough to make ordinary dense diagonalization impossible, while st
 
 ## C. Current answer
 
-| Quantity | Value |
-|---|---|
-| Certified Rayleigh energy | **`-116.60560899122787 Ha`** |
-| HCI benchmark | `-116.605425 Ha` |
-| Improvement below HCI | **`0.183991 mHa`** |
-| Independent replay residual | `9.5242e-5 Ha` |
-| Variational | Yes |
-| Solver converged | No |
-| CI vector retained | Yes, server-side and hash-linked |
+The project retains multiple distinct full-space states. The project direct-spin-0 certificate remains at `−116.60560899122787 Ha` with residual `9.5242e−5 Ha`. The exact-hash QAT issue #239 Phase-A reproduction is a separate `direct_spin1` vector at `−116.60560912042631 Ha`, residual `6.9016e−7 Ha`. Controlled Phase B continued from that frozen vector and produced the current lowest independently rechecked Rayleigh value:
 
-We have established a normalized trial state whose independently evaluated Rayleigh quotient lies below the accepted HCI benchmark. This is a rigorous one-sided variational statement, but not an exact eigenvalue or two-sided FCI error bound.
+| Quantity | Phase B value |
+|---|---|
+| Rayleigh energy | **`−116.60560912042881 Ha`** |
+| Difference vs Phase A | `−2.5011e−12 Ha` (`−0.002501 nEh`; very small) |
+| Residual | `9.8649e−8 Ha` (about 7× lower than Phase A) |
+| Variance | `9.7316e−15 Ha²` |
+| Norm² | `0.9999999999999993` |
+| RDM/direct difference | `3.98e−13 Ha` |
+| ⟨S²⟩ | `5.96e−11` |
+| Solver / target | Solver not converged; `1e−8 Ha` residual target not reached |
+| Terminal vector | Server-side; SHA-256 `1afb972c…` |
+
+The vector is a one-sided variational upper bound, not an exact eigenvalue or two-sided FCI enclosure. Phase B completed two 32-update B64 blocks, then eight updates of block 3 before PySCF reported a linearly dependent trial subspace; a fresh restart produced zero updates. The workflow stopped safely. B96 was not run because neither two consecutive completed stall candidates nor the four-block cap had been reached. See the [Phase B closeout report](../../results/2fe2s_davidson_issue239_reproduction/phase_B/report.md).
 
 ## DMRG and quantum bridge
 
@@ -56,16 +60,18 @@ plan](hybrid/HELIOS_CORE_EMBEDDING_PLAN.md) details the quantum stage.
 
 | Method | Best energy (Eh) | Scale | Outcome |
 |---|---:|---|---|
-| FCI / Davidson | **`-116.6056089912`** | Full CAS | Best certified variational result; residual not converged |
-| DMRG / Block2 | `-116.6056065133` | M=1000→2000→4000 | M=4000 cycle-converged after 10 sweeps; final checkpoint not independently replayed; see the [MPS ladder](classical/BLOCK2_DMRG_LADDER.md) |
-| OrbOpt selected CI | `-116.5789050364` | 53,158 determinants | Converged selected space; superseded by full-CAS result |
-| Dice / SHCI | `-116.5277641310` | 1,573,366 determinants | Memory-limited |
-| BUDGET-SQD recovery | `-116.4213899080` | K=25,000 | Negative support/recovery result |
-| HI-VQE | `-116.6046821` | External QAT reference | Comparison point, not our result |
+| Phase B `direct_spin1` Davidson | **`−116.60560912042881`** | Full 240M-determinant CAS | Best rechecked Rayleigh state; residual `9.8649e−8 Ha`; safely stopped on linear dependence before target |
+| Phase A / QAT issue #239 | `−116.60560912042631` | Full CAS | Exact-hash reproduction; frozen vector unchanged |
+| Project `direct_spin0` FCI | `−116.60560899122787` | Full CAS | Independent replay; residual `9.5242e−5 Ha` |
+| DMRG / Block2 | `−116.6056065133` | M=1000→2000→4000 | M=4000 cycle-converged after 10 sweeps; final checkpoint not independently replayed; see the [MPS ladder](classical/BLOCK2_DMRG_LADDER.md) |
+| OrbOpt selected CI | `−116.5789050364` | 53,158 determinants | Converged selected space; superseded by full-space results |
+| Dice / SHCI | `−116.5277641310` | 1,573,366 determinants | Memory-limited |
+| BUDGET-SQD recovery | `−116.4213899080` | K=25,000 | Negative support/recovery result |
+| HI-VQE | `−116.6046821` | External QAT reference | Comparison point, not our result |
 
 ## E. What did we learn?
 
-- Full CAS is tractable on the available CPU/HPC configuration, but the eigensolver residual remains open.
+- Full CAS is tractable on the available CPU/HPC configuration. The Phase B residual is materially smaller, but the eigensolver target remains open after a linear-dependency stop.
 - Orbital optimization can substantially improve compact selected spaces.
 - Near-Gaussian and fixed-budget samplers missed important correlated support.
 - Strong classical controls exceeded the apparent sampling advantage.
@@ -87,7 +93,9 @@ For the research plan, reproduction instructions, and lane summaries, see [STATU
 These six figures are the programme-level visual summary; regenerate them with `python scripts/analysis/generate_2fe_primary_figures.py`. The larger historical plot inventory remains archived in its original result directories.
 
 - [Energy ladder](figures/energy_ladder.png)
-- [Convergence toward final energy](figures/convergence_to_final_energy.png)
+- [Convergence toward the best verified full-space CI value](figures/convergence_to_final_energy.png)
+- [Phase B residual and Rayleigh trajectory](figures/davidson_phase_b_progress.png)
+- [Phase B wall time and memory by block](figures/davidson_phase_b_block_resources.png)
 - [DMRG error versus discarded weight](figures/dmrg_discarded_weight.png)
 - [Representation size versus energy error](figures/representation_size_vs_error.png)
 - [Historical sampler closeout](figures/sampler_closeout.png)
