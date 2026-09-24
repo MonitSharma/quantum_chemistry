@@ -1,0 +1,11 @@
+{
+  "repository": "https://github.com/Osgood001/2fe2s-variational-benchmark",
+  "path": "/home/hclau/quantum_chem/reference/2fe2s-variational-benchmark",
+  "commit": "22c3ff682752f49159d8c1a9bc305507857ec20c",
+  "branch": "main",
+  "working_tree": "clean",
+  "license_file": null,
+  "license_note": "No LICENSE/COPYING file found; run upstream scripts in place; do not copy source into this repository.",
+  "upstream_scripts": ["code/initialize_fci_ritz.py", "code/continue_fci_checkpointed.py", "code/verify_publication_state.py"],
+  "pinned_requirements": {"numpy":"2.5.1", "scipy":"1.18.0", "h5py":"3.14.0", "pyscf":"2.14.0"}
+}

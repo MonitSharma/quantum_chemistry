@@ -1,0 +1,104 @@
+{
+  "branch": "2fe2s",
+  "cpu_plan": {
+    "cpu_ids": "to be set from discovered topology; first 16 physical IDs per NUMA node",
+    "logical_siblings_excluded": true,
+    "numa_nodes": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "physical_cores": 64,
+    "physical_cores_per_numa_node": 16
+  },
+  "dimension": 240374016,
+  "dmrg_m4000_energy_eh": -116.60560651330825,
+  "environment": {
+    "dedicated_environment": "/home/hclau/quantum_chemistry/.venv-2fe2s-davidson-repro",
+    "existing_project_venv_untouched": true,
+    "h5py": "3.14.0",
+    "numpy": "2.5.1",
+    "pyscf": "2.14.0",
+    "pyscf_max_memory_mb": 450000,
+    "python": "3.12.3",
+    "scipy": "1.18.0"
+  },
+  "fcidump_path": "/home/hclau/quantum_chemistry/results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump",
+  "fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+  "fcidump_size_bytes": 959069,
+  "header": {
+    "ECORE": 0.0,
+    "ISYM": 1,
+    "MS2": 0,
+    "NELEC": 30,
+    "NORB": 20,
+    "Nalpha": 15,
+    "Nbeta": 15,
+    "ORBSYM": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "host": "LHC-104-070",
+  "memory_policy": "numactl --interleave=all",
+  "method": "PySCF direct_spin1 full-space Davidson Ritz",
+  "phase_A_launched": false,
+  "phase_A_schedule": {
+    "A": {
+      "max_space": 14,
+      "updates": 110
+    },
+    "B1": {
+      "checkpoint_every": 1,
+      "max_space": 64,
+      "updates": 2
+    },
+    "B2": {
+      "checkpoint_every": 8,
+      "max_space": 64,
+      "updates": 16
+    },
+    "C": {
+      "checkpoint_every": 8,
+      "max_space": 64,
+      "updates": 160
+    }
+  },
+  "phase_B_launched": false,
+  "phase_B_policy": "Prepared only; requires explicit acknowledgement; not auto-started.",
+  "previous_certified_energy_eh": -116.60560899122787,
+  "previous_certified_residual_eh": 9.524221061736138e-05,
+  "reference_commit": "22c3ff682752f49159d8c1a9bc305507857ec20c",
+  "reference_energy_eh": -116.60560912042631,
+  "reference_license": "No license file found; execute upstream scripts in separate checkout, do not copy them.",
+  "reference_residual_eh": 6.901557706123275e-07,
+  "repository_commit_before_work": "e3dc498addfe55a6a569f58d454dbc9f6ebc5c67",
+  "run_root": "/home/hclau/quantum_chemistry/results/2fe2s_davidson_issue239_reproduction",
+  "schema_version": 1,
+  "status": "PREPARED_NOT_LAUNCHED",
+  "thread_environment": {
+    "MKL_NUM_THREADS": "64",
+    "NUMEXPR_NUM_THREADS": "64",
+    "OMP_NUM_THREADS": "64",
+    "OPENBLAS_NUM_THREADS": "64"
+  }
+}
