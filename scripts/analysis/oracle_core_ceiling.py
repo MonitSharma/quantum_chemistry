@@ -84,7 +84,7 @@ def core_fci(path,manifest,h1,eri,ecore):
    records=[json.loads(x) for x in gzip.open(path/"ranked_core_configurations.jsonl.gz","rt")]
    state=np.load(vector); astr=np.asarray(cistring.make_strings(range(nc),na),dtype=np.uint64); bstr=np.asarray(cistring.make_strings(range(nc),nb),dtype=np.uint64)
    return old,records,state,astr,bstr
- solver=fci.direct_spin1.FCI(); solver.conv_tol=1e-11; solver.max_cycle=200; solver.max_space=100
+ solver=fci.direct_spin1.FCI(); solver.conv_tol=1e-11; solver.conv_tol_residual=1e-7; solver.max_cycle=500; solver.max_space=100
  t=time.time()
  energies,ci=solver.kernel(he,ge,nc,(na,nb),ecore=ce,nroots=min(3,dim),max_cycle=200)
  if np.ndim(energies)==0: energies=np.asarray([energies]); states=[ci]
@@ -98,7 +98,7 @@ def core_fci(path,manifest,h1,eri,ecore):
  E_replay=float(np.vdot(state,action).real/np.vdot(state,state).real)
  residual=float(np.linalg.norm(action-E_replay*state)/norm)
  s2=float(spin_op.spin_square(state,nc,(na,nb))[0])
- if abs(E_solver-E_replay)>1e-9 or residual>1e-7: raise RuntimeError("core FCI independent Hamiltonian-action replay failed")
+ if abs(E_solver-E_replay)>1e-9 or residual>1e-7 or not np.all(solver.converged): raise RuntimeError(f"core FCI independent replay/convergence failed: energy_delta={abs(E_solver-E_replay):.3e}, residual={residual:.3e}, converged={solver.converged}")
  if not variational_sanity(E_replay,E_REF,1e-8): raise RuntimeError("core FCI violates the full-space variational bound")
  vpath=path/"core_fci_vector.npy"; np.save(vpath,state)
  astr=np.asarray(cistring.make_strings(range(nc),na),dtype=np.uint64)
@@ -119,7 +119,7 @@ def core_fci(path,manifest,h1,eri,ecore):
   si=np.asarray(states[i],dtype=float); roots.append({"root":i,"energy_eh":float(e),"s2":float(spin_op.spin_square(si,nc,(na,nb))[0])})
  summary={"status":"COMPLETE","oracle_classification":"ORACLE_ONLY","core_fci_method":"PySCF direct_spin1",
   "norb":nc,"nelec":na+nb,"nalpha":na,"nbeta":nb,"ms2":na-nb,"dimension":dim,
-  "energy_eh":E_replay,"solver_energy_eh":E_solver,"residual_norm":residual,"norm":norm,"s2":s2,
+  "energy_eh":E_replay,"solver_energy_eh":E_solver,"residual_norm":residual,"solver_converged":np.asarray(solver.converged,dtype=bool).tolist(),"conv_tol":1e-11,"conv_tol_residual":1e-7,"norm":norm,"s2":s2,
   "roots":roots,"wall_time_s":time.time()-t,"peak_rss_kib":int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss),
   "vector_path":str(vpath.relative_to(ROOT)),"vector_sha256":sha(vpath),"ranked_configuration_count":top,
   "ranked_manifest_sha256":rank_sha,"ranked_manifest_path":str((path/"ranked_core_configurations.jsonl.gz").relative_to(ROOT)),
