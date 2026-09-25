@@ -260,6 +260,6 @@ the better cross-check.
 ![DMRG error against discarded weight](../figures/dmrg_discarded_weight.png)
 
 
-## Current zero-HQC run (2026-09-25 interim)
+## Current zero-HQC run (2026-09-26 interim)
 
-Stage 0 is complete; Stage 1 is running as two detached CPU jobs for core10 and core12. The 18:13 SGT snapshot contains 27/35 completed points per candidate (54/70 total by count), with the n=500 CT2 and n=1,000 grid still outstanding. Best completed energies are −116.42514300669013 Eh (core10) and −116.40790989968629 Eh (core12); neither passes the HI-VQE threshold. These are interim oracle results, not a sampler or hardware result, and no final gate decision has been made. See the [full dated progress report](../CORE_ORACLE_PROGRESS.md).
+Stage 0 is complete; Stage 1 is running as two detached CPU jobs for core10 and core12. The 04:35 SGT snapshot contains 32/35 completed points per candidate (64/70 total by count), with the three n=1,000 CT2 caps per core still outstanding. Best completed energies are −116.43672637613466 Eh (core10) and −116.42957370223795 Eh (core12); neither passes the HI-VQE threshold. These are interim oracle results, not a sampler or hardware result, and no final gate decision has been made. See the [full dated progress report](../CORE_ORACLE_PROGRESS.md).

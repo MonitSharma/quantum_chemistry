@@ -56,6 +56,6 @@ Phase B completed two 32-update max-space-64 blocks and eight updates of block 3
 
 ## Zero-HQC core-oracle gate (interim)
 
-A separate zero-HQC study is evaluating frozen core10/core12 embeddings with selected environment excitations. At the 2026-09-25 snapshot, 54/70 planned points were complete (27 per core); the largest n=500 and n=1,000 CT2 spaces remained. The best completed point for either core was still well above the HI-VQE comparison threshold, so there is no GO/NO-GO conclusion yet. The two CPU jobs are detached with `nohup`; no provider or hardware work has started.
+A separate zero-HQC study is evaluating frozen core10/core12 embeddings with selected environment excitations. At the 2026-09-26 snapshot, 64/70 planned points were complete (32 per core); three n=1,000 CT2 caps per core remained. The best completed point for either core was still well above the HI-VQE comparison threshold, so there is no GO/NO-GO conclusion yet. The two CPU jobs are detached with `nohup`; no provider or hardware work has started.
 
 See the [dated report, CSV, JSON, and plots](CORE_ORACLE_PROGRESS.md). This interim experiment does not revise the frozen Phase-1 or Phase-B records above.

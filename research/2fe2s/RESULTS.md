@@ -92,6 +92,6 @@ The certified energy is a one-sided variational statement, not an exact eigenval
 
 ## 9. Zero-HQC core-embedding oracle (in progress)
 
-This is a separate classical feasibility experiment, not a certified 2Fe–2S ground-state result. It tests a perfect-sampler ceiling for frozen core10/core12 configurations plus selected environment excitations. At the 2026-09-25 interim snapshot, 54 of 70 selected-space points were complete; neither best point reached the HI-VQE comparison energy. The remaining high-budget spaces and independent final checks are still pending. No quantum hardware/provider was used.
+This is a separate classical feasibility experiment, not a certified 2Fe–2S ground-state result. It tests a perfect-sampler ceiling for frozen core10/core12 configurations plus selected environment excitations. At the 2026-09-26 interim snapshot, 64 of 70 selected-space points were complete; neither best point reached the HI-VQE comparison energy. The remaining high-budget spaces and independent final checks are still pending. No quantum hardware/provider was used.
 
 The [interim progress report](CORE_ORACLE_PROGRESS.md) contains the scope, reference hashes, exact core-FCI checks, completed energies/resources, per-point CSV, JSON snapshot, and plots. Do not interpret its current curve as a final gate decision.
