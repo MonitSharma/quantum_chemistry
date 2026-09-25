@@ -169,7 +169,7 @@ def solve_selected(label,basis,h,eri,ecore,run_dir):
   return {"label":label,"status":"CAP_EXCEEDED","K_total":len(basis)}
  set_state(ORACLE_ROOT,current_candidate=label.split("_")[0],current_level=label,current_K_total=len(basis),latest_energy_eh=None)
  t=time.time()
- result=solve_exact_joint_subspace(basis,h,eri,ecore,(15,15),tolerance=1e-8,dense_limit=2000)
+ result=solve_exact_joint_subspace(basis,h,eri,ecore,(15,15),tolerance=1e-8,dense_limit=3000)
  c=np.asarray(result.coefficients,dtype=float); c=c/np.linalg.norm(c)
  hpsi=connected_joint_matvec(basis,c,20,h,eri,ecore,(15,15))
  e=float(np.vdot(c,hpsi).real); proj=float(np.linalg.norm(hpsi-e*c))
