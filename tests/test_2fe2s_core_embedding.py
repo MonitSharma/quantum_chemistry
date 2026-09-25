@@ -99,3 +99,22 @@ def test_sparse_selected_solver_matches_dense():
     serial,_=build_sparse_hamiltonian(basis,n,h,g,-.4,(1,1),workers=1)
     parallel,_=build_sparse_hamiltonian(basis,n,h,g,-.4,(1,1),workers=2)
     assert np.allclose(serial.toarray(),parallel.toarray(),atol=1e-13)
+
+def test_target_filtered_candidate_scoring_is_deterministic_parallel():
+    from chemistry.budget_sqd.dynamic_sci import generate_candidate_partials, iter_connected_excitations
+    from chemistry.budget_sqd.dynamic_sci import joint_matrix_element as h_element
+    n=4; rng=np.random.default_rng(81); h=rng.normal(scale=.1,size=(n,n)); h=(h+h.T)/2
+    g=_symmetric_eri(n,82); sources=[(0,Determinant(3,3),.7),(1,Determinant(5,3),-.2)]
+    targets=set()
+    for _,det,_ in sources:
+        targets.update(ex.target for ex in iter_connected_excitations(det,n))
+    serial,stats1=generate_candidate_partials(sources,n,h,g,-.3,workers=1,targets=targets)
+    parallel,stats2=generate_candidate_partials(sources,n,h,g,-.3,workers=2,targets=targets)
+    expected={}
+    for _,det,c in sources:
+        for ex in iter_connected_excitations(det,n):
+            if ex.target in targets:
+                expected[ex.target]=expected.get(ex.target,0.)+h_element(det,ex.target,n,h,g,-.3)*c
+    assert {d:v[1] for d,v in serial.items()}==expected
+    assert {d:v[1] for d,v in parallel.items()}==expected
+    assert stats1["generated"]==stats2["generated"]

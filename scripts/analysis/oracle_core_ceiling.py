@@ -7,7 +7,7 @@ import numpy as np
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT))
 from chemistry.budget_sqd.determinants import Determinant
-from chemistry.budget_sqd.dynamic_sci import connected_determinants,connected_joint_matvec,joint_matrix_element,iter_connected_excitations
+from chemistry.budget_sqd.dynamic_sci import connected_determinants,connected_joint_matvec,generate_candidate_partials,joint_matrix_element,iter_connected_excitations
 from chemistry.embedding.core_hamiltonian import (classify_oracle_gate,embed_core_determinant,embedding_phase,
     environment_transfer_candidates,en_importance,variational_sanity)
 FC=ROOT/"results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump"
@@ -41,7 +41,7 @@ def git_head():
 def persist_curves(root,rows):
  keys=["core_candidate","n_core","level","ct2_cap","K_total","energy_eh","error_eh","error_mEh","error_microEh",
        "beats_hi_vqe","within_100uEh","projected_residual","full_residual","external_residual","wall_time_s",
-       "peak_rss_bytes","status","candidate_pool","scored_candidates"]
+       "peak_rss_bytes","sparse_build_workers","sparse_build_wall_time_s","candidate_screen_workers","candidate_screen_wall_time_s","status","candidate_pool","scored_candidates"]
  compact=[]
  for r in rows:
   if "core_candidate" not in r: continue
@@ -250,7 +250,7 @@ def generate_outputs(rows,gate_name,best,stage0,root):
  ax.set_title("Full-CAS selected-space error vs total selected-space size")
  handles,labels=ax.get_legend_handles_labels(); by=dict(zip(labels,handles)); ax.legend(by.values(),by.keys(),fontsize=7,ncol=2)
  fig.tight_layout();fig.savefig(figdir/"energy_error_vs_selected_size.png",dpi=180);plt.close(fig)
- cols=["core_candidate","n_core","level","ct2_cap","K_total","energy_eh","error_eh","error_mEh","error_microEh","beats_hi_vqe","within_100uEh","projected_residual","external_residual","full_residual","wall_time_s","peak_rss_bytes","sparse_build_workers","sparse_build_wall_time_s","status"]
+ cols=["core_candidate","n_core","level","ct2_cap","K_total","energy_eh","error_eh","error_mEh","error_microEh","beats_hi_vqe","within_100uEh","projected_residual","external_residual","full_residual","wall_time_s","peak_rss_bytes","sparse_build_workers","sparse_build_wall_time_s","candidate_screen_workers","candidate_screen_wall_time_s","status"]
  with open(root/"summary.csv","w",newline="") as f:
   w=csv.DictWriter(f,fieldnames=cols);w.writeheader()
   for r in rows:
@@ -365,15 +365,12 @@ def main():
      holes=((base.alpha^cand.alpha)&envmask).bit_count()+((base.beta^cand.beta)&envmask).bit_count()
      if holes==2 and cand not in l0set and cand not in set(basis1): ct2.add(cand)
    set_state(ORACLE_ROOT,state=f"{name.upper()}_ORACLE",current_candidate=name,current_n_core=nbase,current_level="L1_CT2_SCREEN",current_candidate_pool=len(ct2))
-   idx={d:i for i,d in enumerate(basis1)}; coeff=np.asarray(np.load(run_dir/f"{name}_n{n}_L1.npz")["coefficients"])
-   couplings={}
-   for src,cval in zip(basis1,coeff):
-    if cval==0: continue
-    for ex in iter_connected_excitations(src,norb):
-     target=ex.target
-     if target in ct2: couplings[target]=couplings.get(target,0.)+joint_matrix_element(src,target,norb,h,eri,ecore)*float(cval)
+   coeff=np.asarray(np.load(run_dir/f"{name}_n{n}_L1.npz")["coefficients"])
+   screen_workers=max(1,int(os.environ.get("CORE_ORACLE_WORKERS","1")))
+   sources=[(i,src,float(cval)) for i,(src,cval) in enumerate(zip(basis1,coeff)) if cval!=0]
+   screened,screen_stats=generate_candidate_partials(sources,norb,h,eri,ecore,workers=screen_workers,targets=ct2)
    candidate_data=[]
-   for det,v in couplings.items():
+   for det,(_,v) in screened.items():
     haa=joint_matrix_element(det,det,norb,h,eri,ecore)
     candidate_data.append((det,v,haa))
    candidate_data.sort(key=lambda x:(-en_importance(x[1],x[2],row1["energy_eh"]),x[0].alpha,x[0].beta))
@@ -384,7 +381,7 @@ def main():
     label=f"{name}_n{n}_L1_CT2_{cap}"
     row=solve_selected(label,sorted(expanded,key=lambda x:(x.alpha,x.beta)),h,eri,ecore,run_dir)|{
       "core_candidate":name,"n_core":nbase,"level":"L1+EN-CT2","ct2_cap":cap,
-      "candidate_pool":len(ct2),"scored_candidates":len(candidate_data),"EN_formula":"V^2/(Haa-E); nonpositive/tiny denominators ranked as intruders"}
+      "candidate_pool":len(ct2),"scored_candidates":len(candidate_data),"candidate_screen_workers":screen_stats["workers"],"candidate_screen_wall_time_s":screen_stats["candidate_generation_s"]+screen_stats["merge_s"],"EN_formula":"V^2/(Haa-E); nonpositive/tiny denominators ranked as intruders"}
     add_row(all_rows,row); persist_curves(ORACLE_ROOT,all_rows)
   persist_curves(ORACLE_ROOT,all_rows)
   set_state(ORACLE_ROOT,state=f"{name.upper()}_DECISION",current_candidate=name,latest_energy_eh=min((r.get("energy_eh",float("inf")) for r in all_rows if r.get("core_candidate")==name),default=None))

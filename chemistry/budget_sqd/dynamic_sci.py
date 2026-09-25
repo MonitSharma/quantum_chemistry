@@ -335,12 +335,12 @@ class DynamicSCIRecord:
 
 # The worker context is initialized once per process.  Keeping the integral
 # tensors out of every task payload is important on the later NUMA server.
-_CANDIDATE_CONTEXT: tuple[int, np.ndarray, np.ndarray, float] | None = None
+_CANDIDATE_CONTEXT: tuple[int, np.ndarray, np.ndarray, float, set[Determinant] | None] | None = None
 
 
-def _init_candidate_worker(norb: int, h1e: np.ndarray, eri: np.ndarray, ecore: float) -> None:
+def _init_candidate_worker(norb: int, h1e: np.ndarray, eri: np.ndarray, ecore: float, targets: set[Determinant] | None = None) -> None:
     global _CANDIDATE_CONTEXT
-    _CANDIDATE_CONTEXT = (norb, h1e, eri, ecore)
+    _CANDIDATE_CONTEXT = (norb, h1e, eri, ecore, targets)
 
 
 def _candidate_partials(task: tuple[int, Determinant, float]) -> tuple[int, int, list[tuple[Determinant, float, float]]]:
@@ -352,12 +352,14 @@ def _candidate_partials(task: tuple[int, Determinant, float]) -> tuple[int, int,
     """
     if _CANDIDATE_CONTEXT is None:
         raise RuntimeError("candidate worker was not initialized")
-    norb, h1e, eri, ecore = _CANDIDATE_CONTEXT
+    norb, h1e, eri, ecore, targets = _CANDIDATE_CONTEXT
     source_index, source, coefficient = task
     rows: list[tuple[Determinant, float, float]] = []
     generated = 0
     for candidate in connected_determinants(source, norb):
         generated += 1
+        if targets is not None and candidate not in targets:
+            continue
         coupling = joint_matrix_element(candidate, source, norb, h1e, eri, ecore)
         rows.append((candidate, abs(coupling * coefficient), coupling * coefficient))
     return source_index, generated, rows
@@ -372,6 +374,7 @@ def generate_candidate_partials(
     *,
     workers: int = 1,
     current: set[Determinant] | None = None,
+    targets: set[Determinant] | None = None,
 ) -> tuple[dict[Determinant, tuple[float, float]], dict[str, int]]:
     """Generate external candidates serially or with deterministic processes."""
     if not isinstance(workers, int) or workers < 1:
@@ -379,12 +382,15 @@ def generate_candidate_partials(
     current = current or set()
     started = time.perf_counter()
     tasks = [(int(i), det, float(c)) for i, det, c in sources]
+    if hasattr(os, "sched_getaffinity"):
+        workers = min(workers, len(os.sched_getaffinity(0)))
+    workers = min(workers, max(1, len(tasks)))
     if workers == 1:
-        _init_candidate_worker(norb, h1e, eri, ecore)
+        _init_candidate_worker(norb, h1e, eri, ecore, targets)
         results = [_candidate_partials(task) for task in tasks]
     else:
         ctx = multiprocessing.get_context("spawn" if multiprocessing.current_process().name == "MainProcess" and sys.platform == "win32" else None)
-        with ctx.Pool(processes=workers, initializer=_init_candidate_worker, initargs=(norb, h1e, eri, ecore)) as pool:
+        with ctx.Pool(processes=workers, initializer=_init_candidate_worker, initargs=(norb, h1e, eri, ecore, targets)) as pool:
             results = pool.map(_candidate_partials, tasks)
     generated_finished = time.perf_counter()
     candidates: dict[Determinant, tuple[float, float]] = {}
