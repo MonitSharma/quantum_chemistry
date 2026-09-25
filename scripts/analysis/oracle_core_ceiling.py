@@ -250,7 +250,7 @@ def generate_outputs(rows,gate_name,best,stage0,root):
  ax.set_title("Full-CAS selected-space error vs total selected-space size")
  handles,labels=ax.get_legend_handles_labels(); by=dict(zip(labels,handles)); ax.legend(by.values(),by.keys(),fontsize=7,ncol=2)
  fig.tight_layout();fig.savefig(figdir/"energy_error_vs_selected_size.png",dpi=180);plt.close(fig)
- cols=["core_candidate","n_core","level","ct2_cap","K_total","energy_eh","error_eh","error_mEh","error_microEh","beats_hi_vqe","within_100uEh","projected_residual","external_residual","full_residual","wall_time_s","peak_rss_bytes","status"]
+ cols=["core_candidate","n_core","level","ct2_cap","K_total","energy_eh","error_eh","error_mEh","error_microEh","beats_hi_vqe","within_100uEh","projected_residual","external_residual","full_residual","wall_time_s","peak_rss_bytes","sparse_build_workers","sparse_build_wall_time_s","status"]
  with open(root/"summary.csv","w",newline="") as f:
   w=csv.DictWriter(f,fieldnames=cols);w.writeheader()
   for r in rows:
