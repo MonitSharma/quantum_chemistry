@@ -1,6 +1,6 @@
 # 2Fe–2S on Helios: quantum core, classical environment
 
-Status: `PLAN; ZERO-HQC STAGES FIRST; NO PROVIDER OR HARDWARE EXECUTION AUTHORIZED`
+Status: `STAGE 0 COMPLETE; STAGE 1 RUNNING; ZERO-HQC; NO PROVIDER OR HARDWARE EXECUTION AUTHORIZED`
 
 This plan fills in Phase C of the [closing plan](../CLOSING_PLAN.md). The
 [residual-utility sentinel plan](QUANTUM_SENTINEL_PLAN.md) still sets the rules
@@ -97,9 +97,7 @@ flowchart LR
 
 ### Stage 0: find the core (classical, zero HQC)
 
-- Export single-orbital entropies and mutual information from the M=2000 MPS,
-  which is replay-certified. [`chemistry/screening/dmrg_mutual_info.py`](../../../chemistry/screening/dmrg_mutual_info.py)
-  already exists for this. Also export natural occupations.
+- Stage 0 is complete from the replay-certified retained M=2000 MPS. Single-orbital entropies and canonical occupations were mapped through the recorded DMRG-to-FCIDUMP orbital ordering. The installed Block2 true two-orbital MI/NPDM binding failed with a pybind conversion error, so the pair diagnostic is explicitly a `number_covariance_proxy`, not mutual information. Frozen candidate orbital lists and hashes are recorded in the dated [core-oracle progress report](../CORE_ORACLE_PROGRESS.md).
 - Build the core as the orbitals with the largest entropies plus the
   pairs with the strongest mutual information. Prefer 10 orbitals (20 qubits);
   grow to 12 only if Stage 1 shows the extra orbitals are worth it.
@@ -128,7 +126,7 @@ Decision:
 - If it goes below 927 µHa, the **smallest n that does so is the target a
   quantum sampler must hit.** Every later stage is measured against that n.
 
-This stage is cheap and uses no hardware.
+This stage uses no hardware, but selected-space costs grow steeply with the number of determinants; the live run has already shown multi-hour points at K≈40,000–46,000. See the dated [interim report and plots](../CORE_ORACLE_PROGRESS.md) for measured timings and remaining work.
 
 ### Stage 2: the core sampler (emulator, zero HQC)
 
@@ -260,3 +258,8 @@ estimate Phase B leans on; the independent DMRG SU(2) second-root solve is
 the better cross-check.
 
 ![DMRG error against discarded weight](../figures/dmrg_discarded_weight.png)
+
+
+## Current zero-HQC run (2026-09-25 interim)
+
+Stage 0 is complete; Stage 1 is running as two detached CPU jobs for core10 and core12. The 18:13 SGT snapshot contains 27/35 completed points per candidate (54/70 total by count), with the n=500 CT2 and n=1,000 grid still outstanding. Best completed energies are −116.42514300669013 Eh (core10) and −116.40790989968629 Eh (core12); neither passes the HI-VQE threshold. These are interim oracle results, not a sampler or hardware result, and no final gate decision has been made. See the [full dated progress report](../CORE_ORACLE_PROGRESS.md).

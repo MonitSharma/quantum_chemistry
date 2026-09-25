@@ -100,3 +100,10 @@ These six figures are the programme-level visual summary; regenerate them with `
 - [Representation size versus energy error](figures/representation_size_vs_error.png)
 - [Historical sampler closeout](figures/sampler_closeout.png)
 - [Recorded resources versus achieved error](figures/resources_vs_error.png)
+
+
+## Zero-HQC core-embedding gate — interim progress
+
+The current classical oracle-ceiling study is testing whether a frozen 10- or 12-orbital core, expanded with selected environment excitations, can approach the existing 2Fe–2S hybrid reference. The run is still in progress and has **not** passed the HI-VQE energy gate: at the 2026-09-25 snapshot the best completed core10/core12 points remained 179.539 and 196.772 mEh above HI-VQE. No quantum provider or hardware has been used.
+
+Start with the [live progress dashboard and detailed report](CORE_ORACLE_PROGRESS.md). It links the dated snapshot, interactive-to-read static plots, point-by-point CSV, and machine-readable JSON. See also the [core-embedding plan](hybrid/HELIOS_CORE_EMBEDDING_PLAN.md) for the gate logic and constraints.

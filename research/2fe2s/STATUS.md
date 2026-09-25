@@ -52,3 +52,10 @@ the [Hamiltonian reconciliation](../../results/2fe2s_hamiltonian_reconciliation/
 The canonical Phase-1 `direct_spin0` disposition above remains preserved. A later, separate Phase-A run exactly reproduced QAT issue #239 from the canonical FCIDUMP; controlled Phase B then continued that explicit `direct_spin1` vector. The best fresh-verified Phase-B Rayleigh value is `−116.60560912042881 Eh` with residual `9.8649e−8 Ha`, norm² `0.9999999999999993`, RDM/direct difference `3.98e−13 Ha`, and ⟨S²⟩ `5.96e−11`. The energy shift from Phase A is only `−2.50e−12 Ha`; the material gain is the roughly sevenfold residual reduction.
 
 Phase B completed two 32-update max-space-64 blocks and eight updates of block 3 before PySCF reported a linearly dependent trial subspace. A fresh restart returned zero updates, so the workflow stopped safely. The `1e−8 Ha` residual target was not met. Max-space-96 was not launched because the specified B64 stall/cap condition was not satisfied. Phase A and the Hamiltonian remain unchanged. Full compact record: [Phase B report](../../results/2fe2s_davidson_issue239_reproduction/phase_B/report.md).
+
+
+## Zero-HQC core-oracle gate (interim)
+
+A separate zero-HQC study is evaluating frozen core10/core12 embeddings with selected environment excitations. At the 2026-09-25 snapshot, 54/70 planned points were complete (27 per core); the largest n=500 and n=1,000 CT2 spaces remained. The best completed point for either core was still well above the HI-VQE comparison threshold, so there is no GO/NO-GO conclusion yet. The two CPU jobs are detached with `nohup`; no provider or hardware work has started.
+
+See the [dated report, CSV, JSON, and plots](CORE_ORACLE_PROGRESS.md). This interim experiment does not revise the frozen Phase-1 or Phase-B records above.

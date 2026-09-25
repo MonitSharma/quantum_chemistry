@@ -88,3 +88,10 @@ Evidence: [Rayleigh certificate](../../results/2fe2s_classical_closeout/RAYLEIGH
 | BUDGET-SQD recovery | −116.4213899080 | +184.035 | No | No | K=25,000 | Not recorded | Closed negative support/recovery result |
 
 The certified energy is a one-sided variational statement, not an exact eigenvalue or two-sided FCI error bound. The full-CAS vector is retained as a calibration reference and is not committed to Git.
+
+
+## 9. Zero-HQC core-embedding oracle (in progress)
+
+This is a separate classical feasibility experiment, not a certified 2Fe–2S ground-state result. It tests a perfect-sampler ceiling for frozen core10/core12 configurations plus selected environment excitations. At the 2026-09-25 interim snapshot, 54 of 70 selected-space points were complete; neither best point reached the HI-VQE comparison energy. The remaining high-budget spaces and independent final checks are still pending. No quantum hardware/provider was used.
+
+The [interim progress report](CORE_ORACLE_PROGRESS.md) contains the scope, reference hashes, exact core-FCI checks, completed energies/resources, per-point CSV, JSON snapshot, and plots. Do not interpret its current curve as a final gate decision.
