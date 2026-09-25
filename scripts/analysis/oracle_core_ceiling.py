@@ -180,7 +180,7 @@ def solve_selected(label,basis,h,eri,ecore,run_dir):
  row={"label":label,"status":"COMPLETE" if replay["passed"] else "REPLAY_FAILED","K_total":len(basis),
   "energy_eh":e,"projected_residual":proj,"solver_tolerance":1e-8,"replay_passed":replay["passed"],
   "replay_energy_difference_eh":abs(e-result.variational_energy),"wall_time_s":time.time()-t,
-  "peak_rss_bytes":result.peak_rss_bytes,"state_file":str(rdir.relative_to(ROOT))}
+  "peak_rss_bytes":result.peak_rss_bytes,"sparse_build_workers":result.sparse_build_workers,"sparse_build_wall_time_s":result.sparse_build_wall_time_s,"state_file":str(rdir.relative_to(ROOT))}
  row.update({"state_sha256":sha(rdir),"sector_ok":all(d.alpha.bit_count()==15 and d.beta.bit_count()==15 for d in basis),"hamiltonian_hash_ok":sha(FC)==FC_SHA,"variational_ok":variational_sanity(e,E_REF,1e-8)})
  atomic(state_json,row)
  return row

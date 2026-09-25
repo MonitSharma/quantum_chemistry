@@ -7,6 +7,7 @@ import time
 import tracemalloc
 import sys
 import math
+import os
 import threading
 from dataclasses import dataclass
 import numpy as np
@@ -192,6 +193,8 @@ class ExactJointSCIResult:
     peak_python_allocated_bytes: int | None = None
     peak_rss_sampling_interval_ms: float | None = None
     peak_rss_sampling_method: str | None = None
+    sparse_build_workers: int | None = None
+    sparse_build_wall_time_s: float | None = None
 
 def solve_exact_joint_subspace(
     determinants: Sequence[Determinant],
@@ -262,8 +265,9 @@ def solve_exact_joint_subspace(
                 # O(nnz), without allocating a dense K-by-K matrix.
                 from .dynamic_sci import build_sparse_hamiltonian
 
+                sparse_workers = max(1, int(os.environ.get("CORE_ORACLE_WORKERS", "1")))
                 H_matrix, sparse_stats = build_sparse_hamiltonian(
-                    determinants, norb, h1e, eri, ecore, nelec
+                    determinants, norb, h1e, eri, ecore, nelec, workers=sparse_workers
                 )
                 effective_solver_tolerance = float(tolerance)
                 ncv = min(K - 1, max(40, min(200, K // 2)))
@@ -312,4 +316,6 @@ def solve_exact_joint_subspace(
         peak_python_allocated_bytes=int(peak_python_allocated),
         peak_rss_sampling_interval_ms=rss_sampler.interval_seconds * 1000.0,
         peak_rss_sampling_method="psutil_background_sampler" if rss_sampler.process is not None else "start_end_snapshot",
+        sparse_build_workers=(sparse_workers if K > dense_limit else None),
+        sparse_build_wall_time_s=(sparse_stats.wall_time_s if K > dense_limit else None),
     )

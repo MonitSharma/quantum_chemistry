@@ -95,3 +95,7 @@ def test_sparse_selected_solver_matches_dense():
     sparse=solve_exact_joint_subspace(basis,h,g,-.4,(1,1),tolerance=1e-9,dense_limit=1)
     assert abs(dense.variational_energy-sparse.variational_energy)<1e-10
     assert sparse.residual_norm<1e-9 and sparse.converged
+    from chemistry.budget_sqd.dynamic_sci import build_sparse_hamiltonian
+    serial,_=build_sparse_hamiltonian(basis,n,h,g,-.4,(1,1),workers=1)
+    parallel,_=build_sparse_hamiltonian(basis,n,h,g,-.4,(1,1),workers=2)
+    assert np.allclose(serial.toarray(),parallel.toarray(),atol=1e-13)

@@ -20,6 +20,6 @@ for name in ("core10","core12"):
     assert m["status"]=="EQUIVALENCE_PASSED" and m["parent_fcidump_sha256"]==want
 print("input hashes and frozen-core equivalence manifests verified")
 PY
-nohup numactl --physcpubind=0-35 --membind=0,1 env   OMP_NUM_THREADS=36 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1   NUMBA_NUM_THREADS=36 .venv/bin/python -u scripts/analysis/oracle_core_ceiling.py --all   >> "$ROOT/nohup.log" 2>&1 &
+nohup numactl --physcpubind=0-35 --membind=0,1 env   OMP_NUM_THREADS=36 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1   NUMBA_NUM_THREADS=36 CORE_ORACLE_WORKERS=36 .venv/bin/python -u scripts/analysis/oracle_core_ceiling.py --all   >> "$ROOT/nohup.log" 2>&1 &
 echo $! > "$ROOT/job.pid"
 echo "Started oracle pipeline PID $(cat "$ROOT/job.pid")"

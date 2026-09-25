@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import itertools
 import multiprocessing
+import os
 import sys
 import time
 from dataclasses import dataclass, asdict
@@ -224,29 +225,21 @@ def connected_joint_matvec(
     return result
 
 
-def build_sparse_hamiltonian(
-    determinants: Sequence[Determinant],
-    norb: int,
-    h1e: np.ndarray,
-    eri: np.ndarray,
-    ecore: float,
-    nelec: tuple[int, int] | None = None,
-) -> tuple[csr_matrix, SparseBuildStats]:
-    """Build only selected-space connected edges; never scan determinant pairs."""
-    dets = list(dict.fromkeys(determinants))
-    if nelec is not None:
-        for det in dets:
-            det.validate(norb, nelec)
-    index = {det: i for i, det in enumerate(dets)}
-    started = time.perf_counter()
+_SPARSE_BUILDER_CONTEXT = None
+
+def _sparse_builder_chunk(bounds: tuple[int, int]):
+    """Build one deterministic source-row chunk from inherited read-only context."""
+    if _SPARSE_BUILDER_CONTEXT is None:
+        raise RuntimeError("sparse-builder worker context is not initialized")
+    dets, index, norb, h1e, eri, ecore = _SPARSE_BUILDER_CONTEXT
+    start, stop = bounds
     rows: list[int] = []
     cols: list[int] = []
     values: list[float] = []
-    for i, det in enumerate(dets):
-        rows.append(i); cols.append(i); values.append(_diagonal(det, norb, h1e, eri, ecore))
     raw = 0
     edges = 0
-    for i, det in enumerate(dets):
+    for i in range(start, stop):
+        det = dets[i]
         for excitation in iter_connected_excitations(det, norb):
             raw += 1
             candidate = excitation.target
@@ -256,7 +249,65 @@ def build_sparse_hamiltonian(
             value = joint_matrix_element(det, candidate, norb, h1e, eri, ecore)
             if value == 0.0:
                 continue
-            rows.extend((i, j)); cols.extend((j, i)); values.extend((value, value)); edges += 1
+            rows.extend((i, j))
+            cols.extend((j, i))
+            values.extend((value, value))
+            edges += 1
+    return rows, cols, values, raw, edges
+
+
+def build_sparse_hamiltonian(
+    determinants: Sequence[Determinant],
+    norb: int,
+    h1e: np.ndarray,
+    eri: np.ndarray,
+    ecore: float,
+    nelec: tuple[int, int] | None = None,
+    workers: int | None = None,
+) -> tuple[csr_matrix, SparseBuildStats]:
+    """Build exact selected-space edges, optionally using fork workers.
+
+    Serial execution is the default. Set CORE_ORACLE_WORKERS for a large
+    oracle solve; fork shares the immutable index and ERIs copy-on-write.
+    """
+    global _SPARSE_BUILDER_CONTEXT
+    dets = list(dict.fromkeys(determinants))
+    if nelec is not None:
+        for det in dets:
+            det.validate(norb, nelec)
+    if not dets:
+        raise ValueError("determinants must be non-empty")
+    index = {det: i for i, det in enumerate(dets)}
+    if workers is None:
+        workers = int(os.environ.get("CORE_ORACLE_WORKERS", "1"))
+    if not isinstance(workers, int) or workers < 1:
+        raise ValueError("workers must be a positive integer")
+    if hasattr(os, "sched_getaffinity"):
+        workers = min(workers, len(os.sched_getaffinity(0)))
+    workers = min(workers, len(dets))
+    started = time.perf_counter()
+    rows: list[int] = list(range(len(dets)))
+    cols: list[int] = list(range(len(dets)))
+    values: list[float] = [_diagonal(det, norb, h1e, eri, ecore) for det in dets]
+    raw = 0
+    edges = 0
+    _SPARSE_BUILDER_CONTEXT = (dets, index, norb, h1e, eri, ecore)
+    chunks = [(start, min(start + 64, len(dets))) for start in range(0, len(dets), 64)]
+    try:
+        if workers == 1:
+            results = map(_sparse_builder_chunk, chunks)
+            for rr, cc, vv, nraw, nedges in results:
+                rows.extend(rr); cols.extend(cc); values.extend(vv)
+                raw += nraw; edges += nedges
+        else:
+            # HPC execution is Linux; fork preserves shared read-only inputs.
+            context = multiprocessing.get_context("fork")
+            with context.Pool(processes=workers) as pool:
+                for rr, cc, vv, nraw, nedges in pool.imap(_sparse_builder_chunk, chunks, chunksize=1):
+                    rows.extend(rr); cols.extend(cc); values.extend(vv)
+                    raw += nraw; edges += nedges
+    finally:
+        _SPARSE_BUILDER_CONTEXT = None
     matrix = coo_matrix((values, (rows, cols)), shape=(len(dets), len(dets)), dtype=float).tocsr()
     return matrix, SparseBuildStats(len(dets), raw, edges, time.perf_counter() - started)
 
