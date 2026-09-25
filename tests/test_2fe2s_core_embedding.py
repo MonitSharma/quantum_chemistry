@@ -85,3 +85,13 @@ def test_variational_sanity_and_oracle_gate():
     assert classify_oracle_gate([row],True,True)["gate"]=="GO"
     assert classify_oracle_gate([row],False,True)["gate"]=="NO_GO"
     assert classify_oracle_gate([],True,True)["gate"]=="NO_GO"
+
+
+def test_sparse_selected_solver_matches_dense():
+    from chemistry.budget_sqd.fixed_subspace_solver import solve_exact_joint_subspace
+    n=4; rng=np.random.default_rng(71); h=rng.normal(scale=.1,size=(n,n)); h=(h+h.T)/2
+    g=_symmetric_eri(n,72); basis=[Determinant(a,b) for a in (1,2) for b in (1,2)]
+    dense=solve_exact_joint_subspace(basis,h,g,-.4,(1,1),tolerance=1e-9,dense_limit=20)
+    sparse=solve_exact_joint_subspace(basis,h,g,-.4,(1,1),tolerance=1e-9,dense_limit=1)
+    assert abs(dense.variational_energy-sparse.variational_energy)<1e-10
+    assert sparse.residual_norm<1e-9 and sparse.converged

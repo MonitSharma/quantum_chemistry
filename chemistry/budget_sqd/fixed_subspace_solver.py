@@ -256,25 +256,20 @@ def solve_exact_joint_subspace(
                 e_val = evals[0]
                 coeffs = evecs[:, 0]
             else:
-                # Use connected-neighbor enumeration for larger spaces.  The
-                # dense matrix is retained only for small-space oracle
-                # validation; production callers must not allocate K x K or
-                # scan all determinant pairs on every Davidson matvec.
-                from scipy.sparse.linalg import LinearOperator
-                from .dynamic_sci import connected_joint_matvec
+                # Build the selected-space sparse Hamiltonian once. Rebuilding
+                # connected excitations inside every Davidson matvec is costly
+                # as K grows; CSR reuses exact Slater-Condon edges and remains
+                # O(nnz), without allocating a dense K-by-K matrix.
+                from .dynamic_sci import build_sparse_hamiltonian
 
-                operator = LinearOperator(
-                    (K, K),
-                    matvec=lambda vector: connected_joint_matvec(
-                        determinants, vector, norb, h1e, eri, ecore, nelec
-                    ),
-                    dtype=float,
+                H_matrix, sparse_stats = build_sparse_hamiltonian(
+                    determinants, norb, h1e, eri, ecore, nelec
                 )
                 effective_solver_tolerance = float(tolerance)
                 ncv = min(K - 1, max(40, min(200, K // 2)))
                 maxiter = max(1000, 20 * K)
                 evals, evecs = eigsh(
-                    operator, k=1, which="SA", tol=effective_solver_tolerance,
+                    H_matrix, k=1, which="SA", tol=effective_solver_tolerance,
                     ncv=ncv, maxiter=maxiter,
                 )
                 e_val = evals[0]
@@ -282,8 +277,7 @@ def solve_exact_joint_subspace(
                 
             # Verify residual against the declared acceptance tolerance, not
             # a looser undocumented multiple of it.
-            if K <= dense_limit:
-                assert H_matrix is not None
+            if H_matrix is not None:
                 h_times_coeffs = H_matrix @ coeffs
             else:
                 from .dynamic_sci import connected_joint_matvec
