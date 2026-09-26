@@ -54,8 +54,8 @@ The canonical Phase-1 `direct_spin0` disposition above remains preserved. A late
 Phase B completed two 32-update max-space-64 blocks and eight updates of block 3 before PySCF reported a linearly dependent trial subspace. A fresh restart returned zero updates, so the workflow stopped safely. The `1e−8 Ha` residual target was not met. Max-space-96 was not launched because the specified B64 stall/cap condition was not satisfied. Phase A and the Hamiltonian remain unchanged. Full compact record: [Phase B report](../../results/2fe2s_davidson_issue239_reproduction/phase_B/report.md).
 
 
-## Zero-HQC core-oracle gate (interim)
+## Zero-HQC core-oracle gate (final)
 
-A separate zero-HQC study is evaluating frozen core10/core12 embeddings with selected environment excitations. At the 2026-09-26 snapshot, 64/70 planned points were complete (32 per core); three n=1,000 CT2 caps per core remained. The best completed point for either core was still well above the HI-VQE comparison threshold, so there is no GO/NO-GO conclusion yet. The two CPU jobs are detached with `nohup`; no provider or hardware work has started.
+A separate zero-HQC study evaluated frozen core10/core12 embeddings with selected environment excitations. Both grids completed (70/70 points total) and the final decision is **`NO_GO_CORE_SPLIT`**. The best core10/core12 points are −116.4440460318/−116.4456704210 Eh, both far above the HI-VQE threshold. No provider or hardware work was started.
 
-See the [dated report, CSV, JSON, and plots](CORE_ORACLE_PROGRESS.md). This interim experiment does not revise the frozen Phase-1 or Phase-B records above.
+See the [final report, CSV, JSON, and plots](CORE_ORACLE_PROGRESS.md). This separate experiment does not revise the frozen Phase-1 or Phase-B records above.
