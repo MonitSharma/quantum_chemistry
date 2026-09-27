@@ -59,3 +59,9 @@ Phase B completed two 32-update max-space-64 blocks and eight updates of block 3
 A separate zero-HQC study evaluated frozen core10/core12 embeddings with selected environment excitations. Both grids completed (70/70 points total) and the final decision is **`NO_GO_CORE_SPLIT`**. The best core10/core12 points are −116.4440460318/−116.4456704210 Eh, both far above the HI-VQE threshold. No provider or hardware work was started.
 
 See the [final report, CSV, JSON, and plots](CORE_ORACLE_PROGRESS.md). This separate experiment does not revise the frozen Phase-1 or Phase-B records above.
+
+## Q2 classical ph-AFQMC calibration
+
+The CPU-only Q2 bridge passed Hamiltonian reconstruction and Fulqrum/ipie trial-energy parity. The bounded timestep and longer equilibration scans did not reach the predeclared plateau criteria, so no production AFQMC bias curve was run. Q2 is classified **AFQMC_CALIBRATION_NO_GO**; the reference energy was not used in calibration. This does not revise the classical Phase-B certificate above.
+
+See the [Q2 report](../../results/afqmc_q2_2fe2s/REPORT.md), [protocol gate record](sqd_afqmc/Q2_AFQMC_PROTOCOL.md), and [trial/convergence plots](../../results/afqmc_q2_2fe2s/convergence/).

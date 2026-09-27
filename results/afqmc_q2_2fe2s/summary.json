@@ -1,0 +1,97 @@
+{
+  "decision": "Q2-C failed: no timestep/equilibration combination met the internal stability gate in bounded exploratory scans.",
+  "equilibration_tau10": "NEEDS_LONGER_EQUILIBRATION",
+  "equilibration_tau20": "NEEDS_LONGER_EQUILIBRATION",
+  "exploratory_resources": {
+    "aggregated_single_process_wall_core_hours": 4.7164111144675145,
+    "binding_caveat": "Five earliest timestep runs record CPU affinity [0] but lack a numactl memory-policy field. Subsequent stages record explicit CPU and NUMA binding; no strict memory binding is inferred for those five.",
+    "completed_exploratory_runs": 42,
+    "cpu_affinity_and_binding_counts": [
+      {
+        "cpu_affinity": [
+          0
+        ],
+        "numa_binding": null,
+        "run_count": 5
+      },
+      {
+        "cpu_affinity": [
+          0
+        ],
+        "numa_binding": "numactl --physcpubind=0 --membind=0",
+        "run_count": 25
+      },
+      {
+        "cpu_affinity": [
+          18
+        ],
+        "numa_binding": "numactl --physcpubind=18 --membind=1",
+        "run_count": 6
+      },
+      {
+        "cpu_affinity": [
+          36
+        ],
+        "numa_binding": "numactl --physcpubind=36 --membind=2",
+        "run_count": 6
+      }
+    ],
+    "gpu_used": false,
+    "mpi_ranks": [
+      1
+    ],
+    "native_ipie_checkpoint": "Unavailable in this driver; restart only at family/K/dt/walker/seed unit boundaries.",
+    "openmp_threads": [
+      "1"
+    ],
+    "peak_rss_GiB": 6.17352294921875,
+    "peak_rss_bytes": 6628769792,
+    "wall_seconds_by_stage": {
+      "convergence_timestep": 7490.808977842331,
+      "convergence_walkers": 5346.464364051819,
+      "equilibration_tau10": 1407.0555028915405,
+      "equilibration_tau20": 2734.7511672973633
+    }
+  },
+  "factorization": {
+    "nchol": 210,
+    "reconstruction_frobenius": 1.0555896154778381e-14,
+    "reconstruction_max_abs": 9.81094545882133e-16
+  },
+  "hamiltonian_sha256": "60910788e7f606a21c7bf704b6ca43710b5e7602a39ad507b331d5999ddd26ba",
+  "ipie": {
+    "source_tree_sha256": "d424cfff016a83fd3dfe8ad8b516b9bc307a681ca8f27155686f6e8c8ad2a877",
+    "version": "0.7.1"
+  },
+  "milestone": "Q2 classical ph-AFQMC compact-trial calibration",
+  "production_curve_run": false,
+  "q2_a_hamiltonian_parity": "PASS",
+  "q2_b_trial_parity": "PASS",
+  "q2_c_afqmc_stability": "FAIL",
+  "q2_d_production_protocol": "NOT_FROZEN",
+  "q3_recommendation": "Do not proceed to quantum trial generation; no validated AFQMC baseline or determinant-count target exists.",
+  "reference_energy_read": false,
+  "sector": {
+    "nalpha": 15,
+    "nbeta": 15,
+    "spatial_orbitals": 20,
+    "spin_orbitals": 40
+  },
+  "selected_exploratory_walker_count": 256,
+  "starting_branch": "2fe2s",
+  "starting_commit": "1a0c3d4744ff6cfeb948f1f0eec0a7efbceb8f39",
+  "status": "AFQMC_CALIBRATION_NO_GO",
+  "tests": {
+    "command": "pytest -q tests/test_afqmc_q2_bridge.py tests/test_fulqrum_bridge.py tests/test_dynamic_sci.py tests/test_slater_condon_random.py",
+    "failed": 0,
+    "passed": 51,
+    "status": "PASS",
+    "wall_seconds": 104.19
+  },
+  "thresholds_assessable": false,
+  "timestep_decision": "NO_EQUILIBRATED_DT_YET",
+  "trial_parity": {
+    "entries": 11,
+    "max_abs_difference_Eh": 1.5774048733874224e-12
+  }
+}
