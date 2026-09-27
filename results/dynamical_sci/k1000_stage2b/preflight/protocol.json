@@ -1,0 +1,30 @@
+{
+  "L_arm_A_candidate_pool": 100,
+  "beam_size": 100,
+  "budgets": [
+    10,
+    20
+  ],
+  "common_basis": "frozen 1000 core + top L Arm A residual/two-hop candidates",
+  "frozen_core_size": 1000,
+  "limitations": [
+    "Exploratory, not confirmatory.",
+    "Propagation is exact only within the common projected basis.",
+    "The universe is generated from Arm A top L; dynamics cannot discover outside that classical-generated universe.",
+    "No Phase-B/full-CAS oracle, quantum hardware, cloud, provider API, or emulator is accessed."
+  ],
+  "packet_sizes": [
+    2,
+    8
+  ],
+  "phase_scrambled_slices": 4,
+  "phase_scrambled_trajectories_per_time": 4,
+  "preflight": true,
+  "residual_acceptance_limit_Eh": 2e-08,
+  "seed": 20260927,
+  "solver_tolerance": 1e-09,
+  "status": "EXPLORATORY_K1000_STAGE2B_EXPANDED_CANDIDATE_PANEL",
+  "times_au": [
+    0.25
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "basis_hash": "a71c3d02f961f6fc5025f39ba5803bfaf944160f5d8e5223be7af0662f2632ad",
+  "basis_size": 1100,
+  "checks": {
+    "coefficient_file_sha256": "c1d4137bd2711390f5ad829b458ff87973a7fc00d6059f99e429fee61bfcfaa4",
+    "coefficient_norm": 1.0,
+    "core_hash": "b5fda58727e63135567bae926624c60a11812367ebce81a79e6e3d9fd6f03f81",
+    "core_size": 1000,
+    "energy_Eh": -116.32894235281775,
+    "hamiltonian_sha256": "60910788e7f606a21c7bf704b6ca43710b5e7602a39ad507b331d5999ddd26ba",
+    "ordered_core_hash": "194eee3e31c832c95c843eb963142a756f2252e414cce597877c48cf02d7272c"
+  },
+  "contrast_rows": 16,
+  "energy_rows": 18,
+  "hamiltonian_nnz": 114444,
+  "ordered_basis_hash": "48b7e16fd7dd6927f8440e0a99dbe98a6496f39ff13830ec7534cf77c51e5d4c",
+  "outputs": [
+    "REPORT.md",
+    "a_rank_diagnostics.csv",
+    "cache",
+    "contrasts.csv",
+    "energy_results.csv",
+    "hybrid_diagnostics.csv",
+    "nohup.log",
+    "probabilities",
+    "probability_diagnostics.csv",
+    "probability_distributions.npz",
+    "progress.json",
+    "protocol.json",
+    "resource_summary.json",
+    "selected_determinants.csv",
+    "support_overlap.csv"
+  ],
+  "protocol": {
+    "L_arm_A_candidate_pool": 100,
+    "beam_size": 100,
+    "budgets": [
+      10,
+      20
+    ],
+    "common_basis": "frozen 1000 core + top L Arm A residual/two-hop candidates",
+    "frozen_core_size": 1000,
+    "limitations": [
+      "Exploratory, not confirmatory.",
+      "Propagation is exact only within the common projected basis.",
+      "The universe is generated from Arm A top L; dynamics cannot discover outside that classical-generated universe.",
+      "No Phase-B/full-CAS oracle, quantum hardware, cloud, provider API, or emulator is accessed."
+    ],
+    "packet_sizes": [
+      2,
+      8
+    ],
+    "phase_scrambled_slices": 4,
+    "phase_scrambled_trajectories_per_time": 4,
+    "preflight": true,
+    "residual_acceptance_limit_Eh": 2e-08,
+    "seed": 20260927,
+    "solver_tolerance": 1e-09,
+    "status": "EXPLORATORY_K1000_STAGE2B_EXPANDED_CANDIDATE_PANEL",
+    "times_au": [
+      0.25
+    ]
+  },
+  "rank_rows": 12,
+  "resources": {
+    "arm_a_candidate_count": 1963523,
+    "arm_a_candidate_generation_seconds": 135.0685533490032,
+    "arm_a_pool_L": 100,
+    "basis_size": 1100,
+    "beam_size": 100,
+    "matrix_build_reused": false,
+    "matrix_build_seconds": 31.346361389383674,
+    "numpy": "2.4.6",
+    "peak_rss_bytes": 1092128768,
+    "platform": "Linux-6.8.0-134-generic-x86_64-with-glibc2.39",
+    "propagation_seconds_by_configuration": {
+      "B:t0p25": 2.2520940033718944,
+      "C:t0p25:r2": 2.3723393753170967,
+      "C:t0p25:r8": 0.6139287212863564,
+      "E:t0p25": 0.06566410418599844
+    },
+    "python": "3.11.16",
+    "rss_before_bytes": 62521344,
+    "scipy": "1.17.1",
+    "sparse_hamiltonian_nnz": 114444,
+    "threads": {
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "total_wall_seconds": 172.7728762179613
+  },
+  "selected_determinant_rows": 240,
+  "status": "EXPLORATORY_K1000_STAGE2B_PREFLIGHT_PASSED"
+}

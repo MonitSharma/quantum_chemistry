@@ -1,0 +1,202 @@
+{
+  "basis_hash": "123f69dbee05db0597aa533bb3b4002c203c31afea1da36bd66b347034d0bede",
+  "basis_size": 11000,
+  "checks": {
+    "coefficient_file_sha256": "c1d4137bd2711390f5ad829b458ff87973a7fc00d6059f99e429fee61bfcfaa4",
+    "coefficient_norm": 1.0,
+    "core_hash": "b5fda58727e63135567bae926624c60a11812367ebce81a79e6e3d9fd6f03f81",
+    "core_size": 1000,
+    "energy_Eh": -116.32894235281775,
+    "hamiltonian_sha256": "60910788e7f606a21c7bf704b6ca43710b5e7602a39ad507b331d5999ddd26ba",
+    "ordered_core_hash": "194eee3e31c832c95c843eb963142a756f2252e414cce597877c48cf02d7272c"
+  },
+  "contrast_rows": 192,
+  "energy_rows": 196,
+  "hamiltonian_nnz": 1896884,
+  "ordered_basis_hash": "70f759d05ee0deef55c0957f6b00e3fac4ca691eff4efdc082fe3dbbf0fb611b",
+  "outputs": [
+    "PROTOCOL.md",
+    "REPORT.md",
+    "a_rank_diagnostics.csv",
+    "cache",
+    "contrasts.csv",
+    "energy_results.csv",
+    "hybrid_diagnostics.csv",
+    "job.pid",
+    "nohup.log",
+    "preflight",
+    "probabilities",
+    "probability_diagnostics.csv",
+    "probability_distributions.npz",
+    "progress.json",
+    "protocol.json",
+    "resource_summary.json",
+    "selected_determinants.csv",
+    "support_overlap.csv"
+  ],
+  "protocol": {
+    "L_arm_A_candidate_pool": 10000,
+    "beam_size": 100,
+    "budgets": [
+      100,
+      250,
+      500,
+      1000
+    ],
+    "common_basis": "frozen 1000 core + top L Arm A residual/two-hop candidates",
+    "frozen_core_size": 1000,
+    "limitations": [
+      "Exploratory, not confirmatory.",
+      "Propagation is exact only within the common projected basis.",
+      "The universe is generated from Arm A top L; dynamics cannot discover outside that classical-generated universe.",
+      "No Phase-B/full-CAS oracle, quantum hardware, cloud, provider API, or emulator is accessed."
+    ],
+    "packet_sizes": [
+      2,
+      4,
+      8
+    ],
+    "phase_scrambled_slices": 4,
+    "phase_scrambled_trajectories_per_time": 128,
+    "preflight": false,
+    "residual_acceptance_limit_Eh": 2e-08,
+    "seed": 20260927,
+    "solver_tolerance": 1e-09,
+    "status": "EXPLORATORY_K1000_STAGE2B_EXPANDED_CANDIDATE_PANEL",
+    "times_au": [
+      0.1,
+      0.25,
+      0.5,
+      1.0
+    ]
+  },
+  "provenance": {
+    "branch": "2fe2s",
+    "code_sha256": {
+      "dynamics_proposer": "db09f7a2554a034dd91ab7326ff54b22600a7cc3f531e0ebeb61a481f333c468",
+      "stage2b_helpers": "f4db86eb499e5a14c9ad9d5cb09b2c983374a152ee0a468a7d572369c3d8f8a3",
+      "stage2b_runner": "f707dbc2dc05071b28818981a9bd1ccc8f684981ba95c6bcedce435de25fd5a2"
+    },
+    "commit": "f80fa0868946591ef06f3af01e53ea26ca40ec6f",
+    "exact_command": "cd /home/hclau/quantum_chemistry && nohup env MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 .venv/bin/python -u scripts/dynamical_sci/run_k1000_stage2b.py > results/dynamical_sci/k1000_stage2b/nohup.log 2>&1 < /dev/null & echo $! > results/dynamical_sci/k1000_stage2b/job.pid",
+    "host": "LHC-104-070",
+    "input_sha256": {
+      "canonical_hamiltonian_npz": "60910788e7f606a21c7bf704b6ca43710b5e7602a39ad507b331d5999ddd26ba",
+      "core_coefficients_npy": "c1d4137bd2711390f5ad829b458ff87973a7fc00d6059f99e429fee61bfcfaa4",
+      "core_manifest": "8dba1451de75996c8c559e59b91e2fcad045e5cb8dbfa4a0b3564d92aa2b4d40",
+      "recovery_manifest": "a40de16ee61c3934dbd6d27784bcfbb1129198b7e518825f7dae944a0a825ead"
+    },
+    "numa_policy": "OS default; workload is single-threaded with BLAS/OpenMP thread counts pinned to 1",
+    "process_id_file": "results/dynamical_sci/k1000_stage2b/job.pid",
+    "stdout_log": "results/dynamical_sci/k1000_stage2b/nohup.log"
+  },
+  "rank_rows": 144,
+  "resources": {
+    "arm_a_candidate_count": 1963523,
+    "arm_a_candidate_generation_seconds": 135.17423283774406,
+    "arm_a_pool_L": 10000,
+    "basis_size": 11000,
+    "beam_size": 100,
+    "matrix_build_reused": false,
+    "matrix_build_seconds": 499.8920025713742,
+    "numpy": "2.4.6",
+    "peak_rss_bytes": 1095815168,
+    "platform": "Linux-6.8.0-134-generic-x86_64-with-glibc2.39",
+    "propagation_seconds_by_configuration": {
+      "B:t0p1": 46.36912665143609,
+      "B:t0p25": 57.934432356618345,
+      "B:t0p5": 151.91816129535437,
+      "B:t1p0": 176.1371680246666,
+      "C:t0p1:r2": 36.889371152967215,
+      "C:t0p1:r4": 18.616086212918162,
+      "C:t0p1:r8": 9.417286432348192,
+      "C:t0p25:r2": 42.13624367117882,
+      "C:t0p25:r4": 21.408166986890137,
+      "C:t0p25:r8": 10.872674061916769,
+      "C:t0p5:r2": 49.34057413972914,
+      "C:t0p5:r4": 25.237210147082806,
+      "C:t0p5:r8": 12.801890661939979,
+      "C:t1p0:r2": 60.78757566772401,
+      "C:t1p0:r4": 30.93127189949155,
+      "C:t1p0:r8": 15.700232276692986,
+      "E:t0p1": 30.19966510217637,
+      "E:t0p25": 33.976047481410205,
+      "E:t0p5": 37.22641688492149,
+      "E:t1p0": 42.8536730716005
+    },
+    "python": "3.11.16",
+    "rss_before_bytes": 63700992,
+    "scipy": "1.17.1",
+    "sparse_hamiltonian_nnz": 1896884,
+    "threads": {
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "total_wall_seconds": 1568.6177836935967
+  },
+  "scientific_interpretation": {
+    "AC_union_beats_A_cells": 0,
+    "C_beats_A_cells": 0,
+    "C_beats_B_cells": 43,
+    "C_beats_E_cells": 5,
+    "C_rank_tail_medians_by_B": {
+      "100": {
+        "fraction_A_rank_gt_1000": 0.245,
+        "fraction_A_rank_gt_5000": 0.07,
+        "fraction_A_rank_gt_B": 0.665,
+        "median_A_rank": 406.0,
+        "overlap_A_top_B_fraction": 0.335
+      },
+      "1000": {
+        "fraction_A_rank_gt_1000": 0.5005,
+        "fraction_A_rank_gt_5000": 0.1405,
+        "fraction_A_rank_gt_B": 0.5005,
+        "median_A_rank": 1000.75,
+        "overlap_A_top_B_fraction": 0.4995
+      },
+      "250": {
+        "fraction_A_rank_gt_1000": 0.396,
+        "fraction_A_rank_gt_5000": 0.092,
+        "fraction_A_rank_gt_B": 0.68,
+        "median_A_rank": 728.5,
+        "overlap_A_top_B_fraction": 0.32
+      },
+      "500": {
+        "fraction_A_rank_gt_1000": 0.452,
+        "fraction_A_rank_gt_5000": 0.121,
+        "fraction_A_rank_gt_B": 0.61,
+        "median_A_rank": 799.0,
+        "overlap_A_top_B_fraction": 0.39
+      }
+    },
+    "C_vs_A_cells": 48,
+    "X_coh_cells": 48,
+    "X_dyn_range_mEh": [
+      -6.931277599420582,
+      -1.5462754293196213
+    ],
+    "X_phase_cells": 48,
+    "X_phase_range_mEh": [
+      -3.406448243524096,
+      0.35621868454427386
+    ],
+    "X_union_cells": 48,
+    "X_union_range_mEh": [
+      -3.0529871739162218,
+      -0.08350419599878478
+    ],
+    "hybrid_source_categories_medians": {
+      "A_unique_count": 84.5,
+      "C_unique_count": 162.5,
+      "neither_top_B_fill_count": 0.0,
+      "shared_count": 117.5
+    },
+    "max_E_probability_standard_error": 0.0005252707308766948,
+    "max_solver_residual_Eh": 4.550143443904869e-13,
+    "recommendation": "NO_GO_TO_KC10000_ON_THIS_DYNAMICS_MECHANISM: coherent C never beat A, the A+C union never beat A, and C beat phase-scrambled E in only 5/48 matched cells. Coherent C did beat B in 43/48 cells, but this alone does not justify scaling."
+  },
+  "selected_determinant_rows": 88800,
+  "status": "EXPLORATORY_K1000_STAGE2B_EXPANDED_CANDIDATE_PANEL_COMPLETED"
+}
