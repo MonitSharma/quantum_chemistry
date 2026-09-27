@@ -1,5 +1,13 @@
 # 2Fe 2S quantum residual utility sentinel
 
+> **Historical plan — superseded for the next mechanism experiment.** The
+> authoritative plan is [Dynamical SCI v1](DYNAMICAL_SCI_V1_PROTOCOL.md), which
+> makes randomized time-evolution/Krylov the primary hypothesis and this plan's
+> shallow residual-conditioned sampler a static control. This document's
+> proposed hardware ladder does not authorize execution; hardware/provider use
+> is forbidden throughout v1 Stages 1–3. Preserve this file as historical
+> context and do not use its priority or sequence to govern the v1 study.
+
 Status: `SCIENTIFICALLY_JUSTIFIED_TO_PREPARE; PROVIDER_PREFLIGHT_REQUIRED; NO_EXECUTION_AUTHORIZED`
 
 Implementation status: the first zero-HQC milestone is complete. [`chemistry/budget_sqd/external_residual.py`](../../../chemistry/budget_sqd/external_residual.py) now evaluates the omitted full-CAS residual from Hamiltonian-connected external determinants, and its correctness is covered by [`tests/test_budget_sqd_core.py`](../../../tests/test_budget_sqd_core.py). The new circuit builder, matched time-evolution proposal runner, and provider preflight remain future milestones.

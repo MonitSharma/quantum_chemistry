@@ -32,6 +32,11 @@ utility difference `X_Q(B) = G_Q(B) - G_C(B)`, not novelty count or final energy
 alone. The detailed design and approval gates are in
 [`research/2fe2s/hybrid/QUANTUM_SENTINEL_PLAN.md`](../../research/2fe2s/hybrid/QUANTUM_SENTINEL_PLAN.md).
 
+> **Historical package:** This proposal predates and does not govern the
+> [Dynamical SCI v1 protocol](../../research/2fe2s/hybrid/DYNAMICAL_SCI_V1_PROTOCOL.md).
+> Hardware/provider use is forbidden during v1 Stages 1–3. Any later hardware
+> proposal requires separate review and authorization.
+
 ## Decision rules
 
 - If `DeltaE_Q(B)` is not better than the matched classical residual proposer,

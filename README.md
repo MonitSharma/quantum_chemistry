@@ -136,7 +136,8 @@ Instead, the recommended roadmap:
   * [Stage-1 oracle summary & completed dataset](research/2fe2s/progress/2026-09-27-final/README.md)
   * [RC-HSQD v1 artifact audit](research/2fe2s/hybrid/review_2026-09-27/artifact_audit.json)
   * [Sampling closeout documentation](docs/status/QUANTUM_SAMPLING_CLOSEOUT.md)
-  * [Residual-utility sentinel protocol](research/2fe2s/hybrid/QUANTUM_SENTINEL_PLAN.md)
+  * [Dynamical selected-CI proposal protocol v1](research/2fe2s/hybrid/DYNAMICAL_SCI_V1_PROTOCOL.md)
+  * [Historical quantum sentinel plan](research/2fe2s/hybrid/QUANTUM_SENTINEL_PLAN.md)
 * **Figure Generation Scripts:**
   * Curated primary figures: [`scripts/analysis/generate_2fe_primary_figures.py`](scripts/analysis/generate_2fe_primary_figures.py)
   * Core oracle progress and snapshots: [`scripts/analysis/plot_2fe2s_core_oracle_progress.py`](scripts/analysis/plot_2fe2s_core_oracle_progress.py)

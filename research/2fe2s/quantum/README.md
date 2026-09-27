@@ -6,7 +6,9 @@ it can help assess determinant support and proposal utility, but it is not a
 quantum result or evidence of quantum advantage.
 
 Start with the [quantum exploration guide](EXPLORATION_GUIDE.md) and its pinned Hamiltonian identity caveat, then read the
-[quantum residual-utility sentinel plan](../hybrid/QUANTUM_SENTINEL_PLAN.md).
+[Dynamical SCI v1 protocol](../hybrid/DYNAMICAL_SCI_V1_PROTOCOL.md). The
+[quantum sentinel plan](../hybrid/QUANTUM_SENTINEL_PLAN.md) is historical for
+this mechanism study.
 The plan calls for a frozen classical core, a matched classical proposer, and
 an immutable sample decoder before any quantum comparison. Existing historical
 and external quantum results are indexed in [the 2Fe–2S results page](../RESULTS.md).

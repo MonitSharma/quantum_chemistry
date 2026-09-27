@@ -73,18 +73,18 @@ as well as discarded weights, cycle checks, and runtime.
 
 1. Read the [quantum lane guide](../quantum/EXPLORATION_GUIDE.md) for the
    Hamiltonian/sector, sample-to-determinant representation, and claim limits.
-2. Read the [residual-utility sentinel plan](../hybrid/QUANTUM_SENTINEL_PLAN.md)
-   before designing an SQD or sampling experiment. It requires matched
-   classical proposal controls and an immutable sample/decoder protocol.
+2. Read the [Dynamical SCI v1 protocol](../hybrid/DYNAMICAL_SCI_V1_PROTOCOL.md)
+   for the current proposal-mechanism study. It requires matched classical
+   controls and an immutable sample/decoder protocol; the older sentinel is
+   historical for this experiment.
 3. Use the [2Fe–2S results ledger](../RESULTS.md) and the probe/production
    artifacts below to keep comparisons tied to their method and provenance.
 4. Keep the retained FCI vector as a hidden evaluation oracle until proposal
    samples and scoring rules are frozen; do not use oracle amplitudes to tune
    the headline circuit or stopping rule.
 
-This documentation update authorizes no provider, emulator, or physical-QPU
-execution. The existing sentinel plan's preflight and authorization gates still
-apply.
+Hardware/provider use is forbidden during Stages 1–3 of the current protocol.
+This ladder remains a classical reference and grants no execution authority.
 
 ## Reproduction and live status
 

@@ -1,5 +1,11 @@
 # Offline residual-sampler design
 
+> **Historical design note:** The shallow residual-conditioned sampler remains
+> a static control in the current [Dynamical SCI v1
+> study](../../research/2fe2s/hybrid/DYNAMICAL_SCI_V1_PROTOCOL.md). This older
+> document's experiment priority and hardware sequence are superseded for that
+> study; hardware/provider use is forbidden during Stages 1–3.
+
 Status: **RESIDUAL_ARCHITECTURE_DEFINED; SENTINEL_PLAN_ADOPTED; CIRCUIT_IMPLEMENTATION_REQUIRED; PROVIDER_PREFLIGHT_HOLD**
 
 The retrospective classical RA-BSQD upper-bound test passed: a frozen K=100 2Fe2S core

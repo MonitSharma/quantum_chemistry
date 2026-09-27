@@ -41,11 +41,11 @@ process. See the [MPS ladder page](../classical/BLOCK2_DMRG_LADDER.md).
 
 ## A practical SQD / sampling question
 
-The project's planned question is whether a limited quantum proposal budget
-adds useful determinant information beyond a frozen classical proposal with
-the same decoder and budget. The [quantum residual-utility sentinel
-plan](../hybrid/QUANTUM_SENTINEL_PLAN.md) defines that comparison and its
-controls. A useful workflow is:
+The current protocol asks whether randomized time-evolution/Krylov proposals
+add variational incremental utility beyond a shallow residual-conditioned
+sampler and matched classical proposals. The [Dynamical SCI v1
+protocol](../hybrid/DYNAMICAL_SCI_V1_PROTOCOL.md) freezes the comparison and
+stage gates. A useful workflow is:
 
 1. Pin the FCIDUMP hash, orbital order, sector, qubit mapping, and observable
    conventions before generating samples.
@@ -69,15 +69,15 @@ calculation is quantum work.
 | Question | Read |
 |---|---|
 | What is certified and what remains open? | [2Fe–2S overview](../README.md), [status](../STATUS.md), and [results](../RESULTS.md) |
-| What is the proposed quantum test? | [Residual-utility sentinel](../hybrid/QUANTUM_SENTINEL_PLAN.md) |
+| What is the proposed quantum test? | [Dynamical SCI v1 protocol](../hybrid/DYNAMICAL_SCI_V1_PROTOCOL.md) |
 | What classical baselines are available? | [Block2 MPS ladder](../classical/BLOCK2_DMRG_LADDER.md), [M=2000 report](../../../results/2fe2s_dmrg_m2000_production/REPORT.md), and [core-scaling report](../../../results/2fe2s_dmrg_m2000_core_benchmark/REPORT.md) |
 | Where is the Hamiltonian? | `results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump` on the server; verify the hash above |
 | How do I inspect the M=4000 run on the server? | `ssh lhc-server 'cd /home/hclau/quantum_chemistry && bash scripts/status_2fe2s_dmrg_m4000.sh'` |
 
 Large MPS/FCI vectors and Block2 scratch are not committed. The Git snapshot
-contains lightweight metadata and reports only. This documentation update does
-not authorize a new emulator, provider, or hardware job; follow the separate
-provider-preflight and human-approval gates in the sentinel plan.
+contains lightweight metadata and reports only. Hardware/provider use is
+forbidden during Stages 1–3 of the current protocol. The historical sentinel
+does not override that boundary.
 
 ## Hamiltonian identity
 

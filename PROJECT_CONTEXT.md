@@ -80,9 +80,9 @@ The project has tested and documented several classical and offline quantum idea
 - the tested offline circuit did not beat the matched classical proposer at the defined budgets;
 - provider calls, emulator HQCs, and physical QPU/HQC usage remain zero in the current project ledger;
 - no quantum-advantage claim is supported;
-- 2Fe–2S is now scientifically justified for preparation of a bounded quantum residual-utility sentinel, but it is not yet provider-preflight or execution-ready.
+- The next 2Fe–2S mechanism experiment is governed by the offline [Dynamical SCI v1 protocol](research/2fe2s/hybrid/DYNAMICAL_SCI_V1_PROTOCOL.md): randomized time-evolution/Krylov proposals are primary, the shallow residual-conditioned sampler is a control, and the Phase-B vector is post-hoc only. Hardware/provider use is forbidden during Stages 1–3.
 
-The future quantum role is therefore narrow: propose missing configurations or residual information inside a matched-K harness, after classical controls have been measured. A QPU is not a direct eigensolver replacement in this programme. See [`research/2fe2s/hybrid/QUANTUM_SENTINEL_PLAN.md`](research/2fe2s/hybrid/QUANTUM_SENTINEL_PLAN.md).
+The future quantum role is therefore narrow: test whether dynamics supplies useful proposals inside a matched selected-space harness. A QPU is not a direct eigensolver replacement in this programme. The older [`QUANTUM_SENTINEL_PLAN.md`](research/2fe2s/hybrid/QUANTUM_SENTINEL_PLAN.md) remains historical and is superseded for this experiment by the v1 protocol.
 
 ## Scientific thesis and claim discipline
 

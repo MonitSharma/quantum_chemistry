@@ -1,13 +1,19 @@
 # 2Fe–2S on Helios: quantum core, classical environment
 
+> **Historical architecture proposal.** This document does not govern the
+> current mechanism experiment. The authoritative study is
+> [Dynamical SCI v1](DYNAMICAL_SCI_V1_PROTOCOL.md); hardware/provider use is
+> forbidden during its Stages 1–3. Revisit this architecture only through a
+> separately reviewed future protocol.
+
 Status: `STAGE 0 COMPLETE; STAGE 1 RUNNING; ZERO-HQC; NO PROVIDER OR HARDWARE EXECUTION AUTHORIZED`
 
-This plan fills in Phase C of the [closing plan](../CLOSING_PLAN.md). The
-[residual-utility sentinel plan](QUANTUM_SENTINEL_PLAN.md) still sets the rules
-for controls, oracle separation and approval gates, and they apply here unchanged.
-What this plan adds is one architecture decision: **the quantum computer handles
-only the strongly correlated Fe–Fe core, and classical code handles everything
-else.**
+This historical proposal was written to fill in Phase C of the
+[closing plan](../CLOSING_PLAN.md). Its sentinel-based controls and gates do
+not govern the current experiment; use the [Dynamical SCI v1
+protocol](DYNAMICAL_SCI_V1_PROTOCOL.md). The architecture proposed here was
+that **the quantum computer handles only the strongly correlated Fe–Fe core,
+and classical code handles everything else.**
 
 ## 1. What "better than classical" can mean for 2Fe–2S
 

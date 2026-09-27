@@ -51,8 +51,10 @@ It is a useful reference for quantum-sampling and SQD proposal utility, but it
 is not a quantum result. M=4000 completed a 10-sweep, two-cycle-converged run;
 its terminal result and the Hamiltonian line-ending reconciliation are
 summarized in the [Block2 ladder guide](classical/BLOCK2_DMRG_LADDER.md). The
-exploratory quantum pathway and matched-control requirements are in the
-[quantum sentinel plan](hybrid/QUANTUM_SENTINEL_PLAN.md). The [closing plan](CLOSING_PLAN.md) sets out the route to a two-sided
+exploratory dynamical proposal study and matched-control requirements are in the
+[Dynamical SCI v1 protocol](hybrid/DYNAMICAL_SCI_V1_PROTOCOL.md); the former
+[quantum sentinel plan](hybrid/QUANTUM_SENTINEL_PLAN.md) is historical for this
+experiment. The [closing plan](CLOSING_PLAN.md) sets out the route to a two-sided
 energy enclosure and a hybrid entry, and the [Helios core-embedding
 plan](hybrid/HELIOS_CORE_EMBEDDING_PLAN.md) details the quantum stage.
 

@@ -18,7 +18,7 @@ resolved FCIDUMP line-ending identity.
 
 Use the certified full-CAS vector as the ground-truth calibration reference for determinant selection, compression, orbital-basis changes, ML proposals, residual sampling, and representation analysis.
 
-Phase 2 work moves to N2 provenance and retained-MPS/representation analysis. In parallel, the 2Fe hybrid lane may prepare—but not execute—a preregistered quantum residual-utility sentinel. See [the sentinel plan](hybrid/QUANTUM_SENTINEL_PLAN.md).
+Phase 2 work moves to N2 provenance and retained-MPS/representation analysis. The 2Fe hybrid mechanism study is governed by the [Dynamical SCI v1 protocol](hybrid/DYNAMICAL_SCI_V1_PROTOCOL.md); its Stages 1–3 are offline and do not authorize hardware. The older [sentinel plan](hybrid/QUANTUM_SENTINEL_PLAN.md) is superseded for this experiment.
 
 ## Quantum disposition
 
