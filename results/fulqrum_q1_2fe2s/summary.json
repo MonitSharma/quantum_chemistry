@@ -1,0 +1,271 @@
+{
+  "backend_comparison_k5000": [
+    {
+      "backend": "matrix_free",
+      "delta_Eh_vs_existing": -5.684341886080802e-14,
+      "eigensolve_seconds": 19.868201510980725,
+      "energy_Eh": -116.40010488848662,
+      "matrix_bytes": null,
+      "matrix_nnz": null,
+      "ncv": 200,
+      "operator_groups": 46170,
+      "passes_energy_gate": true,
+      "passes_residual_gate": true,
+      "peak_rss_bytes": 401870848,
+      "representation_conversion_seconds": 0.0,
+      "residual_norm_Eh": 2.341651443598509e-13,
+      "subspace_build_seconds": 0.4170389287173748
+    },
+    {
+      "backend": "csr",
+      "delta_Eh_vs_existing": -7.105427357601002e-14,
+      "eigensolve_seconds": 0.18115768861025572,
+      "energy_Eh": -116.40010488848664,
+      "matrix_bytes": 8067876,
+      "matrix_nnz": 670656,
+      "ncv": 200,
+      "operator_groups": 46170,
+      "passes_energy_gate": true,
+      "passes_residual_gate": true,
+      "peak_rss_bytes": 509734912,
+      "representation_conversion_seconds": 0.20149900019168854,
+      "residual_norm_Eh": 2.447237924066561e-13,
+      "subspace_build_seconds": 0.35017948504537344
+    },
+    {
+      "backend": "fast_csr",
+      "delta_Eh_vs_existing": -7.105427357601002e-14,
+      "eigensolve_seconds": 0.18199375458061695,
+      "energy_Eh": -116.40010488848664,
+      "matrix_bytes": 8067876,
+      "matrix_nnz": 670656,
+      "ncv": 200,
+      "operator_groups": 46170,
+      "passes_energy_gate": true,
+      "passes_residual_gate": true,
+      "peak_rss_bytes": 624873472,
+      "representation_conversion_seconds": 0.10527126304805279,
+      "residual_norm_Eh": 2.447237924066561e-13,
+      "subspace_build_seconds": 0.35280335415154696
+    }
+  ],
+  "benchmark_status": "PASS",
+  "branch": "2fe2s",
+  "decision": "FULQRUM_STRONG_GO",
+  "frozen_core_hash": "b5fda58727e63135567bae926624c60a11812367ebce81a79e6e3d9fd6f03f81",
+  "frozen_core_ordered_hash": "194eee3e31c832c95c843eb963142a756f2252e414cce597877c48cf02d7272c",
+  "fulqrum": {
+    "fermionic_terms": 233000,
+    "git_sha": "3a7bfa0be2f3a8d25c569354ef5333e3e24c8d1d",
+    "operator_build_peak_rss_bytes": 243245056,
+    "operator_build_seconds": 0.6757460879161954,
+    "operator_width": 40,
+    "qubit_terms": 233000,
+    "sqd_hpc_sha": "8ede7ac5857166597da01f700c21dbe502509f61",
+    "version": "0.4.5"
+  },
+  "hamiltonian_sha256": "60910788e7f606a21c7bf704b6ca43710b5e7602a39ad507b331d5999ddd26ba",
+  "matrix_element_parity": {
+    "categories": {
+      "alpha_double": {
+        "max_abs_error_Eh": 1.3877787807814457e-17,
+        "mean_abs_error_Eh": 6.649773324577761e-18,
+        "pairs_checked": 12
+      },
+      "alpha_single": {
+        "max_abs_error_Eh": 9.367506770274758e-17,
+        "mean_abs_error_Eh": 2.1665973413501998e-17,
+        "pairs_checked": 12
+      },
+      "beta_double": {
+        "max_abs_error_Eh": 1.3877787807814457e-17,
+        "mean_abs_error_Eh": 6.649773324577761e-18,
+        "pairs_checked": 12
+      },
+      "beta_single": {
+        "max_abs_error_Eh": 2.6020852139652106e-16,
+        "mean_abs_error_Eh": 3.590516194547829e-17,
+        "pairs_checked": 12
+      },
+      "diagonal": {
+        "max_abs_error_Eh": 1.4210854715202004e-13,
+        "mean_abs_error_Eh": 6.394884621840902e-14,
+        "pairs_checked": 12
+      },
+      "disconnected": {
+        "max_abs_error_Eh": 0.0,
+        "mean_abs_error_Eh": 0.0,
+        "pairs_checked": 12
+      },
+      "opposite_spin_double": {
+        "max_abs_error_Eh": 1.3877787807814457e-17,
+        "mean_abs_error_Eh": 4.915049848600954e-18,
+        "pairs_checked": 12
+      }
+    },
+    "existing_dense_build_seconds": 5.8123674755916,
+    "fulqrum_qop_groups": 46170,
+    "fulqrum_subspace_initialization_seconds": 0.4018431641161442,
+    "interpretation": "Parity indices mapped through Fulqrum get_n_th_bitstring; operator built directly from SHA-verified NPZ integrals.",
+    "matrix_build_peak_rss_bytes": 413937664,
+    "maximum_absolute_error_Eh": 1.4210854715202004e-13,
+    "status": "PASS",
+    "tolerance_Eh": 1e-10
+  },
+  "resource_assessment": {
+    "36_GiB_workstation_memory_assessment": "Measured K=10000 run remained below 1 GiB RSS; 36 GiB is ample for the tested K, but this does not certify larger selected spaces or macOS behavior.",
+    "largest_measured_process_peak_rss_bytes": 569450496,
+    "largest_tested_K": 10000,
+    "macOS_Apple_Silicon": "Not tested; recorded binary is Linux x86_64 with GNU libgomp."
+  },
+  "scaling": [
+    {
+      "K": 1000,
+      "absolute_overlap": 1.0,
+      "delta_Eh": 8.526512829121202e-14,
+      "determinant_set_hash": "b5fda58727e63135567bae926624c60a11812367ebce81a79e6e3d9fd6f03f81",
+      "existing_eigensolve_s": 0.11182793974876404,
+      "existing_energy_Eh": -116.32894235281776,
+      "existing_hamiltonian_build_s": 45.39918228983879,
+      "existing_matrix_nnz": 95916,
+      "existing_peak_rss_bytes": 568786944,
+      "existing_residual_Eh": 1.5474188743992289e-13,
+      "existing_total_s": 45.511010229587555,
+      "fulqrum_eigensolve_s": 75.50215150415897,
+      "fulqrum_energy_Eh": -116.32894235281768,
+      "fulqrum_operator_build_s": 0.6757460879161954,
+      "fulqrum_peak_rss_bytes": 569450496,
+      "fulqrum_residual_Eh": 3.4893402821244986e-14,
+      "fulqrum_subspace_build_s": 0.7340751206502318,
+      "fulqrum_total_including_operator_build_s": 76.9119727127254,
+      "ordered_determinant_hash": "194eee3e31c832c95c843eb963142a756f2252e414cce597877c48cf02d7272c",
+      "status": "PASS"
+    },
+    {
+      "K": 2000,
+      "absolute_overlap": 1.0,
+      "delta_Eh": 2.842170943040401e-14,
+      "determinant_set_hash": "538872ff8590a9798dfaee65bf6ae2690c4510ab0e57e20f554424f3b3b0fb97",
+      "existing_eigensolve_s": 0.11472470592707396,
+      "existing_energy_Eh": -116.38818534633198,
+      "existing_hamiltonian_build_s": 108.19773338455707,
+      "existing_matrix_nnz": 227274,
+      "existing_peak_rss_bytes": 265068544,
+      "existing_residual_Eh": 1.4765014069879294e-13,
+      "existing_total_s": 108.31245809048414,
+      "fulqrum_eigensolve_s": 72.3067748490721,
+      "fulqrum_energy_Eh": -116.38818534633195,
+      "fulqrum_operator_build_s": 0.6757460879161954,
+      "fulqrum_peak_rss_bytes": 409407488,
+      "fulqrum_residual_Eh": 1.2658228856152348e-13,
+      "fulqrum_subspace_build_s": 0.4115532739087939,
+      "fulqrum_total_including_operator_build_s": 73.39407421089709,
+      "ordered_determinant_hash": "3a6f0c43427543e8ffcc2df12af4d58027a802c903c33cf8f092160cd9cba60a",
+      "status": "PASS"
+    },
+    {
+      "K": 5000,
+      "absolute_overlap": 1.0000000000000004,
+      "delta_Eh": -5.684341886080802e-14,
+      "determinant_set_hash": "b45f71b5d538bec709835f30df8dedfde9d3a0696842db6801ebefb984d00aa7",
+      "existing_eigensolve_s": 0.30173270124942064,
+      "existing_energy_Eh": -116.40010488848657,
+      "existing_hamiltonian_build_s": 168.63199549447745,
+      "existing_matrix_nnz": 670656,
+      "existing_peak_rss_bytes": 409690112,
+      "existing_residual_Eh": 2.0068605964456351e-13,
+      "existing_total_s": 168.93372819572687,
+      "fulqrum_eigensolve_s": 19.84627617429942,
+      "fulqrum_energy_Eh": -116.40010488848662,
+      "fulqrum_operator_build_s": 0.6757460879161954,
+      "fulqrum_peak_rss_bytes": 413532160,
+      "fulqrum_residual_Eh": 2.341651443598509e-13,
+      "fulqrum_subspace_build_s": 0.29403817374259233,
+      "fulqrum_total_including_operator_build_s": 20.816060435958207,
+      "ordered_determinant_hash": "e5436c3a84783934883ca4844388516c7049997ca9f656c3bbe773ed6b1d4ec5",
+      "status": "PASS"
+    },
+    {
+      "K": 10000,
+      "absolute_overlap": 0.9999999999999997,
+      "delta_Eh": 1.4210854715202004e-14,
+      "determinant_set_hash": "73d32f20f5def788a9960d9b2b127a38593878397ecb2b726e385887e6faec17",
+      "existing_eigensolve_s": 0.6886477749794722,
+      "existing_energy_Eh": -116.40646902003685,
+      "existing_hamiltonian_build_s": 417.62221759650856,
+      "existing_matrix_nnz": 1658184,
+      "existing_peak_rss_bytes": 435322880,
+      "existing_residual_Eh": 2.1267550511096802e-13,
+      "existing_total_s": 418.31086537148803,
+      "fulqrum_eigensolve_s": 32.93032403104007,
+      "fulqrum_energy_Eh": -116.40646902003684,
+      "fulqrum_operator_build_s": 0.6757460879161954,
+      "fulqrum_peak_rss_bytes": 418402304,
+      "fulqrum_residual_Eh": 2.0848462310267626e-13,
+      "fulqrum_subspace_build_s": 0.2837912617251277,
+      "fulqrum_total_including_operator_build_s": 33.889861380681396,
+      "ordered_determinant_hash": "6c490f1cfd272c40fb4c0260162d5e5f8ea6984c53ae1ade85de62d0c4ead2ae",
+      "status": "PASS"
+    }
+  ],
+  "schema_version": 1,
+  "starting_repository_commit": "871fd7c9837e4669609912fdec4672d14e576e14",
+  "thread_ladder_k5000": [
+    {
+      "cpu_affinity": [
+        0
+      ],
+      "delta_Eh": -5.684341886080802e-14,
+      "eigensolve_seconds": 195.8250500522554,
+      "energy_Eh": -116.40010488848662,
+      "numactl_memory_nodes": "0",
+      "numactl_physical_cpu_set": "0-0",
+      "peak_rss_bytes": 379584512,
+      "status": "PASS",
+      "threads": 1,
+      "total_fulqrum_run_seconds": 197.78804346174002
+    },
+    {
+      "cpu_affinity": [
+        0
+      ],
+      "delta_Eh": -5.684341886080802e-14,
+      "eigensolve_seconds": 29.41203217767179,
+      "energy_Eh": -116.40010488848662,
+      "numactl_memory_nodes": "0",
+      "numactl_physical_cpu_set": "0-8",
+      "peak_rss_bytes": 403234816,
+      "status": "PASS",
+      "threads": 9,
+      "total_fulqrum_run_seconds": 30.747788184322417
+    },
+    {
+      "cpu_affinity": [
+        0
+      ],
+      "delta_Eh": -5.684341886080802e-14,
+      "eigensolve_seconds": 19.814238770864904,
+      "energy_Eh": -116.40010488848662,
+      "numactl_memory_nodes": "0",
+      "numactl_physical_cpu_set": "0-17",
+      "peak_rss_bytes": 402763776,
+      "status": "PASS",
+      "threads": 18,
+      "total_fulqrum_run_seconds": 20.748447506688535
+    },
+    {
+      "cpu_affinity": [
+        0
+      ],
+      "delta_Eh": -5.684341886080802e-14,
+      "eigensolve_seconds": 15.446779495105147,
+      "energy_Eh": -116.40010488848662,
+      "numactl_memory_nodes": "0,1",
+      "numactl_physical_cpu_set": "0-35",
+      "peak_rss_bytes": 404508672,
+      "status": "PASS",
+      "threads": 36,
+      "total_fulqrum_run_seconds": 16.467324991710484
+    }
+  ]
+}
