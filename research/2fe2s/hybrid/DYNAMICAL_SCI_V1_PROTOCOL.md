@@ -1,6 +1,6 @@
 # Dynamical selected-CI proposal study — protocol v1
 
-**Status:** Authoritative protocol for the next 2Fe–2S proposal-mechanism study. Stage 0 records and reconciles the frozen scientific scope. Stages 1–3 are prospective and have not been run. This document does not authorize hardware or provider use.
+**Status:** Prospective protocol design; this exact protocol was **not executed as written**. The completed offline dynamics experiments used the distinct configurations documented in the Stage 2/2b reports. Their current disposition is **NO PROMOTION**: tested dynamics did not outperform the strong classical selected-CI proposer or add fixed-budget hybrid utility. See the [quantum decision record](../../../../docs/status/2FE2S_QUANTUM_DECISION_RECORD.md) for the evidence. This document does not authorize hardware or provider use.
 
 **Decision:** Randomized time evolution / Krylov sampling is the primary mechanism hypothesis. The shallow residual-conditioned sampler is a static quantum control. Classical selected-CI proposals are required controls. The Phase-B full-space vector is a post-hoc evaluation oracle only.
 
@@ -10,7 +10,7 @@ Test whether a dynamical proposal mechanism supplies more **variational incremen
 
 This is an algorithm-calibration study on a system with a strong classical reference. A positive result would support utility for the tested proposal, decoder, and budget. It would not establish classical intractability, quantum advantage, or a need for hardware. A non-positive or inconclusive result is recorded as such; the budget or metric must not be changed after seeing oracle diagnostics.
 
-This protocol supersedes the mechanism priority and experiment sequence in [`QUANTUM_SENTINEL_PLAN.md`](QUANTUM_SENTINEL_PLAN.md) **for this next mechanism experiment only**. That file remains historical background. Its static sampler is a control here, and its future hardware ladder is not part of Stages 1–3.
+This protocol superseded the mechanism priority and experiment sequence in [`QUANTUM_SENTINEL_PLAN.md`](QUANTUM_SENTINEL_PLAN.md) **for this mechanism experiment**. That file remains historical background. Its static sampler was evaluated as a control, and its future hardware ladder was not part of Stages 1–3. The completed evidence and no-promotion disposition are summarized in the [2Fe–2S quantum decision record](../../../../docs/status/2FE2S_QUANTUM_DECISION_RECORD.md).
 
 ## 2. Frozen benchmark and study inputs
 
@@ -48,7 +48,7 @@ The exact joint solver’s projected residual and convergence status are require
 
 ## 4. Stage gates
 
-### Stage 0 — reconcile and freeze (documentation/manifest; no experiment run)
+### Stage 0 — reconcile and freeze
 
 1. Pin the Hamiltonian, sector, basis, orbital order, `K_C=1000` core procedure, sampler/control definitions, evaluator, budgets, oracle boundary, and resource/accounting schema from Section 2.
 2. Record exact code and environment identifiers and immutable hashes for the core, source lists, parameter files, and decoder. Record which artifacts belong to this `2fe2s` checkout; do not silently import supports or seeds from a different branch.
@@ -57,19 +57,19 @@ The exact joint solver’s projected residual and convergence status are require
 
 **Gate:** no Stage 1 chemistry samples until all four items are recorded. Toy correctness fixtures are allowed. No Phase-B oracle reads occur in Stage 0.
 
-### Stage 1 — dynamics implementation and correctness (offline)
+### Stage 1 — dynamics implementation and correctness (offline; proposed gate)
 
 Implement the frozen randomized-evolution/Krylov proposal and static control locally. Establish the propagator/circuit construction against exact small-sector fixtures: phase/sign conventions, Hermiticity where applicable, electron-number and spin-sector preservation, deterministic replay from recorded seeds, and agreement with a direct small-matrix evolution within a predeclared numerical tolerance. Validate decoder, deduplication, nested-budget behavior, and the exact joint evaluator on fixed fixtures. Do not access the Phase-B vector.
 
 **Gate:** all correctness checks pass and the immutable Stage-1 artifact manifest is complete. If the dynamical approximation, sampler, or decoder fails, repair and version the protocol before proceeding; do not tune against full-space results.
 
-### Stage 2 — prospective proposal generation and controls (offline)
+### Stage 2 — prospective proposal generation and controls (offline; proposed gate)
 
 Freeze the `K_C=1000` core and its coefficients. Generate the three development replicates using only the finite Stage-0 dynamics candidate set; select the final dynamics settings and classical comparator using the preregistered development-only rule. Hash and freeze those settings before generating any of the seven confirmatory replicates. Apply only predeclared prospective filters. Save raw outputs, decoded joint determinants, seeds, filter outcomes, unique counts, and hashes before any Phase-B oracle access. Do not change time points, randomization, parameters, decoder, or budgets after examining held-out proposal quality.
 
 **Gate:** every replicate has immutable method-specific proposal manifests; nested budgets and valid-sector counts reconcile; shortfalls are retained as shortfalls. If this fails, the study is not eligible for primary energy comparison.
 
-### Stage 3 — variational comparison and post-hoc oracle analysis (offline)
+### Stage 3 — variational comparison and post-hoc oracle analysis (offline; proposed gate)
 
 Run the exact same joint selected-space evaluator on `C` and on each frozen `C ∪ D_j(B)`. Record energy, projected residual, convergence, final dimension, spin/particle checks, wall time, CPU time, peak memory, and proposal-generation cost. Compute `G_j(B)` and `X_dyn(B)` under the preregistered paired analysis. Seal the primary results before opening the Phase-B oracle.
 

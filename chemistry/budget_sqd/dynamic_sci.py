@@ -413,7 +413,8 @@ def generate_candidate_partials(
     return candidates, {"generated": generated, "coupling_evaluations": couplings, "source_count": len(tasks), "workers": workers, "candidate_generation_s": generated_finished - started, "merge_s": merged_finished - generated_finished, "peak_rss_bytes": peak_rss}
 
 
-def solve_sparse_ground_state(matrix: csr_matrix, tolerance: float = 1e-8) -> tuple[float, np.ndarray, float]:
+def solve_sparse_ground_state(matrix: csr_matrix, tolerance: float = 1e-8, *, v0: np.ndarray | None = None,
+                              ncv: int | None = None) -> tuple[float, np.ndarray, float]:
     if matrix.ndim != 2 or matrix.shape[0] != matrix.shape[1] or matrix.shape[0] == 0:
         raise ValueError("matrix must be a non-empty square matrix")
     if not np.isfinite(tolerance) or tolerance <= 0:
@@ -424,13 +425,24 @@ def solve_sparse_ground_state(matrix: csr_matrix, tolerance: float = 1e-8) -> tu
         vector = np.asarray(vectors[:, 0], dtype=float)
         residual = float(np.linalg.norm(matrix @ vector - energy * vector))
         return energy, vector, residual
-    v0 = np.ones(matrix.shape[0], dtype=float)
-    v0 /= np.linalg.norm(v0)
+    if v0 is None:
+        v0 = np.ones(matrix.shape[0], dtype=float)
+    else:
+        v0 = np.asarray(v0, dtype=float).copy()
+        if v0.shape != (matrix.shape[0],):
+            raise ValueError("initial vector shape does not match matrix")
+    norm = np.linalg.norm(v0)
+    if not np.isfinite(norm) or norm == 0.0:
+        raise ValueError("initial vector must have finite nonzero norm")
+    v0 /= norm
     # Large selected spaces do not benefit from the historical ncv=K//2
     # setting: it creates a very large Krylov basis and can dominate the
     # recovery runtime.  A bounded subspace is also used by the matched exact
     # solver; the residual below remains the acceptance check.
-    ncv = min(max(20, matrix.shape[0] // 2, 0), 200, matrix.shape[0] - 1)
+    if ncv is None:
+        ncv = min(max(20, matrix.shape[0] // 2, 0), 200, matrix.shape[0] - 1)
+    elif not isinstance(ncv, int) or not (2 <= ncv < matrix.shape[0]):
+        raise ValueError("ncv must satisfy 2 <= ncv < matrix dimension")
     values, vectors = eigsh(matrix, k=1, which="SA", tol=tolerance, v0=v0, ncv=ncv)
     energy = float(values[0])
     vector = np.asarray(vectors[:, 0], dtype=float)

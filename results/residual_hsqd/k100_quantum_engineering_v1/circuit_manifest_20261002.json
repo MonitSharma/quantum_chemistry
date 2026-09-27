@@ -1,0 +1,6614 @@
+{
+  "alpha:555007": {
+    "spin": "alpha",
+    "reference_bits": 555007,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 19,
+          "target": 11,
+          "score": 0.6752565785170839,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07758777089986939,
+          "probability": 0.057450584983754015,
+          "theta": 0.4840900049955482
+        },
+        {
+          "source": 12,
+          "target": 17,
+          "score": 0.0346547910071659,
+          "probability": 0.025660461600589306,
+          "theta": 0.3217639028992937
+        },
+        {
+          "source": 1,
+          "target": 18,
+          "score": 0.026093495424600023,
+          "probability": 0.019321170836945695,
+          "theta": 0.278904321455057
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.021294704869127858,
+          "probability": 0.01576786183697217,
+          "theta": 0.2518050124847379
+        }
+      ],
+      [
+        {
+          "source": 19,
+          "target": 11,
+          "score": 0.6752565785170839,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07758777089986939,
+          "probability": 0.057450584983754015,
+          "theta": 0.4840900049955482
+        },
+        {
+          "source": 12,
+          "target": 17,
+          "score": 0.0346547910071659,
+          "probability": 0.025660461600589306,
+          "theta": 0.3217639028992937
+        },
+        {
+          "source": 1,
+          "target": 18,
+          "score": 0.026093495424600023,
+          "probability": 0.019321170836945695,
+          "theta": 0.278904321455057
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.021294704869127858,
+          "probability": 0.01576786183697217,
+          "theta": 0.2518050124847379
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "9a623fc1013122a93e0decc6ed715fab05a8a25748fa5a65e2e66d8affef1826",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "alpha:556031": {
+    "spin": "alpha",
+    "reference_bits": 556031,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 19,
+          "target": 10,
+          "score": 0.6074966226209867,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 12,
+          "target": 15,
+          "score": 0.07156256222299678,
+          "probability": 0.058899555617483834,
+          "theta": 0.4902803398170006
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.02796658489768815,
+          "probability": 0.023017893315216278,
+          "theta": 0.30460926978544106
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.023062621516869584,
+          "probability": 0.01898168702351635,
+          "theta": 0.2764273459646446
+        },
+        {
+          "source": 14,
+          "target": 16,
+          "score": 0.018895659092731967,
+          "probability": 0.015552069253659744,
+          "theta": 0.2500669271746
+        }
+      ],
+      [
+        {
+          "source": 19,
+          "target": 10,
+          "score": 0.6074966226209867,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 12,
+          "target": 15,
+          "score": 0.07156256222299678,
+          "probability": 0.058899555617483834,
+          "theta": 0.4902803398170006
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.02796658489768815,
+          "probability": 0.023017893315216278,
+          "theta": 0.30460926978544106
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.023062621516869584,
+          "probability": 0.01898168702351635,
+          "theta": 0.2764273459646446
+        },
+        {
+          "source": 14,
+          "target": 16,
+          "score": 0.018895659092731967,
+          "probability": 0.015552069253659744,
+          "theta": 0.2500669271746
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "88651ca355fb8e45b982d505e935053a32ea2db4c20501dbb0c50ca9eac5bb56",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "alpha:196031": {
+    "spin": "alpha",
+    "reference_bits": 196031,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 17,
+          "target": 6,
+          "score": 0.6629602350909487,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 15,
+          "target": 9,
+          "score": 0.45470722668274977,
+          "probability": 0.34293702896099826,
+          "theta": 1.2512604736878976
+        },
+        {
+          "source": 10,
+          "target": 19,
+          "score": 0.03774769031655904,
+          "probability": 0.028469045591686656,
+          "theta": 0.3390774920796575
+        },
+        {
+          "source": 12,
+          "target": 18,
+          "score": 0.0321694673361003,
+          "probability": 0.02426198860304729,
+          "theta": 0.31279886547709534
+        },
+        {
+          "source": 1,
+          "target": 16,
+          "score": 0.02399597686593854,
+          "probability": 0.018097598917563004,
+          "theta": 0.26987285492256297
+        }
+      ],
+      [
+        {
+          "source": 17,
+          "target": 6,
+          "score": 0.6629602350909487,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 15,
+          "target": 9,
+          "score": 0.45470722668274977,
+          "probability": 0.34293702896099826,
+          "theta": 1.2512604736878976
+        },
+        {
+          "source": 10,
+          "target": 19,
+          "score": 0.03774769031655904,
+          "probability": 0.028469045591686656,
+          "theta": 0.3390774920796575
+        },
+        {
+          "source": 12,
+          "target": 18,
+          "score": 0.0321694673361003,
+          "probability": 0.02426198860304729,
+          "theta": 0.31279886547709534
+        },
+        {
+          "source": 1,
+          "target": 16,
+          "score": 0.02399597686593854,
+          "probability": 0.018097598917563004,
+          "theta": 0.26987285492256297
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "378bd0cd0c1641dd61c07e98bbd7d38ff7be0cfe3514fd8a4ef91ea52f966f6a",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "alpha:163831": {
+    "spin": "alpha",
+    "reference_bits": 163831,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 17,
+          "target": 3,
+          "score": 0.7260984783964028,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07735640284888622,
+          "probability": 0.05326853391824257,
+          "theta": 0.4657991299263096
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.0349836815729787,
+          "probability": 0.02409017689325047,
+          "theta": 0.3116802656744123
+        },
+        {
+          "source": 1,
+          "target": 18,
+          "score": 0.02604213397140002,
+          "probability": 0.01793292146053961,
+          "theta": 0.268634735223134
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.021254368946306845,
+          "probability": 0.014636009837981875,
+          "theta": 0.24255289543735473
+        }
+      ],
+      [
+        {
+          "source": 17,
+          "target": 3,
+          "score": 0.7260984783964028,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07735640284888622,
+          "probability": 0.05326853391824257,
+          "theta": 0.4657991299263096
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.0349836815729787,
+          "probability": 0.02409017689325047,
+          "theta": 0.3116802656744123
+        },
+        {
+          "source": 1,
+          "target": 18,
+          "score": 0.02604213397140002,
+          "probability": 0.01793292146053961,
+          "theta": 0.268634735223134
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.021254368946306845,
+          "probability": 0.014636009837981875,
+          "theta": 0.24255289543735473
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "860c75c7e3ba3895c16dd9636a166314279240ff3533ce0c113de930fea87682",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "alpha:65503": {
+    "spin": "alpha",
+    "reference_bits": 65503,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 15,
+          "target": 5,
+          "score": 0.49607423218231933,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 19,
+          "score": 0.038945917150105695,
+          "probability": 0.03925412229010126,
+          "theta": 0.39889238270414556
+        },
+        {
+          "source": 12,
+          "target": 17,
+          "score": 0.03501141168580477,
+          "probability": 0.03528848044755652,
+          "theta": 0.3779500854853255
+        },
+        {
+          "source": 1,
+          "target": 18,
+          "score": 0.026419822787626775,
+          "probability": 0.026628900549219466,
+          "theta": 0.32783338530642875
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.021586917720056623,
+          "probability": 0.021757749465328918,
+          "theta": 0.296090570593937
+        }
+      ],
+      [
+        {
+          "source": 15,
+          "target": 5,
+          "score": 0.49607423218231933,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 19,
+          "score": 0.038945917150105695,
+          "probability": 0.03925412229010126,
+          "theta": 0.39889238270414556
+        },
+        {
+          "source": 12,
+          "target": 17,
+          "score": 0.03501141168580477,
+          "probability": 0.03528848044755652,
+          "theta": 0.3779500854853255
+        },
+        {
+          "source": 1,
+          "target": 18,
+          "score": 0.026419822787626775,
+          "probability": 0.026628900549219466,
+          "theta": 0.32783338530642875
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.021586917720056623,
+          "probability": 0.021757749465328918,
+          "theta": 0.296090570593937
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "158ccfc4d684ec6fd7625fe45b615b7e300712d66cde4d72d2b4368d9cc6f6fe",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "alpha:294907": {
+    "spin": "alpha",
+    "reference_bits": 294907,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 18,
+          "target": 2,
+          "score": 0.7392651179693969,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07738566445820974,
+          "probability": 0.052339588719383656,
+          "theta": 0.4616453778166867
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.03496506274380025,
+          "probability": 0.02364852736447365,
+          "theta": 0.30878686848759396
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.02782284093836103,
+          "probability": 0.018817904606932098,
+          "theta": 0.27522457470490874
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.021277016944545285,
+          "probability": 0.01439065392601554,
+          "theta": 0.2405013013979996
+        }
+      ],
+      [
+        {
+          "source": 18,
+          "target": 2,
+          "score": 0.7392651179693969,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07738566445820974,
+          "probability": 0.052339588719383656,
+          "theta": 0.4616453778166867
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.03496506274380025,
+          "probability": 0.02364852736447365,
+          "theta": 0.30878686848759396
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.02782284093836103,
+          "probability": 0.018817904606932098,
+          "theta": 0.27522457470490874
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.021277016944545285,
+          "probability": 0.01439065392601554,
+          "theta": 0.2405013013979996
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "780f1536faf1cc361f1215f1ea634021ffb248dc5e59a7d0e1e1af5bb0da9ba2",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "alpha:113663": {
+    "spin": "alpha",
+    "reference_bits": 113663,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 16,
+          "target": 14,
+          "score": 0.6825700354915594,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 15,
+          "target": 10,
+          "score": 0.4205863544301488,
+          "probability": 0.3080902563553493,
+          "theta": 1.1768672744801405
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.034724291212994876,
+          "probability": 0.025436430994211345,
+          "theta": 0.32034404132127764
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.027407509895943056,
+          "probability": 0.02007670163560965,
+          "theta": 0.2843414644652653
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.02269263325982143,
+          "probability": 0.016622933970049762,
+          "theta": 0.2585797106909832
+        }
+      ],
+      [
+        {
+          "source": 16,
+          "target": 14,
+          "score": 0.6825700354915594,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 15,
+          "target": 10,
+          "score": 0.4205863544301488,
+          "probability": 0.3080902563553493,
+          "theta": 1.1768672744801405
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.034724291212994876,
+          "probability": 0.025436430994211345,
+          "theta": 0.32034404132127764
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.027407509895943056,
+          "probability": 0.02007670163560965,
+          "theta": 0.2843414644652653
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.02269263325982143,
+          "probability": 0.016622933970049762,
+          "theta": 0.2585797106909832
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "204c51a518ff085aa8390e467e1dc45dd7ba01d6cb6451bf4526404f0bc6dd16",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "alpha:98299": {
+    "spin": "alpha",
+    "reference_bits": 98299,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 16,
+          "target": 2,
+          "score": 0.7513735044075981,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07737596076922348,
+          "probability": 0.05148967877848491,
+          "theta": 0.4578144161552503
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.0348973529243201,
+          "probability": 0.023222373905660978,
+          "theta": 0.3059698914657617
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.027867940372638993,
+          "probability": 0.01854466534231253,
+          "theta": 0.27320649849839973
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.023002969508856688,
+          "probability": 0.01530728018350395,
+          "theta": 0.24808086130828153
+        }
+      ],
+      [
+        {
+          "source": 16,
+          "target": 2,
+          "score": 0.7513735044075981,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07737596076922348,
+          "probability": 0.05148967877848491,
+          "theta": 0.4578144161552503
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.0348973529243201,
+          "probability": 0.023222373905660978,
+          "theta": 0.3059698914657617
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.027867940372638993,
+          "probability": 0.01854466534231253,
+          "theta": 0.27320649849839973
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.023002969508856688,
+          "probability": 0.01530728018350395,
+          "theta": 0.24808086130828153
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "a6a7b75febbcf35e7c21fe2913f633fff1b25ac8c8e35f0b940073e60a5dbae0",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "alpha:65534": {
+    "spin": "alpha",
+    "reference_bits": 65534,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 15,
+          "target": 0,
+          "score": 0.5120068048698908,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 19,
+          "score": 0.038922674054238125,
+          "probability": 0.03800991870032763,
+          "theta": 0.39243603908184344
+        },
+        {
+          "source": 12,
+          "target": 17,
+          "score": 0.034989177074848,
+          "probability": 0.03416866410959061,
+          "theta": 0.3718337344732395
+        },
+        {
+          "source": 1,
+          "target": 18,
+          "score": 0.026373211355076958,
+          "probability": 0.02575474691374348,
+          "theta": 0.32235965936988437
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.021521789018431693,
+          "probability": 0.021017092755144854,
+          "theta": 0.29097082473752595
+        }
+      ],
+      [
+        {
+          "source": 15,
+          "target": 0,
+          "score": 0.5120068048698908,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 19,
+          "score": 0.038922674054238125,
+          "probability": 0.03800991870032763,
+          "theta": 0.39243603908184344
+        },
+        {
+          "source": 12,
+          "target": 17,
+          "score": 0.034989177074848,
+          "probability": 0.03416866410959061,
+          "theta": 0.3718337344732395
+        },
+        {
+          "source": 1,
+          "target": 18,
+          "score": 0.026373211355076958,
+          "probability": 0.02575474691374348,
+          "theta": 0.32235965936988437
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.021521789018431693,
+          "probability": 0.021017092755144854,
+          "theta": 0.29097082473752595
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "baf2dd7f131a698192b098b8d99cdcb65e1593ffeb5928093bd446ca6b2416e4",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "alpha:192509": {
+    "spin": "alpha",
+    "reference_bits": 192509,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 17,
+          "target": 1,
+          "score": 0.6344181923022331,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 15,
+          "target": 12,
+          "score": 0.42958629207630394,
+          "probability": 0.3385671291340047,
+          "theta": 1.2420404953805202
+        },
+        {
+          "source": 10,
+          "target": 19,
+          "score": 0.037847057291986445,
+          "probability": 0.029828162047689462,
+          "theta": 0.34715728742287266
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.022857455297780025,
+          "probability": 0.018014501771168367,
+          "theta": 0.2692487872784865
+        },
+        {
+          "source": 14,
+          "target": 16,
+          "score": 0.01835830680602897,
+          "probability": 0.014468616307650886,
+          "theta": 0.2411550548534893
+        }
+      ],
+      [
+        {
+          "source": 17,
+          "target": 1,
+          "score": 0.6344181923022331,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 15,
+          "target": 12,
+          "score": 0.42958629207630394,
+          "probability": 0.3385671291340047,
+          "theta": 1.2420404953805202
+        },
+        {
+          "source": 10,
+          "target": 19,
+          "score": 0.037847057291986445,
+          "probability": 0.029828162047689462,
+          "theta": 0.34715728742287266
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.022857455297780025,
+          "probability": 0.018014501771168367,
+          "theta": 0.2692487872784865
+        },
+        {
+          "source": 14,
+          "target": 16,
+          "score": 0.01835830680602897,
+          "probability": 0.014468616307650886,
+          "theta": 0.2411550548534893
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "c365e3f440fca5df60c53f458f24f9bb69c0a4f8814dc62fbbc5cf9993071de6",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "alpha:32767": {
+    "spin": "alpha",
+    "reference_bits": 32767,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07971043511539509,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.0361482555786765,
+          "probability": 0.2267473231474991,
+          "theta": 0.9926107316040436
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.028797412537074882,
+          "probability": 0.18063765738692483,
+          "theta": 0.8779566721242633
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.023729084193588896,
+          "probability": 0.14884553170006418,
+          "theta": 0.7921605271274801
+        },
+        {
+          "source": 14,
+          "target": 16,
+          "score": 0.019238995733120528,
+          "probability": 0.1206805338928877,
+          "theta": 0.7095748536189316
+        }
+      ],
+      [
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07971043511539509,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.0361482555786765,
+          "probability": 0.2267473231474991,
+          "theta": 0.9926107316040436
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.028797412537074882,
+          "probability": 0.18063765738692483,
+          "theta": 0.8779566721242633
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.023729084193588896,
+          "probability": 0.14884553170006418,
+          "theta": 0.7921605271274801
+        },
+        {
+          "source": 14,
+          "target": 16,
+          "score": 0.019238995733120528,
+          "probability": 0.1206805338928877,
+          "theta": 0.7095748536189316
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "293050b33ea200970bc20817b546ed34d32b1915ee51b74e5aa7ae785291418f",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "alpha:294903": {
+    "spin": "alpha",
+    "reference_bits": 294903,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 18,
+          "target": 3,
+          "score": 0.7380335973000938,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07738092745249367,
+          "probability": 0.05242371603106681,
+          "theta": 0.4620229767140678
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.03497198080151279,
+          "probability": 0.023692675326332565,
+          "theta": 0.3090772760197027
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.027825513183458314,
+          "probability": 0.01885111550832564,
+          "theta": 0.27546887973496287
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.021281070252734065,
+          "probability": 0.014417412927125128,
+          "theta": 0.24072588519748936
+        }
+      ],
+      [
+        {
+          "source": 18,
+          "target": 3,
+          "score": 0.7380335973000938,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07738092745249367,
+          "probability": 0.05242371603106681,
+          "theta": 0.4620229767140678
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.03497198080151279,
+          "probability": 0.023692675326332565,
+          "theta": 0.3090772760197027
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.027825513183458314,
+          "probability": 0.01885111550832564,
+          "theta": 0.27546887973496287
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.021281070252734065,
+          "probability": 0.014417412927125128,
+          "theta": 0.24072588519748936
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "76c408d228eea2d06b1e892dc35e7ea26684e652bf15349218da0c2b10e95311",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "alpha:129983": {
+    "spin": "alpha",
+    "reference_bits": 129983,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 16,
+          "target": 6,
+          "score": 0.6865724988536562,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 15,
+          "target": 10,
+          "score": 0.420555613057961,
+          "probability": 0.30627181671283554,
+          "theta": 1.172925495810027
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.0347013473635011,
+          "probability": 0.025271437045206884,
+          "theta": 0.319294444667727
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.027382344242820832,
+          "probability": 0.01994133488345374,
+          "theta": 0.2833747712018029
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.022687022114426917,
+          "probability": 0.016521942076260385,
+          "theta": 0.257788626647093
+        }
+      ],
+      [
+        {
+          "source": 16,
+          "target": 6,
+          "score": 0.6865724988536562,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 15,
+          "target": 10,
+          "score": 0.420555613057961,
+          "probability": 0.30627181671283554,
+          "theta": 1.172925495810027
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.0347013473635011,
+          "probability": 0.025271437045206884,
+          "theta": 0.319294444667727
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.027382344242820832,
+          "probability": 0.01994133488345374,
+          "theta": 0.2833747712018029
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.022687022114426917,
+          "probability": 0.016521942076260385,
+          "theta": 0.257788626647093
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "2cc67c10599420839187ff32ab8ede89a8a5ab9bdfd3ea2e61cf5c8d6825bdc9",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "alpha:323519": {
+    "spin": "alpha",
+    "reference_bits": 323519,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 18,
+          "target": 6,
+          "score": 0.6750584400141627,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 15,
+          "target": 12,
+          "score": 0.42868662019752407,
+          "probability": 0.31751815456786986,
+          "theta": 1.1972025232523165
+        },
+        {
+          "source": 10,
+          "target": 19,
+          "score": 0.0377976225102449,
+          "probability": 0.02799581508043356,
+          "theta": 0.33622042032962474
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.02765544295671888,
+          "probability": 0.02048373986416544,
+          "theta": 0.28722917273663806
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.021027956625984754,
+          "probability": 0.015574915725476736,
+          "theta": 0.2502515017103192
+        }
+      ],
+      [
+        {
+          "source": 18,
+          "target": 6,
+          "score": 0.6750584400141627,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 15,
+          "target": 12,
+          "score": 0.42868662019752407,
+          "probability": 0.31751815456786986,
+          "theta": 1.1972025232523165
+        },
+        {
+          "source": 10,
+          "target": 19,
+          "score": 0.0377976225102449,
+          "probability": 0.02799581508043356,
+          "theta": 0.33622042032962474
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.02765544295671888,
+          "probability": 0.02048373986416544,
+          "theta": 0.28722917273663806
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.021027956625984754,
+          "probability": 0.015574915725476736,
+          "theta": 0.2502515017103192
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "7b1c3aaf5109676b6ea6148c8265cfbb8dc5907facba71937fc0a3944808f12e",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "alpha:557047": {
+    "spin": "alpha",
+    "reference_bits": 557047,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 19,
+          "target": 3,
+          "score": 0.7220596816904319,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07730718482580606,
+          "probability": 0.05353240652131434,
+          "theta": 0.4669727808327215
+        },
+        {
+          "source": 12,
+          "target": 17,
+          "score": 0.034642187405184995,
+          "probability": 0.023988451566831225,
+          "theta": 0.3110161371519998
+        },
+        {
+          "source": 1,
+          "target": 18,
+          "score": 0.026087959090437582,
+          "probability": 0.018064960384827477,
+          "theta": 0.26962790442896134
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.02120685449112739,
+          "probability": 0.014684973437015272,
+          "theta": 0.2429602815939167
+        }
+      ],
+      [
+        {
+          "source": 19,
+          "target": 3,
+          "score": 0.7220596816904319,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07730718482580606,
+          "probability": 0.05353240652131434,
+          "theta": 0.4669727808327215
+        },
+        {
+          "source": 12,
+          "target": 17,
+          "score": 0.034642187405184995,
+          "probability": 0.023988451566831225,
+          "theta": 0.3110161371519998
+        },
+        {
+          "source": 1,
+          "target": 18,
+          "score": 0.026087959090437582,
+          "probability": 0.018064960384827477,
+          "theta": 0.26962790442896134
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.02120685449112739,
+          "probability": 0.014684973437015272,
+          "theta": 0.2429602815939167
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "2bc49e7802ccbefc2555b70b3eb5837b5b7e6d5e9cdc0c7cad2fd38a7a6c6917",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "alpha:63487": {
+    "spin": "alpha",
+    "reference_bits": 63487,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 15,
+          "target": 11,
+          "score": 0.4813525040817769,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 19,
+          "score": 0.039198645348140035,
+          "probability": 0.04071719271816709,
+          "theta": 0.40636017018162646
+        },
+        {
+          "source": 12,
+          "target": 17,
+          "score": 0.035023870000583844,
+          "probability": 0.03638068744172737,
+          "theta": 0.38382620078984053
+        },
+        {
+          "source": 1,
+          "target": 18,
+          "score": 0.02642181011400672,
+          "probability": 0.027445385543811283,
+          "theta": 0.33286760119202236
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.0216233202181271,
+          "probability": 0.022461003147138007,
+          "theta": 0.3008734800585754
+        }
+      ],
+      [
+        {
+          "source": 15,
+          "target": 11,
+          "score": 0.4813525040817769,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 19,
+          "score": 0.039198645348140035,
+          "probability": 0.04071719271816709,
+          "theta": 0.40636017018162646
+        },
+        {
+          "source": 12,
+          "target": 17,
+          "score": 0.035023870000583844,
+          "probability": 0.03638068744172737,
+          "theta": 0.38382620078984053
+        },
+        {
+          "source": 1,
+          "target": 18,
+          "score": 0.02642181011400672,
+          "probability": 0.027445385543811283,
+          "theta": 0.33286760119202236
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.0216233202181271,
+          "probability": 0.022461003147138007,
+          "theta": 0.3008734800585754
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "f155e547ce7bd6c56f00e9ff0aece4d3ff733ce644e54c5af5a320c400f85ae3",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "alpha:129021": {
+    "spin": "alpha",
+    "reference_bits": 129021,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 16,
+          "target": 11,
+          "score": 0.6904709950097226,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 15,
+          "target": 1,
+          "score": 0.44567637395295695,
+          "probability": 0.32273359574407706,
+          "theta": 1.208381953637031
+        },
+        {
+          "source": 10,
+          "target": 19,
+          "score": 0.03795941310599341,
+          "probability": 0.027488057702886492,
+          "theta": 0.3331286904482211
+        },
+        {
+          "source": 12,
+          "target": 17,
+          "score": 0.03399135806800452,
+          "probability": 0.024614616916331062,
+          "theta": 0.3150826602226278
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.02259432214241324,
+          "probability": 0.016361528801144706,
+          "theta": 0.25652718341867314
+        }
+      ],
+      [
+        {
+          "source": 16,
+          "target": 11,
+          "score": 0.6904709950097226,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 15,
+          "target": 1,
+          "score": 0.44567637395295695,
+          "probability": 0.32273359574407706,
+          "theta": 1.208381953637031
+        },
+        {
+          "source": 10,
+          "target": 19,
+          "score": 0.03795941310599341,
+          "probability": 0.027488057702886492,
+          "theta": 0.3331286904482211
+        },
+        {
+          "source": 12,
+          "target": 17,
+          "score": 0.03399135806800452,
+          "probability": 0.024614616916331062,
+          "theta": 0.3150826602226278
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.02259432214241324,
+          "probability": 0.016361528801144706,
+          "theta": 0.25652718341867314
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "361d5fd0f69138c1a35114e1c35480ed094005a20059b60722ad420e9b2eea45",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "alpha:557051": {
+    "spin": "alpha",
+    "reference_bits": 557051,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 19,
+          "target": 2,
+          "score": 0.7232645474658183,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07731192183152213,
+          "probability": 0.05344650315186085,
+          "theta": 0.46659100061753395
+        },
+        {
+          "source": 12,
+          "target": 17,
+          "score": 0.034638904513676225,
+          "probability": 0.02394622039407598,
+          "theta": 0.3107400214367805
+        },
+        {
+          "source": 1,
+          "target": 18,
+          "score": 0.026080615075843513,
+          "probability": 0.018029789492119475,
+          "theta": 0.26936370543811605
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.02120280118293861,
+          "probability": 0.014657708066314879,
+          "theta": 0.24273351138835775
+        }
+      ],
+      [
+        {
+          "source": 19,
+          "target": 2,
+          "score": 0.7232645474658183,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07731192183152213,
+          "probability": 0.05344650315186085,
+          "theta": 0.46659100061753395
+        },
+        {
+          "source": 12,
+          "target": 17,
+          "score": 0.034638904513676225,
+          "probability": 0.02394622039407598,
+          "theta": 0.3107400214367805
+        },
+        {
+          "source": 1,
+          "target": 18,
+          "score": 0.026080615075843513,
+          "probability": 0.018029789492119475,
+          "theta": 0.26936370543811605
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.02120280118293861,
+          "probability": 0.014657708066314879,
+          "theta": 0.24273351138835775
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "6a156ced94025c7e03e65e9c2541b30cefa0efa886c083b1ed800f60430cfa08",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "alpha:65533": {
+    "spin": "alpha",
+    "reference_bits": 65533,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 15,
+          "target": 1,
+          "score": 0.4575563076532702,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 19,
+          "score": 0.039013949243294224,
+          "probability": 0.042632948765792614,
+          "theta": 0.41594696752177357
+        },
+        {
+          "source": 12,
+          "target": 17,
+          "score": 0.03511734148733096,
+          "probability": 0.03837488512336539,
+          "theta": 0.39434027841655767
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.023309184608531743,
+          "probability": 0.025471383760482566,
+          "theta": 0.32056596475121985
+        },
+        {
+          "source": 14,
+          "target": 16,
+          "score": 0.018904729230250977,
+          "probability": 0.02065836369649254,
+          "theta": 0.28845941250884194
+        }
+      ],
+      [
+        {
+          "source": 15,
+          "target": 1,
+          "score": 0.4575563076532702,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 19,
+          "score": 0.039013949243294224,
+          "probability": 0.042632948765792614,
+          "theta": 0.41594696752177357
+        },
+        {
+          "source": 12,
+          "target": 17,
+          "score": 0.03511734148733096,
+          "probability": 0.03837488512336539,
+          "theta": 0.39434027841655767
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.023309184608531743,
+          "probability": 0.025471383760482566,
+          "theta": 0.32056596475121985
+        },
+        {
+          "source": 14,
+          "target": 16,
+          "score": 0.018904729230250977,
+          "probability": 0.02065836369649254,
+          "theta": 0.28845941250884194
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "cef8c172451eac61174982c59581020adf4424fc6c5aa79737e1e870a3a760bc",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "alpha:571391": {
+    "spin": "alpha",
+    "reference_bits": 571391,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 19,
+          "target": 11,
+          "score": 0.6635393998019199,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 15,
+          "target": 14,
+          "score": 0.4637098498809928,
+          "probability": 0.34942148877626533,
+          "theta": 1.2648905519863949
+        },
+        {
+          "source": 10,
+          "target": 17,
+          "score": 0.036515472643110176,
+          "probability": 0.02751567778342235,
+          "theta": 0.3332975787121618
+        },
+        {
+          "source": 12,
+          "target": 18,
+          "score": 0.03191414660755179,
+          "probability": 0.024048418690042234,
+          "theta": 0.311407806997659
+        },
+        {
+          "source": 1,
+          "target": 16,
+          "score": 0.02399530797541014,
+          "probability": 0.018081298550299524,
+          "theta": 0.2697505486386555
+        }
+      ],
+      [
+        {
+          "source": 19,
+          "target": 11,
+          "score": 0.6635393998019199,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 15,
+          "target": 14,
+          "score": 0.4637098498809928,
+          "probability": 0.34942148877626533,
+          "theta": 1.2648905519863949
+        },
+        {
+          "source": 10,
+          "target": 17,
+          "score": 0.036515472643110176,
+          "probability": 0.02751567778342235,
+          "theta": 0.3332975787121618
+        },
+        {
+          "source": 12,
+          "target": 18,
+          "score": 0.03191414660755179,
+          "probability": 0.024048418690042234,
+          "theta": 0.311407806997659
+        },
+        {
+          "source": 1,
+          "target": 16,
+          "score": 0.02399530797541014,
+          "probability": 0.018081298550299524,
+          "theta": 0.2697505486386555
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "03d6e78431ea3ed401cfe15ad05e5bbc96d0799f80a47e4ac40e7c4b5b4f157b",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "alpha:327165": {
+    "spin": "alpha",
+    "reference_bits": 327165,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 18,
+          "target": 9,
+          "score": 0.6599805887715741,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 15,
+          "target": 1,
+          "score": 0.44628310068738186,
+          "probability": 0.3381032020336017,
+          "theta": 1.2410599737707388
+        },
+        {
+          "source": 10,
+          "target": 19,
+          "score": 0.037771685159528605,
+          "probability": 0.028615754616232936,
+          "theta": 0.339958540975813
+        },
+        {
+          "source": 12,
+          "target": 17,
+          "score": 0.03423957099684057,
+          "probability": 0.02593983185215409,
+          "theta": 0.3235260680385175
+        },
+        {
+          "source": 14,
+          "target": 16,
+          "score": 0.018340948822450565,
+          "probability": 0.013895066865973048,
+          "theta": 0.23630408994953103
+        }
+      ],
+      [
+        {
+          "source": 18,
+          "target": 9,
+          "score": 0.6599805887715741,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 15,
+          "target": 1,
+          "score": 0.44628310068738186,
+          "probability": 0.3381032020336017,
+          "theta": 1.2410599737707388
+        },
+        {
+          "source": 10,
+          "target": 19,
+          "score": 0.037771685159528605,
+          "probability": 0.028615754616232936,
+          "theta": 0.339958540975813
+        },
+        {
+          "source": 12,
+          "target": 17,
+          "score": 0.03423957099684057,
+          "probability": 0.02593983185215409,
+          "theta": 0.3235260680385175
+        },
+        {
+          "source": 14,
+          "target": 16,
+          "score": 0.018340948822450565,
+          "probability": 0.013895066865973048,
+          "theta": 0.23630408994953103
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "dd0e527407eb651c755b2d2ee97eb31d7c4be95b87172466677f7f1f7ed777c3",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "alpha:163835": {
+    "spin": "alpha",
+    "reference_bits": 163835,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 17,
+          "target": 2,
+          "score": 0.7273100835148769,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07736113985460229,
+          "probability": 0.05318305191146156,
+          "theta": 0.46541833560433166
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.034976763515266164,
+          "probability": 0.024045289834449767,
+          "theta": 0.31138738294601925
+        },
+        {
+          "source": 1,
+          "target": 18,
+          "score": 0.02603478995680595,
+          "probability": 0.017897998767587152,
+          "theta": 0.2683714543217728
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.02125031563811806,
+          "probability": 0.014608841620496653,
+          "theta": 0.24232656125827143
+        }
+      ],
+      [
+        {
+          "source": 17,
+          "target": 2,
+          "score": 0.7273100835148769,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07736113985460229,
+          "probability": 0.05318305191146156,
+          "theta": 0.46541833560433166
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.034976763515266164,
+          "probability": 0.024045289834449767,
+          "theta": 0.31138738294601925
+        },
+        {
+          "source": 1,
+          "target": 18,
+          "score": 0.02603478995680595,
+          "probability": 0.017897998767587152,
+          "theta": 0.2683714543217728
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.02125031563811806,
+          "probability": 0.014608841620496653,
+          "theta": 0.24232656125827143
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "fee927eeda73e32934bd670599966f47b720be0631a0c7270144b38be3e53f35",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "alpha:159743": {
+    "spin": "alpha",
+    "reference_bits": 159743,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 17,
+          "target": 12,
+          "score": 0.6223836531568948,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07784525081555793,
+          "probability": 0.06253799438714866,
+          "theta": 0.5055174497640205
+        },
+        {
+          "source": 1,
+          "target": 19,
+          "score": 0.02856110535446418,
+          "probability": 0.02294493533819107,
+          "theta": 0.3041223772357355
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.02327735488283718,
+          "probability": 0.018700165697450654,
+          "theta": 0.27435675910460156
+        },
+        {
+          "source": 14,
+          "target": 16,
+          "score": 0.018692573308898525,
+          "probability": 0.01501692180866644,
+          "theta": 0.2457046929120822
+        }
+      ],
+      [
+        {
+          "source": 17,
+          "target": 12,
+          "score": 0.6223836531568948,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07784525081555793,
+          "probability": 0.06253799438714866,
+          "theta": 0.5055174497640205
+        },
+        {
+          "source": 1,
+          "target": 19,
+          "score": 0.02856110535446418,
+          "probability": 0.02294493533819107,
+          "theta": 0.3041223772357355
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.02327735488283718,
+          "probability": 0.018700165697450654,
+          "theta": 0.27435675910460156
+        },
+        {
+          "source": 14,
+          "target": 16,
+          "score": 0.018692573308898525,
+          "probability": 0.01501692180866644,
+          "theta": 0.2457046929120822
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "c4c9f936aba325637072cfd1e2b4e3ba755c242f94bc140693e34fdbb983fb5d",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "alpha:290815": {
+    "spin": "alpha",
+    "reference_bits": 290815,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 18,
+          "target": 12,
+          "score": 0.6326139774519497,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07786977541916539,
+          "probability": 0.061546044028943384,
+          "theta": 0.5014053975866896
+        },
+        {
+          "source": 1,
+          "target": 19,
+          "score": 0.02855158102839347,
+          "probability": 0.02256635329446393,
+          "theta": 0.3015836411401357
+        },
+        {
+          "source": 9,
+          "target": 17,
+          "score": 0.024810549931464934,
+          "probability": 0.019609549279480963,
+          "theta": 0.28099170877704455
+        },
+        {
+          "source": 14,
+          "target": 16,
+          "score": 0.018715920934519348,
+          "probability": 0.014792528778690256,
+          "theta": 0.2438528194728236
+        }
+      ],
+      [
+        {
+          "source": 18,
+          "target": 12,
+          "score": 0.6326139774519497,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07786977541916539,
+          "probability": 0.061546044028943384,
+          "theta": 0.5014053975866896
+        },
+        {
+          "source": 1,
+          "target": 19,
+          "score": 0.02855158102839347,
+          "probability": 0.02256635329446393,
+          "theta": 0.3015836411401357
+        },
+        {
+          "source": 9,
+          "target": 17,
+          "score": 0.024810549931464934,
+          "probability": 0.019609549279480963,
+          "theta": 0.28099170877704455
+        },
+        {
+          "source": 14,
+          "target": 16,
+          "score": 0.018715920934519348,
+          "probability": 0.014792528778690256,
+          "theta": 0.2438528194728236
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "633b2d33d5d60d1eeb72d378b032f1f3eaddc86e4b0004bb8467f44b87819383",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "alpha:294399": {
+    "spin": "alpha",
+    "reference_bits": 294399,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 18,
+          "target": 9,
+          "score": 0.6700191808609419,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07760801535757397,
+          "probability": 0.05791477137852342,
+          "theta": 0.4860810081960295
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.035005528917678094,
+          "probability": 0.026122781196127622,
+          "theta": 0.32467504424077903
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.02808291500235839,
+          "probability": 0.020956799301083604,
+          "theta": 0.2905501936077117
+        },
+        {
+          "source": 14,
+          "target": 16,
+          "score": 0.018675215325320123,
+          "probability": 0.013936328883393594,
+          "theta": 0.23665633188448942
+        }
+      ],
+      [
+        {
+          "source": 18,
+          "target": 9,
+          "score": 0.6700191808609419,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07760801535757397,
+          "probability": 0.05791477137852342,
+          "theta": 0.4860810081960295
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.035005528917678094,
+          "probability": 0.026122781196127622,
+          "theta": 0.32467504424077903
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.02808291500235839,
+          "probability": 0.020956799301083604,
+          "theta": 0.2905501936077117
+        },
+        {
+          "source": 14,
+          "target": 16,
+          "score": 0.018675215325320123,
+          "probability": 0.013936328883393594,
+          "theta": 0.23665633188448942
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "d623bde5c9a9486ad9df1632326ee58d647e25e58ae3efda058bda251463072b",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "alpha:98175": {
+    "spin": "alpha",
+    "reference_bits": 98175,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 16,
+          "target": 7,
+          "score": 0.7523004776599714,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07732921349597134,
+          "probability": 0.05139516442718716,
+          "theta": 0.4573865526439598
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.03490779573156482,
+          "probability": 0.023200700230940584,
+          "theta": 0.3058259518457299
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.027829048502355822,
+          "probability": 0.018495966258667017,
+          "theta": 0.2728452916042501
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.02297218944874519,
+          "probability": 0.01526796149339166,
+          "theta": 0.24776040082768774
+        }
+      ],
+      [
+        {
+          "source": 16,
+          "target": 7,
+          "score": 0.7523004776599714,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07732921349597134,
+          "probability": 0.05139516442718716,
+          "theta": 0.4573865526439598
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.03490779573156482,
+          "probability": 0.023200700230940584,
+          "theta": 0.3058259518457299
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.027829048502355822,
+          "probability": 0.018495966258667017,
+          "theta": 0.2728452916042501
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.02297218944874519,
+          "probability": 0.01526796149339166,
+          "theta": 0.24776040082768774
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "e59277c34ad1e05bc2834d988a3d555d20b94929622acb396a2fd5c8326adeed",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "alpha:323551": {
+    "spin": "alpha",
+    "reference_bits": 323551,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 18,
+          "target": 5,
+          "score": 0.7007752640689526,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 15,
+          "target": 12,
+          "score": 0.42821259968297604,
+          "probability": 0.3055277644908726,
+          "theta": 1.1713107550328132
+        },
+        {
+          "source": 10,
+          "target": 19,
+          "score": 0.03776630522941193,
+          "probability": 0.026946088971610677,
+          "theta": 0.3297978729719917
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.02761342904108124,
+          "probability": 0.019702057461865707,
+          "theta": 0.2816581252965225
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.02098870783316552,
+          "probability": 0.01497534866691609,
+          "theta": 0.2453626313237849
+        }
+      ],
+      [
+        {
+          "source": 18,
+          "target": 5,
+          "score": 0.7007752640689526,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 15,
+          "target": 12,
+          "score": 0.42821259968297604,
+          "probability": 0.3055277644908726,
+          "theta": 1.1713107550328132
+        },
+        {
+          "source": 10,
+          "target": 19,
+          "score": 0.03776630522941193,
+          "probability": 0.026946088971610677,
+          "theta": 0.3297978729719917
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.02761342904108124,
+          "probability": 0.019702057461865707,
+          "theta": 0.2816581252965225
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.02098870783316552,
+          "probability": 0.01497534866691609,
+          "theta": 0.2453626313237849
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "8926ccf9471a6466f445ae737bd6bdbdc6de739ed6170e0f2e846efc31241450",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "alpha:121855": {
+    "spin": "alpha",
+    "reference_bits": 121855,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 16,
+          "target": 13,
+          "score": 0.7219259626846568,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 15,
+          "target": 10,
+          "score": 0.41987557575918066,
+          "probability": 0.29080237964968836,
+          "theta": 1.1391185675315594
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.03463798219879128,
+          "probability": 0.023989982345268165,
+          "theta": 0.3110261412282226
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.027380573837773363,
+          "probability": 0.01896356084490441,
+          "theta": 0.276294483591693
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.022620721785318047,
+          "probability": 0.015666926357099976,
+          "theta": 0.250993501824125
+        }
+      ],
+      [
+        {
+          "source": 16,
+          "target": 13,
+          "score": 0.7219259626846568,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 15,
+          "target": 10,
+          "score": 0.41987557575918066,
+          "probability": 0.29080237964968836,
+          "theta": 1.1391185675315594
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.03463798219879128,
+          "probability": 0.023989982345268165,
+          "theta": 0.3110261412282226
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.027380573837773363,
+          "probability": 0.01896356084490441,
+          "theta": 0.276294483591693
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.022620721785318047,
+          "probability": 0.015666926357099976,
+          "theta": 0.250993501824125
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "93f04c54ef755b87033028ca68b6b968078ac2d2088e089f82445d81868a10b9",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "alpha:65471": {
+    "spin": "alpha",
+    "reference_bits": 65471,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 15,
+          "target": 6,
+          "score": 0.4784445231139861,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 19,
+          "score": 0.038977234430938666,
+          "probability": 0.04073328520645706,
+          "theta": 0.40644158807743436
+        },
+        {
+          "source": 12,
+          "target": 17,
+          "score": 0.03506302638500916,
+          "probability": 0.0366427293981748,
+          "theta": 0.38522331599019083
+        },
+        {
+          "source": 1,
+          "target": 18,
+          "score": 0.0264818478669374,
+          "probability": 0.02767494096763679,
+          "theta": 0.33426982139239597
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.021626166512875855,
+          "probability": 0.022600495426429588,
+          "theta": 0.30181344425954887
+        }
+      ],
+      [
+        {
+          "source": 15,
+          "target": 6,
+          "score": 0.4784445231139861,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 19,
+          "score": 0.038977234430938666,
+          "probability": 0.04073328520645706,
+          "theta": 0.40644158807743436
+        },
+        {
+          "source": 12,
+          "target": 17,
+          "score": 0.03506302638500916,
+          "probability": 0.0366427293981748,
+          "theta": 0.38522331599019083
+        },
+        {
+          "source": 1,
+          "target": 18,
+          "score": 0.0264818478669374,
+          "probability": 0.02767494096763679,
+          "theta": 0.33426982139239597
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.021626166512875855,
+          "probability": 0.022600495426429588,
+          "theta": 0.30181344425954887
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "f4c24f585bd00f255d33f5ddb2e0196187c1162d0b0b68155b7eb64f93130eee",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "alpha:96255": {
+    "spin": "alpha",
+    "reference_bits": 96255,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 16,
+          "target": 11,
+          "score": 0.7014997535167369,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07765180983757075,
+          "probability": 0.05534699723577172,
+          "theta": 0.4749709530643418
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.0351782150093419,
+          "probability": 0.025073576172327618,
+          "theta": 0.31803135661022924
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.027880871839983407,
+          "probability": 0.01987233188622796,
+          "theta": 0.28288076392660677
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.023014221727470394,
+          "probability": 0.016403585041973437,
+          "theta": 0.2568584873472497
+        }
+      ],
+      [
+        {
+          "source": 16,
+          "target": 11,
+          "score": 0.7014997535167369,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07765180983757075,
+          "probability": 0.05534699723577172,
+          "theta": 0.4749709530643418
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.0351782150093419,
+          "probability": 0.025073576172327618,
+          "theta": 0.31803135661022924
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.027880871839983407,
+          "probability": 0.01987233188622796,
+          "theta": 0.28288076392660677
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.023014221727470394,
+          "probability": 0.016403585041973437,
+          "theta": 0.2568584873472497
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "9dad91f8b60bcd79e7383b53036d68be9d1495824bc17c19aa3430be91838d34",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "alpha:163327": {
+    "spin": "alpha",
+    "reference_bits": 163327,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 17,
+          "target": 9,
+          "score": 0.6591839578838538,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07758349075396652,
+          "probability": 0.05884813323053934,
+          "theta": 0.4900618822350049
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.035017229689144,
+          "probability": 0.026561045115204348,
+          "theta": 0.32741165175652204
+        },
+        {
+          "source": 1,
+          "target": 18,
+          "score": 0.026307747319314224,
+          "probability": 0.019954784248518962,
+          "theta": 0.28347096053487186
+        },
+        {
+          "source": 14,
+          "target": 16,
+          "score": 0.0186518676996993,
+          "probability": 0.014147695401733142,
+          "theta": 0.23845270010417333
+        }
+      ],
+      [
+        {
+          "source": 17,
+          "target": 9,
+          "score": 0.6591839578838538,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07758349075396652,
+          "probability": 0.05884813323053934,
+          "theta": 0.4900618822350049
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.035017229689144,
+          "probability": 0.026561045115204348,
+          "theta": 0.32741165175652204
+        },
+        {
+          "source": 1,
+          "target": 18,
+          "score": 0.026307747319314224,
+          "probability": 0.019954784248518962,
+          "theta": 0.28347096053487186
+        },
+        {
+          "source": 14,
+          "target": 16,
+          "score": 0.0186518676996993,
+          "probability": 0.014147695401733142,
+          "theta": 0.23845270010417333
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "989985f71ec12d95c263fd9f86b90179cd526b7767b0cfdcf648c319dbc79df9",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "alpha:130015": {
+    "spin": "alpha",
+    "reference_bits": 130015,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 16,
+          "target": 5,
+          "score": 0.7127292580963556,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 15,
+          "target": 10,
+          "score": 0.4200944381832211,
+          "probability": 0.29470828748160327,
+          "theta": 1.1477025121228874
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.03467253940533384,
+          "probability": 0.024323780040924302,
+          "theta": 0.31320022087707483
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.02734033032718319,
+          "probability": 0.019180025245636112,
+          "theta": 0.27787709333663435
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.022632837265465985,
+          "probability": 0.015877583955172917,
+          "theta": 0.2526842729596184
+        }
+      ],
+      [
+        {
+          "source": 16,
+          "target": 5,
+          "score": 0.7127292580963556,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 15,
+          "target": 10,
+          "score": 0.4200944381832211,
+          "probability": 0.29470828748160327,
+          "theta": 1.1477025121228874
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.03467253940533384,
+          "probability": 0.024323780040924302,
+          "theta": 0.31320022087707483
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.02734033032718319,
+          "probability": 0.019180025245636112,
+          "theta": 0.27787709333663435
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.022632837265465985,
+          "probability": 0.015877583955172917,
+          "theta": 0.2526842729596184
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "6a88e8fd14016f91a668256761e16eab5b53f8ba074a615a6c1861932ad400fa",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "alpha:97279": {
+    "spin": "alpha",
+    "reference_bits": 97279,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 16,
+          "target": 10,
+          "score": 0.6311063743603211,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 12,
+          "target": 15,
+          "score": 0.07162146998859162,
+          "probability": 0.0567427876649051,
+          "theta": 0.4810394989558758
+        },
+        {
+          "source": 1,
+          "target": 19,
+          "score": 0.028884244535053085,
+          "probability": 0.02288381619051913,
+          "theta": 0.30371391015907545
+        },
+        {
+          "source": 9,
+          "target": 17,
+          "score": 0.02457197204122344,
+          "probability": 0.019467377481434234,
+          "theta": 0.27996451191936167
+        },
+        {
+          "source": 14,
+          "target": 18,
+          "score": 0.020040854323754253,
+          "probability": 0.01587755657203378,
+          "theta": 0.2526840538978211
+        }
+      ],
+      [
+        {
+          "source": 16,
+          "target": 10,
+          "score": 0.6311063743603211,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 12,
+          "target": 15,
+          "score": 0.07162146998859162,
+          "probability": 0.0567427876649051,
+          "theta": 0.4810394989558758
+        },
+        {
+          "source": 1,
+          "target": 19,
+          "score": 0.028884244535053085,
+          "probability": 0.02288381619051913,
+          "theta": 0.30371391015907545
+        },
+        {
+          "source": 9,
+          "target": 17,
+          "score": 0.02457197204122344,
+          "probability": 0.019467377481434234,
+          "theta": 0.27996451191936167
+        },
+        {
+          "source": 14,
+          "target": 18,
+          "score": 0.020040854323754253,
+          "probability": 0.01587755657203378,
+          "theta": 0.2526840538978211
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "409eb14166b48a0c922dae89f02d3eee75e4ec026531cd00d4c9bd59bf2ba81b",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "alpha:588797": {
+    "spin": "alpha",
+    "reference_bits": 588797,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 19,
+          "target": 1,
+          "score": 0.6313375268879347,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 15,
+          "target": 10,
+          "score": 0.4216572294309615,
+          "probability": 0.33393962141728323,
+          "theta": 1.232245256662146
+        },
+        {
+          "source": 12,
+          "target": 17,
+          "score": 0.03409665779130276,
+          "probability": 0.027003509485153,
+          "theta": 0.3301522993022424
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.02264272193181243,
+          "probability": 0.017932342817815437,
+          "theta": 0.26863037490841835
+        },
+        {
+          "source": 14,
+          "target": 16,
+          "score": 0.018561392589862412,
+          "probability": 0.01470005488297003,
+          "theta": 0.2430856271802353
+        }
+      ],
+      [
+        {
+          "source": 19,
+          "target": 1,
+          "score": 0.6313375268879347,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 15,
+          "target": 10,
+          "score": 0.4216572294309615,
+          "probability": 0.33393962141728323,
+          "theta": 1.232245256662146
+        },
+        {
+          "source": 12,
+          "target": 17,
+          "score": 0.03409665779130276,
+          "probability": 0.027003509485153,
+          "theta": 0.3301522993022424
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.02264272193181243,
+          "probability": 0.017932342817815437,
+          "theta": 0.26863037490841835
+        },
+        {
+          "source": 14,
+          "target": 16,
+          "score": 0.018561392589862412,
+          "probability": 0.01470005488297003,
+          "theta": 0.2430856271802353
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "2e33d0613671e0be045040b8361100a579896e06a59ed1cda55f42cbd57c7a06",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "alpha:49151": {
+    "spin": "alpha",
+    "reference_bits": 49151,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 15,
+          "target": 14,
+          "score": 0.47589429269639383,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 19,
+          "score": 0.03900217680879877,
+          "probability": 0.04097777322335002,
+          "theta": 0.40767665535929926
+        },
+        {
+          "source": 12,
+          "target": 17,
+          "score": 0.0350939427515623,
+          "probability": 0.03687157346721027,
+          "theta": 0.3864395057833268
+        },
+        {
+          "source": 1,
+          "target": 18,
+          "score": 0.02648827091221283,
+          "probability": 0.027829994306226683,
+          "theta": 0.3352137568728246
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.021612145128378942,
+          "probability": 0.022706875728563145,
+          "theta": 0.30252838136927235
+        }
+      ],
+      [
+        {
+          "source": 15,
+          "target": 14,
+          "score": 0.47589429269639383,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 19,
+          "score": 0.03900217680879877,
+          "probability": 0.04097777322335002,
+          "theta": 0.40767665535929926
+        },
+        {
+          "source": 12,
+          "target": 17,
+          "score": 0.0350939427515623,
+          "probability": 0.03687157346721027,
+          "theta": 0.3864395057833268
+        },
+        {
+          "source": 1,
+          "target": 18,
+          "score": 0.02648827091221283,
+          "probability": 0.027829994306226683,
+          "theta": 0.3352137568728246
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.021612145128378942,
+          "probability": 0.022706875728563145,
+          "theta": 0.30252838136927235
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "f9ae08d6d1b6d3910566b6a4db6aaeeb28e144d6e355dc5dcc558f1fc9e8a4a8",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "alpha:57343": {
+    "spin": "alpha",
+    "reference_bits": 57343,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 15,
+          "target": 13,
+          "score": 0.502535899807441,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 19,
+          "score": 0.03890834983152613,
+          "probability": 0.03871201027273357,
+          "theta": 0.39609154416025455
+        },
+        {
+          "source": 12,
+          "target": 17,
+          "score": 0.03506085141696326,
+          "probability": 0.034883927128785915,
+          "theta": 0.37575139001074664
+        },
+        {
+          "source": 1,
+          "target": 18,
+          "score": 0.02640595426844711,
+          "probability": 0.02627270437650843,
+          "theta": 0.3256136903795342
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.02153302054044831,
+          "probability": 0.0214243604772308,
+          "theta": 0.29379676133222693
+        }
+      ],
+      [
+        {
+          "source": 15,
+          "target": 13,
+          "score": 0.502535899807441,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 19,
+          "score": 0.03890834983152613,
+          "probability": 0.03871201027273357,
+          "theta": 0.39609154416025455
+        },
+        {
+          "source": 12,
+          "target": 17,
+          "score": 0.03506085141696326,
+          "probability": 0.034883927128785915,
+          "theta": 0.37575139001074664
+        },
+        {
+          "source": 1,
+          "target": 18,
+          "score": 0.02640595426844711,
+          "probability": 0.02627270437650843,
+          "theta": 0.3256136903795342
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.02153302054044831,
+          "probability": 0.0214243604772308,
+          "theta": 0.29379676133222693
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "e0d9f935eb7a69865455edf483f0cf8bde5dddd68777f69ca1a374488c5f7045",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "alpha:98295": {
+    "spin": "alpha",
+    "reference_bits": 98295,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 16,
+          "target": 3,
+          "score": 0.7501218127227716,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07737122376350741,
+          "probability": 0.05157243960328754,
+          "theta": 0.4581887669440613
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.034904270982032644,
+          "probability": 0.023265735237946273,
+          "theta": 0.3062576668809165
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.027870612617736282,
+          "probability": 0.01857739112836374,
+          "theta": 0.2734489681917047
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.023009385209182578,
+          "probability": 0.01533709913438175,
+          "theta": 0.2483236256622606
+        }
+      ],
+      [
+        {
+          "source": 16,
+          "target": 3,
+          "score": 0.7501218127227716,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07737122376350741,
+          "probability": 0.05157243960328754,
+          "theta": 0.4581887669440613
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.034904270982032644,
+          "probability": 0.023265735237946273,
+          "theta": 0.3062576668809165
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.027870612617736282,
+          "probability": 0.01857739112836374,
+          "theta": 0.2734489681917047
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.023009385209182578,
+          "probability": 0.01533709913438175,
+          "theta": 0.2483236256622606
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "3b296cc45d5566c27e996230737a592fee5974c47a0fdf620fc512879d3a100d",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "alpha:307199": {
+    "spin": "alpha",
+    "reference_bits": 307199,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 18,
+          "target": 14,
+          "score": 0.6711302165597868,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 15,
+          "target": 12,
+          "score": 0.42872415453116286,
+          "probability": 0.3194045983570839,
+          "theta": 1.2012517367928992
+        },
+        {
+          "source": 10,
+          "target": 19,
+          "score": 0.037822564888105,
+          "probability": 0.028178261054898894,
+          "theta": 0.3373246723156294
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.027680608609841107,
+          "probability": 0.020622382904864494,
+          "theta": 0.2882063423820043
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.02101393524148784,
+          "probability": 0.015655631890041596,
+          "theta": 0.2509025356665325
+        }
+      ],
+      [
+        {
+          "source": 18,
+          "target": 14,
+          "score": 0.6711302165597868,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 15,
+          "target": 12,
+          "score": 0.42872415453116286,
+          "probability": 0.3194045983570839,
+          "theta": 1.2012517367928992
+        },
+        {
+          "source": 10,
+          "target": 19,
+          "score": 0.037822564888105,
+          "probability": 0.028178261054898894,
+          "theta": 0.3373246723156294
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.027680608609841107,
+          "probability": 0.020622382904864494,
+          "theta": 0.2882063423820043
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.02101393524148784,
+          "probability": 0.015655631890041596,
+          "theta": 0.2509025356665325
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "f87407419f2f8bc0a63c78ac4809869ee3df7777c1452fce6cd0d728924fcb22",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "beta:555007": {
+    "spin": "beta",
+    "reference_bits": 555007,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 19,
+          "target": 11,
+          "score": 0.6752314604001438,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07754072432031381,
+          "probability": 0.057417884731232,
+          "theta": 0.4839494617883455
+        },
+        {
+          "source": 12,
+          "target": 17,
+          "score": 0.03473612341480819,
+          "probability": 0.025721641727285246,
+          "theta": 0.3221506002180454
+        },
+        {
+          "source": 1,
+          "target": 18,
+          "score": 0.025959981448924172,
+          "probability": 0.01922302423049144,
+          "theta": 0.2781904222847579
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.02131869991442188,
+          "probability": 0.015786216404807592,
+          "theta": 0.25195230635850885
+        }
+      ],
+      [
+        {
+          "source": 19,
+          "target": 11,
+          "score": 0.6752314604001438,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07754072432031381,
+          "probability": 0.057417884731232,
+          "theta": 0.4839494617883455
+        },
+        {
+          "source": 12,
+          "target": 17,
+          "score": 0.03473612341480819,
+          "probability": 0.025721641727285246,
+          "theta": 0.3221506002180454
+        },
+        {
+          "source": 1,
+          "target": 18,
+          "score": 0.025959981448924172,
+          "probability": 0.01922302423049144,
+          "theta": 0.2781904222847579
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.02131869991442188,
+          "probability": 0.015786216404807592,
+          "theta": 0.25195230635850885
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "ae6b27e8944aeb929e60b130730f5f1f5247ef4f609d31c249bed2d4131c825f",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "beta:327165": {
+    "spin": "beta",
+    "reference_bits": 327165,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 18,
+          "target": 9,
+          "score": 0.6598964631922501,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 15,
+          "target": 1,
+          "score": 0.4472347559990183,
+          "probability": 0.3388673685531814,
+          "theta": 1.2426748841222055
+        },
+        {
+          "source": 10,
+          "target": 19,
+          "score": 0.03783150407112967,
+          "probability": 0.02866472710591576,
+          "theta": 0.3402521529988565
+        },
+        {
+          "source": 12,
+          "target": 17,
+          "score": 0.03431979161119361,
+          "probability": 0.026003921467597786,
+          "theta": 0.32392901727090606
+        },
+        {
+          "source": 14,
+          "target": 16,
+          "score": 0.018316947674212516,
+          "probability": 0.013878652709854099,
+          "theta": 0.2361638237014725
+        }
+      ],
+      [
+        {
+          "source": 18,
+          "target": 9,
+          "score": 0.6598964631922501,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 15,
+          "target": 1,
+          "score": 0.4472347559990183,
+          "probability": 0.3388673685531814,
+          "theta": 1.2426748841222055
+        },
+        {
+          "source": 10,
+          "target": 19,
+          "score": 0.03783150407112967,
+          "probability": 0.02866472710591576,
+          "theta": 0.3402521529988565
+        },
+        {
+          "source": 12,
+          "target": 17,
+          "score": 0.03431979161119361,
+          "probability": 0.026003921467597786,
+          "theta": 0.32392901727090606
+        },
+        {
+          "source": 14,
+          "target": 16,
+          "score": 0.018316947674212516,
+          "probability": 0.013878652709854099,
+          "theta": 0.2361638237014725
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "fa1ef324cc1161812941ffb5e8fc3879fc2eacb548cd43a150193f304e4f61ef",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "beta:65471": {
+    "spin": "beta",
+    "reference_bits": 65471,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 15,
+          "target": 6,
+          "score": 0.4792719880727209,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 19,
+          "score": 0.039039182419626985,
+          "probability": 0.04072758620487485,
+          "theta": 0.406412756465944
+        },
+        {
+          "source": 12,
+          "target": 17,
+          "score": 0.03514444577025531,
+          "probability": 0.036664406271249436,
+          "theta": 0.3853386738699304
+        },
+        {
+          "source": 1,
+          "target": 18,
+          "score": 0.026345319226860637,
+          "probability": 0.027484726713115568,
+          "theta": 0.33310831690400466
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.02164945064471908,
+          "probability": 0.02258576672901042,
+          "theta": 0.3017143294749252
+        }
+      ],
+      [
+        {
+          "source": 15,
+          "target": 6,
+          "score": 0.4792719880727209,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 19,
+          "score": 0.039039182419626985,
+          "probability": 0.04072758620487485,
+          "theta": 0.406412756465944
+        },
+        {
+          "source": 12,
+          "target": 17,
+          "score": 0.03514444577025531,
+          "probability": 0.036664406271249436,
+          "theta": 0.3853386738699304
+        },
+        {
+          "source": 1,
+          "target": 18,
+          "score": 0.026345319226860637,
+          "probability": 0.027484726713115568,
+          "theta": 0.33310831690400466
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.02164945064471908,
+          "probability": 0.02258576672901042,
+          "theta": 0.3017143294749252
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "14887d1a7b2b62f8d26d35d0ab98d334c7e335b6c4d50c3f5c82d8e9cea34c9a",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "beta:557051": {
+    "spin": "beta",
+    "reference_bits": 557051,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 19,
+          "target": 2,
+          "score": 0.7231757247784244,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07726555537601563,
+          "probability": 0.05342101008692543,
+          "theta": 0.4664776461359882
+        },
+        {
+          "source": 12,
+          "target": 17,
+          "score": 0.03472028161231693,
+          "probability": 0.024005425253284716,
+          "theta": 0.31112704765468313
+        },
+        {
+          "source": 1,
+          "target": 18,
+          "score": 0.025947184074630276,
+          "probability": 0.01793975045455259,
+          "theta": 0.26868618933041233
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.021226712749581583,
+          "probability": 0.014676040706486164,
+          "theta": 0.24288600958476175
+        }
+      ],
+      [
+        {
+          "source": 19,
+          "target": 2,
+          "score": 0.7231757247784244,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07726555537601563,
+          "probability": 0.05342101008692543,
+          "theta": 0.4664776461359882
+        },
+        {
+          "source": 12,
+          "target": 17,
+          "score": 0.03472028161231693,
+          "probability": 0.024005425253284716,
+          "theta": 0.31112704765468313
+        },
+        {
+          "source": 1,
+          "target": 18,
+          "score": 0.025947184074630276,
+          "probability": 0.01793975045455259,
+          "theta": 0.26868618933041233
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.021226712749581583,
+          "probability": 0.014676040706486164,
+          "theta": 0.24288600958476175
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "6c834e6e8598c52a48e6ba85c57720d3c3da50c5a8f6dfa31b61f63494275762",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "beta:113663": {
+    "spin": "beta",
+    "reference_bits": 113663,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 16,
+          "target": 14,
+          "score": 0.6826551039946935,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 15,
+          "target": 10,
+          "score": 0.42103472461164115,
+          "probability": 0.3083802656333131,
+          "theta": 1.1774953205942165
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.03476743877323962,
+          "probability": 0.025464864006575917,
+          "theta": 0.32052458053802513
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.027316923947783477,
+          "probability": 0.02000785154020896,
+          "theta": 0.28385018624761954
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.02270923728258096,
+          "probability": 0.01663302387229898,
+          "theta": 0.2586586163783318
+        }
+      ],
+      [
+        {
+          "source": 16,
+          "target": 14,
+          "score": 0.6826551039946935,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 15,
+          "target": 10,
+          "score": 0.42103472461164115,
+          "probability": 0.3083802656333131,
+          "theta": 1.1774953205942165
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.03476743877323962,
+          "probability": 0.025464864006575917,
+          "theta": 0.32052458053802513
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.027316923947783477,
+          "probability": 0.02000785154020896,
+          "theta": 0.28385018624761954
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.02270923728258096,
+          "probability": 0.01663302387229898,
+          "theta": 0.2586586163783318
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "d9d07f1e5a8cde9f65ed577bb09e022b8c59abb2f5231681cc5d9ba7104f4543",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "beta:571391": {
+    "spin": "beta",
+    "reference_bits": 571391,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 19,
+          "target": 11,
+          "score": 0.6634932858406062,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 15,
+          "target": 14,
+          "score": 0.4644047181353958,
+          "probability": 0.3499694179625517,
+          "theta": 1.266039554760745
+        },
+        {
+          "source": 10,
+          "target": 17,
+          "score": 0.03661318458978355,
+          "probability": 0.027591224637184414,
+          "theta": 0.3337591041157593
+        },
+        {
+          "source": 12,
+          "target": 18,
+          "score": 0.03193011685819569,
+          "probability": 0.024062125073158913,
+          "theta": 0.3114972621016946
+        },
+        {
+          "source": 1,
+          "target": 16,
+          "score": 0.023882055338354514,
+          "probability": 0.01799720950310551,
+          "theta": 0.2691187431822822
+        }
+      ],
+      [
+        {
+          "source": 19,
+          "target": 11,
+          "score": 0.6634932858406062,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 15,
+          "target": 14,
+          "score": 0.4644047181353958,
+          "probability": 0.3499694179625517,
+          "theta": 1.266039554760745
+        },
+        {
+          "source": 10,
+          "target": 17,
+          "score": 0.03661318458978355,
+          "probability": 0.027591224637184414,
+          "theta": 0.3337591041157593
+        },
+        {
+          "source": 12,
+          "target": 18,
+          "score": 0.03193011685819569,
+          "probability": 0.024062125073158913,
+          "theta": 0.3114972621016946
+        },
+        {
+          "source": 1,
+          "target": 16,
+          "score": 0.023882055338354514,
+          "probability": 0.01799720950310551,
+          "theta": 0.2691187431822822
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "a897783b5b290b2756d1d25aebdba83e6cc3cf350e510ba35a693f6862ed1793",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "beta:97279": {
+    "spin": "beta",
+    "reference_bits": 97279,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 16,
+          "target": 10,
+          "score": 0.6309287329635865,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 12,
+          "target": 15,
+          "score": 0.07155520632254449,
+          "probability": 0.05670625110576017,
+          "theta": 0.4808815477429859
+        },
+        {
+          "source": 1,
+          "target": 19,
+          "score": 0.02875795857455643,
+          "probability": 0.022790179834951477,
+          "theta": 0.30308709179406895
+        },
+        {
+          "source": 9,
+          "target": 17,
+          "score": 0.02463520368244482,
+          "probability": 0.019522968597997438,
+          "theta": 0.2803665961962797
+        },
+        {
+          "source": 14,
+          "target": 18,
+          "score": 0.020006542755360582,
+          "probability": 0.015854835665342286,
+          "theta": 0.2525022252949133
+        }
+      ],
+      [
+        {
+          "source": 16,
+          "target": 10,
+          "score": 0.6309287329635865,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 12,
+          "target": 15,
+          "score": 0.07155520632254449,
+          "probability": 0.05670625110576017,
+          "theta": 0.4808815477429859
+        },
+        {
+          "source": 1,
+          "target": 19,
+          "score": 0.02875795857455643,
+          "probability": 0.022790179834951477,
+          "theta": 0.30308709179406895
+        },
+        {
+          "source": 9,
+          "target": 17,
+          "score": 0.02463520368244482,
+          "probability": 0.019522968597997438,
+          "theta": 0.2803665961962797
+        },
+        {
+          "source": 14,
+          "target": 18,
+          "score": 0.020006542755360582,
+          "probability": 0.015854835665342286,
+          "theta": 0.2525022252949133
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "e0c503a7fae5ac955eeb34f74474c78af7f5336bd1977e3fa771e1cbda5432b0",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "beta:588797": {
+    "spin": "beta",
+    "reference_bits": 588797,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 19,
+          "target": 1,
+          "score": 0.6317642323052579,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 15,
+          "target": 10,
+          "score": 0.4220972804139228,
+          "probability": 0.33406234385391137,
+          "theta": 1.2325054602644645
+        },
+        {
+          "source": 12,
+          "target": 17,
+          "score": 0.03417609577836932,
+          "probability": 0.027048140770539856,
+          "theta": 0.33042753153507065
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.02265949920796008,
+          "probability": 0.017933509091894416,
+          "theta": 0.2686391632002578
+        },
+        {
+          "source": 14,
+          "target": 16,
+          "score": 0.018537191217963198,
+          "probability": 0.014670972389749296,
+          "theta": 0.24284385869815864
+        }
+      ],
+      [
+        {
+          "source": 19,
+          "target": 1,
+          "score": 0.6317642323052579,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 15,
+          "target": 10,
+          "score": 0.4220972804139228,
+          "probability": 0.33406234385391137,
+          "theta": 1.2325054602644645
+        },
+        {
+          "source": 12,
+          "target": 17,
+          "score": 0.03417609577836932,
+          "probability": 0.027048140770539856,
+          "theta": 0.33042753153507065
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.02265949920796008,
+          "probability": 0.017933509091894416,
+          "theta": 0.2686391632002578
+        },
+        {
+          "source": 14,
+          "target": 16,
+          "score": 0.018537191217963198,
+          "probability": 0.014670972389749296,
+          "theta": 0.24284385869815864
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "c9a746b2f204757efd00c3f22a06e423413961f83477400a4b1d8d401324e556",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "beta:130015": {
+    "spin": "beta",
+    "reference_bits": 130015,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 16,
+          "target": 5,
+          "score": 0.7129478586269418,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 15,
+          "target": 10,
+          "score": 0.42053936423853616,
+          "probability": 0.2949299581658385,
+          "theta": 1.1481886731943272
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.034715698847564085,
+          "probability": 0.024346590306353298,
+          "theta": 0.31334825529532073
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.027250217723742507,
+          "probability": 0.019110947170963802,
+          "theta": 0.27737300702839357
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.022649546274736202,
+          "probability": 0.01588443390401418,
+          "theta": 0.25273906588389267
+        }
+      ],
+      [
+        {
+          "source": 16,
+          "target": 5,
+          "score": 0.7129478586269418,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 15,
+          "target": 10,
+          "score": 0.42053936423853616,
+          "probability": 0.2949299581658385,
+          "theta": 1.1481886731943272
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.034715698847564085,
+          "probability": 0.024346590306353298,
+          "theta": 0.31334825529532073
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.027250217723742507,
+          "probability": 0.019110947170963802,
+          "theta": 0.27737300702839357
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.022649546274736202,
+          "probability": 0.01588443390401418,
+          "theta": 0.25273906588389267
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "0214d55e318fcda3109c16eb4b49d56fcffc66c5a2b3ff2a12804d4d424fcf8d",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "beta:57343": {
+    "spin": "beta",
+    "reference_bits": 57343,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 15,
+          "target": 13,
+          "score": 0.5026688717449078,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 19,
+          "score": 0.03897100092281708,
+          "probability": 0.038764088163583274,
+          "theta": 0.39636141978552336
+        },
+        {
+          "source": 12,
+          "target": 17,
+          "score": 0.035145854903405396,
+          "probability": 0.03495925138690611,
+          "theta": 0.37616169483611295
+        },
+        {
+          "source": 1,
+          "target": 18,
+          "score": 0.026273736469551126,
+          "probability": 0.02613423860756232,
+          "theta": 0.3247468696921587
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.021559468637389678,
+          "probability": 0.021445000724384006,
+          "theta": 0.29393927663094843
+        }
+      ],
+      [
+        {
+          "source": 15,
+          "target": 13,
+          "score": 0.5026688717449078,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 19,
+          "score": 0.03897100092281708,
+          "probability": 0.038764088163583274,
+          "theta": 0.39636141978552336
+        },
+        {
+          "source": 12,
+          "target": 17,
+          "score": 0.035145854903405396,
+          "probability": 0.03495925138690611,
+          "theta": 0.37616169483611295
+        },
+        {
+          "source": 1,
+          "target": 18,
+          "score": 0.026273736469551126,
+          "probability": 0.02613423860756232,
+          "theta": 0.3247468696921587
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.021559468637389678,
+          "probability": 0.021445000724384006,
+          "theta": 0.29393927663094843
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "6f5b78d1bf68366ed9bbe5a9d08e5c348d6d4d7d0a8e8a9ae98f650405fc30b2",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "beta:307199": {
+    "spin": "beta",
+    "reference_bits": 307199,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 18,
+          "target": 14,
+          "score": 0.6712784050948082,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 15,
+          "target": 12,
+          "score": 0.42922752173517453,
+          "probability": 0.31970901974312166,
+          "theta": 1.2019045744476593
+        },
+        {
+          "source": 10,
+          "target": 19,
+          "score": 0.03788323234462142,
+          "probability": 0.028217228542657326,
+          "theta": 0.33756007222644163
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.027589544389417874,
+          "probability": 0.020550001445019863,
+          "theta": 0.28769659338373244
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.021037682903947436,
+          "probability": 0.015669864205579632,
+          "theta": 0.25101715810234065
+        }
+      ],
+      [
+        {
+          "source": 18,
+          "target": 14,
+          "score": 0.6712784050948082,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 15,
+          "target": 12,
+          "score": 0.42922752173517453,
+          "probability": 0.31970901974312166,
+          "theta": 1.2019045744476593
+        },
+        {
+          "source": 10,
+          "target": 19,
+          "score": 0.03788323234462142,
+          "probability": 0.028217228542657326,
+          "theta": 0.33756007222644163
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.027589544389417874,
+          "probability": 0.020550001445019863,
+          "theta": 0.28769659338373244
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.021037682903947436,
+          "probability": 0.015669864205579632,
+          "theta": 0.25101715810234065
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "9c2d537b8e0fed02e83eaa58ba536bb561f15d44dc5a9cea4f66b09c7440a81d",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "beta:129983": {
+    "spin": "beta",
+    "reference_bits": 129983,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 16,
+          "target": 6,
+          "score": 0.6868287075131008,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 15,
+          "target": 10,
+          "score": 0.4210056968182018,
+          "probability": 0.30648522128799593,
+          "theta": 1.1733884236594403
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.03474410800230885,
+          "probability": 0.025293139047807004,
+          "theta": 0.31943269055002826
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.027291146539793205,
+          "probability": 0.0198675057123123,
+          "theta": 0.2828461808948466
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.022702559544115954,
+          "probability": 0.016527089866641108,
+          "theta": 0.25782900742792786
+        }
+      ],
+      [
+        {
+          "source": 16,
+          "target": 6,
+          "score": 0.6868287075131008,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 15,
+          "target": 10,
+          "score": 0.4210056968182018,
+          "probability": 0.30648522128799593,
+          "theta": 1.1733884236594403
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.03474410800230885,
+          "probability": 0.025293139047807004,
+          "theta": 0.31943269055002826
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.027291146539793205,
+          "probability": 0.0198675057123123,
+          "theta": 0.2828461808948466
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.022702559544115954,
+          "probability": 0.016527089866641108,
+          "theta": 0.25782900742792786
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "1536cab71086678ae32203b25d7107799a3948a61e9ab0f38cb9a51cbbfcbe11",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "beta:323551": {
+    "spin": "beta",
+    "reference_bits": 323551,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 18,
+          "target": 5,
+          "score": 0.7010560163799504,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 15,
+          "target": 12,
+          "score": 0.4287113028155673,
+          "probability": 0.3057610895555165,
+          "theta": 1.1718172349137639
+        },
+        {
+          "source": 10,
+          "target": 19,
+          "score": 0.037826965533046576,
+          "probability": 0.026978561376859753,
+          "theta": 0.32999835293732627
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.0275228381653769,
+          "probability": 0.01962955706984503,
+          "theta": 0.2811359725431826
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.021012693123212845,
+          "probability": 0.014986458023508797,
+          "theta": 0.2454540842462642
+        }
+      ],
+      [
+        {
+          "source": 18,
+          "target": 5,
+          "score": 0.7010560163799504,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 15,
+          "target": 12,
+          "score": 0.4287113028155673,
+          "probability": 0.3057610895555165,
+          "theta": 1.1718172349137639
+        },
+        {
+          "source": 10,
+          "target": 19,
+          "score": 0.037826965533046576,
+          "probability": 0.026978561376859753,
+          "theta": 0.32999835293732627
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.0275228381653769,
+          "probability": 0.01962955706984503,
+          "theta": 0.2811359725431826
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.021012693123212845,
+          "probability": 0.014986458023508797,
+          "theta": 0.2454540842462642
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "475efb4af303034d7da2ca8e10d34d7f7ea31f878d36f185dbb9b599e7bd565a",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "beta:98175": {
+    "spin": "beta",
+    "reference_bits": 98175,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 16,
+          "target": 7,
+          "score": 0.7523066313594893,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07728307030367523,
+          "probability": 0.0513640762171785,
+          "theta": 0.45724573598005125
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.034951188609505385,
+          "probability": 0.02322935034238983,
+          "theta": 0.3060162095579877
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.027737512703226486,
+          "probability": 0.018434978203702775,
+          "theta": 0.27239227728561927
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.02298850664250441,
+          "probability": 0.01527868138086328,
+          "theta": 0.24784781173640194
+        }
+      ],
+      [
+        {
+          "source": 16,
+          "target": 7,
+          "score": 0.7523066313594893,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07728307030367523,
+          "probability": 0.0513640762171785,
+          "theta": 0.45724573598005125
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.034951188609505385,
+          "probability": 0.02322935034238983,
+          "theta": 0.3060162095579877
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.027737512703226486,
+          "probability": 0.018434978203702775,
+          "theta": 0.27239227728561927
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.02298850664250441,
+          "probability": 0.01527868138086328,
+          "theta": 0.24784781173640194
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "94f8af8992eeb55d686ac6bba1df18939ebc89d41d9d666f36ec6dbbd288470b",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "beta:163327": {
+    "spin": "beta",
+    "reference_bits": 163327,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 17,
+          "target": 9,
+          "score": 0.658815196147051,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.077538616697599,
+          "probability": 0.05884701593942285,
+          "theta": 0.49005713465733103
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.03506076450795037,
+          "probability": 0.02660895249001256,
+          "theta": 0.3277094588765389
+        },
+        {
+          "source": 1,
+          "target": 18,
+          "score": 0.02617295565251128,
+          "probability": 0.019863655092944563,
+          "theta": 0.2828185854663565
+        },
+        {
+          "source": 14,
+          "target": 16,
+          "score": 0.018627502140832843,
+          "probability": 0.014137122405320996,
+          "theta": 0.23836315758575194
+        }
+      ],
+      [
+        {
+          "source": 17,
+          "target": 9,
+          "score": 0.658815196147051,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.077538616697599,
+          "probability": 0.05884701593942285,
+          "theta": 0.49005713465733103
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.03506076450795037,
+          "probability": 0.02660895249001256,
+          "theta": 0.3277094588765389
+        },
+        {
+          "source": 1,
+          "target": 18,
+          "score": 0.02617295565251128,
+          "probability": 0.019863655092944563,
+          "theta": 0.2828185854663565
+        },
+        {
+          "source": 14,
+          "target": 16,
+          "score": 0.018627502140832843,
+          "probability": 0.014137122405320996,
+          "theta": 0.23836315758575194
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "a0d8a4f22bf2e51277e8202839ded1194fcf9a68fda6fee91266eb7bf8893f99",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "beta:63487": {
+    "spin": "beta",
+    "reference_bits": 63487,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 15,
+          "target": 11,
+          "score": 0.482032246455295,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 19,
+          "score": 0.03926099019526019,
+          "probability": 0.04072444373169271,
+          "theta": 0.40639685766805383
+        },
+        {
+          "source": 12,
+          "target": 17,
+          "score": 0.03510632776040677,
+          "probability": 0.03641491624115092,
+          "theta": 0.38400897091493286
+        },
+        {
+          "source": 1,
+          "target": 18,
+          "score": 0.026287060501876854,
+          "probability": 0.02726691076705258,
+          "theta": 0.3317734608827898
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.0216479076238192,
+          "probability": 0.022454833450470085,
+          "theta": 0.300831839999816
+        }
+      ],
+      [
+        {
+          "source": 15,
+          "target": 11,
+          "score": 0.482032246455295,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 19,
+          "score": 0.03926099019526019,
+          "probability": 0.04072444373169271,
+          "theta": 0.40639685766805383
+        },
+        {
+          "source": 12,
+          "target": 17,
+          "score": 0.03510632776040677,
+          "probability": 0.03641491624115092,
+          "theta": 0.38400897091493286
+        },
+        {
+          "source": 1,
+          "target": 18,
+          "score": 0.026287060501876854,
+          "probability": 0.02726691076705258,
+          "theta": 0.3317734608827898
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.0216479076238192,
+          "probability": 0.022454833450470085,
+          "theta": 0.300831839999816
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "e559ef06c3ee5d3ba3bed6b378365ccb9aab993e8096b06631ae3ba74039f798",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "beta:65533": {
+    "spin": "beta",
+    "reference_bits": 65533,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 15,
+          "target": 1,
+          "score": 0.45853322177886907,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 19,
+          "score": 0.03907578142530658,
+          "probability": 0.04260954230722148,
+          "theta": 0.4158310949217868
+        },
+        {
+          "source": 12,
+          "target": 17,
+          "score": 0.03519954774664821,
+          "probability": 0.038382767130909705,
+          "theta": 0.3943813072335147
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.023326132374877226,
+          "probability": 0.02543559688476228,
+          "theta": 0.3203387435484112
+        },
+        {
+          "source": 14,
+          "target": 16,
+          "score": 0.01888001908249524,
+          "probability": 0.020587405869143618,
+          "theta": 0.2879601249042879
+        }
+      ],
+      [
+        {
+          "source": 15,
+          "target": 1,
+          "score": 0.45853322177886907,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 19,
+          "score": 0.03907578142530658,
+          "probability": 0.04260954230722148,
+          "theta": 0.4158310949217868
+        },
+        {
+          "source": 12,
+          "target": 17,
+          "score": 0.03519954774664821,
+          "probability": 0.038382767130909705,
+          "theta": 0.3943813072335147
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.023326132374877226,
+          "probability": 0.02543559688476228,
+          "theta": 0.3203387435484112
+        },
+        {
+          "source": 14,
+          "target": 16,
+          "score": 0.01888001908249524,
+          "probability": 0.020587405869143618,
+          "theta": 0.2879601249042879
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "e6e87b98835a4117686ba296aafe471531e31e6b64b146243e2135fdaad49f4a",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "beta:323519": {
+    "spin": "beta",
+    "reference_bits": 323519,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 18,
+          "target": 6,
+          "score": 0.6753736162570073,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 15,
+          "target": 12,
+          "score": 0.42919044010898166,
+          "probability": 0.31774297202162033,
+          "theta": 1.197685425364783
+        },
+        {
+          "source": 10,
+          "target": 19,
+          "score": 0.037857860292483385,
+          "probability": 0.028027346183802447,
+          "theta": 0.33641151115310625
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.027563766981427606,
+          "probability": 0.020406310165171204,
+          "theta": 0.28668203139309406
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.02105066251305457,
+          "probability": 0.01558445725916833,
+          "theta": 0.2503285474364675
+        }
+      ],
+      [
+        {
+          "source": 18,
+          "target": 6,
+          "score": 0.6753736162570073,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 15,
+          "target": 12,
+          "score": 0.42919044010898166,
+          "probability": 0.31774297202162033,
+          "theta": 1.197685425364783
+        },
+        {
+          "source": 10,
+          "target": 19,
+          "score": 0.037857860292483385,
+          "probability": 0.028027346183802447,
+          "theta": 0.33641151115310625
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.027563766981427606,
+          "probability": 0.020406310165171204,
+          "theta": 0.28668203139309406
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.02105066251305457,
+          "probability": 0.01558445725916833,
+          "theta": 0.2503285474364675
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "b68ab6aff29bd2b553dad27c6f82e737a55834eb27ef2384e18569e3c787d024",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "beta:121855": {
+    "spin": "beta",
+    "reference_bits": 121855,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 16,
+          "target": 13,
+          "score": 0.7211018431308337,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 15,
+          "target": 10,
+          "score": 0.42033896413827543,
+          "probability": 0.29145603228059624,
+          "theta": 1.1405574345076468
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.03468141197460344,
+          "probability": 0.024047513055871494,
+          "theta": 0.3114018954745668
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.027292287136278855,
+          "probability": 0.018924017041603274,
+          "theta": 0.27600441672313125
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.02263965866275196,
+          "probability": 0.015697961999692405,
+          "theta": 0.2512432982981139
+        }
+      ],
+      [
+        {
+          "source": 16,
+          "target": 13,
+          "score": 0.7211018431308337,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 15,
+          "target": 10,
+          "score": 0.42033896413827543,
+          "probability": 0.29145603228059624,
+          "theta": 1.1405574345076468
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.03468141197460344,
+          "probability": 0.024047513055871494,
+          "theta": 0.3114018954745668
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.027292287136278855,
+          "probability": 0.018924017041603274,
+          "theta": 0.27600441672313125
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.02263965866275196,
+          "probability": 0.015697961999692405,
+          "theta": 0.2512432982981139
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "a6b1b12bf5e3b460a844eacdf25c10a1d38bfd3977c02b29b57de118ddb97f0a",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "beta:196031": {
+    "spin": "beta",
+    "reference_bits": 196031,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 17,
+          "target": 6,
+          "score": 0.6629413259862614,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 15,
+          "target": 9,
+          "score": 0.45524568511891245,
+          "probability": 0.3433529237611194,
+          "theta": 1.2521364854217603
+        },
+        {
+          "source": 10,
+          "target": 19,
+          "score": 0.037807446995721486,
+          "probability": 0.028514926972967886,
+          "theta": 0.3393532652181057
+        },
+        {
+          "source": 12,
+          "target": 18,
+          "score": 0.03218384409946327,
+          "probability": 0.02427352379306207,
+          "theta": 0.312873828072726
+        },
+        {
+          "source": 1,
+          "target": 16,
+          "score": 0.02388167021665664,
+          "probability": 0.01801190337706565,
+          "theta": 0.2692292503300077
+        }
+      ],
+      [
+        {
+          "source": 17,
+          "target": 6,
+          "score": 0.6629413259862614,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 15,
+          "target": 9,
+          "score": 0.45524568511891245,
+          "probability": 0.3433529237611194,
+          "theta": 1.2521364854217603
+        },
+        {
+          "source": 10,
+          "target": 19,
+          "score": 0.037807446995721486,
+          "probability": 0.028514926972967886,
+          "theta": 0.3393532652181057
+        },
+        {
+          "source": 12,
+          "target": 18,
+          "score": 0.03218384409946327,
+          "probability": 0.02427352379306207,
+          "theta": 0.312873828072726
+        },
+        {
+          "source": 1,
+          "target": 16,
+          "score": 0.02388167021665664,
+          "probability": 0.01801190337706565,
+          "theta": 0.2692292503300077
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "05121d17a7ed99c7a3d8592fe46a8938c4d8980b555cfd21f337aa61d532a565",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "beta:290815": {
+    "spin": "beta",
+    "reference_bits": 290815,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 18,
+          "target": 12,
+          "score": 0.6325645995176342,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07782576712150908,
+          "probability": 0.06151606269213893,
+          "theta": 0.5012806322715139
+        },
+        {
+          "source": 1,
+          "target": 19,
+          "score": 0.0284266959015136,
+          "probability": 0.02246940148341414,
+          "theta": 0.30093015250778615
+        },
+        {
+          "source": 9,
+          "target": 17,
+          "score": 0.024874759501487903,
+          "probability": 0.01966183336884193,
+          "theta": 0.28136854513618753
+        },
+        {
+          "source": 14,
+          "target": 16,
+          "score": 0.018691552554585326,
+          "probability": 0.01477442190792741,
+          "theta": 0.24370278560422934
+        }
+      ],
+      [
+        {
+          "source": 18,
+          "target": 12,
+          "score": 0.6325645995176342,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07782576712150908,
+          "probability": 0.06151606269213893,
+          "theta": 0.5012806322715139
+        },
+        {
+          "source": 1,
+          "target": 19,
+          "score": 0.0284266959015136,
+          "probability": 0.02246940148341414,
+          "theta": 0.30093015250778615
+        },
+        {
+          "source": 9,
+          "target": 17,
+          "score": 0.024874759501487903,
+          "probability": 0.01966183336884193,
+          "theta": 0.28136854513618753
+        },
+        {
+          "source": 14,
+          "target": 16,
+          "score": 0.018691552554585326,
+          "probability": 0.01477442190792741,
+          "theta": 0.24370278560422934
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "e1222f8f9347c7fc556d3ebae76bbeb684fbff7e51b76a9649236c5a003acd8b",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "beta:192509": {
+    "spin": "beta",
+    "reference_bits": 192509,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 17,
+          "target": 1,
+          "score": 0.6346566446832514,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 15,
+          "target": 12,
+          "score": 0.4300818751459734,
+          "probability": 0.33883035713005216,
+          "theta": 1.2425966885082669
+        },
+        {
+          "source": 10,
+          "target": 19,
+          "score": 0.0379070012284344,
+          "probability": 0.029864180534463065,
+          "theta": 0.34736895818227626
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.02287407288408293,
+          "probability": 0.01802082517823403,
+          "theta": 0.26929632628136957
+        },
+        {
+          "source": 14,
+          "target": 16,
+          "score": 0.01833441748193541,
+          "probability": 0.01444435950961001,
+          "theta": 0.2409518359003172
+        }
+      ],
+      [
+        {
+          "source": 17,
+          "target": 1,
+          "score": 0.6346566446832514,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 15,
+          "target": 12,
+          "score": 0.4300818751459734,
+          "probability": 0.33883035713005216,
+          "theta": 1.2425966885082669
+        },
+        {
+          "source": 10,
+          "target": 19,
+          "score": 0.0379070012284344,
+          "probability": 0.029864180534463065,
+          "theta": 0.34736895818227626
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.02287407288408293,
+          "probability": 0.01802082517823403,
+          "theta": 0.26929632628136957
+        },
+        {
+          "source": 14,
+          "target": 16,
+          "score": 0.01833441748193541,
+          "probability": 0.01444435950961001,
+          "theta": 0.2409518359003172
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "7ca2037e70bc0c1fda83e0ef4f235781218df69d068e29dd1d427d410c5501f1",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "beta:294907": {
+    "spin": "beta",
+    "reference_bits": 294907,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 18,
+          "target": 2,
+          "score": 0.7393167966017322,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07734020013969528,
+          "probability": 0.05230518263293173,
+          "theta": 0.4614908661767351
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.035008791634441684,
+          "probability": 0.023676448171717122,
+          "theta": 0.3089705636840535
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.027731281362766563,
+          "probability": 0.018754667478294372,
+          "theta": 0.27475880630141997
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.021301091394362662,
+          "probability": 0.014405929563803415,
+          "theta": 0.24062953243626778
+        }
+      ],
+      [
+        {
+          "source": 18,
+          "target": 2,
+          "score": 0.7393167966017322,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07734020013969528,
+          "probability": 0.05230518263293173,
+          "theta": 0.4614908661767351
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.035008791634441684,
+          "probability": 0.023676448171717122,
+          "theta": 0.3089705636840535
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.027731281362766563,
+          "probability": 0.018754667478294372,
+          "theta": 0.27475880630141997
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.021301091394362662,
+          "probability": 0.014405929563803415,
+          "theta": 0.24062953243626778
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "bac2380429f21e59edfd127cea8a5bf070ac0be0b8580bbe38088584f9179402",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "beta:294399": {
+    "spin": "beta",
+    "reference_bits": 294399,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 18,
+          "target": 9,
+          "score": 0.6699712300323543,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07756291974988933,
+          "probability": 0.057885261540367675,
+          "theta": 0.4859546571070396
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.03504923162520994,
+          "probability": 0.0261572662034438,
+          "theta": 0.324891181230461
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.027990704879557606,
+          "probability": 0.020889482730628506,
+          "theta": 0.29007986620085957
+        },
+        {
+          "source": 14,
+          "target": 16,
+          "score": 0.01865079244384764,
+          "probability": 0.013919099513382802,
+          "theta": 0.2365093123244347
+        }
+      ],
+      [
+        {
+          "source": 18,
+          "target": 9,
+          "score": 0.6699712300323543,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07756291974988933,
+          "probability": 0.057885261540367675,
+          "theta": 0.4859546571070396
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.03504923162520994,
+          "probability": 0.0261572662034438,
+          "theta": 0.324891181230461
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.027990704879557606,
+          "probability": 0.020889482730628506,
+          "theta": 0.29007986620085957
+        },
+        {
+          "source": 14,
+          "target": 16,
+          "score": 0.01865079244384764,
+          "probability": 0.013919099513382802,
+          "theta": 0.2365093123244347
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "d9e99072f91a30abce93765dc167029198e5d9cfc65cb4efc231c308f1fe02d5",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "beta:557047": {
+    "spin": "beta",
+    "reference_bits": 557047,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 19,
+          "target": 3,
+          "score": 0.722002392284824,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07726050775746873,
+          "probability": 0.053504329475261694,
+          "theta": 0.46684802987394125
+        },
+        {
+          "source": 12,
+          "target": 17,
+          "score": 0.034723552805953906,
+          "probability": 0.024046702044898314,
+          "theta": 0.31139660151183407
+        },
+        {
+          "source": 1,
+          "target": 18,
+          "score": 0.02595444360738527,
+          "probability": 0.01797393186278146,
+          "theta": 0.26894359004124274
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.021230804373828644,
+          "probability": 0.014702724395858558,
+          "theta": 0.24310780755568628
+        }
+      ],
+      [
+        {
+          "source": 19,
+          "target": 3,
+          "score": 0.722002392284824,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07726050775746873,
+          "probability": 0.053504329475261694,
+          "theta": 0.46684802987394125
+        },
+        {
+          "source": 12,
+          "target": 17,
+          "score": 0.034723552805953906,
+          "probability": 0.024046702044898314,
+          "theta": 0.31139660151183407
+        },
+        {
+          "source": 1,
+          "target": 18,
+          "score": 0.02595444360738527,
+          "probability": 0.01797393186278146,
+          "theta": 0.26894359004124274
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.021230804373828644,
+          "probability": 0.014702724395858558,
+          "theta": 0.24310780755568628
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "9c95a62a4a332fc3213cbb415740ca0cc35ed54eaf9f4ba59fba6154dac91d1a",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "beta:129021": {
+    "spin": "beta",
+    "reference_bits": 129021,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 16,
+          "target": 11,
+          "score": 0.6904746855674446,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 15,
+          "target": 1,
+          "score": 0.4466249665457456,
+          "probability": 0.3234187841214636,
+          "theta": 1.2098471224697251
+        },
+        {
+          "source": 10,
+          "target": 19,
+          "score": 0.038019075827313766,
+          "probability": 0.027531114914132588,
+          "theta": 0.33339193611808254
+        },
+        {
+          "source": 12,
+          "target": 17,
+          "score": 0.03407066216362537,
+          "probability": 0.024671912581143714,
+          "theta": 0.3154522253382639
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.0226108316693913,
+          "probability": 0.01637339655023653,
+          "theta": 0.2566207156381792
+        }
+      ],
+      [
+        {
+          "source": 16,
+          "target": 11,
+          "score": 0.6904746855674446,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 15,
+          "target": 1,
+          "score": 0.4466249665457456,
+          "probability": 0.3234187841214636,
+          "theta": 1.2098471224697251
+        },
+        {
+          "source": 10,
+          "target": 19,
+          "score": 0.038019075827313766,
+          "probability": 0.027531114914132588,
+          "theta": 0.33339193611808254
+        },
+        {
+          "source": 12,
+          "target": 17,
+          "score": 0.03407066216362537,
+          "probability": 0.024671912581143714,
+          "theta": 0.3154522253382639
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.0226108316693913,
+          "probability": 0.01637339655023653,
+          "theta": 0.2566207156381792
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "8d1341d646f3dfbf2c509e6f92ee993e6316f54f4bf191b541e2dab8100618fd",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "beta:163835": {
+    "spin": "beta",
+    "reference_bits": 163835,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 17,
+          "target": 2,
+          "score": 0.7270060541919955,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07731589708740497,
+          "probability": 0.05317417691475411,
+          "theta": 0.46537878385807097
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.035020324517182115,
+          "probability": 0.02408530459633117,
+          "theta": 0.3116484873988903
+        },
+        {
+          "source": 1,
+          "target": 18,
+          "score": 0.02590150373521027,
+          "probability": 0.01781381570748923,
+          "theta": 0.2677357627672355
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.02127439092455916,
+          "probability": 0.014631508776225948,
+          "theta": 0.2425154121062157
+        }
+      ],
+      [
+        {
+          "source": 17,
+          "target": 2,
+          "score": 0.7270060541919955,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07731589708740497,
+          "probability": 0.05317417691475411,
+          "theta": 0.46537878385807097
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.035020324517182115,
+          "probability": 0.02408530459633117,
+          "theta": 0.3116484873988903
+        },
+        {
+          "source": 1,
+          "target": 18,
+          "score": 0.02590150373521027,
+          "probability": 0.01781381570748923,
+          "theta": 0.2677357627672355
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.02127439092455916,
+          "probability": 0.014631508776225948,
+          "theta": 0.2425154121062157
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "0baea91348b8703327a4d0bcc043cf664f1a73461857dfd2ec1a24da0d8116ad",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "beta:556031": {
+    "spin": "beta",
+    "reference_bits": 556031,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 19,
+          "target": 10,
+          "score": 0.6072675816215994,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 12,
+          "target": 15,
+          "score": 0.07149573930686824,
+          "probability": 0.058866751223531195,
+          "theta": 0.49014098733158895
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.027874392973964046,
+          "probability": 0.022950667726680276,
+          "theta": 0.30416066025574373
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.023079257955333693,
+          "probability": 0.019002544062787497,
+          "theta": 0.2765801482163972
+        },
+        {
+          "source": 14,
+          "target": 16,
+          "score": 0.01887103598759832,
+          "probability": 0.015537661286978793,
+          "theta": 0.2499504579292222
+        }
+      ],
+      [
+        {
+          "source": 19,
+          "target": 10,
+          "score": 0.6072675816215994,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 12,
+          "target": 15,
+          "score": 0.07149573930686824,
+          "probability": 0.058866751223531195,
+          "theta": 0.49014098733158895
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.027874392973964046,
+          "probability": 0.022950667726680276,
+          "theta": 0.30416066025574373
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.023079257955333693,
+          "probability": 0.019002544062787497,
+          "theta": 0.2765801482163972
+        },
+        {
+          "source": 14,
+          "target": 16,
+          "score": 0.01887103598759832,
+          "probability": 0.015537661286978793,
+          "theta": 0.2499504579292222
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "618a26f916c1370d6a9c50bd088fb97c3def2cb14784490b41e001b221421981",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "beta:163831": {
+    "spin": "beta",
+    "reference_bits": 163831,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 17,
+          "target": 3,
+          "score": 0.7258265070954871,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07731084946885805,
+          "probability": 0.05325711358918951,
+          "theta": 0.46574827280091297
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.03502722844996906,
+          "probability": 0.024129201749696506,
+          "theta": 0.31193468203695673
+        },
+        {
+          "source": 1,
+          "target": 18,
+          "score": 0.025908763267965266,
+          "probability": 0.017847765970716196,
+          "theta": 0.26799230846393135
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.021278482548806227,
+          "probability": 0.014658105167552738,
+          "theta": 0.24273681562959984
+        }
+      ],
+      [
+        {
+          "source": 17,
+          "target": 3,
+          "score": 0.7258265070954871,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07731084946885805,
+          "probability": 0.05325711358918951,
+          "theta": 0.46574827280091297
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.03502722844996906,
+          "probability": 0.024129201749696506,
+          "theta": 0.31193468203695673
+        },
+        {
+          "source": 1,
+          "target": 18,
+          "score": 0.025908763267965266,
+          "probability": 0.017847765970716196,
+          "theta": 0.26799230846393135
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.021278482548806227,
+          "probability": 0.014658105167552738,
+          "theta": 0.24273681562959984
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "26889f256e979c80f8b45caf439f0651ea41aff8c4a12b50528070294b5dc416",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "beta:294903": {
+    "spin": "beta",
+    "reference_bits": 294903,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 18,
+          "target": 3,
+          "score": 0.7381172756681678,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07733515252114838,
+          "probability": 0.05238676499689164,
+          "theta": 0.46185716014687783
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.03501569556722863,
+          "probability": 0.02371960169576798,
+          "theta": 0.3092542694430108
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.0277339291693035,
+          "probability": 0.01878693947665555,
+          "theta": 0.2749965993944689
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.021305183018609727,
+          "probability": 0.014432112430455975,
+          "theta": 0.2408491682687063
+        }
+      ],
+      [
+        {
+          "source": 18,
+          "target": 3,
+          "score": 0.7381172756681678,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07733515252114838,
+          "probability": 0.05238676499689164,
+          "theta": 0.46185716014687783
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.03501569556722863,
+          "probability": 0.02371960169576798,
+          "theta": 0.3092542694430108
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.0277339291693035,
+          "probability": 0.01878693947665555,
+          "theta": 0.2749965993944689
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.021305183018609727,
+          "probability": 0.014432112430455975,
+          "theta": 0.2408491682687063
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "43748e891defaa9d2ebb6ec560a6931f22e762c5e23ff9a62743bb42baddcfc7",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "beta:65534": {
+    "spin": "beta",
+    "reference_bits": 65534,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 15,
+          "target": 0,
+          "score": 0.5127140618708675,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 19,
+          "score": 0.038985324617538564,
+          "probability": 0.03801858337499375,
+          "theta": 0.39248134915080285
+        },
+        {
+          "source": 12,
+          "target": 17,
+          "score": 0.03507163608890589,
+          "probability": 0.03420194480421629,
+          "theta": 0.3720168924190538
+        },
+        {
+          "source": 1,
+          "target": 18,
+          "score": 0.02623870377366838,
+          "probability": 0.02558804772968844,
+          "theta": 0.3213056206703883
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.021546350143792834,
+          "probability": 0.02101205305855207,
+          "theta": 0.2909356884401218
+        }
+      ],
+      [
+        {
+          "source": 15,
+          "target": 0,
+          "score": 0.5127140618708675,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 19,
+          "score": 0.038985324617538564,
+          "probability": 0.03801858337499375,
+          "theta": 0.39248134915080285
+        },
+        {
+          "source": 12,
+          "target": 17,
+          "score": 0.03507163608890589,
+          "probability": 0.03420194480421629,
+          "theta": 0.3720168924190538
+        },
+        {
+          "source": 1,
+          "target": 18,
+          "score": 0.02623870377366838,
+          "probability": 0.02558804772968844,
+          "theta": 0.3213056206703883
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.021546350143792834,
+          "probability": 0.02101205305855207,
+          "theta": 0.2909356884401218
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "95f2bba807fe60a4ea4bd9c7e2ec066d57ce6e2264aae1dab2a7cb1358ddffe7",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "beta:32767": {
+    "spin": "beta",
+    "reference_bits": 32767,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07966187910962394,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.03619340198110852,
+          "probability": 0.22716889424176287,
+          "theta": 0.9936171915602652
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.028702807037018722,
+          "probability": 0.18015396672679757,
+          "theta": 0.8766987536961565
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.023745891122250836,
+          "probability": 0.14904174611280352,
+          "theta": 0.7927116402921467
+        },
+        {
+          "source": 14,
+          "target": 16,
+          "score": 0.019213863852130364,
+          "probability": 0.1205963508950741,
+          "theta": 0.7093163909677817
+        }
+      ],
+      [
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07966187910962394,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.03619340198110852,
+          "probability": 0.22716889424176287,
+          "theta": 0.9936171915602652
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.028702807037018722,
+          "probability": 0.18015396672679757,
+          "theta": 0.8766987536961565
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.023745891122250836,
+          "probability": 0.14904174611280352,
+          "theta": 0.7927116402921467
+        },
+        {
+          "source": 14,
+          "target": 16,
+          "score": 0.019213863852130364,
+          "probability": 0.1205963508950741,
+          "theta": 0.7093163909677817
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "5b03d815f15cc16038ae4158da63009925a94d17cad1c3125430b448918a572f",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "beta:159743": {
+    "spin": "beta",
+    "reference_bits": 159743,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 17,
+          "target": 12,
+          "score": 0.6220314425841325,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07780146406921876,
+          "probability": 0.06253820847544678,
+          "theta": 0.5055183339502985
+        },
+        {
+          "source": 1,
+          "target": 19,
+          "score": 0.028436030977849226,
+          "probability": 0.022857390343256748,
+          "theta": 0.3035371379095402
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.02329383163145654,
+          "probability": 0.018723998528664368,
+          "theta": 0.27453263907178865
+        },
+        {
+          "source": 14,
+          "target": 16,
+          "score": 0.01866826225157053,
+          "probability": 0.015005883122255164,
+          "theta": 0.2456139127053645
+        }
+      ],
+      [
+        {
+          "source": 17,
+          "target": 12,
+          "score": 0.6220314425841325,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07780146406921876,
+          "probability": 0.06253820847544678,
+          "theta": 0.5055183339502985
+        },
+        {
+          "source": 1,
+          "target": 19,
+          "score": 0.028436030977849226,
+          "probability": 0.022857390343256748,
+          "theta": 0.3035371379095402
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.02329383163145654,
+          "probability": 0.018723998528664368,
+          "theta": 0.27453263907178865
+        },
+        {
+          "source": 14,
+          "target": 16,
+          "score": 0.01866826225157053,
+          "probability": 0.015005883122255164,
+          "theta": 0.2456139127053645
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "31231b7d35ace6586f5faf16bdb2e5d86320859ce365a6ead46459486cec2a13",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "beta:49151": {
+    "spin": "beta",
+    "reference_bits": 49151,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 15,
+          "target": 14,
+          "score": 0.47660742968309655,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 19,
+          "score": 0.03906455447176502,
+          "probability": 0.0409818983494861,
+          "theta": 0.4076974637386453
+        },
+        {
+          "source": 12,
+          "target": 17,
+          "score": 0.035176292089772736,
+          "probability": 0.03690279452122891,
+          "theta": 0.38660514807798285
+        },
+        {
+          "source": 1,
+          "target": 18,
+          "score": 0.026352918658244615,
+          "probability": 0.027646357376097837,
+          "theta": 0.3340955296963361
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.021636471035611955,
+          "probability": 0.022698419798027877,
+          "theta": 0.30247161255909666
+        }
+      ],
+      [
+        {
+          "source": 15,
+          "target": 14,
+          "score": 0.47660742968309655,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 19,
+          "score": 0.03906455447176502,
+          "probability": 0.0409818983494861,
+          "theta": 0.4076974637386453
+        },
+        {
+          "source": 12,
+          "target": 17,
+          "score": 0.035176292089772736,
+          "probability": 0.03690279452122891,
+          "theta": 0.38660514807798285
+        },
+        {
+          "source": 1,
+          "target": 18,
+          "score": 0.026352918658244615,
+          "probability": 0.027646357376097837,
+          "theta": 0.3340955296963361
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.021636471035611955,
+          "probability": 0.022698419798027877,
+          "theta": 0.30247161255909666
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "e4fa2572428dd2ec9bd5e949489e667e3334cb96dfec1c11fc5138e8c017b82b",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "beta:98295": {
+    "spin": "beta",
+    "reference_bits": 98295,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 16,
+          "target": 3,
+          "score": 0.7501339909246028,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07732517772601404,
+          "probability": 0.05154091046501193,
+          "theta": 0.4580461851866839
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.03494775677064427,
+          "probability": 0.023294342873043414,
+          "theta": 0.30644738337646704
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.027778876661173124,
+          "probability": 0.01851594314965873,
+          "theta": 0.2729935189505187
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.023025724229337335,
+          "probability": 0.015347740875570915,
+          "theta": 0.2484102067725878
+        }
+      ],
+      [
+        {
+          "source": 16,
+          "target": 3,
+          "score": 0.7501339909246028,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07732517772601404,
+          "probability": 0.05154091046501193,
+          "theta": 0.4580461851866839
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.03494775677064427,
+          "probability": 0.023294342873043414,
+          "theta": 0.30644738337646704
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.027778876661173124,
+          "probability": 0.01851594314965873,
+          "theta": 0.2729935189505187
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.023025724229337335,
+          "probability": 0.015347740875570915,
+          "theta": 0.2484102067725878
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "4f23e369cbb0877e5840c2ca1c0c0ae8a9d1586a9e75a198921d4a92155e735f",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "beta:98299": {
+    "spin": "beta",
+    "reference_bits": 98299,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 16,
+          "target": 2,
+          "score": 0.7513530403287477,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07733022534456094,
+          "probability": 0.05146064579090929,
+          "theta": 0.4576830242783837
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.03494085283785731,
+          "probability": 0.023251954116382666,
+          "theta": 0.30616623434705753
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.027776228854636188,
+          "probability": 0.018484139521471127,
+          "theta": 0.27275750090210815
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.02301934516508021,
+          "probability": 0.015318594541793764,
+          "theta": 0.24817300202066825
+        }
+      ],
+      [
+        {
+          "source": 16,
+          "target": 2,
+          "score": 0.7513530403287477,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.07733022534456094,
+          "probability": 0.05146064579090929,
+          "theta": 0.4576830242783837
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.03494085283785731,
+          "probability": 0.023251954116382666,
+          "theta": 0.30616623434705753
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.027776228854636188,
+          "probability": 0.018484139521471127,
+          "theta": 0.27275750090210815
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.02301934516508021,
+          "probability": 0.015318594541793764,
+          "theta": 0.24817300202066825
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "77faacfa973c367d516186994cbd6959df41c73dc19e487c4b4fda6fb75a56c2",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "beta:65503": {
+    "spin": "beta",
+    "reference_bits": 65503,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 15,
+          "target": 5,
+          "score": 0.4969056875913793,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 19,
+          "score": 0.03900828766019017,
+          "probability": 0.03925119860196476,
+          "theta": 0.3988773273179076
+        },
+        {
+          "source": 12,
+          "target": 17,
+          "score": 0.03509388086652593,
+          "probability": 0.03531241616153999,
+          "theta": 0.37807979153838556
+        },
+        {
+          "source": 1,
+          "target": 18,
+          "score": 0.026284988816317814,
+          "probability": 0.026448669710068564,
+          "theta": 0.32671206451652796
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.021611481254877357,
+          "probability": 0.021746059458117067,
+          "theta": 0.29601043201557936
+        }
+      ],
+      [
+        {
+          "source": 15,
+          "target": 5,
+          "score": 0.4969056875913793,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 19,
+          "score": 0.03900828766019017,
+          "probability": 0.03925119860196476,
+          "theta": 0.3988773273179076
+        },
+        {
+          "source": 12,
+          "target": 17,
+          "score": 0.03509388086652593,
+          "probability": 0.03531241616153999,
+          "theta": 0.37807979153838556
+        },
+        {
+          "source": 1,
+          "target": 18,
+          "score": 0.026284988816317814,
+          "probability": 0.026448669710068564,
+          "theta": 0.32671206451652796
+        },
+        {
+          "source": 9,
+          "target": 16,
+          "score": 0.021611481254877357,
+          "probability": 0.021746059458117067,
+          "theta": 0.29601043201557936
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "8c46c893c26ee198251164905c200abadc637a7bd636498e593d3ffa81c90dd9",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  },
+  "beta:96255": {
+    "spin": "beta",
+    "reference_bits": 96255,
+    "feature_hash": "e7928f19a94aded26bf942e8684646a6a78322b21fb439e0b7b6fb2eb19ff994",
+    "layer_count": 2,
+    "layers": [
+      [
+        {
+          "source": 16,
+          "target": 11,
+          "score": 0.7015407090063936,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.0776053942888591,
+          "probability": 0.05531068496279652,
+          "theta": 0.47481212131282685
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.03522171249718695,
+          "probability": 0.025103113792977298,
+          "theta": 0.3182202239613826
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.02778905170551209,
+          "probability": 0.01980572998028175,
+          "theta": 0.2824031490133196
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.02303059041676491,
+          "probability": 0.016414293654735734,
+          "theta": 0.2569427792152763
+        }
+      ],
+      [
+        {
+          "source": 16,
+          "target": 11,
+          "score": 0.7015407090063936,
+          "probability": 0.5,
+          "theta": 1.5707963267948968
+        },
+        {
+          "source": 10,
+          "target": 15,
+          "score": 0.0776053942888591,
+          "probability": 0.05531068496279652,
+          "theta": 0.47481212131282685
+        },
+        {
+          "source": 12,
+          "target": 19,
+          "score": 0.03522171249718695,
+          "probability": 0.025103113792977298,
+          "theta": 0.3182202239613826
+        },
+        {
+          "source": 1,
+          "target": 17,
+          "score": 0.02778905170551209,
+          "probability": 0.01980572998028175,
+          "theta": 0.2824031490133196
+        },
+        {
+          "source": 9,
+          "target": 18,
+          "score": 0.02303059041676491,
+          "probability": 0.016414293654735734,
+          "theta": 0.2569427792152763
+        }
+      ]
+    ],
+    "gate_convention": "real_givens_q0q1_matrix_c_s",
+    "source_config_hash": "27be44477c97542f570de2692c616157b5cf592ee65f2cef7f044f422a36e737",
+    "norb": 20,
+    "status": "ready",
+    "gate_count": 10
+  }
+}

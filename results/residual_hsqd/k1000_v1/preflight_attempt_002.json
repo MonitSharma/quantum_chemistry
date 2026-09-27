@@ -1,0 +1,14 @@
+{
+  "attempt": 2,
+  "amendment": "RESIDUAL_HSQD_K1000_EXECUTION_PREREGISTRATION_v1_1.json",
+  "status": "INTERRUPTED_FOR_RESOURCE_SAFETY",
+  "stage": "K_C_1000_core_matrix_free_rediagonalization",
+  "basis_size": 1000,
+  "solver_route": "LinearOperator + eigsh; dense_limit=500",
+  "observation": "No convergence result was returned before interruption; traceback was inside eigsh connected_joint_matvec.",
+  "wall_time_lower_bound_seconds": 480,
+  "scientific_comparison_started": false,
+  "feature_extraction_started": false,
+  "oracle_access": false,
+  "settings_changed": false
+}

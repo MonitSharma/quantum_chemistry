@@ -1,0 +1,88 @@
+{
+  "amendment": "K1000 exact projected eigensolver remediation",
+  "cache_plan": {
+    "H_CC": "build once from ordered frozen core and reuse",
+    "maximum_support": "build H_CA and H_AA once for B=1000 per proposer/seed",
+    "nested_B": "verify nested ordering, solve principal slices for B=100/250/500/1000",
+    "same_projected_matrix": true,
+    "warm_starts": "core coefficients padded with zeros; then previous nested eigenvector padded with zeros"
+  },
+  "equivalence_gate": {
+    "eigenvector_comparison": "absolute overlap up to global sign where isolated eigenpair",
+    "energy_abs_error_Eh": 1e-10,
+    "matrix_symmetry_tolerance": 1e-12,
+    "no_threshold_sparsification": true,
+    "projected_residual_norm_max": 1e-09
+  },
+  "not_authorized": [
+    "full K1000 primary or replication energy study",
+    "retained full-CAS or Tracker #239 access",
+    "hardware/provider/cloud/emulator/HQC",
+    "HPC/server job"
+  ],
+  "parent_execution_amendment": "research/2fe2s/hybrid/RESIDUAL_HSQD_K1000_EXECUTION_PREREGISTRATION_v1_1.json",
+  "parent_hold_artifact_sha256": "80870e79f8def994608deb062d1c0cbf8cafa377f9274bec6cc4fe3492e7a383",
+  "parent_resource_summary_sha256": "4da3c0e5b69f59d962a77f741e07de71165fbb1381f19d9efa7b1b683e0e2451",
+  "preflight_gate": {
+    "full_science_panel_authorized": false,
+    "full_study_wall_limit_seconds": 43200,
+    "memory_limit_bytes": 8589934592,
+    "must_converge_K": [
+      1000,
+      1100,
+      1500,
+      2000
+    ]
+  },
+  "preserved_hold": "The K1000 v1 resource HOLD remains valid and unchanged. No full science panel is authorized by this solver-only amendment.",
+  "purpose": "Determine whether the prior HOLD arose from the legacy numerical realization rather than the frozen scientific calculation.",
+  "root_cause_formula": {
+    "K1000_targets_per_legacy_matvec": 7875000,
+    "alpha_doubles": "C(15,2)*C(5,2)=1050",
+    "alpha_singles": "15*5=75",
+    "beta_doubles": "1050",
+    "beta_singles": "75",
+    "connected_targets_per_determinant": 7875,
+    "mixed_doubles": "75*75=5625"
+  },
+  "schema_version": 1,
+  "scientific_invariants_unchanged": [
+    "Hamiltonian/integral hash",
+    "ordered determinants and projected matrix elements",
+    "K_C=1000",
+    "ASCI seed=0, search_size=500, one iteration",
+    "RC-HSQD-v1 and matched controls",
+    "512 samples per spin",
+    "seeds and panels",
+    "decoder, 20,000 pair cap, budgets 100/250/500/1000",
+    "solver tolerance 1e-9",
+    "G, G_C, X_Q, X_coh definitions",
+    "oracle boundary"
+  ],
+  "solver_backends": [
+    "matrix_free_legacy",
+    "dense_numba",
+    "csr_numba",
+    "sparse_connected"
+  ],
+  "source_sha256_before_code_changes": {
+    "chemistry/budget_sqd/determinants.py": "5d3d5f1ed5247f59762717cddcbe44c8ab802fb897a02eaebd9b03c7bdd1cc07",
+    "chemistry/budget_sqd/dynamic_sci.py": "09cb76c6e41f4ebe6f2370b92c58c8d0561a5296c48ec0112d9ada5f25b535f5",
+    "chemistry/budget_sqd/external_residual.py": "c027019914d386eae4cacc1fb9ab8d3601633a392aea731887abbaff5f1cdc0d",
+    "chemistry/budget_sqd/fixed_budget.py": "c5e790bc2683f260437eb7f5e2babd426896dfbc8f6eedf08210ad53a2e53ef7",
+    "chemistry/budget_sqd/fixed_subspace_solver.py": "23a549e2c9c10447825f0ae233a9a1bcdedf4c4a1fda35ef70c6d58d892f04d3",
+    "chemistry/budget_sqd/half_space_decoder.py": "662aa245396d44b502f28bdf98644f89675cb8776c663deae18ebc358e3b2a65",
+    "chemistry/budget_sqd/k1000_protocol.py": "553c68a28d299fe82a9480f0d998105f099fdba7c165832e0d6017f96696543a",
+    "chemistry/budget_sqd/matched_proposal_baselines.py": "c94fdd7f8eb78fded2435aaf4c8851d2f04d4c0b322ef553455faf7a4af44168",
+    "chemistry/budget_sqd/residual_features.py": "496c5df46da6d57d489bfc4cecddc96653458c43995fc23a71a8734df3c52dc7",
+    "chemistry/budget_sqd/residual_hsqd_sampler.py": "0df4a1d70a91440267e5e9570570990c7b61af350569be4f93eefd45636d6a27",
+    "chemistry/budget_sqd/slater_condon.py": "ca71cac62834ae97c334417dd0502581f3b14599c0864c1b62681267e0cd1cac",
+    "chemistry/budget_sqd/system.py": "a245cd381562aa1dcaeede5b33fd17ecf958296c9208692af53b4d3b437d1874",
+    "research/2fe2s/hybrid/RESIDUAL_HSQD_K1000_EXECUTION_PREREGISTRATION_v1_1.json": "c8f82c818e356f15cd2ac7d988f70450eb00d0000f453d5a776000891bcf9ea9",
+    "results/residual_hsqd/k1000_v1/preflight.json": "80870e79f8def994608deb062d1c0cbf8cafa377f9274bec6cc4fe3492e7a383",
+    "results/residual_hsqd/k1000_v1/resource_summary.json": "4da3c0e5b69f59d962a77f741e07de71165fbb1381f19d9efa7b1b683e0e2451",
+    "scripts/analysis/preflight_residual_hsqd_k1000.py": "035640cd281b35bbf115ce44c7cd68bb6200cbbd00fa6101a3bd1c96bb2b03a5",
+    "scripts/analysis/run_residual_hsqd_k1000.py": "5e3ec0eb6474e166438fe7df3aa034cd902e2c9210787bb9e3d60c3bb21b5cc1"
+  },
+  "status": "FROZEN_BEFORE_SOLVER_CODE_CHANGES"
+}

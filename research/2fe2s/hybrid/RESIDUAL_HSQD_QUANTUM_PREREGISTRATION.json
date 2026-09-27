@@ -1,0 +1,83 @@
+{
+  "amendment": "RC-HSQD quantum proposer stage v1",
+  "circuit": {
+    "angle_optimization": false,
+    "angle_rule": "theta_e=2*arcsin(sqrt(p_e))",
+    "edge_scoring": "(1-m_i)*(0.5*m_j+0.5*mean(P_jq for occupied q != i))",
+    "electrons_per_spin": [
+      15,
+      15
+    ],
+    "layers": 2,
+    "matching": "greedy descending score, then source index, then target index; at most min(N,n-N)=5 disjoint edges per layer; cross-layer overlap allowed",
+    "n_qubits_per_spin": 20,
+    "p_max": 0.5,
+    "probability_rule": "p_e=0.5*w_e/w_max over edges selected into this reference schedule; zero maximum yields declared no_mixing with zero-probability gates",
+    "qiskit": "XXPlusYYGate(theta, beta=pi/2); sparse action reused from _apply_givens; tested by statevector probabilities",
+    "spin_sectors": "independent alpha and beta",
+    "unitary": "real single-excitation block [[cos(theta/2),-sin(theta/2)],[sin(theta/2),cos(theta/2)]] in (q0 occupied,q1 virtual),(q0 virtual,q1 occupied) ordering",
+    "version": "RC-HSQD-v1"
+  },
+  "controls": {
+    "depth_matched": "matched-feature-dephased-givens-v1; same reference manifest, edge schedule, p values and layer order; independent seeded transitions; 10/01 swaps with probability p; 00/11 unchanged",
+    "feature_blind": "ordinary-half-space-v1; seeded uniform occupied-virtual disjoint matching with same per-layer gate count, p=0.25; shared decoder",
+    "matched_feature_spin_swap": "matched-feature-spin-swap-v1",
+    "random": "sector_random-v1"
+  },
+  "decoder": {
+    "budgets": [
+      25,
+      50,
+      100
+    ],
+    "pair_candidate_cap": 20000,
+    "samples_per_spin": 512,
+    "source_hash": "662aa245396d44b502f28bdf98644f89675cb8776c663deae18ebc358e3b2a65",
+    "version": "frequency-product-heap-v1"
+  },
+  "engineering_scope": {
+    "K_C": 100,
+    "K_C_1000_authorized": false,
+    "hardware_calls": 0,
+    "oracle_access": false,
+    "provider_calls": 0,
+    "seeds": [
+      20261001,
+      20261002,
+      20261003
+    ]
+  },
+  "feature_implementation_note": "The residual-features-v1 artifact schema, formula, canonical hash domain, and numerical values are unchanged. Excitation-class lookup traverses connected targets once per core parent with a candidate index, equivalent for connected external candidates; the prior preregistration remains immutable.",
+  "historical_gate_note": "Historical build_circuit_pool.py uses XXPlusYYGate(2*theta,beta=0); it has a different phase/angle convention from the sparse real Givens operation. Historical circuit records are not rewritten; RC-HSQD-v1 uses the separately verified beta=pi/2 construction.",
+  "metrics": {
+    "G_B": "E_core-E_aug",
+    "G_C_B": "max(G_feature_spin_swap,G_dephased)",
+    "X_Q_B": "G_RC-HSQD-G_C",
+    "X_coh_B": "G_RC-HSQD-G_dephased"
+  },
+  "parent_preregistration": "research/2fe2s/hybrid/RESIDUAL_HSQD_PREREGISTRATION.json",
+  "parent_protocol": [
+    "research/2fe2s/hybrid/QUANTUM_SENTINEL_PLAN.md",
+    "research/2fe2s/hybrid/RESIDUAL_HSQD_EXPERIMENT.md"
+  ],
+  "references": {
+    "policy": "uniform unique core spin strings with replacement, sampled once per replicate and shared by all feature-conditioned controls",
+    "samples_per_spin": 512,
+    "seeds": [
+      20261001,
+      20261002,
+      20261003
+    ]
+  },
+  "schema_version": 1,
+  "source_sha256": {
+    "chemistry/budget_sqd/fixed_subspace_solver.py": "23a549e2c9c10447825f0ae233a9a1bcdedf4c4a1fda35ef70c6d58d892f04d3",
+    "chemistry/budget_sqd/half_space_decoder.py": "662aa245396d44b502f28bdf98644f89675cb8776c663deae18ebc358e3b2a65",
+    "chemistry/budget_sqd/matched_feature_proposer.py": "39ac3c5f4b53ff9f0d29f76cee019ffa9cc75d0321df5f9a98f5cf6bab7fbd2f",
+    "chemistry/budget_sqd/residual_features.py": "496c5df46da6d57d489bfc4cecddc96653458c43995fc23a71a8734df3c52dc7",
+    "chemistry/budget_sqd/residual_hsqd_sampler.py": "0df4a1d70a91440267e5e9570570990c7b61af350569be4f93eefd45636d6a27",
+    "chemistry/budget_sqd/residual_move_scores.py": "dbd4b0afe508203fffc4e8ed40b439c205188299dcd5beca690c9a35ce59bc78",
+    "scripts/analysis/run_residual_hsqd_quantum_k100.py": "d7a72186b2d34f2c2b3fa912d841faeaad76bdca4d66c73a142e34bb134a2da2"
+  },
+  "status": "FROZEN_BEFORE_K100_QUANTUM_ENERGY_COMPARISON"
+}

@@ -1,0 +1,141 @@
+{
+  "amendment": "RC-HSQD-v1 K1000 execution amendment v1.1 (administrative preflight lookup erratum)",
+  "budgets": [
+    100,
+    250,
+    500,
+    1000
+  ],
+  "core": {
+    "K_C": 1000,
+    "interpretation": "one-iteration ASCI prospective proposal set; returned first 1000 frozen proposals are rediagonalized as the K_C=1000 core; not claimed converged K=1000 ASCI",
+    "iterations": 1,
+    "method": "chemistry.budget_sqd.matched_proposal_baselines.generate_asci_proposals",
+    "requested_core_size": 1000,
+    "search_size": 500,
+    "seed": 0
+  },
+  "decoder": {
+    "novelty": "exclude core then deduplicate",
+    "pair_candidate_cap": 20000,
+    "pair_score": "alpha_count*beta_count",
+    "shortfall": "return actual B and support_shortfall; no padding/fallback",
+    "tie_break": "alpha_first_seen,beta_first_seen,alpha_bits,beta_bits",
+    "version": "frequency-product-heap-v1"
+  },
+  "erratum_scope": "Preflight driver now reads the frozen primary/replication seed lists from the amendment schema location. The original attempt failed before core generation. No scientific setting changed.",
+  "hamiltonian": "results/fe2s2_classical/fe2s2_40q_rhf_basis.npz",
+  "hamiltonian_sha256": "60910788e7f606a21c7bf704b6ca43710b5e7602a39ad507b331d5999ddd26ba",
+  "hardware_boundary": {
+    "HQC": 0,
+    "cloud_calls": 0,
+    "emulator_calls": 0,
+    "hardware_calls": 0,
+    "provider_calls": 0
+  },
+  "historical_hash_note": "The original pre-quantum preregistration source hashes for matched_feature_proposer.py and residual_features.py reflect the earlier implementation and differ after commit 485a4da. The immediately prior quantum-stage amendment hashes the current v1 source and is the applicable implementation freeze.",
+  "metrics": {
+    "G_C_B": "max(G_feature_spin_swap(B),G_dephased_givens(B))",
+    "G_M_B": "E(C)-E(C union D_M(B))",
+    "X_Q_B": "G_RC-HSQD(B)-G_C(B)",
+    "X_coh_B": "G_RC-HSQD(B)-G_dephased_givens(B)"
+  },
+  "oracle_policy": {
+    "oracle_access": false,
+    "post_augmentation_residual": "not computed in this execution; resource bounded and no outcome-dependent selection",
+    "retained_full_cas_access": false,
+    "tracker_239_access": false
+  },
+  "parent_amendment_sha256": "1b459aafd524df1410cd0218706ef6a7d112ca688fead7ab0dd4f09cb39c5672",
+  "parent_protocol": "research/2fe2s/hybrid/RESIDUAL_HSQD_EXPERIMENT.md",
+  "parent_quantum_amendment": "research/2fe2s/hybrid/RESIDUAL_HSQD_QUANTUM_PREREGISTRATION.json",
+  "parent_quantum_amendment_sha256": "079e2d10e1ea704a0cfb6b1d69a5252de87d0ed0c8c75489201033bcf4f84936",
+  "preflight_gate": {
+    "all_solver_probes_use_same_frozen_primary_seed_20261001_coherent_arm": true,
+    "all_three_matrix_free_probes_must_converge": true,
+    "allow_at_most_one_replication_shortfall_per_proposer_budget": true,
+    "estimated_full_solver_wall_limit_seconds": 43200,
+    "pass_triggers_full_execution": true,
+    "per_process_peak_rss_limit_bytes": 8589934592,
+    "require_all_primary_exact_supports": true
+  },
+  "primary_seeds": [
+    20261001,
+    20261002,
+    20261003
+  ],
+  "proposers": [
+    "sector_random",
+    "matched-feature-spin-swap-v1",
+    "ordinary-half-space-v1",
+    "matched-feature-dephased-givens-v1",
+    "RC-HSQD-v1 coherent"
+  ],
+  "replication_seeds": [
+    20261004,
+    20261005,
+    20261006,
+    20261007,
+    20261008,
+    20261009,
+    20261010
+  ],
+  "samples_per_spin": 512,
+  "schema_version": 1,
+  "seeds": {
+    "combined_is_descriptive_only": true,
+    "primary_seeds": [
+      20261001,
+      20261002,
+      20261003
+    ],
+    "replication_seeds": [
+      20261004,
+      20261005,
+      20261006,
+      20261007,
+      20261008,
+      20261009,
+      20261010
+    ]
+  },
+  "solver": {
+    "benchmark_basis_sizes": [
+      1100,
+      1500,
+      2000
+    ],
+    "dense_limit": 500,
+    "matrix_free_route": "scipy LinearOperator + eigsh for K>500",
+    "method": "solve_exact_joint_subspace",
+    "ncv": "min(K-1,max(40,min(200,K//2)))",
+    "tolerance": 1e-09
+  },
+  "source_sha256": {
+    "chemistry/budget_sqd/determinants.py": "5d3d5f1ed5247f59762717cddcbe44c8ab802fb897a02eaebd9b03c7bdd1cc07",
+    "chemistry/budget_sqd/dynamic_sci.py": "09cb76c6e41f4ebe6f2370b92c58c8d0561a5296c48ec0112d9ada5f25b535f5",
+    "chemistry/budget_sqd/external_residual.py": "c027019914d386eae4cacc1fb9ab8d3601633a392aea731887abbaff5f1cdc0d",
+    "chemistry/budget_sqd/fixed_budget.py": "c5e790bc2683f260437eb7f5e2babd426896dfbc8f6eedf08210ad53a2e53ef7",
+    "chemistry/budget_sqd/fixed_subspace_solver.py": "23a549e2c9c10447825f0ae233a9a1bcdedf4c4a1fda35ef70c6d58d892f04d3",
+    "chemistry/budget_sqd/half_space.py": "f8565fb97b7dbbd2b1bcc591bef72a05366de131e2837872d78a171bbe9591b2",
+    "chemistry/budget_sqd/half_space_decoder.py": "662aa245396d44b502f28bdf98644f89675cb8776c663deae18ebc358e3b2a65",
+    "chemistry/budget_sqd/k1000_protocol.py": "553c68a28d299fe82a9480f0d998105f099fdba7c165832e0d6017f96696543a",
+    "chemistry/budget_sqd/matched_feature_proposer.py": "39ac3c5f4b53ff9f0d29f76cee019ffa9cc75d0321df5f9a98f5cf6bab7fbd2f",
+    "chemistry/budget_sqd/matched_proposal_baselines.py": "c94fdd7f8eb78fded2435aaf4c8851d2f04d4c0b322ef553455faf7a4af44168",
+    "chemistry/budget_sqd/residual_features.py": "496c5df46da6d57d489bfc4cecddc96653458c43995fc23a71a8734df3c52dc7",
+    "chemistry/budget_sqd/residual_hsqd_sampler.py": "0df4a1d70a91440267e5e9570570990c7b61af350569be4f93eefd45636d6a27",
+    "chemistry/budget_sqd/residual_move_scores.py": "dbd4b0afe508203fffc4e8ed40b439c205188299dcd5beca690c9a35ce59bc78",
+    "chemistry/budget_sqd/slater_condon.py": "ca71cac62834ae97c334417dd0502581f3b14599c0864c1b62681267e0cd1cac",
+    "chemistry/budget_sqd/system.py": "a245cd381562aa1dcaeede5b33fd17ecf958296c9208692af53b4d3b437d1874",
+    "scripts/analysis/preflight_residual_hsqd_k1000.py": "035640cd281b35bbf115ce44c7cd68bb6200cbbd00fa6101a3bd1c96bb2b03a5",
+    "scripts/analysis/run_residual_hsqd_k1000.py": "5e3ec0eb6474e166438fe7df3aa034cd902e2c9210787bb9e3d60c3bb21b5cc1"
+  },
+  "status": "ACTIVE_FROZEN_ERRATUM_BEFORE_K1000_DATA_GENERATION",
+  "supersedes": "research/2fe2s/hybrid/RESIDUAL_HSQD_K1000_EXECUTION_PREREGISTRATION.json",
+  "v1_interpretation": {
+    "class": "Givens-only circuits are fermionic Gaussian and efficiently classically simulable; positive X_Q is proposal-utility/algorithmic calibration evidence, not quantum advantage or speedup",
+    "no_v1_changes": true,
+    "repeated_layer_behavior": "each layer is rebuilt from the same reference and resets the matching mask; layers may select the same top matching; frozen unchanged",
+    "scientific_question": "coherent repeated residual-guided Givens mixing versus matched dephased analogue; not a deep multi-step determinant-space quantum walk"
+  }
+}
