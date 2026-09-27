@@ -86,15 +86,22 @@ def finish(fig, name: str) -> None:
     plt.close(fig)
 
 
-def reference_line(axis, value: float, label: str, horizontal: bool = True) -> None:
+def reference_line(axis, value: float, label: str, horizontal: bool = True,
+                   ha: str | None = None, offset: tuple[int, int] | None = None,
+                   pos: float = 1.0) -> None:
     draw = axis.axhline if horizontal else axis.axvline
     draw(value, color=MUTED, linewidth=1, linestyle=(0, (4, 3)), zorder=1)
     if horizontal:
-        axis.annotate(label, (1, value), xycoords=("axes fraction", "data"), xytext=(-4, 3),
-                      textcoords="offset points", ha="right", va="bottom", fontsize=8.5, color=INK_2)
+        text_ha = ha or "right"
+        text_offset = offset or (-4, 3)
+        axis.annotate(label, (pos, value), xycoords=("axes fraction", "data"), xytext=text_offset,
+                      textcoords="offset points", ha=text_ha, va="bottom", fontsize=8.5, color=INK_2)
     else:
-        axis.annotate(label, (value, 1), xycoords=("data", "axes fraction"), xytext=(4, -4),
-                      textcoords="offset points", ha="left", va="top", fontsize=8.5, color=INK_2)
+        text_ha = ha or "left"
+        text_offset = offset or (4, -4)
+        axis.annotate(label, (value, pos), xycoords=("data", "axes fraction"), xytext=text_offset,
+                      textcoords="offset points", ha=text_ha, va="top" if pos > 0.8 else "center",
+                      fontsize=8.5, color=INK_2)
 
 
 def category_legend(axis, categories, loc="lower right") -> None:
@@ -132,7 +139,6 @@ def main() -> None:
         ("PySCF direct-spin-0 full CAS", fci_spin0, CLASSICAL),
         ("RHF (mean field)", LEDGER_VALUES["RHF"], CLASSICAL),
         ("CCSD", LEDGER_VALUES["CCSD"], CLASSICAL),
-        ("Best of ~30 quantum samplers, K=50,000", LEDGER_VALUES["best sampler K=50k"], QUANTUM),
         ("Dice SHCI, 1.57M determinants", LEDGER_VALUES["Dice"], CLASSICAL),
         ("Selected CI, 53k determinants", LEDGER_VALUES["selected CI"], CLASSICAL),
         ("HI-VQE (issue #114)", HI_VQE, EXTERNAL),
@@ -156,17 +162,21 @@ def main() -> None:
             text = f"{error * 1000:.3g} µEh"
         else:
             text = f"{error:.3g} mHa"
-        axis.annotate(text, (error, row), xytext=(8, 0), textcoords="offset points",
-                      va="center", fontsize=9, color=INK_2)
+        label_left = 0 < error < 1.6  # keep labels for sub-threshold points clear of the guide line
+        axis.annotate(text, (error, row), xytext=(-8 if label_left else 8, 0),
+                      textcoords="offset points", va="center",
+                      ha="right" if label_left else "left", fontsize=9, color=INK_2)
     axis.set_yticks(list(rows), [item[0] for item in ladder])
     axis.tick_params(axis="y", length=0, labelcolor=INK)
     axis.set_xscale("symlog", linthresh=1e-8, linscale=1)
     axis.set_xlim(0, 3e3)
+    axis.set_ylim(-0.8, len(ladder) + 1.4)
     axis.grid(axis="y", visible=False)
     axis.spines["left"].set_visible(False)
     axis.set_xlabel("Energy above the best verified full-space CI Rayleigh value (mHa; lower is better)")
-    reference_line(axis, 1.6, "1.6 mHa\n(chemical accuracy)", horizontal=False)
-    category_legend(axis, (CLASSICAL, EXTERNAL, QUANTUM), loc="upper right")
+    reference_line(axis, 1.6, "Chemical accuracy\n1.6 mHa", horizontal=False,
+                   ha="left", offset=(6, 0), pos=0.035)
+    category_legend(axis, (CLASSICAL, EXTERNAL), loc="upper right")
     phase_b_residual = float(phase_b_final['residual_norm_eh'])
     title(fig, axis, "2Fe–2S CAS(30e,20o): methods relative to the best verified CI state",
           f"Zero is the Phase-B explicit-vector Rayleigh value {final:.11f} Ha; its residual is "
@@ -269,16 +279,33 @@ def main() -> None:
         plotted_error = max(error, 1e-5)  # show the zero reference at the log-axis floor
         axis.scatter(size, plotted_error, color=color, marker=marker, s=80, zorder=3,
                      edgecolor=SURFACE, linewidth=1.5)
-        left = label == "BUDGET-SQD"  # sits next to the best sampler; label it on the other side
+        left = label == "BUDGET-SQD"  # separate the two nearby sampled-recovery labels
         shown = "0 mHa (reference; at axis floor)" if error == 0 else f"{error:.3g} mHa"
         point_label = f"{label}\n{shown}"
-        offset = (-9, 0) if left else ((10, 32) if "Phase-B" in label else ((10, 12) if "Direct-spin-0" in label else (9, 0)))
+        if "Phase-B" in label or "Direct-spin-0" in label:
+            # Annotate the two nearly coincident full-space points together below.
+            continue
+        elif label == "BUDGET-SQD":
+            offset = (-10, 0)
+            va = "center"
+        elif label == "Best sampler":
+            offset = (12, 0)
+            va = "center"
+        else:
+            offset = (-9, 0) if left else (9, 0)
+            va = "center"
         axis.annotate(point_label, (size, plotted_error), xytext=offset,
-                      textcoords="offset points", va="center", ha="right" if left else "left",
+                      textcoords="offset points", va=va, ha="right" if left else "left",
                       fontsize=9, color=INK_2)
     axis.axvline(FULL_CAS_DIMENSION, color=INK_2, linewidth=1.2)
     axis.annotate("Full CAS: 240,374,016 determinants\n(defines zero error)", (FULL_CAS_DIMENSION, 0.03),
                   xytext=(-6, 0), textcoords="offset points", ha="right", fontsize=9, color=INK_2)
+    axis.annotate("Direct-spin-0 full CAS\n0.000129 mHa", (FULL_CAS_DIMENSION, 1.29e-4),
+                  xytext=(FULL_CAS_DIMENSION * 0.36, 3.0e-4), textcoords="data",
+                  ha="right", va="bottom", fontsize=8.7, color=INK_2)
+    axis.annotate("Phase-B full-space CI\n0 mHa (reference)", (FULL_CAS_DIMENSION, 1e-5),
+                  xytext=(FULL_CAS_DIMENSION * 0.36, 2.3e-5), textcoords="data",
+                  ha="right", va="bottom", fontsize=8.7, color=INK_2)
     reference_line(axis, above(HI_VQE), "HI-VQE: the bar a hybrid entry must beat")
     reference_line(axis, above(HCI), "HCI, accepted classical reference")
     axis.set_xscale("log")
@@ -292,31 +319,35 @@ def main() -> None:
           "The full-CAS line marks 240M determinants; the zero-energy Phase-B point is shown at the log-axis floor (residual 9.86e-8 Ha).")
     finish(fig, "representation_size_vs_error.png")
 
-    # 6. Historical quantum sampler closeout, on the same zero.
-    samplers = {
-        "G–J–G, K=500": -116.29087658956,
-        "Ext-SQD natural basis, K=2,099": -116.31546282792,
-        "HCI matched recovery, K=5,000": -116.39654435482,
-        "ASCI recovery, K=25,000": -116.42121935181,
-        "G8/D32 canonical, K=50,000": LEDGER_VALUES["best sampler K=50k"],
-        "Hamiltonian walk, K=100,000 (diagnostic)": -116.45887534480,
-    }
-    fig, axis = plt.subplots(figsize=(9, 4.4))
-    rows = range(len(samplers))[::-1]
-    values = [above(energy) for energy in samplers.values()]
-    axis.barh(list(rows), values, color=AQUA, height=0.55)
-    for row, value in zip(rows, values):
-        axis.annotate(f"{value:.0f} mHa", (value, row), xytext=(5, 0), textcoords="offset points",
+    # 6. Quantum section: one headline local quantum-sampled recovery, with
+    # the full-space reference and accepted classical/hybrid tracker entries.
+    comparisons = [
+        ("Best local quantum-sampled recovery\nG8/D32, K=50,000", LEDGER_VALUES["best sampler K=50k"], QUANTUM),
+        ("HI-VQE (QAT #114; external hybrid)", HI_VQE, EXTERNAL),
+        ("HCI (QAT #187; external classical)", HCI, EXTERNAL),
+        ("Phase-B full-space CI reference", final, CLASSICAL),
+    ]
+    fig, axis = plt.subplots(figsize=(9.5, 3.6))
+    rows = list(range(len(comparisons)))[::-1]
+    for row, (label, energy, (_, color, marker)) in zip(rows, comparisons):
+        error = above(energy)
+        axis.hlines(row, 0, error, color=GRID, linewidth=1.3, zorder=1)
+        axis.scatter(error, row, color=color, marker=marker, s=85, zorder=3,
+                     edgecolor=SURFACE, linewidth=1.5)
+        detail = f"{error:.3f} mHa" if error > 0 else f"{error * 1000:.3f} µHa"
+        axis.annotate(detail, (error, row), xytext=(8, 0), textcoords="offset points",
                       va="center", fontsize=9, color=INK_2)
-    axis.set_yticks(list(rows), list(samplers))
+    axis.axvline(0, color=INK_2, linewidth=1.1, zorder=2)
+    axis.set_yticks(rows, [item[0] for item in comparisons])
     axis.tick_params(axis="y", length=0, labelcolor=INK)
-    axis.set_xlim(0, max(values) * 1.18)
+    axis.set_xlim(-8, 215)
+    axis.set_ylim(-0.65, len(comparisons) - 0.15)
     axis.grid(axis="y", visible=False)
     axis.spines["left"].set_visible(False)
-    axis.set_xlabel("Recovered energy above full CAS (mHa)")
-    title(fig, axis, "Earlier quantum samplers stayed >140 mHa above full CAS",
-          "About 30 static-circuit sampler families were screened; none reached the −116.58 Ha local gate.")
-    finish(fig, "sampler_closeout.png")
+    axis.set_xlabel("Energy above the Phase-B variational reference (mHa; lower is better)")
+    title(fig, axis, "Best local quantum-assisted result and external benchmarks",
+          "The best sampled-recovery result remains 176.8 mHa above Phase B; it does not improve on matched classical recovery.")
+    finish(fig, "quantum_best_result.png")
     phase_b_figures(phase_b)
 
 
@@ -343,7 +374,9 @@ def phase_b_figures(phase_b: dict) -> None:
     axes[0].scatter([0], [phase_a_r], color=INK_2, marker="D", s=48, label="Phase A start", zorder=4)
     axes[0].axhline(1e-8, color=ORANGE, linestyle=(0, (4, 3)), linewidth=1.4, label="target: 1e−8 Eh")
     axes[0].set_ylabel("Explicit-vector residual (Eh)")
-    axes[0].legend(loc="lower left", fontsize=8.5)
+    axes[0].set_ylim(4e-9, 2e-6)
+    axes[0].legend(loc="lower left", bbox_to_anchor=(0.02, 0.12), fontsize=8.5,
+                   frameon=True, facecolor=SURFACE, edgecolor=GRID, framealpha=0.9)
     axes[1].plot(xs, energy_delta_nanoeh, color=ORANGE, marker="o", markersize=2.8, markevery=4, zorder=3)
     axes[1].axhline(0, color=MUTED, linestyle=(0, (4, 3)), linewidth=1)
     axes[1].set_ylabel("Rayleigh change vs Phase A (nEh)")
@@ -353,7 +386,7 @@ def phase_b_figures(phase_b: dict) -> None:
             axis.axvline(boundary, color=GRID, linewidth=1, linestyle=":", zorder=1)
         axes[0].annotate(label, (boundary, 1), xycoords=("data", "axes fraction"), xytext=(4, -4),
                          textcoords="offset points", ha="left", va="top", fontsize=8, color=INK_2)
-    axes[0].set_xlim(0, 76)
+    axes[0].set_xlim(-2, 76)
     title(fig, axes[0], "Phase B reduced residual about 7× before Davidson stopped",
           "Two complete 32-update B64 blocks, then eight updates before linear dependence; solver target was not reached.")
     finish(fig, "davidson_phase_b_progress.png")

@@ -90,15 +90,15 @@ For the research plan, reproduction instructions, and lane summaries, see [STATU
 
 ## Curated primary figures
 
-These six figures are the programme-level visual summary; regenerate them with `python scripts/analysis/generate_2fe_primary_figures.py`. The larger historical plot inventory remains archived in its original result directories.
+These figures are the programme-level visual summary; regenerate them with `python scripts/analysis/generate_2fe_primary_figures.py`. The larger historical plot inventory remains archived in its original result directories.
 
 - [Energy ladder](figures/energy_ladder.png)
+- [Best local quantum-sampled recovery](figures/quantum_best_result.png)
 - [Convergence toward the best verified full-space CI value](figures/convergence_to_final_energy.png)
 - [Phase B residual and Rayleigh trajectory](figures/davidson_phase_b_progress.png)
 - [Phase B wall time and memory by block](figures/davidson_phase_b_block_resources.png)
 - [DMRG error versus discarded weight](figures/dmrg_discarded_weight.png)
 - [Representation size versus energy error](figures/representation_size_vs_error.png)
-- [Historical sampler closeout](figures/sampler_closeout.png)
 - [Recorded resources versus achieved error](figures/resources_vs_error.png)
 
 

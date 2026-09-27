@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "generated_by": "scripts/certification/validate_project_state.py",
-  "last_reviewed": "2026-09-23",
+  "last_reviewed": "2026-09-27",
   "policy": {
     "energy_units": "Eh",
     "lower_energy_is_better": true,
@@ -68,14 +68,14 @@
         "source": null
       },
       "our_best_certified": {
-        "energy_eh": -116.60560899122787,
-        "method": "PySCF direct_spin0 with independent Rayleigh replay",
+        "energy_eh": -116.60560912042881,
+        "method": "PySCF direct_spin1 Davidson Phase B with independent Rayleigh verification",
         "scientific_label": "CERTIFIED",
         "variational": true,
         "converged": false,
-        "residual": 9.524221061736138e-05,
+        "residual": 9.8649e-08,
         "wavefunction_or_vector": true,
-        "evidence": "results/2fe2s_classical_closeout/RAYLEIGH_CERTIFICATE.json"
+        "evidence": "results/2fe2s_davidson_issue239_reproduction/phase_B/report.md"
       },
       "our_best_exploratory": {
         "energy_eh": -116.60560902656542,
@@ -104,8 +104,8 @@
         "primary_future_role": "GROUND-TRUTH ALGORITHM CALIBRATION SYSTEM"
       },
       "numerical_convergence": "OPEN_NONPRIORITY",
-      "current_blocker": "The max_space=16 warm-start did not lower the independently replayed residual below 9.52e-5; tighter finite-CAS convergence and a two-sided spectral enclosure remain open questions.",
-      "next_experiment": "Phase 2: Freeze N2 geometry-indexed provenance and begin retained-MPS/representation analysis. Keep 2Fe production work frozen and use its certified full-CAS vector as the ground-truth calibration system for determinant-selection, compression, orbital-basis, ML-proposal, and residual-sampling studies. Deferred: If tighter numerical FCI convergence later becomes scientifically necessary, reopen as a distinct high-memory eigensolver study.",
+      "current_blocker": "The Phase-B explicit vector has residual 9.8649e-8 Eh after a sevenfold reduction, but the 1e-8 Eh target and a two-sided spectral enclosure remain open.",
+      "next_experiment": "Keep 2Fe-2S as the classical calibration benchmark. Develop selected-CI methods with an optional correlated quantum proposal step; only promote hardware work after it beats matched classical controls under a declared resource budget.",
       "resources": {
         "hpc": {
           "used": true,

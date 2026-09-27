@@ -107,7 +107,7 @@ def make_plots(rows, out):
         ax.set_title(title)
         ax.grid(True, which="both", color="#d8dee8", linewidth=.65, alpha=.8)
         ax.legend(handles=core_handles + marker_handles + threshold_handles + ([Line2D([0],[0],color="#555",ls="--",label="K ceiling")] if xkey != "n_core" else []),
-                  loc="upper right", ncol=2, frameon=True, framealpha=.95)
+                  loc="center left", bbox_to_anchor=(0.02, 0.52), ncol=2, frameon=True, framealpha=0.92)
         ax.text(.01, .02, "Only completed points are plotted; lower energy error is better.", transform=ax.transAxes, color="#555", fontsize=8.5)
         fig.savefig(out/filename, bbox_inches="tight")
         plt.close(fig)
@@ -124,7 +124,7 @@ def make_plots(rows, out):
     ax.set_axisbelow(True)
     for bar, val in zip(bars, vals):
         ax.text(val+.35, bar.get_y()+bar.get_height()/2, f"{val}/{EXPECTED_PER_CORE}  ({val/EXPECTED_PER_CORE:.0%})", va="center", fontweight="bold")
-    ax.text(.01, -.28, "Point count is not runtime completion: the remaining n=500 and n=1,000 spaces are the most expensive.", transform=ax.transAxes, fontsize=8.5, color="#555")
+    ax.text(.01, -.28, "All 70 selected-space points completed; n=500 and n=1,000 spaces dominated runtime.", transform=ax.transAxes, fontsize=8.5, color="#555")
     fig.savefig(out/"completed_points.png", bbox_inches="tight")
     plt.close(fig)
 
