@@ -1,77 +1,119 @@
-# [4Fe–4S]
+# 4Fe–4S · CAS(54e,36o)
 
-## A. What is the problem?
+The 4Fe–4S cubane is a mixed-valence iron–sulfur model with a large,
+strongly correlated active space. The research priority on this branch is to
+establish a scalable classical baseline before judging quantum or hybrid
+results.
 
-This is the largest benchmark in the portfolio: 54 active electrons in 36 spatial orbitals, or 72 spin orbitals, in the singlet sector with 27 alpha and 27 beta electrons.
-
-- `NORB = 36`
-- `NELEC = 54`
-- `Nα = Nβ = 27`, `M_S = 0`
-- `dim(H_MS=0) = choose(36,27)^2 = 8,862,957,169,158,400`
-
-That determinant space is far beyond a straightforward full-CAS calculation on ordinary hardware. The central question is how to build a compact, reproducible classical reference before interpreting quantum or hybrid results. At this scale, the practical bottleneck is representation and solver architecture, not simply choosing between quantum and classical labels.
-
-## B. Benchmark definition
-
-| Property | Value |
-|---|---|
-| Hamiltonian ID | `4fe_4s_54e_36o` |
-| Active space | CAS(54e,36o) |
-| Sector | `Nα,Nβ = 27,27`; `MS2 = 0` |
-| FCIDUMP SHA | `6ab501c86d32d01d2194a7dbc74260483985f803f09bd032375633aef258a3af` |
-| QAT snapshot SHA | `6ab501c86d32d01d2194a7dbc74260483985f803f09bd032375633aef258a3af` |
-
-## C. Current answer
-
-No full-CAS or external-record result has been established by this project. We do have a strict, replayable variational result in a 10,000-determinant selected space, as well as a lower PT2 diagnostic from the same space.
-
-| Method | Energy (Ha) | Variational? | Scale | Interpretation |
-|---|---:|---|---|---|
-| External SQD | ~−326.913 | Not established; projected | External QAT result | Quantum/hybrid comparison point |
-| External TrimCI | −327.175 | Reported selected-CI reference | ~6.2×10⁷ determinants | Accepted external classical reference |
-| Our TrimCI K=10k | **−327.0427023212** | **Yes** | 10,000 determinants | Strict selected-space replay; residual `5.03e−13` |
-| Our PT2 diagnostic | −327.0724849889 | **No** | 10,000 determinants | Lower perturbative estimate; not a certificate |
-| Our DMRG | — | Yes, finite-M in principle | M=500 pilot | No promoted energy in canonical record |
+## Model and sector
 
 | Quantity | Value |
 |---|---|
-| Our best variational selected-space value | **−327.0427023212 Ha** |
-| Our PT2 diagnostic | −327.0724849889 Ha |
-| External TrimCI benchmark | −327.175 Ha |
-| Difference, variational ours − external | +132.298 mHa |
-| Variational | Yes, selected-space result |
-| Solver converged | Yes for the selected space; not full-CAS |
-| Certified | No full-CAS certification |
-| Current state | Classical-first hold |
+| Active space | CAS(54 electrons, 36 spatial orbitals) |
+| Spin populations | `Nα = Nβ = 27`, hence `MS = 0` |
+| Fixed-`MS` determinant count | `C(36,27)^2 = 8,862,957,169,158,400` |
+| Hamiltonian ID | `4fe_4s_54e_36o` |
+| FCIDUMP SHA-256 | `6ab501c86d32d01d2194a7dbc74260483985f803f09bd032375633aef258a3af` |
 
-The 10k selected space is too small to approach the external reference. The next problem is scalable representation and solver architecture: distributed or streaming selected CI, stronger multireference proposals, and converged DMRG should be evaluated before another quantum campaign.
+Equal alpha and beta populations specify `MS = 0`, not total spin `S = 0`.
+The desired singlet state must be checked with a spin-adapted method or an
+explicit spin diagnostic such as `⟨S²⟩`. The determinant count above is for the
+fixed-population sector and includes multiple total-spin sectors.
 
-## D. What methods did we try?
+## Current project result
 
-| Method | Best recorded value | Scale | Outcome |
-|---|---:|---|---|
-| TrimCI full-COO, `K=10k` | **−327.0427023212 Ha** | 10,000 selected determinants | Strict replay; variational selected-space result |
-| EN-PT2 diagnostic | −327.0724849889 Ha | 10,000 selected determinants | Non-variational diagnostic |
-| DMRG/MPS pilot | — | `M=500` resource-limited pilot | Not promoted to a certificate |
-| External TrimCI | −327.175 Ha | External reference | Accepted classical benchmark |
-| External SQD with circuit/orbital optimization | −326.913 Ha | External reference | Accepted quantum/hybrid benchmark |
-| Full-CAS FCI | — | Determinant space above | Not attempted at production scale |
+The strongest project result is a variational eigenpair in a frozen
+10,000-determinant selected space:
 
-## E. What did we learn?
+| Property | Value |
+|---|---:|
+| Energy | **−327.0427023211641 Eh** |
+| Strict replay residual | `5.03e−13` |
+| Selected-space result variational? | Yes |
+| Full-CAS certified? | No |
+| EN-PT2 diagnostic | `−327.0724849889 Eh`, nonvariational |
+| DMRG pilot | `M=500`; no promoted energy |
+| Programme state | `classical_first_hold` |
 
-- The classical baseline must come before a meaningful quantum comparison.
-- The 10k selected space remains 132.298 mHa above the external reference; scale and representation are the central challenges.
-- A PT2 estimate is not a variational certificate and cannot be reported as one.
-- Persisted vectors, residuals and resource measurements are essential at this scale.
-- DMRG/MPS convergence and memory behavior need to be measured before extrapolating.
+The local directory name `full_trimci_coo` and historical method label
+`full-COO` do not indicate use of the 2026 **Core-Optimized Orbitals** (COO)
+procedure. No orbital change was made for this project result.
 
-## F. Evidence
+## Energy context
+
+The accepted QAT entries remain useful as a tracker reference: TrimCI at
+`−327.175 Eh` (about `6.2×10⁷` determinants) and SQD at `−326.913 Eh`. The
+strict project result is 132.298 mHa above the accepted TrimCI reference. The
+project's PT2 estimate is lower but cannot be used as a variational bound.
+
+Recent papers report lower finite energies in this nominal CAS(54e,36o):
+
+- Li–Chan's `D=4,000` DMRG value, `−327.2396369 Eh`, was explicitly described
+  as unconverged.
+- TrimCI+COO reports `−327.242156 Eh` at `5.12×10⁹` determinants for the BS1
+  basin.
+- GPU SU(2)-DMRG reports `−327.24466 Eh` at `D=12,288`.
+- EMO-DMRG reports `−327.247036 Eh` at `D=20,000` for BS3, the strongest
+  finite variational value identified in the sources reviewed here.
+
+These are contextual literature results, not canonical project references.
+The calculations differ in spin basin and orbital treatment; their integral
+files, core-energy conventions, and electronic states have not been matched
+to the branch's FCIDUMP. The `−327.248858 Eh` BS3 EMO-DMRG estimate and other
+reported limits are extrapolations, not variational calculations. An older
+TrimCI extrapolation near `−327.263 Eh` also differs materially from newer
+large-D estimates and should not be advertised as a settled ground-state
+energy.
+
+![Reported energy landscape relative to the accepted QAT TrimCI entry](figures/readme_energy_landscape.svg)
+
+The literature TrimCI+COO trajectory provides a useful example of scale and
+orbital optimization, but belongs to a different reported BS1 calculation:
+
+![Fourteen finite TrimCI+COO variational results versus determinant count](figures/readme_coo_convergence.svg)
+
+The plotted values come from [Zhang and Otten, arXiv:2605.22977](https://arxiv.org/abs/2605.22977), including Supplementary Table S8. Its variational series spans 10⁶ to 5.12×10⁹ determinants; the paper's `−327.2441 Eh` fit is shown separately as an extrapolation.
+
+## Scientific context
+
+The challenge is not only the nominal Hilbert-space size. The many open-shell
+orbitals lead to strong multireference character, and distinct local spin
+couplings can produce low-energy competing basins. The foundational
+Fe–S-cluster work emphasized dense low-lying states and metal-centered
+`d→d` excitations that simple spin-only models may omit ([Sharma et al.,
+2014](https://doi.org/10.1038/nchem.2041)).
+
+For future AFQMC or SQD work, the trial needs the important configurations,
+their relative phases, and the correct spin structure. A low trial energy by
+itself is not enough; overlap decay and sampling bias can make a stochastic
+energy spuriously low.
+
+## Next gate
+
+Build a larger selected-CI or converged DMRG baseline with a scalable
+representation, retained state vector, independent replay, residual, spin
+diagnostics, and resource accounting. Audit candidate literature Hamiltonians
+integral-by-integral, including the core-energy convention, before treating
+their energies as direct references. Quantum work remains downstream of
+those gates.
+
+## Evidence and related documents
 
 - [Canonical project state](../../results/project_state/CANONICAL_STATUS.json)
 - [Hamiltonian manifest](../../results/weekend_budget_sqd/HAMILTONIAN_MANIFEST.json)
-- [Current status and certification gate](STATUS.md)
 - [Strict selected-space certification](../../docs/full_trimci_coo/STRICT_SELECTED_SPACE_CERTIFICATION.md)
-- [TrimCI exploratory summary](../../results/full_trimci_coo/qat_4fe4s_k10k/summary.json)
-- [Results and claim boundaries](RESULTS.md)
+- [Canonical results and claim boundaries](RESULTS.md)
+- [Status and certification gate](STATUS.md)
 - [Classical-first plan](PLAN.md)
-- [Weekend campaign report](../../docs/weekend_budget_sqd/WEEKEND_FINAL_REPORT.md)
+- [Methods](METHODS.md)
+- [Reproduction guide](REPRODUCE.md)
+- [QAT TrimCI issue #58](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker/issues/58) · [QAT SQD issue #8](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker/issues/8)
+- [Zhai et al., arXiv:2601.04621](https://arxiv.org/abs/2601.04621) · [Legeza et al., arXiv:2603.28648](https://arxiv.org/abs/2603.28648)
+- [Danilov et al., ph-AFQMC trial-state study, arXiv:2605.03981](https://arxiv.org/abs/2605.03981)
+- [Li & Chan, 2017 Fe–S model and spin-projected MPS](https://doi.org/10.1021/acs.jctc.7b00270)
+
+Rebuild the README figures with:
+
+```bash
+python scripts/reporting/build_4fe4s_readme_figures.py
+```
