@@ -20,6 +20,14 @@ This programme follows CAS(14e,28o) N2 from 0.80 A to 3.00 A. Each geometry has 
 
 The QAT HCI references are issues #188-#196 and the HI-VQE references are issues #115-#123. The table now reports independently replayed retained-checkpoint energies. All nine replay energy-match gates fail at the `1e-8 Ha` tolerance, so these remain exploratory and no point is certified.
 
+## Curated overview figures
+
+The curve shows the nine geometry-matched HCI and HI-VQE references alongside the retained-checkpoint MPS replay values. The error view resolves their small differences relative to HCI. Both are generated from the canonical geometry records with [`build_n2_readme_figures.py`](../../scripts/reporting/build_n2_readme_figures.py); they are reporting figures, not new calculations.
+
+![N₂ dissociation curve with geometry-matched reference and exploratory MPS values](figures/readme_n2_curve.svg)
+
+![Energy error along the N₂ bond coordinate relative to HCI](figures/readme_n2_errors.svg)
+
 The historical `5c80...` versus live `ec6ce6...` 3.00 A FCIDUMP equivalence remains unresolved. Full hashes and method/status fields are in [CANONICAL_STATUS.json](../../results/project_state/CANONICAL_STATUS.json).
 
 ## B. Benchmark definition
