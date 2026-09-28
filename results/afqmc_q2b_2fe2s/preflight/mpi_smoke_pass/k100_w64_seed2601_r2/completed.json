@@ -1,0 +1,77 @@
+{
+  "Hamiltonian_sha256": "60910788e7f606a21c7bf704b6ca43710b5e7602a39ad507b331d5999ddd26ba",
+  "K": 100,
+  "aggregate_peak_rss_bytes_sum": 1114513408,
+  "blocks": 2,
+  "coefficients_sha256": "c89112541208f5b3ba5d267530ec45b55775787f5beeaca573c848b022388a19",
+  "command": "mpiexec -np 2 -bind-to core -map-by numa python -u scripts/afqmc_q2b/run_q2b.py --k 100 --total-walkers 64 --seed 2601 --dt 0.005 --steps-per-block 5 --blocks 2 --label preflight/mpi_smoke_pass",
+  "cpu_affinity": [
+    [
+      0,
+      72
+    ],
+    [
+      18,
+      90
+    ]
+  ],
+  "dt": 0.005,
+  "energy_series_Eh": [
+    -116.32770897331379,
+    -116.3287635840163,
+    -116.32950325870226
+  ],
+  "env": {
+    "MKL_NUM_THREADS": "1",
+    "NUMBA_NUM_THREADS": "1",
+    "OMP_DYNAMIC": "FALSE",
+    "OMP_NUM_THREADS": "1",
+    "OMP_PLACES": null,
+    "OMP_PROC_BIND": null,
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "estimator_rows": 3,
+  "estimator_sha256": "87761c2b1a6f4537c5f310ca0c67d4bd939dc0a7de12fd72c8bc62fb519b45c4",
+  "factorization": {
+    "integral_frobenius": 6.928282451844181,
+    "max_pair_eigenvalue": 6.10149708465731,
+    "min_pair_eigenvalue": -7.39418027215167e-16,
+    "nchol": 210,
+    "reconstruction_frobenius": 1.0555896154778381e-14,
+    "reconstruction_max_abs": 9.81094545882133e-16,
+    "tolerance_eigenvalue": 1e-11
+  },
+  "ipie_version": "0.7.1",
+  "label": "preflight/mpi_smoke_pass",
+  "loaded_ndets": 100,
+  "mpi4py_version": "3.1.5",
+  "mpi_library": "MPICH Version:      4.1.2",
+  "mpi_ranks": 2,
+  "nchol": 210,
+  "numa_binding": "Hydra bind-to core/map-by numa; rank placement verified in completed.json",
+  "rank_affinities": [
+    [
+      0,
+      72
+    ],
+    [
+      18,
+      90
+    ]
+  ],
+  "rank_peak_rss_bytes": [
+    559316992,
+    555196416
+  ],
+  "requested_total_walkers": 64,
+  "seed": 2601,
+  "status": "COMPLETE",
+  "steps_per_block": 5,
+  "support_sha256": "5692a1c8ef7cb20302011a624cd126e84688975a69d81e781a8eeb9e38191136",
+  "tau": 0.05,
+  "total_steps": 10,
+  "total_walkers": 64,
+  "trial_file_sha256": "5e00a73ba1cc1a91c55f4dd58264ddc47cdee40380e490ded7359e572ccc6c43",
+  "walkers_per_rank": 32,
+  "wall_seconds": 13.201732158660889
+}

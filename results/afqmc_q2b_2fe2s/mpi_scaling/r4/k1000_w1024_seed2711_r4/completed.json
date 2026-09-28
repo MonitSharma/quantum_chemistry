@@ -1,0 +1,105 @@
+{
+  "Hamiltonian_sha256": "60910788e7f606a21c7bf704b6ca43710b5e7602a39ad507b331d5999ddd26ba",
+  "K": 1000,
+  "aggregate_peak_rss_bytes_sum": 26576838656,
+  "blocks": 10,
+  "coefficients_sha256": "6c8855b99be9bbf0843ae6a2af0f3fe7fdf6628fad3bc6ef561c584930b18ae5",
+  "command": "numactl --cpunodebind=0-3 --membind=0-3 mpiexec -np 4 -bind-to core -map-by numa python -u scripts/afqmc_q2b/run_q2b.py --k 1000 --total-walkers 1024 --seed 2711 --dt 0.005 --steps-per-block 5 --blocks 10 --label mpi_scaling/r4",
+  "cpu_affinity": [
+    [
+      0,
+      72
+    ],
+    [
+      18,
+      90
+    ],
+    [
+      36,
+      108
+    ],
+    [
+      54,
+      126
+    ]
+  ],
+  "dt": 0.005,
+  "energy_series_Eh": [
+    -116.38027447171947,
+    -116.38046057736798,
+    -116.38066764699673,
+    -116.38087229396783,
+    -116.3810990802603,
+    -116.38135625394463,
+    -116.38162188222452,
+    -116.38190398148078,
+    -116.38213328342364,
+    -116.38242834442455,
+    -116.38262722020863
+  ],
+  "env": {
+    "MKL_NUM_THREADS": "1",
+    "NUMBA_NUM_THREADS": "1",
+    "OMP_DYNAMIC": "FALSE",
+    "OMP_NUM_THREADS": "1",
+    "OMP_PLACES": null,
+    "OMP_PROC_BIND": null,
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "estimator_rows": 11,
+  "estimator_sha256": "dda8d57ff47c312746bc86b323edbe204aee82640025fd6821007f3060359abe",
+  "factorization": {
+    "integral_frobenius": 6.928282451844181,
+    "max_pair_eigenvalue": 6.10149708465731,
+    "min_pair_eigenvalue": -7.39418027215167e-16,
+    "nchol": 210,
+    "reconstruction_frobenius": 1.0555896154778381e-14,
+    "reconstruction_max_abs": 9.81094545882133e-16,
+    "tolerance_eigenvalue": 1e-11
+  },
+  "ipie_version": "0.7.1",
+  "label": "mpi_scaling/r4",
+  "loaded_ndets": 1000,
+  "mpi4py_version": "3.1.5",
+  "mpi_library": "MPICH Version:      4.1.2",
+  "mpi_ranks": 4,
+  "nchol": 210,
+  "numa_binding": "one rank per NUMA node 0-3; Hydra bind-to core/map-by numa",
+  "propagation_seconds": 64.95146012306213,
+  "propagation_seconds_per_tau": 259.80584049224854,
+  "rank_affinities": [
+    [
+      0,
+      72
+    ],
+    [
+      18,
+      90
+    ],
+    [
+      36,
+      108
+    ],
+    [
+      54,
+      126
+    ]
+  ],
+  "rank_peak_rss_bytes": [
+    6646640640,
+    6642864128,
+    6643269632,
+    6644064256
+  ],
+  "requested_total_walkers": 1024,
+  "seed": 2711,
+  "status": "COMPLETE",
+  "steps_per_block": 5,
+  "support_sha256": "d9d473df7cfde5885b19550ac93ad44f5898ed067e432655ea2284039ad94186",
+  "tau": 0.25,
+  "total_steps": 50,
+  "total_walkers": 1024,
+  "trial_file_sha256": "9f137df516b4c6f95b28943857d65ee8fdbfbea1893a716065d0660bb6ffd68e",
+  "walkers_per_rank": 256,
+  "wall_seconds": 77.80635499954224
+}

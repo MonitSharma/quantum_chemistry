@@ -62,6 +62,6 @@ See the [final report, CSV, JSON, and plots](CORE_ORACLE_PROGRESS.md). This sepa
 
 ## Q2 classical ph-AFQMC calibration
 
-The CPU-only Q2 bridge passed Hamiltonian reconstruction and Fulqrum/ipie trial-energy parity. The bounded timestep and longer equilibration scans did not reach the predeclared plateau criteria, so no production AFQMC bias curve was run. Q2 is classified **AFQMC_CALIBRATION_NO_GO**; the reference energy was not used in calibration. This does not revise the classical Phase-B certificate above.
+The CPU-only Q2 bridge passed Hamiltonian reconstruction and Fulqrum/ipie trial-energy parity. Q2a's bounded timestep and 64-walker equilibration scans did not reach the predeclared plateau criteria, so no production AFQMC bias curve was run. Q2b then reused the same Hamiltonian, Cholesky vectors, and K=100/K=1000 trials with 1,024 total walkers, eight NUMA-mapped MPI ranks, and three fresh seeds per K through τ=20. The reference-blind group stationarity gate still failed for both K values; no 2048-walker trigger or frozen production protocol resulted. Q2b is classified **Q2B_STANDARD_AFQMC_NO_GO** for this setup. The external reference remains unopened and no AFQMC bias curve was run. This does not revise the classical Phase-B certificate above.
 
-See the [Q2 report](../../results/afqmc_q2_2fe2s/REPORT.md), [protocol gate record](sqd_afqmc/Q2_AFQMC_PROTOCOL.md), and [trial/convergence plots](../../results/afqmc_q2_2fe2s/convergence/).
+See the [Q2a report](../../results/afqmc_q2_2fe2s/REPORT.md), [Q2a protocol](sqd_afqmc/Q2_AFQMC_PROTOCOL.md), [Q2b report and plots](../../results/afqmc_q2b_2fe2s/REPORT.md), [Q2b equilibration protocol](sqd_afqmc/Q2B_EQUILIBRATION_PROTOCOL.md), and [Q2c design-only proposal](sqd_afqmc/Q2C_DESIGN_NOTE.md).

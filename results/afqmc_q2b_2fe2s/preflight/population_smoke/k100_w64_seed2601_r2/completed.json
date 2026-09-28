@@ -1,0 +1,103 @@
+{
+  "Hamiltonian_sha256": "60910788e7f606a21c7bf704b6ca43710b5e7602a39ad507b331d5999ddd26ba",
+  "K": 100,
+  "aggregate_peak_rss_bytes_sum": 1114546176,
+  "blocks": 2,
+  "coefficients_sha256": "c89112541208f5b3ba5d267530ec45b55775787f5beeaca573c848b022388a19",
+  "command": "mpiexec -np 2 -bind-to core -map-by numa python -u scripts/afqmc_q2b/run_q2b.py --k 100 --total-walkers 64 --seed 2601 --dt 0.005 --steps-per-block 5 --blocks 2 --label preflight/population_smoke",
+  "cpu_affinity": [
+    [
+      0,
+      72
+    ],
+    [
+      18,
+      90
+    ]
+  ],
+  "dt": 0.005,
+  "energy_series_Eh": [
+    -116.32770897331379,
+    -116.3287635840163,
+    -116.32950325870226
+  ],
+  "env": {
+    "MKL_NUM_THREADS": "1",
+    "NUMBA_NUM_THREADS": "1",
+    "OMP_DYNAMIC": "FALSE",
+    "OMP_NUM_THREADS": "1",
+    "OMP_PLACES": null,
+    "OMP_PROC_BIND": null,
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "estimator_rows": 3,
+  "estimator_sha256": "6e0660dab238339904af0bb690b999defb6d31071291abaa2be72696db470ca0",
+  "factorization": {
+    "integral_frobenius": 6.928282451844181,
+    "max_pair_eigenvalue": 6.10149708465731,
+    "min_pair_eigenvalue": -7.39418027215167e-16,
+    "nchol": 210,
+    "reconstruction_frobenius": 1.0555896154778381e-14,
+    "reconstruction_max_abs": 9.81094545882133e-16,
+    "tolerance_eigenvalue": 1e-11
+  },
+  "global_weight_factor_series": [
+    64.0,
+    63.265818671180455,
+    61.079088521267494
+  ],
+  "global_weight_series": [
+    64.0,
+    62.676000130754915,
+    64.03607894180502
+  ],
+  "ipie_version": "0.7.1",
+  "label": "preflight/population_smoke",
+  "loaded_ndets": 100,
+  "mpi4py_version": "3.1.5",
+  "mpi_library": "MPICH Version:      4.1.2",
+  "mpi_ranks": 2,
+  "nchol": 210,
+  "numa_binding": "nodes 0-1; two distinct physical cores",
+  "population_control": {
+    "finite": true,
+    "fraction_blocks_over_20pct_deviation": 0.0,
+    "max_global_weight": 64.03607894180502,
+    "max_relative_deviation": 0.02068749795695446,
+    "mean_global_weight": 63.570693024186646,
+    "min_global_weight": 62.676000130754915,
+    "population_unstable": false
+  },
+  "propagation_seconds": 7.835575342178345,
+  "propagation_seconds_per_tau": 156.7115068435669,
+  "rank_affinities": [
+    [
+      0,
+      72
+    ],
+    [
+      18,
+      90
+    ]
+  ],
+  "rank_peak_rss_bytes": [
+    557903872,
+    556642304
+  ],
+  "requested_total_walkers": 64,
+  "seed": 2601,
+  "status": "COMPLETE",
+  "steps_per_block": 5,
+  "support_sha256": "5692a1c8ef7cb20302011a624cd126e84688975a69d81e781a8eeb9e38191136",
+  "tau": 0.05,
+  "total_steps": 10,
+  "total_walkers": 64,
+  "trial_file_sha256": "5e00a73ba1cc1a91c55f4dd58264ddc47cdee40380e490ded7359e572ccc6c43",
+  "walker_property_header": [
+    "Weight",
+    "WeightFactor",
+    "HybridEnergy"
+  ],
+  "walkers_per_rank": 32,
+  "wall_seconds": 13.141092777252197
+}

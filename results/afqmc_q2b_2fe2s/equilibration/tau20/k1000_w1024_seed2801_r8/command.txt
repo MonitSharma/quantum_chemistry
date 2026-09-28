@@ -1,0 +1,1 @@
+numactl --cpunodebind=0-3 --membind=0-3 mpiexec -np 8 -bind-to core -map-by numa python -u scripts/afqmc_q2b/run_q2b.py --k 1000 --total-walkers 1024 --seed 2801 --dt 0.005 --steps-per-block 5 --blocks 800 --label equilibration/tau20

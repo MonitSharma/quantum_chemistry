@@ -1,0 +1,119 @@
+{
+  "completed_json_propagation_physical_core_hours": 20.386678896480138,
+  "completed_json_wall_seconds_sum": 9174.005503416061,
+  "controller_billed_physical_core_hours": 20.462222222222223,
+  "disk_free_at_launch": "5.1 TiB",
+  "environment": {
+    "MKL_NUM_THREADS": "1",
+    "NUMBA_NUM_THREADS": "1",
+    "OMP_DYNAMIC": "FALSE",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "measured_primary_physical_core_hours": 20.462222222222223,
+  "measured_primary_plus_scaling_physical_core_hours": 20.799800808827083,
+  "memory_method": "Concurrent process RSS sampled every 2 seconds per run; additionally record ru_maxrss per rank. The sum of rank peak RSS is a conservative upper bound, not simultaneous aggregate peak.",
+  "memory_runs": [
+    {
+      "K": 100,
+      "aggregate_sampled_peak_rss_bytes": 9012129792,
+      "rank_peak_rss_bytes": [
+        1142185984,
+        1140744192,
+        1139339264,
+        1139843072,
+        1140891648,
+        1142362112,
+        1141026816,
+        1139662848
+      ],
+      "seed": 2801,
+      "sum_rank_peak_rss_bytes": 9126055936
+    },
+    {
+      "K": 1000,
+      "aggregate_sampled_peak_rss_bytes": 28049907712,
+      "rank_peak_rss_bytes": [
+        3507867648,
+        3506434048,
+        3507306496,
+        3507392512,
+        3506372608,
+        3506331648,
+        3505463296,
+        3507462144
+      ],
+      "seed": 2802,
+      "sum_rank_peak_rss_bytes": 28054630400
+    },
+    {
+      "K": 100,
+      "aggregate_sampled_peak_rss_bytes": 8969162752,
+      "rank_peak_rss_bytes": [
+        1142419456,
+        1141297152,
+        1140736000,
+        1141075968,
+        1141985280,
+        1140674560,
+        1142243328,
+        1140916224
+      ],
+      "seed": 2803,
+      "sum_rank_peak_rss_bytes": 9131347968
+    },
+    {
+      "K": 1000,
+      "aggregate_sampled_peak_rss_bytes": 28037664768,
+      "rank_peak_rss_bytes": [
+        3505451008,
+        3506216960,
+        3507089408,
+        3506794496,
+        3504271360,
+        3507535872,
+        3504234496,
+        3508842496
+      ],
+      "seed": 2801,
+      "sum_rank_peak_rss_bytes": 28050436096
+    },
+    {
+      "K": 1000,
+      "aggregate_sampled_peak_rss_bytes": 28010467328,
+      "rank_peak_rss_bytes": [
+        3505696768,
+        3508731904,
+        3500199936,
+        3504676864,
+        3506040832,
+        3505934336,
+        3504713728,
+        3501481984
+      ],
+      "seed": 2803,
+      "sum_rank_peak_rss_bytes": 28037476352
+    },
+    {
+      "K": 100,
+      "aggregate_sampled_peak_rss_bytes": 9029890048,
+      "rank_peak_rss_bytes": [
+        1143795712,
+        1141297152,
+        1140760576,
+        1141039104,
+        1140670464,
+        1141858304,
+        1140723712,
+        1140858880
+      ],
+      "seed": 2802,
+      "sum_rank_peak_rss_bytes": 9131003904
+    }
+  ],
+  "mpi_scaling_physical_core_hours": 0.3375785866048601,
+  "numactl_placement": "CPU nodes 0-3 and memory nodes 0-3; Hydra rank mapping by NUMA, each rank bound to one physical core; 1 thread/rank; rank CPU sets saved in completed.json.",
+  "primary_wall_seconds_sum_including_controller_overhead": 9208,
+  "reference_energy_read": false,
+  "resource_cap_physical_core_hours": 100.0
+}
