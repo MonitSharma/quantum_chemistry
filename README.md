@@ -2,15 +2,19 @@
 
 Classical, quantum, and hybrid approaches to strongly correlated electronic-structure problems.
 
-The objective is to obtain the strongest reproducible solutions to selected Quantum Advantage Tracker electronic-structure benchmarks, using classical, quantum, or hybrid methods as appropriate.
+The objective is to obtain the strongest reproducible solutions to selected Quantum Advantage Tracker electronic-structure benchmarks, using classical, quantum, or hybrid methods as appropriate. This `main` branch is the portfolio overview; each benchmark also has a dedicated branch with its focused README and research record.
 
-## Three benchmark systems
+## Benchmark branches
 
-| Problem | Active space | Hilbert-space challenge | Current project status |
+| Problem | Active space | Main-branch research notes | Dedicated problem branch |
 |---|---|---|---|
-| **[2Fe-2S](research/2fe2s/)** | CAS(30e,20o) | 240,374,016 MS=0, MS=0 determinants | Certified variational record |
-| **[N2 dissociation](research/n2/)** | CAS(14e,28o) x 9 geometries | Strong correlation grows on dissociation | Active |
-| **[4Fe-4S](research/4fe4s/)** | CAS(54e,36o) | Enormous many-body space | Hard frontier |
+| **2Fe–2S** | CAS(30e,20o) | [Research page](research/2fe2s/) · 240,374,016 fixed-`MS=0` determinants | [Open `2fe2s`](https://github.com/MonitSharma/quantum_chemistry/tree/2fe2s) |
+| **N₂ dissociation** | CAS(14e,28o) × 9 geometries | [Research page](research/n2/) · strong correlation grows on dissociation | [Open `n2`](https://github.com/MonitSharma/quantum_chemistry/tree/n2) |
+| **4Fe–4S** | CAS(54e,36o) | [Research page](research/4fe4s/) · 8.86×10¹⁵ fixed-`MS=0` determinants | [Open `4fe4s`](https://github.com/MonitSharma/quantum_chemistry/tree/4fe4s) |
+
+Each branch link opens the branch's root README. The research-page links stay
+within this `main` snapshot; use the branch link for the latest
+problem-specific overview.
 
 ## Current headline results
 
@@ -44,6 +48,7 @@ The benchmark Hamiltonian, particle/spin sector, method, vector availability, re
 
 ## Navigation
 
+- Problem-specific work: [2Fe–2S](https://github.com/MonitSharma/quantum_chemistry/tree/2fe2s) · [N₂](https://github.com/MonitSharma/quantum_chemistry/tree/n2) · [4Fe–4S](https://github.com/MonitSharma/quantum_chemistry/tree/4fe4s)
 - Start with the science: [`research/`](research/)
 - Reproduce results: [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md)
 - Inspect raw evidence: [`results/`](results/)
