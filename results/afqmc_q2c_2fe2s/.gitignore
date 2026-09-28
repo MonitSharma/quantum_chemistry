@@ -1,0 +1,5 @@
+# Raw stochastic data and transient job state are reproducible from the saved command.
+audit/**/estimators.h5
+audit/**/run.log
+audit/**/nohup.log
+audit/**/*.pid

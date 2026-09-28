@@ -1,0 +1,32 @@
+{
+  "reference_blind": true,
+  "new_propagation_runs": 1,
+  "runs": [
+    {
+      "name": "Q2c-A same-seed walker diagnostic",
+      "seed": 2801,
+      "tau": 10.0,
+      "dt": 0.005,
+      "global_walkers": 1024,
+      "mpi_ranks": 8,
+      "walkers_per_rank": 128,
+      "physical_cores": 8,
+      "numa_nodes": [0, 1, 2, 3],
+      "threads_per_rank": 1,
+      "wall_seconds": 1047.8424315452576,
+      "physical_core_hours": 2.328538736767239,
+      "sum_peak_rank_rss_GiB": 26.129383087158203
+    }
+  ],
+  "cumulative_physical_core_hours": 2.328538736767239,
+  "task_ceiling_physical_core_hours": 50.0,
+  "resource_cap_exceeded": false,
+  "placement": "numactl binds CPU and memory to NUMA nodes 0-3; mpiexec maps by NUMA and binds each rank to one physical core. Rank affinity lists contain SMT sibling CPU IDs for the same physical core; no core hosts multiple ranks.",
+  "environment": {
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "NUMBA_NUM_THREADS": "1",
+    "OMP_DYNAMIC": "FALSE"
+  }
+}
