@@ -1,12 +1,12 @@
 # N₂ status
 
 <!-- CANONICAL-STATUS:BEGIN -->
-- State: `phase2_baseline_curve_complete_replay_energy_match_failed`
+- State: `two_fresh_anchors_replay_verified_refinement_prepared`
 - Hamiltonian: `n2_ccpvdz_geometry_family`
 - Certified energy: `null`
-- Exploratory energy: `-108.96145686763388 Eh` (`HPC DMRG hpc_forward at 3.00A, M=2000, fiedler`, unconverged)
-- Blocker: The nine live Fiedler checkpoints replay successfully for Hamiltonian, sector, ordering, and expectation evaluation, but every source/checkpoint energy comparison fails the 1e-8 Ha match gate. Results remain exploratory and no HCI crossing is claim-ready.
-- Next experiment: Repair best-checkpoint persistence so the promoted source energy corresponds to the retained state, then rerun the targeted near-HCI campaign beginning with 0.90A and 3.00A.
+- Exploratory energy: `-108.9614475043703 Eh` (`DMRG M2000 at 3.00A with fresh retained-state replay`, unconverged)
+- Blocker: Fresh 0.90A and 3.00A checkpoints replay with zero energy difference. 0.90A optimization converged; 3.00A remains unconverged. Neither beats its recorded HCI reference or establishes bond-dimension convergence. Historical nine-point tensors are absent.
+- Next experiment: Prepare isolated M2000-to-M2500 anchor restarts with measured thread calibration, two-NUMA-node memory allocations, 180 GiB per-job RSS guards, bounded sweeps, and independent replay. Launch only after the prepared plan is reviewed.
 <!-- CANONICAL-STATUS:END -->
 
 The geometry-specific FCIDUMP SHA-256 values live in `CANONICAL_STATUS.json`; the 3.00 Å tracker result is not the only N₂ geometry in scope.

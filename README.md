@@ -11,7 +11,7 @@ The benchmark is not one Hamiltonian at one bond length. It is nine geometry-ind
 - **Large, controlled benchmark family:** each geometry has 14 active electrons in 28 spatial orbitals, with `Nalpha=Nbeta=7`. The fixed-`MS=0` determinant space contains `C(28,7)^2 = 1,401,950,721,600` determinants; a direct spin-orbital encoding uses 56 qubits.
 - **Strong external references across the full curve:** public QAT HCI and HI-VQE energies are available at all nine geometries. They are geometry-matched comparators, not exact-eigenvalue certificates. The HI-VQE study also describes the all-electron CAS(14e,28o), cc-pVDZ N₂ curve ([Yoo et al., 2026 preprint](https://arxiv.org/abs/2601.06935)).
 - **A promising but still exploratory MPS curve:** retained-checkpoint replay energies sit 0.0009–0.0882 mHa above the corresponding HCI entries, with an HCI-relative error spread of about 0.0873 mHa. This is a diagnostic result, not a certified project reference.
-- **Replay persistence is the blocker:** all nine source-energy versus retained-checkpoint comparisons miss the `1e-8 Ha` match gate. No N₂ geometry is currently certified, and the current values do not establish an HCI crossing.
+- **Fresh anchor replay now passes:** the September 29 corrective campaign retained reproducible states at 0.90 Å and 3.00 Å. Their direct energies are 0.922 and 48.696 microhartree above the recorded HCI comparators. The former optimized successfully; the latter remains unconverged after one continuation. Neither establishes bond-dimension convergence. Historical nine-point tensors are absent, so the older full curve remains exploratory.
 - **The research question is geometry transfer:** the project is positioned to test whether correlated configurations or compact wavefunction information can be carried along the bond coordinate, with quantum proposals compared against matched classical methods.
 
 ## Problem definition
@@ -109,10 +109,20 @@ This repository also tracks 2Fe–2S and 4Fe–4S. The generated headline summar
 | System | Our best result (Eh) | Classical reference (Eh) | Difference (mHa) | Scientific label |
 |---|---:|---:|---:|---|
 | 2Fe-2S | -116.605608991228 | -116.605425000000 | -0.183991 | CERTIFIED |
-| N2 3.00 A | -108.961456867634 | -108.961496200000 | 0.039332 | EXPLORATORY |
+| N2 3.00 A | -108.961447504370 | -108.961496200000 | 0.048696 | VALIDATED |
 | 4Fe-4S | -327.042702321164 | -327.175000000000 | 132.297679 | VALIDATED |
 <!-- GENERATED:HEADLINE_RESULTS:END -->
 
 The table above is generated from [`results/project_state/CANONICAL_STATUS.json`](results/project_state/CANONICAL_STATUS.json). It is a compact project index; for N₂ curve claims use the replayed, geometry-indexed ledger above.
 
 For implementation entry points, see [`chemistry/`](chemistry/), [`methods/`](methods/), [`scripts/`](scripts/), and [`tests/`](tests/). Repository-wide reproduction guidance is in [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md); historical context is under [`docs/archive/`](docs/archive/).
+
+## Current canonical records — 1 October 2026
+
+
+
+The N2 row reports the fresh replay-verified 3.00 Å retained state, with unconverged optimization; the historical curve above remains separate. These records do not establish exact ground-state energies.
+
+Programme pages: [N2](research/n2/), [2Fe–2S](research/2fe2s/), [4Fe–4S](research/4fe4s/).
+
+Overnight preparation is in `scripts/runners/n2_anchor_refinement.py` and `results/n2_phase2/production/refinement_20261001/PLAN.json`. Production is not launched by preparation.

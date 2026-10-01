@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "generated_by": "scripts/certification/validate_project_state.py",
-  "last_reviewed": "2026-08-31",
+  "last_reviewed": "2026-10-01",
   "policy": {
     "energy_units": "Eh",
     "lower_energy_is_better": true,
@@ -167,22 +167,22 @@
             "source": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/122"
           },
           "our_best_variational": {
-            "energy_eh": -109.0625994822431,
-            "method": "HPC DMRG/MPS Fiedler; retained-checkpoint replay",
+            "energy_eh": -109.0625994783319,
+            "method": "DMRG M2000; fresh retained-state replay verified; not an exact ground-state certificate",
             "bond_dimension": 2000,
-            "discarded_weight": 1.690806843272881e-07,
-            "optimization_converged": false,
+            "discarded_weight": 1.6978388221532007e-07,
+            "optimization_converged": true,
             "representation_converged": false,
             "certified": false,
-            "scientific_label": "EXPLORATORY",
-            "result_path": "results/n2_phase2/production/n2_production_v1_full_curve_v2/0p9000/fiedler_seed1234/result.json",
+            "scientific_label": "VALIDATED",
+            "result_path": "results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/result.json",
             "mps_available": true,
-            "resource_record": "results/n2_phase2/production/n2_production_v1_full_curve_v2/0p9000/fiedler_seed1234/result.json",
+            "resource_record": "results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/result.json",
             "ordering_sha256": "e84f2d66b2b52d32e763e7e7d410fbf1679d5226fada76d5e8483a671d3a7472",
-            "source_ordering_sha256": null,
-            "independent_replay_energy_eh": -109.0625994822431,
-            "replay_energy_match": false,
-            "replay_report": "results/n2_phase2/production/n2_production_v1_full_curve_v2/0p9000/fiedler_seed1234/retained_checkpoint_replay/REPLAY_REPORT.json"
+            "source_ordering_sha256": "e84f2d66b2b52d32e763e7e7d410fbf1679d5226fada76d5e8483a671d3a7472",
+            "independent_replay_energy_eh": -109.0625994783319,
+            "replay_energy_match": true,
+            "replay_report": "results/n2_phase2/production/corrective_campaign_20260929/CERTIFICATE_0p90.json"
           }
         },
         "1.00A": {
@@ -447,26 +447,26 @@
             "source": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/115"
           },
           "our_best_variational": {
-            "energy_eh": -108.96144754629553,
-            "method": "HPC DMRG/MPS Fiedler; retained-checkpoint replay",
+            "energy_eh": -108.9614475043703,
+            "method": "DMRG M2000; fresh retained-state replay verified; not an exact ground-state certificate",
             "bond_dimension": 2000,
-            "discarded_weight": 1.0515770261121274e-06,
+            "discarded_weight": 1.059505454911382e-06,
             "optimization_converged": false,
             "representation_converged": false,
             "certified": false,
-            "scientific_label": "EXPLORATORY",
-            "result_path": "results/n2_phase2/production/n2_production_v1_full_curve_v2/3p0000/fiedler_seed1234/result.json",
+            "scientific_label": "VALIDATED",
+            "result_path": "results/n2_phase2/production/corrective_campaign_20260929/anchor_3p00/R3p0000/fiedler_seed1234/result.json",
             "mps_available": true,
-            "resource_record": "results/n2_phase2/production/n2_production_v1_full_curve_v2/3p0000/fiedler_seed1234/result.json",
+            "resource_record": "results/n2_phase2/production/corrective_campaign_20260929/anchor_3p00/R3p0000/fiedler_seed1234/result.json",
             "ordering_sha256": "3b8d39ec80348e9268da6731f6a9eb8ea0a31a76b0ac4c1c93709acf8c707f60",
-            "source_ordering_sha256": null,
-            "independent_replay_energy_eh": -108.96144754629553,
-            "replay_energy_match": false,
-            "replay_report": "results/n2_phase2/production/n2_production_v1_full_curve_v2/3p0000/fiedler_seed1234/retained_checkpoint_replay/REPLAY_REPORT.json"
+            "source_ordering_sha256": "3b8d39ec80348e9268da6731f6a9eb8ea0a31a76b0ac4c1c93709acf8c707f60",
+            "independent_replay_energy_eh": -108.9614475043703,
+            "replay_energy_match": true,
+            "replay_report": "results/n2_phase2/production/corrective_campaign_20260929/CERTIFICATE_3p00.json"
           }
         }
       },
-      "display_name": "N₂ dissociation programme",
+      "display_name": "N\u2082 dissociation programme",
       "hamiltonian_id": "n2_ccpvdz_geometry_family",
       "fcidump": {
         "canonical_path": null,
@@ -528,22 +528,22 @@
         "evidence": null
       },
       "our_best_exploratory": {
-        "energy_eh": -108.96145686763388,
-        "method": "HPC DMRG hpc_forward at 3.00A, M=2000, fiedler",
-        "scientific_label": "EXPLORATORY",
+        "energy_eh": -108.9614475043703,
+        "method": "DMRG M2000 at 3.00A with fresh retained-state replay",
+        "scientific_label": "VALIDATED",
         "variational": true,
         "converged": false,
         "residual": null,
         "wavefunction_or_vector": true,
-        "evidence": "results/n2_phase2/production/3p00/hpc_3p00_completed/result.json"
+        "evidence": "results/n2_phase2/production/corrective_campaign_20260929/CERTIFICATE_3p00.json"
       },
-      "current_state": "phase2_baseline_curve_complete_replay_energy_match_failed",
-      "current_blocker": "The nine live Fiedler checkpoints replay successfully for Hamiltonian, sector, ordering, and expectation evaluation, but every source/checkpoint energy comparison fails the 1e-8 Ha match gate. Results remain exploratory and no HCI crossing is claim-ready.",
-      "next_experiment": "Repair best-checkpoint persistence so the promoted source energy corresponds to the retained state, then rerun the targeted near-HCI campaign beginning with 0.90A and 3.00A.",
+      "current_state": "two_fresh_anchors_replay_verified_refinement_prepared",
+      "current_blocker": "Fresh 0.90A and 3.00A checkpoints replay with zero energy difference. 0.90A optimization converged; 3.00A remains unconverged. Neither beats its recorded HCI reference or establishes bond-dimension convergence. Historical nine-point tensors are absent.",
+      "next_experiment": "Prepare isolated M2000-to-M2500 anchor restarts with measured thread calibration, two-NUMA-node memory allocations, 180 GiB per-job RSS guards, bounded sweeps, and independent replay. Launch only after the prepared plan is reviewed.",
       "resources": {
         "hpc": {
           "used": true,
-          "summary": "N₂ geometry and matched-comparison pilots recorded."
+          "summary": "Corrective campaign completed 2026-09-30. Fresh two-anchor replay verified. M2500 resource plan prepared separately; historical M2000 profile remains unchanged."
         },
         "qpu": {
           "used": false,

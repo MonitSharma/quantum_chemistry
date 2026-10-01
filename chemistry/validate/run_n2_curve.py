@@ -125,6 +125,10 @@ def parse_args() -> argparse.Namespace:
             "dimension when measured peak RSS reaches this GiB limit"
         ),
     )
+    parser.add_argument(
+        "--continue-unconverged-top", action="store_true",
+        help="Resume an unconverged completed top-M stage for one zero-noise sweep block",
+    )
     parser.add_argument("--no-resume", action="store_true")
     parser.add_argument("--force", action="store_true")
     parser.add_argument(
@@ -419,6 +423,7 @@ def main() -> int:
                         experiment_profile_sha256=frozen_profile_sha,
                         resume=not args.no_resume,
                         skip_if_complete=not args.force,
+                        continue_unconverged_top=args.continue_unconverged_top,
                         compute_observables=args.compute_observables,
                         sample_csf_count=args.sample_csfs,
                         iprint=args.iprint,
@@ -494,7 +499,7 @@ def main() -> int:
                     runs = summary["runs"]
                     assert isinstance(runs, list)
                     runs.append(entry)
-                    if not result.converged:
+                    if not result.converged or (args.post_run_replay and result.energy_match is not True):
                         failures += 1
                 except Exception as exc:
                     logger.exception("N2 calculation failed at R=%.4f", bond)

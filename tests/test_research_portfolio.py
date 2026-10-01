@@ -8,6 +8,7 @@ from chemistry.validate.dmrg import (
     DMRGResult,
     _resume_compatible,
     _run_stage_with_best_checkpoint,
+    stable_hash,
 )
 
 
@@ -91,7 +92,14 @@ def test_promoted_result_manifests_track_immutable_origins():
             origin = ROOT / artifact["origin_path"]
             assert promoted.is_file()
             assert origin.is_file()
-            assert hashlib.sha256(origin.read_bytes()).hexdigest() == artifact["origin_sha256"]
+            raw = origin.read_bytes()
+            lf = raw.replace(b"\r\n", b"\n")
+            # Historical manifests include Windows CRLF serializations.
+            # Preserve their original digest and accept only newline-equivalent
+            # checkouts; a content change still fails every comparison.
+            hashes = {hashlib.sha256(data).hexdigest() for data in
+                      (raw, lf, lf.replace(b"\n", b"\r\n"))}
+            assert artifact["origin_sha256"] in hashes
 
 
 def test_methods_and_scripts_have_classification_layers():
@@ -202,17 +210,21 @@ def test_n2_production_profile_is_executable_and_hashes_ordering():
     assert profile["ordering_hash"] is not None
 
 
-def test_dmrg_stage_persists_each_new_best_ritz_state():
+def test_dmrg_stage_persists_each_new_best_retained_state():
     class FakeDriver:
         def __init__(self):
             self.energies = iter((-1.0, -2.0, -1.5))
             self.copies = []
+            self.retained = iter((-0.9, -1.4, -1.45))
 
         def dmrg(self, *args, **kwargs):
             self.current = next(self.energies)
 
         def get_dmrg_results(self):
             return [250], [0.1], np.asarray([self.current])
+
+        def expectation(self, ket, mpo, bra, iprint=0):
+            return next(self.retained)
 
         def copy_mps(self, ket, tag):
             self.copies.append(tag)
@@ -232,8 +244,9 @@ def test_dmrg_stage_persists_each_new_best_ritz_state():
         copy_warnings=[],
     )
     assert [record.energy for record in records] == [-1.0, -2.0, -1.5]
-    assert best == -2.0
-    assert driver.copies == ["KET_BEST", "KET_BEST"]
+    assert best == -1.45
+    assert [record.retained_energy for record in records] == [-0.9, -1.4, -1.45]
+    assert driver.copies == ["KET_BEST", "KET_BEST", "KET_BEST"]
 
 
 def test_dmrg_resume_allows_only_safe_schedule_extensions(tmp_path):
@@ -282,6 +295,13 @@ def test_dmrg_resume_allows_only_safe_schedule_extensions(tmp_path):
     assert _resume_compatible(
         previous, forward_dims=[250, 500, 1000], **common
     )
+    expected_hash = stable_hash({"ordering_indices": list(range(28))})
+    assert _resume_compatible(previous, forward_dims=[250, 500], ordering_sha256=expected_hash, **common)
+    assert not _resume_compatible(previous, forward_dims=[250, 500], ordering_sha256="bad", **common)
+    previous.ordering_sha256 = "bad"
+    assert not _resume_compatible(previous, forward_dims=[250, 500], ordering_sha256=expected_hash, **common)
+    previous.ordering_sha256 = expected_hash
+
     assert not _resume_compatible(
         previous, forward_dims=[250, 1000], **common
     )
