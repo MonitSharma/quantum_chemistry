@@ -127,7 +127,10 @@ def resources(plan):
     for node in range(4):
         lines = Path(f"/sys/devices/system/node/node{node}/meminfo").read_text().splitlines()
         free = next(float(s.split()[-2]) / 1024**2 for s in lines if "MemFree:" in s)
-        busy = sum(usage[node*18:(node+1)*18]) / 18
+        # Count activity on either SMT sibling as contention on that physical
+        # core. Production itself uses only one sibling per core.
+        busy = sum(max(usage[c], usage[c+72])
+                   for c in range(node*18, (node+1)*18)) / 18
         result["nodes"][str(node)] = {"free_gib": free, "cpu_percent": busy}
         if busy > 20:
             raise RuntimeError(f"Node {node} is busy; resource allocation must be reconsidered")
