@@ -1,0 +1,57 @@
+{
+  "limitation": "Replay contractions; full-sweep speedup remains unmeasured.",
+  "measurements": [
+    {
+      "cores": "0-17",
+      "nodes": "0,1",
+      "report": {
+        "absolute_difference_eh": 0.0,
+        "checkpoint_load": "PASS",
+        "config_hash": "ad7bf07bea3fc58813fbea451a8abad419e044ea5ca05dbe05bac461ac5b59e5",
+        "energy_match": true,
+        "expectation_evaluation": "PASS",
+        "fcidump_sha256": "3c45f4fcfad72abc12c9bc450c880f23287dc714030a01f185c7581d302e61a4",
+        "hamiltonian_identity": "PASS",
+        "mps_tag": "KET",
+        "ordering_identity": "PASS",
+        "recorded_energy": -109.0625994783319,
+        "replay_tolerance_eh": 1e-08,
+        "replayed_checkpoint_energy": -109.0625994783319,
+        "schema_version": 2,
+        "sector_identity": "PASS",
+        "source_result_json": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/refinement_20261001/calibration_t18/result.json",
+        "source_run_id": "n2_R_0.9000-refinement-1790850372287346194",
+        "warnings": []
+      },
+      "seconds": 159.21627519838512,
+      "threads": 18
+    },
+    {
+      "cores": "0-35",
+      "nodes": "0,1",
+      "report": {
+        "absolute_difference_eh": 1.4210854715202004e-14,
+        "checkpoint_load": "PASS",
+        "config_hash": "ad7bf07bea3fc58813fbea451a8abad419e044ea5ca05dbe05bac461ac5b59e5",
+        "energy_match": true,
+        "expectation_evaluation": "PASS",
+        "fcidump_sha256": "3c45f4fcfad72abc12c9bc450c880f23287dc714030a01f185c7581d302e61a4",
+        "hamiltonian_identity": "PASS",
+        "mps_tag": "KET",
+        "ordering_identity": "PASS",
+        "recorded_energy": -109.0625994783319,
+        "replay_tolerance_eh": 1e-08,
+        "replayed_checkpoint_energy": -109.06259947833189,
+        "schema_version": 2,
+        "sector_identity": "PASS",
+        "source_result_json": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/refinement_20261001/calibration_t36/result.json",
+        "source_run_id": "n2_R_0.9000-refinement-1790850536110622070",
+        "warnings": []
+      },
+      "seconds": 143.91658197622746,
+      "threads": 36
+    }
+  ],
+  "selected_threads": 18,
+  "speedup_36_vs_18": 1.1063094537965397
+}
