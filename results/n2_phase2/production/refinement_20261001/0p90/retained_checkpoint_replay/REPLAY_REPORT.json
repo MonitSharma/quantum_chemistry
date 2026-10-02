@@ -1,0 +1,19 @@
+{
+  "absolute_difference_eh": 1.4210854715202004e-14,
+  "checkpoint_load": "PASS",
+  "config_hash": "1e95809ba37ce847615df8fa4e5c85d95718ae127bac0e2e8d179a024387487b",
+  "energy_match": true,
+  "expectation_evaluation": "PASS",
+  "fcidump_sha256": "3c45f4fcfad72abc12c9bc450c880f23287dc714030a01f185c7581d302e61a4",
+  "hamiltonian_identity": "PASS",
+  "mps_tag": "KET",
+  "ordering_identity": "PASS",
+  "recorded_energy": -109.06260667606679,
+  "replay_tolerance_eh": 1e-08,
+  "replayed_checkpoint_energy": -109.0626066760668,
+  "schema_version": 2,
+  "sector_identity": "PASS",
+  "source_result_json": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/refinement_20261001/0p90/result.json",
+  "source_run_id": "n2_R_0.9000-refinement-1790850684473858136",
+  "warnings": []
+}

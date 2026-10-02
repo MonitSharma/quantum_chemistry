@@ -103,7 +103,7 @@ def clone(path, target, threads):
 
 def replay(directory, cores, nodes, threads, out_name):
     out = directory / out_name
-    cmd = ["numactl", f"--physcpubind={cores}", f"--interleave={nodes}",
+    cmd = ["numactl", "--all", f"--physcpubind={cores}", f"--interleave={nodes}",
            PYTHON, str(ROOT / "chemistry/validate/run_n2_analysis.py"),
            "--results-dir", str(directory), "--replay-only", "--out-dir", str(out)]
     t = time.monotonic()

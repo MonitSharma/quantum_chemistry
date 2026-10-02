@@ -1,23 +1,25 @@
 {
   "analysis_files": {
+    "retained_checkpoint_replay": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/refinement_20261001/0p90/retained_checkpoint_replay/REPLAY_REPORT.json",
     "warm_start_manifest": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/refinement_20261001/0p90/CLONE_MANIFEST.json"
   },
-  "best_sweep_energy": -109.0626017300395,
-  "best_sweep_index": 20,
-  "best_sweep_stage_bond_dimension": 2000,
+  "best_sweep_energy": -109.06260794952779,
+  "best_sweep_index": 24,
+  "best_sweep_stage_bond_dimension": 2500,
   "completed_bond_dimensions": [
     250,
     500,
     1000,
     1500,
-    2000
+    2000,
+    2500
   ],
-  "config_hash": "ad7bf07bea3fc58813fbea451a8abad419e044ea5ca05dbe05bac461ac5b59e5",
+  "config_hash": "1e95809ba37ce847615df8fa4e5c85d95718ae127bac0e2e8d179a024387487b",
   "continuation_events": [],
-  "converged": false,
-  "cpu_time_s": 525076.41,
+  "converged": true,
+  "cpu_time_s": 824405.45,
   "ecore": 28.8107592612,
-  "energy_match": null,
+  "energy_match": true,
   "environment": {
     "MKL_NUM_THREADS": "1",
     "OMP_DYNAMIC": "FALSE",
@@ -32,8 +34,8 @@
   "failure_reason": null,
   "fcidump_path": "/home/hclau/quantum_chem/weekend_budget_sqd/inputs/hamiltonians/n2_ccpvdz/n2_0-90_14e_28o.fcidump",
   "fcidump_sha256": "3c45f4fcfad72abc12c9bc450c880f23287dc714030a01f185c7581d302e61a4",
-  "final_in_memory_energy": -109.0626017300395,
-  "final_variational_energy": null,
+  "final_in_memory_energy": -109.06260794952779,
+  "final_variational_energy": -109.06260667606679,
   "forward_stages": [
     {
       "converged": false,
@@ -1304,6 +1306,308 @@
         }
       ],
       "wall_time_s": 19344.281
+    },
+    {
+      "converged": true,
+      "cpu_time_s": 818959.94,
+      "discarded_weight": 8.985044130460559e-08,
+      "energy": -109.06260794952779,
+      "n_sweeps_completed": 24,
+      "peak_rss_bytes": 21068210176,
+      "peak_scratch_bytes": 33443535651,
+      "phase": "forward",
+      "requested_bond_dimension": 2500,
+      "sweep_history": [
+        {
+          "actual_bond_dimension": 2500,
+          "delta_energy": null,
+          "discarded_weight": 8.59545601530037e-08,
+          "energy": -109.06260565453401,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-06,
+          "requested_noise": 1e-05,
+          "retained_energy": -109.06260478045552,
+          "stage_bond_dimension": 2500,
+          "sweep_index": 1
+        },
+        {
+          "actual_bond_dimension": 2500,
+          "delta_energy": -8.441588761343155e-07,
+          "discarded_weight": 8.993514375112226e-08,
+          "energy": -109.06260649869289,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-06,
+          "requested_noise": 1e-05,
+          "retained_energy": -109.06260543667676,
+          "stage_bond_dimension": 2500,
+          "sweep_index": 2
+        },
+        {
+          "actual_bond_dimension": 2500,
+          "delta_energy": -4.830168620628683e-07,
+          "discarded_weight": 9.988524161930306e-08,
+          "energy": -109.06260698170975,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-06,
+          "requested_noise": 1e-05,
+          "retained_energy": -109.0626055590159,
+          "stage_bond_dimension": 2500,
+          "sweep_index": 3
+        },
+        {
+          "actual_bond_dimension": 2500,
+          "delta_energy": -6.998578783168341e-08,
+          "discarded_weight": 9.753025862226402e-08,
+          "energy": -109.06260705169554,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-06,
+          "requested_noise": 1e-05,
+          "retained_energy": -109.06260565549145,
+          "stage_bond_dimension": 2500,
+          "sweep_index": 4
+        },
+        {
+          "actual_bond_dimension": 2500,
+          "delta_energy": -7.10059282482689e-08,
+          "discarded_weight": 1.0097743906091925e-07,
+          "energy": -109.06260712270146,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-06,
+          "requested_noise": 1e-05,
+          "retained_energy": -109.06260567350671,
+          "stage_bond_dimension": 2500,
+          "sweep_index": 5
+        },
+        {
+          "actual_bond_dimension": 2500,
+          "delta_energy": -3.33386850570605e-07,
+          "discarded_weight": 8.774087294113465e-08,
+          "energy": -109.06260745608832,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-09,
+          "requested_noise": 0.0,
+          "retained_energy": -109.06260658002718,
+          "stage_bond_dimension": 2500,
+          "sweep_index": 6
+        },
+        {
+          "actual_bond_dimension": 2500,
+          "delta_energy": -4.317880666349083e-07,
+          "discarded_weight": 8.931115692278531e-08,
+          "energy": -109.06260788787638,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-09,
+          "requested_noise": 0.0,
+          "retained_energy": -109.06260651211367,
+          "stage_bond_dimension": 2500,
+          "sweep_index": 7
+        },
+        {
+          "actual_bond_dimension": 2500,
+          "delta_energy": -8.895568726074998e-09,
+          "discarded_weight": 8.890685549436525e-08,
+          "energy": -109.06260789677195,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-09,
+          "requested_noise": 0.0,
+          "retained_energy": -109.06260664722782,
+          "stage_bond_dimension": 2500,
+          "sweep_index": 8
+        },
+        {
+          "actual_bond_dimension": 2500,
+          "delta_energy": -1.435756757928175e-08,
+          "discarded_weight": 8.895434100085187e-08,
+          "energy": -109.06260791112952,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-09,
+          "requested_noise": 0.0,
+          "retained_energy": -109.06260652855774,
+          "stage_bond_dimension": 2500,
+          "sweep_index": 9
+        },
+        {
+          "actual_bond_dimension": 2500,
+          "delta_energy": -5.816332304675598e-09,
+          "discarded_weight": 8.922119527822538e-08,
+          "energy": -109.06260791694585,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-09,
+          "requested_noise": 0.0,
+          "retained_energy": -109.0626066570137,
+          "stage_bond_dimension": 2500,
+          "sweep_index": 10
+        },
+        {
+          "actual_bond_dimension": 2500,
+          "delta_energy": -4.998184977011988e-09,
+          "discarded_weight": 8.92347032275277e-08,
+          "energy": -109.06260792194404,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-09,
+          "requested_noise": 0.0,
+          "retained_energy": -109.06260653388495,
+          "stage_bond_dimension": 2500,
+          "sweep_index": 11
+        },
+        {
+          "actual_bond_dimension": 2500,
+          "delta_energy": -3.149978056171676e-09,
+          "discarded_weight": 8.941681490607457e-08,
+          "energy": -109.06260792509401,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-09,
+          "requested_noise": 0.0,
+          "retained_energy": -109.0626066620744,
+          "stage_bond_dimension": 2500,
+          "sweep_index": 12
+        },
+        {
+          "actual_bond_dimension": 2500,
+          "delta_energy": -3.422087502258364e-09,
+          "discarded_weight": 8.944381318524555e-08,
+          "energy": -109.0626079285161,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-09,
+          "requested_noise": 0.0,
+          "retained_energy": -109.06260653743693,
+          "stage_bond_dimension": 2500,
+          "sweep_index": 13
+        },
+        {
+          "actual_bond_dimension": 2500,
+          "delta_energy": -2.4167547962861136e-09,
+          "discarded_weight": 8.957241538176408e-08,
+          "energy": -109.06260793093286,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-09,
+          "requested_noise": 0.0,
+          "retained_energy": -109.06260666151816,
+          "stage_bond_dimension": 2500,
+          "sweep_index": 14
+        },
+        {
+          "actual_bond_dimension": 2500,
+          "delta_energy": -1.2198029253340792e-09,
+          "discarded_weight": 8.954831932335178e-08,
+          "energy": -109.06260793215266,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-09,
+          "requested_noise": 0.0,
+          "retained_energy": -109.06260653600665,
+          "stage_bond_dimension": 2500,
+          "sweep_index": 15
+        },
+        {
+          "actual_bond_dimension": 2500,
+          "delta_energy": -3.3063258797483286e-09,
+          "discarded_weight": 8.968370244870548e-08,
+          "energy": -109.06260793545898,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-09,
+          "requested_noise": 0.0,
+          "retained_energy": -109.0626066639755,
+          "stage_bond_dimension": 2500,
+          "sweep_index": 16
+        },
+        {
+          "actual_bond_dimension": 2500,
+          "delta_energy": -3.661284608824644e-10,
+          "discarded_weight": 8.965283936420081e-08,
+          "energy": -109.06260793582511,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-09,
+          "requested_noise": 0.0,
+          "retained_energy": -109.06260653777717,
+          "stage_bond_dimension": 2500,
+          "sweep_index": 17
+        },
+        {
+          "actual_bond_dimension": 2500,
+          "delta_energy": -2.21601226257917e-09,
+          "discarded_weight": 8.973184616585177e-08,
+          "energy": -109.06260793804113,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-09,
+          "requested_noise": 0.0,
+          "retained_energy": -109.06260666570921,
+          "stage_bond_dimension": 2500,
+          "sweep_index": 18
+        },
+        {
+          "actual_bond_dimension": 2500,
+          "delta_energy": -5.781259915238479e-10,
+          "discarded_weight": 8.971118162082869e-08,
+          "energy": -109.06260793861925,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-09,
+          "requested_noise": 0.0,
+          "retained_energy": -109.06260653902963,
+          "stage_bond_dimension": 2500,
+          "sweep_index": 19
+        },
+        {
+          "actual_bond_dimension": 2500,
+          "delta_energy": -1.3615704119729344e-09,
+          "discarded_weight": 8.979363336705758e-08,
+          "energy": -109.06260793998082,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-09,
+          "requested_noise": 0.0,
+          "retained_energy": -109.06260666733283,
+          "stage_bond_dimension": 2500,
+          "sweep_index": 20
+        },
+        {
+          "actual_bond_dimension": 2500,
+          "delta_energy": -1.2049099495925475e-09,
+          "discarded_weight": 8.977133108446014e-08,
+          "energy": -109.06260794118573,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-09,
+          "requested_noise": 0.0,
+          "retained_energy": -109.06260654096613,
+          "stage_bond_dimension": 2500,
+          "sweep_index": 21
+        },
+        {
+          "actual_bond_dimension": 2500,
+          "delta_energy": -1.0950316209346056e-09,
+          "discarded_weight": 8.982105368337045e-08,
+          "energy": -109.06260794228076,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-09,
+          "requested_noise": 0.0,
+          "retained_energy": -109.06260667397873,
+          "stage_bond_dimension": 2500,
+          "sweep_index": 22
+        },
+        {
+          "actual_bond_dimension": 2500,
+          "delta_energy": -6.4280811784556136e-09,
+          "discarded_weight": 8.981073452354875e-08,
+          "energy": -109.06260794870884,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-09,
+          "requested_noise": 0.0,
+          "retained_energy": -109.0626065476762,
+          "stage_bond_dimension": 2500,
+          "sweep_index": 23
+        },
+        {
+          "actual_bond_dimension": 2500,
+          "delta_energy": -8.189431355276611e-10,
+          "discarded_weight": 8.985044130460559e-08,
+          "energy": -109.06260794952779,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-09,
+          "requested_noise": 0.0,
+          "retained_energy": -109.0626066760668,
+          "stage_bond_dimension": 2500,
+          "sweep_index": 24
+        }
+      ],
+      "wall_time_s": 53595.473
     }
   ],
   "git_sha": "f1be38b8feec866f06d78c5e1185cc51d43a0c5b",
@@ -1318,7 +1622,7 @@
     "ram_bytes": 540384096256
   },
   "instance": "n2_R_0.9000",
-  "latest_variational_energy": -109.0625994783319,
+  "latest_variational_energy": -109.06260667606679,
   "mps_location": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/refinement_20261001/0p90/scratch::KET",
   "mps_manifest": null,
   "mps_tag": "KET",
@@ -1326,7 +1630,7 @@
   "n_electrons": 14,
   "n_sites": 28,
   "n_threads": 18,
-  "optimization_converged": false,
+  "optimization_converged": true,
   "orbital_symmetries": [
     0,
     0,
@@ -1390,20 +1694,21 @@
   ],
   "ordering_method": "fiedler",
   "ordering_sha256": "e84f2d66b2b52d32e763e7e7d410fbf1679d5226fada76d5e8483a671d3a7472",
-  "peak_rss_bytes": 44620152832,
-  "peak_scratch_bytes": 7586701023,
-  "persisted_checkpoint_energy": -109.0625994783319,
+  "peak_rss_bytes": 21068210176,
+  "peak_scratch_bytes": 33443535651,
+  "persisted_checkpoint_energy": -109.06260667606679,
   "persisted_checkpoint_path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/refinement_20261001/0p90/result.json",
   "point_group": "c1",
-  "replay_tolerance_eh": null,
-  "replayed_checkpoint_energy": null,
+  "replay_tolerance_eh": 1e-08,
+  "replayed_checkpoint_energy": -109.0626066760668,
   "representation_converged": false,
   "requested_bond_dimensions": [
     250,
     500,
     1000,
     1500,
-    2000
+    2000,
+    2500
   ],
   "reverse_bond_dimensions": [],
   "reverse_stages": [],
@@ -1417,13 +1722,14 @@
     "psutil": "7.2.2",
     "pyblock2": null
   },
-  "status": "prepared",
+  "status": "complete",
   "symmetry": "SU2",
   "traceback": null,
   "two_s": 0,
-  "wall_time_s": 33595.77,
+  "wall_time_s": 53987.41,
   "warnings": [
-    "Derived restart: original source_result.json and byte-checked source tensors are preserved independently."
+    "Derived restart: original source_result.json and byte-checked source tensors are preserved independently.",
+    "Resumed from existing checkpoint and scratch MPS; configuration schedule may have been extended"
   ],
-  "zero_noise_spread": 0.006139990644214777
+  "zero_noise_spread": 0.006146210132499164
 }

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "generated_by": "scripts/certification/validate_project_state.py",
-  "last_reviewed": "2026-10-01",
+  "last_reviewed": "2026-10-02",
   "policy": {
     "energy_units": "Eh",
     "lower_energy_is_better": true,
@@ -167,22 +167,22 @@
             "source": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/122"
           },
           "our_best_variational": {
-            "energy_eh": -109.0625994783319,
-            "method": "DMRG M2000; fresh retained-state replay verified; not an exact ground-state certificate",
-            "bond_dimension": 2000,
-            "discarded_weight": 1.6978388221532007e-07,
+            "energy_eh": -109.0626066760668,
+            "method": "DMRG M2500; independent retained-state replay; fixed-M solver gate passed",
+            "bond_dimension": 2500,
+            "discarded_weight": 8.985044130460559e-08,
             "optimization_converged": true,
             "representation_converged": false,
             "certified": false,
             "scientific_label": "VALIDATED",
-            "result_path": "results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/result.json",
+            "result_path": "results/n2_phase2/production/refinement_20261001/0p90/result.json",
             "mps_available": true,
-            "resource_record": "results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/result.json",
+            "resource_record": "results/n2_phase2/production/refinement_20261001/0p90/result.json",
             "ordering_sha256": "e84f2d66b2b52d32e763e7e7d410fbf1679d5226fada76d5e8483a671d3a7472",
             "source_ordering_sha256": "e84f2d66b2b52d32e763e7e7d410fbf1679d5226fada76d5e8483a671d3a7472",
-            "independent_replay_energy_eh": -109.0625994783319,
+            "independent_replay_energy_eh": -109.0626066760668,
             "replay_energy_match": true,
-            "replay_report": "results/n2_phase2/production/corrective_campaign_20260929/CERTIFICATE_0p90.json"
+            "replay_report": "results/n2_phase2/production/refinement_20261001/0p90/REPLAY_RECOVERY_CERTIFICATE.json"
           }
         },
         "1.00A": {
@@ -537,9 +537,9 @@
         "wavefunction_or_vector": true,
         "evidence": "results/n2_phase2/production/corrective_campaign_20260929/CERTIFICATE_3p00.json"
       },
-      "current_state": "two_fresh_anchors_replay_verified_refinement_prepared",
-      "current_blocker": "Fresh 0.90A and 3.00A checkpoints replay with zero energy difference. 0.90A optimization converged; 3.00A remains unconverged. Neither beats its recorded HCI reference or establishes bond-dimension convergence. Historical nine-point tensors are absent.",
-      "next_experiment": "Prepare isolated M2000-to-M2500 anchor restarts with measured thread calibration, two-NUMA-node memory allocations, 180 GiB per-job RSS guards, bounded sweeps, and independent replay. Launch only after the prepared plan is reviewed.",
+      "current_state": "M2500_0p90_replay_verified_3p00_running",
+      "current_blocker": "0.90A M2500 retained energy replays and lies 6.276 microhartree below recorded HCI; bond-dimension convergence is not established. 3.00A remains in its capped M2500 run without a final replayed energy; the 18-hour guard expires 2026-10-02 at 12:42 Singapore time.",
+      "next_experiment": "Archive the verified 0.90A M2500 state. After the bounded 3.00A run ends, preserve and independently replay its best available checkpoint, explicitly labelling any incomplete stage, before considering a small zero-noise continuation. Benchmark actual sweep scaling before larger-M or full-curve expansion.",
       "resources": {
         "hpc": {
           "used": true,
