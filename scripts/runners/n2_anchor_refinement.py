@@ -105,7 +105,8 @@ def replay(directory, cores, nodes, threads, out_name):
     out = directory / out_name
     cmd = ["numactl", "--all", f"--physcpubind={cores}", f"--interleave={nodes}",
            PYTHON, str(ROOT / "chemistry/validate/run_n2_analysis.py"),
-           "--results-dir", str(directory), "--replay-only", "--out-dir", str(out)]
+           "--results-dir", str(directory), "--replay-only", "--stack-memory-gb", "32",
+           "--out-dir", str(out)]
     t = time.monotonic()
     with (directory / f"{out_name}.log").open("w") as log:
         subprocess.run(cmd, env=environment(threads), stdout=log, stderr=subprocess.STDOUT,

@@ -109,7 +109,7 @@ This repository also tracks 2Fe–2S and 4Fe–4S. The generated headline summar
 | System | Our best result (Eh) | Classical reference (Eh) | Difference (mHa) | Scientific label |
 |---|---:|---:|---:|---|
 | 2Fe-2S | -116.605608991228 | -116.605425000000 | -0.183991 | CERTIFIED |
-| N2 3.00 A | -108.961447504370 | -108.961496200000 | 0.048696 | VALIDATED |
+| N2 3.00 A | -108.961482845823 | -108.961496200000 | 0.013354 | VALIDATED |
 | 4Fe-4S | -327.042702321164 | -327.175000000000 | 132.297679 | VALIDATED |
 <!-- GENERATED:HEADLINE_RESULTS:END -->
 

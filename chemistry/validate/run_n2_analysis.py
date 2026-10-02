@@ -85,6 +85,8 @@ def parse_args() -> argparse.Namespace:
         type=Path,
         help="Artifact directory (default: beside result.json)",
     )
+    parser.add_argument("--stack-memory-gb", type=float, default=8,
+                        help="block2 replay memory arena in decimal GB (default: 8)")
     parser.add_argument(
         "--replay-only",
         action="store_true",
@@ -168,7 +170,9 @@ def validate_metadata(meta: dict, args: argparse.Namespace) -> tuple[Path, Path]
     return fcidump, scratch
 
 
-def reopen_mps(meta: dict, fcidump: Path, scratch: Path):
+def reopen_mps(meta: dict, fcidump: Path, scratch: Path, *, stack_mem_gb: float = 8):
+    if not np.isfinite(stack_mem_gb) or stack_mem_gb <= 0:
+        raise ValueError("Replay stack memory must be finite and positive")
     # Imported only after all cheap guards have passed.
     from pyblock2.driver.core import DMRGDriver, SymmetryTypes
 
@@ -184,7 +188,7 @@ def reopen_mps(meta: dict, fcidump: Path, scratch: Path):
         scratch=str(scratch),
         symm_type=symmetry_type,
         n_threads=int(meta.get("n_threads", 1)),
-        stack_mem=int(8e9),
+        stack_mem=int(stack_mem_gb * 1e9),
     )
     driver.read_fcidump(
         filename=str(fcidump),
@@ -369,7 +373,7 @@ def main() -> None:
         return
 
     print("Loading retained MPS (no optimization sweeps will be run)...")
-    driver, ket = reopen_mps(meta, fcidump, scratch)
+    driver, ket = reopen_mps(meta, fcidump, scratch, stack_mem_gb=args.stack_memory_gb)
 
     replayed_energy = None
     replay_warning = None

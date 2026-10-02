@@ -1,5 +1,7 @@
 # N2 Status
 
+> Historical status snapshot dated 2026-08-29. Its memory limits, active-job labels and blocker diagnoses do not describe the October server campaign. See [current N₂ status](../../research/n2/STATUS.md) and [refinement audit](../../research/n2/phase2/production/REFINEMENT_20261001_REVIEW.md). Preserved as historical evidence.
+
 **Benchmark:** [QAT issue 188](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/188) — N2 / cc-pVDZ (14e, 28o) dissociation curve
 **Status:** `BLOCKED_ON_PROVENANCE`
 **Last updated:** 2026-08-29

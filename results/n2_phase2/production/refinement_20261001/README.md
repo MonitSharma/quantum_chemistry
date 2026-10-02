@@ -1,6 +1,6 @@
 # N2 M2500 overnight refinement — prepared 1 October 2026
 
-Production has not been launched. This is a separate, frozen M2500 experiment; the historical n2_production_v1 profile is unchanged.
+Production launched 2026-10-01 at 18:42 Singapore and finished 2026-10-02 at 12:43 Singapore. 0.90 Å completed; 3.00 Å was interrupted by the runtime cap. Both retained states now have independent evaluation evidence. See [the final review](../../../../research/n2/phase2/production/REFINEMENT_20261001_REVIEW.md). The preparation protocol below remains the frozen historical plan; it is not an instruction to relaunch this campaign.
 
 The two independently replayed M2000 states are copied into isolated directories. Source result bytes and scratch tensors are hash-checked before and after copying. The runner requires a compatible warm start and cannot silently initialize a random state.
 
@@ -35,7 +35,7 @@ cd /home/hclau/quantum_chemistry_n2
 
 Launch detaches a nohup controller; it launches nohup workers in separate process groups, saves controller.pid, 0p90.pid, 3p00.pid and dedicated logs, and repeats source/resource checks immediately before production. A prior PID/status/lock blocks automatic duplicate launch. No SSH session needs to remain connected.
 
-## Tomorrow's inspection
+## Outcome inspection
 
 Read CAMPAIGN_STATUS.json for PIDs, exit codes, stop reasons and peaks. Read 0p90/FINAL_SUMMARY.json and3p00/FINAL_SUMMARY.json for independently replayed energy, gain over M2000, gap against recorded HCI and optimization convergence. Missing summary means no final verified result yet; a successful exit is not proof of exact ground-state or bond-dimension convergence.
 

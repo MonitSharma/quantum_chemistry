@@ -1,5 +1,16 @@
 # N₂ dissociation results
 
+## Current anchor results (2026-10-02)
+
+| Geometry | Retained-state energy (Eh) | Difference from recorded HCI (µHa) | Status |
+|---:|---:|---:|---|
+| 0.90 Å | -109.062606676067 | -6.2761 | M2500 completed; independent replay passed; fixed-M solver gate passed |
+| 3.00 Å | -108.961482845823 | +13.3542 | M2500 interrupted after 21/24 sweeps; BEST state evaluated twice |
+
+[Audit protocol, evidence and limitations](phase2/production/REFINEMENT_20261001_REVIEW.md). Both are finite-M retained-state results. Optimizer Ritz values are not interchangeable with retained-state expectation values. The 3.00 Å stage is incomplete; its best-sweep index and discarded weight are unknown. Exact ground-state and full-curve certification remain unestablished.
+
+The sections below preserve historical calculations and replay failures. Their running/partial labels describe those archived snapshots, not current jobs. Historical optimizer energies are not independently verified retained-state bounds.
+
 All tables use the accepted external classical HCI value at the same geometry as the reference for `Δ ref`. The programme does not yet have a single certified result across all nine geometries.
 
 ## 1. External reference results
@@ -29,8 +40,8 @@ All tables use the accepted external classical HCI value at the same geometry as
 
 | Method | Energy (Ha) | Δ ref (mHa) | Variational? | Converged? | Scale | Runtime | Status |
 |---|---:|---:|---|---|---|---|---|
-| DMRG / MPS HPC run, 3.00 Å | **−108.9614568676** | +0.039 | Yes | No | M=2000 | 6h47m wall; 54.1 GiB RSS | Exploratory; live-hash run; replay −108.9614476662 |
-| DMRG / MPS HPC run, 2.00 Å | −108.9851329122 | — | Yes | No | M=2000 | 5h11m wall; 48.0 GiB RSS | Exploratory; live-hash run |
+| DMRG / MPS HPC run, 3.00 Å | **−108.9614568676** | +0.039 | Optimizer value; retained bound unverified | No | M=2000 | 6h47m wall; 54.1 GiB RSS | Exploratory; live-hash run; replay −108.9614476662 |
+| DMRG / MPS HPC run, 2.00 Å | −108.9851329122 | — | Optimizer value; retained bound unverified | No | M=2000 | 5h11m wall; 48.0 GiB RSS | Exploratory; live-hash run |
 
 ### Original production snapshots
 
@@ -53,7 +64,7 @@ energies.
 
 The nine retained checkpoints were independently loaded and evaluated without
 optimization sweeps. Hamiltonian, sector, and ordering checks passed for every
-geometry. Every source/checkpoint energy comparison fails the `1e-8 Ha`
+geometry. In this historical nine-checkpoint campaign, every source/checkpoint energy comparison fails the `1e-8 Ha`
 match gate, so all results remain exploratory.
 
 | Geometry | Replayed energy (Ha) | QAT HCI (Ha) | Delta HCI (mHa) | Source energy (Ha) | Match | Status |
@@ -74,7 +85,7 @@ match gate, so all results remain exploratory.
 |---|---:|---:|---|---|---|---|---|
 | TrimCI, 3.00 Å | −108.9187268912 | +42.769 | Yes | No | K=10,000 | Not recorded | Current exploratory result |
 
-## 4. DMRG calculations
+## 4. Historical DMRG calculations
 
 The 2.00 Å and 3.00 Å DMRG/MPS records are live-hash exploratory runs. They include sweep histories and resource metadata, but neither is converged or certified, and they do not establish a complete nine-geometry curve.
 

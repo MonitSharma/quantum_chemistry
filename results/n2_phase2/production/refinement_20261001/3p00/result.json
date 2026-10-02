@@ -1,10 +1,11 @@
 {
   "analysis_files": {
+    "interrupted_best_checkpoint_audit": "results/n2_phase2/production/refinement_20261001/3p00/interrupted_checkpoint_audit/AUDIT_REPORT.json",
     "warm_start_manifest": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/refinement_20261001/3p00/CLONE_MANIFEST.json"
   },
-  "best_sweep_energy": -108.96145645362695,
-  "best_sweep_index": 17,
-  "best_sweep_stage_bond_dimension": 2000,
+  "best_sweep_energy": null,
+  "best_sweep_index": null,
+  "best_sweep_stage_bond_dimension": null,
   "completed_bond_dimensions": [
     250,
     500,
@@ -12,7 +13,7 @@
     1500,
     2000
   ],
-  "config_hash": "4093d0f4561f7632a4f9ce0019c5f4c2123077f4abe9155a2543fca340b984bf",
+  "config_hash": "bf95b16e5af6142b03498692c55b3d7f8bddba00e03b686d6d0d0830e77b5480",
   "continuation_events": [
     {
       "block": 1,
@@ -39,12 +40,12 @@
     "OPENBLAS_NUM_THREADS": "1",
     "VECLIB_MAXIMUM_THREADS": "1"
   },
-  "error_message": null,
+  "error_message": "Controller terminated during sweep 22 after its 18-hour cap.",
   "extrapolation": null,
-  "failure_reason": null,
+  "failure_reason": "runtime_guard_interrupted_M2500",
   "fcidump_path": "/home/hclau/quantum_chem/weekend_budget_sqd/inputs/hamiltonians/n2_ccpvdz/n2_3-00_14e_28o.fcidump",
   "fcidump_sha256": "ec6ce6eff33f73f521004a919fcbd8e2d38601fa0df44892529ce306a3862d0e",
-  "final_in_memory_energy": -108.96145645074934,
+  "final_in_memory_energy": null,
   "final_variational_energy": null,
   "forward_stages": [
     {
@@ -1584,9 +1585,9 @@
     "ram_bytes": 540384096256
   },
   "instance": "n2_R_3.0000",
-  "latest_variational_energy": -108.9614475043703,
+  "latest_variational_energy": null,
   "mps_location": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/refinement_20261001/3p00/scratch::KET",
-  "mps_manifest": null,
+  "mps_manifest": {},
   "mps_tag": "KET",
   "multiplicity": 1,
   "n_electrons": 14,
@@ -1658,7 +1659,7 @@
   "ordering_sha256": "3b8d39ec80348e9268da6731f6a9eb8ea0a31a76b0ac4c1c93709acf8c707f60",
   "peak_rss_bytes": 34275012608,
   "peak_scratch_bytes": 8587976797,
-  "persisted_checkpoint_energy": -108.9614475043703,
+  "persisted_checkpoint_energy": null,
   "persisted_checkpoint_path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/refinement_20261001/3p00/result.json",
   "point_group": "c1",
   "replay_tolerance_eh": null,
@@ -1669,7 +1670,8 @@
     500,
     1000,
     1500,
-    2000
+    2000,
+    2500
   ],
   "reverse_bond_dimensions": [],
   "reverse_stages": [],
@@ -1683,14 +1685,16 @@
     "psutil": "7.2.2",
     "pyblock2": null
   },
-  "status": "prepared",
+  "status": "partial",
   "symmetry": "SU2",
   "traceback": null,
   "two_s": 0,
   "wall_time_s": 28802.745,
   "warnings": [
     "Resumed from existing checkpoint and scratch MPS; configuration schedule may have been extended",
-    "Derived restart: original source_result.json and byte-checked source tensors are preserved independently."
+    "Derived restart: original source_result.json and byte-checked source tensors are preserved independently.",
+    "Resumed from existing checkpoint and scratch MPS; configuration schedule may have been extended",
+    "Top-level energies and MPS manifest invalidated: they were written for completed M2000 before the working KET was modified by interrupted M2500. Only KET_BEST has the separate audit. Completed stage histories and raw pre-audit metadata remain archived."
   ],
   "zero_noise_spread": 0.06614213407952718
 }

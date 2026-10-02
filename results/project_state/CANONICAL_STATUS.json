@@ -447,26 +447,49 @@
             "source": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/115"
           },
           "our_best_variational": {
-            "energy_eh": -108.9614475043703,
-            "method": "DMRG M2000; fresh retained-state replay verified; not an exact ground-state certificate",
-            "bond_dimension": 2000,
-            "discarded_weight": 1.059505454911382e-06,
+            "energy_eh": -108.96148284582338,
+            "method": "DMRG M2500 KET_BEST; interrupted-stage state audited twice",
+            "bond_dimension": 2500,
+            "discarded_weight": null,
             "optimization_converged": false,
             "representation_converged": false,
             "certified": false,
             "scientific_label": "VALIDATED",
-            "result_path": "results/n2_phase2/production/corrective_campaign_20260929/anchor_3p00/R3p0000/fiedler_seed1234/result.json",
+            "result_path": "results/n2_phase2/production/refinement_20261001/3p00/FINAL_SUMMARY.json",
             "mps_available": true,
-            "resource_record": "results/n2_phase2/production/corrective_campaign_20260929/anchor_3p00/R3p0000/fiedler_seed1234/result.json",
+            "resource_record": "results/n2_phase2/production/refinement_20261001/CAMPAIGN_STATUS.json",
             "ordering_sha256": "3b8d39ec80348e9268da6731f6a9eb8ea0a31a76b0ac4c1c93709acf8c707f60",
             "source_ordering_sha256": "3b8d39ec80348e9268da6731f6a9eb8ea0a31a76b0ac4c1c93709acf8c707f60",
-            "independent_replay_energy_eh": -108.9614475043703,
-            "replay_energy_match": true,
-            "replay_report": "results/n2_phase2/production/corrective_campaign_20260929/CERTIFICATE_3p00.json"
-          }
+            "independent_replay_energy_eh": -108.96148284582338,
+            "replay_energy_match": null,
+            "replay_report": "results/n2_phase2/production/refinement_20261001/3p00/interrupted_checkpoint_audit/AUDIT_REPORT.json",
+            "completed_top_stage": false,
+            "note": "VALIDATED describes retained-state evaluation only. No saved M2500 stage energy exists for an optimizer/checkpoint match gate.",
+            "repeat_evaluation_match": true
+          },
+          "historical_project_results": [
+            {
+              "bond_dimension": 2000,
+              "certified": false,
+              "discarded_weight": 1.059505454911382e-06,
+              "energy_eh": -108.9614475043703,
+              "independent_replay_energy_eh": -108.9614475043703,
+              "method": "DMRG M2000; fresh retained-state replay verified; not an exact ground-state certificate",
+              "mps_available": true,
+              "optimization_converged": false,
+              "ordering_sha256": "3b8d39ec80348e9268da6731f6a9eb8ea0a31a76b0ac4c1c93709acf8c707f60",
+              "replay_energy_match": true,
+              "replay_report": "results/n2_phase2/production/corrective_campaign_20260929/CERTIFICATE_3p00.json",
+              "representation_converged": false,
+              "resource_record": "results/n2_phase2/production/corrective_campaign_20260929/anchor_3p00/R3p0000/fiedler_seed1234/result.json",
+              "result_path": "results/n2_phase2/production/corrective_campaign_20260929/anchor_3p00/R3p0000/fiedler_seed1234/result.json",
+              "scientific_label": "VALIDATED",
+              "source_ordering_sha256": "3b8d39ec80348e9268da6731f6a9eb8ea0a31a76b0ac4c1c93709acf8c707f60"
+            }
+          ]
         }
       },
-      "display_name": "N\u2082 dissociation programme",
+      "display_name": "N₂ dissociation programme",
       "hamiltonian_id": "n2_ccpvdz_geometry_family",
       "fcidump": {
         "canonical_path": null,
@@ -503,7 +526,7 @@
           "scientific_label": "VALIDATED",
           "geometry_angstrom": 3.0,
           "issue": 188,
-          "source": "https://github.com/Quantinuum/quantinuum-challenge/issues/188"
+          "source": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/188"
         },
         "quantum_hybrid": {
           "method": "HI-VQE",
@@ -511,7 +534,7 @@
           "scientific_label": "VALIDATED",
           "geometry_angstrom": 3.0,
           "issue": 115,
-          "source": "https://github.com/Quantinuum/quantinuum-challenge/issues/115"
+          "source": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/115"
         }
       },
       "best_known_literature": {
@@ -528,22 +551,22 @@
         "evidence": null
       },
       "our_best_exploratory": {
-        "energy_eh": -108.9614475043703,
-        "method": "DMRG M2000 at 3.00A with fresh retained-state replay",
+        "energy_eh": -108.96148284582338,
+        "method": "DMRG M2500 at 3.00A; audited interrupted retained state",
         "scientific_label": "VALIDATED",
         "variational": true,
         "converged": false,
         "residual": null,
         "wavefunction_or_vector": true,
-        "evidence": "results/n2_phase2/production/corrective_campaign_20260929/CERTIFICATE_3p00.json"
+        "evidence": "results/n2_phase2/production/refinement_20261001/3p00/interrupted_checkpoint_audit/AUDIT_REPORT.json"
       },
-      "current_state": "M2500_0p90_replay_verified_3p00_running",
-      "current_blocker": "0.90A M2500 retained energy replays and lies 6.276 microhartree below recorded HCI; bond-dimension convergence is not established. 3.00A remains in its capped M2500 run without a final replayed energy; the 18-hour guard expires 2026-10-02 at 12:42 Singapore time.",
-      "next_experiment": "Archive the verified 0.90A M2500 state. After the bounded 3.00A run ends, preserve and independently replay its best available checkpoint, explicitly labelling any incomplete stage, before considering a small zero-noise continuation. Benchmark actual sweep scaling before larger-M or full-curve expansion.",
+      "current_state": "M2500_anchors_replayed_3p00_stage_interrupted",
+      "current_blocker": "Both anchor states are independently evaluated. 0.90A passes its fixed-M solver gate but lacks bond-dimension convergence. 3.00A stopped after 21/24 sweeps at the 18-hour guard; its saved BEST state is validated, but the M2500 stage is incomplete. Neither state is an exact-ground-state certificate; seven other geometries retain historical replay mismatches.",
+      "next_experiment": "Continue a byte-verified copy of the audited 3.00A BEST state with a small bounded zero-noise M2500 run, saving per-sweep retained energies and an independent final replay. Measure actual sweep scaling before larger M; test bond-dimension convergence and repair remaining geometry replay mismatches before curve-wide claims.",
       "resources": {
         "hpc": {
           "used": true,
-          "summary": "Corrective campaign completed 2026-09-30. Fresh two-anchor replay verified. M2500 resource plan prepared separately; historical M2000 profile remains unchanged."
+          "summary": "Two M2500 anchors ran with 18 threads each. Controller peaks: 111.30 GiB (0.90A), 127.35 GiB (3.00A); 180 GiB caps. 3.00A hit the 18-hour guard. Subsequent audit ran evaluations only; no production restart."
         },
         "qpu": {
           "used": false,

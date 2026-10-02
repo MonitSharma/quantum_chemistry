@@ -1,0 +1,16 @@
+{
+  "review_date": "2026-10-02",
+  "pytest": {
+    "command": "python -m pytest -q tests/test_project_state.py tests/test_research_portfolio.py tests/test_dmrg_continuation.py chemistry/validate/test_n2_hpc_profile.py",
+    "passed": 28,
+    "skipped": 1
+  },
+  "canonical_state_validation": "PASS",
+  "scoped_evidence_links": "PASS",
+  "git_diff_check": "PASS",
+  "incomplete_top_stage_guard": "PASS",
+  "source_tensor_integrity": "PASS",
+  "raw_pre_audit_metadata_integrity": "PASS",
+  "two_fresh_process_energy_difference_eh": 0.0,
+  "new_production_launched": false
+}

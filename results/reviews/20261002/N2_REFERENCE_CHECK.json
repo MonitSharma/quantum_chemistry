@@ -1,0 +1,31 @@
+{
+  "checked_date": "2026-10-02",
+  "scope": "Issue-body values served by the web reader; not a comprehensive or uncached survey of latest records.",
+  "references": [
+    {
+      "geometry_angstrom": 0.9,
+      "method": "HCI",
+      "hamiltonian_id": "n2_0-90_14e_28o",
+      "energy_eh": -109.0626004,
+      "classical_runtime_s": 1609.38,
+      "classical_cores": 4480,
+      "source": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/195"
+    },
+    {
+      "geometry_angstrom": 3.0,
+      "method": "HCI",
+      "hamiltonian_id": "n2_3-00_14e_28o",
+      "energy_eh": -108.9614962,
+      "classical_runtime_s": 4844.57,
+      "classical_cores": 4480,
+      "source": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/188"
+    },
+    {
+      "geometry_angstrom": 3.0,
+      "method": "HI-VQE",
+      "hamiltonian_id": "n2_3-00_14e_28o",
+      "energy_eh": -108.9612287,
+      "source": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/115"
+    }
+  ]
+}

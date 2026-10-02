@@ -6,23 +6,23 @@ This programme follows CAS(14e,28o) N2 from 0.80 A to 3.00 A. Each geometry has 
 
 ## Geometry overview
 
-| R (A) | FCIDUMP SHA | QAT HCI | QAT HI-VQE | Our recorded/current | Status |
+| R (A) | FCIDUMP SHA | Recorded QAT HCI | Recorded QAT HI-VQE | Current retained-state energy (Eh) | Status |
 |---:|---|---:|---:|---:|---|
-| 0.80 | `b746f434...` | -108.6659613 | -108.6659061 | -108.6659408354 | EXPLORATORY; replay mismatch |
-| 0.90 | `3c45f4fc...` | -109.0626004 | -109.0625337 | -109.0625994822 | EXPLORATORY; replay mismatch |
-| 1.00 | `1a5dcc82...` | -109.2323757 | -109.2322559 | -109.2323403098 | EXPLORATORY; replay mismatch |
-| 1.10 | `af0a4908...` | -109.2811222 | -109.2810451 | -109.2810750718 | EXPLORATORY; replay mismatch |
-| 1.20 | `56d5e824...` | -109.2685746 | -109.2684836 | -109.2685163866 | EXPLORATORY; replay mismatch |
-| 1.50 | `1a9e570d...` | -109.1285470 | -109.1284202 | -109.1284588166 | EXPLORATORY; replay mismatch |
-| 2.00 | `f36afb43...` | -108.9851887 | -108.9849804 | -108.9851195621 | EXPLORATORY; replay mismatch |
-| 2.50 | `373ed359...` | -108.9641991 | -108.9640293 | -108.9641580445 | EXPLORATORY; replay mismatch |
-| 3.00 | `ec6ce6ef...` | -108.9614962 | -108.9612287 | -108.9614475463 | EXPLORATORY; replay mismatch |
+| 0.80 | `b746f434...` | -108.6659613 | -108.6659061 | -108.665940835417 | Historical exploratory; source/replay mismatch |
+| 0.90 | `3c45f4fc...` | -109.0626004 | -109.0625337 | -109.062606676067 | Retained replay verified; fixed-M solver gate passed |
+| 1.00 | `1a5dcc82...` | -109.2323757 | -109.2322559 | -109.232340309789 | Historical exploratory; source/replay mismatch |
+| 1.10 | `af0a4908...` | -109.2811222 | -109.2810451 | -109.281075071770 | Historical exploratory; source/replay mismatch |
+| 1.20 | `56d5e824...` | -109.2685746 | -109.2684836 | -109.268516386610 | Historical exploratory; source/replay mismatch |
+| 1.50 | `1a9e570d...` | -109.1285470 | -109.1284202 | -109.128458816560 | Historical exploratory; source/replay mismatch |
+| 2.00 | `f36afb43...` | -108.9851887 | -108.9849804 | -108.985119562124 | Historical exploratory; source/replay mismatch |
+| 2.50 | `373ed359...` | -108.9641991 | -108.9640293 | -108.964158044484 | Historical exploratory; source/replay mismatch |
+| 3.00 | `ec6ce6ef...` | -108.9614962 | -108.9612287 | -108.961482845823 | Retained state audited twice; stage interrupted |
 
-The QAT HCI references are issues #188-#196 and the HI-VQE references are issues #115-#123. The table now reports independently replayed retained-checkpoint energies. All nine replay energy-match gates fail at the `1e-8 Ha` tolerance, so these remain exploratory and no point is certified.
+Updated 2026-10-02. [Anchor audit and claim boundaries](phase2/production/REFINEMENT_20261001_REVIEW.md). The two current anchors supersede their historical curve checkpoints. No geometry is certified as an exact ground state. Comparisons use the repository reference ledger at the same geometry; a lower finite-M energy does not prove exactness or a runtime advantage.
 
-## Curated overview figures
+## Historical curve figures
 
-The curve shows the nine geometry-matched HCI and HI-VQE references alongside the retained-checkpoint MPS replay values. The error view resolves their small differences relative to HCI. Both are generated from the canonical geometry records with [`build_n2_readme_figures.py`](../../scripts/reporting/build_n2_readme_figures.py); they are reporting figures, not new calculations.
+These figures predate the October anchor refinement and remain historical. The current values are in the table above. The curve shows the nine geometry-matched HCI and HI-VQE references alongside the retained-checkpoint MPS replay values. The error view resolves their small differences relative to HCI. Both are generated from the canonical geometry records with [`build_n2_readme_figures.py`](../../scripts/reporting/build_n2_readme_figures.py); they are reporting figures, not new calculations.
 
 ![N₂ dissociation curve with geometry-matched reference and exploratory MPS values](figures/readme_n2_curve.svg)
 
