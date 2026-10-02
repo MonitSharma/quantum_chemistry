@@ -1,0 +1,17 @@
+{
+  "pid": 4099016,
+  "command": [
+    "nohup",
+    "/home/hclau/quantum_chemistry/.venv/bin/python",
+    "-u",
+    "/home/hclau/quantum_chemistry_n2/results/reviews/20261002/n2_followup_campaign.py",
+    "--controller"
+  ],
+  "launched_utc": "2026-10-02T07:40:24.947858+00:00",
+  "execution_commit": "c74ca004e71e88a95c7b4b574bfd93c2aff3958d",
+  "plan_sha256": "36dc7bef81200da75fa90798c27554515b0e024ebbe4bb17db50404ee0b521d1",
+  "script_sha256": "aea1290432a8a21726dbb23b905e666eb5173eb32df9ca4fa06896bb8314cb87",
+  "detached_session": true,
+  "stdin": "DEVNULL",
+  "log": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/followup_20261002/controller.log"
+}

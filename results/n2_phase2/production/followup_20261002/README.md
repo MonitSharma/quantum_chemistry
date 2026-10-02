@@ -1,6 +1,6 @@
 # N₂ detached follow-up — 2 October 2026
 
-Status: prepared and validated; production launch is recorded separately in LAUNCH_RECEIPT.json.
+Status: launched with nohup on 2026-10-02 at 15:40 Singapore (07:40 UTC). Controller PID 4099016. A new SSH session verified both worker processes, detached session IDs, SIGHUP handling and physical-core thread affinity. This is a launch-time record; read CAMPAIGN_STATUS.json for current progress.
 
 ## Scope and sequence
 
@@ -40,3 +40,6 @@ Read CAMPAIGN_STATUS.json, controller_0p90.log, controller_3p00.log and per-job 
 - [Historical Hamiltonian search](FCIDUMP_SEARCH_AUDIT.json)
 - [Seven-geometry evidence search](SEVEN_GEOMETRY_EVIDENCE_AUDIT.json)
 - [Workflow implementation](../../../../results/reviews/20261002/n2_followup_campaign.py)
+
+- [Launch receipt](LAUNCH_RECEIPT.json)
+- [Independent SSH-session detach verification](LAUNCH_VERIFICATION.json)

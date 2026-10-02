@@ -11,9 +11,9 @@
 | Scientific label | `VALIDATED` |
 | Variational | True |
 | Converged | False |
-| Current state | `followup_prepared_M2500_continuation_M3000_gated` |
+| Current state | `followup_running_M2500_continuation_M3000_gated` |
 | Current blocker | Anchor checkpoints are verified; fixed-M and bond-dimension convergence remain incomplete. Seven historical geometry checkpoint tensor sets and historical FCIDUMP bytes were not found on the current server. Those audits remain blocked by missing source evidence. |
-| Next experiment | Launch the prepared detached lanes: 0.90A M3000; 3.00A actual-sweep thread benchmark, eight zero-noise M2500 sweeps, then M3000 only after replay and retained-stability gates. Inspect final state evaluations and bounded resource outcomes; recover missing historical bytes before repairing the older curve records. |
+| Next experiment | Inspect the detached follow-up campaign launched 2026-10-02: 0.90A M3000; 3.00A actual-sweep thread benchmark, eight zero-noise M2500 sweeps, then M3000 only after replay and retained-stability gates. Review final state evaluations and bounded resource outcomes; recover missing historical bytes before repairing the older curve records. |
 
 | Promotion scope | Scientific label | Packaging status | Artifacts |
 |---|---|---|---:|

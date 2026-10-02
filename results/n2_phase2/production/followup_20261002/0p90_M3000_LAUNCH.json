@@ -1,0 +1,19 @@
+{
+  "command": [
+    "nohup",
+    "numactl",
+    "--all",
+    "--physcpubind=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17",
+    "--interleave=0,1",
+    "/home/hclau/quantum_chemistry/.venv/bin/python",
+    "-u",
+    "/home/hclau/quantum_chemistry_n2/results/reviews/20261002/n2_followup_campaign.py",
+    "--worker",
+    "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/followup_20261002/0p90_M3000/JOB.json"
+  ],
+  "pid": 4099088,
+  "rss_cap_gib": 190,
+  "runtime_hours": 24,
+  "started_utc": "2026-10-02T07:40:31.632180+00:00",
+  "threads": 18
+}
