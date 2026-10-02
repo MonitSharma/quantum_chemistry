@@ -1,0 +1,157 @@
+{
+  "status": "complete",
+  "purpose": "UNFITTED_STRUCTURE_COST_PROBE",
+  "warning": "These fixed-angle scaffolds are not trained/validated finalists. Requote actual fitted angles and all references before any paid execution.",
+  "syntax_checker": "Helios-1SC",
+  "cost_target": "Helios-1",
+  "paid_jobs": 0,
+  "hqc_spent": 0,
+  "shots_are_per_spin_circuit": true,
+  "candidates": [
+    {
+      "blocks": 1,
+      "qubits": 20,
+      "initial_electrons": 15,
+      "mixers": 20,
+      "density_phases": 10,
+      "pre_native_cx": 60,
+      "source_sha256": "e9c3b4a6a82dbbdd796668b51a931737b41e607d380d160b13e473684420c515",
+      "quotes": [
+        {
+          "shots_per_spin_circuit": 10,
+          "max_predicted_hqc": 8.0,
+          "confidence_percent": 95.0,
+          "two_spin_program_cost_hqc": 16.0
+        },
+        {
+          "shots_per_spin_circuit": 100,
+          "max_predicted_hqc": 26.0,
+          "confidence_percent": 95.0,
+          "two_spin_program_cost_hqc": 52.0
+        },
+        {
+          "shots_per_spin_circuit": 1000,
+          "max_predicted_hqc": 207.0,
+          "confidence_percent": 95.0,
+          "two_spin_program_cost_hqc": 414.0
+        },
+        {
+          "shots_per_spin_circuit": 4096,
+          "max_predicted_hqc": 831.0,
+          "confidence_percent": 95.0,
+          "two_spin_program_cost_hqc": 1662.0
+        }
+      ],
+      "hugr_sha256": "1f9b7844b14973cf8f6c1b5795036daf94565b593aa6cbeb861816d42b391ddd",
+      "serialization": "to_bytes",
+      "program_ref": "7f1ef0a4-f2fb-4f0a-801a-0f22d89276e4",
+      "interpolated_hqc_per_spin_shot": 0.20141948115516398,
+      "interpolated_job_overhead_hqc": 5.98580518844836,
+      "approx_shots_per_spin_with_750_hqc_three_replicates": 590,
+      "status": "QUOTED_UNFITTED_SCAFFOLD",
+      "exact_budget_quote": {
+        "shots_per_spin_per_replicate": 590,
+        "per_spin_program_hqc": 125.0,
+        "three_replicates_two_spins_hqc": 750.0,
+        "confidence_percent": 95.0
+      }
+    },
+    {
+      "blocks": 2,
+      "qubits": 20,
+      "initial_electrons": 15,
+      "mixers": 40,
+      "density_phases": 20,
+      "pre_native_cx": 120,
+      "source_sha256": "23f474294af3c218ea1f844b145393bb526967bf5f79a1c9e83fe08d773d1ff2",
+      "quotes": [
+        {
+          "shots_per_spin_circuit": 10,
+          "max_predicted_hqc": 9.0,
+          "confidence_percent": 95.0,
+          "two_spin_program_cost_hqc": 18.0
+        },
+        {
+          "shots_per_spin_circuit": 100,
+          "max_predicted_hqc": 42.0,
+          "confidence_percent": 95.0,
+          "two_spin_program_cost_hqc": 84.0
+        },
+        {
+          "shots_per_spin_circuit": 1000,
+          "max_predicted_hqc": 367.0,
+          "confidence_percent": 95.0,
+          "two_spin_program_cost_hqc": 734.0
+        },
+        {
+          "shots_per_spin_circuit": 4096,
+          "max_predicted_hqc": 1487.0,
+          "confidence_percent": 95.0,
+          "two_spin_program_cost_hqc": 2974.0
+        }
+      ],
+      "hugr_sha256": "e8b2e4a0d3ed408707654f1eb3c235eced0f3b04329f52eceb246e74035e680c",
+      "serialization": "to_bytes",
+      "program_ref": "4f671ffd-4ad7-4994-8ee3-136dbfbf309b",
+      "interpolated_hqc_per_spin_shot": 0.36172295643661284,
+      "interpolated_job_overhead_hqc": 5.382770435633871,
+      "approx_shots_per_spin_with_750_hqc_three_replicates": 330,
+      "status": "QUOTED_UNFITTED_SCAFFOLD",
+      "exact_budget_quote": {
+        "shots_per_spin_per_replicate": 330,
+        "per_spin_program_hqc": 125.0,
+        "three_replicates_two_spins_hqc": 750.0,
+        "confidence_percent": 95.0
+      }
+    },
+    {
+      "blocks": 3,
+      "qubits": 20,
+      "initial_electrons": 15,
+      "mixers": 60,
+      "density_phases": 30,
+      "pre_native_cx": 180,
+      "source_sha256": "61bde9c4898540993b9b16edf10b7ad2391c51fe44e18184d06ed421ded4845f",
+      "quotes": [
+        {
+          "shots_per_spin_circuit": 10,
+          "max_predicted_hqc": 11.0,
+          "confidence_percent": 95.0,
+          "two_spin_program_cost_hqc": 22.0
+        },
+        {
+          "shots_per_spin_circuit": 100,
+          "max_predicted_hqc": 58.0,
+          "confidence_percent": 95.0,
+          "two_spin_program_cost_hqc": 116.0
+        },
+        {
+          "shots_per_spin_circuit": 1000,
+          "max_predicted_hqc": 527.0,
+          "confidence_percent": 95.0,
+          "two_spin_program_cost_hqc": 1054.0
+        },
+        {
+          "shots_per_spin_circuit": 4096,
+          "max_predicted_hqc": 2142.0,
+          "confidence_percent": 95.0,
+          "two_spin_program_cost_hqc": 4284.0
+        }
+      ],
+      "hugr_sha256": "f8df4addb650a09330e942b4aebc298646dfe0c1c77a236c5d2277453a4ac9ec",
+      "serialization": "to_bytes",
+      "program_ref": "bfc0c9df-51c6-4a48-ae2e-85a4c9e7e893",
+      "interpolated_hqc_per_spin_shot": 0.5215369554576603,
+      "interpolated_job_overhead_hqc": 5.784630445423397,
+      "approx_shots_per_spin_with_750_hqc_three_replicates": 228,
+      "status": "QUOTED_UNFITTED_SCAFFOLD",
+      "exact_budget_quote": {
+        "shots_per_spin_per_replicate": 228,
+        "per_spin_program_hqc": 125.0,
+        "three_replicates_two_spins_hqc": 750.0,
+        "confidence_percent": 95.0
+      }
+    }
+  ],
+  "completed_unix": 1790852524.7908394
+}

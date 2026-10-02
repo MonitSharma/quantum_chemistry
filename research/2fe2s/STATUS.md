@@ -1,5 +1,21 @@
 # [2Fe-2S] status
 
+## Zero-HQC sampling follow-up — 2026-10-02
+
+The 1 October MPS-sampling feasibility run is **INCONCLUSIVE / VALIDATION
+FAILED**, not a validated negative result. Fifteen points returned raw energies;
+three larger points hit the resource cap. Sampled occupations failed the MPS
+1-RDM check, none of the returned points passed the numerical/singlet gates,
+and recovery stopped before running. No paid HQC was spent.
+
+The corrected workflow is running under nohup on `smu_server`. A known-probability
+sampler fixture passed and the original SU2 state's norm, energy and occupations
+replayed correctly. SZ conversion/canonicalization parity and stochastic
+occupation validation remain pending. New samples and cost-matched recovery
+start only after all checks pass. See the [current follow-up](../../results/2fe2s_zero_hqc_gate_20261002/README.md)
+and [overnight review](../../results/2fe2s_zero_hqc_gate_20261001/REVIEW_20261002.md).
+The certified classical record below is unchanged. Paid execution remains on hold.
+
 <!-- CANONICAL-STATUS:BEGIN -->
 - State: `2FE2S_CLASSICAL_VARIATIONAL_RECORD_CERTIFIED`
 - Numerical convergence: `OPEN_NONPRIORITY`
@@ -7,7 +23,7 @@
 - Certified energy: `-116.60560912042881 Eh` (`PySCF direct_spin1 Davidson Phase B with independent Rayleigh verification`)
 - Exploratory energy: `-116.60560902656542 Eh` (`PySCF direct FCI`, unconverged)
 - Blocker: The Phase-B explicit vector has residual 9.8649e-8 Eh after a sevenfold reduction, but the 1e-8 Eh target and a two-sided spectral enclosure remain open.
-- Next experiment: Keep 2Fe-2S as the classical calibration benchmark. Develop selected-CI methods with an optional correlated quantum proposal step; only promote hardware work after it beats matched classical controls under a declared resource budget.
+- Next experiment: Complete the diagnostic-gated zero-HQC spin-sampling and bounded-recovery experiment. The energy goal is the recorded HI-VQE quantum/hybrid benchmark; the HF-only control measures what recovery achieves without sampled input. Require valid sampling, converged singlet results and fresh syntax-checker costing before proposing paid execution.
 <!-- CANONICAL-STATUS:END -->
 
 ## Phase 1 disposition

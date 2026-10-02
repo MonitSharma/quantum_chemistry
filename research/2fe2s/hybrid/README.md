@@ -1,5 +1,14 @@
 # 2Fe-2S hybrid lane
 
+The current user-authorized work is the [corrected zero-HQC MPS sampling
+feasibility study](../../../results/2fe2s_zero_hqc_gate_20261002/README.md).
+Its goal is a validated hybrid energy below the recorded HI-VQE benchmark;
+it does not require beating the classical reference. The first overnight
+attempt failed sampling/numerical validation and is inconclusive. Conversion,
+canonicalization and distribution checks gate a fresh affordable-budget
+recovery run. Paid emulator/hardware use remains on hold. This separate study
+does not change the historical no-promotion decisions described below.
+
 This lane tracks hybrid proposals, SQD/recovery studies, and matched comparisons against the certified full-CAS vector. The calibration vector is the reference for measuring support, overlap, energy, and residual behavior.
 
 The completed dynamics study design and constraints are recorded in the [Dynamical selected-CI proposal protocol v1](DYNAMICAL_SCI_V1_PROTOCOL.md). It evaluated randomized time-evolution/Krylov proposals against the shallow residual-conditioned sampler and matched classical methods. The Phase-B full-CAS vector was reserved for post-hoc diagnostics. The study was offline; no hardware or provider use was authorized.

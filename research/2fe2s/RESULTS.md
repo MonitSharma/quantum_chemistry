@@ -1,5 +1,18 @@
 # 2Fe–2S results
 
+## Latest sampling diagnostic — 2026-10-02
+
+The zero-HQC 1 October run is **inconclusive**. Its lowest raw energy estimate,
+−116.42805300363156 Eh (2,048 shots per spin; 2,480,625 product determinants),
+is 176.629 mEh above the recorded HI-VQE target, but has projected residual
+1.065e−5 Eh and S²≈3.630. The sampler also failed occupation validation against
+the retained MPS. This is not an accepted singlet or quantum result and does
+not establish a scientific method no-go. Cost-matched recovery did not run.
+
+The [corrected, diagnostic-gated follow-up](../../results/2fe2s_zero_hqc_gate_20261002/README.md)
+is running under nohup; no paid HQC was spent. The [full review](../../results/2fe2s_zero_hqc_gate_20261001/REVIEW_20261002.md)
+links the scope and failures. Established reference results below are unchanged.
+
 All tables use the accepted external classical HCI value, `−116.605425 Ha`, as the reference for `Δ ref` unless the row is itself the external reference. Negative differences are lower energies than HCI.
 
 ## 1. External reference results
