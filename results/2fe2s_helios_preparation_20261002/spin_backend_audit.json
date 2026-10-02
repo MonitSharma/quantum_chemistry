@@ -1,0 +1,54 @@
+{
+  "status": "complete",
+  "hqc_spent": 0,
+  "provider_calls": 0,
+  "fixtures": {
+    "passed": true,
+    "checks": [
+      {
+        "fixture": "complete",
+        "dimension": 36,
+        "h_parity_max": 4.440892098500626e-16,
+        "independent_s2_parity_max": 0.0,
+        "selected_ci_s2_parity_max": 0.0,
+        "h_hermiticity": 0.0,
+        "s2_hermiticity": 0.0,
+        "projected_spin_commutator_norm": 1.6758829427796877e-15,
+        "penalized_residual": 3.589976913612201e-15,
+        "physical_residual": 5.441107022148768e-15,
+        "selected_ci_s2": 6.822876004569255e-20,
+        "true_s2": 6.822876004569255e-20
+      },
+      {
+        "fixture": "incomplete",
+        "dimension": 16,
+        "h_parity_max": 4.440892098500626e-16,
+        "independent_s2_parity_max": 0.0,
+        "selected_ci_s2_parity_max": 0.0,
+        "h_hermiticity": 0.0,
+        "s2_hermiticity": 0.0,
+        "projected_spin_commutator_norm": 2.9213675738830736,
+        "penalized_residual": 1.1580367413865319e-15,
+        "physical_residual": 0.039021951070636794,
+        "selected_ci_s2": 0.0015232927705753354,
+        "true_s2": 0.0015232927705753354
+      }
+    ],
+    "complete_singlet_energy": -3.223773774360878,
+    "complete_singlet_residual": 3.0089139985192654e-15
+  },
+  "saved_state_replay": {
+    "source": "results/2fe2s_zero_hqc_gate_20261002/recovery/ci_20261003_590_iter2.npz",
+    "sha256": "ba2e25d85b19a2b67e883b633932ad0a9a95c4f65c297c9e25220e10dfabc6e0",
+    "source_unchanged": true,
+    "norm": 1.0,
+    "physical_energy_eh": -116.42539164869234,
+    "physical_projected_residual_eh": 0.09015149820624965,
+    "independently_evaluated_spin_square": 0.01576795817957255,
+    "selected_ci_spin_square": 0.015767958179572543,
+    "spin_action_difference_norm": 7.617705261725132e-17,
+    "intended_penalized_energy_eh": -116.41750766960239,
+    "intended_penalized_residual_eh": 8.796789169238716e-08,
+    "energy_replay_abs_difference": 0.0
+  }
+}

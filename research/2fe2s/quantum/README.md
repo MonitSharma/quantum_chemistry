@@ -6,6 +6,13 @@ completed: conversion/sampling passed, but no sampled case passed all acceptance
 gates. The 1 October attempt remains inconclusive. No paid HQC was spent.
 The old 20-qubit scaffold quotes cannot price this new 40-qubit proposal.
 
+[Zero-HQC preparation evidence](../../../results/2fe2s_helios_preparation_20261002/README.md)
+now includes an independent spin/backend audit, matching public SQD Hamiltonian,
+bounded public-sample replay, three compiled joint 40-qubit probes with free SC
+quotes, and a completed ideal initialization scan. A small sampled-space singlet
+passed numerical checks but remains 382.922 mEh above HI-VQE. Circuit fitting,
+matched controls and promotion tests remain open; no HQCs were spent.
+
 This page is the entry point for exploring quantum and hybrid approaches to
 the CAS(30e,20o) benchmark. The DMRG ladder is a **classical** MPS reference;
 it can help assess determinant support and proposal utility, but it is not a

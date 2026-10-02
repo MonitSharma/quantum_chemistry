@@ -1,0 +1,169 @@
+{
+  "status": "PRIMARY_RECORDS_FETCHED_RAW_REPRODUCTION_PENDING",
+  "hqc_spent": 0,
+  "provider_calls": 0,
+  "canonical_lf_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+  "sqd_integrals_exact_byte_match": true,
+  "tracker_commit": "1db844f1540a198c5620af49247e09fc28e7f61b",
+  "tracker_2fe2s_entries": [
+    {
+      "createdAt": "2026-02-27T22:26:09Z",
+      "url": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/114",
+      "name": "[2Fe-2S] (30e, 20o) HI-VQE",
+      "hamiltonian": "2fe_2s_30e_20o",
+      "qubits": 40,
+      "gates": 312,
+      "energy": -116.6046821,
+      "method": "HI-VQE",
+      "institutions": "Qunova Computing, RIKEN",
+      "runtimeQuantum": 394,
+      "runtimeClassical": 41652,
+      "computeResourcesQuantum": "IBM Heron r2",
+      "computeResourcesClassical": "80 Node x AMD Epyc 7713 \\\"Rome\\\" (One node has 128 cores with 256 GiB memory) = 10240 cores"
+    },
+    {
+      "createdAt": "2026-06-16T05:08:32Z",
+      "url": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/187",
+      "name": "[2Fe-2S] (30e, 20o) HCI",
+      "hamiltonian": "2fe_2s_30e_20o",
+      "energy": -116.605425,
+      "method": "HCI",
+      "runtimeClassical": 43422.66,
+      "computeResourcesClassical": "40 Node x Intel Xeon Platinum 8480+ (One node has 112 cores with 110 GiB memory) = 4480 cores",
+      "institutions": "Qunova Computing, RIKEN"
+    }
+  ],
+  "provisional_recorded_target_eh": -116.6046821,
+  "target_status": "Current pinned tracker hardware entry; not an exhaustive global record audit or independent HI-VQE replay",
+  "sqd_hardware_tables": [
+    {
+      "state": "A",
+      "rows": 54,
+      "minimum_reported_energy_eh": -116.42170054307668,
+      "dimension_at_minimum": 56250000,
+      "reported_variance_over_energy_squared": 1.965564488156116e-06,
+      "provenance": "Published table, not independently replayed wavefunction; spin identity requires source interpretation."
+    },
+    {
+      "state": "B",
+      "rows": 59,
+      "minimum_reported_energy_eh": -116.45371333835925,
+      "dimension_at_minimum": 56250000,
+      "reported_variance_over_energy_squared": 3.7413002389507025e-06,
+      "provenance": "Published table, not independently replayed wavefunction; spin identity requires source interpretation."
+    },
+    {
+      "state": "C",
+      "rows": 66,
+      "minimum_reported_energy_eh": -116.45371333835925,
+      "dimension_at_minimum": 56250000,
+      "reported_variance_over_energy_squared": 3.7413002389507025e-06,
+      "provenance": "Published table, not independently replayed wavefunction; spin identity requires source interpretation."
+    }
+  ],
+  "source_records": [
+    {
+      "repository": "jrm874/sqd_data_repository",
+      "commit": "865bd762d3f96ee79bb362eb3dd46951b48b426e",
+      "path": "integrals/2Fe-2S/fcidump_Fe2S2_MO.txt",
+      "url": "https://raw.githubusercontent.com/jrm874/sqd_data_repository/865bd762d3f96ee79bb362eb3dd46951b48b426e/integrals/2Fe-2S/fcidump_Fe2S2_MO.txt",
+      "local_file": "external/integrals__2Fe-2S__fcidump_Fe2S2_MO.txt",
+      "bytes": 959069,
+      "sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7"
+    },
+    {
+      "repository": "jrm874/sqd_data_repository",
+      "commit": "865bd762d3f96ee79bb362eb3dd46951b48b426e",
+      "path": "experiments/2Fe-2S/sqd_hardware_energetics/energy-variance_data_SQD_eigenstate_A.txt",
+      "url": "https://raw.githubusercontent.com/jrm874/sqd_data_repository/865bd762d3f96ee79bb362eb3dd46951b48b426e/experiments/2Fe-2S/sqd_hardware_energetics/energy-variance_data_SQD_eigenstate_A.txt",
+      "local_file": "external/experiments__2Fe-2S__sqd_hardware_energetics__energy-variance_data_SQD_eigenstate_A.txt",
+      "bytes": 4153,
+      "sha256": "55f23cf46c2ee40451cec394703f3cf75920e63bdf23b3f7a135554c94317844"
+    },
+    {
+      "repository": "jrm874/sqd_data_repository",
+      "commit": "865bd762d3f96ee79bb362eb3dd46951b48b426e",
+      "path": "experiments/2Fe-2S/sqd_hardware_energetics/energy-variance_data_SQD_eigenstate_B.txt",
+      "url": "https://raw.githubusercontent.com/jrm874/sqd_data_repository/865bd762d3f96ee79bb362eb3dd46951b48b426e/experiments/2Fe-2S/sqd_hardware_energetics/energy-variance_data_SQD_eigenstate_B.txt",
+      "local_file": "external/experiments__2Fe-2S__sqd_hardware_energetics__energy-variance_data_SQD_eigenstate_B.txt",
+      "bytes": 4533,
+      "sha256": "960c015781d03745549f80012b09ee13f8afaf8136855fe362489fa3ff7a50c9"
+    },
+    {
+      "repository": "jrm874/sqd_data_repository",
+      "commit": "865bd762d3f96ee79bb362eb3dd46951b48b426e",
+      "path": "experiments/2Fe-2S/sqd_hardware_energetics/energy-variance_data_SQD_eigenstate_C.txt",
+      "url": "https://raw.githubusercontent.com/jrm874/sqd_data_repository/865bd762d3f96ee79bb362eb3dd46951b48b426e/experiments/2Fe-2S/sqd_hardware_energetics/energy-variance_data_SQD_eigenstate_C.txt",
+      "local_file": "external/experiments__2Fe-2S__sqd_hardware_energetics__energy-variance_data_SQD_eigenstate_C.txt",
+      "bytes": 5065,
+      "sha256": "4612975a3bc7f69119967454eb718a3b9c040aa2a33ca925f690b18a62ddcf5c"
+    },
+    {
+      "repository": "jrm874/sqd_data_repository",
+      "commit": "865bd762d3f96ee79bb362eb3dd46951b48b426e",
+      "path": "classical_reference_energies/2Fe-2S/classical_methods_energies.txt",
+      "url": "https://raw.githubusercontent.com/jrm874/sqd_data_repository/865bd762d3f96ee79bb362eb3dd46951b48b426e/classical_reference_energies/2Fe-2S/classical_methods_energies.txt",
+      "local_file": "external/classical_reference_energies__2Fe-2S__classical_methods_energies.txt",
+      "bytes": 117,
+      "sha256": "5054d0393eb900050634d0484a106015daadad6562713074c49ee7ffef20c09b"
+    },
+    {
+      "repository": "quantum-advantage-tracker/quantum-advantage-tracker.github.io",
+      "commit": "1db844f1540a198c5620af49247e09fc28e7f61b",
+      "path": "data/variational-problems/submissions.json",
+      "url": "https://raw.githubusercontent.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/1db844f1540a198c5620af49247e09fc28e7f61b/data/variational-problems/submissions.json",
+      "local_file": "external/data__variational-problems__submissions.json",
+      "bytes": 11555,
+      "sha256": "639e7beade574e5e9a8ad259a93f30775021cb0950dd921c9b1d37199f837bcc"
+    },
+    {
+      "repository": "jrm874/sqd_data_repository",
+      "commit": "865bd762d3f96ee79bb362eb3dd46951b48b426e",
+      "path": "experiments/2Fe-2S/experiment_data.zip",
+      "url": "https://raw.githubusercontent.com/jrm874/sqd_data_repository/865bd762d3f96ee79bb362eb3dd46951b48b426e/experiments/2Fe-2S/experiment_data.zip",
+      "local_file": "external/experiments__2Fe-2S__experiment_data.zip",
+      "bytes": 26665205,
+      "sha256": "3ea3f5089df124b23b89c7257c68281a9ebbf6a60492edaec96107db8b3e58fc"
+    }
+  ],
+  "raw_archive_inventory": [
+    {
+      "name": "experiment_data/",
+      "bytes": 0,
+      "compressed_bytes": 0
+    },
+    {
+      "name": "experiment_data/.DS_Store",
+      "bytes": 6148,
+      "compressed_bytes": 293
+    },
+    {
+      "name": "__MACOSX/experiment_data/._.DS_Store",
+      "bytes": 120,
+      "compressed_bytes": 53
+    },
+    {
+      "name": "experiment_data/2023-12-22T19-07-32.839270_results.npy",
+      "bytes": 145005160,
+      "compressed_bytes": 26662440
+    },
+    {
+      "name": "__MACOSX/experiment_data/._2023-12-22T19-07-32.839270_results.npy",
+      "bytes": 713,
+      "compressed_bytes": 458
+    },
+    {
+      "name": "experiment_data/load_data_dict.py",
+      "bytes": 459,
+      "compressed_bytes": 225
+    },
+    {
+      "name": "__MACOSX/experiment_data/._load_data_dict.py",
+      "bytes": 176,
+      "compressed_bytes": 92
+    }
+  ],
+  "loader_previews": {
+    "experiment_data/load_data_dict.py": "import numpy as np\n\n\ndata = np.load(\"2023-12-22T19-07-32.839270_results.npy\", allow_pickle=True)\n\n\ndef concat_count_dicts(cts_list):\n    counts_dict = {}\n    for i, cts in enumerate(cts_list):\n        for k in cts.keys():\n            if k not in counts_dict.keys():\n                counts_dict[k] = cts[k]\n            elif k in counts_dict.keys():\n                counts_dict[k] += cts[k]\n    return counts_dict\n\n\ncounts_dictionary = concat_count_dicts(data)\n"
+  }
+}

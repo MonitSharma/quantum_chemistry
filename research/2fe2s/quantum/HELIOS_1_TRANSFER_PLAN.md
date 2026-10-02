@@ -1,8 +1,30 @@
 # Helios-1 plan: correlated full-active-space sampling
 
-Date: 2026-10-02 (Asia/Singapore). Status: **DESIGN; NOT HARDWARE READY**.
+Date: 2026-10-02 (Asia/Singapore). Status: **ZERO-HQC PREPARATION COMPLETE; NOT HARDWARE READY**.
 Budgets supplied by the user: 1,000 hardware HQC and 5,500 emulator HQC.
 No paid jobs are submitted by this document or its plotting tools.
+
+## Executed preparation
+
+See the [preparation evidence](../../../results/2fe2s_helios_preparation_20261002/README.md)
+for exact artifacts. The physical-H/S² fixtures and saved-vector replay passed,
+confirming that the earlier penalized residual did not certify a physical
+singlet. Published SQD integrals match the canonical Hamiltonian byte-for-byte.
+A bounded public-sample projection replay passed; its decoder and the full
+published large-space result are not independently reproduced.
+
+Three unfitted joint 40-qubit probes compile and have free Helios-1SC quotes:
+100 shots cost at most 71/104/86 predicted HQC for A/B/C at 95% confidence.
+These price the exact initialized programs, not a future fitted finalist.
+All initial 256-shot ideal tests were HF-only. A subsequent 27-point scale scan
+found a small sampled-space singlet at −116.22176028197556 Eh, reproduced at
+three new seeds with projected residual 5.86e-14 Eh. It is still 382.922 mEh
+above the provisional HI-VQE target. The lowest raw point failed the spin gate.
+
+All bounded server preparation jobs completed under nohup. Paid jobs=0,
+HQC spent=0. No circuit training, matched classical-control panel or hardware
+promotion is claimed. The next substantive task is fitting a richer sampler;
+the current initialized probes do not justify a paid run.
 
 ## Decision and purpose
 
@@ -208,11 +230,13 @@ circuit and measure classical memory/time before promising a ground-state solve.
 
 ## Deliverables and stop rule
 
-Next deliverables: benchmark comparison, physical-H/spin replay certificate,
-three fitted circuit manifests, exact SC quotes, cost-matched ideal panel and
-noise-aware finalist report. One finalist or a documented no-go follows that
-bounded comparison. The current document is complete as a design, while those
-implementation and execution deliverables remain **unperformed**.
+Completed deliverables: pinned benchmark comparison, physical-H/spin replay
+certificate, three unfitted circuit manifests with exact-program free SC quotes,
+bounded public-sample replay, and ideal initialization screening. Remaining:
+three fitted circuit manifests, fitted-program SC quotes, matched controls,
+the five-seed cost-matched ideal panel and noise-aware finalist report. One
+finalist or a documented no-go follows that bounded comparison. Initialization
+screening does not replace these remaining gates.
 
 Stop repeating the independent-spin MPS recovery campaign. Do not launch new
 overnight chemistry work, submit paid jobs, or claim record readiness from this

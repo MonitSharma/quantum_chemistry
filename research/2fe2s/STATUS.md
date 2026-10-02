@@ -1,5 +1,20 @@
 # [2Fe-2S] status
 
+## Helios zero-HQC preparation — 2026-10-02
+
+The Phase A / QAT plot annotation is fixed. The independent physical-H/S² audit
+passed and confirmed the previous recovery vector's rejection. Published SQD
+integrals match our canonical Hamiltonian byte-for-byte; a bounded public-sample
+projection replay passed, with raw decoder certification still open.
+
+Three unfitted joint 40-qubit circuits compile and have free Helios-1SC quotes
+(100 shots: A 71, B 104, C 86 predicted HQC at 95% confidence). All ideal smoke
+and 27-point initialization-scan jobs completed under nohup. A small selected-space
+singlet repeated across three seeds at −116.22176028197556 Eh, still 382.922 mEh
+above the provisional HI-VQE comparison. This is not trained-circuit promotion;
+paid execution remains on hold and 0 HQCs were spent. See the
+[preparation evidence](../../results/2fe2s_helios_preparation_20261002/README.md).
+
 ## Zero-HQC sampling follow-up — 2026-10-02
 
 The 1 October MPS-sampling feasibility run is **INCONCLUSIVE / VALIDATION
@@ -25,7 +40,7 @@ The certified classical record below is unchanged. Paid execution remains on hol
 - Certified energy: `-116.60560912042881 Eh` (`PySCF direct_spin1 Davidson Phase B with independent Rayleigh verification`)
 - Exploratory energy: `-116.60560902656542 Eh` (`PySCF direct FCI`, unconverged)
 - Blocker: The Phase-B explicit vector has residual 9.8649e-8 Eh after a sevenfold reduction, but the 1e-8 Eh target and a two-sided spectral enclosure remain open.
-- Next experiment: Audit the comparable quantum benchmark and physical-H/spin backend, then assess three joint 40-qubit correlated sampler candidates under exact Helios-1SC quotes. See quantum/HELIOS_1_TRANSFER_PLAN.md for the record-oriented goal and transfer to 4Fe–4S. No finalist is hardware ready; paid execution remains on hold.
+- Next experiment: Fit a richer joint sampler and freeze matched controls before the five-seed cost-matched ideal panel. Physical-H/spin audit and free SC structure quotes are complete; initialized shallow probes remain far from the record target. See quantum/HELIOS_1_TRANSFER_PLAN.md. No finalist is hardware ready; paid execution remains on hold.
 <!-- CANONICAL-STATUS:END -->
 
 ## Phase 1 disposition
