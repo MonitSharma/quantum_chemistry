@@ -11,9 +11,9 @@
 | Scientific label | `VALIDATED` |
 | Variational | True |
 | Converged | False |
-| Current state | `M2500_anchors_replayed_3p00_stage_interrupted` |
-| Current blocker | Both anchor states are independently evaluated. 0.90A passes its fixed-M solver gate but lacks bond-dimension convergence. 3.00A stopped after 21/24 sweeps at the 18-hour guard; its saved BEST state is validated, but the M2500 stage is incomplete. Neither state is an exact-ground-state certificate; seven other geometries retain historical replay mismatches. |
-| Next experiment | Continue a byte-verified copy of the audited 3.00A BEST state with a small bounded zero-noise M2500 run, saving per-sweep retained energies and an independent final replay. Measure actual sweep scaling before larger M; test bond-dimension convergence and repair remaining geometry replay mismatches before curve-wide claims. |
+| Current state | `followup_prepared_M2500_continuation_M3000_gated` |
+| Current blocker | Anchor checkpoints are verified; fixed-M and bond-dimension convergence remain incomplete. Seven historical geometry checkpoint tensor sets and historical FCIDUMP bytes were not found on the current server. Those audits remain blocked by missing source evidence. |
+| Next experiment | Launch the prepared detached lanes: 0.90A M3000; 3.00A actual-sweep thread benchmark, eight zero-noise M2500 sweeps, then M3000 only after replay and retained-stability gates. Inspect final state evaluations and bounded resource outcomes; recover missing historical bytes before repairing the older curve records. |
 
 | Promotion scope | Scientific label | Packaging status | Artifacts |
 |---|---|---|---:|

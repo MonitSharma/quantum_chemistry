@@ -1,0 +1,36 @@
+{
+  "available_gib": 489.9517517089844,
+  "disk_free_gib": 5179.757923126221,
+  "nodes": {
+    "0": {
+      "conservative_reclaimable_gib": 118.68658065795898,
+      "free_gib": 111.25439071655273
+    },
+    "1": {
+      "conservative_reclaimable_gib": 124.3576774597168,
+      "free_gib": 115.36265563964844
+    }
+  },
+  "pair_reclaimable_gib": 243.04425811767578,
+  "physical_core_busy_percent": 0.0,
+  "scheduler_commands": {
+    "qstat": null,
+    "sbatch": null,
+    "squeue": null
+  },
+  "top_processes": [
+    "    PID %CPU   RSS COMMAND",
+    "4015471  785 263904 /home/hclau/quantum_chemistry/.venv/bin/python -u /home/hclau/quantum_chemistry/scripts/validation/run_2fe2s_bounded_recovery.py --samples /home/hclau/quantum_chemistry/results/2fe2s_zero_hqc_gate_20261002/production --out /home/hclau/quantum_chemistry/results/2fe2s_zero_hqc_gate_20261002/recovery --threads 8 --prefixes 228 330 590 --half-cap 1400",
+    "4097509  108 39640 /home/hclau/quantum_chemistry/.venv/bin/python /home/hclau/quantum_chemistry_n2/results/reviews/20261002/n2_followup_campaign.py --prepare",
+    "3958097  4.1 62344 /opt/TrendMicro/EndpointBasecamp/bin/tmxbc service run",
+    "1705398  3.7 601440 /opt/ds_agent/ds_agent -w /var/opt/ds_agent -b -i -e /opt/ds_agent/ext",
+    "1706320  1.6 262292 /opt/ds_agent/ds_am -g ../diag -v 5 -d /var/opt/ds_agent/am -P 1 -R",
+    "1702756  1.1 104972 /usr/bin/alloy run --storage.path=/var/lib/alloy/data /etc/alloy/config.alloy",
+    "4097507  0.5 16352 /home/hclau/quantum_chemistry/.venv/bin/python -",
+    "4097448  0.2 10680 sshd: hclau [priv]",
+    "1702753  0.1 32300 /usr/bin/containerd",
+    "1706202  0.1 61716 /opt/ds_agent/netagent/tm_netagent --metrics-file /var/opt/ds_agent/netagent/metrics.json --log-folder /var/opt/ds_agent/netagent/logs --ptn-folder /opt/ds_agent/netagent/pattern --jat-folder /opt/ds_agent/netagent/java/jattach --jex-folder /var/opt/ds_agent/netagentjava --log-console=false --log-level 1 --tmCfg WyJTc2xMaW51eEphdmFCdWlsZEVuYWJsZWQiLCJKYXZhQXR0YWNoIiwiRGlzYWJsZURvY2tlckJQRiIsIlNzbEluYm91bmQiLCJTc2xPdXRib3VuZCJd",
+    "3905400  0.1     0 [kworker/u290:0-writeback]"
+  ],
+  "utc": "2026-10-02T07:37:35.529818+00:00"
+}
