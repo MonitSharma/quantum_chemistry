@@ -84,9 +84,10 @@
   },
   "construction": "frozen closed-shell environment; h_eff_pq=h_pq+sum_i(2(pq|ii)-(pi|iq)); E_core=E0+2 sum_i h_ii+sum_ij(2(ii|jj)-(ij|ji))",
   "repository_start_sha": "371698cd60242d18bd20dad70bc52dc679771d77",
-  "production_code_sha": "371698cd60242d18bd20dad70bc52dc679771d77",
+  "production_code_sha": "8601f0601a69b0ccf75b9d2b87b49d7d8545b6f1",
   "software": {
     "numpy": "2.4.6",
     "pyscf": "2.14.0"
-  }
+  },
+  "oracle_gate": "NO_GO"
 }

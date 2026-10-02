@@ -1,0 +1,55 @@
+{
+  "status": "COMPLETE",
+  "oracle_classification": "ORACLE_ONLY",
+  "core_fci_method": "PySCF direct_spin1",
+  "norb": 10,
+  "nelec": 10,
+  "nalpha": 5,
+  "nbeta": 5,
+  "ms2": 0,
+  "dimension": 63504,
+  "energy_eh": -116.2461847152304,
+  "solver_energy_eh": -116.24618471523037,
+  "residual_norm": 4.2169896301767855e-08,
+  "solver_converged": [
+    true,
+    true,
+    true
+  ],
+  "conv_tol": 1e-11,
+  "conv_tol_residual": 1e-07,
+  "norm": 1.0000000000000004,
+  "s2": 2.589040093425865e-13,
+  "roots": [
+    {
+      "root": 0,
+      "energy_eh": -116.24618471523037,
+      "s2": 2.611244553918368e-13
+    },
+    {
+      "root": 1,
+      "energy_eh": -116.24420247628301,
+      "s2": 2.0000000000011324
+    },
+    {
+      "root": 2,
+      "energy_eh": -116.24166876507752,
+      "s2": 2.0000000000009313
+    }
+  ],
+  "wall_time_s": 8.854665517807007,
+  "peak_rss_kib": 219932,
+  "vector_path": "results/2fe2s_core_oracle/core10/core_fci_vector.npy",
+  "vector_sha256": "633708f6f97f6f5238fe45313003416cb5242da744c47c248fd05fd37417b6be",
+  "ranked_configuration_count": 5000,
+  "ranked_manifest_sha256": "63c3ef84336bad4259a53df9bed824e2f961eebfe32a0b46cd6d8364c7a5d796",
+  "ranked_manifest_path": "results/2fe2s_core_oracle/core10/ranked_core_configurations.jsonl.gz",
+  "fresh_hamiltonian_action_replay_passed": true,
+  "fcidump_sha256": "dc5ea1a4a0016078d1536f5ee49dd163bc6b488ad1c9190ce9cbb612a82d90be",
+  "direct_spin0_crosscheck": {
+    "energy_eh": -116.24596771365339,
+    "difference_eh": 0.00021700157701332046,
+    "wall_time_s": 0.6469354629516602,
+    "passed": false
+  }
+}
