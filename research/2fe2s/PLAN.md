@@ -1,5 +1,15 @@
 # Phase 1: complete
 
+## Current quantum design — 2026-10-02
+
+The independent-spin follow-up is complete without an accepted crossing.
+The [Helios-1 transfer plan](quantum/HELIOS_1_TRANSFER_PLAN.md) defines a bounded
+joint 40-qubit circuit comparison, physical-H/spin validation, benchmark audit
+and exact syntax-checker costing. The goal is a comparable quantum result and
+transfer to 4Fe–4S; beating the classical record is not required. No paid run
+is authorized and no circuit has passed promotion gates. Older plans below
+describe separate historical campaigns.
+
 The 2Fe-2S variational record is certified with Hamiltonian provenance, preserved wavefunction, independent Rayleigh replay, particle-number/RDM checks, and spin validation. The bounded continuation produced no improvement; numerical eigensolver convergence is not established.
 
 ## Frozen production state

@@ -1,13 +1,12 @@
 # 2Fe-2S hybrid lane
 
-The current user-authorized work is the [corrected zero-HQC MPS sampling
-feasibility study](../../../results/2fe2s_zero_hqc_gate_20261002/README.md).
-Its goal is a validated hybrid energy below the recorded HI-VQE benchmark;
-it does not require beating the classical reference. The first overnight
-attempt failed sampling/numerical validation and is inconclusive. Conversion,
-canonicalization and distribution checks gate a fresh affordable-budget
-recovery run. Paid emulator/hardware use remains on hold. This separate study
-does not change the historical no-promotion decisions described below.
+The [zero-HQC follow-up](../../../results/2fe2s_zero_hqc_gate_20261002/README.md)
+completed: sampling validated, but no sampled case passed all acceptance gates.
+The [joint 40-qubit Helios transfer plan](../quantum/HELIOS_1_TRANSFER_PLAN.md)
+now defines a bounded correlated-circuit comparison, backend/benchmark audit,
+exact free costing and conditional pilots. It targets the comparable quantum
+benchmark without requiring a win over the classical record. No hardware-ready
+finalist or paid execution is established. Historical decisions remain below.
 
 This lane tracks hybrid proposals, SQD/recovery studies, and matched comparisons against the certified full-CAS vector. The calibration vector is the reference for measuring support, overlap, energy, and residual behavior.
 

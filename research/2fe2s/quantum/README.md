@@ -1,10 +1,10 @@
 # 2Fe-2S quantum lane
 
-Current follow-up: [zero-HQC sampling validation and cost-matched recovery](../../../results/2fe2s_zero_hqc_gate_20261002/README.md),
-running under nohup on `smu_server`. The 1 October attempt is inconclusive
-because occupation, convergence and singlet validation failed. The new
-pipeline cannot start energy calculations until conversion and sampler gates
-pass. Free Helios-1SC scaffold quotes are saved; no paid HQC has been spent.
+Current design: [Helios-1 correlated sampling and 4Fe–4S transfer plan](HELIOS_1_TRANSFER_PLAN.md).
+The [zero-HQC follow-up](../../../results/2fe2s_zero_hqc_gate_20261002/README.md)
+completed: conversion/sampling passed, but no sampled case passed all acceptance
+gates. The 1 October attempt remains inconclusive. No paid HQC was spent.
+The old 20-qubit scaffold quotes cannot price this new 40-qubit proposal.
 
 This page is the entry point for exploring quantum and hybrid approaches to
 the CAS(30e,20o) benchmark. The DMRG ladder is a **classical** MPS reference;

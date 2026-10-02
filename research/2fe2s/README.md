@@ -1,5 +1,11 @@
 # 2Fe-2S
 
+Current update (2026-10-02): the [zero-HQC follow-up](../../results/2fe2s_zero_hqc_gate_20261002/README.md)
+completed with validated sampling and no accepted crossing. The current design
+is the [Helios-1 joint correlated sampler plan](quantum/HELIOS_1_TRANSFER_PLAN.md),
+aimed at transfer to 4Fe–4S without exact-wavefunction circuit inputs.
+It is not hardware ready. [Current plots](figures/README.md) show raw diagnostics.
+
 ## A. What is the problem?
 
 This is an open-shell electronic-structure benchmark with:
@@ -55,8 +61,9 @@ exploratory dynamical proposal study and matched-control requirements are in the
 [Dynamical SCI v1 protocol](hybrid/DYNAMICAL_SCI_V1_PROTOCOL.md); the former
 [quantum sentinel plan](hybrid/QUANTUM_SENTINEL_PLAN.md) is historical for this
 experiment. The [closing plan](CLOSING_PLAN.md) sets out the route to a two-sided
-energy enclosure and a hybrid entry, and the [Helios core-embedding
-plan](hybrid/HELIOS_CORE_EMBEDDING_PLAN.md) details the quantum stage.
+energy enclosure and a hybrid entry. The [Helios core-embedding
+plan](hybrid/HELIOS_CORE_EMBEDDING_PLAN.md) is historical; its tested core10/core12
+oracle failed the energy gate. Use the current joint-sampler design above.
 
 ## D. What methods did we try?
 

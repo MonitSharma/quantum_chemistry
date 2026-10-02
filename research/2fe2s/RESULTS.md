@@ -9,9 +9,18 @@ is 176.629 mEh above the recorded HI-VQE target, but has projected residual
 the retained MPS. This is not an accepted singlet or quantum result and does
 not establish a scientific method no-go. Cost-matched recovery did not run.
 
-The [corrected, diagnostic-gated follow-up](../../results/2fe2s_zero_hqc_gate_20261002/README.md)
-is running under nohup; no paid HQC was spent. The [full review](../../results/2fe2s_zero_hqc_gate_20261001/REVIEW_20261002.md)
-links the scope and failures. Established reference results below are unchanged.
+The corrected follow-up **completed** 10 cases / 30 stages in 5.973 hours.
+Sampling passed; no stage passed all acceptance gates. Best raw energy is
+−116.42539164869234 Eh (seed 20261003, 590 shots/spin, 919 half strings,
+844,561 product determinants). Its physical projected residual is 0.09015 Eh,
+S²=0.01577 and solver convergence is false. It is 179.290 mEh above HI-VQE.
+HF-only best raw energy is −116.39456769199508 Eh; expanded HF stages also fail
+validation. The raw 30.824 mEh difference is not accepted sampler utility and
+comes from unequal support sizes. Only one-determinant HF converged.
+
+See the [closeout and plots](../../results/2fe2s_zero_hqc_gate_20261002/README.md)
+and [Helios plan](quantum/HELIOS_1_TRANSFER_PLAN.md). HQC spent: zero.
+Established references are unchanged; HI-VQE is not a verified global quantum record.
 
 All tables use the accepted external classical HCI value, `−116.605425 Ha`, as the reference for `Δ ref` unless the row is itself the external reference. Negative differences are lower energies than HCI.
 

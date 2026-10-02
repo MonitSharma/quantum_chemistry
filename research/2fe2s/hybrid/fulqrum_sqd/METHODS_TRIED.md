@@ -1,5 +1,11 @@
 # 2Fe–2S methods tried and Fulqrum SQD record
 
+Update 2026-10-02: the separate [MPS sampling/recovery closeout](../../../../results/2fe2s_zero_hqc_gate_20261002/README.md)
+passed occupation validation but produced no accepted crossing. The current
+design is the [Helios-1 transfer plan](../../quantum/HELIOS_1_TRANSFER_PLAN.md).
+The completed CPU pilot and decoder corrections below remain historical
+evidence; they do not establish hardware readiness.
+
 This ledger records the established method comparisons that motivate the new Fulqrum run, then adds the Fulqrum methods as they are actually executed. It does not replace the canonical program status or its detailed historical reports.
 
 ## Existing matched 2Fe–2S methods

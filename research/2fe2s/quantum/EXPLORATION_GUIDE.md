@@ -1,5 +1,10 @@
 # Exploring the 2Fe–2S quantum lane
 
+Current design (2026-10-02): [Helios-1 transfer plan](HELIOS_1_TRANSFER_PLAN.md).
+The October follow-up finished without an accepted crossing. The dynamical
+protocol below is historical, not the current candidate plan. Paid execution
+is not authorized by this guide.
+
 This guide is a research map, not an execution authorization. It connects the
 CAS(30e,20o) Hamiltonian, its classical references, and the project's proposed
 quantum/SQD question.
@@ -41,7 +46,7 @@ process. See the [MPS ladder page](../classical/BLOCK2_DMRG_LADDER.md).
 
 ## A practical SQD / sampling question
 
-The current protocol asks whether randomized time-evolution/Krylov proposals
+The historical dynamical protocol asks whether randomized time-evolution/Krylov proposals
 add variational incremental utility beyond a shallow residual-conditioned
 sampler and matched classical proposals. The [Dynamical SCI v1
 protocol](../hybrid/DYNAMICAL_SCI_V1_PROTOCOL.md) freezes the comparison and

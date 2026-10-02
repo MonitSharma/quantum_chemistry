@@ -1,5 +1,10 @@
 # Fulqrum SQD study for 2Fe–2S
 
+Current direction (2026-10-02): [Helios-1 correlated sampling transfer plan](../../quantum/HELIOS_1_TRANSFER_PLAN.md).
+The separate October MPS recovery campaign finished without an accepted
+crossing. The completed Fulqrum CPU pilot below validates a backend and
+support construction; it does not establish a hardware-ready quantum sampler.
+
 ## Scope
 
 This is a new sample-based subspace diagonalization study for the full 2Fe–2S CAS(30e,20o) Hamiltonian. It uses Fulqrum's sparse projected-Hamiltonian builder and eigensolver on sampled determinants. It is separate from earlier active-space embedding work and does not modify or revisit any prior oracle study.
