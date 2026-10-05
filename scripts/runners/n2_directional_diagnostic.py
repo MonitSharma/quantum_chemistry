@@ -158,6 +158,7 @@ def controller(smoke=False):
         elif eligible:
             F.optimize('3p00_M3000_bounded', F.read(folder/'BEST_METADATA.json'), replay['energy_eh'],
                        3000, 12, CORES, NODES, 36, 220, 24, 'refinement')
+        F.verify(meta['scratch'], original)
         F.save(OUT/(prefix+'CAMPAIGN_STATUS.json'), dict(phase='complete' if eligible else 'stopped_at_gate',
                utc=F.now(), eligible_for_bounded_M3000=eligible))
     except BaseException as exc:

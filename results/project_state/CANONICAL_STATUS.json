@@ -579,7 +579,7 @@
       "resources": {
         "hpc": {
           "used": true,
-          "summary": "Detached followup_20261002 launched 2026-10-02 15:40 Singapore; controller PID4099016. 0.90A uses18 physical cores; 3.00A benchmarks18/36 before choosing. Per-stage runtime/RSS guards, per-sweep retained energies and fresh final replays. Original anchor checkpoints preserved; 2Fe2S workloads unchanged."
+          "summary": "October follow-up finished: 0.90A M3000 peak RSS 156.98 GiB; 3.00A M2500 peak RSS 127.20 GiB and failed retained stability gate. New 3.00A copied-state diagnostic uses 36 physical cores 36-71, NUMA2,3, BLAS1; polish cap180 GiB/8h, conditional M3000 cap220 GiB/24h. Source checkpoints are preserved."
         },
         "qpu": {
           "used": false,

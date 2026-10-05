@@ -107,7 +107,8 @@ def main():
     decorate(axes);fig.suptitle('N₂ dissociation — current anchors and historical records',fontsize=15,fontweight='bold')
     save(fig,'geometry_evidence','HCI is a finite-method reference, not an exact-energy certificate. Seven historical MPS records cannot currently be independently replayed.')
     fig,axes=plt.subplots(2,2,figsize=(11.5,8),layout='constrained')
-    ax=axes[0,0];energies=np.array([-109.0625994783319,-109.06260667606703,summaries[0]['energy_eh']])
+    baseline=read(ROOT/'results/n2_phase2/production/refinement_20261001/PLAN.json')
+    ax=axes[0,0];energies=np.array([baseline['jobs']['0p90']['source_energy_eh'],summaries[0]['source_energy_eh'],summaries[0]['energy_eh']])
     ax.plot([2000,2500,3000],(energies-energies[-1])*1e6,'o-',color=BLUE)
     ax.annotate('M2500 → M3000: 3.501 µHa', (2500,3.50072594),xytext=(2050,6.5),fontsize=9)
     ax.set(title='A  0.90 Å representation sensitivity',xlabel='Bond dimension M',ylabel='Energy above M3000 (µHa)')
@@ -132,7 +133,8 @@ def main():
     save(fig,'representation_resources','Memory forecasts are planning assumptions, not measurements. Thread timing has one trial per setting; no M3000 scaling or speedup claim.')
     inputs.add(Path(__file__).resolve())
     manifest=dict(generator='scripts/reporting/build_n2_followup_figures.py',matplotlib_version=matplotlib.__version__,
-        inputs={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(inputs)},
+        input_hash_convention='SHA256 of UTF-8 text with universal newlines normalized to LF; independent of Git checkout CRLF conversion',
+        inputs={str(p.relative_to(ROOT)):hashlib.sha256(p.read_text(encoding='utf-8').encode('utf-8')).hexdigest() for p in sorted(inputs)},
         outputs={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(OUT.iterdir()) if p.suffix in ['.csv','.svg','.pdf','.png']},
         energy_units='Eh',differences='microhartree',exact_ground_state_certified=False)
     (OUT/'figure_manifest.json').write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf-8')

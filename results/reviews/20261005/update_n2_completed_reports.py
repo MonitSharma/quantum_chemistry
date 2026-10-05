@@ -36,6 +36,7 @@ n['our_best_exploratory'].update(energy_eh=n['geometries']['3.00A']['our_best_va
 n['current_state']='followup_complete_3p00_directional_gate_failed'
 n['current_blocker']='3.00A retained tail spread 0.310300 microHa exceeds the unchanged 0.100 microHa gate despite stable Ritz energies. At 0.90A the M2500-to-M3000 gain is 3.500726 microHa, so representation convergence is unestablished. Seven historical geometry tensor sets and historical FCIDUMP bytes remain unavailable.'
 n['next_experiment']='Copied-checkpoint equivalent-canonical-form audit at 3.00A, four one-site zero-noise M2500 sweeps and independent replay. A distinct evidence gate may permit at most twelve M3000 sweeps; preserve the original failure. Defer larger-M 0.90A until a resource budget and accuracy target justify it.'
+n['resources']['hpc']['summary']='October follow-up finished: 0.90A M3000 peak RSS 156.98 GiB; 3.00A M2500 peak RSS 127.20 GiB and failed retained stability gate. New 3.00A copied-state diagnostic uses 36 physical cores 36-71, NUMA2,3, BLAS1; polish cap180 GiB/8h, conditional M3000 cap220 GiB/24h. Source checkpoints are preserved.'
 data['last_reviewed']='2026-10-05'
 write(path,json.dumps(data,indent=2,ensure_ascii=False)+'\n')
 status=ROOT/'research/n2/STATUS.md'
@@ -93,7 +94,8 @@ readme=ROOT/'research/n2/README.md';text=readme.read_text(encoding='utf-8')
 text=text.replace('-109.062606676067','-109.062610176793').replace('-108.961482845823','-108.961482857276')
 text=text.replace('Retained state audited twice; stage interrupted','M2500 continuation replayed; retained stability gate failed')
 text=text.replace('Updated 2026-10-02.','Updated 2026-10-05. [Completed follow-up and next experiment](phase2/production/FOLLOWUP_20261005_REVIEW.md).')
-begin=text.index('## Historical curve figures');end=text.index('## B. Benchmark definition',begin)
+heading='## Historical curve figures' if '## Historical curve figures' in text else '## Current evidence figures'
+begin=text.index(heading);end=text.index('## B. Benchmark definition',begin)
 text=text[:begin]+'''## Current evidence figures
 
 The two October anchors have independently replayed retained checkpoints. Seven other geometry records remain historical, with missing tensors; open markers distinguish them. HCI is a recorded comparison reference, not exact ground truth. The detailed figures show retained versus Ritz energies, sweep direction, truncation, unchanged stability gates, bond-dimension sensitivity and measured resource use. [Source data and figure manifest](figures/followup_20261005/figure_manifest.json); [review and limitations](phase2/production/FOLLOWUP_20261005_REVIEW.md).
