@@ -123,9 +123,12 @@ def controller(smoke=False):
     fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     base = OLD / ('H4_followup_smoke' if smoke else '3p00_M2500_continuation')
     meta = F.read(base / 'BEST_METADATA.json')
-    original = F.manifest(meta['scratch'], meta['mps_tag'])
+    source_result = F.read(base/'FINAL_SUMMARY.json')
+    original = source_result['checkpoint_files']
+    F.verify(meta['scratch'], original)
     prefix = 'smoke_' if smoke else ''
     F.save(OUT/(prefix+'PLAN.json'), dict(utc=F.now(), source_metadata=meta,
+        source_git_sha=F.subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
         source_files=original, source_implementation_sha256=F.sha(Path(__file__)),
         helper_implementation_sha256=F.sha(ROOT/'results/reviews/20261002/n2_followup_campaign.py'),
         forms=['raw','left','right'], gauge_energy_tolerance_eh=1e-8,
@@ -149,11 +152,13 @@ def controller(smoke=False):
             data['replay'] = F.read(folder / 'independent_replay/REPLAY.json')
             gauges.append(data)
         raw_energy = gauges[0]['after']['energy_eh']
-        gauge_pass = all(abs(x['after']['energy_eh']-raw_energy)<=1e-8
+        source_match = abs(raw_energy-source_result['energy_eh'])<=1e-8
+        gauge_pass = source_match and all(abs(x['after']['energy_eh']-raw_energy)<=1e-8
                          and abs(x['replay']['energy_eh']-raw_energy)<=1e-8
                          and abs(x['fidelity']-1)<=1e-8 for x in gauges)
         F.save(OUT / (prefix+'GAUGE_CERTIFICATE.json'), dict(records=gauges, passed=gauge_pass,
-               energy_tolerance_eh=1e-8, fidelity_tolerance=1e-8, original_source_files=original))
+               energy_tolerance_eh=1e-8, fidelity_tolerance=1e-8, original_source_files=original,
+               archived_source_energy_eh=source_result['energy_eh'], archived_source_match=source_match))
         if not gauge_pass:
             raise RuntimeError('Equivalent-form audit failed; no polish or M3000')
         name = prefix+'one_site_M'+str(8 if smoke else 2500)
