@@ -125,10 +125,20 @@ def controller(smoke=False):
     meta = F.read(base / 'BEST_METADATA.json')
     original = F.manifest(meta['scratch'], meta['mps_tag'])
     prefix = 'smoke_' if smoke else ''
+    F.save(OUT/(prefix+'PLAN.json'), dict(utc=F.now(), source_metadata=meta,
+        source_files=original, source_implementation_sha256=F.sha(Path(__file__)),
+        helper_implementation_sha256=F.sha(ROOT/'results/reviews/20261002/n2_followup_campaign.py'),
+        forms=['raw','left','right'], gauge_energy_tolerance_eh=1e-8,
+        overlap_fidelity_tolerance=1e-8, polish_sweeps=4, polish_noise=0.0,
+        retained_spread_gate_eh=1e-7, ritz_change_gate_eh=1e-8,
+        M3000_max_sweeps=12, physical_cores=CORES, numa_nodes=NODES,
+        polish_rss_cap_gib=180, polish_hours=8, M3000_rss_cap_gib=220, M3000_hours=24,
+        original_failed_gate_sha256=F.sha(OLD/'3p00_M2500_continuation/FINAL_SUMMARY.json')))
     try:
         gauges = []
         for form in ['raw', 'left', 'right']:
             name = prefix + 'gauge_' + form
+            F.save(OUT/(prefix+'CAMPAIGN_STATUS.json'), dict(phase='running',stage=name,utc=F.now()))
             folder = OUT / name
             prepare(meta, folder)
             F.run_guarded(name, CORES, NODES, 36, 180, 3, ['--gauge', str(folder), '--form', form])
@@ -147,6 +157,7 @@ def controller(smoke=False):
         if not gauge_pass:
             raise RuntimeError('Equivalent-form audit failed; no polish or M3000')
         name = prefix+'one_site_M'+str(8 if smoke else 2500)
+        F.save(OUT/(prefix+'CAMPAIGN_STATUS.json'), dict(phase='running',stage=name,utc=F.now()))
         folder = OUT/name
         prepare(meta, folder)
         F.run_guarded(name, CORES, NODES, 36, 180, 8,
@@ -168,6 +179,7 @@ def controller(smoke=False):
             F.optimize('smoke_two_site_M8', F.read(folder/'BEST_METADATA.json'), replay['energy_eh'],
                        8, 4, CORES, NODES, 36, 180, 2, 'validation')
         elif eligible:
+            F.save(OUT/'CAMPAIGN_STATUS.json', dict(phase='running',stage='3p00_M3000_bounded',utc=F.now()))
             F.optimize('3p00_M3000_bounded', F.read(folder/'BEST_METADATA.json'), replay['energy_eh'],
                        3000, 12, CORES, NODES, 36, 220, 24, 'refinement')
         F.verify(meta['scratch'], original)

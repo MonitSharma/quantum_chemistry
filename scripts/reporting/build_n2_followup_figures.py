@@ -87,7 +87,7 @@ def main():
         fig.suptitle(f'N₂ CAS(14e,28o) — {label}',fontsize=16,fontweight='bold')
         save(fig,job+'_convergence',f"Independent replay: {base:.14f} Eh. Fixed-M gate {'PASS' if summary['retained_stability_gate_pass'] else 'FAIL'}; no exact-ground-state certificate.")
     with (OUT/'sweep_data.csv').open('w',newline='',encoding='utf-8') as f:
-        writer=csv.DictWriter(f,fieldnames=list(rows[0]));writer.writeheader();writer.writerows(rows)
+        writer=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator='\n');writer.writeheader();writer.writerows(rows)
     state=read(ROOT/'results/project_state/CANONICAL_STATUS.json')['systems']['n2']
     geom=list(state['geometries'].values())
     r=[g['geometry_angstrom'] for g in geom]
