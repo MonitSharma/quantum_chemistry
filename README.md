@@ -10,8 +10,8 @@ The benchmark is not one Hamiltonian at one bond length. It is nine geometry-ind
 
 - **Large, controlled benchmark family:** each geometry has 14 active electrons in 28 spatial orbitals, with `Nalpha=Nbeta=7`. The fixed-`MS=0` determinant space contains `C(28,7)^2 = 1,401,950,721,600` determinants; a direct spin-orbital encoding uses 56 qubits.
 - **Strong external references across the full curve:** public QAT HCI and HI-VQE energies are available at all nine geometries. They are geometry-matched comparators, not exact-eigenvalue certificates. The HI-VQE study also describes the all-electron CAS(14e,28o), cc-pVDZ N₂ curve ([Yoo et al., 2026 preprint](https://arxiv.org/abs/2601.06935)).
-- **A promising but still exploratory MPS curve:** retained-checkpoint replay energies sit 0.0009–0.0882 mHa above the corresponding HCI entries, with an HCI-relative error spread of about 0.0873 mHa. This is a diagnostic result, not a certified project reference.
-- **M2500 progress, 2 October:** 0.90 Å completed 24 sweeps and independently replayed at −109.062606676067 Eh, 6.276 microhartree below recorded HCI. Its fixed-M solver gate passed; bond-dimension convergence remains unestablished. 3.00 Å is still running under the 18-hour guard. See the fresh recovery certificate and progress review in `results/n2_phase2/production/refinement_20261001/`.
+- **Two independently replayed project anchors:** 0.90 Å M3000 is 9.777 µHa below recorded HCI; 3.00 Å M2500 is 13.343 µHa above it. Seven other geometry records remain historical because their tensors are unavailable.
+- **Evidence gates remain visible:** the 0.90 Å fixed-M gate passed; the 3.00 Å retained stability gate failed. A copied-state directional audit and one-site polish are running in a separate detached campaign; M3000 escalation requires new evidence. Neither anchor establishes exact ground-state or bond-dimension convergence.
 - **The research question is geometry transfer:** the project is positioned to test whether correlated configurations or compact wavefunction information can be carried along the bond coordinate, with quantum proposals compared against matched classical methods.
 
 ## Problem definition
@@ -29,40 +29,42 @@ The benchmark is not one Hamiltonian at one bond length. It is nine geometry-ind
 
 ## Part I: classical benchmark results
 
-The table and figures below use the independently replayed retained-MPS energies, rather than the optimizer’s original “latest energy” entries. Each replay evaluates a saved state against its geometry’s Hamiltonian. The replay calculations pass the Hamiltonian, sector, and ordering checks; however, each replay energy differs from its source energy by more than the required tolerance. The MPS values therefore remain **exploratory**.
+Two project checkpoints, **0.90 Å and 3.00 Å**, now reproduce their retained energies in independent replays. **HCI and HI-VQE are external Quantum Advantage Tracker references**; our DMRG results are calculations from this repository, with no QAT acceptance established. Lower energy is better. A finite-method comparison and a matched replay do not certify an exact ground-state energy.
 
-### N₂ energy curve
+### Where our current results stand
 
-The potential-energy view makes the shared chemical trajectory visible. The method differences are small on the full-curve scale, so the error view below resolves them in milli-Hartree.
+![Current N₂ anchors compared with QAT HCI and HI-VQE references](research/n2/figures/readme/current_anchors.svg)
 
-![N₂ CAS(14e,28o) dissociation curve comparing QAT HCI, HI-VQE, and retained-checkpoint MPS replay](research/n2/figures/readme_n2_curve.svg)
+At **0.90 Å**, M3000 is **9.777 µHa below HCI** and **76.477 µHa below HI-VQE**. Its fixed-M gate passed, but the M2500→M3000 improvement of 3.501 µHa leaves bond-dimension convergence open. At **3.00 Å**, M2500 is **13.343 µHa above HCI** and **254.157 µHa below HI-VQE**. Its retained-state stability gate **failed**: 0.310 µHa spread versus the unchanged 0.100 µHa threshold.
 
-![Energy differences along the N₂ bond coordinate relative to geometry-matched HCI](research/n2/figures/readme_n2_errors.svg)
+### The full benchmark landscape
 
-### Geometry-indexed results ledger
+![N₂ dissociation curve and geometry-by-geometry differences from QAT HCI](research/n2/figures/readme/benchmark_landscape.svg)
 
-Energies are in Hartree. `Δ HCI` is the retained-checkpoint replay energy minus the QAT HCI energy, in mHa. Lower energy is better. The reference values and per-geometry Hamiltonian hashes are documented in [N₂ results](research/n2/RESULTS.md) and [geometry records](research/n2/GEOMETRIES.md).
+Blue diamonds identify the two current replayed project anchors. Open gray circles identify seven historical project records whose checkpoint tensor sets are unavailable; they are not newly validated. The right panel resolves differences that are almost invisible on the full energy curve. Its geometry rows are categorical, while the left panel uses the physical bond coordinate.
 
-| R (Å) | QAT HCI (Eh) | QAT HI-VQE (Eh) | Retained MPS replay (Eh) | Δ HCI (mHa) | Project status |
+<details>
+<summary>All nine geometries: energies, source links, and evidence status</summary>
+
+| R (Å) | QAT HCI (Eh) | QAT HI-VQE (Eh) | Project DMRG (Eh) | Δ HCI (µHa) | Project evidence |
 |---:|---:|---:|---:|---:|---|
-| 0.80 | -108.6659613 | -108.6659061 | -108.6659408354 | +0.0205 | Exploratory; replay gate fails |
-| 0.90 | -109.0626004 | -109.0625337 | -109.0625994822 | +0.0009 | Exploratory; replay gate fails |
-| 1.00 | -109.2323757 | -109.2322559 | -109.2323403098 | +0.0354 | Exploratory; replay gate fails |
-| 1.10 | -109.2811222 | -109.2810451 | -109.2810750718 | +0.0471 | Exploratory; replay gate fails |
-| 1.20 | -109.2685746 | -109.2684836 | -109.2685163866 | +0.0582 | Exploratory; replay gate fails |
-| 1.50 | -109.1285470 | -109.1284202 | -109.1284588166 | +0.0882 | Exploratory; replay gate fails |
-| 2.00 | -108.9851887 | -108.9849804 | -108.9851195621 | +0.0691 | Exploratory; replay gate fails |
-| 2.50 | -108.9641991 | -108.9640293 | -108.9641580445 | +0.0411 | Exploratory; replay gate fails |
-| 3.00 | -108.9614962 | -108.9612287 | -108.9614475463 | +0.0487 | Exploratory; replay gate fails |
+| 0.80 | [-108.6659613](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/196) | [-108.6659061](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/123) | -108.665940835417 | +20.465 | Historical; tensors unavailable |
+| 0.90 | [-109.0626004](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/195) | [-109.0625337](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/122) | -109.062610176793 | -9.777 | Replay matched; fixed-M gate passed |
+| 1.00 | [-109.2323757](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/194) | [-109.2322559](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/121) | -109.232340309789 | +35.390 | Historical; tensors unavailable |
+| 1.10 | [-109.2811222](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/193) | [-109.2810451](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/120) | -109.281075071770 | +47.128 | Historical; tensors unavailable |
+| 1.20 | [-109.2685746](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/192) | [-109.2684836](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/119) | -109.268516386610 | +58.213 | Historical; tensors unavailable |
+| 1.50 | [-109.1285470](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/191) | [-109.1284202](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/118) | -109.128458816560 | +88.183 | Historical; tensors unavailable |
+| 2.00 | [-108.9851887](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/190) | [-108.9849804](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/117) | -108.985119562124 | +69.138 | Historical; tensors unavailable |
+| 2.50 | [-108.9641991](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/189) | [-108.9640293](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/116) | -108.964158044484 | +41.056 | Historical; tensors unavailable |
+| 3.00 | [-108.9614962](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/188) | [-108.9612287](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/115) | -108.961482857276 | +13.343 | Replay matched; fixed-M gate **failed** |
 
-The observed HCI-relative replay errors span 0.0009–0.0882 mHa. Their nonparallelity error (NPE), defined as `max_R(ΔE) − min_R(ΔE)`, is approximately 0.0873 mHa. HCI is an accepted project comparator, not a rigorous exact-FCI bound, and the replay mismatch prevents promotion of the MPS curve as a certified result.
+`Δ HCI = (E_project − E_HCI) × 10⁶`, in microhartree (µHa). Negative means below the recorded HCI reference. Gaps use the reported, rounded reference energies; they are not uncertainty estimates. Each reference energy links to its geometry-specific QAT submission. Project values come from the canonical ledger; historical entries retain their evidence limitations.
 
-### What the classical evidence says
+</details>
 
-1. **Fix persistence before extending the energy claim.** A production value is useful only when the retained checkpoint reproduces it in a fresh evaluation. The discrepancy affects every geometry, so it is the first evidence-chain repair. The current status proposes targeted attention to 0.90 and 3.00 Å before any curve-wide promotion.
-2. **Separate a low energy error from a certified result.** At 0.90 Å the replay lies about 0.0009 mHa above HCI; the original production log was nominally lower, but that lower value did not replay from the retained checkpoint. It is not a claim that the project beat HCI.
-3. **Keep each Hamiltonian distinct.** Geometry-specific FCIDUMP hashes are part of the benchmark identity. In particular, the historical-versus-live 3.00 Å Hamiltonian equivalence is still unresolved, so values from different hashes must not be combined.
-4. **Measure representation difficulty along R.** The important classical baseline is not only energy at the endpoint; it is how bond dimension, discarded weight, determinant support, and orbital alignment change as the bond breaks.
+The historical-versus-live 3.00 Å Hamiltonian equivalence remains unresolved. The comparisons above use the recorded live geometry identity; they do not equate the missing historical integral bytes.
+
+Detailed sweep, truncation, stability, and resource figures are in the [completed follow-up review](research/n2/phase2/production/FOLLOWUP_20261005_REVIEW.md). [Plot data and provenance](research/n2/figures/readme/figure_manifest.json) · [Current status](research/n2/STATUS.md).
 
 ## Part II: quantum and hybrid research
 
@@ -82,7 +84,7 @@ No N₂ quantum or hybrid energy is currently promoted as a project result. HI-V
 
 ## Strategic path forward
 
-1. **Repair the retained-MPS evidence chain.** Match FCIDUMP hash, geometry, sector, orbital ordering, source energy, saved checkpoint, and independent replay. Begin with the proposed 0.90 and 3.00 Å anchors.
+1. **Resolve the remaining classical evidence gates.** Diagnose the 3.00 Å directional difference on copied checkpoints, preserve the failed retained gate, and assess the remaining 0.90 Å bond-dimension change. Recover missing historical tensors before promoting a complete curve.
 2. **Build a classical representation map.** Track bond dimension, discarded weight, orbital overlaps/order, natural occupations, entanglement, and determinant support across representative compressed, equilibrium, intermediate, and stretched geometries.
 3. **Establish geometry continuation classically.** Verify orbital matching and support transfer between neighboring geometries, with a fresh-geometry baseline and equal-budget classical controls.
 4. **Evaluate quantum proposals only after the controls are ready.** Compare the proposal mechanism alone, and retain negative outcomes if the matched classical method is as good or better.
@@ -99,7 +101,7 @@ The research focus is therefore **representation change and useful information t
 - [Phase 2 protocol](research/n2/phase2/PHASE2_PROTOCOL.md) and [execution audit](research/n2/phase2/EXECUTION_AUDIT.md)
 - [Canonical system state](results/project_state/CANONICAL_STATUS.json)
 - [Public QAT reference manifest](benchmarks/reference_results/N2_QAT_REFERENCE.json)
-- [Readme plot generator](scripts/reporting/build_n2_readme_figures.py)
+- [Readme comparison plot generator](scripts/reporting/build_n2_readme_comparisons.py)
 
 ## Other benchmark systems
 
@@ -117,12 +119,10 @@ The table above is generated from [`results/project_state/CANONICAL_STATUS.json`
 
 For implementation entry points, see [`chemistry/`](chemistry/), [`methods/`](methods/), [`scripts/`](scripts/), and [`tests/`](tests/). Repository-wide reproduction guidance is in [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md); historical context is under [`docs/archive/`](docs/archive/).
 
-## Current canonical records — 1 October 2026
+## Current canonical records — 5 October 2026
 
-
-
-The N2 row reports the fresh replay-verified 3.00 Å retained state, with unconverged optimization; the historical curve above remains separate. These records do not establish exact ground-state energies.
+The N₂ headline row reports the independently replayed 3.00 Å M2500 state. Its retained stability gate failed, and no exact-ground-state certificate is claimed. The current 0.90 Å M3000 anchor is presented separately above.
 
 Programme pages: [N2](research/n2/), [2Fe–2S](research/2fe2s/), [4Fe–4S](research/4fe4s/).
 
-Overnight preparation is in `scripts/runners/n2_anchor_refinement.py` and `results/n2_phase2/production/refinement_20261001/PLAN.json`. Production is not launched by preparation.
+The copied-state diagnostic is running under nohup on the server. [Frozen plan, launch receipt, validation, and inspection commands](results/n2_phase2/production/directional_20261005/README.md). This documentation revision starts no additional calculation.

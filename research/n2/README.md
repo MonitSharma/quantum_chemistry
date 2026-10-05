@@ -4,35 +4,44 @@
 
 This programme follows CAS(14e,28o) N2 from 0.80 A to 3.00 A. Each geometry has its own FCIDUMP and public QAT references. Lower energy is better; values are in Hartree.
 
+## Current results and reference comparisons
+
+Two project checkpoints, **0.90 Å and 3.00 Å**, now reproduce their retained energies in independent replays. **HCI and HI-VQE are external Quantum Advantage Tracker references**; our DMRG results are calculations from this repository, with no QAT acceptance established. Lower energy is better. A finite-method comparison and a matched replay do not certify an exact ground-state energy.
+
+### Where our current results stand
+
+![Current N₂ anchors compared with QAT HCI and HI-VQE references](figures/readme/current_anchors.svg)
+
+At **0.90 Å**, M3000 is **9.777 µHa below HCI** and **76.477 µHa below HI-VQE**. Its fixed-M gate passed, but the M2500→M3000 improvement of 3.501 µHa leaves bond-dimension convergence open. At **3.00 Å**, M2500 is **13.343 µHa above HCI** and **254.157 µHa below HI-VQE**. Its retained-state stability gate **failed**: 0.310 µHa spread versus the unchanged 0.100 µHa threshold.
+
 ## Geometry overview
 
-| R (A) | FCIDUMP SHA | Recorded QAT HCI | Recorded QAT HI-VQE | Current retained-state energy (Eh) | Status |
-|---:|---|---:|---:|---:|---|
-| 0.80 | `b746f434...` | -108.6659613 | -108.6659061 | -108.665940835417 | Historical exploratory; source/replay mismatch |
-| 0.90 | `3c45f4fc...` | -109.0626004 | -109.0625337 | -109.062610176793 | Retained replay verified; fixed-M solver gate passed |
-| 1.00 | `1a5dcc82...` | -109.2323757 | -109.2322559 | -109.232340309789 | Historical exploratory; source/replay mismatch |
-| 1.10 | `af0a4908...` | -109.2811222 | -109.2810451 | -109.281075071770 | Historical exploratory; source/replay mismatch |
-| 1.20 | `56d5e824...` | -109.2685746 | -109.2684836 | -109.268516386610 | Historical exploratory; source/replay mismatch |
-| 1.50 | `1a9e570d...` | -109.1285470 | -109.1284202 | -109.128458816560 | Historical exploratory; source/replay mismatch |
-| 2.00 | `f36afb43...` | -108.9851887 | -108.9849804 | -108.985119562124 | Historical exploratory; source/replay mismatch |
-| 2.50 | `373ed359...` | -108.9641991 | -108.9640293 | -108.964158044484 | Historical exploratory; source/replay mismatch |
-| 3.00 | `ec6ce6ef...` | -108.9614962 | -108.9612287 | -108.961482857276 | M2500 continuation replayed; retained stability gate failed |
+![N₂ dissociation curve and geometry-by-geometry differences from QAT HCI](figures/readme/benchmark_landscape.svg)
 
-Updated 2026-10-05. [Completed follow-up and next experiment](phase2/production/FOLLOWUP_20261005_REVIEW.md). [Anchor audit and claim boundaries](phase2/production/REFINEMENT_20261001_REVIEW.md). The two current anchors supersede their historical curve checkpoints. No geometry is certified as an exact ground state. Comparisons use the repository reference ledger at the same geometry; a lower finite-M energy does not prove exactness or a runtime advantage.
+Blue diamonds identify the two current replayed project anchors. Open gray circles identify seven historical project records whose checkpoint tensor sets are unavailable; they are not newly validated. The right panel resolves differences that are almost invisible on the full energy curve. Its geometry rows are categorical, while the left panel uses the physical bond coordinate.
 
-## Current evidence figures
+<details>
+<summary>All nine geometries: energies, source links, and evidence status</summary>
 
-The two October anchors have independently replayed retained checkpoints. Seven other geometry records remain historical, with missing tensors; open markers distinguish them. HCI is a recorded comparison reference, not exact ground truth. The detailed figures show retained versus Ritz energies, sweep direction, truncation, unchanged stability gates, bond-dimension sensitivity and measured resource use. [Source data and figure manifest](figures/followup_20261005/figure_manifest.json); [review and limitations](phase2/production/FOLLOWUP_20261005_REVIEW.md).
+| R (Å) | QAT HCI (Eh) | QAT HI-VQE (Eh) | Project DMRG (Eh) | Δ HCI (µHa) | Project evidence |
+|---:|---:|---:|---:|---:|---|
+| 0.80 | [-108.6659613](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/196) | [-108.6659061](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/123) | -108.665940835417 | +20.465 | Historical; tensors unavailable |
+| 0.90 | [-109.0626004](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/195) | [-109.0625337](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/122) | -109.062610176793 | -9.777 | Replay matched; fixed-M gate passed |
+| 1.00 | [-109.2323757](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/194) | [-109.2322559](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/121) | -109.232340309789 | +35.390 | Historical; tensors unavailable |
+| 1.10 | [-109.2811222](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/193) | [-109.2810451](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/120) | -109.281075071770 | +47.128 | Historical; tensors unavailable |
+| 1.20 | [-109.2685746](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/192) | [-109.2684836](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/119) | -109.268516386610 | +58.213 | Historical; tensors unavailable |
+| 1.50 | [-109.1285470](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/191) | [-109.1284202](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/118) | -109.128458816560 | +88.183 | Historical; tensors unavailable |
+| 2.00 | [-108.9851887](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/190) | [-108.9849804](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/117) | -108.985119562124 | +69.138 | Historical; tensors unavailable |
+| 2.50 | [-108.9641991](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/189) | [-108.9640293](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/116) | -108.964158044484 | +41.056 | Historical; tensors unavailable |
+| 3.00 | [-108.9614962](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/188) | [-108.9612287](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/115) | -108.961482857276 | +13.343 | Replay matched; fixed-M gate **failed** |
 
-![Geometry-resolved N₂ evidence](figures/followup_20261005/geometry_evidence.png)
+`Δ HCI = (E_project − E_HCI) × 10⁶`, in microhartree (µHa). Negative means below the recorded HCI reference. Gaps use the reported, rounded reference energies; they are not uncertainty estimates. Each reference energy links to its geometry-specific QAT submission. Project values come from the canonical ledger; historical entries retain their evidence limitations.
 
-![3.00 Å directional convergence and failed gate](figures/followup_20261005/3p00_M2500_continuation_convergence.png)
+</details>
 
-![0.90 Å convergence](figures/followup_20261005/0p90_M3000_convergence.png)
+The historical-versus-live 3.00 Å Hamiltonian equivalence remains unresolved. The comparisons above use the recorded live geometry identity; they do not equate the missing historical integral bytes.
 
-![Bond-dimension sensitivity and resource budgets](figures/followup_20261005/representation_resources.png)
-
-The historical `5c80...` versus live `ec6ce6...` 3.00 Å FCIDUMP equivalence remains unresolved. No geometry is certified as an exact ground state.
+Detailed sweep, truncation, stability, and resource figures are in the [completed follow-up review](phase2/production/FOLLOWUP_20261005_REVIEW.md). [Plot data and provenance](figures/readme/figure_manifest.json) · [Current status](STATUS.md).
 
 ## B. Benchmark definition
 
@@ -53,8 +62,6 @@ The programme includes DMRG/MPS production and representation studies, selected-
 - Dissociation changes the representation difficulty and the required bond dimension.
 
 ## F. Evidence
-
-## Evidence
 
 - [QAT reference manifest](../../benchmarks/reference_results/N2_QAT_REFERENCE.json)
 - [Geometry records](GEOMETRIES.md)
