@@ -19,7 +19,7 @@ BLUE, ORANGE, TEAL = '#285b8a', '#c36b28', '#228377'
 plt.rcParams.update({'font.family':'DejaVu Sans','font.size':10,'axes.titlesize':12,
     'axes.labelsize':10,'axes.spines.top':False,'axes.spines.right':False,
     'figure.facecolor':'white','axes.facecolor':'white','savefig.facecolor':'white',
-    'pdf.fonttype':42,'ps.fonttype':42,'svg.fonttype':'none'})
+    'pdf.fonttype':42,'ps.fonttype':42,'svg.fonttype':'none','svg.hashsalt':'n2-followup-20261005'})
 inputs = set()
 
 
@@ -33,7 +33,8 @@ def save(fig, name, caption):
     fig.text(.01,.012,caption,fontsize=8,color='#526071')
     for suffix in ['png','pdf','svg']:
         path=OUT/(name+'.'+suffix)
-        fig.savefig(path,dpi=300,bbox_inches='tight')
+        metadata={'CreationDate':None,'ModDate':None} if suffix=='pdf' else ({'Date':None} if suffix=='svg' else {})
+        fig.savefig(path,dpi=300,bbox_inches='tight',metadata=metadata)
         if suffix=='svg':
             path.write_text('\n'.join(line.rstrip() for line in path.read_text(encoding='utf-8').splitlines())+'\n',encoding='utf-8')
     plt.close(fig)
@@ -137,7 +138,7 @@ def main():
     inputs.add(Path(__file__).resolve())
     manifest=dict(generator='scripts/reporting/build_n2_followup_figures.py',matplotlib_version=matplotlib.__version__,
         input_hash_convention='SHA256 of UTF-8 text with universal newlines normalized to LF; independent of Git checkout CRLF conversion',
-        inputs={str(p.relative_to(ROOT)):hashlib.sha256(p.read_text(encoding='utf-8').encode('utf-8')).hexdigest() for p in sorted(inputs)},
+        inputs={p.relative_to(ROOT).as_posix():hashlib.sha256(p.read_text(encoding='utf-8').encode('utf-8')).hexdigest() for p in sorted(inputs)},
         outputs={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(OUT.iterdir()) if p.suffix in ['.csv','.svg','.pdf','.png']},
         energy_units='Eh',differences='microhartree',exact_ground_state_certified=False)
     (OUT/'figure_manifest.json').write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf-8')
