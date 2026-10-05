@@ -1,0 +1,24 @@
+
+Sweep =    0 | Direction = backward | Bond dimension =    8 | Noise =  0.00e+00 | Dav threshold =  1.00e-10
+Time elapsed =      0.065 | E =      -2.1662958912 | DW = 9.24812e-32
+
+ATTENTION: DMRG is not converged to desired tolerance of 1.00000e-08
+PERSISTED 1 {'energy_eh': -2.1662958911718393, 'norm_squared': 0.9999999999999998, 'numerator_eh': -2.166295891171839, 'center': 0, 'dot': 1, 'canonical_form': 'SRRR'}
+
+Sweep =    0 | Direction =  forward | Bond dimension =    8 | Noise =  0.00e+00 | Dav threshold =  1.00e-10
+Time elapsed =      0.067 | E =      -2.1662958912 | DW = 7.05751e-22
+
+ATTENTION: DMRG is not converged to desired tolerance of 1.00000e-08
+PERSISTED 2 {'energy_eh': -2.166295891171842, 'norm_squared': 0.9999999999999997, 'numerator_eh': -2.166295891171841, 'center': 3, 'dot': 1, 'canonical_form': 'LLLK'}
+
+Sweep =    0 | Direction = backward | Bond dimension =    8 | Noise =  0.00e+00 | Dav threshold =  1.00e-10
+Time elapsed =      0.062 | E =      -2.1662958912 | DW = 5.88299e-21
+
+ATTENTION: DMRG is not converged to desired tolerance of 1.00000e-08
+PERSISTED 3 {'energy_eh': -2.1662958911718397, 'norm_squared': 0.9999999999999999, 'numerator_eh': -2.1662958911718393, 'center': 0, 'dot': 1, 'canonical_form': 'SRRR'}
+
+Sweep =    0 | Direction =  forward | Bond dimension =    8 | Noise =  0.00e+00 | Dav threshold =  1.00e-10
+Time elapsed =      0.061 | E =      -2.1662958912 | DW = 4.43130e-21
+
+ATTENTION: DMRG is not converged to desired tolerance of 1.00000e-08
+PERSISTED 4 {'energy_eh': -2.1662958911718415, 'norm_squared': 1.0000000000000004, 'numerator_eh': -2.1662958911718424, 'center': 3, 'dot': 1, 'canonical_form': 'LLLK'}

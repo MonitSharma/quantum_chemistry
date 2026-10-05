@@ -1,0 +1,19 @@
+{
+  "command": [
+    "nohup",
+    "numactl",
+    "--all",
+    "--physcpubind=36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71",
+    "--interleave=2,3",
+    "/home/hclau/quantum_chemistry/.venv/bin/python",
+    "-u",
+    "/home/hclau/quantum_chemistry_n2/scripts/runners/n2_directional_diagnostic.py",
+    "--replay",
+    "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/directional_20261005/validation_H4/smoke_gauge_right"
+  ],
+  "pid": 1491489,
+  "rss_cap_gib": 180,
+  "runtime_hours": 2,
+  "started_utc": "2026-10-05T06:11:25.888959+00:00",
+  "threads": 36
+}

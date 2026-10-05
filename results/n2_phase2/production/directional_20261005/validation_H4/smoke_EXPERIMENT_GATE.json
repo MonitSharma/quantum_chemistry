@@ -1,0 +1,133 @@
+{
+  "claim": "A new experiment eligibility decision, not representation convergence or exactness.",
+  "eligible_for_bounded_M3000": true,
+  "gauge_pass": true,
+  "independent_replay": {
+    "energy_eh": -2.166295891171841,
+    "expectation_eh": -2.16629589117184,
+    "fcidump_sha256": "8f3a42fc0c7727bb531b436ae8aae4d8bfaf8b9d051f68e975a2a497b9bc8377",
+    "mps_tag": "POLISH_BEST",
+    "n_electrons": 4,
+    "n_sites": 4,
+    "norm_squared": 0.9999999999999997,
+    "ordering_sha256": "7799b1f60bbde5ec1794900edcf54abe4b4791ce3ad7aea05edef8e1f6f223e9",
+    "seconds": 0.7491841521114111,
+    "stored_bond_dimension": 8,
+    "two_s": 0,
+    "utc": "2026-10-05T06:12:01.434674+00:00"
+  },
+  "new_retained_gate_eh": 1e-07,
+  "original_failed_gate_path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/followup_20261002/3p00_M2500_continuation/FINAL_SUMMARY.json",
+  "original_gate_preserved": true,
+  "polish": {
+    "before": {
+      "canonical_form": "LLLC",
+      "center": 2,
+      "dot": 2,
+      "energy_eh": -2.1662958911718406,
+      "norm_squared": 1.0,
+      "numerator_eh": -2.1662958911718406
+    },
+    "best_energy_eh": -2.166295891171842,
+    "converted": {
+      "canonical_form": "LLLS",
+      "center": 3,
+      "dot": 1,
+      "energy_eh": -2.1662958911718397,
+      "norm_squared": 1.0,
+      "numerator_eh": -2.1662958911718397
+    },
+    "exact_ground_state_certified": false,
+    "records": [
+      {
+        "bond_dimension": 8,
+        "davidson_squared_residual_threshold": 1e-10,
+        "direction_before_center": 3,
+        "discarded_weight": 9.248115691987126e-32,
+        "dot": 1,
+        "noise": 0.0,
+        "optimizer_ritz_energy_eh": -2.166295891171842,
+        "retained": {
+          "canonical_form": "SRRR",
+          "center": 0,
+          "dot": 1,
+          "energy_eh": -2.1662958911718393,
+          "norm_squared": 0.9999999999999998,
+          "numerator_eh": -2.166295891171839
+        },
+        "seconds": 0.08264642488211393,
+        "sweep": 1,
+        "utc": "2026-10-05T06:11:44.219397+00:00"
+      },
+      {
+        "bond_dimension": 8,
+        "davidson_squared_residual_threshold": 1e-10,
+        "direction_before_center": 0,
+        "discarded_weight": 7.057507176781144e-22,
+        "dot": 1,
+        "noise": 0.0,
+        "optimizer_ritz_energy_eh": -2.166295891171842,
+        "retained": {
+          "canonical_form": "LLLK",
+          "center": 3,
+          "dot": 1,
+          "energy_eh": -2.166295891171842,
+          "norm_squared": 0.9999999999999997,
+          "numerator_eh": -2.166295891171841
+        },
+        "seconds": 0.08187843300402164,
+        "sweep": 2,
+        "utc": "2026-10-05T06:11:44.322519+00:00"
+      },
+      {
+        "bond_dimension": 8,
+        "davidson_squared_residual_threshold": 1e-10,
+        "direction_before_center": 3,
+        "discarded_weight": 5.882990604941103e-21,
+        "dot": 1,
+        "noise": 0.0,
+        "optimizer_ritz_energy_eh": -2.166295891171842,
+        "retained": {
+          "canonical_form": "SRRR",
+          "center": 0,
+          "dot": 1,
+          "energy_eh": -2.1662958911718397,
+          "norm_squared": 0.9999999999999999,
+          "numerator_eh": -2.1662958911718393
+        },
+        "seconds": 0.08050047047436237,
+        "sweep": 3,
+        "utc": "2026-10-05T06:11:44.418582+00:00"
+      },
+      {
+        "bond_dimension": 8,
+        "davidson_squared_residual_threshold": 1e-10,
+        "direction_before_center": 0,
+        "discarded_weight": 4.431299545496741e-21,
+        "dot": 1,
+        "noise": 0.0,
+        "optimizer_ritz_energy_eh": -2.166295891171841,
+        "retained": {
+          "canonical_form": "LLLK",
+          "center": 3,
+          "dot": 1,
+          "energy_eh": -2.1662958911718415,
+          "norm_squared": 1.0000000000000004,
+          "numerator_eh": -2.1662958911718424
+        },
+        "seconds": 0.07863485347479582,
+        "sweep": 4,
+        "utc": "2026-10-05T06:11:44.508475+00:00"
+      }
+    ],
+    "representation_converged": false,
+    "retained_stability_gate_eh": 1e-07,
+    "retained_stability_gate_pass": true,
+    "retained_tail_spread_eh": 2.6645352591003757e-15,
+    "ritz_solver_gate_pass": true
+  },
+  "replay_match": true,
+  "smoke": true,
+  "source_unchanged": true,
+  "utc": "2026-10-05T06:12:15.392463+00:00"
+}

@@ -1,0 +1,422 @@
+{
+  "copied_utc": "2026-10-05T06:10:32.127221+00:00",
+  "files": [
+    {
+      "bytes": 20,
+      "name": "F.MPS.FOLLOWUP_BEST.-1",
+      "sha256": "43ff0f664de25aac8df6a8b30fc8e267b155b7d967e5d71c2d19b1d92b371230"
+    },
+    {
+      "bytes": 114,
+      "name": "F.MPS.FOLLOWUP_BEST.0",
+      "sha256": "ad23a32aa0fbb908d61209c9f3fa1b196319f020b028b3e2df12d8a09786f439"
+    },
+    {
+      "bytes": 258,
+      "name": "F.MPS.FOLLOWUP_BEST.1",
+      "sha256": "e3493aa59232f7a1b3fe5a8e8fcc816979efebc59e20aae0266b60cafacf7fae"
+    },
+    {
+      "bytes": 426,
+      "name": "F.MPS.FOLLOWUP_BEST.2",
+      "sha256": "45f1b46e19f1e8b74ce273fb3dbe74117048757054cbe4ce7e4885286bdb16f5"
+    },
+    {
+      "bytes": 154,
+      "name": "F.MPS.FOLLOWUP_BEST.3",
+      "sha256": "cc3673d0f809b6ad6399b0c6a4c696920f93dd9d3caa24ca34205b7a0804ed4b"
+    },
+    {
+      "bytes": 24,
+      "name": "F.MPS.INFO.FOLLOWUP_BEST.LEFT.0",
+      "sha256": "a6be29ec6ac2f47af262c544ab2be93e980a80694f6eb2b4bdf42efa76a89ec5"
+    },
+    {
+      "bytes": 48,
+      "name": "F.MPS.INFO.FOLLOWUP_BEST.LEFT.1",
+      "sha256": "e14a994b08fa4ca966da60f30035e45a8fa9d06dea0d5ec97d19d831e573cb98"
+    },
+    {
+      "bytes": 72,
+      "name": "F.MPS.INFO.FOLLOWUP_BEST.LEFT.2",
+      "sha256": "095e2c605984bf8d811518b8c2b5ec44762521084648ad51dde8f9ce509bf9c9"
+    },
+    {
+      "bytes": 48,
+      "name": "F.MPS.INFO.FOLLOWUP_BEST.LEFT.3",
+      "sha256": "994b3784cefd1a24787fd9c714ea9c71fc3cec7c2844a45f34ca77fab26277cb"
+    },
+    {
+      "bytes": 192,
+      "name": "F.MPS.INFO.FOLLOWUP_BEST.LEFT.4",
+      "sha256": "42d3d0bd7dd0cd2c18f07f2137d6bdd283c0082e80325e454822a8b0c954fc0b"
+    },
+    {
+      "bytes": 192,
+      "name": "F.MPS.INFO.FOLLOWUP_BEST.RIGHT.0",
+      "sha256": "42d3d0bd7dd0cd2c18f07f2137d6bdd283c0082e80325e454822a8b0c954fc0b"
+    },
+    {
+      "bytes": 48,
+      "name": "F.MPS.INFO.FOLLOWUP_BEST.RIGHT.1",
+      "sha256": "a489dfdb822802a99be00ae4f70285b613425cead8a0521aa5aff2162b79c172"
+    },
+    {
+      "bytes": 72,
+      "name": "F.MPS.INFO.FOLLOWUP_BEST.RIGHT.2",
+      "sha256": "368e741bafb6035e1d1bbb20941efc75e9eebe5088dddce43ef27216e86d9ad0"
+    },
+    {
+      "bytes": 48,
+      "name": "F.MPS.INFO.FOLLOWUP_BEST.RIGHT.3",
+      "sha256": "e14a994b08fa4ca966da60f30035e45a8fa9d06dea0d5ec97d19d831e573cb98"
+    },
+    {
+      "bytes": 24,
+      "name": "F.MPS.INFO.FOLLOWUP_BEST.RIGHT.4",
+      "sha256": "a6be29ec6ac2f47af262c544ab2be93e980a80694f6eb2b4bdf42efa76a89ec5"
+    },
+    {
+      "bytes": 1193,
+      "name": "FOLLOWUP_BEST-mps_info.bin",
+      "sha256": "2fe812e08fdcdf663625e56e8d6fe2643a87e5424a1f7cbe1672e5947e4a3d07"
+    }
+  ],
+  "source_metadata": {
+    "analysis_files": {
+      "warm_start_manifest": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/refinement_20261001/smoke_extension/derived/CLONE_MANIFEST.json"
+    },
+    "audit_cores": [
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71
+    ],
+    "audit_nodes": [
+      2,
+      3
+    ],
+    "best_sweep_energy": -2.1663874486300267,
+    "best_sweep_index": 3,
+    "best_sweep_stage_bond_dimension": 4,
+    "completed_bond_dimensions": [
+      2,
+      4,
+      8
+    ],
+    "config_hash": "90e7b0171f5b2d7894e4a4c4dd9f71f4d17c8bf650ac2a1661fcdad24f48e002",
+    "continuation_events": [],
+    "converged": false,
+    "cpu_time_s": 2.4699999999999998,
+    "ecore": 2.29310124732,
+    "energy_match": null,
+    "environment": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_DYNAMIC": "FALSE",
+      "OMP_NUM_THREADS": "2",
+      "OMP_PLACES": "cores",
+      "OMP_PROC_BIND": "close",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "error_message": null,
+    "extrapolation": null,
+    "failure_reason": null,
+    "fcidump_path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/refinement_20261001/smoke_extension/H4.fcidump",
+    "fcidump_sha256": "8f3a42fc0c7727bb531b436ae8aae4d8bfaf8b9d051f68e975a2a497b9bc8377",
+    "final_in_memory_energy": -2.16638744859151,
+    "final_variational_energy": null,
+    "forward_stages": [
+      {
+        "converged": false,
+        "cpu_time_s": 0.15000000000000013,
+        "discarded_weight": 0.0004795839251230598,
+        "energy": -2.133986647070489,
+        "n_sweeps_completed": 4,
+        "peak_rss_bytes": 233869312,
+        "peak_scratch_bytes": 5463,
+        "phase": "forward",
+        "requested_bond_dimension": 2,
+        "sweep_history": [
+          {
+            "actual_bond_dimension": 2,
+            "delta_energy": null,
+            "discarded_weight": 0.016371619297624783,
+            "energy": -2.1556887973444097,
+            "phase": "forward",
+            "requested_davidson_threshold": 1e-06,
+            "requested_noise": 0.0001,
+            "retained_energy": -2.1276030197400786,
+            "stage_bond_dimension": 2,
+            "sweep_index": 1
+          },
+          {
+            "actual_bond_dimension": 2,
+            "delta_energy": 0.022857213772991436,
+            "discarded_weight": 0.0005473648284036387,
+            "energy": -2.132831583571418,
+            "phase": "forward",
+            "requested_davidson_threshold": 1e-09,
+            "requested_noise": 0.0,
+            "retained_energy": -2.132831583571417,
+            "stage_bond_dimension": 2,
+            "sweep_index": 2
+          },
+          {
+            "actual_bond_dimension": 2,
+            "delta_energy": -0.0011550634989605513,
+            "discarded_weight": 0.00047958525941286915,
+            "energy": -2.1339866470703788,
+            "phase": "forward",
+            "requested_davidson_threshold": 1e-09,
+            "requested_noise": 0.0,
+            "retained_energy": -2.133060785372064,
+            "stage_bond_dimension": 2,
+            "sweep_index": 3
+          },
+          {
+            "actual_bond_dimension": 2,
+            "delta_energy": -1.1013412404281553e-13,
+            "discarded_weight": 0.0004795839251230598,
+            "energy": -2.133986647070489,
+            "phase": "forward",
+            "requested_davidson_threshold": 1e-09,
+            "requested_noise": 0.0,
+            "retained_energy": -2.1330235448606305,
+            "stage_bond_dimension": 2,
+            "sweep_index": 4
+          }
+        ],
+        "wall_time_s": 0.695
+      },
+      {
+        "converged": false,
+        "cpu_time_s": 0.26,
+        "discarded_weight": 0.001781047025017431,
+        "energy": -2.1663874486177974,
+        "n_sweeps_completed": 4,
+        "peak_rss_bytes": 234483712,
+        "peak_scratch_bytes": 6271,
+        "phase": "forward",
+        "requested_bond_dimension": 4,
+        "sweep_history": [
+          {
+            "actual_bond_dimension": 4,
+            "delta_energy": null,
+            "discarded_weight": 0.00015678625433840872,
+            "energy": -2.1344676211988336,
+            "phase": "forward",
+            "requested_davidson_threshold": 1e-06,
+            "requested_noise": 1e-05,
+            "retained_energy": -2.134056526678771,
+            "stage_bond_dimension": 4,
+            "sweep_index": 1
+          },
+          {
+            "actual_bond_dimension": 4,
+            "delta_energy": -0.03191982733741394,
+            "discarded_weight": 0.001780988175217297,
+            "energy": -2.1663874485362475,
+            "phase": "forward",
+            "requested_davidson_threshold": 1e-09,
+            "requested_noise": 0.0,
+            "retained_energy": -2.163065220952552,
+            "stage_bond_dimension": 4,
+            "sweep_index": 2
+          },
+          {
+            "actual_bond_dimension": 4,
+            "delta_energy": -9.377920662245742e-11,
+            "discarded_weight": 0.001781042217329483,
+            "energy": -2.1663874486300267,
+            "phase": "forward",
+            "requested_davidson_threshold": 1e-09,
+            "requested_noise": 0.0,
+            "retained_energy": -2.1629268830015707,
+            "stage_bond_dimension": 4,
+            "sweep_index": 3
+          },
+          {
+            "actual_bond_dimension": 4,
+            "delta_energy": 1.2229328660851024e-11,
+            "discarded_weight": 0.001781047025017431,
+            "energy": -2.1663874486177974,
+            "phase": "forward",
+            "requested_davidson_threshold": 1e-09,
+            "requested_noise": 0.0,
+            "retained_energy": -2.163065286796873,
+            "stage_bond_dimension": 4,
+            "sweep_index": 4
+          }
+        ],
+        "wall_time_s": 0.773
+      },
+      {
+        "converged": false,
+        "cpu_time_s": 2.37,
+        "discarded_weight": 4.131468382421028e-05,
+        "energy": -2.16638744859151,
+        "n_sweeps_completed": 4,
+        "peak_rss_bytes": 235077632,
+        "peak_scratch_bytes": 7239,
+        "phase": "forward",
+        "requested_bond_dimension": 8,
+        "sweep_history": [
+          {
+            "actual_bond_dimension": 8,
+            "delta_energy": null,
+            "discarded_weight": 4.23548940584377e-05,
+            "energy": -2.166387355055508,
+            "phase": "forward",
+            "requested_davidson_threshold": 1e-06,
+            "requested_noise": 1e-05,
+            "retained_energy": -2.1662954120141897,
+            "stage_bond_dimension": 8,
+            "sweep_index": 1
+          },
+          {
+            "actual_bond_dimension": 8,
+            "delta_energy": -9.353600471939671e-08,
+            "discarded_weight": 4.1314673914076295e-05,
+            "energy": -2.1663874485915127,
+            "phase": "forward",
+            "requested_davidson_threshold": 1e-09,
+            "requested_noise": 0.0,
+            "retained_energy": -2.1662958911718246,
+            "stage_bond_dimension": 8,
+            "sweep_index": 2
+          },
+          {
+            "actual_bond_dimension": 8,
+            "delta_energy": -1.4033219031261979e-13,
+            "discarded_weight": 4.131470302320833e-05,
+            "energy": -2.166387448591653,
+            "phase": "forward",
+            "requested_davidson_threshold": 1e-09,
+            "requested_noise": 0.0,
+            "retained_energy": -2.166295891146948,
+            "stage_bond_dimension": 8,
+            "sweep_index": 3
+          },
+          {
+            "actual_bond_dimension": 8,
+            "delta_energy": 1.4299672557172016e-13,
+            "discarded_weight": 4.131468382421028e-05,
+            "energy": -2.16638744859151,
+            "phase": "forward",
+            "requested_davidson_threshold": 1e-09,
+            "requested_noise": 0.0,
+            "retained_energy": -2.1662958911718246,
+            "stage_bond_dimension": 8,
+            "sweep_index": 4
+          }
+        ],
+        "wall_time_s": 0.752
+      }
+    ],
+    "git_sha": "fe9da2c7765be6198515e32a19ed690c5211168b",
+    "hardware": {
+      "hostname": "LHC-104-070",
+      "logical_cpus": 144,
+      "machine": "x86_64",
+      "physical_cpus": 72,
+      "platform": "Linux-6.8.0-134-generic-x86_64-with-glibc2.39",
+      "processor": "x86_64",
+      "python": "3.11.16 (main, Aug 14 2026, 15:35:36) [Clang 22.1.3 ]",
+      "ram_bytes": 540384096256
+    },
+    "instance": "H4-refinement-smoke",
+    "latest_variational_energy": -2.166295891171824,
+    "mps_location": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/refinement_20261001/smoke_extension/derived/scratch::KET",
+    "mps_manifest": null,
+    "mps_tag": "FOLLOWUP_BEST",
+    "multiplicity": 1,
+    "n_electrons": 4,
+    "n_sites": 4,
+    "n_threads": 36,
+    "optimization_converged": false,
+    "orbital_symmetries": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "orbital_transform_sha256": null,
+    "ordering_indices": [
+      3,
+      2,
+      1,
+      0
+    ],
+    "ordering_method": "fiedler",
+    "ordering_sha256": "7799b1f60bbde5ec1794900edcf54abe4b4791ce3ad7aea05edef8e1f6f223e9",
+    "peak_rss_bytes": 235089920,
+    "peak_scratch_bytes": 7239,
+    "persisted_checkpoint_energy": -2.166295891171824,
+    "persisted_checkpoint_path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/refinement_20261001/smoke_extension/derived/result.json",
+    "point_group": "c1",
+    "replay_tolerance_eh": null,
+    "replayed_checkpoint_energy": null,
+    "representation_converged": false,
+    "requested_bond_dimensions": [
+      2,
+      4,
+      8
+    ],
+    "reverse_bond_dimensions": [],
+    "reverse_stages": [],
+    "run_id": "H4-refinement-smoke-refinement-1790850590701082555",
+    "schema_version": 2,
+    "scratch": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/followup_20261002/H4_followup_smoke/scratch",
+    "seed": 1234,
+    "software": {
+      "block2": "0.5.3",
+      "numpy": "2.4.6",
+      "psutil": "7.2.2",
+      "pyblock2": null
+    },
+    "status": "partial",
+    "symmetry": "SU2",
+    "traceback": null,
+    "two_s": 0,
+    "wall_time_s": 1.15,
+    "warnings": [
+      "Derived restart: original source_result.json and byte-checked source tensors are preserved independently.",
+      "Resumed from existing checkpoint and scratch MPS; configuration schedule may have been extended"
+    ],
+    "zero_noise_spread": 0.033555865058608525
+  },
+  "source_scratch": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/followup_20261002/H4_followup_smoke/scratch"
+}
