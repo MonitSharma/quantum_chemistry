@@ -1,5 +1,11 @@
 # 2Fe-2S quantum lane
 
+**Strategy review, 2026-10-05:** [docs/STRATEGY_REVIEW_20261005.md](../../../docs/STRATEGY_REVIEW_20261005.md).
+New zero-HQC product-space runs in natural orbitals reach −116.5951 Eh at 12.25M determinants,
+10.5 mEh above Phase B. That is ~140 mEh below every canonical-basis sampled result.
+An ideal-sampling coverage bound shows that hardware shots can only supply the head of the
+needed half-string set. See [the evidence](../../../results/product_space_sci_2fe2s_20261005/README.md).
+
 Current design: [Helios-1 correlated sampling and 4Fe–4S transfer plan](HELIOS_1_TRANSFER_PLAN.md).
 The [zero-HQC follow-up](../../../results/2fe2s_zero_hqc_gate_20261002/README.md)
 completed: conversion/sampling passed, but no sampled case passed all acceptance
