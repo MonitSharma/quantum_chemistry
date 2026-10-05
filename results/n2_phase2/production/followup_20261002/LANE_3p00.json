@@ -1,0 +1,6 @@
+{
+  "error": "RuntimeError('M2500 retained-energy stability gate failed; no automatic M3000 escalation')",
+  "phase": "stopped_for_review",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/hclau/quantum_chemistry_n2/results/reviews/20261002/n2_followup_campaign.py\", line 328, in lane\n    raise RuntimeError('M2500 retained-energy stability gate failed; no automatic M3000 escalation')\nRuntimeError: M2500 retained-energy stability gate failed; no automatic M3000 escalation\n",
+  "utc": "2026-10-02T15:44:31.279550+00:00"
+}

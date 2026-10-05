@@ -1,0 +1,36 @@
+{
+  "available_gib": 428.9828414916992,
+  "disk_free_gib": 5136.744560241699,
+  "nodes": {
+    "2": {
+      "conservative_reclaimable_gib": 123.98588943481445,
+      "free_gib": 97.67061233520508
+    },
+    "3": {
+      "conservative_reclaimable_gib": 123.53732681274414,
+      "free_gib": 106.82382583618164
+    }
+  },
+  "pair_reclaimable_gib": 247.5232162475586,
+  "physical_core_busy_percent": 0.08333333333333333,
+  "scheduler_commands": {
+    "qstat": null,
+    "sbatch": null,
+    "squeue": null
+  },
+  "top_processes": [
+    "    PID %CPU   RSS COMMAND",
+    "4099088 1498 63488612 /home/hclau/quantum_chemistry/.venv/bin/python -u /home/hclau/quantum_chemistry_n2/results/reviews/20261002/n2_followup_campaign.py --worker /home/hclau/quantum_chemistry_n2/results/n2_phase2/production/followup_20261002/0p90_M3000/JOB.json",
+    "4124777  800  4976 ps -eo pid,pcpu,rss,args --sort=-pcpu",
+    "4015471  785 480344 /home/hclau/quantum_chemistry/.venv/bin/python -u /home/hclau/quantum_chemistry/scripts/validation/run_2fe2s_bounded_recovery.py --samples /home/hclau/quantum_chemistry/results/2fe2s_zero_hqc_gate_20261002/production --out /home/hclau/quantum_chemistry/results/2fe2s_zero_hqc_gate_20261002/recovery --threads 8 --prefixes 228 330 590 --half-cap 1400",
+    "3958097  4.1 60976 /opt/TrendMicro/EndpointBasecamp/bin/tmxbc service run",
+    "1705398  3.7 590716 /opt/ds_agent/ds_agent -w /var/opt/ds_agent -b -i -e /opt/ds_agent/ext",
+    "1706320  1.6 262776 /opt/ds_agent/ds_am -g ../diag -v 5 -d /var/opt/ds_agent/am -P 1 -R",
+    "1702756  1.1 104424 /usr/bin/alloy run --storage.path=/var/lib/alloy/data /etc/alloy/config.alloy",
+    "4098960  0.9     0 [kworker/u289:2-events_freezable_power_]",
+    "4122038  0.9     0 [kworker/u288:0-be_wq]",
+    "4099082  0.6 38984 /home/hclau/quantum_chemistry/.venv/bin/python -u /home/hclau/quantum_chemistry_n2/results/reviews/20261002/n2_followup_campaign.py --lane 0p90",
+    "4099083  0.4 39216 /home/hclau/quantum_chemistry/.venv/bin/python -u /home/hclau/quantum_chemistry_n2/results/reviews/20261002/n2_followup_campaign.py --lane 3p00"
+  ],
+  "utc": "2026-10-02T08:49:32.314188+00:00"
+}

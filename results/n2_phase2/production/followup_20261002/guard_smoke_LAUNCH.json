@@ -1,0 +1,19 @@
+{
+  "command": [
+    "nohup",
+    "numactl",
+    "--all",
+    "--physcpubind=54",
+    "--interleave=3",
+    "/home/hclau/quantum_chemistry/.venv/bin/python",
+    "-u",
+    "/home/hclau/quantum_chemistry_n2/results/reviews/20261002/n2_followup_campaign.py",
+    "--evaluate",
+    "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/followup_20261002/H4_followup_smoke/final_replay"
+  ],
+  "pid": 4098262,
+  "rss_cap_gib": 2,
+  "runtime_hours": 0,
+  "started_utc": "2026-10-02T07:38:34.159358+00:00",
+  "threads": 1
+}
