@@ -32,7 +32,10 @@ def save(fig, name, caption):
     fig.get_layout_engine().set(rect=(0,.055,1,.945))
     fig.text(.01,.012,caption,fontsize=8,color='#526071')
     for suffix in ['png','pdf','svg']:
-        fig.savefig(OUT/(name+'.'+suffix),dpi=300,bbox_inches='tight')
+        path=OUT/(name+'.'+suffix)
+        fig.savefig(path,dpi=300,bbox_inches='tight')
+        if suffix=='svg':
+            path.write_text('\n'.join(line.rstrip() for line in path.read_text(encoding='utf-8').splitlines())+'\n',encoding='utf-8')
     plt.close(fig)
 
 

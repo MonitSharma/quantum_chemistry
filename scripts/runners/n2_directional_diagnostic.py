@@ -51,11 +51,21 @@ def gauge(folder, form):
             else:
                 ket.move_right(None, driver.prule)
     after = state(driver, ket, mpo)
-    overlap = float(driver.expectation(source, driver.get_identity_mpo(), ket, iprint=0))
-    fidelity = overlap**2 / (before['norm_squared'] * after['norm_squared'])
+    # block2 cannot align a dot=2 bra to the last-site center of a dot=1 ket.
+    # Align a separate reference of the same site type before the cross overlap.
+    reference = driver.copy_mps(source, 'OVERLAP_REFERENCE')
+    if reference.dot != ket.dot:
+        driver.adjust_mps(reference, dot=int(ket.dot))
+    driver.align_mps_center(reference, ket)
+    reference_state = state(driver, reference, mpo)
+    if abs(reference_state['energy_eh']-before['energy_eh'])>1e-8:
+        raise RuntimeError('Overlap reference conversion changed energy')
+    overlap = float(driver.expectation(reference, driver.get_identity_mpo(), ket, iprint=0))
+    fidelity = overlap**2 / (reference_state['norm_squared'] * after['norm_squared'])
     persist(driver, ket, meta, folder)
     F.save(folder / 'GAUGE.json', dict(form=form, before=before, after=after,
            energy_difference_eh=after['energy_eh']-before['energy_eh'], fidelity=fidelity,
+           overlap_reference=reference_state,
            no_optimization=True, utc=F.now()))
 
 
@@ -155,6 +165,8 @@ def controller(smoke=False):
         F.save(OUT/(prefix+'EXPERIMENT_GATE.json'), certificate)
         if smoke:
             if not eligible: raise RuntimeError('H4 validation failed')
+            F.optimize('smoke_two_site_M8', F.read(folder/'BEST_METADATA.json'), replay['energy_eh'],
+                       8, 4, CORES, NODES, 36, 180, 2, 'validation')
         elif eligible:
             F.optimize('3p00_M3000_bounded', F.read(folder/'BEST_METADATA.json'), replay['energy_eh'],
                        3000, 12, CORES, NODES, 36, 220, 24, 'refinement')
@@ -168,6 +180,7 @@ def controller(smoke=False):
 
 
 def main():
+    global OUT
     p = argparse.ArgumentParser()
     p.add_argument('--controller', action='store_true')
     p.add_argument('--smoke', action='store_true')
@@ -179,6 +192,9 @@ def main():
     p.add_argument('--evaluate', type=Path)
     p.add_argument('--worker', type=Path)
     a = p.parse_args()
+    if a.smoke:
+        OUT = OUT/'validation_H4'
+        F.C = OUT
     if a.controller: controller(a.smoke)
     elif a.gauge: gauge(a.gauge, a.form)
     elif a.polish: polish(a.polish, a.bond)
