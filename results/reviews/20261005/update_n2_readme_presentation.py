@@ -22,11 +22,13 @@ def section(prefix):
 
 At **0.90 Å**, M3000 is **9.777 µHa below HCI** and **76.477 µHa below HI-VQE**. Its fixed-M gate passed, but the M2500→M3000 improvement of 3.501 µHa leaves bond-dimension convergence open. At **3.00 Å**, M2500 is **13.343 µHa above HCI** and **254.157 µHa below HI-VQE**. Its retained-state stability gate **failed**: 0.310 µHa spread versus the unchanged 0.100 µHa threshold.
 
-### The full benchmark landscape
+### The full published N₂ curve
 
-![N₂ dissociation curve and geometry-by-geometry differences from QAT HCI]({prefix}research/n2/figures/readme/benchmark_landscape.svg)
+![Full nine-point N₂ reference curve and differences from QAT HCI]({prefix}research/n2/figures/readme/full_dissociation_curve.svg)
 
-Blue diamonds identify the two current replayed project anchors. Open gray circles identify seven historical project records whose checkpoint tensor sets are unavailable; they are not newly validated. The right panel resolves differences that are almost invisible on the full energy curve. Its geometry rows are categorical, while the left panel uses the physical bond coordinate.
+**QAT contains HCI and HI-VQE reference energies at all nine geometries, from 0.80 to 3.00 Å.** The recent [Yoo et al. paper, arXiv:2601.06935v2](https://arxiv.org/html/2601.06935v2#S3.SS2), revised 12 September 2026, reports this same cc-pVDZ CAS(14e,28o) curve in **Figure 6 and Table 4**. All nine HI-VQE energies match QAT exactly; tight HCI energies match at the paper's six-decimal precision. The plot retains QAT's seven-decimal HCI values. [Transcribed paper data and precision notes]({prefix}benchmarks/reference_results/N2_HIVQE_PAPER_2601_06935V2.json).
+
+The upper panel shows the complete published reference grid; the lower panel resolves differences in microhartree along the same physical bond coordinate. Lines connect reported points, with no fitted or invented energies beyond the published 0.80–3.00 Å range. **Our currently replayed project curve contains only two anchors**, shown as blue diamonds. Open gray circles are seven historical project records whose checkpoint tensor sets are unavailable; they are not newly validated.
 
 <details>
 <summary>All nine geometries: energies, source links, and evidence status</summary>
@@ -72,7 +74,8 @@ start=text.index(heading);end=text.index('## B. Benchmark definition',start)
 body=section('')
 # Research page is two levels below the repository root.
 body=body.replace('](research/n2/','](')
-body=body.replace('The full benchmark landscape','Geometry overview')
+body=body.replace('](benchmarks/','](../../benchmarks/')
+body=body.replace('The full published N₂ curve','Geometry overview')
 text=text[:start]+'## Current results and reference comparisons\n\n'+body+text[end:]
 text=text.replace('### Geometry overview','## Geometry overview')
 text=text.replace('## F. Evidence\n\n## Evidence','## F. Evidence')

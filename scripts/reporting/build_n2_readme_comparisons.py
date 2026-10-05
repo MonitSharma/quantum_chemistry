@@ -15,6 +15,7 @@ import numpy as np
 ROOT=Path(__file__).resolve().parents[2]
 STATE=ROOT/'results/project_state/CANONICAL_STATUS.json'
 REFERENCES=ROOT/'benchmarks/reference_results/N2_QAT_REFERENCE.json'
+PAPER=ROOT/'benchmarks/reference_results/N2_HIVQE_PAPER_2601_06935V2.json'
 OUT=ROOT/'research/n2/figures/readme'
 BLUE,TEAL,AMBER,GRAY='#245bd2','#147d70','#c97821','#98a3b2'
 INK,MUTED='#202e43','#596779'
@@ -44,7 +45,15 @@ def read_data():
             current=current,bond=record.get('bond_dimension'),gate=record.get('retained_stability_gate_pass'),
             delta_hci=(energy-hci)*1e6,delta_hivqe=(energy-hi)*1e6,hivqe_delta_hci=(hi-hci)*1e6,
             hci_source=g['external_hci']['source'],hivqe_source=g['external_hivqe']['source']))
-    return sorted(rows,key=lambda x:x['r'])
+    rows=sorted(rows,key=lambda x:x['r'])
+    paper=json.loads(PAPER.read_text(encoding='utf-8'))['table_4']
+    if len(rows)!=len(paper):
+        raise ValueError('Paper and QAT geometry grids differ')
+    for row,reported in zip(rows,paper):
+        if (row['r']!=reported['r_angstrom'] or row['hivqe']!=reported['hi_vqe_eh']
+                or round(row['hci'],6)!=reported['hci_epsilon_1e_6_eh']):
+            raise ValueError(f"Paper/QAT numerical mismatch: {row['r']}")
+    return rows
 
 
 def export(fig,name):
@@ -132,12 +141,54 @@ def overview(rows):
     export(fig,'benchmark_landscape')
 
 
+def full_curve(rows):
+    r=np.array([x['r'] for x in rows])
+    current=np.array([x['current'] for x in rows])
+    ours=np.array([x['ours'] for x in rows])
+    gaps=np.array([x['delta_hci'] for x in rows])
+    fig,(energy,gap)=plt.subplots(2,1,figsize=(12.8,9.4),sharex=True,
+        gridspec_kw={'height_ratios':[1.55,1]})
+    fig.subplots_adjust(left=.10,right=.96,top=.79,bottom=.16,hspace=.16)
+    fig.text(.07,.955,'The full published N₂ benchmark curve',fontsize=22,fontweight='bold')
+    fig.text(.07,.91,'All nine reported geometries · cc-pVDZ · CAS(14 electrons, 28 orbitals)',fontsize=12,color=MUTED)
+    handles=[Line2D([0],[0],color=TEAL,marker='o',lw=2,label='QAT HCI'),
+        Line2D([0],[0],color=AMBER,marker='s',lw=1.5,ls='--',label='QAT / paper HI-VQE'),
+        Line2D([0],[0],color=BLUE,marker='D',lw=0,label='Our replayed DMRG'),
+        Line2D([0],[0],color=GRAY,marker='o',mfc='white',lw=0,label='Historical project records')]
+    fig.legend(handles=handles,loc='upper left',bbox_to_anchor=(.065,.885),
+        ncol=4,frameon=False,fontsize=10,columnspacing=1.6)
+    energy.plot(r,[x['hci'] for x in rows],'o-',color=TEAL,lw=2.4,ms=5,zorder=2)
+    energy.plot(r,[x['hivqe'] for x in rows],'s--',color=AMBER,lw=1.5,ms=3,zorder=3)
+    energy.scatter(r[~current],ours[~current],s=50,facecolors='white',edgecolors=GRAY,lw=1.6,zorder=4)
+    energy.scatter(r[current],ours[current],s=90,color=BLUE,marker='D',zorder=5)
+    energy.set(ylabel='Total energy (Eh)',ylim=(-109.32,-108.62))
+    energy.ticklabel_format(axis='y',style='plain',useOffset=False)
+    energy.text(.48,.72,'Reference curves nearly overlap on the energy scale.\nThe lower panel resolves their differences.',
+        transform=energy.transAxes,fontsize=10,color=MUTED,
+        bbox=dict(facecolor='white',edgecolor='none',alpha=.9,pad=5))
+    gap.axhline(0,color=TEAL,lw=1.5)
+    gap.plot(r,[x['hivqe_delta_hci'] for x in rows],'s--',color=AMBER,lw=1.5,ms=5)
+    gap.scatter(r,np.zeros(len(r)),s=25,color=TEAL,zorder=3)
+    gap.scatter(r[~current],gaps[~current],s=50,facecolors='white',edgecolors=GRAY,lw=1.6,zorder=4)
+    gap.scatter(r[current],gaps[current],s=90,color=BLUE,marker='D',zorder=5)
+    for x in (v for v in rows if v['current']):
+        gap.annotate(f"Our {x['r']:.2f} Å: {x['delta_hci']:+.3f} µHa",(x['r'],x['delta_hci']),
+            xytext=(10 if x['r']<1 else -10,-24),textcoords='offset points',
+            ha='left' if x['r']<1 else 'right',color=BLUE,fontsize=10,fontweight='bold')
+    gap.set(xlabel='N–N bond length (Å)',ylabel='Energy minus HCI (µHa)',ylim=(-65,305),xlim=(.75,3.05))
+    gap.set_xticks(r);gap.set_xticklabels([f'{x:.2f}' for x in r],rotation=45,ha='right')
+    for ax in (energy,gap):ax.grid(alpha=.12)
+    fig.text(.07,.065,'Sources: QAT geometry entries; Yoo et al., arXiv:2601.06935v2, Table 4 / Figure 6. Lines connect reported points; no fitted energies.',fontsize=9,color=MUTED)
+    fig.text(.07,.032,'Gray records lack retained tensors. Blue indicates matched replay; the 3.00 Å stability gate remains failed. References are not exact certificates.',fontsize=9,color=MUTED)
+    export(fig,'full_dissociation_curve')
+
+
 def main():
     OUT.mkdir(parents=True,exist_ok=True)
-    rows=read_data();anchors(rows);overview(rows)
+    rows=read_data();anchors(rows);overview(rows);full_curve(rows)
     with (OUT/'comparison_data.csv').open('w',newline='',encoding='utf-8') as f:
         writer=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator='\n');writer.writeheader();writer.writerows(rows)
-    inputs=[STATE,REFERENCES,Path(__file__).resolve()]
+    inputs=[STATE,REFERENCES,PAPER,Path(__file__).resolve()]
     manifest=dict(generator='scripts/reporting/build_n2_readme_comparisons.py',
         input_hash_convention='UTF-8 text with universal newlines normalized to LF',
         inputs={p.relative_to(ROOT).as_posix():hashlib.sha256(p.read_text(encoding='utf-8').encode()).hexdigest() for p in inputs},
@@ -147,7 +198,7 @@ def main():
         current_project_anchors=[x['r'] for x in rows if x['current']],
         project_QAT_acceptance='not established',exact_ground_state_certified=False)
     (OUT/'figure_manifest.json').write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf-8',newline='\n')
-    print('Generated two README comparisons; canonical/QAT ledgers agree at all nine geometries.')
+    print('Generated README comparisons and full curve; all nine QAT points agree with the paper at its reported precision.')
 
 
 if __name__=='__main__':main()

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "source": "https://arxiv.org/html/2601.06935v2#S3.SS2",
+  "title": "Extending the Handover-Iterative VQE to Challenging Strongly Correlated Systems: N2 and Fe-S Cluster",
+  "authors": "Yoo et al.",
+  "version": "2601.06935v2",
+  "revision_date": "2026-09-12",
+  "checked_date": "2026-10-05",
+  "locations": ["Table 1", "Table 4", "Figure 6"],
+  "basis": "cc-pVDZ",
+  "active_space": {"electrons": 14, "spatial_orbitals": 28, "all_electron": true},
+  "precision_note": "Table 4 reports HI-VQE to seven decimal places and HCI to six. All nine HI-VQE values equal the QAT ledger; tight HCI values equal QAT after rounding to six decimals. Plots retain the seven-decimal QAT HCI ledger without replacing it with rounded paper values.",
+  "range_note": "Nine reported geometries, 0.80 to 3.00 angstrom. No additional energies are inferred, fitted, or digitized; this is not an asymptotic dissociation limit.",
+  "table_4": [
+    {"r_angstrom": 0.80, "hi_vqe_eh": -108.6659061, "hci_epsilon_2e_6_eh": -108.665944, "hci_epsilon_1e_6_eh": -108.665961},
+    {"r_angstrom": 0.90, "hi_vqe_eh": -109.0625337, "hci_epsilon_2e_6_eh": -109.062579, "hci_epsilon_1e_6_eh": -109.062600},
+    {"r_angstrom": 1.00, "hi_vqe_eh": -109.2322559, "hci_epsilon_2e_6_eh": -109.232352, "hci_epsilon_1e_6_eh": -109.232376},
+    {"r_angstrom": 1.10, "hi_vqe_eh": -109.2810451, "hci_epsilon_2e_6_eh": -109.281095, "hci_epsilon_1e_6_eh": -109.281122},
+    {"r_angstrom": 1.20, "hi_vqe_eh": -109.2684836, "hci_epsilon_2e_6_eh": -109.268547, "hci_epsilon_1e_6_eh": -109.268575},
+    {"r_angstrom": 1.50, "hi_vqe_eh": -109.1284202, "hci_epsilon_2e_6_eh": -109.128515, "hci_epsilon_1e_6_eh": -109.128547},
+    {"r_angstrom": 2.00, "hi_vqe_eh": -108.9849804, "hci_epsilon_2e_6_eh": -108.985157, "hci_epsilon_1e_6_eh": -108.985189},
+    {"r_angstrom": 2.50, "hi_vqe_eh": -108.9640293, "hci_epsilon_2e_6_eh": -108.964173, "hci_epsilon_1e_6_eh": -108.964199},
+    {"r_angstrom": 3.00, "hi_vqe_eh": -108.9612287, "hci_epsilon_2e_6_eh": -108.961473, "hci_epsilon_1e_6_eh": -108.961496}
+  ]
+}
