@@ -36,7 +36,7 @@ def save(fig, name, caption):
         metadata={'CreationDate':None,'ModDate':None} if suffix=='pdf' else ({'Date':None} if suffix=='svg' else {})
         fig.savefig(path,dpi=300,bbox_inches='tight',metadata=metadata)
         if suffix=='svg':
-            path.write_text('\n'.join(line.rstrip() for line in path.read_text(encoding='utf-8').splitlines())+'\n',encoding='utf-8')
+            path.write_text('\n'.join(line.rstrip() for line in path.read_text(encoding='utf-8').splitlines())+'\n',encoding='utf-8',newline='\n')
     plt.close(fig)
 
 
