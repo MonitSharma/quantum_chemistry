@@ -158,8 +158,8 @@ def error_svg(rows: list[dict]) -> str:
 def main() -> None:
     rows = read_data()
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "readme_n2_curve.svg").write_text(curve_svg(rows) + "\n")
-    (OUT / "readme_n2_errors.svg").write_text(error_svg(rows) + "\n")
+    (OUT / "readme_n2_curve.svg").write_text(curve_svg(rows) + "\n", encoding="utf-8")
+    (OUT / "readme_n2_errors.svg").write_text(error_svg(rows) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

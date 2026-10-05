@@ -4,7 +4,7 @@
 | System | Best project energy (Eh) | Classical reference (Eh) | Δ ref (mHa) | Scientific label | State |
 |---|---:|---:|---:|---|---|
 | 2Fe–2S | -116.605608991228 | -116.605425000000 | -0.183991 | `CERTIFIED` | `2FE2S_CLASSICAL_VARIATIONAL_RECORD_CERTIFIED` |
-| N₂ | -108.961482845823 | -108.961496200000 | 0.013354 | `VALIDATED` | `followup_running_M2500_continuation_M3000_gated` |
+| N₂ | -108.961482857276 | -108.961496200000 | 0.013343 | `VALIDATED` | `followup_complete_3p00_directional_gate_failed` |
 | 4Fe–4S | -327.042702321164 | -327.175000000000 | 132.297679 | `VALIDATED` | `classical_first_hold` |
 
 ## Promoted artifact inventory

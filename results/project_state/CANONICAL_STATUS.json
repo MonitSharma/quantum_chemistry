@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "generated_by": "scripts/certification/validate_project_state.py",
-  "last_reviewed": "2026-10-02",
+  "last_reviewed": "2026-10-05",
   "policy": {
     "energy_units": "Eh",
     "lower_energy_is_better": true,
@@ -168,22 +168,25 @@
             "source": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/122"
           },
           "our_best_variational": {
-            "energy_eh": -109.0626066760668,
-            "method": "DMRG M2500; independent retained-state replay; fixed-M solver gate passed",
-            "bond_dimension": 2500,
-            "discarded_weight": 8.985044130460559e-08,
+            "energy_eh": -109.06261017679297,
+            "method": "DMRG M3000; independent retained-state replay; retained gate passed",
+            "bond_dimension": 3000,
+            "discarded_weight": 5.200511928708299e-08,
             "optimization_converged": true,
             "representation_converged": false,
             "certified": false,
             "scientific_label": "VALIDATED",
-            "result_path": "results/n2_phase2/production/refinement_20261001/0p90/result.json",
+            "result_path": "results/n2_phase2/production/followup_20261002/0p90_M3000/FINAL_SUMMARY.json",
             "mps_available": true,
-            "resource_record": "results/n2_phase2/production/refinement_20261001/0p90/result.json",
+            "resource_record": "results/n2_phase2/production/followup_20261002/0p90_M3000_STATUS.json",
             "ordering_sha256": "e84f2d66b2b52d32e763e7e7d410fbf1679d5226fada76d5e8483a671d3a7472",
             "source_ordering_sha256": "e84f2d66b2b52d32e763e7e7d410fbf1679d5226fada76d5e8483a671d3a7472",
-            "independent_replay_energy_eh": -109.0626066760668,
+            "independent_replay_energy_eh": -109.06261017679297,
             "replay_energy_match": true,
-            "replay_report": "results/n2_phase2/production/refinement_20261001/0p90/REPLAY_RECOVERY_CERTIFICATE.json"
+            "replay_report": "results/n2_phase2/production/followup_20261002/0p90_M3000/final_replay/REPLAY.json",
+            "retained_tail_spread_eh": 8.943416673901083e-08,
+            "retained_stability_gate_eh": 1e-07,
+            "retained_stability_gate_pass": true
           }
         },
         "1.00A": {
@@ -454,25 +457,28 @@
             "source": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/115"
           },
           "our_best_variational": {
-            "energy_eh": -108.96148284582338,
-            "method": "DMRG M2500 KET_BEST; interrupted-stage state audited twice",
+            "energy_eh": -108.96148285727604,
+            "method": "DMRG M2500; independent retained-state replay; retained gate failed",
             "bond_dimension": 2500,
-            "discarded_weight": null,
+            "discarded_weight": 4.866124024427257e-07,
             "optimization_converged": false,
             "representation_converged": false,
             "certified": false,
             "scientific_label": "VALIDATED",
-            "result_path": "results/n2_phase2/production/refinement_20261001/3p00/FINAL_SUMMARY.json",
+            "result_path": "results/n2_phase2/production/followup_20261002/3p00_M2500_continuation/FINAL_SUMMARY.json",
             "mps_available": true,
-            "resource_record": "results/n2_phase2/production/refinement_20261001/CAMPAIGN_STATUS.json",
+            "resource_record": "results/n2_phase2/production/followup_20261002/3p00_M2500_continuation_STATUS.json",
             "ordering_sha256": "3b8d39ec80348e9268da6731f6a9eb8ea0a31a76b0ac4c1c93709acf8c707f60",
             "source_ordering_sha256": "3b8d39ec80348e9268da6731f6a9eb8ea0a31a76b0ac4c1c93709acf8c707f60",
-            "independent_replay_energy_eh": -108.96148284582338,
-            "replay_energy_match": null,
-            "replay_report": "results/n2_phase2/production/refinement_20261001/3p00/interrupted_checkpoint_audit/AUDIT_REPORT.json",
+            "independent_replay_energy_eh": -108.96148285727604,
+            "replay_energy_match": true,
+            "replay_report": "results/n2_phase2/production/followup_20261002/3p00_M2500_continuation/final_replay/REPLAY.json",
             "completed_top_stage": false,
             "note": "VALIDATED describes retained-state evaluation only. No saved M2500 stage energy exists for an optimizer/checkpoint match gate.",
-            "repeat_evaluation_match": true
+            "repeat_evaluation_match": true,
+            "retained_tail_spread_eh": 3.103002228499463e-07,
+            "retained_stability_gate_eh": 1e-07,
+            "retained_stability_gate_pass": false
           },
           "historical_project_results": [
             {
@@ -558,18 +564,18 @@
         "evidence": null
       },
       "our_best_exploratory": {
-        "energy_eh": -108.96148284582338,
-        "method": "DMRG M2500 at 3.00A; audited interrupted retained state",
+        "energy_eh": -108.96148285727604,
+        "method": "DMRG M2500 at 3.00A; independently replayed continuation; retained stability gate failed",
         "scientific_label": "VALIDATED",
         "variational": true,
         "converged": false,
         "residual": null,
         "wavefunction_or_vector": true,
-        "evidence": "results/n2_phase2/production/refinement_20261001/3p00/interrupted_checkpoint_audit/AUDIT_REPORT.json"
+        "evidence": "results/n2_phase2/production/followup_20261002/3p00_M2500_continuation/FINAL_SUMMARY.json"
       },
-      "current_state": "followup_running_M2500_continuation_M3000_gated",
-      "current_blocker": "Anchor checkpoints are verified; fixed-M and bond-dimension convergence remain incomplete. Seven historical geometry checkpoint tensor sets and historical FCIDUMP bytes were not found on the current server. Those audits remain blocked by missing source evidence.",
-      "next_experiment": "Inspect the detached follow-up campaign launched 2026-10-02: 0.90A M3000; 3.00A actual-sweep thread benchmark, eight zero-noise M2500 sweeps, then M3000 only after replay and retained-stability gates. Review final state evaluations and bounded resource outcomes; recover missing historical bytes before repairing the older curve records.",
+      "current_state": "followup_complete_3p00_directional_gate_failed",
+      "current_blocker": "3.00A retained tail spread 0.310300 microHa exceeds the unchanged 0.100 microHa gate despite stable Ritz energies. At 0.90A the M2500-to-M3000 gain is 3.500726 microHa, so representation convergence is unestablished. Seven historical geometry tensor sets and historical FCIDUMP bytes remain unavailable.",
+      "next_experiment": "Copied-checkpoint equivalent-canonical-form audit at 3.00A, four one-site zero-noise M2500 sweeps and independent replay. A distinct evidence gate may permit at most twelve M3000 sweeps; preserve the original failure. Defer larger-M 0.90A until a resource budget and accuracy target justify it.",
       "resources": {
         "hpc": {
           "used": true,

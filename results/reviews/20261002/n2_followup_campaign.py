@@ -288,6 +288,9 @@ def run_guarded(name, cores, nodes, threads, rss_cap, hours, args):
                  'peak_sampled_rss_gib':peak,'elapsed_seconds':time.monotonic()-start,
                  'exit_code':proc.poll(),'stop_reason':stop_reason,'log':str(log_path)})
             if proc.poll() is None:time.sleep(15)
+    save(C/f'{name}_STATUS.json',{'utc':now(),'pid':proc.pid,'running':False,
+         'peak_sampled_rss_gib':peak,'elapsed_seconds':time.monotonic()-start,
+         'exit_code':proc.returncode,'stop_reason':stop_reason,'log':str(log_path)})
     if proc.returncode:
         raise RuntimeError(f'{name} exited {proc.returncode}; preserve checkpoint and inspect {log_path}')
 

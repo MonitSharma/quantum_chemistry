@@ -38,23 +38,23 @@
 <line x1="100" y1="145" x2="100" y2="485" stroke="#738196"/>
 <text x="525.0" y="548.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#243247">N–N bond length R (Å)</text>
 <text x="25" y="315" transform="rotate(-90 25 315)" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#243247">Energy difference (mHa)</text>
-<line x1="100.0" y1="426.7" x2="138.6" y2="445.5" stroke="#df6a45" stroke-width="3" stroke-linecap="round"/>
-<line x1="138.6" y1="445.5" x2="177.3" y2="412.3" stroke="#df6a45" stroke-width="3" stroke-linecap="round"/>
+<line x1="100.0" y1="426.7" x2="138.6" y2="455.8" stroke="#df6a45" stroke-width="3" stroke-linecap="round"/>
+<line x1="138.6" y1="455.8" x2="177.3" y2="412.3" stroke="#df6a45" stroke-width="3" stroke-linecap="round"/>
 <line x1="177.3" y1="412.3" x2="215.9" y2="401.0" stroke="#df6a45" stroke-width="3" stroke-linecap="round"/>
 <line x1="215.9" y1="401.0" x2="254.5" y2="390.3" stroke="#df6a45" stroke-width="3" stroke-linecap="round"/>
 <line x1="254.5" y1="390.3" x2="370.5" y2="361.4" stroke="#df6a45" stroke-width="3" stroke-linecap="round"/>
 <line x1="370.5" y1="361.4" x2="563.6" y2="379.7" stroke="#df6a45" stroke-width="3" stroke-linecap="round"/>
 <line x1="563.6" y1="379.7" x2="756.8" y2="406.8" stroke="#df6a45" stroke-width="3" stroke-linecap="round"/>
-<line x1="756.8" y1="406.8" x2="950.0" y2="399.5" stroke="#df6a45" stroke-width="3" stroke-linecap="round"/>
+<line x1="756.8" y1="406.8" x2="950.0" y2="433.5" stroke="#df6a45" stroke-width="3" stroke-linecap="round"/>
 <path d="M 100.0 420.67955109053776 L 106.0 426.7 L 100.0 432.67955109053776 L 94.0 426.7 Z" fill="#df6a45" stroke="#fff" stroke-width="1.5"/>
-<path d="M 138.6 439.5332273934355 L 144.63636363636363 445.5 L 138.6 451.5332273934355 L 132.63636363636363 445.5 Z" fill="#df6a45" stroke="#fff" stroke-width="1.5"/>
+<path d="M 138.6 449.84853790796933 L 144.63636363636363 455.8 L 138.6 461.84853790796933 L 132.63636363636363 455.8 Z" fill="#df6a45" stroke="#fff" stroke-width="1.5"/>
 <path d="M 177.3 406.28320028718247 L 183.27272727272725 412.3 L 177.3 418.28320028718247 L 171.27272727272725 412.3 Z" fill="#df6a45" stroke="#fff" stroke-width="1.5"/>
 <path d="M 215.9 394.9614239886453 L 221.90909090909093 401.0 L 215.9 406.9614239886453 L 209.90909090909093 401.0 Z" fill="#df6a45" stroke="#fff" stroke-width="1.5"/>
 <path d="M 254.5 384.26935397641677 L 260.5454545454545 390.3 L 254.5 396.26935397641677 L 248.5454545454545 390.3 Z" fill="#df6a45" stroke="#fff" stroke-width="1.5"/>
 <path d="M 370.5 355.3620723565824 L 376.4545454545454 361.4 L 370.5 367.3620723565824 L 364.4545454545454 361.4 Z" fill="#df6a45" stroke="#fff" stroke-width="1.5"/>
 <path d="M 563.6 373.73226187266164 L 569.6363636363636 379.7 L 563.6 385.73226187266164 L 557.6363636363636 379.7 Z" fill="#df6a45" stroke="#fff" stroke-width="1.5"/>
 <path d="M 756.8 400.8187931241413 L 762.8181818181818 406.8 L 756.8 412.8187931241413 L 750.8181818181818 406.8 Z" fill="#df6a45" stroke="#fff" stroke-width="1.5"/>
-<path d="M 950.0 393.4900439156396 L 956.0 399.5 L 950.0 405.4900439156396 L 944.0 399.5 Z" fill="#df6a45" stroke="#fff" stroke-width="1.5"/>
+<path d="M 950.0 427.5488619945886 L 956.0 433.5 L 950.0 439.5488619945886 L 944.0 433.5 Z" fill="#df6a45" stroke="#fff" stroke-width="1.5"/>
 <line x1="100.0" y1="393.2" x2="138.6" y2="382.1" stroke="#9b6bca" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 6"/>
 <line x1="138.6" y1="382.1" x2="177.3" y2="330.9" stroke="#9b6bca" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 6"/>
 <line x1="177.3" y1="330.9" x2="215.9" y2="372.1" stroke="#9b6bca" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 6"/>
@@ -76,5 +76,5 @@
 <text x="714.0" y="123.0" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#243247">DMRG/MPS replay</text>
 <line x1="825.0" y1="119.0" x2="850.0" y2="119.0" stroke="#9b6bca" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 6"/>
 <text x="859.0" y="123.0" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#243247">HI-VQE reference</text>
-<text x="950.0" y="525.0" text-anchor="end" font-family="Arial,sans-serif" font-size="11" font-weight="400" fill="#66758a">MPS replay error spread (NPE): 0.0873 mHa · exploratory only</text>
+<text x="950.0" y="525.0" text-anchor="end" font-family="Arial,sans-serif" font-size="11" font-weight="400" fill="#66758a">MPS replay error spread (NPE): 0.0980 mHa · exploratory only</text>
 </svg>

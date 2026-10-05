@@ -1,5 +1,7 @@
 # N₂ dissociation results
 
+Completed follow-up: 2026-10-05. Current replayed energies are −109.06261017679297 Eh (0.90 Å, M3000) and −108.96148285727604 Eh (3.00 Å, M2500). The 3.00 Å retained stability gate failed; no automatic M3000 escalation occurred. See the current review at `research/n2/phase2/production/FOLLOWUP_20261005_REVIEW.md` and canonical ledger. Earlier dated sections below remain historical.
+
 ## Current anchor results (2026-10-02)
 
 | Geometry | Retained-state energy (Eh) | Difference from recorded HCI (µHa) | Status |

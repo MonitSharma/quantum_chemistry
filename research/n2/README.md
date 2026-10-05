@@ -9,26 +9,30 @@ This programme follows CAS(14e,28o) N2 from 0.80 A to 3.00 A. Each geometry has 
 | R (A) | FCIDUMP SHA | Recorded QAT HCI | Recorded QAT HI-VQE | Current retained-state energy (Eh) | Status |
 |---:|---|---:|---:|---:|---|
 | 0.80 | `b746f434...` | -108.6659613 | -108.6659061 | -108.665940835417 | Historical exploratory; source/replay mismatch |
-| 0.90 | `3c45f4fc...` | -109.0626004 | -109.0625337 | -109.062606676067 | Retained replay verified; fixed-M solver gate passed |
+| 0.90 | `3c45f4fc...` | -109.0626004 | -109.0625337 | -109.062610176793 | Retained replay verified; fixed-M solver gate passed |
 | 1.00 | `1a5dcc82...` | -109.2323757 | -109.2322559 | -109.232340309789 | Historical exploratory; source/replay mismatch |
 | 1.10 | `af0a4908...` | -109.2811222 | -109.2810451 | -109.281075071770 | Historical exploratory; source/replay mismatch |
 | 1.20 | `56d5e824...` | -109.2685746 | -109.2684836 | -109.268516386610 | Historical exploratory; source/replay mismatch |
 | 1.50 | `1a9e570d...` | -109.1285470 | -109.1284202 | -109.128458816560 | Historical exploratory; source/replay mismatch |
 | 2.00 | `f36afb43...` | -108.9851887 | -108.9849804 | -108.985119562124 | Historical exploratory; source/replay mismatch |
 | 2.50 | `373ed359...` | -108.9641991 | -108.9640293 | -108.964158044484 | Historical exploratory; source/replay mismatch |
-| 3.00 | `ec6ce6ef...` | -108.9614962 | -108.9612287 | -108.961482845823 | Retained state audited twice; stage interrupted |
+| 3.00 | `ec6ce6ef...` | -108.9614962 | -108.9612287 | -108.961482857276 | M2500 continuation replayed; retained stability gate failed |
 
-Updated 2026-10-02. [Anchor audit and claim boundaries](phase2/production/REFINEMENT_20261001_REVIEW.md). The two current anchors supersede their historical curve checkpoints. No geometry is certified as an exact ground state. Comparisons use the repository reference ledger at the same geometry; a lower finite-M energy does not prove exactness or a runtime advantage.
+Updated 2026-10-05. [Completed follow-up and next experiment](phase2/production/FOLLOWUP_20261005_REVIEW.md). [Anchor audit and claim boundaries](phase2/production/REFINEMENT_20261001_REVIEW.md). The two current anchors supersede their historical curve checkpoints. No geometry is certified as an exact ground state. Comparisons use the repository reference ledger at the same geometry; a lower finite-M energy does not prove exactness or a runtime advantage.
 
-## Historical curve figures
+## Current evidence figures
 
-These figures predate the October anchor refinement and remain historical. The current values are in the table above. The curve shows the nine geometry-matched HCI and HI-VQE references alongside the retained-checkpoint MPS replay values. The error view resolves their small differences relative to HCI. Both are generated from the canonical geometry records with [`build_n2_readme_figures.py`](../../scripts/reporting/build_n2_readme_figures.py); they are reporting figures, not new calculations.
+The two October anchors have independently replayed retained checkpoints. Seven other geometry records remain historical, with missing tensors; open markers distinguish them. HCI is a recorded comparison reference, not exact ground truth. The detailed figures show retained versus Ritz energies, sweep direction, truncation, unchanged stability gates, bond-dimension sensitivity and measured resource use. [Source data and figure manifest](figures/followup_20261005/figure_manifest.json); [review and limitations](phase2/production/FOLLOWUP_20261005_REVIEW.md).
 
-![N₂ dissociation curve with geometry-matched reference and exploratory MPS values](figures/readme_n2_curve.svg)
+![Geometry-resolved N₂ evidence](figures/followup_20261005/geometry_evidence.png)
 
-![Energy error along the N₂ bond coordinate relative to HCI](figures/readme_n2_errors.svg)
+![3.00 Å directional convergence and failed gate](figures/followup_20261005/3p00_M2500_continuation_convergence.png)
 
-The historical `5c80...` versus live `ec6ce6...` 3.00 A FCIDUMP equivalence remains unresolved. Full hashes and method/status fields are in [CANONICAL_STATUS.json](../../results/project_state/CANONICAL_STATUS.json).
+![0.90 Å convergence](figures/followup_20261005/0p90_M3000_convergence.png)
+
+![Bond-dimension sensitivity and resource budgets](figures/followup_20261005/representation_resources.png)
+
+The historical `5c80...` versus live `ec6ce6...` 3.00 Å FCIDUMP equivalence remains unresolved. No geometry is certified as an exact ground state.
 
 ## B. Benchmark definition
 

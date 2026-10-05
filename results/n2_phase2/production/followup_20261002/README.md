@@ -1,6 +1,6 @@
 # N₂ detached follow-up — 2 October 2026
 
-Status: launched with nohup on 2026-10-02 at 15:40 Singapore (07:40 UTC). Controller PID 4099016. A new SSH session verified both worker processes, detached session IDs, SIGHUP handling and physical-core thread affinity. This is a launch-time record; read CAMPAIGN_STATUS.json for current progress.
+Completed 2026-10-03 04:05 Singapore: 0.90 Å M3000 finished; 3.00 Å stopped at the failed retained gate. Historical launch record: launched with nohup on 2026-10-02 at 15:40 Singapore (07:40 UTC). Controller PID 4099016. A new SSH session verified both worker processes, detached session IDs, SIGHUP handling and physical-core thread affinity. This is a launch-time record; read CAMPAIGN_STATUS.json for current progress.
 
 ## Scope and sequence
 

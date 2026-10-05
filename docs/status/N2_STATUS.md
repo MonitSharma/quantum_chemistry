@@ -1,5 +1,7 @@
 # N2 Status
 
+Completed follow-up: 2026-10-05. Current replayed energies are −109.06261017679297 Eh (0.90 Å, M3000) and −108.96148285727604 Eh (3.00 Å, M2500). The 3.00 Å retained stability gate failed; no automatic M3000 escalation occurred. See the current review at `research/n2/phase2/production/FOLLOWUP_20261005_REVIEW.md` and canonical ledger. Earlier dated sections below remain historical.
+
 > Historical status snapshot dated 2026-08-29. Its memory limits, active-job labels and blocker diagnoses do not describe the October server campaign. See [current N₂ status](../../research/n2/STATUS.md) and [refinement audit](../../research/n2/phase2/production/REFINEMENT_20261001_REVIEW.md). Preserved as historical evidence.
 
 **Benchmark:** [QAT issue 188](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/188) — N2 / cc-pVDZ (14e, 28o) dissociation curve
