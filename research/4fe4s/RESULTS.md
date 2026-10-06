@@ -17,6 +17,20 @@ All tables use the accepted external classical TrimCI value, `−327.175 Ha`, as
 | TrimCI with EN-PT2 | −327.0724849889 | +102.515 | No; PT2 estimate | No | K=10,000 selected determinants | Not recorded | Lower diagnostic; not a certificate |
 | DMRG / MPS pilot | — | — | Yes, finite-M in principle | No | M=500 | Resource-limited | Not promoted |
 
+### Pre-run experiments, 6 October 2026 (exploratory, not replayed)
+
+All on the live QAT FCIDUMP (`4ef1d575…`, LF bytes). Details: [prerun/README.md](prerun/README.md).
+
+| Method | Energy (Ha) | Δ ref (mHa) | Variational? | Converged? | Scale | Runtime | Status |
+|---|---:|---:|---|---|---|---|---|
+| SU(2) DMRG, ER-localized orbitals | **−327.2153355484** | **−40.336** | Yes (retained-state RDM energy −327.2152623) | No; M = 400, dw 2.7e-4 | M = 400 | 8.5 min per 4 sweeps, 10 threads, 7.5 GiB | Best project energy; not replayed |
+| SU(2) DMRG, ER-localized orbitals | −327.1975392533 | −22.539 | Yes | No | M = 200 | 1.9 min | Exploratory |
+| SU(2) DMRG, UHF natural orbitals | −327.1138083 | +61.192 | Yes | No | M = 400 | 11.4 min | Slower basis |
+| SU(2) DMRG, canonical RHF, Fiedler order | −326.8244321 | +350.568 | Yes | No; trapped | M = 400 | 7.8 min | Dropped basis |
+| SU(2) DMRG, canonical RHF, FCIDUMP order | −326.2111858 | +963.814 | Yes | No; trapped | M = 400 | 7.9 min | Dropped basis |
+| Broken-symmetry UHF | −327.0898676859 | +85.132 | Yes, one determinant | Yes (SCF, stable) | 1 determinant | seconds | Verified by Slater–Condon to 3e-13 Ha |
+| RHF | −326.5474154729 | +627.585 | Yes | Yes | 1 determinant | seconds | FCIDUMP orbitals are canonical RHF |
+
 ## 3. Selected-CI calculations
 
 | Method | Energy (Ha) | Δ ref (mHa) | Variational? | Converged? | Scale | Runtime | Status |

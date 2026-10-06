@@ -1,0 +1,237 @@
+{
+  "written_utc": "2026-10-06T06:15:02Z",
+  "experiment": "E4 spin ladder",
+  "basis": "localized_fiedler",
+  "order": [
+    20,
+    21,
+    13,
+    16,
+    8,
+    1,
+    5,
+    15,
+    11,
+    19,
+    2,
+    4,
+    25,
+    31,
+    28,
+    26,
+    33,
+    32,
+    34,
+    35,
+    29,
+    24,
+    30,
+    27,
+    6,
+    0,
+    9,
+    18,
+    14,
+    7,
+    3,
+    17,
+    10,
+    12,
+    22,
+    23
+  ],
+  "results": [
+    {
+      "S": 0,
+      "stages": [
+        {
+          "M": 100,
+          "energy": -327.16879237836025,
+          "discarded_weight": 0.0005972519662034282,
+          "seconds": 97.3
+        },
+        {
+          "M": 200,
+          "energy": -327.1973643272907,
+          "discarded_weight": 0.00039783680901235455,
+          "seconds": 95.0
+        }
+      ],
+      "energy": -327.1973643272907,
+      "rdm_convention": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "rdm_energy_delta_eh": 4.910107298883304e-05,
+      "total_S2_from_rdm": 5.5816462563029745e-14,
+      "site_charge": [
+        6.030399147338921,
+        5.985462228039855,
+        6.01958042154754,
+        6.000040676133719,
+        29.96451752694002
+      ],
+      "site_SS_matrix_[Fe0,Fe1,Fe2,Fe3,ligands]": [
+        [
+          5.9275,
+          3.9233,
+          -4.7733,
+          -4.7981,
+          -0.2794
+        ],
+        [
+          3.9233,
+          6.0541,
+          -4.8317,
+          -4.8539,
+          -0.2919
+        ],
+        [
+          -4.7733,
+          -4.8317,
+          5.9624,
+          3.923,
+          -0.2804
+        ],
+        [
+          -4.7981,
+          -4.8539,
+          3.923,
+          6.0175,
+          -0.2885
+        ],
+        [
+          -0.2794,
+          -0.2919,
+          -0.2804,
+          -0.2885,
+          1.1402
+        ]
+      ],
+      "local_spin_from_S2": [
+        1.9854558698022018,
+        2.010802284207691,
+        1.9924684288014287,
+        2.003500998243485
+      ],
+      "gap_to_S0_mEh": 0.0
+    },
+    {
+      "S": 1,
+      "stages": [
+        {
+          "M": 100,
+          "energy": -327.1473690378623,
+          "discarded_weight": 0.0012118603054300132,
+          "seconds": 88.8
+        },
+        {
+          "M": 200,
+          "energy": -327.17888944898596,
+          "discarded_weight": 0.00047844010273127017,
+          "seconds": 111.1
+        }
+      ],
+      "energy": -327.17888944898596,
+      "gap_to_S0_mEh": 18.474878304743925
+    },
+    {
+      "S": 2,
+      "stages": [
+        {
+          "M": 100,
+          "energy": -327.1369786004742,
+          "discarded_weight": 0.0009218866097935263,
+          "seconds": 108.1
+        },
+        {
+          "M": 200,
+          "energy": -327.1732460159895,
+          "discarded_weight": 0.0005746842908006718,
+          "seconds": 75.3
+        }
+      ],
+      "energy": -327.1732460159895,
+      "gap_to_S0_mEh": 24.11831130120845
+    },
+    {
+      "S": 3,
+      "stages": [
+        {
+          "M": 100,
+          "energy": -327.13543777773725,
+          "discarded_weight": 0.0010082162800709447,
+          "seconds": 51.9
+        },
+        {
+          "M": 200,
+          "energy": -327.17121241956625,
+          "discarded_weight": 0.000855339959383002,
+          "seconds": 66.7
+        }
+      ],
+      "energy": -327.17121241956625,
+      "gap_to_S0_mEh": 26.151907724454304
+    },
+    {
+      "S": 4,
+      "stages": [
+        {
+          "M": 100,
+          "energy": -327.1329946370556,
+          "discarded_weight": 0.0010582153654539082,
+          "seconds": 51.1
+        },
+        {
+          "M": 200,
+          "energy": -327.174976761327,
+          "discarded_weight": 0.0007300808453018356,
+          "seconds": 65.4
+        }
+      ],
+      "energy": -327.174976761327,
+      "gap_to_S0_mEh": 22.387565963697398
+    },
+    {
+      "S": 9,
+      "stages": [
+        {
+          "M": 100,
+          "energy": -327.1613230406452,
+          "discarded_weight": 0.0007989669605693834,
+          "seconds": 40.9
+        },
+        {
+          "M": 200,
+          "energy": -327.18988501211817,
+          "discarded_weight": 0.00017084237779947602,
+          "seconds": 51.4
+        }
+      ],
+      "energy": -327.18988501211817,
+      "gap_to_S0_mEh": 7.479315172531642
+    }
+  ],
+  "note": "equal-M energies; gaps carry truncation error of order the M-dependence in E3",
+  "seconds_total": 1018.4,
+  "peak_rss_gib": 3.25,
+  "environment": {
+    "host": "MONITSHARMAZYP3D",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "python": "3.12.15",
+    "cpus": 20,
+    "mem_total_gib": 15.5,
+    "numpy": "2.5.3",
+    "pyscf": "2.14.0",
+    "block2": "0.5.4"
+  },
+  "provenance": {
+    "fcidump": "/root/fe4s4/fcidump_Fe4S4_MO.txt",
+    "sha256": "4ef1d5750ddd9896bb418c5cec7ce89df4fe6da92c8ff772d4c5e19d06cd0e53",
+    "matches_historical_frozen_hash": true,
+    "matches_live_qat_hash": false,
+    "ecore": 0.0
+  }
+}

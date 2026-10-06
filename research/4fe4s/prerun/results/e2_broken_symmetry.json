@@ -1,0 +1,670 @@
+{
+  "written_utc": "2026-10-06T05:27:40Z",
+  "experiment": "E2 broken-symmetry UHF",
+  "provenance": {
+    "fcidump": "/root/fe4s4/fcidump_Fe4S4_MO.txt",
+    "sha256": "4ef1d5750ddd9896bb418c5cec7ce89df4fe6da92c8ff772d4c5e19d06cd0e53",
+    "matches_historical_frozen_hash": true,
+    "matches_live_qat_hash": false,
+    "ecore": 0.0
+  },
+  "environment": {
+    "host": "MONITSHARMAZYP3D",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "python": "3.12.15",
+    "cpus": 20,
+    "mem_total_gib": 15.5,
+    "numpy": "2.5.3",
+    "pyscf": "2.14.0",
+    "block2": "0.5.4"
+  },
+  "rhf_energy": -326.54741547285533,
+  "lowest_hs_ms9": -327.0753278307366,
+  "lowest_bs_ms0": -327.0898676858765,
+  "bs_minus_hs_mEh": -14.539855139901192,
+  "bs_minus_rhf_mEh": -542.4522130211926,
+  "independent_check": {
+    "label": "BS_up(0, 2)_xa3_xb0",
+    "nalpha": 27.0,
+    "nbeta": 27.0,
+    "orthonormal_maxdev": 2.199515108456513e-14,
+    "energy_fcidump_basis": -327.0898676858765,
+    "delta_vs_pyscf_eh": 0.0
+  },
+  "trimci_k10k_variational": -327.0427023211641,
+  "bs_minus_trimci_k10k_mEh": -47.16536471244126,
+  "n_guesses": 14,
+  "distinct_solutions": [
+    {
+      "label": "BS_up(0, 2)_xa3_xb0",
+      "ms": 0,
+      "alpha_pair": [
+        0,
+        2
+      ],
+      "energy": -327.0898676858765,
+      "s2": 8.74490941794825,
+      "converged": true,
+      "site_spin": [
+        3.815,
+        -4.12,
+        4.118,
+        -3.814
+      ],
+      "site_charge": [
+        6.126,
+        5.866,
+        5.868,
+        6.126
+      ]
+    },
+    {
+      "label": "BS_up(0, 2)_xa1_xb2",
+      "ms": 0,
+      "alpha_pair": [
+        0,
+        2
+      ],
+      "energy": -327.08896620425645,
+      "s2": 8.740432936326094,
+      "converged": true,
+      "site_spin": [
+        4.103,
+        -3.814,
+        3.815,
+        -4.112
+      ],
+      "site_charge": [
+        5.882,
+        6.125,
+        6.125,
+        5.874
+      ]
+    },
+    {
+      "label": "BS_up(0, 2)_xa1_xb0",
+      "ms": 0,
+      "alpha_pair": [
+        0,
+        2
+      ],
+      "energy": -327.08887414702065,
+      "s2": 8.744030356297898,
+      "converged": true,
+      "site_spin": [
+        3.815,
+        -3.813,
+        4.106,
+        -4.122
+      ],
+      "site_charge": [
+        6.127,
+        6.126,
+        5.879,
+        5.865
+      ]
+    },
+    {
+      "label": "BS_up(0, 2)_xa3_xb2",
+      "ms": 0,
+      "alpha_pair": [
+        0,
+        2
+      ],
+      "energy": -327.08841185573914,
+      "s2": 8.743384707703864,
+      "converged": true,
+      "site_spin": [
+        4.115,
+        -4.112,
+        3.814,
+        -3.814
+      ],
+      "site_charge": [
+        5.871,
+        5.874,
+        6.126,
+        6.126
+      ]
+    },
+    {
+      "label": "BS_up(0, 3)_xa2_xb0",
+      "ms": 0,
+      "alpha_pair": [
+        0,
+        3
+      ],
+      "energy": -327.0843028359056,
+      "s2": 8.80203862340558,
+      "converged": true,
+      "site_spin": [
+        3.842,
+        -4.144,
+        -3.843,
+        4.154
+      ],
+      "site_charge": [
+        6.117,
+        5.845,
+        6.113,
+        5.835
+      ]
+    },
+    {
+      "label": "BS_up(0, 3)_xa1_xb0",
+      "ms": 0,
+      "alpha_pair": [
+        0,
+        3
+      ],
+      "energy": -327.0838937800202,
+      "s2": 8.825919168798357,
+      "converged": true,
+      "site_spin": [
+        3.836,
+        -3.911,
+        -4.001,
+        4.248
+      ],
+      "site_charge": [
+        6.125,
+        6.067,
+        5.974,
+        5.744
+      ]
+    },
+    {
+      "label": "BS_up(0, 1)_xa2_xb0",
+      "ms": 0,
+      "alpha_pair": [
+        0,
+        1
+      ],
+      "energy": -327.0835050797245,
+      "s2": 8.806856222984624,
+      "converged": true,
+      "site_spin": [
+        3.848,
+        4.137,
+        -3.844,
+        -4.158
+      ],
+      "site_charge": [
+        6.111,
+        5.852,
+        6.114,
+        5.832
+      ]
+    },
+    {
+      "label": "BS_up(0, 3)_xa1_xb3",
+      "ms": 0,
+      "alpha_pair": [
+        0,
+        3
+      ],
+      "energy": -327.0834521896321,
+      "s2": 8.797631102811913,
+      "converged": true,
+      "site_spin": [
+        4.136,
+        -3.838,
+        -4.156,
+        3.842
+      ],
+      "site_charge": [
+        5.853,
+        6.115,
+        5.834,
+        6.117
+      ]
+    },
+    {
+      "label": "BS_up(0, 3)_xa2_xb3",
+      "ms": 0,
+      "alpha_pair": [
+        0,
+        3
+      ],
+      "energy": -327.08318712938336,
+      "s2": 8.825364572979105,
+      "converged": true,
+      "site_spin": [
+        4.246,
+        -4.005,
+        -3.909,
+        3.836
+      ],
+      "site_charge": [
+        5.746,
+        5.971,
+        6.068,
+        6.125
+      ]
+    },
+    {
+      "label": "BS_up(0, 1)_xa3_xb1",
+      "ms": 0,
+      "alpha_pair": [
+        0,
+        1
+      ],
+      "energy": -327.08295346370346,
+      "s2": 8.805001704834094,
+      "converged": true,
+      "site_spin": [
+        4.137,
+        3.848,
+        -4.152,
+        -3.844
+      ],
+      "site_charge": [
+        5.852,
+        6.111,
+        5.838,
+        6.114
+      ]
+    },
+    {
+      "label": "BS_up(0, 1)_xa2_xb1",
+      "ms": 0,
+      "alpha_pair": [
+        0,
+        1
+      ],
+      "energy": -327.08203762899313,
+      "s2": 8.830911453734586,
+      "converged": true,
+      "site_spin": [
+        4.248,
+        3.838,
+        -3.922,
+        -4.0
+      ],
+      "site_charge": [
+        5.744,
+        6.124,
+        6.056,
+        5.977
+      ]
+    },
+    {
+      "label": "BS_up(0, 1)_xa3_xb0",
+      "ms": 0,
+      "alpha_pair": [
+        0,
+        1
+      ],
+      "energy": -327.08091698739963,
+      "s2": 8.876976888250944,
+      "converged": true,
+      "site_spin": [
+        3.983,
+        4.041,
+        -4.035,
+        -3.989
+      ],
+      "site_charge": [
+        6.001,
+        5.945,
+        5.95,
+        5.995
+      ]
+    },
+    {
+      "label": "HS_MS9_extra(0, 1)",
+      "ms": 9,
+      "energy": -327.0753278307366,
+      "s2": 89.99999999999997,
+      "converged": true,
+      "site_spin": [
+        3.884,
+        4.189,
+        4.003,
+        4.088
+      ],
+      "site_charge": [
+        6.116,
+        5.811,
+        5.997,
+        5.912
+      ]
+    },
+    {
+      "label": "HS_MS9_extra(0, 2)",
+      "ms": 9,
+      "energy": -327.0742089799333,
+      "s2": 90.0,
+      "converged": true,
+      "site_spin": [
+        3.992,
+        4.106,
+        3.881,
+        4.175
+      ],
+      "site_charge": [
+        6.008,
+        5.894,
+        6.119,
+        5.825
+      ]
+    }
+  ],
+  "all_solutions": [
+    {
+      "label": "HS_MS9_extra(0, 1)",
+      "ms": 9,
+      "energy": -327.0753278307366,
+      "s2": 89.99999999999997,
+      "converged": true,
+      "site_spin": [
+        3.884,
+        4.189,
+        4.003,
+        4.088
+      ],
+      "site_charge": [
+        6.116,
+        5.811,
+        5.997,
+        5.912
+      ]
+    },
+    {
+      "label": "HS_MS9_extra(0, 2)",
+      "ms": 9,
+      "energy": -327.0742089799333,
+      "s2": 90.0,
+      "converged": true,
+      "site_spin": [
+        3.992,
+        4.106,
+        3.881,
+        4.175
+      ],
+      "site_charge": [
+        6.008,
+        5.894,
+        6.119,
+        5.825
+      ]
+    },
+    {
+      "label": "BS_up(0, 1)_xa2_xb0",
+      "ms": 0,
+      "alpha_pair": [
+        0,
+        1
+      ],
+      "energy": -327.0835050797245,
+      "s2": 8.806856222984624,
+      "converged": true,
+      "site_spin": [
+        3.848,
+        4.137,
+        -3.844,
+        -4.158
+      ],
+      "site_charge": [
+        6.111,
+        5.852,
+        6.114,
+        5.832
+      ]
+    },
+    {
+      "label": "BS_up(0, 1)_xa2_xb1",
+      "ms": 0,
+      "alpha_pair": [
+        0,
+        1
+      ],
+      "energy": -327.08203762899313,
+      "s2": 8.830911453734586,
+      "converged": true,
+      "site_spin": [
+        4.248,
+        3.838,
+        -3.922,
+        -4.0
+      ],
+      "site_charge": [
+        5.744,
+        6.124,
+        6.056,
+        5.977
+      ]
+    },
+    {
+      "label": "BS_up(0, 1)_xa3_xb0",
+      "ms": 0,
+      "alpha_pair": [
+        0,
+        1
+      ],
+      "energy": -327.08091698739963,
+      "s2": 8.876976888250944,
+      "converged": true,
+      "site_spin": [
+        3.983,
+        4.041,
+        -4.035,
+        -3.989
+      ],
+      "site_charge": [
+        6.001,
+        5.945,
+        5.95,
+        5.995
+      ]
+    },
+    {
+      "label": "BS_up(0, 1)_xa3_xb1",
+      "ms": 0,
+      "alpha_pair": [
+        0,
+        1
+      ],
+      "energy": -327.08295346370346,
+      "s2": 8.805001704834094,
+      "converged": true,
+      "site_spin": [
+        4.137,
+        3.848,
+        -4.152,
+        -3.844
+      ],
+      "site_charge": [
+        5.852,
+        6.111,
+        5.838,
+        6.114
+      ]
+    },
+    {
+      "label": "BS_up(0, 2)_xa1_xb0",
+      "ms": 0,
+      "alpha_pair": [
+        0,
+        2
+      ],
+      "energy": -327.08887414702065,
+      "s2": 8.744030356297898,
+      "converged": true,
+      "site_spin": [
+        3.815,
+        -3.813,
+        4.106,
+        -4.122
+      ],
+      "site_charge": [
+        6.127,
+        6.126,
+        5.879,
+        5.865
+      ]
+    },
+    {
+      "label": "BS_up(0, 2)_xa1_xb2",
+      "ms": 0,
+      "alpha_pair": [
+        0,
+        2
+      ],
+      "energy": -327.08896620425645,
+      "s2": 8.740432936326094,
+      "converged": true,
+      "site_spin": [
+        4.103,
+        -3.814,
+        3.815,
+        -4.112
+      ],
+      "site_charge": [
+        5.882,
+        6.125,
+        6.125,
+        5.874
+      ]
+    },
+    {
+      "label": "BS_up(0, 2)_xa3_xb0",
+      "ms": 0,
+      "alpha_pair": [
+        0,
+        2
+      ],
+      "energy": -327.0898676858765,
+      "s2": 8.74490941794825,
+      "converged": true,
+      "site_spin": [
+        3.815,
+        -4.12,
+        4.118,
+        -3.814
+      ],
+      "site_charge": [
+        6.126,
+        5.866,
+        5.868,
+        6.126
+      ]
+    },
+    {
+      "label": "BS_up(0, 2)_xa3_xb2",
+      "ms": 0,
+      "alpha_pair": [
+        0,
+        2
+      ],
+      "energy": -327.08841185573914,
+      "s2": 8.743384707703864,
+      "converged": true,
+      "site_spin": [
+        4.115,
+        -4.112,
+        3.814,
+        -3.814
+      ],
+      "site_charge": [
+        5.871,
+        5.874,
+        6.126,
+        6.126
+      ]
+    },
+    {
+      "label": "BS_up(0, 3)_xa1_xb0",
+      "ms": 0,
+      "alpha_pair": [
+        0,
+        3
+      ],
+      "energy": -327.0838937800202,
+      "s2": 8.825919168798357,
+      "converged": true,
+      "site_spin": [
+        3.836,
+        -3.911,
+        -4.001,
+        4.248
+      ],
+      "site_charge": [
+        6.125,
+        6.067,
+        5.974,
+        5.744
+      ]
+    },
+    {
+      "label": "BS_up(0, 3)_xa1_xb3",
+      "ms": 0,
+      "alpha_pair": [
+        0,
+        3
+      ],
+      "energy": -327.0834521896321,
+      "s2": 8.797631102811913,
+      "converged": true,
+      "site_spin": [
+        4.136,
+        -3.838,
+        -4.156,
+        3.842
+      ],
+      "site_charge": [
+        5.853,
+        6.115,
+        5.834,
+        6.117
+      ]
+    },
+    {
+      "label": "BS_up(0, 3)_xa2_xb0",
+      "ms": 0,
+      "alpha_pair": [
+        0,
+        3
+      ],
+      "energy": -327.0843028359056,
+      "s2": 8.80203862340558,
+      "converged": true,
+      "site_spin": [
+        3.842,
+        -4.144,
+        -3.843,
+        4.154
+      ],
+      "site_charge": [
+        6.117,
+        5.845,
+        6.113,
+        5.835
+      ]
+    },
+    {
+      "label": "BS_up(0, 3)_xa2_xb3",
+      "ms": 0,
+      "alpha_pair": [
+        0,
+        3
+      ],
+      "energy": -327.08318712938336,
+      "s2": 8.825364572979105,
+      "converged": true,
+      "site_spin": [
+        4.246,
+        -4.005,
+        -3.909,
+        3.836
+      ],
+      "site_charge": [
+        5.746,
+        5.971,
+        6.068,
+        6.125
+      ]
+    }
+  ],
+  "seconds_total": 11.5
+}
