@@ -1,0 +1,19 @@
+{
+  "command": [
+    "nohup",
+    "numactl",
+    "--all",
+    "--physcpubind=36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53",
+    "--interleave=2,3",
+    "/home/hclau/quantum_chemistry/.venv/bin/python",
+    "-u",
+    "/home/hclau/quantum_chemistry_n2/results/reviews/20261002/n2_followup_campaign.py",
+    "--worker",
+    "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/followup_20261002/3p00_benchmark18/JOB.json"
+  ],
+  "pid": 4099089,
+  "rss_cap_gib": 180,
+  "runtime_hours": 2,
+  "started_utc": "2026-10-02T07:40:31.721825+00:00",
+  "threads": 18
+}

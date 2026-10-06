@@ -1,0 +1,46 @@
+{
+  "jobs": {
+    "0p90": {
+      "command": [
+        "nohup",
+        "numactl",
+        "--physcpubind=0-17",
+        "--interleave=0,1",
+        "/home/hclau/quantum_chemistry/.venv/bin/python",
+        "-u",
+        "/home/hclau/quantum_chemistry_n2/scripts/runners/n2_anchor_refinement.py",
+        "--campaign",
+        "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/refinement_20261001",
+        "--worker",
+        "0p90"
+      ],
+      "exit_code": 1,
+      "log": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/refinement_20261001/0p90.log",
+      "peak_rss_gib": 111.3023796081543,
+      "pid": 3605082
+    },
+    "3p00": {
+      "command": [
+        "nohup",
+        "numactl",
+        "--physcpubind=36-53",
+        "--interleave=2,3",
+        "/home/hclau/quantum_chemistry/.venv/bin/python",
+        "-u",
+        "/home/hclau/quantum_chemistry_n2/scripts/runners/n2_anchor_refinement.py",
+        "--campaign",
+        "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/refinement_20261001",
+        "--worker",
+        "3p00"
+      ],
+      "exit_code": -15,
+      "log": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/refinement_20261001/3p00.log",
+      "peak_rss_gib": 127.35234069824219,
+      "pid": 3605084,
+      "stop_reason": "memory or 18-hour runtime guard"
+    }
+  },
+  "phase": "finished",
+  "started_utc": "2026-10-01T10:42:45.420303+00:00",
+  "updated_utc": "2026-10-02T04:43:18.875154+00:00"
+}

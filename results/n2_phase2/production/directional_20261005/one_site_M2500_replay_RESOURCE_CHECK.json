@@ -1,0 +1,36 @@
+{
+  "available_gib": 488.78024673461914,
+  "disk_free_gib": 5169.679111480713,
+  "nodes": {
+    "2": {
+      "conservative_reclaimable_gib": 123.6517105102539,
+      "free_gib": 94.30620193481445
+    },
+    "3": {
+      "conservative_reclaimable_gib": 123.68506240844727,
+      "free_gib": 103.01991653442383
+    }
+  },
+  "pair_reclaimable_gib": 247.33677291870117,
+  "physical_core_busy_percent": 0.041666666666666664,
+  "scheduler_commands": {
+    "qstat": null,
+    "sbatch": null,
+    "squeue": null
+  },
+  "top_processes": [
+    "    PID %CPU   RSS COMMAND",
+    "3958097  4.2 62556 /opt/TrendMicro/EndpointBasecamp/bin/tmxbc service run",
+    "1705398  3.7 592136 /opt/ds_agent/ds_agent -w /var/opt/ds_agent -b -i -e /opt/ds_agent/ext",
+    "1706320  1.6 264376 /opt/ds_agent/ds_am -g ../diag -v 5 -d /var/opt/ds_agent/am -P 1 -R",
+    "1702756  1.1 104556 /usr/bin/alloy run --storage.path=/var/lib/alloy/data /etc/alloy/config.alloy",
+    "1495158  0.8 39396 /home/hclau/quantum_chemistry/.venv/bin/python -u /home/hclau/quantum_chemistry_n2/scripts/runners/n2_directional_diagnostic.py --controller",
+    "1571572  0.5     0 [kworker/u288:2-be_err_recover]",
+    "1560573  0.4     0 [kworker/u288:1-efi_rts_wq]",
+    "1542346  0.4     0 [kworker/u289:1-flush-252:0]",
+    "1540738  0.3     0 [kworker/u288:0-be_wq]",
+    "1520823  0.2     0 [kworker/u289:3-flush-252:0]",
+    "1702753  0.1 32472 /usr/bin/containerd"
+  ],
+  "utc": "2026-10-05T09:44:05.785957+00:00"
+}

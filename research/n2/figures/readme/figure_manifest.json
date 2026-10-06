@@ -1,0 +1,38 @@
+{
+  "generator": "scripts/reporting/build_n2_readme_comparisons.py",
+  "input_hash_convention": "UTF-8 text with universal newlines normalized to LF",
+  "inputs": {
+    "results/project_state/CANONICAL_STATUS.json": "9d1fb85df08dc562db4c802fe96a991d4e040b3a0088f8c9ec024fb2d8508ed1",
+    "benchmarks/reference_results/N2_QAT_REFERENCE.json": "0cf6edbdf8002c045eeaa6918de9773bfab51abbe7c33c4af19d288382a11c70",
+    "benchmarks/reference_results/N2_HIVQE_PAPER_2601_06935V2.json": "f075bb93c19018becfea6bf3b8ea930d3b4322a927dce4116d5d93b58065963f",
+    "scripts/reporting/build_n2_readme_comparisons.py": "45acdc5a433917f28600105cf4178beb5d80d56d95b56c5e7e47ef8002be2c0c"
+  },
+  "outputs": {
+    "benchmark_landscape.pdf": "96e05ee0baaacfdf1769ba9936be93f10c74e5d0f30604ab03d8b984f7d4fdaf",
+    "benchmark_landscape.png": "b268b494623c6aa9dbecf789ed15a5cdb802104a924785abb5ce999a30203ba4",
+    "benchmark_landscape.svg": "23cc53934988ebedb9acb4d265af65723a98b5a2996fe9e8b3b28b2b68e86824",
+    "comparison_data.csv": "7fdb72426b04e25756b8e98ef3d3f98d187ec90446fa9529a3b18a9ebd7e9eb5",
+    "current_anchors.pdf": "2a3796ab85c9e4bf08bfa4aa080f231eacae5e8914c48ae49686f503d65981a3",
+    "current_anchors.png": "d82e16d6ead7b0d9bf8d713f4ac7723fc09d814e7e4f5c593fe203abfaa1fa09",
+    "current_anchors.svg": "5cd2711c210a40f420e2449d394a6bb64c3d35a57f0fbb7d74b787314595acd7",
+    "full_dissociation_curve.pdf": "83410f3e2e9c3d083502f27bc974f448c57c024d3df6b1896f28067f46186d2c",
+    "full_dissociation_curve.png": "ef07b914636c4b8fc2e5287c4ba2ed3756d2dcd1145186b9cbd7e67ee490f01d",
+    "full_dissociation_curve.svg": "fa667590478b380a7242f663180b18d267579cd626aba4dbfc830e3e37fc7e0b"
+  },
+  "units": {
+    "energy": "Eh",
+    "difference": "microhartree"
+  },
+  "lower_is_better": true,
+  "external_methods": [
+    "QAT HCI",
+    "QAT HI-VQE"
+  ],
+  "project_method": "DMRG",
+  "current_project_anchors": [
+    0.9,
+    3.0
+  ],
+  "project_QAT_acceptance": "not established",
+  "exact_ground_state_certified": false
+}

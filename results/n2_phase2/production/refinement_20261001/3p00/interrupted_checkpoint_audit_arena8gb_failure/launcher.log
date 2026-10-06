@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/hclau/quantum_chemistry_n2/results/reviews/20261002/audit_n2_interrupted_checkpoint.py", line 134, in <module>
+    main()
+  File "/home/hclau/quantum_chemistry_n2/results/reviews/20261002/audit_n2_interrupted_checkpoint.py", line 114, in main
+    subprocess.run(cmd, env=env, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT,
+  File "/home/hclau/.local/share/uv/python/cpython-3.11.16-linux-x86_64-gnu/lib/python3.11/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['numactl', '--all', '--physcpubind=36-53', '--interleave=2,3', '/home/hclau/quantum_chemistry/.venv/bin/python', '-u', '/home/hclau/quantum_chemistry_n2/results/reviews/20261002/audit_n2_interrupted_checkpoint.py', '--evaluate', '/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/refinement_20261001/3p00/interrupted_checkpoint_audit/replay_1']' died with <Signals.SIGABRT: 6>.

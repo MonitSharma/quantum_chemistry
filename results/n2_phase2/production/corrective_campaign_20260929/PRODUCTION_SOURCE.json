@@ -1,0 +1,19 @@
+{
+  "base_commit": "fe9da2c7765be6198515e32a19ed690c5211168b",
+  "source_sha256": {
+    "chemistry/validate/dmrg.py": "541845e4033121da79701f0d77c5dccd202e56622278d469ae0b769ccb468ca7",
+    "chemistry/validate/run_n2_curve.py": "bcde81cceb6f5e258cf73039b5a6deccfbb4f082a176728d8d80783a52ceb7e7",
+    "chemistry/validate/run_n2_analysis.py": "5b03de97963eae9371556b47e91daf9fd28f87af4b403409820408fbe94c43f3",
+    "research/n2/phase2/production/n2_production_v1.json": "8e4666dd1203da03cdfb80d99a9b38a820ba392c46543e59cc343249d29ae12d"
+  },
+  "note": "Working tree patch is part of source provenance; base commit alone does not contain fixes.",
+  "campaign_artifact_sha256": {
+    "campaign_controller.py": "148b3bf413717bb6858383706e03cba7aa86a67cb22efec52b46c73a486b78ed",
+    "README.md": "6477145745bcbbcf094b7d2a4f5c21a7e973851e99b73af6e79156d57fe2c239",
+    "SOURCE.patch": "8f0a78a6662d1a4b3ef08e12cd4c533e741d7ad2669efd775c5e52283d4da8f0",
+    "INPUT_RECOVERY.json": "608d95e099d8517264da63c1738ef8a0d52fd039bee0c625e1b34730a09ce7a5",
+    "tiny_continuation_v2_validation.log": "28549a96e15e9a9ba0caa4a2818a738545aa6f932d1e0fb3e7788a8b21285537",
+    "focused_tests.log": "4866751915accd2cc3cdc30ee08db4e630155ba6c8130f04ebd71bf6ef5a1266",
+    "tests/test_dmrg_continuation.py": "b39ba12dda9f303e9ac11af52f8b28711ec720effbe3175bedc1d9dfb8709398"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "best_curve": [
+    {
+      "best_extrapolated_energy": null,
+      "best_variational_energy": -109.0621989261625,
+      "bond_length_angstrom": 0.9,
+      "converged": false,
+      "is_bound_only": true,
+      "ordering": "fiedler",
+      "peak_rss_bytes": 5057490944,
+      "result_path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/smoke/R0p9000/fiedler_seed1234/result.json",
+      "seed": 1234,
+      "wall_time_s": 877.027
+    }
+  ],
+  "contains_unconverged_points": true,
+  "finished_unix": 1790676464.5036333,
+  "finite_grid_dissociation_difference_hartree": null,
+  "grid_minimum": {
+    "bond_length_angstrom": 0.9,
+    "energy_hartree": -109.0621989261625
+  },
+  "instance": "n2_14e_28o_ccpvdz",
+  "n_failures": 1,
+  "profile": "smoke",
+  "profile_sha256": null,
+  "quadratic_minimum": null,
+  "runs": [
+    {
+      "bond_length_angstrom": 0.9,
+      "config_hash": "4fdf61e686f996284d85b04729100d17004ee0b67a33db4bcc214c5092c1a9b6",
+      "converged": false,
+      "energy_match": true,
+      "extrapolated_energy": null,
+      "extrapolation_uncertainty": null,
+      "final_variational_energy": null,
+      "git_sha": "fe9da2c7765be6198515e32a19ed690c5211168b",
+      "latest_variational_energy": -109.0621989261625,
+      "optimization_converged": false,
+      "ordering": "fiedler",
+      "peak_rss_bytes": 5057490944,
+      "persisted_checkpoint_energy": -109.0621989261625,
+      "replay_tolerance_eh": 1e-08,
+      "replayed_checkpoint_energy": -109.06219892616251,
+      "representation_converged": false,
+      "result_path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/smoke/R0p9000/fiedler_seed1234/result.json",
+      "seed": 1234,
+      "status": "partial",
+      "wall_time_s": 877.027
+    }
+  ],
+  "schema_version": 2,
+  "started_unix": 1790675543.098034
+}

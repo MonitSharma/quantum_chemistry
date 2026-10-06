@@ -1,5 +1,9 @@
 # N₂ geometry records
 
+Completed follow-up: 2026-10-05. Current replayed energies are −109.06261017679297 Eh (0.90 Å, M3000) and −108.96148285727604 Eh (3.00 Å, M2500). The 3.00 Å retained stability gate failed; no automatic M3000 escalation occurred. See the current review at `research/n2/phase2/production/FOLLOWUP_20261005_REVIEW.md` and canonical ledger. Earlier dated sections below remain historical.
+
+Current anchor results are summarized in the [October refinement audit](phase2/production/REFINEMENT_20261001_REVIEW.md) and [current overview](README.md). Values explicitly marked archived below remain historical.
+
 Each section describes one Hamiltonian instance in the nine-point dissociation family. Hashes are copied from the canonical geometry manifest. Public QAT references are recorded for every geometry; a missing project value means that no promoted result is recorded.
 
 ## R = 0.80 Å
@@ -63,9 +67,10 @@ Each section describes one Hamiltonian instance in the nine-point dissociation f
 - FCIDUMP SHA-256: `ec6ce6eff33f73f521004a919fcbd8e2d38601fa0df44892529ce306a3862d0e`
 - QAT HCI: `−108.9614962 Ha`; QAT HI-VQE: `−108.9612287 Ha`.
 - Current project TrimCI exploratory value: `−108.9187268912 Ha`, 10,512 reported determinants, wall time 20.61 s.
-- Current `hpc_record` DMRG/MPS value: `−108.9612723893 Ha` at `M=1000`; not converged.
+- Historical `hpc_record` DMRG/MPS value: `−108.9612723893 Ha` at `M=1000`; not converged.
 - Archived curve diagnostic: `−108.9594821718 Ha` at `M=500`; discarded weight `2.6507e−5`.
-- Status: active comparison point, with a DMRG provenance mismatch requiring resolution before curve-wide claims.
+- Current M2500 BEST retained-state energy: `-108.961482845823 Eh`; evaluated twice after runtime interruption; no optimizer or bond-dimension convergence claim.
+- Status: interrupted-stage state validated; the historical/live FCIDUMP equivalence question remains separate from the hash-verified live-Hamiltonian run.
 
 ## Source records
 

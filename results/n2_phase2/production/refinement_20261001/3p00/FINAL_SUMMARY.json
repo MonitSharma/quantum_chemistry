@@ -1,0 +1,23 @@
+{
+  "above_recorded_hci_microha": 13.354176616076074,
+  "audit_report": "results/n2_phase2/production/refinement_20261001/3p00/interrupted_checkpoint_audit/AUDIT_REPORT.json",
+  "checkpoint_best_sweep_index": null,
+  "checkpoint_discarded_weight": null,
+  "completed_sweeps_at_M2500": 21,
+  "completed_top_stage": false,
+  "energy_eh": -108.96148284582338,
+  "exact_ground_state_certified": false,
+  "gain_from_M2000_microha": 35.34145308492498,
+  "interrupted_sweep": 22,
+  "last_completed_sweep_discarded_weight": 4.86083e-07,
+  "last_optimizer_energy_eh": -108.9614874431,
+  "note": "Source result and tensors archived unchanged before status reconciliation. M2500 was interrupted; completed stage histories describe M2000. Stale top-level energies and MPS manifest were invalidated because working KET was modified. Audited M2500 BEST energy is recorded separately; best-sweep index and checkpoint discarded weight are unknown.",
+  "optimization_converged": false,
+  "original_worker_exit_code": -15,
+  "peak_process_tree_rss_gib": 127.35234069824219,
+  "representation_converged": false,
+  "requested_sweeps": 24,
+  "status": "interrupted_runtime_limit",
+  "stop_reason": "18-hour runtime guard (inferred from controller timestamps and peak RSS below cap)",
+  "verified_retained_state": true
+}

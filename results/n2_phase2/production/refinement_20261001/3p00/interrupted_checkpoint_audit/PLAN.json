@@ -1,0 +1,110 @@
+{
+  "energy_tolerance_eh": 1e-08,
+  "final_davidson_threshold": 1e-09,
+  "jobs": {
+    "0p90": {
+      "cores": "0-17",
+      "directory": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/refinement_20261001/0p90",
+      "forecast_gib": 145.05738973617554,
+      "hci_reference_eh": -109.0626004,
+      "nodes": "0,1",
+      "restart_replay": {
+        "cores": "0-17",
+        "nodes": "0,1",
+        "report": {
+          "absolute_difference_eh": 1.4210854715202004e-14,
+          "checkpoint_load": "PASS",
+          "config_hash": "ad7bf07bea3fc58813fbea451a8abad419e044ea5ca05dbe05bac461ac5b59e5",
+          "energy_match": true,
+          "expectation_evaluation": "PASS",
+          "fcidump_sha256": "3c45f4fcfad72abc12c9bc450c880f23287dc714030a01f185c7581d302e61a4",
+          "hamiltonian_identity": "PASS",
+          "mps_tag": "KET",
+          "ordering_identity": "PASS",
+          "recorded_energy": -109.0625994783319,
+          "replay_tolerance_eh": 1e-08,
+          "replayed_checkpoint_energy": -109.06259947833189,
+          "schema_version": 2,
+          "sector_identity": "PASS",
+          "source_result_json": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/refinement_20261001/0p90/result.json",
+          "source_run_id": "n2_R_0.9000-refinement-1790850684473858136",
+          "warnings": []
+        },
+        "seconds": 151.77603982575238,
+        "threads": 18
+      },
+      "restart_result_sha256": "52ffbf74d5215bc0392dcd9cae8b8ae91344681ae336940c033bcc3ef14a53ba",
+      "rss_cap_gib": 180,
+      "source_energy_eh": -109.0625994783319,
+      "source_result": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/result.json",
+      "threads": 18
+    },
+    "3p00": {
+      "cores": "36-53",
+      "directory": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/refinement_20261001/3p00",
+      "forecast_gib": 161.13747596740723,
+      "hci_reference_eh": -108.9614962,
+      "nodes": "2,3",
+      "restart_replay": {
+        "cores": "36-53",
+        "nodes": "2,3",
+        "report": {
+          "absolute_difference_eh": 0.0,
+          "checkpoint_load": "PASS",
+          "config_hash": "4093d0f4561f7632a4f9ce0019c5f4c2123077f4abe9155a2543fca340b984bf",
+          "energy_match": true,
+          "expectation_evaluation": "PASS",
+          "fcidump_sha256": "ec6ce6eff33f73f521004a919fcbd8e2d38601fa0df44892529ce306a3862d0e",
+          "hamiltonian_identity": "PASS",
+          "mps_tag": "KET",
+          "ordering_identity": "PASS",
+          "recorded_energy": -108.9614475043703,
+          "replay_tolerance_eh": 1e-08,
+          "replayed_checkpoint_energy": -108.9614475043703,
+          "schema_version": 2,
+          "sector_identity": "PASS",
+          "source_result_json": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/refinement_20261001/3p00/result.json",
+          "source_run_id": "n2_R_3.0000-refinement-1790850843944658213",
+          "warnings": []
+        },
+        "seconds": 293.81119917333126,
+        "threads": 18
+      },
+      "restart_result_sha256": "0c4aff5af2243d4eed39599eba14ffcc38a42e26445df3b64463e24c5ad7efd1",
+      "rss_cap_gib": 180,
+      "source_energy_eh": -108.9614475043703,
+      "source_result": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_3p00/R3p0000/fiedler_seed1234/result.json",
+      "threads": 18
+    }
+  },
+  "maximum_sweeps": 24,
+  "minimum_sweeps": 6,
+  "prepared_utc": "2026-10-01T10:26:02.692188+00:00",
+  "runtime_hours_cap": 18,
+  "schedule": [
+    250,
+    500,
+    1000,
+    1500,
+    2000,
+    2500
+  ],
+  "source_root": "/home/hclau/quantum_chemistry_n2",
+  "source_sha256": {
+    "chemistry/validate/dmrg.py": "21e462bc120b7747efb9dc4b3557d9cdb2fac947dc6a19083140da1cc676d968",
+    "chemistry/validate/run_n2_analysis.py": "5b03de97963eae9371556b47e91daf9fd28f87af4b403409820408fbe94c43f3",
+    "scripts/runners/n2_anchor_refinement.py": "8fc09f5e452ba9caea52805acd4fad0830b6e96564fa948642fb1c86cab20aeb"
+  },
+  "stack_memory_gb": 32,
+  "state": "prepared_not_launched",
+  "target_M": 2500,
+  "validated_git_sha": "f1be38b8feec866f06d78c5e1185cc51d43a0c5b",
+  "validation": {
+    "copied_anchor_replay": "PASS for both anchors within 1e-8 Eh",
+    "focused_tests": "27 passed, 1 skipped",
+    "provenance_refresh": "git_sha refreshed after source commit; numerical state and replay identity unchanged",
+    "real_H4_extension": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/refinement_20261001/smoke_extension/VALIDATION.json",
+    "rejected_restart_preservation": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/refinement_20261001/smoke_extension/REFUSAL_VALIDATION.json"
+  },
+  "zero_noise_sweeps": 8
+}

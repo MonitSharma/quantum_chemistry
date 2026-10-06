@@ -1,0 +1,36 @@
+{
+  "available_gib": 489.9716491699219,
+  "disk_free_gib": 5174.139850616455,
+  "nodes": {
+    "2": {
+      "conservative_reclaimable_gib": 124.1911392211914,
+      "free_gib": 96.7312126159668
+    },
+    "3": {
+      "conservative_reclaimable_gib": 124.29121780395508,
+      "free_gib": 106.32742309570312
+    }
+  },
+  "pair_reclaimable_gib": 248.48235702514648,
+  "physical_core_busy_percent": 0.013888888888888888,
+  "scheduler_commands": {
+    "qstat": null,
+    "sbatch": null,
+    "squeue": null
+  },
+  "top_processes": [
+    "    PID %CPU   RSS COMMAND",
+    "1495157  800  4852 ps -eo pid,pcpu,rss,args --sort=-pcpu",
+    "1495091  224 37808 /home/hclau/quantum_chemistry/.venv/bin/python -",
+    "3958097  4.2 62412 /opt/TrendMicro/EndpointBasecamp/bin/tmxbc service run",
+    "1705398  3.7 632460 /opt/ds_agent/ds_agent -w /var/opt/ds_agent -b -i -e /opt/ds_agent/ext",
+    "1706320  1.6 263728 /opt/ds_agent/ds_am -g ../diag -v 5 -d /var/opt/ds_agent/am -P 1 -R",
+    "1495041  1.2 10632 sshd: hclau [priv]",
+    "1702756  1.1 104896 /usr/bin/alloy run --storage.path=/var/lib/alloy/data /etc/alloy/config.alloy",
+    "1702753  0.1 32600 /usr/bin/containerd",
+    "1706202  0.1 59284 /opt/ds_agent/netagent/tm_netagent --metrics-file /var/opt/ds_agent/netagent/metrics.json --log-folder /var/opt/ds_agent/netagent/logs --ptn-folder /opt/ds_agent/netagent/pattern --jat-folder /opt/ds_agent/netagent/java/jattach --jex-folder /var/opt/ds_agent/netagentjava --log-console=false --log-level 1 --tmCfg WyJTc2xMaW51eEphdmFCdWlsZEVuYWJsZWQiLCJKYXZhQXR0YWNoIiwiRGlzYWJsZURvY2tlckJQRiIsIlNzbEluYm91bmQiLCJTc2xPdXRib3VuZCJd",
+    "1009609  0.0     0 [kworker/0:1-kacpi_notify]",
+    "     17  0.0     0 [rcu_preempt]"
+  ],
+  "utc": "2026-10-05T06:18:19.131556+00:00"
+}

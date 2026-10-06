@@ -1,0 +1,16 @@
+{
+  "audit_stack_memory_gb": 32,
+  "blas_threads": 1,
+  "block2_version": "0.5.3",
+  "cpu_binding": "36-53",
+  "files_sha256": {
+    "chemistry/validate/dmrg.py": "21e462bc120b7747efb9dc4b3557d9cdb2fac947dc6a19083140da1cc676d968",
+    "chemistry/validate/run_n2_analysis.py": "c35aa232521cf0badf091d565212d5be5bfa7c365fc77984febe560ddf57f83f",
+    "results/reviews/20261002/audit_n2_interrupted_checkpoint.py": "b1de367fa74cd468a001418e4ff6d9198487660805c37fbffe4a058615609f8a"
+  },
+  "initial_attempt": "8 GB arena exhausted; preserved under interrupted_checkpoint_audit_arena8gb_failure; no source writes",
+  "numa_memory_interleave": "2,3",
+  "python": "3.11.16 (main, Aug 14 2026, 15:35:36) [Clang 22.1.3 ]",
+  "reconstruction": "Base source commit in MANIFEST.json; apply AUDIT_CODE.patch with git apply --unidiff-zero; use the hash-pinned audit script.",
+  "threads": 18
+}

@@ -1,0 +1,36 @@
+{
+  "available_gib": 472.3682060241699,
+  "disk_free_gib": 5175.737022399902,
+  "nodes": {
+    "2": {
+      "conservative_reclaimable_gib": 123.93042373657227,
+      "free_gib": 97.05587387084961
+    },
+    "3": {
+      "conservative_reclaimable_gib": 123.55265045166016,
+      "free_gib": 106.13152694702148
+    }
+  },
+  "pair_reclaimable_gib": 247.48307418823242,
+  "physical_core_busy_percent": 0.6111111111111112,
+  "scheduler_commands": {
+    "qstat": null,
+    "sbatch": null,
+    "squeue": null
+  },
+  "top_processes": [
+    "    PID %CPU   RSS COMMAND",
+    "4099088 1523 17515592 /home/hclau/quantum_chemistry/.venv/bin/python -u /home/hclau/quantum_chemistry_n2/results/reviews/20261002/n2_followup_campaign.py --worker /home/hclau/quantum_chemistry_n2/results/n2_phase2/production/followup_20261002/0p90_M3000/JOB.json",
+    "4146482  800  4956 ps -eo pid,pcpu,rss,args --sort=-pcpu",
+    "3958097  4.1 64420 /opt/TrendMicro/EndpointBasecamp/bin/tmxbc service run",
+    "1705398  3.7 698712 /opt/ds_agent/ds_agent -w /var/opt/ds_agent -b -i -e /opt/ds_agent/ext",
+    "1706320  1.6 263660 /opt/ds_agent/ds_am -g ../diag -v 5 -d /var/opt/ds_agent/am -P 1 -R",
+    "1702756  1.1 104632 /usr/bin/alloy run --storage.path=/var/lib/alloy/data /etc/alloy/config.alloy",
+    "4132755  0.8     0 [kworker/u289:0-writeback]",
+    "4099083  0.6 39340 /home/hclau/quantum_chemistry/.venv/bin/python -u /home/hclau/quantum_chemistry_n2/results/reviews/20261002/n2_followup_campaign.py --lane 3p00",
+    "4099082  0.5 38984 /home/hclau/quantum_chemistry/.venv/bin/python -u /home/hclau/quantum_chemistry_n2/results/reviews/20261002/n2_followup_campaign.py --lane 0p90",
+    "4122038  0.3     0 [kworker/u288:0-be_wq]",
+    "4110054  0.2     0 [kworker/u289:1-writeback]"
+  ],
+  "utc": "2026-10-02T09:46:34.650430+00:00"
+}

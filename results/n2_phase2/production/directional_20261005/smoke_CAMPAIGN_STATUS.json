@@ -1,0 +1,6 @@
+{
+  "error": "RuntimeError('smoke_gauge_right exited -15; preserve checkpoint and inspect /home/hclau/quantum_chemistry_n2/results/n2_phase2/production/directional_20261005/smoke_gauge_right.log')",
+  "phase": "stopped_for_review",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/hclau/quantum_chemistry_n2/scripts/runners/n2_directional_diagnostic.py\", line 124, in controller\n    F.run_guarded(name, CORES, NODES, 36, 180, 3, ['--gauge', str(folder), '--form', form])\n  File \"/home/hclau/quantum_chemistry_n2/results/reviews/20261002/n2_followup_campaign.py\", line 295, in run_guarded\n    raise RuntimeError(f'{name} exited {proc.returncode}; preserve checkpoint and inspect {log_path}')\nRuntimeError: smoke_gauge_right exited -15; preserve checkpoint and inspect /home/hclau/quantum_chemistry_n2/results/n2_phase2/production/directional_20261005/smoke_gauge_right.log\n",
+  "utc": "2026-10-05T06:08:48.563891+00:00"
+}

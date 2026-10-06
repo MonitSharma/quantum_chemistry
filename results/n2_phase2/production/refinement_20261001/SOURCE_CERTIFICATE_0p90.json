@@ -1,0 +1,475 @@
+{
+  "created_utc": "2026-09-29T19:42:03.085676+00:00",
+  "hci_reference_eh": -109.0626004,
+  "note": "Verifies this retained state and its energy; does not prove exact ground-state energy.",
+  "optimization_converged": true,
+  "ordering_sha256": "e84f2d66b2b52d32e763e7e7d410fbf1679d5226fada76d5e8483a671d3a7472",
+  "replay_minus_hci_eh": 9.216680894041929e-07,
+  "replay_minus_hci_mha": 0.0009216680894041929,
+  "replay_report": {
+    "absolute_difference_eh": 0.0,
+    "checkpoint_load": "PASS",
+    "config_hash": "ad7bf07bea3fc58813fbea451a8abad419e044ea5ca05dbe05bac461ac5b59e5",
+    "energy_match": true,
+    "expectation_evaluation": "PASS",
+    "fcidump_sha256": "3c45f4fcfad72abc12c9bc450c880f23287dc714030a01f185c7581d302e61a4",
+    "hamiltonian_identity": "PASS",
+    "mps_tag": "KET",
+    "ordering_identity": "PASS",
+    "recorded_energy": -109.0625994783319,
+    "replay_tolerance_eh": 1e-08,
+    "replayed_checkpoint_energy": -109.0625994783319,
+    "schema_version": 2,
+    "sector_identity": "PASS",
+    "source_result_json": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/result.json",
+    "source_run_id": "n2_R_0.9000-1790676468-ad7bf07bea",
+    "warnings": []
+  },
+  "representation_converged": false,
+  "retained_files": [
+    {
+      "bytes": 24,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.LEFT.0",
+      "sha256": "a6be29ec6ac2f47af262c544ab2be93e980a80694f6eb2b4bdf42efa76a89ec5"
+    },
+    {
+      "bytes": 48,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.LEFT.1",
+      "sha256": "e14a994b08fa4ca966da60f30035e45a8fa9d06dea0d5ec97d19d831e573cb98"
+    },
+    {
+      "bytes": 228,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.LEFT.10",
+      "sha256": "d5513989dab011714029aced7eb1d895abb71c7cd7776fa20d2e3885f26d3ab1"
+    },
+    {
+      "bytes": 240,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.LEFT.11",
+      "sha256": "7ae49c7953eefe11340378ea61f8f2944189d752be18bcf42dfc35be5dca7de4"
+    },
+    {
+      "bytes": 252,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.LEFT.12",
+      "sha256": "e028acf864370648476d1d6c3ae1228326981e1cc7251f266832de9de93f830e"
+    },
+    {
+      "bytes": 252,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.LEFT.13",
+      "sha256": "1465782c844b012524b1c02f42faea0d86ec1079749ff9387dbd718d3ac660b3"
+    },
+    {
+      "bytes": 264,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.LEFT.14",
+      "sha256": "5e0384a5ee81856ccc8585c7eb4bf6502193f668b4fc6bdef030ec9c130964fe"
+    },
+    {
+      "bytes": 300,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.LEFT.15",
+      "sha256": "1c3ea58e1162efe988a21c1850daf2cde88f7766e462ca40bb453ded62218be9"
+    },
+    {
+      "bytes": 312,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.LEFT.16",
+      "sha256": "d0b3682c96e46294b5f5576db488b3546d921b95250074de2574d273b0bdbe89"
+    },
+    {
+      "bytes": 336,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.LEFT.17",
+      "sha256": "88279d454257af9ae4f0aa386b20894c273f52528e76d1b68ed1d7d0c60821a5"
+    },
+    {
+      "bytes": 312,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.LEFT.18",
+      "sha256": "48334e4c47031f931f81f4e13e406a51cf22f65c130a7d0240a4b358a76e40bb"
+    },
+    {
+      "bytes": 312,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.LEFT.19",
+      "sha256": "6481a8bee61146b0d02768038d521a159c3afe53893b2e7b306072c7658753aa"
+    },
+    {
+      "bytes": 84,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.LEFT.2",
+      "sha256": "4ed26c32c9e5697dbea403d15cd9dabcdca5de8f44b6e0dc76f98b9fb06d6d58"
+    },
+    {
+      "bytes": 312,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.LEFT.20",
+      "sha256": "b902d6664894a7c1c003157d2931e83eedb0a1efc8426b3fd93e41399c50a0f2"
+    },
+    {
+      "bytes": 324,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.LEFT.21",
+      "sha256": "f88d25236a01e0bfe23a311998fa0927824ce428fb44c0bbbab02931ab19beb3"
+    },
+    {
+      "bytes": 348,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.LEFT.22",
+      "sha256": "83b82abe67f8079a8a3a53e4b832cc2453b91e53ba25d063a61d094c8c0063e7"
+    },
+    {
+      "bytes": 264,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.LEFT.23",
+      "sha256": "f21f05804b056b4605c37419ee3181c7bc9f5f2ad951765649356568167245ad"
+    },
+    {
+      "bytes": 192,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.LEFT.24",
+      "sha256": "f88fc000c632bb156db5a65e380f152c37fa8a5ddc8f9dc2caef673a8ef40866"
+    },
+    {
+      "bytes": 132,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.LEFT.25",
+      "sha256": "5475ad5e00c07eb90bc187a31aa2e87bed9da6b34d9119e4903cd0b27b9118e8"
+    },
+    {
+      "bytes": 84,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.LEFT.26",
+      "sha256": "5584b9c2dbef7d2b2a1931cba10eb5f32945ed25da018ed614ce6a8e574a86c7"
+    },
+    {
+      "bytes": 48,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.LEFT.27",
+      "sha256": "01e12e94c1e70e8de5bb80d517ed36ad3361e73d4a425e0ffb5ed1f8ba66c0b9"
+    },
+    {
+      "bytes": 5232,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.LEFT.28",
+      "sha256": "b610d78a7c029ad478865bce9ce8134db243292034160492129eef435455a775"
+    },
+    {
+      "bytes": 132,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.LEFT.3",
+      "sha256": "bdbaabf84be090e6a12c4c0261342248ea0a96dc9edcf0c9367c0e342e715fbb"
+    },
+    {
+      "bytes": 168,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.LEFT.4",
+      "sha256": "bd08b1982f9cce9ffe93cec0ff4f9c0fc7e824013d3331b2758794f7875796f1"
+    },
+    {
+      "bytes": 192,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.LEFT.5",
+      "sha256": "740040e9d1b446f428f606d17370ee0aed487ac6c0ec20ddee2f9dac1ca1ef12"
+    },
+    {
+      "bytes": 216,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.LEFT.6",
+      "sha256": "957d39ec3bfe8f968380a9c10efe7428822e9a0f29a453c58205ab0e42e112c1"
+    },
+    {
+      "bytes": 216,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.LEFT.7",
+      "sha256": "419436d57d71f3900a651074b37fe3a7e1c1972a9f02d7bb4907d226905956f0"
+    },
+    {
+      "bytes": 216,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.LEFT.8",
+      "sha256": "9d00dff151220be10b310c282ab738714b44013636b36c510622cae29012a8a7"
+    },
+    {
+      "bytes": 216,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.LEFT.9",
+      "sha256": "e45cac3826eb2dc9f3be51f4b17045cbb3f9cc2d36c5a453e9676d48902ea86b"
+    },
+    {
+      "bytes": 5232,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.RIGHT.0",
+      "sha256": "b610d78a7c029ad478865bce9ce8134db243292034160492129eef435455a775"
+    },
+    {
+      "bytes": 48,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.RIGHT.1",
+      "sha256": "4d6b80e1ca76d1c2d934a8d5a41e1e257d6225893e2c505a4021e138c6b8d40b"
+    },
+    {
+      "bytes": 228,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.RIGHT.10",
+      "sha256": "34e0581ff8fcb346cb54566b47e1a7ac831a6983b6010b4561954abd061ea6c1"
+    },
+    {
+      "bytes": 240,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.RIGHT.11",
+      "sha256": "415eb0a9b9aa8f8a7714d455786f432ca4cf1bd1dbc4145a06f9817cd9101905"
+    },
+    {
+      "bytes": 252,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.RIGHT.12",
+      "sha256": "343797a30d003eb228302c5717a0f504f01442cb78900f9fbe44dbdf65583bc8"
+    },
+    {
+      "bytes": 252,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.RIGHT.13",
+      "sha256": "1180182fd554c9ab82a88f87ff824c636f48acd760ce8f16d72d538ac33230a6"
+    },
+    {
+      "bytes": 264,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.RIGHT.14",
+      "sha256": "14bc4b1a2f4575c844af9adde01bae8f8f27058bf064d26d9ab987498be63b1d"
+    },
+    {
+      "bytes": 300,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.RIGHT.15",
+      "sha256": "b9231ac823a1dad8a89ae437603b7be004a156a3fbf12481d1f9f3b738ba26aa"
+    },
+    {
+      "bytes": 312,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.RIGHT.16",
+      "sha256": "b322d4ee6a700cbb77a887b0b29992832e24747e2c32d7e47e1f16ebd7922fe1"
+    },
+    {
+      "bytes": 336,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.RIGHT.17",
+      "sha256": "bdbad4b7a714228e05aa6b5e9b6a89e941a0f7b94d1d881d10363d6c84ef2789"
+    },
+    {
+      "bytes": 312,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.RIGHT.18",
+      "sha256": "ab609643f109fe8483564f9973a4f3506ce84b03706b39c84e8894f87088be5a"
+    },
+    {
+      "bytes": 312,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.RIGHT.19",
+      "sha256": "4e75990b3433f5e7dca1bf8d7de12fc245b4496d1d21c17cf5b5ff65f2afa29b"
+    },
+    {
+      "bytes": 84,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.RIGHT.2",
+      "sha256": "6aa8795fd3c908bda3c2fb69713ce9d6f79d89cdaa13dda84b9456340d4edc20"
+    },
+    {
+      "bytes": 312,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.RIGHT.20",
+      "sha256": "7402c172b2901bb89453dbf72715d2f8399b6e2ea2d4e4ddf5c96999f6e181ff"
+    },
+    {
+      "bytes": 324,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.RIGHT.21",
+      "sha256": "351cfc0a85f0f7b364c2974dad8c3a84c3171386d162c8aa26f194d35fce56d4"
+    },
+    {
+      "bytes": 348,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.RIGHT.22",
+      "sha256": "3b7fa261e2dd0361d5b71a0b70976f1b84872feee126adc04f16b9d5fada400f"
+    },
+    {
+      "bytes": 264,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.RIGHT.23",
+      "sha256": "bde47c56b5afac3b4395e169f1c5aee538ee28262cfc62d30cc50c01d9cf9041"
+    },
+    {
+      "bytes": 192,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.RIGHT.24",
+      "sha256": "d6e3eded2e311cde801a16fa980cf01efefff326b4496b7981a73c94b37cbb39"
+    },
+    {
+      "bytes": 132,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.RIGHT.25",
+      "sha256": "bdbaabf84be090e6a12c4c0261342248ea0a96dc9edcf0c9367c0e342e715fbb"
+    },
+    {
+      "bytes": 84,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.RIGHT.26",
+      "sha256": "4ed26c32c9e5697dbea403d15cd9dabcdca5de8f44b6e0dc76f98b9fb06d6d58"
+    },
+    {
+      "bytes": 48,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.RIGHT.27",
+      "sha256": "e14a994b08fa4ca966da60f30035e45a8fa9d06dea0d5ec97d19d831e573cb98"
+    },
+    {
+      "bytes": 24,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.RIGHT.28",
+      "sha256": "a6be29ec6ac2f47af262c544ab2be93e980a80694f6eb2b4bdf42efa76a89ec5"
+    },
+    {
+      "bytes": 132,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.RIGHT.3",
+      "sha256": "4d61a8fcc75a1faec2034f99a9727f9c7bfe8ddfa9b3acd566afa2c47381a973"
+    },
+    {
+      "bytes": 168,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.RIGHT.4",
+      "sha256": "07ad0b10056c8e463f42588f0f3f6d8c0a50995c0a04f0a787d95e54e442810e"
+    },
+    {
+      "bytes": 192,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.RIGHT.5",
+      "sha256": "1dbcadd0e319ce3276629bbaee8d802218dec4859324fb8ac038b29b9a16de85"
+    },
+    {
+      "bytes": 216,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.RIGHT.6",
+      "sha256": "74cacbe9af924050755f67500cedbd50e5487507da58c9cc34f59ef7b1377e89"
+    },
+    {
+      "bytes": 216,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.RIGHT.7",
+      "sha256": "3e187019a67062008af42630092af60de7c95f650320b5acf3ee063656eebb9f"
+    },
+    {
+      "bytes": 216,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.RIGHT.8",
+      "sha256": "77c4c981a0316051793135d0202b8b159ee281f5ecd09375a0f5d36543578f5a"
+    },
+    {
+      "bytes": 216,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.INFO.KET.RIGHT.9",
+      "sha256": "b072fe9a9f36940b88762c728f24ae6a1620da7650e7897eecba93e4d206a165"
+    },
+    {
+      "bytes": 68,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.KET.-1",
+      "sha256": "7fca64e00659ad9ff524caaa98bff64b765c9f2c91ca1fe063a49291fd5073f5"
+    },
+    {
+      "bytes": 138,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.KET.0",
+      "sha256": "ee008a17e9203a8657d61cb91f17534d5c1d9827b1ff54a458cb94dc096512f5"
+    },
+    {
+      "bytes": 554,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.KET.1",
+      "sha256": "fd420141f3e8fb30ab9948219e7e5f8d84acd809a627c3666ab83d9d1d2c9d05"
+    },
+    {
+      "bytes": 11829222,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.KET.10",
+      "sha256": "17a180ba29388c57356205e6dafdc9249a4bd88feee01ba01b4ebec985319d31"
+    },
+    {
+      "bytes": 11392242,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.KET.11",
+      "sha256": "803e346106b5cd128a40ddaa5cc76d7624de67d161d56d072a31f886c2307bfd"
+    },
+    {
+      "bytes": 10297142,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.KET.12",
+      "sha256": "929225cd85d8d2d67eeb6f496f4173e58ddca82c2a378f0a9efc3f57c72f2713"
+    },
+    {
+      "bytes": 10387190,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.KET.13",
+      "sha256": "d210edb492da3c30bf93a5427699c3bdfd2800991b2bb28216e64f145c37e8d4"
+    },
+    {
+      "bytes": 10746898,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.KET.14",
+      "sha256": "ebabfeb22238c3404c1df1e151287ab57c79921b31429e683378f65a82a6fa51"
+    },
+    {
+      "bytes": 9852582,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.KET.15",
+      "sha256": "2b8058cbad77aa14e70e23a4a7922d471c78df500b3422acfa3065df30bfa633"
+    },
+    {
+      "bytes": 9758754,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.KET.16",
+      "sha256": "4e9dbdda9baf8b1545ac59da29118cde351bb51794369372bcbb0dafe4cf9c3d"
+    },
+    {
+      "bytes": 9272018,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.KET.17",
+      "sha256": "4d167d5cf21a03e1b4c91951cd977ae0e469f6dc9ca6101a9e616905d64c3770"
+    },
+    {
+      "bytes": 8942386,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.KET.18",
+      "sha256": "2b7cfc14e54d6f2a411afd68e614bfde0b01a509ed979fd941794331982493c0"
+    },
+    {
+      "bytes": 8878314,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.KET.19",
+      "sha256": "036c37e7001a0fffc3d42f9d03846242e559ea0c47c43891f58dcca8a6d0873d"
+    },
+    {
+      "bytes": 2542,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.KET.2",
+      "sha256": "aa30487e9301bc3061fc34e1668407c05210f863fcf4d5688e4908b52b63a17e"
+    },
+    {
+      "bytes": 8597906,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.KET.20",
+      "sha256": "0cccd56d50ee2a2f889383837cb11f91dd75ccc0e9e7faf36a60b21d7a0caaac"
+    },
+    {
+      "bytes": 7392742,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.KET.21",
+      "sha256": "757b64095e3189ef2b751045ac119d467e4b63dc152dcca87a01f9aec8bef62e"
+    },
+    {
+      "bytes": 1808926,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.KET.22",
+      "sha256": "57aa9be48f6c98095a8ed622b5b99b437484f17402abdc2611b0ba9d2bb19ed3"
+    },
+    {
+      "bytes": 155682,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.KET.23",
+      "sha256": "5adea324e13da14cdfe697f3e45b5f14e790ee04e4fbf675da63c15cc71b768a"
+    },
+    {
+      "bytes": 14442,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.KET.24",
+      "sha256": "2a02e5c7c3558952e754d68814326d1b20ea582b139f9c559c50a172e536de87"
+    },
+    {
+      "bytes": 1630,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.KET.25",
+      "sha256": "3d4b4d716b691696539a54ae56677a85693257988e786a373e37cfea3734ddd5"
+    },
+    {
+      "bytes": 310,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.KET.26",
+      "sha256": "989dbd3c3de44ab074237806ae803dae39d1babb6fd6ef4e81d8c68883293745"
+    },
+    {
+      "bytes": 114,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.KET.27",
+      "sha256": "ad23a32aa0fbb908d61209c9f3fa1b196319f020b028b3e2df12d8a09786f439"
+    },
+    {
+      "bytes": 16966,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.KET.3",
+      "sha256": "8d2bca706e7c4929e58a292269d461fb7358a5f710ae7fe1422f20442aaac500"
+    },
+    {
+      "bytes": 146002,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.KET.4",
+      "sha256": "93ecb3f7b59a8e10ff9d68fcf2ee7c3c821eae9fafb2879208a46e6ba3369467"
+    },
+    {
+      "bytes": 1033586,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.KET.5",
+      "sha256": "7a0695c461d40447b7d81354861f2790137205c9f961957f0c4e44e93605e4e6"
+    },
+    {
+      "bytes": 3997226,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.KET.6",
+      "sha256": "18eb39130e33bbe6ed8fd31de73f79ca5707bdab83d555c086392b55cba10c69"
+    },
+    {
+      "bytes": 8947338,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.KET.7",
+      "sha256": "f211adc7fa5d23960f78bd59916604db3c991bf955d38d42d832cbe9ebe25df1"
+    },
+    {
+      "bytes": 10696466,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.KET.8",
+      "sha256": "06e03f411ab31699a98f1bf13e3e02a4a596472b118adc8228a4665072d2c668"
+    },
+    {
+      "bytes": 11617338,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/F.MPS.KET.9",
+      "sha256": "094bcfea183f4a27abb2aee48f15735949dcb0792aff7e29305e05cf4fc66b95"
+    },
+    {
+      "bytes": 109951,
+      "path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/scratch/KET-mps_info.bin",
+      "sha256": "c3cb923d3f31a49e5ebdd85da8635e4d2fc81ea7e0ec7a46646dd61fe11a59d2"
+    }
+  ],
+  "source_manifest": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/PRODUCTION_SOURCE.json",
+  "source_result": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/result.json",
+  "source_result_sha256": "fa7f1c9ed18f4d26520ad2af336a35193bd758abe866493acf391a85dc5bec00",
+  "status": "retained_state_replay_verified"
+}

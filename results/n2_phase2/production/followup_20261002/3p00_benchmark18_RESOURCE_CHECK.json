@@ -1,0 +1,36 @@
+{
+  "available_gib": 489.9363479614258,
+  "disk_free_gib": 5179.326961517334,
+  "nodes": {
+    "2": {
+      "conservative_reclaimable_gib": 124.30692291259766,
+      "free_gib": 98.5543098449707
+    },
+    "3": {
+      "conservative_reclaimable_gib": 123.99843215942383,
+      "free_gib": 108.0363883972168
+    }
+  },
+  "pair_reclaimable_gib": 248.30535507202148,
+  "physical_core_busy_percent": 0.05555555555555555,
+  "scheduler_commands": {
+    "qstat": null,
+    "sbatch": null,
+    "squeue": null
+  },
+  "top_processes": [
+    "    PID %CPU   RSS COMMAND",
+    "4015471  785 252684 /home/hclau/quantum_chemistry/.venv/bin/python -u /home/hclau/quantum_chemistry/scripts/validation/run_2fe2s_bounded_recovery.py --samples /home/hclau/quantum_chemistry/results/2fe2s_zero_hqc_gate_20261002/production --out /home/hclau/quantum_chemistry/results/2fe2s_zero_hqc_gate_20261002/recovery --threads 8 --prefixes 228 330 590 --half-cap 1400",
+    "4099016  104 38600 /home/hclau/quantum_chemistry/.venv/bin/python -u /home/hclau/quantum_chemistry_n2/results/reviews/20261002/n2_followup_campaign.py --controller",
+    "4099083 54.6 38936 /home/hclau/quantum_chemistry/.venv/bin/python -u /home/hclau/quantum_chemistry_n2/results/reviews/20261002/n2_followup_campaign.py --lane 3p00",
+    "4099082 54.2 38952 /home/hclau/quantum_chemistry/.venv/bin/python -u /home/hclau/quantum_chemistry_n2/results/reviews/20261002/n2_followup_campaign.py --lane 0p90",
+    "4099081  6.5     0 [python] <defunct>",
+    "3958097  4.1 63516 /opt/TrendMicro/EndpointBasecamp/bin/tmxbc service run",
+    "1705398  3.7 589240 /opt/ds_agent/ds_agent -w /var/opt/ds_agent -b -i -e /opt/ds_agent/ext",
+    "1706320  1.6 263480 /opt/ds_agent/ds_am -g ../diag -v 5 -d /var/opt/ds_agent/am -P 1 -R",
+    "1702756  1.1 104972 /usr/bin/alloy run --storage.path=/var/lib/alloy/data /etc/alloy/config.alloy",
+    "1702753  0.1 32444 /usr/bin/containerd",
+    "1706202  0.1 60576 /opt/ds_agent/netagent/tm_netagent --metrics-file /var/opt/ds_agent/netagent/metrics.json --log-folder /var/opt/ds_agent/netagent/logs --ptn-folder /opt/ds_agent/netagent/pattern --jat-folder /opt/ds_agent/netagent/java/jattach --jex-folder /var/opt/ds_agent/netagentjava --log-console=false --log-level 1 --tmCfg WyJTc2xMaW51eEphdmFCdWlsZEVuYWJsZWQiLCJKYXZhQXR0YWNoIiwiRGlzYWJsZURvY2tlckJQRiIsIlNzbEluYm91bmQiLCJTc2xPdXRib3VuZCJd"
+  ],
+  "utc": "2026-10-02T07:40:31.609535+00:00"
+}

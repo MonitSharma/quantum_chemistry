@@ -1,0 +1,54 @@
+{
+  "best_curve": [
+    {
+      "best_extrapolated_energy": null,
+      "best_variational_energy": -109.0625994783319,
+      "bond_length_angstrom": 0.9,
+      "converged": true,
+      "is_bound_only": false,
+      "ordering": "fiedler",
+      "peak_rss_bytes": 44620152832,
+      "result_path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/result.json",
+      "seed": 1234,
+      "wall_time_s": 33595.77
+    }
+  ],
+  "contains_unconverged_points": false,
+  "finished_unix": 1790710917.5677466,
+  "finite_grid_dissociation_difference_hartree": 0.0,
+  "grid_minimum": {
+    "bond_length_angstrom": 0.9,
+    "energy_hartree": -109.0625994783319
+  },
+  "instance": "n2_14e_28o_ccpvdz",
+  "n_failures": 0,
+  "profile": "n2_production_v1",
+  "profile_sha256": "643e7276bc83e335446797e5d2913333d0174e13bbbb8c48e17a3633d8bd082a",
+  "quadratic_minimum": null,
+  "runs": [
+    {
+      "bond_length_angstrom": 0.9,
+      "config_hash": "ad7bf07bea3fc58813fbea451a8abad419e044ea5ca05dbe05bac461ac5b59e5",
+      "converged": true,
+      "energy_match": true,
+      "extrapolated_energy": null,
+      "extrapolation_uncertainty": null,
+      "final_variational_energy": -109.0625994783319,
+      "git_sha": "fe9da2c7765be6198515e32a19ed690c5211168b",
+      "latest_variational_energy": -109.0625994783319,
+      "optimization_converged": true,
+      "ordering": "fiedler",
+      "peak_rss_bytes": 44620152832,
+      "persisted_checkpoint_energy": -109.0625994783319,
+      "replay_tolerance_eh": 1e-08,
+      "replayed_checkpoint_energy": -109.0625994783319,
+      "representation_converged": false,
+      "result_path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/anchor_0p90/R0p9000/fiedler_seed1234/result.json",
+      "seed": 1234,
+      "status": "complete",
+      "wall_time_s": 33595.77
+    }
+  ],
+  "schema_version": 2,
+  "started_unix": 1790676467.8424244
+}

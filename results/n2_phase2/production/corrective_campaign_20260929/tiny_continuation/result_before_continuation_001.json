@@ -1,0 +1,176 @@
+{
+  "analysis_files": {},
+  "best_sweep_energy": -2.155689407190305,
+  "best_sweep_index": 1,
+  "best_sweep_stage_bond_dimension": 2,
+  "completed_bond_dimensions": [
+    2,
+    4
+  ],
+  "config_hash": "3276000da7befbdb869ff7a633e2f6410ea92afa3e9f1824a539cf557d24fdfa",
+  "continuation_events": [],
+  "converged": false,
+  "cpu_time_s": 1.8900000000000001,
+  "ecore": 2.29310124732,
+  "energy_match": true,
+  "environment": {
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": null
+  },
+  "error_message": null,
+  "extrapolation": null,
+  "failure_reason": null,
+  "fcidump_path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/tiny_continuation/FCIDUMP",
+  "fcidump_sha256": "8f3a42fc0c7727bb531b436ae8aae4d8bfaf8b9d051f68e975a2a497b9bc8377",
+  "final_in_memory_energy": -2.1339866470703814,
+  "final_variational_energy": null,
+  "forward_stages": [
+    {
+      "converged": false,
+      "cpu_time_s": 0.10999999999999988,
+      "discarded_weight": 0.0005473648371061023,
+      "energy": -2.1328315835705265,
+      "n_sweeps_completed": 2,
+      "peak_rss_bytes": 233947136,
+      "peak_scratch_bytes": 5463,
+      "phase": "forward",
+      "requested_bond_dimension": 2,
+      "sweep_history": [
+        {
+          "actual_bond_dimension": 2,
+          "delta_energy": null,
+          "discarded_weight": 0.016277273201343707,
+          "energy": -2.155689407190305,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-09,
+          "requested_noise": 0.0,
+          "retained_energy": -2.1276030238241477,
+          "stage_bond_dimension": 2,
+          "sweep_index": 1
+        },
+        {
+          "actual_bond_dimension": 2,
+          "delta_energy": 0.022857823619778728,
+          "discarded_weight": 0.0005473648371061023,
+          "energy": -2.1328315835705265,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-09,
+          "requested_noise": 0.0,
+          "retained_energy": -2.132831583570528,
+          "stage_bond_dimension": 2,
+          "sweep_index": 2
+        }
+      ],
+      "wall_time_s": 0.259
+    },
+    {
+      "converged": false,
+      "cpu_time_s": 0.1100000000000001,
+      "discarded_weight": 0.0,
+      "energy": -2.1339866470703814,
+      "n_sweeps_completed": 2,
+      "peak_rss_bytes": 234053632,
+      "peak_scratch_bytes": 5763,
+      "phase": "forward",
+      "requested_bond_dimension": 4,
+      "sweep_history": [
+        {
+          "actual_bond_dimension": 4,
+          "delta_energy": null,
+          "discarded_weight": 7.032324573174883e-30,
+          "energy": -2.1339866470703814,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-09,
+          "requested_noise": 0.0,
+          "retained_energy": -2.1339866470703797,
+          "stage_bond_dimension": 4,
+          "sweep_index": 1
+        },
+        {
+          "actual_bond_dimension": 4,
+          "delta_energy": 0.0,
+          "discarded_weight": 0.0,
+          "energy": -2.1339866470703814,
+          "phase": "forward",
+          "requested_davidson_threshold": 1e-09,
+          "requested_noise": 0.0,
+          "retained_energy": -2.1339866470703805,
+          "stage_bond_dimension": 4,
+          "sweep_index": 2
+        }
+      ],
+      "wall_time_s": 0.323
+    }
+  ],
+  "git_sha": "fe9da2c7765be6198515e32a19ed690c5211168b",
+  "hardware": {
+    "hostname": "LHC-104-070",
+    "logical_cpus": 144,
+    "machine": "x86_64",
+    "physical_cpus": 72,
+    "platform": "Linux-6.8.0-134-generic-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "python": "3.11.16 (main, Aug 14 2026, 15:35:36) [Clang 22.1.3 ]",
+    "ram_bytes": 540384096256
+  },
+  "instance": "H4_persistence_validation",
+  "latest_variational_energy": -2.1339866470703805,
+  "mps_location": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/tiny_continuation/scratch::KET_SOURCE_001",
+  "mps_manifest": null,
+  "mps_tag": "KET_SOURCE_001",
+  "multiplicity": 1,
+  "n_electrons": 4,
+  "n_sites": 4,
+  "n_threads": 1,
+  "optimization_converged": false,
+  "orbital_symmetries": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "orbital_transform_sha256": null,
+  "ordering_indices": [
+    3,
+    2,
+    1,
+    0
+  ],
+  "ordering_method": "fiedler",
+  "ordering_sha256": "7799b1f60bbde5ec1794900edcf54abe4b4791ce3ad7aea05edef8e1f6f223e9",
+  "peak_rss_bytes": 234115072,
+  "peak_scratch_bytes": 5763,
+  "persisted_checkpoint_energy": -2.1339866470703805,
+  "persisted_checkpoint_path": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/tiny_continuation/result_before_continuation_001.json",
+  "point_group": "c1",
+  "replay_tolerance_eh": null,
+  "replayed_checkpoint_energy": -2.1339866470703805,
+  "representation_converged": false,
+  "requested_bond_dimensions": [
+    2,
+    4
+  ],
+  "reverse_bond_dimensions": [],
+  "reverse_stages": [],
+  "run_id": "H4_persistence_validation-1790675593-1b6640138a",
+  "schema_version": 2,
+  "scratch": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/tiny_continuation/scratch",
+  "seed": 1234,
+  "software": {
+    "block2": "0.5.3",
+    "numpy": "2.4.6",
+    "psutil": "7.2.2",
+    "pyblock2": null
+  },
+  "status": "running",
+  "symmetry": "SU2",
+  "traceback": null,
+  "two_s": 0,
+  "wall_time_s": 1.502,
+  "warnings": [
+    "Resumed from existing checkpoint and scratch MPS; configuration schedule may have been extended"
+  ],
+  "zero_noise_spread": 0.022857823619778728
+}

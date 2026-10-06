@@ -1,0 +1,63 @@
+{
+  "utc": "2026-09-29T23:48:01.116355+00:00",
+  "available_gib": 490.1797866821289,
+  "scheduler_sbatch": false,
+  "nodes": {
+    "1": {
+      "physical_cores": [
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "free_gib": 122.0882568359375,
+      "cpu_percent": 0.0
+    }
+  },
+  "processes": [
+    "    PID USER     %CPU   RSS COMMAND",
+    "3958097 root      4.1 63264 /opt/TrendMicro/EndpointBasecamp/bin/tmxbc service run",
+    "1705398 root      3.7 644564 /opt/ds_agent/ds_agent -w /var/opt/ds_agent -b -i -e /opt/ds_agent/ext",
+    "1706320 root      1.5 257968 /opt/ds_agent/ds_am -g ../diag -v 5 -d /var/opt/ds_agent/am -P 1 -R",
+    "1702756 alloy     1.1 104392 /usr/bin/alloy run --storage.path=/var/lib/alloy/data /etc/alloy/config.alloy",
+    "2488436 hclau     0.5 27476 /home/hclau/quantum_chemistry/.venv/bin/python -u /home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/campaign_controller.py",
+    "2731293 root      0.3     0 [kworker/u291:2-events_freezable_power_]",
+    "2770835 root      0.2     0 [kworker/u292:2-events_unbound]",
+    "1702753 root      0.1 31756 /usr/bin/containerd",
+    "1706202 root      0.1 60648 /opt/ds_agent/netagent/tm_netagent --metrics-file /var/opt/ds_agent/netagent/metrics.json --log-folder /var/opt/ds_agent/netagent/logs --ptn-folder /opt/ds_agent/netagent/pattern --jat-folder /opt/ds_agent/netagent/java/jattach --jex-folder /var/opt/ds_agent/netagentjava --log-console=false --log-level 1 --tmCfg WyJTc2xMaW51eEphdmFCdWlsZEVuYWJsZWQiLCJKYXZhQXR0YWNoIiwiRGlzYWJsZURvY2tlckJQRiIsIlNzbEluYm91bmQiLCJTc2xPdXRib3VuZCJd",
+    "2625553 root      0.1     0 [kworker/u290:3-flush-252:0]",
+    "2783868 root      0.1     0 [kworker/u288:0-be_wq]",
+    "2630999 root      0.1     0 [kworker/u290:2-flush-252:0]",
+    "2733595 root      0.1     0 [kworker/0:0-mm_percpu_wq]",
+    "2786441 root      0.0     0 [kworker/u292:3-flush-252:0]",
+    "2783772 root      0.0     0 [kworker/u292:1-events_power_efficient]",
+    "     17 root      0.0     0 [rcu_preempt]",
+    "2748169 root      0.0     0 [kworker/u290:1-events_power_efficient]",
+    "2788789 root      0.0     0 [kworker/u288:1-be_err_recover]",
+    "   2866 root      0.0 56740 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock",
+    "1706111 root      0.0 38064 /opt/ds_agent/netagent/tm_netagent --metrics-file /var/opt/ds_agent/netagent/metrics.json --log-folder /var/opt/ds_agent/netagent/logs --ptn-folder /opt/ds_agent/netagent/pattern --jat-folder /opt/ds_agent/netagent/java/jattach --jex-folder /var/opt/ds_agent/netagentjava --log-console=false --log-level 1 --tmCfg WyJTc2xMaW51eEphdmFCdWlsZEVuYWJsZWQiLCJKYXZhQXR0YWNoIiwiRGlzYWJsZURvY2tlckJQRiIsIlNzbEluYm91bmQiLCJTc2xPdXRib3VuZCJd",
+    "3025376 hclau     0.0 223344 /home/hclau/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex -c features.code_mode_host=true app-server --listen unix://",
+    "2779620 root      0.0 53340 /usr/libexec/fwupd/fwupd",
+    "1706641 root      0.0 12056 /opt/ds_agent/dsa-connect main",
+    "2766434 root      0.0     0 [kworker/u291:0-events_unbound]",
+    "1706650 root      0.0 26004 /opt/ds_agent/dsa-connect hub",
+    "    903 root      0.0     0 [irq/9-acpi]",
+    "     16 root      0.0     0 [ksoftirqd/0]",
+    "      1 root      0.0 13784 /usr/lib/systemd/systemd --system --deserialize=98",
+    "2480157 root      0.0     0 [kworker/24:2-events]"
+  ]
+}

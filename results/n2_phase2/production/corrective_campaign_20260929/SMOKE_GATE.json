@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "checked_utc": "2026-09-29T10:07:45.534585+00:00",
+  "result": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/smoke/R0p9000/fiedler_seed1234/result.json",
+  "replay": {
+    "absolute_difference_eh": 1.4210854715202004e-14,
+    "checkpoint_load": "PASS",
+    "config_hash": "4fdf61e686f996284d85b04729100d17004ee0b67a33db4bcc214c5092c1a9b6",
+    "energy_match": true,
+    "expectation_evaluation": "PASS",
+    "fcidump_sha256": "3c45f4fcfad72abc12c9bc450c880f23287dc714030a01f185c7581d302e61a4",
+    "hamiltonian_identity": "PASS",
+    "mps_tag": "KET",
+    "ordering_identity": "PASS",
+    "recorded_energy": -109.0621989261625,
+    "replay_tolerance_eh": 1e-08,
+    "replayed_checkpoint_energy": -109.06219892616251,
+    "schema_version": 2,
+    "sector_identity": "PASS",
+    "source_result_json": "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/smoke/R0p9000/fiedler_seed1234/result.json",
+    "source_run_id": "n2_R_0.9000-1790675544-4fdf61e686",
+    "warnings": []
+  }
+}

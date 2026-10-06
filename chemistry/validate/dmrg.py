@@ -235,6 +235,7 @@ class SweepRecord:
     discarded_weight: Optional[float]
     requested_noise: Optional[float]
     requested_davidson_threshold: Optional[float]
+    retained_energy: Optional[float] = None
 
 
 @dataclass
@@ -341,6 +342,7 @@ class DMRGResult:
     mps_location: Optional[str] = None
     mps_manifest: Optional[str] = None
     failure_reason: Optional[str] = None
+    continuation_events: list[dict[str, Any]] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -621,7 +623,7 @@ def _run_stage_with_best_checkpoint(
     best_energy: Optional[float],
     copy_warnings: list[str],
 ) -> tuple[list[SweepRecord], Optional[float]]:
-    """Run a stage one sweep at a time and persist its best Ritz state.
+    """Run a stage one sweep at a time and persist its best retained state.
 
     ``DMRGDriver.dmrg`` only exposes sweep statistics after a multi-sweep call,
     by which time the in-memory ket is the final sweep.  Calling it one sweep
@@ -663,14 +665,19 @@ def _run_stage_with_best_checkpoint(
             )
         )
         previous = energy
-        if best_energy is None or energy < best_energy:
+        # Ritz values precede truncation; rank the actual retained states.
+        retained_energy = float(driver.expectation(ket, mpo, ket, iprint=0))
+        if not math.isfinite(retained_energy):
+            raise RuntimeError("Non-finite retained MPS energy")
+        records[-1].retained_energy = retained_energy
+        if best_energy is None or retained_energy < best_energy:
             try:
                 driver.copy_mps(ket, best_tag)
-                best_energy = energy
+                best_energy = retained_energy
             except Exception as exc:
-                copy_warnings.append(
-                    f"Could not persist best MPS at sweep {index} of M={bond_dimension}: {exc!r}"
-                )
+                raise RuntimeError(
+                    f"Could not persist best MPS at sweep {index} of M={bond_dimension}"
+                ) from exc
     return records, best_energy
 
 
@@ -752,6 +759,7 @@ def _resume_compatible(
     mps_tag: str,
     forward_dims: Sequence[int],
     reverse_dims: Sequence[int],
+    ordering_sha256: Optional[str] = None,
 ) -> bool:
     """Check whether an existing MPS may be extended in place.
 
@@ -765,22 +773,41 @@ def _resume_compatible(
     requested = list(previous.requested_bond_dimensions)
     forward = list(map(int, forward_dims))
     reverse = list(map(int, reverse_dims))
+    current_order_hash = stable_hash({
+        "ordering_indices": ordering_indices if ordering_indices is not None
+        else list(range(previous.n_sites))
+    })
+    previous_order_hash = stable_hash({
+        "ordering_indices": previous.ordering_indices if previous.ordering_indices is not None
+        else list(range(previous.n_sites))
+    })
     return bool(
         previous.fcidump_sha256 == fcidump_sha256
         and previous.symmetry.upper() == symm.upper()
         and previous.point_group.lower() == point_group.lower()
         and previous.ordering_method.lower() == reorder.lower()
         and previous.ordering_indices == ordering_indices
+        and current_order_hash == previous_order_hash
+        and (ordering_sha256 is None or ordering_sha256 == current_order_hash)
+        and (previous.ordering_sha256 is None or previous.ordering_sha256 == previous_order_hash)
         and previous.seed == int(seed)
         and previous.n_threads == int(n_threads)
         and Path(previous.scratch).resolve() == scratch_path
         and previous.mps_tag == mps_tag
-        and completed == sorted(completed)
-        and all(stage in forward for stage in completed)
-        and all(stage in forward for stage in requested)
-        and all(stage in forward for stage in completed)
+        and completed == forward[:len(completed)]
+        and requested == forward[:len(requested)]
         and not previous.reverse_stages
         and not reverse
+    )
+
+
+def _needs_top_continuation(result: DMRGResult, forward_dims: Sequence[int]) -> bool:
+    return bool(
+        list(result.completed_bond_dimensions) == list(forward_dims)
+        and result.forward_stages
+        and result.forward_stages[-1].requested_bond_dimension == forward_dims[-1]
+        and not result.forward_stages[-1].converged
+        and not result.reverse_stages
     )
 
 
@@ -808,7 +835,9 @@ def run_dmrg(
     max_peak_rss_gib_before_next_stage: Optional[float] = None,
     experiment_profile_sha256: Optional[str] = None,
     resume: bool = True,
+    require_resume: bool = False,
     skip_if_complete: bool = True,
+    continue_unconverged_top: bool = False,
     compute_observables: bool = False,
     sample_csf_count: int = 0,
     iprint: int = 1,
@@ -825,6 +854,8 @@ def run_dmrg(
     * Resume requires matching Hamiltonian/solver identity. A schedule may be
       extended (for example M=250,500 to M=250,500,1000) without discarding
       the existing MPS; the result record receives the new configuration hash.
+    * ``require_resume`` refuses a missing or incompatible warm start rather
+      than creating a random state; rejected existing result bytes are preserved.
     * When ``max_peak_rss_gib_before_next_stage`` is set, the runner
       checkpoints and returns a partial result instead of beginning another
       bond-dimension stage after the measured peak reaches that limit.
@@ -896,6 +927,11 @@ def run_dmrg(
         and skip_if_complete
     ):
         return previous
+
+    if continue_unconverged_top and (not resume or previous is None or reverse_dims):
+        raise ValueError("Top-M continuation requires an existing forward-only checkpoint and resume")
+    if require_resume and (not resume or previous is None):
+        raise ValueError("Required warm start needs a readable checkpoint and resume")
 
     symmetry_name = symm.upper()
     if symmetry_name == "SU2":
@@ -979,6 +1015,7 @@ def run_dmrg(
                 reverse_dims=reverse_dims,
             )
         ):
+            source_snapshot = previous.to_dict()
             result = previous
             result.config_hash = config_hash
             result.requested_bond_dimensions = forward_dims
@@ -994,21 +1031,39 @@ def run_dmrg(
                 ket = driver.load_mps(mps_tag, nroots=1)
                 driver.fix_restarting_mps(ket)
             except Exception as exc:
-                result.warnings.append(
-                    f"MPS resume failed ({exc!r}); restarted from a fresh random MPS"
-                )
-                result.forward_stages = []
-                result.reverse_stages = []
-                result.completed_bond_dimensions = []
-                result.latest_variational_energy = None
-                result.final_variational_energy = None
-                result.extrapolation = None
-                ket = driver.get_random_mps(
-                    tag=mps_tag,
-                    bond_dim=forward_dims[0],
-                    nroots=1,
-                )
+                raise RuntimeError("Cannot resume retained MPS; source scratch must be restored") from exc
+            if continue_unconverged_top and _needs_top_continuation(result, forward_dims):
+                block = len(result.continuation_events) + 1
+                source_tag = f"{mps_tag}_SOURCE_{block:03d}"
+                source_json = checkpoint.with_name(f"{checkpoint.stem}_before_continuation_{block:03d}.json")
+                if source_json.exists():
+                    raise FileExistsError(source_json)
+                driver.copy_mps(ket, source_tag)
+                source = source_snapshot
+                source["mps_tag"] = source_tag
+                source["mps_location"] = f"{scratch_path}::{source_tag}"
+                source["persisted_checkpoint_path"] = str(source_json)
+                atomic_write_json(source_json, source)
+                result.continuation_events.append({
+                    "block": block, "source_result": str(source_json),
+                    "source_mps_tag": source_tag, "bond_dimension": forward_dims[-1],
+                    "maximum_sweeps": maximum_sweeps, "noise": 0.0,
+                    "davidson_threshold": final_davidson_threshold,
+                    "git_sha": current_git_sha(), "started_unix": time.time(),
+                })
+            # Seed BEST from the canonical retained state, including legacy runs.
+            driver.copy_mps(ket, f"{mps_tag}_BEST")
+            result.persisted_checkpoint_energy = float(driver.expectation(ket, mpo, ket))
+            result.replayed_checkpoint_energy = None
+            result.energy_match = None
+            result.replay_tolerance_eh = None
+            result.analysis_files.pop("retained_checkpoint_replay", None)
+            result.ordering_sha256 = ordering_sha256
+            result.converged = False
+            result.final_variational_energy = None
         else:
+            if continue_unconverged_top or require_resume:
+                raise ValueError("Existing checkpoint is incompatible with required continuation")
             run_id = f"{instance}-{int(time.time())}-{config_hash[:10]}"
             result = DMRGResult(
                 schema_version=SCHEMA_VERSION,
@@ -1038,7 +1093,7 @@ def run_dmrg(
                 n_threads=n_threads,
                 scratch=str(scratch_path),
                 mps_tag=mps_tag,
-                ordering_sha256=None,
+                ordering_sha256=ordering_sha256,
                 hardware=detect_hardware(),
                 software=package_versions(),
                 environment={
@@ -1064,9 +1119,12 @@ def run_dmrg(
         result.failure_reason = result.error_message
         result.save(checkpoint)
         completed = set(result.completed_bond_dimensions)
+        continue_top = continue_unconverged_top and _needs_top_continuation(result, forward_dims)
+        best_retained_energy = result.persisted_checkpoint_energy
 
         for stage_index, bond_dimension in enumerate(forward_dims):
-            if bond_dimension in completed:
+            continuing = continue_top and bond_dimension == forward_dims[-1]
+            if bond_dimension in completed and not continuing:
                 continue
             if stage_index > 0 and max_peak_rss_gib_before_next_stage is not None:
                 monitor.sample()
@@ -1103,9 +1161,12 @@ def run_dmrg(
                 final_davidson_threshold,
                 early_davidson_threshold,
             )
+            if continuing:
+                noises = [0.0] * maximum_sweeps
+                thresholds = [float(final_davidson_threshold)] * maximum_sweeps
             stage_start = time.perf_counter()
             monitor.reset_stage()
-            stage_records, result.best_sweep_energy = _run_stage_with_best_checkpoint(
+            stage_records, best_retained_energy = _run_stage_with_best_checkpoint(
                 driver,
                 mpo,
                 ket,
@@ -1115,7 +1176,7 @@ def run_dmrg(
                 tol=energy_tolerance,
                 iprint=iprint,
                 best_tag=f"{mps_tag}_BEST",
-                best_energy=result.best_sweep_energy,
+                best_energy=best_retained_energy,
                 copy_warnings=result.warnings,
             )
             stage_energies = np.asarray([record.energy for record in stage_records])
@@ -1142,8 +1203,14 @@ def run_dmrg(
                 peak_scratch_bytes=monitor.stage_peak_scratch_bytes,
                 cpu_time_s=max(0.0, monitor.cpu_time_s - monitor.stage_start_cpu_time_s),
             )
+            if continuing:
+                stage.phase = "forward_continuation"
+                for record in stage.sweep_history:
+                    record.phase = "forward_continuation"
             result.forward_stages.append(stage)
-            result.completed_bond_dimensions.append(bond_dimension)
+            if bond_dimension not in completed:
+                result.completed_bond_dimensions.append(bond_dimension)
+                completed.add(bond_dimension)
             result.latest_variational_energy = stage.energy
             result.final_in_memory_energy = stage.energy
             sweep_candidates = [
@@ -1158,13 +1225,15 @@ def run_dmrg(
                 result.best_sweep_index = int(best[2])
             # Make the canonical KET tag refer to the best state, so existing
             # replay and resume paths load the state whose energy is recorded.
-            try:
-                best_ket = driver.load_mps(f"{mps_tag}_BEST", nroots=1)
-                driver.copy_mps(best_ket, mps_tag)
-                ket = best_ket
-                result.persisted_checkpoint_energy = result.best_sweep_energy
-            except Exception as exc:
-                result.warnings.append(f"Could not install best MPS as canonical checkpoint: {exc!r}")
+            best_ket = driver.load_mps(f"{mps_tag}_BEST", nroots=1)
+            # Keep BEST immutable during the next stage: optimize a distinct KET.
+            ket = driver.copy_mps(best_ket, mps_tag)
+            result.persisted_checkpoint_energy = float(driver.expectation(ket, mpo, ket))
+            if not math.isfinite(result.persisted_checkpoint_energy):
+                raise RuntimeError("Non-finite canonical checkpoint energy")
+            if abs(result.persisted_checkpoint_energy - float(best_retained_energy)) > 1e-8:
+                raise RuntimeError("Canonical checkpoint does not match the selected retained state")
+            result.latest_variational_energy = result.persisted_checkpoint_energy
             # The checkpoint energy is intentionally not called a replay until
             # an independent read-only evaluation has been performed.
             result.persisted_checkpoint_path = str(checkpoint)
@@ -1183,12 +1252,8 @@ def run_dmrg(
             and final_stage.converged
         )
         if forward_converged:
-            result.final_variational_energy = final_stage.energy
+            result.final_variational_energy = result.persisted_checkpoint_energy
             result.final_in_memory_energy = final_stage.energy
-            try:
-                driver.copy_mps(ket, f"{mps_tag}_BEST")
-            except Exception as exc:
-                result.warnings.append(f"Could not make best-MPS copy: {exc!r}")
 
         # Reverse schedule: independent zero-noise points for extrapolation.
         if forward_converged and reverse_dims:
@@ -1394,6 +1459,9 @@ def run_dmrg(
         return result
 
     except Exception as exc:
+        if result is None and previous is not None and resume:
+            # Rejected resume must not overwrite an existing source result.
+            raise
         if result is None:
             # If failure occurs before FCIDUMP metadata is available, create a
             # minimal valid result rather than losing all provenance.

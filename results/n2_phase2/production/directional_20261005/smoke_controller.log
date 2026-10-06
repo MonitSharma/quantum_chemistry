@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/hclau/quantum_chemistry_n2/scripts/runners/n2_directional_diagnostic.py", line 204, in <module>
+    main()
+  File "/home/hclau/quantum_chemistry_n2/scripts/runners/n2_directional_diagnostic.py", line 181, in main
+    if a.controller: controller(a.smoke)
+                     ^^^^^^^^^^^^^^^^^^^
+  File "/home/hclau/quantum_chemistry_n2/scripts/runners/n2_directional_diagnostic.py", line 124, in controller
+    F.run_guarded(name, CORES, NODES, 36, 180, 3, ['--gauge', str(folder), '--form', form])
+  File "/home/hclau/quantum_chemistry_n2/results/reviews/20261002/n2_followup_campaign.py", line 295, in run_guarded
+    raise RuntimeError(f'{name} exited {proc.returncode}; preserve checkpoint and inspect {log_path}')
+RuntimeError: smoke_gauge_right exited -15; preserve checkpoint and inspect /home/hclau/quantum_chemistry_n2/results/n2_phase2/production/directional_20261005/smoke_gauge_right.log

@@ -1,0 +1,36 @@
+{
+  "available_gib": 489.95264053344727,
+  "disk_free_gib": 5179.757919311523,
+  "nodes": {
+    "2": {
+      "conservative_reclaimable_gib": 124.30885696411133,
+      "free_gib": 98.55624389648438
+    },
+    "3": {
+      "conservative_reclaimable_gib": 124.0509262084961,
+      "free_gib": 108.30822372436523
+    }
+  },
+  "pair_reclaimable_gib": 248.35978317260742,
+  "physical_core_busy_percent": 0.027777777777777776,
+  "scheduler_commands": {
+    "qstat": null,
+    "sbatch": null,
+    "squeue": null
+  },
+  "top_processes": [
+    "    PID %CPU   RSS COMMAND",
+    "4097647  800  4980 ps -eo pid,pcpu,rss,args --sort=-pcpu",
+    "4015471  785 263904 /home/hclau/quantum_chemistry/.venv/bin/python -u /home/hclau/quantum_chemistry/scripts/validation/run_2fe2s_bounded_recovery.py --samples /home/hclau/quantum_chemistry/results/2fe2s_zero_hqc_gate_20261002/production --out /home/hclau/quantum_chemistry/results/2fe2s_zero_hqc_gate_20261002/recovery --threads 8 --prefixes 228 330 590 --half-cap 1400",
+    "4097509 93.0 39772 /home/hclau/quantum_chemistry/.venv/bin/python /home/hclau/quantum_chemistry_n2/results/reviews/20261002/n2_followup_campaign.py --prepare",
+    "3958097  4.1 62344 /opt/TrendMicro/EndpointBasecamp/bin/tmxbc service run",
+    "1705398  3.7 601440 /opt/ds_agent/ds_agent -w /var/opt/ds_agent -b -i -e /opt/ds_agent/ext",
+    "1706320  1.6 262292 /opt/ds_agent/ds_am -g ../diag -v 5 -d /var/opt/ds_agent/am -P 1 -R",
+    "1702756  1.1 104972 /usr/bin/alloy run --storage.path=/var/lib/alloy/data /etc/alloy/config.alloy",
+    "4097507  0.4 16352 /home/hclau/quantum_chemistry/.venv/bin/python -",
+    "4097448  0.2 10680 sshd: hclau [priv]",
+    "1702753  0.1 32300 /usr/bin/containerd",
+    "1706202  0.1 61716 /opt/ds_agent/netagent/tm_netagent --metrics-file /var/opt/ds_agent/netagent/metrics.json --log-folder /var/opt/ds_agent/netagent/logs --ptn-folder /opt/ds_agent/netagent/pattern --jat-folder /opt/ds_agent/netagent/java/jattach --jex-folder /var/opt/ds_agent/netagentjava --log-console=false --log-level 1 --tmCfg WyJTc2xMaW51eEphdmFCdWlsZEVuYWJsZWQiLCJKYXZhQXR0YWNoIiwiRGlzYWJsZURvY2tlckJQRiIsIlNzbEluYm91bmQiLCJTc2xPdXRib3VuZCJd"
+  ],
+  "utc": "2026-10-02T07:37:37.653248+00:00"
+}
