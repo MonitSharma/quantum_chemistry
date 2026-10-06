@@ -101,6 +101,8 @@ For the research plan, reproduction instructions, and lane summaries, see [STATU
 
 ## Curated primary figures
 
+- [Historical sampler closeout and matched controls](figures/sampler_closeout.png)
+
 These figures are the programme-level visual summary; regenerate them with `python scripts/reporting/generate_2fe_primary_figures.py`. Use `--only-energy-ladder` to update just the method comparison. The larger historical plot inventory remains archived in its original result directories.
 
 - [Energy ladder](figures/energy_ladder.png)
