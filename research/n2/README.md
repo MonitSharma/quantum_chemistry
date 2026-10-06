@@ -4,6 +4,10 @@
 
 This programme follows CAS(14e,28o) N2 from 0.80 A to 3.00 A. Each geometry has its own FCIDUMP and public QAT references. Lower energy is better; values are in Hartree.
 
+## Latest copied-state diagnostic — 6 October 2026
+
+The detached diagnostic has finished and stopped at its predefined convergence gate; M3000 was not launched. Canonical-form equivalence and independent replay passed. The polished M2500 diagnostic energy is −108.9614831044819 Eh, with four-sweep spread 0.104577 µHa versus the unchanged 0.100000 µHa threshold. This remains distinct from the canonical headline below. [Completed review](../../results/reviews/20261006/N2_SERVER_RESULTS_REVIEW.md). New work uses `main`; programme documentation stays in this folder.
+
 ## Current results and reference comparisons
 
 Two project checkpoints, **0.90 Å and 3.00 Å**, now reproduce their retained energies in independent replays. **HCI and HI-VQE are external Quantum Advantage Tracker references**; our DMRG results are calculations from this repository, with no QAT acceptance established. Lower energy is better. A finite-method comparison and a matched replay do not certify an exact ground-state energy.

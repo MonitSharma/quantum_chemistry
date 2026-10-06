@@ -56,3 +56,8 @@ results/2fe2s_davidson_issue239_reproduction/logs/
 results/2fe2s_davidson_issue239_reproduction/job.pid
 results/2fe2s_davidson_issue239_reproduction/current_stage.txt
 results/2fe2s_davidson_issue239_reproduction/.*.lock
+
+# Local integration checkout and local connection overrides
+.integration-main/
+.env.*
+!.env.example

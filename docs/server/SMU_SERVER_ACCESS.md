@@ -29,6 +29,14 @@ ssh smu_server 'hostname; git -C /home/hclau/quantum_chemistry_n2 branch --show-
 
 Use the [hardware runbook](LHC-104-070_SERVER_RUNBOOK.md) as historical context, then inspect current resources. Do not assume all 72 physical cores or approximately 503 GiB RAM are free. For long runs, use the relevant repository controller with its resource/time guards, launch under `nohup`, redirect stdout/stderr to a unique campaign log, and save `$!` to a campaign PID file. Verify the PID and initial log after launch. Never rerun an old controller merely to obtain a status report.
 
+## Shared main checkout
+
+New work on both programmes uses `/home/hclau/quantum_chemistry_main`, branch `main`. Programme documentation is separated into `research/n2/` and `research/2fe2s/`. This checkout shares Git history with the existing server repository. The old `2fe2s` and `n2` checkouts remain intact for existing edits, environments and absolute checkpoint paths; do not switch or clean them. Use the Python executable listed above, and inspect its dependencies for each workflow. Absolute paths embedded in archived reports describe historical runs rather than the new checkout.
+
+## Shared main checkout
+
+New work on both programmes uses `/home/hclau/quantum_chemistry_main`, branch `main`. Programme documentation is separated into `research/n2/` and `research/2fe2s/`. The old `2fe2s` and `n2` checkouts remain intact for existing edits, environments and absolute checkpoint paths; do not switch or clean them. Use the Python executable listed above, and inspect its dependencies for each workflow. Absolute paths in archived reports describe historical runs.
+
 ## N2 results and synchronization
 
 - [Archived results review](../../results/reviews/20261006/N2_SERVER_RESULTS_REVIEW.md)
@@ -38,4 +46,4 @@ Use the [hardware runbook](LHC-104-070_SERVER_RUNBOOK.md) as historical context,
 
 As checked on 6 October 2026, the diagnostic stopped at its predefined gate on 5 October at 17:51 Singapore time; no N2 job was running and M3000 had not launched. The diagnostic polish is independently replayed but is not a converged replacement for the canonical headline.
 
-Before syncing, inspect both working trees. Stage explicit result/documentation paths, commit and push `n2`, then use `git pull --ff-only origin n2` in the other checkout. Preserve unrelated work and compare commit IDs. Archived PID/lock files are historical artifacts and do not prove a job is live.
+Before syncing, inspect both working trees. Stage explicit result/documentation paths, commit and push `main`, then use `git pull --ff-only origin main` in the other checkout. Preserve unrelated work and compare commit IDs. Archived PID/lock files are historical artifacts and do not prove a job is live.

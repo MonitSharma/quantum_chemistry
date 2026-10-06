@@ -40,7 +40,7 @@ The certified classical record below is unchanged. Paid execution remains on hol
 - Certified energy: `-116.60560912042881 Eh` (`PySCF direct_spin1 Davidson Phase B with independent Rayleigh verification`)
 - Exploratory energy: `-116.60560902656542 Eh` (`PySCF direct FCI`, unconverged)
 - Blocker: The Phase-B explicit vector has residual 9.8649e-8 Eh after a sevenfold reduction, but the 1e-8 Eh target and a two-sided spectral enclosure remain open.
-- Next experiment: Fit a richer joint sampler and freeze matched controls before the five-seed cost-matched ideal panel. Physical-H/spin audit and free SC structure quotes are complete; initialized shallow probes remain far from the record target. See quantum/HELIOS_1_TRANSFER_PLAN.md. No finalist is hardware ready; paid execution remains on hold.
+- Next experiment: Keep 2Fe-2S as the classical calibration benchmark. Develop selected-CI methods with an optional correlated quantum proposal step; only promote hardware work after it beats matched classical controls under a declared resource budget.
 <!-- CANONICAL-STATUS:END -->
 
 ## Phase 1 disposition

@@ -33,3 +33,15 @@ Use the [server access guide](docs/server/SMU_SERVER_ACCESS.md), [connection met
 ## Navigation
 
 [Canonical status](results/project_state/CANONICAL_STATUS.json) · [Programme index](research/README.md) · [Reproducibility](REPRODUCIBILITY.md) · [Results index](docs/RESULTS_INDEX.md) · [Shared methods](methods/README.md) · [Scripts](scripts/README.md)
+
+## Canonical headline index
+
+<!-- GENERATED:HEADLINE_RESULTS:BEGIN -->
+| System | Our best result (Eh) | Classical reference (Eh) | Difference (mHa) | Scientific label |
+|---|---:|---:|---:|---|
+| 2Fe-2S | -116.605609120429 | -116.605425000000 | -0.184120 | CERTIFIED |
+| N2 3.00 A | -108.961482857276 | -108.961496200000 | 0.013343 | VALIDATED |
+| 4Fe-4S | -327.042702321164 | -327.175000000000 | 132.297679 | VALIDATED |
+<!-- GENERATED:HEADLINE_RESULTS:END -->
+
+The headline preserves the canonical record; diagnostic results and their failed gates are reported separately above.

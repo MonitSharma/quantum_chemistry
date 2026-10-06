@@ -1,5 +1,7 @@
 # 2Fe-2S
 
+New work uses the shared `main` branch, with this folder as the programme entry point. See the [server guide](../../docs/server/SMU_SERVER_ACCESS.md) and [latest strategy review](../../docs/STRATEGY_REVIEW_20261005.md).
+
 Current update (2026-10-02): the [zero-HQC follow-up](../../results/2fe2s_zero_hqc_gate_20261002/README.md)
 completed with validated sampling and no accepted crossing. The current design
 is the [Helios-1 joint correlated sampler plan](quantum/HELIOS_1_TRANSFER_PLAN.md),
