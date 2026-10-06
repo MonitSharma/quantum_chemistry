@@ -1,0 +1,36 @@
+{
+  "available_gib": 489.99730682373047,
+  "disk_free_gib": 5174.1450843811035,
+  "nodes": {
+    "2": {
+      "conservative_reclaimable_gib": 124.18193817138672,
+      "free_gib": 96.72411727905273
+    },
+    "3": {
+      "conservative_reclaimable_gib": 124.3233528137207,
+      "free_gib": 106.36316299438477
+    }
+  },
+  "pair_reclaimable_gib": 248.50529098510742,
+  "physical_core_busy_percent": 0.027777777777777776,
+  "scheduler_commands": {
+    "qstat": null,
+    "sbatch": null,
+    "squeue": null
+  },
+  "top_processes": [
+    "    PID %CPU   RSS COMMAND",
+    "1487542 30.2 38440 /home/hclau/quantum_chemistry/.venv/bin/python -u /home/hclau/quantum_chemistry_n2/scripts/runners/n2_directional_diagnostic.py --controller --smoke",
+    "3958097  4.2 63472 /opt/TrendMicro/EndpointBasecamp/bin/tmxbc service run",
+    "1705398  3.7 602564 /opt/ds_agent/ds_agent -w /var/opt/ds_agent -b -i -e /opt/ds_agent/ext",
+    "1706320  1.6 263936 /opt/ds_agent/ds_am -g ../diag -v 5 -d /var/opt/ds_agent/am -P 1 -R",
+    "1702756  1.1 104896 /usr/bin/alloy run --storage.path=/var/lib/alloy/data /etc/alloy/config.alloy",
+    "1702753  0.1 32360 /usr/bin/containerd",
+    "1706202  0.1 59480 /opt/ds_agent/netagent/tm_netagent --metrics-file /var/opt/ds_agent/netagent/metrics.json --log-folder /var/opt/ds_agent/netagent/logs --ptn-folder /opt/ds_agent/netagent/pattern --jat-folder /opt/ds_agent/netagent/java/jattach --jex-folder /var/opt/ds_agent/netagentjava --log-console=false --log-level 1 --tmCfg WyJTc2xMaW51eEphdmFCdWlsZEVuYWJsZWQiLCJKYXZhQXR0YWNoIiwiRGlzYWJsZURvY2tlckJQRiIsIlNzbEluYm91bmQiLCJTc2xPdXRib3VuZCJd",
+    "1009609  0.0     0 [kworker/0:1-kacpi_notify]",
+    "     17  0.0     0 [rcu_preempt]",
+    "   2866  0.0 56676 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock",
+    "1706111  0.0 38704 /opt/ds_agent/netagent/tm_netagent --metrics-file /var/opt/ds_agent/netagent/metrics.json --log-folder /var/opt/ds_agent/netagent/logs --ptn-folder /opt/ds_agent/netagent/pattern --jat-folder /opt/ds_agent/netagent/java/jattach --jex-folder /var/opt/ds_agent/netagentjava --log-console=false --log-level 1 --tmCfg WyJTc2xMaW51eEphdmFCdWlsZEVuYWJsZWQiLCJKYXZhQXR0YWNoIiwiRGlzYWJsZURvY2tlckJQRiIsIlNzbEluYm91bmQiLCJTc2xPdXRib3VuZCJd"
+  ],
+  "utc": "2026-10-05T06:04:25.976768+00:00"
+}

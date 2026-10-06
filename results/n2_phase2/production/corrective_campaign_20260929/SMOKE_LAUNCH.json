@@ -1,0 +1,31 @@
+{
+  "command": [
+    "nohup",
+    "numactl",
+    "--physcpubind=0-17",
+    "--membind=0",
+    "/home/hclau/quantum_chemistry/.venv/bin/python",
+    "-u",
+    "/home/hclau/quantum_chemistry_n2/chemistry/validate/run_n2_curve.py",
+    "--fcidump-dir",
+    "/home/hclau/quantum_chem/weekend_budget_sqd/inputs/hamiltonians/n2_ccpvdz",
+    "--results-dir",
+    "/home/hclau/quantum_chemistry_n2/results/n2_phase2/production/corrective_campaign_20260929/smoke",
+    "--profile",
+    "smoke",
+    "--bonds",
+    "0.9",
+    "--threads",
+    "18",
+    "--post-run-replay",
+    "--max-rss-before-next-bond-gib",
+    "100"
+  ],
+  "source_sha256": {
+    "chemistry/validate/dmrg.py": "37e90bc7aa944e3a6a4639bbe48711c46ef855934f7ff00bb4499737d55c8a8e",
+    "chemistry/validate/run_n2_curve.py": "bcde81cceb6f5e258cf73039b5a6deccfbb4f082a176728d8d80783a52ceb7e7",
+    "chemistry/validate/run_n2_analysis.py": "5b03de97963eae9371556b47e91daf9fd28f87af4b403409820408fbe94c43f3"
+  },
+  "base_commit": "fe9da2c7765be6198515e32a19ed690c5211168b",
+  "started_utc": "2026-09-29T09:52:22.929981+00:00"
+}
