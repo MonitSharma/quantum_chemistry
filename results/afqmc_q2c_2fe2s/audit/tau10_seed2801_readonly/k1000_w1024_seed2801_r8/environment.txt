@@ -1,0 +1,6 @@
+OMP_NUM_THREADS=1
+MKL_NUM_THREADS=1
+OPENBLAS_NUM_THREADS=1
+NUMBA_NUM_THREADS=1
+OMP_DYNAMIC=FALSE
+PATH=/home/hclau/quantum_chemistry/.venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin

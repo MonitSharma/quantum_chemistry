@@ -1,0 +1,44 @@
+{
+  "classification": "Q2C_A_WALKERS_NONSTATIONARY",
+  "reference_blind": true,
+  "external_reference_read": false,
+  "q2a_q2b_modified": false,
+  "q2c_b_started": false,
+  "reason": "Independent walker-distribution diagnostics continued evolving alongside guide-energy drift; protocol stop rule forbids changing only the measurement bra.",
+  "guide": {
+    "family": "reoptimized_topK",
+    "K": 1000,
+    "determinants": 1000,
+    "variational_energy_Eh": -116.38027447171825,
+    "variance_Eh2": 0.04471711673180995,
+    "trial_sha256": "9f137df516b4c6f95b28943857d65ee8fdbfbea1893a716065d0660bb6ffd68e"
+  },
+  "diagnostic": {
+    "dt": 0.005,
+    "walkers": 1024,
+    "ranks": 8,
+    "walkers_per_rank": 128,
+    "steps_per_block": 5,
+    "blocks": 400,
+    "tau": 10.0,
+    "seed": 2801,
+    "wall_seconds": 1047.8424315452576,
+    "propagation_seconds": 1035.7073979377747,
+    "physical_core_hours": 2.328538736767239,
+    "sum_peak_rss_GiB": 26.129383087158203,
+    "same_seed_energy_max_abs_difference_Eh": 0.0,
+    "same_seed_weight_max_abs_difference": 0.0,
+    "same_seed_weight_factor_max_abs_difference": 0.0,
+    "walker_state_mutation_guard": "PASS",
+    "near_zero_overlap_fraction_max": 0.0,
+    "mean_ess_ratio": 0.9818965451994899,
+    "min_ess_ratio": 0.9374540167373443,
+    "log_overlap_mean_start": -0.2764500405863485,
+    "log_overlap_mean_final": -3.9695778494621985,
+    "alpha_occupation_rms_early_late": 0.013026328981704529,
+    "beta_occupation_rms_early_late": 0.013026328981705509
+  },
+  "tests": {
+    "focused_regressions": "93 passed, 0 failed"
+  }
+}

@@ -1,7 +1,10 @@
 import numpy as np
 import pytest
+from itertools import combinations
 from chemistry.budget_sqd.determinants import Determinant, get_hf_determinant, hash_determinant_set
 from chemistry.budget_sqd.fixed_subspace_solver import solve_exact_joint_subspace
+from chemistry.budget_sqd.external_residual import evaluate_external_residual
+from chemistry.budget_sqd.slater_condon import build_hamiltonian_matrix
 from chemistry.budget_sqd.build_circuit_pool import build_circuit_pool, _is_connected_spatial, build_qiskit_circuit, verify_number_preserving_gate
 from chemistry.budget_sqd.compile_helios_metrics import preflight
 from chemistry.budget_sqd.augmentation_benchmark import augment, select_novel, evaluate_strict_augmentation
@@ -47,6 +50,56 @@ def test_exact_joint_rejects_duplicates_and_monotonicity():
     assert one.peak_rss_bytes >= 0 and one.peak_rss_sampling_interval_ms == 5.0
     with pytest.raises(ValueError, match="finite positive"):
         solve_exact_joint_subspace([d0],h,eri,0.,(2,2),tolerance=0.0)
+
+def test_external_residual_matches_complete_space_reference():
+    """External residual equals the omitted components of the full Hc-Ec vector."""
+    norb = 4
+    nelec = (2, 2)
+    h1e = np.array([
+        [-1.0, 0.12, 0.08, 0.0],
+        [0.12, -0.7, 0.0, 0.05],
+        [0.08, 0.0, 0.4, 0.11],
+        [0.0, 0.05, 0.11, 0.9],
+    ])
+    eri = np.zeros((norb, norb, norb, norb))
+    eri[0, 0, 1, 1] = eri[1, 1, 0, 0] = 0.2
+    ecore = 0.03
+    selected = [get_hf_determinant(*nelec)]
+    selected_result = solve_exact_joint_subspace(selected, h1e, eri, ecore, nelec)
+
+    all_dets = [
+        Determinant.from_occ_list(alpha, beta)
+        for alpha in combinations(range(norb), nelec[0])
+        for beta in combinations(range(norb), nelec[1])
+    ]
+    full_matrix = build_hamiltonian_matrix(all_dets, norb, h1e, eri, ecore, nelec)
+    selected_index = all_dets.index(selected[0])
+    full_state = np.zeros(len(all_dets))
+    full_state[selected_index] = 1.0
+    direct_full_residual = float(np.linalg.norm(full_matrix @ full_state - selected_result.variational_energy * full_state))
+
+    result = evaluate_external_residual(
+        selected,
+        [1.0],
+        selected_result.variational_energy,
+        h1e,
+        eri,
+        ecore,
+        nelec,
+        projected_residual_norm=selected_result.residual_norm or 0.0,
+    )
+    assert result.external_candidate_count > 0
+    assert np.isclose(result.full_residual_norm, direct_full_residual, atol=1e-12)
+    assert np.isclose(result.external_residual_norm, direct_full_residual, atol=1e-12)
+
+def test_external_residual_rejects_invalid_inputs():
+    d = get_hf_determinant(2, 2)
+    h1e = np.eye(4)
+    eri = np.zeros((4, 4, 4, 4))
+    with pytest.raises(ValueError, match="coefficient length"):
+        evaluate_external_residual([d], [], 0.0, h1e, eri, 0.0, (2, 2))
+    with pytest.raises(ValueError, match="projected_residual_norm"):
+        evaluate_external_residual([d], [1.0], 0.0, h1e, eri, 0.0, (2, 2), -1.0)
 
 def test_pool_and_preflight():
     pool=build_circuit_pool(); assert len(pool)==8 and all(len(c.graph_edges)==c.two_qubit_gates_before_compilation for c in pool)

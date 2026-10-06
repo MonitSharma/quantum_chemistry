@@ -1,0 +1,39 @@
+{
+  "architecture": "one frozen core/H_CC; 50 proposer-seed streams; one B=1000 block build per stream; B=100/250/500/1000 solved by principal slices",
+  "assumptions": [
+    "Feature and proposal costs scale from K_C=100 engineering measurements; K_C=1000 feature cost uses linear factor 10.",
+    "Conservative budget allows one hour each for features and proposal generation, 30 minutes for diagnostics/artifacts, and triples measured block/solve costs."
+  ],
+  "conservative": {
+    "ASCI_s": 180,
+    "H_CC_s": 10,
+    "augmentation_50_streams_s": 650.5446998868138,
+    "decoder_artifact_s": 1800,
+    "feature_s": 3600,
+    "nested_200_solves_s": 671.5427938615903,
+    "proposals_s": 3600,
+    "total_s": 10512.087493748404
+  },
+  "conservative_pass": true,
+  "counts": {
+    "families": 5,
+    "nested_evaluations": 200,
+    "seeds": 10,
+    "streams": 50
+  },
+  "expected_pass": true,
+  "frozen_envelope_s": 43200,
+  "measured_based_expected": {
+    "ASCI_K1000_core_s": 43.044413805007935,
+    "H_CC_s": 1.1895992499776185,
+    "decoder_artifact_reserve_s": 60,
+    "feature_estimate_s": 204.7251589060761,
+    "four_nested_solves_50_streams_s": 223.84759795386344,
+    "maximum_augmentation_build_50_streams_s": 216.8482332956046,
+    "proposal_generation_50_streams_s": 68.33719372516498,
+    "total_s": 817.9921969356947
+  },
+  "oracle_access": false,
+  "schema_version": 1,
+  "science_panel_executed": false
+}

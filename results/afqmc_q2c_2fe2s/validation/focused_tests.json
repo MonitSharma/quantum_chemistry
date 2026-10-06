@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "passed": 93,
+  "failed": 0,
+  "command": ".venv/bin/pytest -q tests/test_fulqrum_bridge.py tests/test_budget_sqd_core.py tests/test_slater_condon_random.py tests/test_afqmc_q2_bridge.py tests/test_afqmc_q2b.py tests/test_afqmc_q2c_diagnostics.py",
+  "scope": [
+    "Q1 Fulqrum bridge",
+    "selected-CI core and Slater-Condon",
+    "Q2 AFQMC bridge",
+    "Q2b stationarity",
+    "Q2c walker diagnostics and reference isolation"
+  ],
+  "runtime_seconds": 123.66,
+  "timestamp_utc": "2026-09-28",
+  "notes": "No unrelated failures were fixed."
+}

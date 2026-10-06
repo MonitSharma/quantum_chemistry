@@ -1,0 +1,103 @@
+{
+  "title": "2Fe-2S (30e,20o) Block2 DMRG CPU scaling benchmark",
+  "benchmark_date": "2026-09-23",
+  "host": "lhc-server",
+  "block2": "0.5.3",
+  "python": "3.11, repository existing .venv",
+  "hamiltonian": "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump",
+  "hamiltonian_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+  "initial_state": "No production M=1000 MPS was present; generated one SU2 random M=1000 MPS with seed 1234 and cloned its scratch state for both runs.",
+  "speedup_36_vs_18_percent": 18.648851207387466,
+  "final_energy_difference_eh": 0.0016170393709558084,
+  "runs": [
+    {
+      "physical_cores": 18,
+      "numa_nodes": [
+        0
+      ],
+      "block2_n_threads": 18,
+      "bond_dimension": 1000,
+      "starting_energy": -114.14230818351972,
+      "sweeps": [
+        {
+          "sweep": 1,
+          "seconds": 39.53890819102526,
+          "energy": -116.24508380128745,
+          "actual_bond_dimension": 1000,
+          "discarded_weight": 7.605633450779136e-11
+        },
+        {
+          "sweep": 2,
+          "seconds": 112.55613046977669,
+          "energy": -116.50466156519039,
+          "actual_bond_dimension": 1000,
+          "discarded_weight": 1.4026391814510155e-05
+        }
+      ],
+      "final_energy": -116.50466156519039,
+      "timed_sweep_seconds": 152.09503866080195,
+      "mean_seconds_per_sweep": 76.04751933040097,
+      "peak_rss_bytes": 11400368128,
+      "peak_rss_gib": 10.617420196533203,
+      "command_wall_time_seconds": 164.99,
+      "gnu_time_cpu_percent": 1619,
+      "cpu_binding": "0-17",
+      "memory_binding": "0",
+      "sweep_directions": [
+        "forward",
+        "backward"
+      ],
+      "environment": {
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "VECLIB_MAXIMUM_THREADS": "1",
+        "OMP_NUM_THREADS": "18"
+      }
+    },
+    {
+      "physical_cores": 36,
+      "numa_nodes": [
+        0,
+        1
+      ],
+      "block2_n_threads": 36,
+      "bond_dimension": 1000,
+      "starting_energy": -114.14230818351972,
+      "sweeps": [
+        {
+          "sweep": 1,
+          "seconds": 28.57768099848181,
+          "energy": -116.24631487227427,
+          "actual_bond_dimension": 1000,
+          "discarded_weight": 8.358228951605729e-11
+        },
+        {
+          "sweep": 2,
+          "seconds": 95.15338020864874,
+          "energy": -116.50304452581943,
+          "actual_bond_dimension": 1000,
+          "discarded_weight": 1.333219328549162e-05
+        }
+      ],
+      "final_energy": -116.50304452581943,
+      "timed_sweep_seconds": 123.73106120713055,
+      "mean_seconds_per_sweep": 61.865530603565276,
+      "peak_rss_bytes": 14525911040,
+      "peak_rss_gib": 13.528308868408203,
+      "command_wall_time_seconds": 132.76,
+      "gnu_time_cpu_percent": 2938,
+      "cpu_binding": "0-35",
+      "memory_binding": "0,1",
+      "sweep_directions": [
+        "forward",
+        "backward"
+      ],
+      "environment": {
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "VECLIB_MAXIMUM_THREADS": "1",
+        "OMP_NUM_THREADS": "36"
+      }
+    }
+  ]
+}

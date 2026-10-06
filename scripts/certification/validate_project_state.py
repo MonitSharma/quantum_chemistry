@@ -14,6 +14,9 @@ SYSTEMS = ("2fe2s", "n2", "4fe4s")
 STATUS_FILES = {name: ROOT / "research" / name / "STATUS.md" for name in SYSTEMS}
 REQUIRED = ("hamiltonian_id", "fcidump", "qat_snapshot", "accepted_external", "best_known_literature", "our_best_certified", "our_best_exploratory", "current_state", "current_blocker", "next_experiment", "resources")
 SCIENTIFIC_LABELS = {"CERTIFIED", "VALIDATED", "EXPLORATORY", "DIAGNOSTIC", "NEGATIVE", "SUPERSEDED", "INVALID"}
+N2_GEOMETRIES = ("0.80A", "0.90A", "1.00A", "1.10A", "1.20A", "1.50A", "2.00A", "2.50A", "3.00A")
+N2_REFERENCE = ROOT / "benchmarks/reference_results/N2_QAT_REFERENCE.json"
+N2_PROFILE = ROOT / "research/n2/phase2/production/n2_production_v1.json"
 
 
 def sha256(path: Path) -> str:
@@ -40,6 +43,16 @@ def validate_readme_headline(data: dict) -> None:
 
 def validate() -> list[str]:
     data = json.loads(STATE.read_text(encoding="utf-8"))
+    reference = json.loads(N2_REFERENCE.read_text(encoding="utf-8"))
+    if set(reference.get("geometries", {})) != set(N2_GEOMETRIES):
+        fail("N2 reference ledger must contain exactly nine geometries")
+    if set(reference.get("availability_status_definition", [])) != {"available", "not_found", "not_applicable"}:
+        fail("N2 reference ledger has incomplete availability vocabulary")
+    profile = json.loads(N2_PROFILE.read_text(encoding="utf-8"))
+    if profile.get("profile_name") != "n2_production_v1":
+        fail("N2 production profile has the wrong name")
+    if profile.get("bond_dimension_schedule") != [250, 500, 1000, 1500, 2000]:
+        fail("N2 production profile has an unsafe or unexpected M schedule")
     validate_readme_headline(data)
     if data.get("schema_version") != 1:
         fail("unsupported schema_version")
@@ -59,6 +72,27 @@ def validate() -> list[str]:
         path = fcidump.get("canonical_path")
         if path and digest and (ROOT / path).exists() and sha256(ROOT / path) != digest:
             fail(f"{name}: FCIDUMP SHA-256 mismatch")
+        if name == "n2":
+            geometries = item.get("geometries")
+            if not isinstance(geometries, dict) or set(geometries) != set(N2_GEOMETRIES):
+                fail(f"n2: geometry records must be exactly {N2_GEOMETRIES}")
+            instances = fcidump.get("instances", {})
+            for geometry in N2_GEOMETRIES:
+                record = geometries[geometry]
+                if record.get("fcidump_sha256") != instances.get(geometry):
+                    fail(f"n2: {geometry} hash disagrees with fcidump.instances")
+                if (record.get("NORB"), record.get("NELEC"), record.get("MS2")) != (28, 14, 0):
+                    fail(f"n2: {geometry} has invalid sector")
+                for lane in ("external_hci", "external_hivqe"):
+                    external_record = record.get(lane, {})
+                    if external_record.get("availability_status") not in {"available", "not_found", "not_applicable"}:
+                        fail(f"n2: {geometry} has invalid {lane} availability")
+                result = record.get("our_best_variational", {})
+                if result.get("scientific_label") not in SCIENTIFIC_LABELS | {"HISTORICAL"}:
+                    fail(f"n2: {geometry} has invalid scientific label")
+                reference_record = reference["geometries"].get(geometry)
+                if reference_record.get("fcidump_sha256") != record.get("fcidump_sha256"):
+                    fail(f"n2: {geometry} reference-ledger hash mismatch")
         qat = item["qat_snapshot"]
         if not re.fullmatch(r"[0-9a-f]{64}", qat["sha256"]):
             fail(f"{name}: invalid QAT snapshot SHA-256")

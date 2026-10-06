@@ -1,0 +1,43 @@
+{
+  "hamiltonian_sha256": "60910788e7f606a21c7bf704b6ca43710b5e7602a39ad507b331d5999ddd26ba",
+  "status": "PASS",
+  "trials": [
+    {
+      "K": 10,
+      "external_candidate_count": 57824,
+      "external_residual_Eh": 0.444489906360692,
+      "full_residual_Eh": 0.45845636243206067,
+      "projected_residual_Eh": 0.11229852803087048,
+      "selected_nnz": 88,
+      "variance_Eh2": 0.21018223625443697
+    },
+    {
+      "K": 100,
+      "external_candidate_count": 411250,
+      "external_residual_Eh": 0.28489961400769565,
+      "full_residual_Eh": 0.2962424086583027,
+      "projected_residual_Eh": 0.08118974458599346,
+      "selected_nnz": 2526,
+      "variance_Eh2": 0.08775956468767282
+    },
+    {
+      "K": 500,
+      "external_candidate_count": 1499364,
+      "external_residual_Eh": 0.2406504403441827,
+      "full_residual_Eh": 0.24626407089048252,
+      "projected_residual_Eh": 0.052281528035277997,
+      "selected_nnz": 25954,
+      "variance_Eh2": 0.0606459926115526
+    },
+    {
+      "K": 1000,
+      "external_candidate_count": 2439566,
+      "external_residual_Eh": 0.21784799158286677,
+      "full_residual_Eh": 0.2250915674171171,
+      "projected_residual_Eh": 0.05664332516374538,
+      "selected_nnz": 72120,
+      "variance_Eh2": 0.05066621372229458
+    }
+  ],
+  "wall_seconds": 278.4243428707123
+}

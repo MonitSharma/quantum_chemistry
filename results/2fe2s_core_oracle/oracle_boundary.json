@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "status": "STAGE1_ORACLE_BOUNDARY",
+  "classification": "ORACLE_ONLY",
+  "parent_fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+  "purpose": "Prevent exact core-oracle evaluation data from leaking into any later prospective sampler or circuit design.",
+  "forbidden_future_sampler_inputs": [
+    "Exact core-FCI coefficient vectors and determinant amplitudes, including core_fci_vector.npy.",
+    "ranked_core_configurations.jsonl.gz and every exact top-n determinant identity derived from the core-FCI vector.",
+    "Oracle-selected full-CAS determinant identities and selected-state coefficients in core10/runs and core12/runs.",
+    "Post-hoc sample identities, circuit parameters, or tuning choices selected using Stage-1 oracle energies or amplitudes.",
+    "The hidden full-system Davidson CI vector or any determinant-amplitude information derived from it."
+  ],
+  "permitted_future_sampler_inputs_subject_to_the_HELIOS_plan": [
+    "Frozen core Hamiltonian integrals and SHA-256.",
+    "Frozen canonical core orbital indices and documented orbital-order mapping.",
+    "Particle number, spin sector, and frozen-environment occupation reference.",
+    "Predeclared initial-state chemistry and coarse core spectral energy scales if explicitly approved by the plan.",
+    "Predeclared shot budgets and the eventual public GO/NO-GO conclusion."
+  ],
+  "stage1_results_are_evaluation_only": true,
+  "quantum_jobs_submitted": false
+}

@@ -1,0 +1,52 @@
+{
+  "candidate": "core12",
+  "selection_rule": "top-k canonical single-orbital entropy; ties: pair row importance, |n-1|, then canonical index. No Davidson amplitudes used.",
+  "canonical_orbitals": [
+    2,
+    3,
+    5,
+    7,
+    11,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "definition_sha256": "ab356f7c52534825f8aef0862932508c21d9c10a8f3612cc6f613d58003fef61",
+  "environment_orbitals": [
+    0,
+    1,
+    4,
+    6,
+    8,
+    9,
+    10,
+    12
+  ],
+  "environment_occupied_doubly": [
+    0,
+    1,
+    4,
+    6,
+    8,
+    9,
+    10,
+    12
+  ],
+  "environment_empty": [],
+  "nalpha_core": 7,
+  "nbeta_core": 7,
+  "core_electrons": 14,
+  "closed_shell_environment": {
+    "max_abs_occupation_deviation": 0.2671377892358042,
+    "rms_occupation_deviation": 0.15820612214693971,
+    "squared_deviation": 0.2002334166781793,
+    "threshold": 0.25,
+    "passes": false
+  },
+  "boundary_pair_metric_sum": 1.1598077778979279,
+  "interaction_metric": "number_covariance_proxy"
+}

@@ -1,0 +1,77 @@
+{
+  "HPC_or_server_jobs": 0,
+  "HQC": 0,
+  "augmented_energy_evaluations_at_authorization": 0,
+  "authorization_hash": "4f5a5c7fb205e82a04362b1dc17a6a74b04923aed13a9042b4678b56daf29b43",
+  "authorization_scope": "already-frozen offline K_C=1000 RC-HSQD-v1 energy panel only",
+  "authorization_statement": "This file authorizes execution of the already-frozen offline K=1000 energy panel only. It does not authorize algorithm changes, oracle access, hardware, emulator, provider, or cloud execution.",
+  "budgets": [
+    100,
+    250,
+    500,
+    1000
+  ],
+  "cloud_calls": 0,
+  "core_coefficients_sha256": "08942d162bd627e593db55ea1f8451a3c3207afb71c2f0fce1c9e684fb44417c",
+  "core_hash": "b5fda58727e63135567bae926624c60a11812367ebce81a79e6e3d9fd6f03f81",
+  "decoder_implementation_sha256": "662aa245396d44b502f28bdf98644f89675cb8776c663deae18ebc358e3b2a65",
+  "decoder_version": "frequency-product-heap-v1",
+  "emulator_calls": 0,
+  "feature_hash": "770e293cd8b5401227f7968ac79476fa38110181f2ac3a7086927f2f574c0b59",
+  "hamiltonian_sha256": "60910788e7f606a21c7bf704b6ca43710b5e7602a39ad507b331d5999ddd26ba",
+  "hardware_calls": 0,
+  "metrics": {
+    "G_C_B": "max(G_feature_spin_swap(B),G_dephased_givens(B))",
+    "G_M_B": "E(C)-E(C union D_M(B))",
+    "X_Q_B": "G_RC-HSQD(B)-G_C(B)",
+    "X_coh_B": "G_RC-HSQD(B)-G_dephased_givens(B)"
+  },
+  "oracle_access": false,
+  "ordered_core_hash": "194eee3e31c832c95c843eb963142a756f2252e414cce597877c48cf02d7272c",
+  "pair_candidate_cap": 20000,
+  "projected_solver_sha256": "a53f64d190917ab9bbdf0727b852fc85cb7330143d6caa1fa3ceb17b5e2e3f8a",
+  "projected_solver_version": "projected-backend-v1",
+  "proposal_freeze_commit": "1d635adf64949920e57d63c5d9dee0c14f37e66f",
+  "proposal_freeze_hash": "15eb3c14b638cf8098a2d8b9f9b9e0bde897c0d59b453b519a516b9ee6403a4c",
+  "proposal_freeze_manifest_sha256": "2d514db10790665cb7aec29c4f5fbcc065bcf6982deba5b6c330df3a597c6593",
+  "proposer_families": [
+    "sector_random",
+    "matched-feature-spin-swap-v1",
+    "ordinary-half-space-v1",
+    "matched-feature-dephased-givens-v1",
+    "RC-HSQD-v1"
+  ],
+  "proposer_versions": {
+    "RC-HSQD-v1": "RC-HSQD-v1",
+    "matched-feature-dephased-givens-v1": "matched-feature-dephased-givens-v1",
+    "matched-feature-spin-swap-v1": "matched-feature-spin-swap-v1",
+    "ordinary-half-space-v1": "ordinary-half-space-v1",
+    "sector_random": "sector-random-v1"
+  },
+  "provider_calls": 0,
+  "reference_policy": "uniform_unique_core_spin_strings_with_replacement_v1; one shared seed-specific reference manifest for every proposer",
+  "retained_full_CAS_access": false,
+  "samples_per_spin": 512,
+  "schema_version": 1,
+  "science_runner_sha256": "f0f87165ce8b5977869775f7f8f811d9523d35608f955f19872116798e5b5b35",
+  "seed_panels": {
+    "primary": [
+      20261001,
+      20261002,
+      20261003
+    ],
+    "replication": [
+      20261004,
+      20261005,
+      20261006,
+      20261007,
+      20261008,
+      20261009,
+      20261010
+    ]
+  },
+  "solver_backend": "csr_numba",
+  "solver_tolerance": 1e-09,
+  "status": "AUTHORIZED_OFFLINE_FROZEN_PANEL",
+  "tracker_239_access": false
+}

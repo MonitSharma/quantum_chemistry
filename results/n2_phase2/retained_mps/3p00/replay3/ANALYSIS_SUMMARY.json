@@ -1,0 +1,26 @@
+{
+  "config_hash": "e0dd6acc6fcac474312d5c7bfb6a59b01a92a2944dc035842f53e3e3e704d773",
+  "csf_distribution": {
+    "captured_mps_weight": 0.999301290148901,
+    "coefficient_cutoff": 0.0001,
+    "enumerated_csfs": 61057,
+    "path": "/home/hclau/quantum_chem/quantinuum-challenge-exec/results/n2_phase2/retained_mps_audit_3p00_replay3/mps_csf_distribution.npz",
+    "sampling_note": "Draws are from the normalized distribution of retained-MPS CSFs enumerated above the coefficient cutoff.",
+    "sampling_seed": 1234,
+    "weighted_draws": 0
+  },
+  "downfolded_spaces": {},
+  "energy_difference_from_source": 78.98547995977367,
+  "fcidump_path": "/home/hclau/quantum_chem/weekend_budget_sqd/inputs/hamiltonians/n2_ccpvdz/n2_3-00_14e_28o.fcidump",
+  "fcidump_sha256": "ec6ce6eff33f73f521004a919fcbd8e2d38601fa0df44892529ce306a3862d0e",
+  "mps_tag": "KET",
+  "natural_orbitals": "/home/hclau/quantum_chem/quantinuum-challenge-exec/results/n2_phase2/retained_mps_audit_3p00_replay3/natural_orbital_coefficients.npy",
+  "one_pdm": "/home/hclau/quantum_chem/quantinuum-challenge-exec/results/n2_phase2/retained_mps_audit_3p00_replay3/one_pdm.npy",
+  "orbital_interaction_matrix": null,
+  "replayed_energy": -29.97597690786021,
+  "scratch": "/home/hclau/quantum_chem/quantinuum-challenge-exec/results/classical_record_campaign/n2_3p00_dmrg_node1/R3p0000/fiedler_seed1234/scratch",
+  "source_result_json": "/home/hclau/quantum_chem/quantinuum-challenge-exec/results/classical_record_campaign/n2_3p00_dmrg_node1/R3p0000/fiedler_seed1234/result.json",
+  "source_run_id": "n2_R_3.0000-1787866073-e0dd6acc6f",
+  "source_variational_energy": -108.96145686763388,
+  "warnings": []
+}

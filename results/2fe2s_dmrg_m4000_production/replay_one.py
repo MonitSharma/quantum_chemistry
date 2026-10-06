@@ -1,0 +1,34 @@
+#!/usr/bin/env python3
+"""Fresh-process direct replay of one M=4000 persisted MPS tag."""
+import hashlib,json,sys,time
+from pathlib import Path
+import numpy as np
+from pyblock2.driver.core import DMRGDriver,SymmetryTypes
+D=Path(__file__).resolve().parent
+if len(sys.argv)!=5: raise SystemExit('usage: replay_one.py scratch tag expected output_json')
+scratch=Path(sys.argv[1]); tag=sys.argv[2]; expected=float(sys.argv[3]); output=Path(sys.argv[4])
+cfg=json.loads((D/'configuration.json').read_text()); fc=Path(cfg['fcidump']); digest=hashlib.sha256(fc.read_bytes()).hexdigest()
+if digest!=cfg['fcidump_sha256']: raise SystemExit('FCIDUMP SHA-256 mismatch')
+drv=DMRGDriver(scratch=str(scratch),symm_type=SymmetryTypes.SU2,n_threads=36,stack_mem=20_000_000_000)
+try:
+    drv.read_fcidump(filename=str(fc),pg='c1',iprint=0)
+    h=np.asarray(drv.h1e); g=drv.unpack_g2e(drv.g2e,n_sites=int(drv.n_sites))
+    ix=np.asarray(drv.orbital_reordering(h,g,method='fiedler'),dtype=int)
+    if ix.tolist()!=cfg['fiedler_order']: raise RuntimeError('Fiedler ordering mismatch')
+    if int(drv.n_sites)!=20 or int(drv.n_elec)!=30 or int(drv.spin)!=0: raise RuntimeError('System mismatch')
+    h=h[np.ix_(ix,ix)]; g=g[np.ix_(ix,ix,ix,ix)]
+    sym=[int(x) for x in drv.orb_sym] if drv.orb_sym is not None else None
+    if sym is not None: sym=[sym[i] for i in ix]
+    drv.initialize_system(n_sites=20,n_elec=30,spin=0,orb_sym=sym)
+    mpo=drv.get_qc_mpo(h1e=h,g2e=g,ecore=float(drv.ecore),unpack_g2e=False,iprint=0)
+    ident=drv.get_identity_mpo(); ket=drv.load_mps(tag,nroots=1); drv.fix_restarting_mps(ket)
+    norm=float(np.real(drv.expectation(ket,ident,ket,iprint=0)))
+    numerator=float(np.real(drv.expectation(ket,mpo,ket,iprint=0))); energy=numerator/norm
+finally: drv.finalize()
+diff=abs(energy-expected)
+r={'checkpoint':tag,'recorded_energy_eh':expected,'replayed_energy_eh':energy,
+ 'hamiltonian_numerator_eh':numerator,'absolute_difference_eh':diff,'norm':norm,
+ 'passed':diff<=1e-8,'tolerance_eh':1e-8,'fcidump_sha256':digest,
+ 'ordering_indices':ix.tolist(),'scratch_clone':str(scratch),'fresh_process':True,'verified_unix':time.time()}
+output.write_text(json.dumps(r,indent=2)+'\n'); print('REPLAY_RESULT '+json.dumps(r),flush=True)
+if not r['passed']: raise SystemExit('Fresh-process energy differs from saved MPS record')

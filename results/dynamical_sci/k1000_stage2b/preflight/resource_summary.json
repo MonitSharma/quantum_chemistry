@@ -1,0 +1,29 @@
+{
+  "arm_a_candidate_count": 1963523,
+  "arm_a_candidate_generation_seconds": 135.0685533490032,
+  "arm_a_pool_L": 100,
+  "basis_size": 1100,
+  "beam_size": 100,
+  "matrix_build_reused": false,
+  "matrix_build_seconds": 31.346361389383674,
+  "numpy": "2.4.6",
+  "peak_rss_bytes": 1092128768,
+  "platform": "Linux-6.8.0-134-generic-x86_64-with-glibc2.39",
+  "propagation_seconds_by_configuration": {
+    "B:t0p25": 2.2520940033718944,
+    "C:t0p25:r2": 2.3723393753170967,
+    "C:t0p25:r8": 0.6139287212863564,
+    "E:t0p25": 0.06566410418599844
+  },
+  "python": "3.11.16",
+  "rss_before_bytes": 62521344,
+  "scipy": "1.17.1",
+  "sparse_hamiltonian_nnz": 114444,
+  "threads": {
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "total_wall_seconds": 172.7728762179613
+}

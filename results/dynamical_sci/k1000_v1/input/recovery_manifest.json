@@ -1,0 +1,53 @@
+{
+  "H_CC_bytes": 8000000,
+  "H_CC_nnz": 95916,
+  "H_CC_sha256": "b9c3f156b740f9bfa32af9e794a7c2ef513ac28ca0be67e1ca39d29b0917f93a",
+  "K_C": 1000,
+  "coefficient_array_sha256": "e255e19294cecddb29260b6921f4092729804cab960fbb8511d85f33c9029ba4",
+  "coefficient_file_sha256": "c1d4137bd2711390f5ad829b458ff87973a7fc00d6059f99e429fee61bfcfaa4",
+  "coefficient_hash_exact_match": false,
+  "coefficient_hash_note": "Raw coefficient hash differs, including global sign. Independent csr_numba and sparse_connected eigensolves have absolute vector overlap 1.0; energy/residual/H_CC and determinant hashes reproduce the frozen manifest.",
+  "coefficient_norm": 1.0,
+  "core_hash": "b5fda58727e63135567bae926624c60a11812367ebce81a79e6e3d9fd6f03f81",
+  "energy_Eh": -116.32894235281773,
+  "frozen_coefficient_sha256": "08942d162bd627e593db55ea1f8451a3c3207afb71c2f0fce1c9e684fb44417c",
+  "hamiltonian_sha256": "60910788e7f606a21c7bf704b6ca43710b5e7602a39ad507b331d5999ddd26ba",
+  "input_files": {
+    "coefficients": "core_coefficients.npy",
+    "core_manifest": "core_manifest.json",
+    "integrals": "results/fe2s2_classical/fe2s2_40q_rhf_basis.npz"
+  },
+  "iterations": 1,
+  "ordered_core_hash": "194eee3e31c832c95c843eb963142a756f2252e414cce597877c48cf02d7272c",
+  "reconstructed_energy_Eh": -116.32894235281775,
+  "reconstructed_selected_residual_norm_Eh": 1.8240348674885809e-13,
+  "schema_version": 1,
+  "search_size": 500,
+  "seed": 0,
+  "solver": {
+    "backend": "csr_numba",
+    "backend_version": "projected-backend-v1",
+    "numpy": "2.4.6",
+    "platform": "Linux-6.8.0-134-generic-x86_64-with-glibc2.39",
+    "python": "3.11.16",
+    "scipy": "1.17.1",
+    "tolerance": 1e-09
+  },
+  "source_branch": "2fe2s-quantum",
+  "source_commit": "7c6befc1c171e8edd656de28d1378df8946d43bf",
+  "source_manifest": "results/residual_hsqd/k1000_v1/science/core_manifest.json",
+  "source_manifest_sha256": "8dba1451de75996c8c559e59b91e2fcad045e5cb8dbfa4a0b3564d92aa2b4d40",
+  "source_method": "fixed_iteration_asci",
+  "status": "RECOVERED_FROZEN_K1000_STATE",
+  "verification": {
+    "absolute_coefficient_overlap": 1.0,
+    "all_determinants_sector_validated": true,
+    "independent_backend": "sparse_connected",
+    "independent_energy_Eh": -116.32894235281779,
+    "independent_residual_norm_Eh": 2.1464035704442114e-13,
+    "particle_sector": [
+      15,
+      15
+    ]
+  }
+}

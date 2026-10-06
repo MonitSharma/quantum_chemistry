@@ -1,0 +1,110 @@
+{
+  "review_date": "2026-09-27",
+  "classical_commit": "79b45f2c18a64c1abbcf00a426928160a3988de5",
+  "quantum_commit": "7c6befc1c171e8edd656de28d1378df8946d43bf",
+  "verification_scope": "Read-only reconstruction from committed JSON; no eigensolves or circuit jobs rerun",
+  "panels": {
+    "100": {
+      "X_Q_mean_mEh": -3.7353849043881837,
+      "X_Q_sample_sd_mEh": 0.7192787403542735,
+      "negative_count": 10,
+      "RC_mean_energy_Eh": -116.3589922956038
+    },
+    "250": {
+      "X_Q_mean_mEh": -5.060949952995486,
+      "X_Q_sample_sd_mEh": 0.5153304518143751,
+      "negative_count": 10,
+      "RC_mean_energy_Eh": -116.35915163570651
+    },
+    "500": {
+      "X_Q_mean_mEh": -4.969391909907017,
+      "X_Q_sample_sd_mEh": 0.5809011537495407,
+      "negative_count": 10,
+      "RC_mean_energy_Eh": -116.35954883371659
+    },
+    "1000": {
+      "X_Q_mean_mEh": -5.08827400866636,
+      "X_Q_sample_sd_mEh": 0.5272355020420688,
+      "negative_count": 10,
+      "RC_mean_energy_Eh": -116.36020472262796
+    }
+  },
+  "circuits": [
+    {
+      "seed": 20261001,
+      "count": 380,
+      "identical_two_layers": 380,
+      "max_support_reported": 16,
+      "max_givens_gates": 10
+    },
+    {
+      "seed": 20261002,
+      "count": 394,
+      "identical_two_layers": 394,
+      "max_support_reported": 16,
+      "max_givens_gates": 10
+    },
+    {
+      "seed": 20261003,
+      "count": 390,
+      "identical_two_layers": 390,
+      "max_support_reported": 16,
+      "max_givens_gates": 10
+    },
+    {
+      "seed": 20261004,
+      "count": 390,
+      "identical_two_layers": 390,
+      "max_support_reported": 16,
+      "max_givens_gates": 10
+    },
+    {
+      "seed": 20261005,
+      "count": 385,
+      "identical_two_layers": 385,
+      "max_support_reported": 16,
+      "max_givens_gates": 10
+    },
+    {
+      "seed": 20261006,
+      "count": 386,
+      "identical_two_layers": 386,
+      "max_support_reported": 16,
+      "max_givens_gates": 10
+    },
+    {
+      "seed": 20261007,
+      "count": 382,
+      "identical_two_layers": 382,
+      "max_support_reported": 16,
+      "max_givens_gates": 10
+    },
+    {
+      "seed": 20261008,
+      "count": 377,
+      "identical_two_layers": 377,
+      "max_support_reported": 16,
+      "max_givens_gates": 10
+    },
+    {
+      "seed": 20261009,
+      "count": 383,
+      "identical_two_layers": 383,
+      "max_support_reported": 16,
+      "max_givens_gates": 10
+    },
+    {
+      "seed": 20261010,
+      "count": 387,
+      "identical_two_layers": 387,
+      "max_support_reported": 16,
+      "max_givens_gates": 10
+    }
+  ],
+  "rows": 200,
+  "all_converged": true,
+  "maximum_recorded_projected_residual_Eh": 6.094476127380275e-13,
+  "all_returned_B": true,
+  "one_spin_dimension": 15504,
+  "joint_sector_dimension": 240374016
+}

@@ -9,10 +9,14 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
+import json
 import logging
 import os
 import re
 import shutil
+import subprocess
+import sys
 import time
 from dataclasses import dataclass
 from pathlib import Path
@@ -82,6 +86,7 @@ def parse_args() -> argparse.Namespace:
             "overnight",
             "overnight_deep",
             "hpc_forward",
+            "n2_production_v1",
         ),
         default="laptop",
     )
@@ -107,6 +112,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--compute-observables", action="store_true")
     parser.add_argument("--sample-csfs", type=int, default=0)
     parser.add_argument(
+        "--post-run-replay",
+        action="store_true",
+        help="Automatically replay each retained checkpoint after its DMRG run",
+    )
+    parser.add_argument(
         "--max-rss-before-next-bond-gib",
         type=float,
         default=None,
@@ -117,6 +127,11 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--no-resume", action="store_true")
     parser.add_argument("--force", action="store_true")
+    parser.add_argument(
+        "--allow-profile-override",
+        action="store_true",
+        help="Allow CLI values to override the frozen production profile",
+    )
     parser.add_argument("--iprint", type=int, default=1)
     return parser.parse_args()
 
@@ -158,7 +173,62 @@ def profile_settings(name: str) -> CurveProfile:
         # It deliberately omits the costly reverse schedule; convergence of
         # the measured variational states is the primary gate.
         return CurveProfile((250, 500, 1000, 1500, 2000), (), 32.0)
+    if name == "n2_production_v1":
+        # Phase-2 production baseline: forward-only, measured on the HPC node,
+        # with no blind high-M escalation before the representation and memory gates.
+        return CurveProfile((250, 500, 1000, 1500, 2000), (), 32.0)
     raise ValueError(name)
+
+
+def load_frozen_production_profile() -> dict[str, object]:
+    path = Path(__file__).resolve().parents[2] / "research/n2/phase2/production/n2_production_v1.json"
+    with path.open(encoding="utf-8") as handle:
+        return json.load(handle)
+
+
+def profile_hash(profile: dict[str, object]) -> str:
+    encoded = json.dumps(profile, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(encoded).hexdigest()
+
+
+def enforce_production_profile(args: argparse.Namespace) -> dict[str, object] | None:
+    if args.profile != "n2_production_v1":
+        return None
+    frozen = load_frozen_production_profile()
+    sweeps = frozen["sweeps"]
+    davidson = frozen["davidson"]
+    rss_gate = frozen["rss_safety_gate"]
+    expected = {
+        "orderings": [str(frozen["orbital_ordering"])],
+        "threads": int(frozen["threads"]),
+        "seeds": [int(frozen["seed"])],
+        "point_group": str(frozen["point_group"]),
+        "min_sweeps": int(sweeps["minimum"]),
+        "max_sweeps": int(sweeps["maximum"]),
+        "zero_noise_sweeps": int(sweeps["zero_noise_sweeps"]),
+        "energy_tol": float(davidson["energy_tolerance"]),
+        "davidson_tol": float(davidson["final_threshold"]),
+        "early_davidson_tol": float(davidson["early_threshold"]),
+        "max_rss_before_next_bond_gib": float(rss_gate["launch_ceiling_gib"]),
+    }
+    conflicts = []
+    for key, value in expected.items():
+        actual = getattr(args, key)
+        if isinstance(value, float):
+            matches = abs(float(actual) - value) <= max(1e-15, abs(value) * 1e-12)
+        else:
+            matches = actual == value
+        if not matches:
+            conflicts.append(f"{key}: CLI={actual!r}, profile={value!r}")
+    if conflicts and not args.allow_profile_override:
+        raise SystemExit(
+            "n2_production_v1 CLI conflicts with the frozen profile; "
+            "use --allow-profile-override only for an explicitly non-production run:\n"
+            + "\n".join(f"  - {item}" for item in conflicts)
+        )
+    for key, value in expected.items():
+        setattr(args, key, value)
+    return frozen
 
 
 def setup_logging(results_dir: Path) -> logging.Logger:
@@ -277,10 +347,18 @@ def write_curve_csv(path: Path, rows: Iterable[dict[str, object]]) -> None:
 
 def main() -> int:
     args = parse_args()
+    frozen_profile = enforce_production_profile(args)
     configure_threads(args.threads)
     results_dir = args.results_dir.expanduser().resolve()
     logger = setup_logging(results_dir)
     profile = profile_settings(args.profile)
+    frozen_profile_sha = profile_hash(frozen_profile) if frozen_profile else None
+    if frozen_profile is not None:
+        profile = CurveProfile(
+            tuple(int(value) for value in frozen_profile["bond_dimension_schedule"]),
+            tuple(int(value) for value in frozen_profile["reverse_schedule"]),
+            float(frozen_profile["stack_memory_gib"]),
+        )
 
     allowed_orderings = {"none", "fiedler", "gaopt"}
     invalid = [item for item in args.orderings if item.lower() not in allowed_orderings]
@@ -294,6 +372,7 @@ def main() -> int:
         "schema_version": 2,
         "instance": "n2_14e_28o_ccpvdz",
         "profile": args.profile,
+        "profile_sha256": profile_hash(frozen_profile) if frozen_profile else None,
         "started_unix": time.time(),
         "runs": [],
         "best_curve": [],
@@ -337,12 +416,51 @@ def main() -> int:
                         max_peak_rss_gib_before_next_stage=(
                             args.max_rss_before_next_bond_gib
                         ),
+                        experiment_profile_sha256=frozen_profile_sha,
                         resume=not args.no_resume,
                         skip_if_complete=not args.force,
                         compute_observables=args.compute_observables,
                         sample_csf_count=args.sample_csfs,
                         iprint=args.iprint,
                     )
+                    if args.post_run_replay and result.completed_bond_dimensions:
+                        replay_dir = run_dir / "retained_checkpoint_replay"
+                        replay = subprocess.run(
+                            [
+                                sys.executable,
+                                str(Path(__file__).resolve().with_name("run_n2_analysis.py")),
+                                "--results-dir", str(run_dir),
+                                "--replay-only",
+                                "--out-dir", str(replay_dir),
+                            ],
+                            check=False,
+                            capture_output=True,
+                            text=True,
+                        )
+                        if replay.returncode != 0:
+                            result.warnings.append(
+                                f"post-run retained-checkpoint replay failed (exit {replay.returncode})"
+                            )
+                        else:
+                            replay_report_path = replay_dir / "REPLAY_REPORT.json"
+                            result.analysis_files["retained_checkpoint_replay"] = str(
+                                replay_report_path
+                            )
+                            try:
+                                with replay_report_path.open(encoding="utf-8") as handle:
+                                    replay_report = json.load(handle)
+                                result.replayed_checkpoint_energy = replay_report.get(
+                                    "replayed_checkpoint_energy"
+                                )
+                                result.replay_tolerance_eh = replay_report.get(
+                                    "replay_tolerance_eh"
+                                )
+                                result.energy_match = replay_report.get("energy_match")
+                            except (OSError, json.JSONDecodeError) as exc:
+                                result.warnings.append(
+                                    f"could not load post-run replay metadata ({exc!r})"
+                                )
+                        result.save(checkpoint)
                     entry = {
                         "bond_length_angstrom": bond,
                         "ordering": ordering,
@@ -351,6 +469,14 @@ def main() -> int:
                         "converged": result.converged,
                         "final_variational_energy": result.final_variational_energy,
                         "latest_variational_energy": result.latest_variational_energy,
+                        "persisted_checkpoint_energy": result.persisted_checkpoint_energy,
+                        "replayed_checkpoint_energy": result.replayed_checkpoint_energy,
+                        "replay_tolerance_eh": result.replay_tolerance_eh,
+                        "energy_match": result.energy_match,
+                        "optimization_converged": result.optimization_converged,
+                        "representation_converged": result.representation_converged,
+                        "git_sha": result.git_sha,
+                        "config_hash": result.config_hash,
                         "extrapolated_energy": (
                             result.extrapolation.energy_at_zero_discarded_weight
                             if result.extrapolation and result.extrapolation.accepted

@@ -1,0 +1,93 @@
+{
+  "status": "EQUIVALENCE_PASSED",
+  "parent_fcidump": "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump",
+  "parent_fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+  "core_fcidump_sha256": "dc5ea1a4a0016078d1536f5ee49dd163bc6b488ad1c9190ce9cbb612a82d90be",
+  "canonical_orbitals": [
+    2,
+    3,
+    7,
+    11,
+    13,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "site_to_canonical": [
+    3,
+    2,
+    18,
+    17,
+    19,
+    16,
+    12,
+    13,
+    9,
+    10,
+    8,
+    5,
+    4,
+    6,
+    7,
+    1,
+    14,
+    11,
+    0,
+    15
+  ],
+  "environment_orbitals": [
+    0,
+    1,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    12,
+    14
+  ],
+  "environment_occupied_doubly": [
+    0,
+    1,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    12,
+    14
+  ],
+  "environment_empty": [],
+  "environment_closure": {
+    "max_abs_occupation_deviation": 0.41288123456238823,
+    "rms_occupation_deviation": 0.21230804971932163,
+    "squared_deviation": 0.45074707975621947,
+    "threshold": 0.25,
+    "passes": false
+  },
+  "norb": 10,
+  "nelec": 10,
+  "nalpha": 5,
+  "nbeta": 5,
+  "ecore_effective": -100.67049329635876,
+  "equivalence": {
+    "passed": true,
+    "max_diagonal_error_eh": 1.7053025658242404e-13,
+    "max_offdiagonal_error_eh": 7.979727989493313e-17,
+    "single_elements_checked": 10,
+    "double_elements_checked": 4,
+    "tolerance_eh": 1e-10
+  },
+  "construction": "frozen closed-shell environment; h_eff_pq=h_pq+sum_i(2(pq|ii)-(pi|iq)); E_core=E0+2 sum_i h_ii+sum_ij(2(ii|jj)-(ij|ji))",
+  "repository_start_sha": "371698cd60242d18bd20dad70bc52dc679771d77",
+  "production_code_sha": "8601f0601a69b0ccf75b9d2b87b49d7d8545b6f1",
+  "software": {
+    "numpy": "2.4.6",
+    "pyscf": "2.14.0"
+  },
+  "oracle_gate": "NO_GO"
+}

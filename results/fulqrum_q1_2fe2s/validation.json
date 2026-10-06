@@ -1,0 +1,182 @@
+{
+  "arm_a_top_10000_sha256": "b95fcf07f271cd76c9cc976394e15d49886c162ae6fcbf6900397339f7e9f6f9",
+  "core_coefficients_file_sha256": "c1d4137bd2711390f5ad829b458ff87973a7fc00d6059f99e429fee61bfcfaa4",
+  "core_coefficients_norm": 1.0,
+  "core_coefficients_note": "The historical manifest's recorded coefficient digest differs from the currently committed file; the adjacent recovery manifest records the recovered vector as unit-overlap with an independent sparse_connected solve. The committed core_coefficients.npy specified by this protocol is used verbatim.",
+  "core_energy_manifest_Eh": -116.32894235281775,
+  "core_hash": "b5fda58727e63135567bae926624c60a11812367ebce81a79e6e3d9fd6f03f81",
+  "core_size": 1000,
+  "frozen_energy_check": "PASS",
+  "fulqrum": {
+    "fermionic_terms": 233000,
+    "git_sha": "3a7bfa0be2f3a8d25c569354ef5333e3e24c8d1d",
+    "operator_build_peak_rss_bytes": 243245056,
+    "operator_build_seconds": 0.6757460879161954,
+    "operator_width": 40,
+    "qubit_terms": 233000,
+    "sqd_hpc_sha": "8ede7ac5857166597da01f700c21dbe502509f61",
+    "version": "0.4.5"
+  },
+  "hamiltonian_path": "/home/hclau/quantum_chemistry/results/fe2s2_classical/fe2s2_40q_rhf_basis.npz",
+  "hamiltonian_sha256": "60910788e7f606a21c7bf704b6ca43710b5e7602a39ad507b331d5999ddd26ba",
+  "k1000_reproduction": {
+    "K": 1000,
+    "absolute_wavefunction_overlap": 1.0,
+    "arm_a_list_sha256": "b95fcf07f271cd76c9cc976394e15d49886c162ae6fcbf6900397339f7e9f6f9",
+    "determinant_set_hash": "b5fda58727e63135567bae926624c60a11812367ebce81a79e6e3d9fd6f03f81",
+    "determinants_unique": true,
+    "energy_difference_Fulqrum_minus_existing_Eh": 8.526512829121202e-14,
+    "existing": {
+      "backend": "existing sparse_connected (build_sparse_hamiltonian + solve_sparse_ground_state)",
+      "build_workers": 18,
+      "eigensolve_seconds": 0.11182793974876404,
+      "energy_Eh": -116.32894235281776,
+      "hamiltonian_build_seconds": 45.39918228983879,
+      "matrix_bytes": 1154996,
+      "matrix_nnz": 95916,
+      "ncv": 200,
+      "peak_rss_bytes": 568786944,
+      "raw_connected_candidates": 7875000,
+      "residual_norm_Eh": 1.5474188743992289e-13,
+      "stored_off_diagonal_elements": 47458,
+      "total_seconds": 45.511010229587555
+    },
+    "fulqrum": {
+      "backend": "matrix_free",
+      "eigensolve_seconds": 75.50215150415897,
+      "energy_Eh": -116.32894235281768,
+      "matrix_bytes": null,
+      "matrix_nnz": null,
+      "ncv": 200,
+      "operator_groups": 46170,
+      "peak_rss_bytes": 569450496,
+      "representation_conversion_seconds": 0.0,
+      "residual_norm_Eh": 3.4893402821244986e-14,
+      "subspace_build_seconds": 0.7340751206502318
+    },
+    "hamiltonian_sha256": "60910788e7f606a21c7bf704b6ca43710b5e7602a39ad507b331d5999ddd26ba",
+    "max_abs_coefficient_difference_after_global_sign": 3.082256672115591e-14,
+    "ordered_determinant_hash": "194eee3e31c832c95c843eb963142a756f2252e414cce597877c48cf02d7272c",
+    "overlap_gate_preferred": true,
+    "status": "PASS",
+    "support_source": "frozen historical K=1000 core + prefix of frozen Stage 2b Arm A top-10000 residual/two-hop list",
+    "thread_and_numa_environment": {
+      "CORE_ORACLE_WORKERS": "18",
+      "FQ_BLK": "64 (upstream default unless overridden)",
+      "FQ_LADDER_WIDTH": "2 (upstream default unless overridden)",
+      "MKL_NUM_THREADS": "1",
+      "NUMBA_NUM_THREADS": "18",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_DYNAMIC": "FALSE",
+      "OMP_NUM_THREADS": "18",
+      "OMP_PLACES": "cores",
+      "OMP_PROC_BIND": "close",
+      "OPENBLAS_NUM_THREADS": "1",
+      "cpu_affinity": [
+        0
+      ],
+      "exact_argv": [
+        "scripts/fulqrum_q1/run_benchmark.py",
+        "--phase",
+        "validate",
+        "--root",
+        ".",
+        "--out",
+        "results/fulqrum_q1_2fe2s"
+      ],
+      "exact_command": null,
+      "fulqrum": "0.4.5",
+      "host": "LHC-104-070",
+      "numpy": "2.4.6",
+      "platform": "Linux-6.8.0-134-generic-x86_64-with-glibc2.39",
+      "python": "3.11.16 (main, Aug 14 2026, 15:35:36) [Clang 22.1.3 ]",
+      "scipy": "1.17.1"
+    }
+  },
+  "matrix_element_parity": {
+    "categories": {
+      "alpha_double": {
+        "max_abs_error_Eh": 1.3877787807814457e-17,
+        "mean_abs_error_Eh": 6.649773324577761e-18,
+        "pairs_checked": 12
+      },
+      "alpha_single": {
+        "max_abs_error_Eh": 9.367506770274758e-17,
+        "mean_abs_error_Eh": 2.1665973413501998e-17,
+        "pairs_checked": 12
+      },
+      "beta_double": {
+        "max_abs_error_Eh": 1.3877787807814457e-17,
+        "mean_abs_error_Eh": 6.649773324577761e-18,
+        "pairs_checked": 12
+      },
+      "beta_single": {
+        "max_abs_error_Eh": 2.6020852139652106e-16,
+        "mean_abs_error_Eh": 3.590516194547829e-17,
+        "pairs_checked": 12
+      },
+      "diagonal": {
+        "max_abs_error_Eh": 1.4210854715202004e-13,
+        "mean_abs_error_Eh": 6.394884621840902e-14,
+        "pairs_checked": 12
+      },
+      "disconnected": {
+        "max_abs_error_Eh": 0.0,
+        "mean_abs_error_Eh": 0.0,
+        "pairs_checked": 12
+      },
+      "opposite_spin_double": {
+        "max_abs_error_Eh": 1.3877787807814457e-17,
+        "mean_abs_error_Eh": 4.915049848600954e-18,
+        "pairs_checked": 12
+      }
+    },
+    "existing_dense_build_seconds": 5.8123674755916,
+    "fulqrum_qop_groups": 46170,
+    "fulqrum_subspace_initialization_seconds": 0.4018431641161442,
+    "interpretation": "Parity indices mapped through Fulqrum get_n_th_bitstring; operator built directly from SHA-verified NPZ integrals.",
+    "matrix_build_peak_rss_bytes": 413937664,
+    "maximum_absolute_error_Eh": 1.4210854715202004e-13,
+    "status": "PASS",
+    "tolerance_Eh": 1e-10
+  },
+  "ordered_core_hash": "194eee3e31c832c95c843eb963142a756f2252e414cce597877c48cf02d7272c",
+  "process_peak_rss_bytes": 558342144,
+  "schema_version": 1,
+  "starting_repository_commit": "871fd7c9837e4669609912fdec4672d14e576e14",
+  "status": "PASS",
+  "thread_and_numa_environment": {
+    "CORE_ORACLE_WORKERS": "18",
+    "FQ_BLK": "64 (upstream default unless overridden)",
+    "FQ_LADDER_WIDTH": "2 (upstream default unless overridden)",
+    "MKL_NUM_THREADS": "1",
+    "NUMBA_NUM_THREADS": "18",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_DYNAMIC": "FALSE",
+    "OMP_NUM_THREADS": "18",
+    "OMP_PLACES": "cores",
+    "OMP_PROC_BIND": "close",
+    "OPENBLAS_NUM_THREADS": "1",
+    "cpu_affinity": [
+      0
+    ],
+    "exact_argv": [
+      "scripts/fulqrum_q1/run_benchmark.py",
+      "--phase",
+      "validate",
+      "--root",
+      ".",
+      "--out",
+      "results/fulqrum_q1_2fe2s"
+    ],
+    "exact_command": null,
+    "fulqrum": "0.4.5",
+    "host": "LHC-104-070",
+    "numactl_memory_nodes": "0",
+    "numactl_physical_cpu_set": "0-17",
+    "numpy": "2.4.6",
+    "platform": "Linux-6.8.0-134-generic-x86_64-with-glibc2.39",
+    "python": "3.11.16 (main, Aug 14 2026, 15:35:36) [Clang 22.1.3 ]",
+    "scipy": "1.17.1"
+  }
+}

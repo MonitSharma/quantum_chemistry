@@ -28,6 +28,26 @@
             "best_known_literature": {"type": "object"},
             "our_best_certified": {"type": "object"},
             "our_best_exploratory": {"type": "object"},
+            "geometries": {
+              "type": "object",
+              "minProperties": 9,
+              "additionalProperties": {
+                "type": "object",
+                "required": ["geometry_angstrom", "hamiltonian_id", "fcidump_sha256", "NORB", "NELEC", "MS2", "our_best_variational"],
+                "properties": {
+                  "geometry_angstrom": {"type": "number"},
+                  "hamiltonian_id": {"type": "string"},
+                  "fcidump_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+                  "NORB": {"type": "integer"},
+                  "NELEC": {"type": "integer"},
+                  "MS2": {"type": "integer"},
+                  "external_hci": {"type": "object"},
+                  "external_hivqe": {"type": "object"},
+                  "our_best_variational": {"type": "object"}
+                },
+                "additionalProperties": true
+              }
+            },
             "current_state": {"type": "string", "minLength": 1},
             "current_blocker": {"type": "string"},
             "next_experiment": {"type": "string"},

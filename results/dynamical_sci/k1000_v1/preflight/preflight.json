@@ -1,0 +1,319 @@
+{
+  "Hamiltonian_SHA256": "60910788e7f606a21c7bf704b6ca43710b5e7602a39ad507b331d5999ddd26ba",
+  "arm_A_wall_seconds": 521.9494467349723,
+  "arm_start_core_hashes": {
+    "A_residual_two_hop": "b5fda58727e63135567bae926624c60a11812367ebce81a79e6e3d9fd6f03f81",
+    "B_determinant_ensemble": "b5fda58727e63135567bae926624c60a11812367ebce81a79e6e3d9fd6f03f81",
+    "C_coherent_packets": "b5fda58727e63135567bae926624c60a11812367ebce81a79e6e3d9fd6f03f81",
+    "D_static_joint": "b5fda58727e63135567bae926624c60a11812367ebce81a79e6e3d9fd6f03f81",
+    "E_phase_scrambled": "b5fda58727e63135567bae926624c60a11812367ebce81a79e6e3d9fd6f03f81"
+  },
+  "arms": {
+    "A_residual_two_hop": {
+      "beam_size": 10,
+      "candidate_count": 10,
+      "core_hash": "b5fda58727e63135567bae926624c60a11812367ebce81a79e6e3d9fd6f03f81",
+      "core_size": 1000,
+      "direct_residual_norm": 0.22183624737246976,
+      "ranking_rule": "signed_direct_plus_beam_first_order_amplitude_EN_v1",
+      "top10": [
+        {
+          "alpha": 65533,
+          "beta": 32767,
+          "score": 0.005897025864204474
+        },
+        {
+          "alpha": 32767,
+          "beta": 65533,
+          "score": 0.00589701596548802
+        },
+        {
+          "alpha": 556031,
+          "beta": 32767,
+          "score": 0.0029745323940202646
+        },
+        {
+          "alpha": 32767,
+          "beta": 556031,
+          "score": 0.002974406369418052
+        },
+        {
+          "alpha": 159743,
+          "beta": 32767,
+          "score": 0.0026699593268827712
+        },
+        {
+          "alpha": 32767,
+          "beta": 159743,
+          "score": 0.002669712550025997
+        },
+        {
+          "alpha": 96255,
+          "beta": 32767,
+          "score": 0.0010353087878903753
+        },
+        {
+          "alpha": 32767,
+          "beta": 96255,
+          "score": 0.0010352792891404439
+        },
+        {
+          "alpha": 294399,
+          "beta": 32767,
+          "score": 0.0006947687942389939
+        },
+        {
+          "alpha": 32767,
+          "beta": 294399,
+          "score": 0.0006933481765925974
+        }
+      ]
+    },
+    "B_determinant_ensemble": {
+      "core_hash": "b5fda58727e63135567bae926624c60a11812367ebce81a79e6e3d9fd6f03f81",
+      "core_probability_mass": 0.9999929832510698,
+      "core_size": 1000,
+      "distribution_basis_size": 1010,
+      "external_probability_mass": 7.016748929392101e-06,
+      "metadata": {
+        "chunk_size": 100,
+        "coherence": "initial determinant-basis density is diagonal",
+        "times": [
+          0.1
+        ]
+      },
+      "probability_sum": 1.0,
+      "top10_novel": [
+        {
+          "alpha": 32767,
+          "beta": 556031,
+          "probability": 1.1889025507255704e-06
+        },
+        {
+          "alpha": 556031,
+          "beta": 32767,
+          "probability": 1.1888963378316753e-06
+        },
+        {
+          "alpha": 159743,
+          "beta": 32767,
+          "probability": 9.176000349817883e-07
+        },
+        {
+          "alpha": 32767,
+          "beta": 159743,
+          "probability": 9.175974881164481e-07
+        },
+        {
+          "alpha": 65533,
+          "beta": 32767,
+          "probability": 6.383340622889486e-07
+        },
+        {
+          "alpha": 32767,
+          "beta": 65533,
+          "probability": 6.383340303821684e-07
+        },
+        {
+          "alpha": 294399,
+          "beta": 32767,
+          "probability": 3.989416844579899e-07
+        },
+        {
+          "alpha": 32767,
+          "beta": 294399,
+          "probability": 3.9893732694867996e-07
+        },
+        {
+          "alpha": 32767,
+          "beta": 96255,
+          "probability": 3.646158508672607e-07
+        },
+        {
+          "alpha": 96255,
+          "beta": 32767,
+          "probability": 3.645895627915719e-07
+        }
+      ]
+    },
+    "C_coherent_packets": {
+      "core_hash": "b5fda58727e63135567bae926624c60a11812367ebce81a79e6e3d9fd6f03f81",
+      "core_probability_mass": 0.999987719014234,
+      "core_size": 1000,
+      "distribution_basis_size": 1010,
+      "external_probability_mass": 1.2280985766050027e-05,
+      "metadata": {
+        "packet_size": 8,
+        "times": [
+          0.1
+        ]
+      },
+      "probability_sum": 1.0,
+      "top10_novel": [
+        {
+          "alpha": 556031,
+          "beta": 32767,
+          "probability": 2.292240141387234e-06
+        },
+        {
+          "alpha": 32767,
+          "beta": 556031,
+          "probability": 2.021073745376317e-06
+        },
+        {
+          "alpha": 65533,
+          "beta": 32767,
+          "probability": 1.8075163915494285e-06
+        },
+        {
+          "alpha": 32767,
+          "beta": 65533,
+          "probability": 1.7686016628576693e-06
+        },
+        {
+          "alpha": 32767,
+          "beta": 159743,
+          "probability": 1.1633541122519124e-06
+        },
+        {
+          "alpha": 159743,
+          "beta": 32767,
+          "probability": 1.1032196481907645e-06
+        },
+        {
+          "alpha": 96255,
+          "beta": 32767,
+          "probability": 5.509402718873385e-07
+        },
+        {
+          "alpha": 32767,
+          "beta": 294399,
+          "probability": 5.442635949545177e-07
+        },
+        {
+          "alpha": 294399,
+          "beta": 32767,
+          "probability": 5.197726627171927e-07
+        },
+        {
+          "alpha": 32767,
+          "beta": 96255,
+          "probability": 5.100035348776543e-07
+        }
+      ]
+    },
+    "D_static_joint": {
+      "core_hash": "b5fda58727e63135567bae926624c60a11812367ebce81a79e6e3d9fd6f03f81",
+      "core_probability_mass": 0.999999999999998,
+      "core_size": 1000,
+      "distribution_basis_size": 1000,
+      "external_probability_mass": 0.0,
+      "metadata": {
+        "probability_rule": "normalized |c_i|^2"
+      },
+      "probability_sum": 0.9999999999999998,
+      "top10_novel": []
+    },
+    "E_phase_scrambled": {
+      "core_hash": "b5fda58727e63135567bae926624c60a11812367ebce81a79e6e3d9fd6f03f81",
+      "core_probability_mass": 0.9999710625169991,
+      "core_size": 1000,
+      "distribution_basis_size": 1010,
+      "external_probability_mass": 2.893748300121787e-05,
+      "metadata": {
+        "dephasing_basis": "joint determinants",
+        "seed": 20260927,
+        "slices": 2,
+        "total_time": 0.1,
+        "trajectories": 8
+      },
+      "probability_sum": 1.0,
+      "top10_novel": [
+        {
+          "alpha": 32767,
+          "beta": 556031,
+          "probability": 5.504097421328589e-06
+        },
+        {
+          "alpha": 65533,
+          "beta": 32767,
+          "probability": 4.794328083509168e-06
+        },
+        {
+          "alpha": 556031,
+          "beta": 32767,
+          "probability": 4.400731042595696e-06
+        },
+        {
+          "alpha": 32767,
+          "beta": 65533,
+          "probability": 4.1394793513790024e-06
+        },
+        {
+          "alpha": 32767,
+          "beta": 159743,
+          "probability": 3.301679068444305e-06
+        },
+        {
+          "alpha": 159743,
+          "beta": 32767,
+          "probability": 3.1955859529437817e-06
+        },
+        {
+          "alpha": 96255,
+          "beta": 32767,
+          "probability": 1.0327480911579362e-06
+        },
+        {
+          "alpha": 294399,
+          "beta": 32767,
+          "probability": 1.0075466196795958e-06
+        },
+        {
+          "alpha": 32767,
+          "beta": 294399,
+          "probability": 8.968360609363517e-07
+        },
+        {
+          "alpha": 32767,
+          "beta": 96255,
+          "probability": 6.644513092434409e-07
+        }
+      ]
+    }
+  },
+  "coefficient_file_sha256": "c1d4137bd2711390f5ad829b458ff87973a7fc00d6059f99e429fee61bfcfaa4",
+  "command": "nohup env MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /home/hclau/quantum_chemistry/.venv/bin/python -u scripts/dynamical_sci/run_k1000_preflight.py",
+  "core_hash": "b5fda58727e63135567bae926624c60a11812367ebce81a79e6e3d9fd6f03f81",
+  "core_size": 1000,
+  "energy_Eh": -116.32894235281775,
+  "environment": {
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "nelec": [
+    15,
+    15
+  ],
+  "note": "Tiny deterministic plumbing preflight only. No confirmatory B={100,250,500,1000} panel run.",
+  "ordered_core_hash": "194eee3e31c832c95c843eb963142a756f2252e414cce597877c48cf02d7272c",
+  "peak_rss_before_bytes_linux": 66060288,
+  "peak_rss_bytes_linux": 834109440,
+  "phase_B_or_full_CAS_oracle_access": false,
+  "preflight_beam_size": 10,
+  "preflight_candidate_budget": 10,
+  "preflight_wall_seconds": 554.4486057143658,
+  "propagation_basis_size": 1010,
+  "propagation_matrix_nnz": 101092,
+  "propagation_time_au": [
+    0.1
+  ],
+  "schema_version": 1,
+  "selected_space_residual_norm_Eh": 1.8240348674885809e-13,
+  "shared_support_policy": "core plus Arm A top ten; plumbing preflight only, not a confirmatory support freeze",
+  "source_branch": "2fe2s-quantum",
+  "source_commit": "7c6befc1c171e8edd656de28d1378df8946d43bf",
+  "status": "K1000_TINY_PREFLIGHT_PASSED",
+  "system": "2fe2s_30e_20o"
+}

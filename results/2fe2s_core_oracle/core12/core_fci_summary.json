@@ -1,0 +1,49 @@
+{
+  "status": "COMPLETE",
+  "oracle_classification": "ORACLE_ONLY",
+  "core_fci_method": "PySCF direct_spin1",
+  "norb": 12,
+  "nelec": 14,
+  "nalpha": 7,
+  "nbeta": 7,
+  "ms2": 0,
+  "dimension": 627264,
+  "energy_eh": -116.30306855823433,
+  "solver_energy_eh": -116.30306855823451,
+  "residual_norm": 7.525079463435749e-08,
+  "solver_converged": [
+    true,
+    true,
+    true
+  ],
+  "conv_tol": 1e-11,
+  "conv_tol_residual": 1e-07,
+  "norm": 0.9999999999999996,
+  "s2": 5.617728504603292e-13,
+  "roots": [
+    {
+      "root": 0,
+      "energy_eh": -116.30306855823451,
+      "s2": 5.591083152012288e-13
+    },
+    {
+      "root": 1,
+      "energy_eh": -116.29927380604174,
+      "s2": 2.000000000003944
+    },
+    {
+      "root": 2,
+      "energy_eh": -116.29180117860437,
+      "s2": 5.999999999999565
+    }
+  ],
+  "wall_time_s": 117.8230574131012,
+  "peak_rss_kib": 1241496,
+  "vector_path": "results/2fe2s_core_oracle/core12/core_fci_vector.npy",
+  "vector_sha256": "b7b71317b1a5c21ffb6d13e8e9cc7715d2d73b4c3a2ae4c69035752ee0fd4403",
+  "ranked_configuration_count": 5000,
+  "ranked_manifest_sha256": "b65f4787358c3dc4d1e6c829b1c94567e9d9eef4e0399e884fbeebf3f1bb94d6",
+  "ranked_manifest_path": "results/2fe2s_core_oracle/core12/ranked_core_configurations.jsonl.gz",
+  "fresh_hamiltonian_action_replay_passed": true,
+  "fcidump_sha256": "8b8f6226bb8d77468fb629b9ce0c3b8e8f0571a4eeb2909729dfbbf1a1f44578"
+}

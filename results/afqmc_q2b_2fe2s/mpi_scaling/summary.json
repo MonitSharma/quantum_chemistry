@@ -1,0 +1,172 @@
+{
+  "MPI": "MPICH 4.1.2 (mpi4py-mpich 3.1.5)",
+  "decision": "8 ranks is fastest; 5.84x propagation speedup versus one rank and 1.66x versus four ranks. Sum of per-rank peak RSS stayed near 24-28 GiB; memory did not multiply with MPI ranks.",
+  "ipie": "0.7.1",
+  "physical_core_hours_scaling": 0.3375785866048601,
+  "placement": "Hydra -bind-to core -map-by numa; numactl CPU/memory node binding 0-3 for multi-node points; verified rank affinity in each record",
+  "results": [
+    {
+      "aggregate_peak_rss_bytes_sum": 25432166400,
+      "aggregate_peak_rss_gib_sum_of_rank_peaks": 23.685550689697266,
+      "blocks": 10,
+      "mpi_ranks": 1,
+      "parallel_efficiency_vs_1_rank": 1.0,
+      "peak_rank_rss_gib": 23.685550689697266,
+      "propagation_seconds": 228.02025246620178,
+      "propagation_seconds_per_tau": 912.0810098648071,
+      "propagation_speedup_vs_1_rank": 1.0,
+      "rank_affinities": [
+        [
+          0,
+          72
+        ]
+      ],
+      "rank_peak_rss_bytes": [
+        25432166400
+      ],
+      "steps_per_block": 5,
+      "tau": 0.25,
+      "total_walkers": 1024,
+      "walker_steps_per_second": 224.54145825309575,
+      "walkers_per_rank": 1024,
+      "wall_seconds": 239.16774654388428
+    },
+    {
+      "aggregate_peak_rss_bytes_sum": 25821360128,
+      "aggregate_peak_rss_gib_sum_of_rank_peaks": 24.048015594482422,
+      "blocks": 10,
+      "mpi_ranks": 2,
+      "parallel_efficiency_vs_1_rank": 0.9593695759517716,
+      "peak_rank_rss_gib": 12.029731750488281,
+      "propagation_seconds": 118.83858847618103,
+      "propagation_seconds_per_tau": 475.3543539047241,
+      "propagation_speedup_vs_1_rank": 1.9187391519035433,
+      "rank_affinities": [
+        [
+          0,
+          72
+        ],
+        [
+          18,
+          90
+        ]
+      ],
+      "rank_peak_rss_bytes": [
+        12916826112,
+        12904534016
+      ],
+      "steps_per_block": 5,
+      "tau": 0.25,
+      "total_walkers": 1024,
+      "walker_steps_per_second": 430.8364871757298,
+      "walkers_per_rank": 512,
+      "wall_seconds": 130.27961611747742
+    },
+    {
+      "aggregate_peak_rss_bytes_sum": 26576838656,
+      "aggregate_peak_rss_gib_sum_of_rank_peaks": 24.751609802246094,
+      "blocks": 10,
+      "mpi_ranks": 4,
+      "parallel_efficiency_vs_1_rank": 0.8776563761391073,
+      "peak_rank_rss_gib": 6.190166473388672,
+      "propagation_seconds": 64.95146012306213,
+      "propagation_seconds_per_tau": 259.80584049224854,
+      "propagation_speedup_vs_1_rank": 3.510625504556429,
+      "rank_affinities": [
+        [
+          0,
+          72
+        ],
+        [
+          18,
+          90
+        ],
+        [
+          36,
+          108
+        ],
+        [
+          54,
+          126
+        ]
+      ],
+      "rank_peak_rss_bytes": [
+        6646640640,
+        6642864128,
+        6643269632,
+        6644064256
+      ],
+      "steps_per_block": 5,
+      "tau": 0.25,
+      "total_walkers": 1024,
+      "walker_steps_per_second": 788.2809701736106,
+      "walkers_per_rank": 256,
+      "wall_seconds": 77.80635499954224
+    },
+    {
+      "aggregate_peak_rss_bytes_sum": 28058685440,
+      "aggregate_peak_rss_gib_sum_of_rank_peaks": 26.13168716430664,
+      "blocks": 10,
+      "mpi_ranks": 8,
+      "parallel_efficiency_vs_1_rank": 0.7302206205941959,
+      "peak_rank_rss_gib": 3.269123077392578,
+      "propagation_seconds": 39.0327672958374,
+      "propagation_seconds_per_tau": 156.1310691833496,
+      "propagation_speedup_vs_1_rank": 5.841764964753567,
+      "rank_affinities": [
+        [
+          0,
+          72
+        ],
+        [
+          18,
+          90
+        ],
+        [
+          36,
+          108
+        ],
+        [
+          54,
+          126
+        ],
+        [
+          1,
+          73
+        ],
+        [
+          19,
+          91
+        ],
+        [
+          37,
+          109
+        ],
+        [
+          55,
+          127
+        ]
+      ],
+      "rank_peak_rss_bytes": [
+        3509522432,
+        3504013312,
+        3508928512,
+        3506171904,
+        3508797440,
+        3504652288,
+        3510194176,
+        3506405376
+      ],
+      "steps_per_block": 5,
+      "tau": 0.25,
+      "total_walkers": 1024,
+      "walker_steps_per_second": 1311.7184239576104,
+      "walkers_per_rank": 128,
+      "wall_seconds": 50.541314125061035
+    }
+  ],
+  "same_work": "K=1000, seed=2711, dt=0.005, five steps/block, 10 blocks (50 steps, tau 0.25)",
+  "selected_ranks": 8,
+  "threads": "OMP_NUM_THREADS=1, MKL_NUM_THREADS=1, OPENBLAS_NUM_THREADS=1, NUMBA_NUM_THREADS=1",
+  "walkers": "1024 global; ipie API takes walkers per rank"
+}

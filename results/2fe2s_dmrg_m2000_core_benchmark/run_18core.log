@@ -1,0 +1,30 @@
+
+Sweep =    0 | Direction = backward | Bond dimension = 2000 | Noise =  0.00e+00 | Dav threshold =  1.00e-09
+Time elapsed =    264.715 | E =    -116.6054551671 | DW = 3.59282e-06
+
+BENCHMARK_SWEEP {"sweep": 1, "target_M": 2000, "actual_bond_dimension": 2000, "ritz_energy_eh": -116.6054551670513, "direct_persisted_mps_energy_eh": -116.60545516705106, "norm": 1.0000000000000016, "discarded_weight": 3.5928199097540552e-06, "dmrg_wall_time_s": 283.1430638069287, "direct_energy_eval_wall_time_s": 68.61882436461747, "sweep_end_to_end_s": 351.76188817154616}
+
+Sweep =    0 | Direction =  forward | Bond dimension = 2000 | Noise =  0.00e+00 | Dav threshold =  1.00e-09
+Time elapsed =    477.780 | E =    -116.6055309442 | DW = 1.10584e-05
+
+BENCHMARK_SWEEP {"sweep": 2, "target_M": 2000, "actual_bond_dimension": 2000, "ritz_energy_eh": -116.60553094423075, "direct_persisted_mps_energy_eh": -116.60553094423054, "norm": 1.000000000000002, "discarded_weight": 1.1058447545527197e-05, "dmrg_wall_time_s": 549.0455875704065, "direct_energy_eval_wall_time_s": 69.17432759609073, "sweep_end_to_end_s": 618.2199151664972}
+Traceback (most recent call last):
+  File "/home/hclau/quantum_chemistry/results/2fe2s_dmrg_m2000_core_benchmark/run_one_benchmark.py", line 80, in <module>
+    outfile.write_text(json.dumps(outdata,indent=2)+'\n')
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hclau/.local/share/uv/python/cpython-3.11.16-linux-x86_64-gnu/lib/python3.11/json/__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+  File "/home/hclau/.local/share/uv/python/cpython-3.11.16-linux-x86_64-gnu/lib/python3.11/json/encoder.py", line 202, in encode
+    chunks = list(chunks)
+             ^^^^^^^^^^^^
+  File "/home/hclau/.local/share/uv/python/cpython-3.11.16-linux-x86_64-gnu/lib/python3.11/json/encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/home/hclau/.local/share/uv/python/cpython-3.11.16-linux-x86_64-gnu/lib/python3.11/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/home/hclau/.local/share/uv/python/cpython-3.11.16-linux-x86_64-gnu/lib/python3.11/json/encoder.py", line 439, in _iterencode
+    o = _default(o)
+        ^^^^^^^^^^^
+  File "/home/hclau/.local/share/uv/python/cpython-3.11.16-linux-x86_64-gnu/lib/python3.11/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type set is not JSON serializable

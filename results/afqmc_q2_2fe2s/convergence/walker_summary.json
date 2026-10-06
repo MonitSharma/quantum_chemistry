@@ -1,0 +1,211 @@
+{
+  "complete_runs": 18,
+  "decision": {
+    "criteria": "both K=1 and K=100 neighbor energies agree within max(0.5 mEh, 2 combined SE); choose smallest stable population only after all four adjacent comparisons are available; no E_ref accessed",
+    "minimum_walker_count_meeting_neighbor_stability": 256,
+    "status": "WALKER_STABLE",
+    "tests": [
+      {
+        "K": 1,
+        "absolute_mean_difference_Eh": 0.0017627923856764482,
+        "acceptance_limit_Eh": 0.016936273598144994,
+        "consistent": true,
+        "family": "reoptimized_topK",
+        "walkers_high": 512,
+        "walkers_low": 256
+      },
+      {
+        "K": 1,
+        "absolute_mean_difference_Eh": 0.0005828133861029983,
+        "acceptance_limit_Eh": 0.016008553183464818,
+        "consistent": true,
+        "family": "reoptimized_topK",
+        "walkers_high": 1024,
+        "walkers_low": 512
+      },
+      {
+        "K": 100,
+        "absolute_mean_difference_Eh": 0.0011952652730116142,
+        "acceptance_limit_Eh": 0.007968352426609494,
+        "consistent": true,
+        "family": "reoptimized_topK",
+        "walkers_high": 512,
+        "walkers_low": 256
+      },
+      {
+        "K": 100,
+        "absolute_mean_difference_Eh": 0.00030416446411152265,
+        "acceptance_limit_Eh": 0.007562829105610481,
+        "consistent": true,
+        "family": "reoptimized_topK",
+        "walkers_high": 1024,
+        "walkers_low": 512
+      }
+    ]
+  },
+  "phase": "walkers",
+  "summaries": [
+    {
+      "K": 1,
+      "between_seed_se_Eh": 0.0010787455470593987,
+      "combined_se_Eh": 0.006186729259730693,
+      "dt": 0.005,
+      "family": "reoptimized_topK",
+      "mean_Eh": -116.29075864604378,
+      "n_seeds": 3,
+      "seed_means_Eh": [
+        -116.28900892965537,
+        -116.29054036870845,
+        -116.29272663976755
+      ],
+      "seed_se_Eh": [
+        0.010656210848282636,
+        0.011504289256556935,
+        0.009386364677529782
+      ],
+      "seeds": [
+        702,
+        703,
+        701
+      ],
+      "walkers": 256,
+      "wall_seconds_sum": 495.05978512763977,
+      "within_seed_se_Eh": 0.006091955923831639
+    },
+    {
+      "K": 1,
+      "between_seed_se_Eh": 0.0014234397914072504,
+      "combined_se_Eh": 0.005782190062130257,
+      "dt": 0.005,
+      "family": "reoptimized_topK",
+      "mean_Eh": -116.28899585365811,
+      "n_seeds": 3,
+      "seed_means_Eh": [
+        -116.28902416933748,
+        -116.2914470439046,
+        -116.28651634773225
+      ],
+      "seed_se_Eh": [
+        0.008658113599388471,
+        0.010852663475956195,
+        0.009482860014323644
+      ],
+      "seeds": [
+        701,
+        703,
+        702
+      ],
+      "walkers": 512,
+      "wall_seconds_sum": 963.7727353572845,
+      "within_seed_se_Eh": 0.005604243131310096
+    },
+    {
+      "K": 1,
+      "between_seed_se_Eh": 0.0007844818092935441,
+      "combined_se_Eh": 0.005534864211736137,
+      "dt": 0.005,
+      "family": "reoptimized_topK",
+      "mean_Eh": -116.28957866704421,
+      "n_seeds": 3,
+      "seed_means_Eh": [
+        -116.28997596840416,
+        -116.2906944930089,
+        -116.28806553971957
+      ],
+      "seed_se_Eh": [
+        0.009220535250908575,
+        0.009164670469932466,
+        0.01005804832278635
+      ],
+      "seeds": [
+        701,
+        703,
+        702
+      ],
+      "walkers": 1024,
+      "wall_seconds_sum": 1899.9278223514557,
+      "within_seed_se_Eh": 0.00547898805741033
+    },
+    {
+      "K": 100,
+      "between_seed_se_Eh": 0.0006385932286759072,
+      "combined_se_Eh": 0.0028953126216025374,
+      "dt": 0.005,
+      "family": "reoptimized_topK",
+      "mean_Eh": -116.36524190360105,
+      "n_seeds": 3,
+      "seed_means_Eh": [
+        -116.3652944435051,
+        -116.36411049401802,
+        -116.36632077328001
+      ],
+      "seed_se_Eh": [
+        0.0047951140045434364,
+        0.005195186312383479,
+        0.004668214396207279
+      ],
+      "seeds": [
+        702,
+        703,
+        701
+      ],
+      "walkers": 256,
+      "wall_seconds_sum": 610.5839712619781,
+      "within_seed_se_Eh": 0.00282401024521871
+    },
+    {
+      "K": 100,
+      "between_seed_se_Eh": 0.0006495300391178797,
+      "combined_se_Eh": 0.0027369371424737538,
+      "dt": 0.005,
+      "family": "reoptimized_topK",
+      "mean_Eh": -116.36404663832803,
+      "n_seeds": 3,
+      "seed_means_Eh": [
+        -116.36421906864796,
+        -116.36507548758492,
+        -116.36284535875122
+      ],
+      "seed_se_Eh": [
+        0.004161475881034815,
+        0.005156151998605273,
+        0.004440341868602875
+      ],
+      "seeds": [
+        701,
+        703,
+        702
+      ],
+      "walkers": 512,
+      "wall_seconds_sum": 1190.6448500156403,
+      "within_seed_se_Eh": 0.0026587470075462093
+    },
+    {
+      "K": 100,
+      "between_seed_se_Eh": 0.0003711037102831248,
+      "combined_se_Eh": 0.0026092663908299707,
+      "dt": 0.005,
+      "family": "reoptimized_topK",
+      "mean_Eh": -116.36435080279215,
+      "n_seeds": 3,
+      "seed_means_Eh": [
+        -116.36481893998923,
+        -116.36461552228975,
+        -116.36361794609742
+      ],
+      "seed_se_Eh": [
+        0.004440545320185604,
+        0.004309144826126219,
+        0.004663454335319262
+      ],
+      "seeds": [
+        701,
+        703,
+        702
+      ],
+      "walkers": 1024,
+      "wall_seconds_sum": 2340.8927853107452,
+      "within_seed_se_Eh": 0.0025827413990814024
+    }
+  ]
+}

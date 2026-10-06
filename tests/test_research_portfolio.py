@@ -2,6 +2,14 @@ from pathlib import Path
 import hashlib
 import json
 
+import numpy as np
+
+from chemistry.validate.dmrg import (
+    DMRGResult,
+    _resume_compatible,
+    _run_stage_with_best_checkpoint,
+)
+
 
 ROOT = Path(__file__).resolve().parents[1]
 PROGRAMMES = ("2fe2s", "n2", "4fe4s")
@@ -17,6 +25,7 @@ N2_FIGURES = (
 PRIMARY_2FE_FIGURES = (
     "energy_ladder.png",
     "convergence_to_final_energy.png",
+    "dmrg_discarded_weight.png",
     "representation_size_vs_error.png",
     "sampler_closeout.png",
     "resources_vs_error.png",
@@ -132,3 +141,151 @@ def test_documentation_quality_gate_passes():
     from scripts.reporting.validate_docs import main
 
     assert main() == 0
+
+
+def test_n2_phase2_canonical_geometry_contract_and_profile():
+    state = json.loads((ROOT / "results/project_state/CANONICAL_STATUS.json").read_text(encoding="utf-8"))
+    n2 = state["systems"]["n2"]
+    expected = {"0.80A", "0.90A", "1.00A", "1.10A", "1.20A", "1.50A", "2.00A", "2.50A", "3.00A"}
+    assert set(n2["geometries"]) == expected
+    assert all(record["NORB"] == 28 and record["NELEC"] == 14 and record["MS2"] == 0 for record in n2["geometries"].values())
+    reference = json.loads((ROOT / "benchmarks/reference_results/N2_QAT_REFERENCE.json").read_text(encoding="utf-8"))
+    assert set(reference["geometries"]) == expected
+    profile = json.loads((ROOT / "research/n2/phase2/production/n2_production_v1.json").read_text(encoding="utf-8"))
+    assert profile["profile_name"] == "n2_production_v1"
+    assert profile["bond_dimension_schedule"] == [250, 500, 1000, 1500, 2000]
+    assert profile["rss_safety_gate"]["required"] is True
+
+
+def test_n2_phase2_provenance_is_explicitly_unresolved():
+    audit = json.loads((ROOT / "results/n2_phase2/provenance/FCIDUMP_PROVENANCE_AUDIT.json").read_text(encoding="utf-8"))
+    certificate = json.loads((ROOT / "research/n2/certificates/HAMILTONIAN_PROVENANCE_3P00.json").read_text(encoding="utf-8"))
+    assert audit["verdict"] == "NOT_ESTABLISHED"
+    assert certificate["verdict"] == "NOT_ESTABLISHED"
+
+
+def test_n2_retained_mps_replay_preserves_source_and_independent_values():
+    audit = json.loads((ROOT / "results/n2_phase2/retained_mps/3p00/RETAINED_MPS_AUDIT.json").read_text(encoding="utf-8"))
+    replay = json.loads((ROOT / audit["replay_summary"]).read_text(encoding="utf-8"))
+    assert audit["checkpoint_load"] == "PASS"
+    assert audit["energy_match"] == "FAIL"
+    assert replay["replayed_checkpoint_energy"] == audit["replayed_checkpoint_energy_eh"]
+    assert replay["fcidump_sha256"] == audit["fcidump_sha256"]
+    assert abs(replay["absolute_difference_eh"] - audit["absolute_difference_eh"]) < 1e-15
+
+
+def test_n2_phase2_reporter_reads_machine_result_records(tmp_path):
+    from scripts.reporting.build_n2_phase2_report import rows, render
+
+    source = ROOT / "results/n2_phase2/production/3p00/hpc_3p00_completed"
+    records = rows(source)
+    assert len(records) == 1
+    assert records[0]["fcidump_sha256"].startswith("ec6ce6")
+    assert "3.00" in render(records)
+
+
+def test_n2_replay_semantics_are_separate_from_checkpoint_load():
+    source = (ROOT / "chemistry/validate/run_n2_analysis.py").read_text(encoding="utf-8")
+    runner = (ROOT / "chemistry/validate/run_n2_curve.py").read_text(encoding="utf-8")
+    assert "--replay-only" in source
+    assert '"energy_match"' in source
+    assert "--post-run-replay" in runner
+    assert "retained_checkpoint_replay" in runner
+
+
+def test_n2_production_profile_is_executable_and_hashes_ordering():
+    runner = (ROOT / "chemistry/validate/run_n2_curve.py").read_text(encoding="utf-8")
+    dmrg = (ROOT / "chemistry/validate/dmrg.py").read_text(encoding="utf-8")
+    assert "load_frozen_production_profile" in runner
+    assert "--allow-profile-override" in runner
+    assert "ordering_sha256" in dmrg
+    profile = json.loads((ROOT / "research/n2/phase2/production/n2_production_v1.json").read_text(encoding="utf-8"))
+    assert profile["ordering_hash"] is not None
+
+
+def test_dmrg_stage_persists_each_new_best_ritz_state():
+    class FakeDriver:
+        def __init__(self):
+            self.energies = iter((-1.0, -2.0, -1.5))
+            self.copies = []
+
+        def dmrg(self, *args, **kwargs):
+            self.current = next(self.energies)
+
+        def get_dmrg_results(self):
+            return [250], [0.1], np.asarray([self.current])
+
+        def copy_mps(self, ket, tag):
+            self.copies.append(tag)
+
+    driver = FakeDriver()
+    records, best = _run_stage_with_best_checkpoint(
+        driver,
+        object(),
+        object(),
+        bond_dimension=250,
+        noises=[1e-4, 0.0, 0.0],
+        thresholds=[1e-6, 1e-9, 1e-9],
+        tol=1e-8,
+        iprint=0,
+        best_tag="KET_BEST",
+        best_energy=None,
+        copy_warnings=[],
+    )
+    assert [record.energy for record in records] == [-1.0, -2.0, -1.5]
+    assert best == -2.0
+    assert driver.copies == ["KET_BEST", "KET_BEST"]
+
+
+def test_dmrg_resume_allows_only_safe_schedule_extensions(tmp_path):
+    scratch = tmp_path / "scratch"
+    previous = DMRGResult(
+        schema_version=2,
+        run_id="fixture",
+        instance="n2_R_1.1000",
+        status="partial",
+        converged=False,
+        error_message=None,
+        traceback=None,
+        fcidump_path="fixture.fcidump",
+        fcidump_sha256="abc123",
+        config_hash="old",
+        symmetry="SU2",
+        point_group="c1",
+        n_sites=28,
+        n_electrons=14,
+        two_s=0,
+        multiplicity=1,
+        ecore=0.0,
+        orbital_symmetries=[0] * 28,
+        ordering_method="fiedler",
+        ordering_indices=list(range(28)),
+        requested_bond_dimensions=[250, 500],
+        completed_bond_dimensions=[250, 500],
+        reverse_bond_dimensions=[],
+        seed=1234,
+        n_threads=18,
+        scratch=str(scratch),
+        mps_tag="KET",
+    )
+    common = {
+        "fcidump_sha256": "abc123",
+        "symm": "SU2",
+        "point_group": "c1",
+        "reorder": "fiedler",
+        "ordering_indices": list(range(28)),
+        "seed": 1234,
+        "n_threads": 18,
+        "scratch_path": scratch.resolve(),
+        "mps_tag": "KET",
+        "reverse_dims": [],
+    }
+    assert _resume_compatible(
+        previous, forward_dims=[250, 500, 1000], **common
+    )
+    assert not _resume_compatible(
+        previous, forward_dims=[250, 1000], **common
+    )
+    assert not _resume_compatible(
+        previous, forward_dims=[250, 500, 1000], seed=7, **{k: v for k, v in common.items() if k != "seed"}
+    )

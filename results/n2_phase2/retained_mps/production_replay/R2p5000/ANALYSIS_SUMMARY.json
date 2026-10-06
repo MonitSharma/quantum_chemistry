@@ -1,0 +1,24 @@
+{
+  "config_hash": "96d4ae1d7d589f1e61ba80e141082456ecdf5f1a80340f8fa38626b29a0cc53b",
+  "csf_distribution": {
+    "captured_mps_weight": 0.9993237255857995,
+    "coefficient_cutoff": 0.0001,
+    "enumerated_csfs": 61413,
+    "path": "/home/hclau/quantum_chem/quantinuum-challenge-exec/results/n2_phase2/retained_mps/production_replay/R2p5000/mps_csf_distribution.npz",
+    "sampling_note": "Draws are from the normalized distribution of retained-MPS CSFs enumerated above the coefficient cutoff.",
+    "sampling_seed": 1234,
+    "weighted_draws": 0
+  },
+  "downfolded_spaces": {},
+  "fcidump_path": "/home/hclau/quantum_chem/weekend_budget_sqd/inputs/hamiltonians/n2_ccpvdz/n2_2-50_14e_28o.fcidump",
+  "fcidump_sha256": "373ed359a9f5d5fc040a6ae9ea1fe6b163ac7e26f50d9b1e9ff383ea6a69a88e",
+  "mps_tag": "KET",
+  "natural_orbitals": "/home/hclau/quantum_chem/quantinuum-challenge-exec/results/n2_phase2/retained_mps/production_replay/R2p5000/natural_orbital_coefficients.npy",
+  "one_pdm": "/home/hclau/quantum_chem/quantinuum-challenge-exec/results/n2_phase2/retained_mps/production_replay/R2p5000/one_pdm.npy",
+  "orbital_interaction_matrix": null,
+  "scratch": "/home/hclau/quantum_chem/quantinuum-challenge-exec/results/n2_phase2/production/n2_production_v1_full_curve_v2/R2p5000/fiedler_seed1234/scratch",
+  "source_result_json": "/home/hclau/quantum_chem/quantinuum-challenge-exec/results/n2_phase2/production/n2_production_v1_full_curve_v2/R2p5000/fiedler_seed1234/result.json",
+  "source_run_id": "n2_R_2.5000-1788346726-96d4ae1d7d",
+  "source_variational_energy": -108.96416623411407,
+  "warnings": []
+}

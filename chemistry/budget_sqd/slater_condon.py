@@ -255,6 +255,92 @@ def build_hamiltonian_matrix(
     return _build_H_matrix_numba(alpha_ints, beta_ints, norb, h1e, eri, ecore)
 
 
+@njit
+def _matrix_element_numba(a_i, b_i, a_j, b_j, norb, h1e, eri, ecore):
+    """One exact Slater-Condon element, in the same left/right orientation."""
+    if a_i == a_j and b_i == b_j:
+        oa=np.zeros(norb,dtype=np.int32); ob=np.zeros(norb,dtype=np.int32)
+        na=get_bit_positions(a_i,oa); nb=get_bit_positions(b_i,ob); value=ecore
+        for x in range(na):
+            p=oa[x]; value+=h1e[p,p]
+            for y in range(x+1,na):
+                q=oa[y]; value+=eri[p,p,q,q]-eri[p,q,p,q]
+        for x in range(nb):
+            p=ob[x]; value+=h1e[p,p]
+            for y in range(x+1,nb):
+                q=ob[y]; value+=eri[p,p,q,q]-eri[p,q,p,q]
+        for x in range(na):
+            for y in range(nb): value+=eri[oa[x],oa[x],ob[y],ob[y]]
+        return value
+    da=a_i^a_j; db=b_i^b_j; nda=popcount(da); ndb=popcount(db)
+    if nda+ndb==2:
+        if nda==2:
+            hs=np.zeros(norb,dtype=np.int32); get_bit_positions(da,hs); p,q=hs[0],hs[1]
+            if a_j&(np.uint64(1)<<np.uint64(p)): p,q=q,p
+            oa=np.zeros(norb,dtype=np.int32); ob=np.zeros(norb,dtype=np.int32)
+            na=get_bit_positions(a_i,oa); nb=get_bit_positions(b_i,ob)
+            val=h1e[p,q]
+            for z in range(na):
+                r=oa[z]
+                if r!=p: val+=eri[p,q,r,r]-eri[p,r,r,q]
+            for z in range(nb): val+=eri[p,q,ob[z],ob[z]]
+            return val*parity(a_i,p,q)
+        if ndb==2:
+            hs=np.zeros(norb,dtype=np.int32); get_bit_positions(db,hs); p,q=hs[0],hs[1]
+            if b_j&(np.uint64(1)<<np.uint64(p)): p,q=q,p
+            oa=np.zeros(norb,dtype=np.int32); ob=np.zeros(norb,dtype=np.int32)
+            na=get_bit_positions(a_i,oa); nb=get_bit_positions(b_i,ob)
+            val=h1e[p,q]
+            for z in range(nb):
+                r=ob[z]
+                if r!=p: val+=eri[p,q,r,r]-eri[p,r,r,q]
+            for z in range(na): val+=eri[p,q,oa[z],oa[z]]
+            return val*parity(b_i,p,q)
+    if nda+ndb==4:
+        if nda==4 and ndb==0:
+            hs=np.zeros(norb,dtype=np.int32); get_bit_positions(da,hs)
+            ih=np.zeros(2,dtype=np.int32); ph=np.zeros(2,dtype=np.int32); ni=0; np_=0
+            for z in range(4):
+                h=hs[z]
+                if a_i&(np.uint64(1)<<np.uint64(h)): ih[ni]=h; ni+=1
+                else: ph[np_]=h; np_+=1
+            return parity(a_i,ih[0],ih[1])*parity(a_j,ph[0],ph[1])*(eri[ih[0],ph[0],ih[1],ph[1]]-eri[ih[0],ph[1],ih[1],ph[0]])
+        if ndb==4 and nda==0:
+            hs=np.zeros(norb,dtype=np.int32); get_bit_positions(db,hs)
+            ih=np.zeros(2,dtype=np.int32); ph=np.zeros(2,dtype=np.int32); ni=0; np_=0
+            for z in range(4):
+                h=hs[z]
+                if b_i&(np.uint64(1)<<np.uint64(h)): ih[ni]=h; ni+=1
+                else: ph[np_]=h; np_+=1
+            return parity(b_i,ih[0],ih[1])*parity(b_j,ph[0],ph[1])*(eri[ih[0],ph[0],ih[1],ph[1]]-eri[ih[0],ph[1],ih[1],ph[0]])
+        if nda==2 and ndb==2:
+            ha=np.zeros(norb,dtype=np.int32); hb=np.zeros(norb,dtype=np.int32)
+            get_bit_positions(da,ha); get_bit_positions(db,hb); p,q=ha[0],ha[1]; r,s=hb[0],hb[1]
+            if a_j&(np.uint64(1)<<np.uint64(p)): p,q=q,p
+            if b_j&(np.uint64(1)<<np.uint64(r)): r,s=s,r
+            return parity(a_i,p,q)*parity(b_i,r,s)*eri[p,q,r,s]
+    return 0.0
+
+
+@njit(parallel=True)
+def _build_H_block_numba(left_a,left_b,right_a,right_b,norb,h1e,eri,ecore):
+    block=np.zeros((len(left_a),len(right_a)),dtype=np.float64)
+    for i in prange(len(left_a)):
+        for j in range(len(right_a)):
+            block[i,j]=_matrix_element_numba(left_a[i],left_b[i],right_a[j],right_b[j],norb,h1e,eri,ecore)
+    return block
+
+
+def build_hamiltonian_block(left_dets: Sequence[Determinant], right_dets: Sequence[Determinant],
+                            norb: int, h1e: np.ndarray, eri: np.ndarray, ecore: float,
+                            nelec: tuple[int,int] | None = None) -> np.ndarray:
+    """Build an exact rectangular projected-Hamiltonian block with compiled pair evaluation."""
+    _validate_common_sector(left_dets,norb,nelec); _validate_common_sector(right_dets,norb,nelec)
+    la=np.asarray([d.alpha for d in left_dets],dtype=np.uint64); lb=np.asarray([d.beta for d in left_dets],dtype=np.uint64)
+    ra=np.asarray([d.alpha for d in right_dets],dtype=np.uint64); rb=np.asarray([d.beta for d in right_dets],dtype=np.uint64)
+    return _build_H_block_numba(la,lb,ra,rb,norb,h1e,eri,ecore)
+
+
 def joint_hamiltonian_matvec(
     determinants: Sequence[Determinant],
     vector: np.ndarray,

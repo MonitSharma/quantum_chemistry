@@ -1,0 +1,54 @@
+{
+  "snapshot_utc": "2026-09-23T13:46:21.804526Z",
+  "note": "Terminal snapshot copied from production_result.json after M=4000 cycle convergence.",
+  "workflow_state": "cycle_converged",
+  "sweeps_completed": 10,
+  "consecutive_stable_cycles": 2,
+  "best_direct_energy_eh": -116.60560651330825,
+  "final_ritz_energy_eh": -116.60560710796017,
+  "final_discarded_weight": 2.756439889846804e-07,
+  "peak_rss_gib": 183.2830696105957,
+  "elapsed_s": 12924.438821399584,
+  "cycles": [
+    {
+      "cycle_end_sweep": 4,
+      "cycle_sweeps": [
+        3,
+        4
+      ],
+      "same_parity_delta_e_n_vs_n_minus_2_eh": 3.984371375054252e-07,
+      "same_parity_delta_e_n_minus_1_vs_n_minus_3_eh": 8.555025715395459e-06,
+      "stable": false
+    },
+    {
+      "cycle_end_sweep": 6,
+      "cycle_sweeps": [
+        5,
+        6
+      ],
+      "same_parity_delta_e_n_vs_n_minus_2_eh": 1.2693348594439158e-08,
+      "same_parity_delta_e_n_minus_1_vs_n_minus_3_eh": 6.331789847990876e-08,
+      "stable": false
+    },
+    {
+      "cycle_end_sweep": 8,
+      "cycle_sweeps": [
+        7,
+        8
+      ],
+      "same_parity_delta_e_n_vs_n_minus_2_eh": 1.986947495424829e-09,
+      "same_parity_delta_e_n_minus_1_vs_n_minus_3_eh": 4.740925874102686e-09,
+      "stable": true
+    },
+    {
+      "cycle_end_sweep": 10,
+      "cycle_sweeps": [
+        9,
+        10
+      ],
+      "same_parity_delta_e_n_vs_n_minus_2_eh": 1.788421855053457e-09,
+      "same_parity_delta_e_n_minus_1_vs_n_minus_3_eh": 1.6483312492709956e-09,
+      "stable": true
+    }
+  ]
+}

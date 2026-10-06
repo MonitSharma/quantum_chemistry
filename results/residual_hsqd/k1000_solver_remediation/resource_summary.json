@@ -1,0 +1,33 @@
+{
+  "execution_gate": "PASS",
+  "full_science_panel_run_or_authorized": false,
+  "gate_conditions": {
+    "K1000_core_converged": true,
+    "K1000_hash_verified": true,
+    "K1100_converged": true,
+    "K1500_converged": true,
+    "K2000_converged": true,
+    "all_probe_residuals_le_1e-9": true,
+    "conservative_full_study_s": 10512.087493748404,
+    "expected_full_study_s": 817.9921969356947,
+    "full_study_within_12h": true,
+    "hardware_provider_cloud_calls": 0,
+    "machine_RAM_bytes": 38654705664,
+    "numerical_equivalence_pass": true,
+    "oracle_access": false,
+    "peak_probe_RSS_bytes": 187858944,
+    "process_memory_limit_bytes": 8589934592
+  },
+  "historical_hold_commit": "81972ee",
+  "historical_hold_unchanged": true,
+  "implementation_sha256": {
+    "chemistry/budget_sqd/dynamic_sci.py": "5aeb6092097da3e26ba0fc15f5c1ce3b32ab2b52cea8e0fae03bdf4efe566d35",
+    "chemistry/budget_sqd/fixed_subspace_solver.py": "b7945e3bc86e81c3fc65fb8b85cc3d06aafc70e7461886dd027fceabd33ee31a",
+    "chemistry/budget_sqd/projected_solver_backends.py": "a53f64d190917ab9bbdf0727b852fc85cb7330143d6caa1fa3ceb17b5e2e3f8a",
+    "chemistry/budget_sqd/slater_condon.py": "1adc16e17d68d5c1a7f712d54c7b4e4654d573a4186ebf9b6c1978429b12448b",
+    "scripts/analysis/benchmark_projected_solver.py": "8d7b0dc90479f177f981d61ec5cd8c1a354f0115add30892526c25e685be8055",
+    "tests/test_projected_solver_backends.py": "993f263591c29b8ebb5f4e9f64cedf2627658e73bdf9f69df2bc2450ac7188ee"
+  },
+  "no_HPC_or_server_job": true,
+  "schema_version": 1
+}

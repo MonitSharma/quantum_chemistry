@@ -1,26 +1,26 @@
 # N₂ geometry records
 
-Each section describes one Hamiltonian instance in the nine-point dissociation family. Hashes are copied from the canonical geometry manifest. A missing value means that no promoted result is recorded for that geometry.
+Each section describes one Hamiltonian instance in the nine-point dissociation family. Hashes are copied from the canonical geometry manifest. Public QAT references are recorded for every geometry; a missing project value means that no promoted result is recorded.
 
 ## R = 0.80 Å
 
 - FCIDUMP SHA-256: `b746f4343e5ebd670ea05f7346448bde00e0bc88229e8a280c3dcfe61fb75d54`
 - Archived DMRG curve: `−108.6653887934 Ha` at `M=500`; discarded weight `2.2812e−6`.
-- QAT HCI, HI-VQE, and project TrimCI values: not recorded.
+- QAT HCI: `-108.6659613 Ha` ([issue #196](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/196)); QAT HI-VQE: `-108.6659061 Ha` ([issue #123](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/123)).
 - Status: geometry manifest present; no production certification.
 
 ## R = 0.90 Å
 
 - FCIDUMP SHA-256: `3c45f4fcfad72abc12c9bc450c880f23287dc714030a01f185c7581d302e61a4`
 - Archived DMRG curve: `−109.0622319704 Ha` at `M=500`; discarded weight `5.0085e−6`.
-- QAT HCI, HI-VQE, and project TrimCI values: not recorded.
+- QAT HCI: `-109.0626004 Ha` ([issue #195](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/195)); QAT HI-VQE: `-109.0625337 Ha` ([issue #122](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/122)).
 - Status: geometry manifest present; no production certification.
 
 ## R = 1.00 Å
 
 - FCIDUMP SHA-256: `1a5dcc82bb07fce1e4bcd2be8f52dfb6f15ae7e202e6a3b5ca0121012d882525`
 - Archived DMRG curve: `−109.2315256539 Ha` at `M=500`; discarded weight `1.2950e−5`.
-- QAT HCI, HI-VQE, and project TrimCI values: not recorded.
+- QAT HCI: `-109.2323757 Ha` ([issue #194](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/194)); QAT HI-VQE: `-109.2322559 Ha` ([issue #121](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/121)).
 - Status: geometry manifest present; no production certification.
 
 ## R = 1.10 Å
@@ -34,7 +34,7 @@ Each section describes one Hamiltonian instance in the nine-point dissociation f
 
 - FCIDUMP SHA-256: `56d5e824208aca5a665b3e2c2a174653b5fe85237a4ba23863d80f508a61023f`
 - Archived DMRG curve: `−109.2674326858 Ha` at `M=500`; discarded weight `1.8589e−5`.
-- QAT HCI, HI-VQE, and project TrimCI values: not recorded.
+- QAT HCI: `-109.2685746 Ha` ([issue #192](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/192)); QAT HI-VQE: `-109.2684836 Ha` ([issue #119](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/119)).
 - Status: geometry manifest present; no production certification.
 
 ## R = 1.50 Å
@@ -55,7 +55,7 @@ Each section describes one Hamiltonian instance in the nine-point dissociation f
 
 - FCIDUMP SHA-256: `373ed359a9f5d5fc040a6ae9ea1fe6b163ac7e26f50d9b1e9ff383ea6a69a88e`
 - Archived DMRG curve: `−108.9627323416 Ha` at `M=500`; discarded weight `1.5360e−5`.
-- QAT HCI, HI-VQE, and project TrimCI values: not recorded.
+- QAT HCI: `-108.9641991 Ha` ([issue #189](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/189)); QAT HI-VQE: `-108.9640293 Ha` ([issue #116](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/116)).
 - Status: geometry manifest present; no production certification.
 
 ## R = 3.00 Å

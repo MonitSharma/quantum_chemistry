@@ -1,0 +1,92 @@
+{
+  "checks": {
+    "both_finite": true,
+    "distinct_physical_core_sets": true,
+    "loaded_actual_dets_match_requested": true,
+    "no_population_instability": true,
+    "requested_global_walker_count_observed": true,
+    "same_K_total_walkers_seed_and_tau": true,
+    "same_initial_estimator_with_same_seed": true
+  },
+  "matched_settings": {
+    "K": 100,
+    "blocks": 2,
+    "dt": 0.005,
+    "seed": 2601,
+    "steps_per_block": 5,
+    "tau": 0.05,
+    "total_walkers": 64
+  },
+  "multi_rank": {
+    "energy_series_Eh": [
+      -116.32770897331379,
+      -116.3287635840163,
+      -116.32950325870226
+    ],
+    "global_weight_series": [
+      64.0,
+      62.676000130754915,
+      64.03607894180502
+    ],
+    "mpi_ranks": 2,
+    "population_control": {
+      "finite": true,
+      "fraction_blocks_over_20pct_deviation": 0.0,
+      "max_global_weight": 64.03607894180502,
+      "max_relative_deviation": 0.02068749795695446,
+      "mean_global_weight": 63.570693024186646,
+      "min_global_weight": 62.676000130754915,
+      "population_unstable": false
+    },
+    "rank_affinities": [
+      [
+        0,
+        72
+      ],
+      [
+        18,
+        90
+      ]
+    ],
+    "rank_peak_rss_bytes": [
+      557903872,
+      556642304
+    ],
+    "walkers_per_rank": 32
+  },
+  "note": "Post-initial stochastic trajectories may differ across ranks because random-number streams and ordering differ; exact trajectory equality was not required.",
+  "purpose": "MPI correctness smoke only; not part of equilibration statistics",
+  "serial": {
+    "energy_series_Eh": [
+      -116.32770897331378,
+      -116.32860895232558,
+      -116.32936443517517
+    ],
+    "global_weight_series": [
+      64.0,
+      62.68963579172532,
+      63.97998154064757
+    ],
+    "mpi_ranks": 1,
+    "population_control": {
+      "finite": true,
+      "fraction_blocks_over_20pct_deviation": 0.0,
+      "max_global_weight": 64.0,
+      "max_relative_deviation": 0.020474440754291834,
+      "mean_global_weight": 63.556539110790965,
+      "min_global_weight": 62.68963579172532,
+      "population_unstable": false
+    },
+    "rank_affinities": [
+      [
+        0,
+        72
+      ]
+    ],
+    "rank_peak_rss_bytes": [
+      753979392
+    ],
+    "walkers_per_rank": 64
+  },
+  "status": "PASS"
+}

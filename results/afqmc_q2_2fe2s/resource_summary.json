@@ -1,0 +1,51 @@
+{
+  "aggregated_single_process_wall_core_hours": 4.7164111144675145,
+  "binding_caveat": "Five earliest timestep runs record CPU affinity [0] but lack a numactl memory-policy field. Subsequent stages record explicit CPU and NUMA binding; no strict memory binding is inferred for those five.",
+  "completed_exploratory_runs": 42,
+  "cpu_affinity_and_binding_counts": [
+    {
+      "cpu_affinity": [
+        0
+      ],
+      "numa_binding": null,
+      "run_count": 5
+    },
+    {
+      "cpu_affinity": [
+        0
+      ],
+      "numa_binding": "numactl --physcpubind=0 --membind=0",
+      "run_count": 25
+    },
+    {
+      "cpu_affinity": [
+        18
+      ],
+      "numa_binding": "numactl --physcpubind=18 --membind=1",
+      "run_count": 6
+    },
+    {
+      "cpu_affinity": [
+        36
+      ],
+      "numa_binding": "numactl --physcpubind=36 --membind=2",
+      "run_count": 6
+    }
+  ],
+  "gpu_used": false,
+  "mpi_ranks": [
+    1
+  ],
+  "native_ipie_checkpoint": "Unavailable in this driver; restart only at family/K/dt/walker/seed unit boundaries.",
+  "openmp_threads": [
+    "1"
+  ],
+  "peak_rss_GiB": 6.17352294921875,
+  "peak_rss_bytes": 6628769792,
+  "wall_seconds_by_stage": {
+    "convergence_timestep": 7490.808977842331,
+    "convergence_walkers": 5346.464364051819,
+    "equilibration_tau10": 1407.0555028915405,
+    "equilibration_tau20": 2734.7511672973633
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "stage": "1-preflight",
+  "status": "RUNNING",
+  "parent_fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+  "phase_b_reference_eh": -116.60560912042881,
+  "phase_b_vector_sha256": "1afb972c2f3b8e255e9f55b8a9d095b30705511b1497741e9117817b39e2f347",
+  "core10_equivalence": "PASSED",
+  "core12_equivalence": "PASSED",
+  "equivalence_tolerance_eh": 1e-10,
+  "production_code_sha": "005975b15657729d7c91225195460089d7023df0",
+  "no_exact_core_fci_started": true
+}

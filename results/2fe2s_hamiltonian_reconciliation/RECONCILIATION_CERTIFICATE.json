@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "instance": "2fe_2s_30e_20o",
+  "status": "RESOLVED_SAME_HAMILTONIAN",
+  "verdict": "BYTE_IDENTICAL_AFTER_LINE_ENDING_NORMALIZATION",
+  "hashes": {
+    "lf_serialization": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+    "crlf_serialization": "e95634a81468b14253fb4810f0cab616edda9921e59cde93b90a931749ce3414"
+  },
+  "bytes": {
+    "lf": 959069,
+    "crlf": 981439,
+    "lines": 22370
+  },
+  "reproduction": "python3 -c \"import hashlib;b=open('results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump','rb').read();print(hashlib.sha256(b.replace(b'\\n',b'\\r\\n')).hexdigest())\"",
+  "numerical_comparison": {
+    "tool": "chemistry/validate/compare_fcidump.py",
+    "tolerance_eh": 0.0,
+    "verdict": "NUMERICALLY_IDENTICAL",
+    "h1_max_abs_diff": 0.0,
+    "eri_max_abs_diff": 0.0,
+    "ecore_abs_diff_eh": 0.0,
+    "ecore_eh": 0.0,
+    "report": "live_e95634_vs_dmrg_bd6ef.json"
+  },
+  "upstream_check": "QAT tracker at commit e4a922f447dbcc10a994a2a2ca8c86cf4a5989e1 serves the LF file (sha256 bd6ef...), confirmed by download on LHC-104-070, 2026-09-23.",
+  "root_cause": "The 'live' hash was recorded by scripts/weekend_budget_sqd/audit_qat_snapshot.py from a Windows checkout (C:\\Users\\monitsharma\\Downloads\\qat-live-audit), where git converted LF to CRLF; that CRLF copy was then used on the server.",
+  "consequences": [
+    "The FCI certificate (e95634) and the Block2 DMRG ladder (bd6ef) are on the same Hamiltonian; DMRG-to-FCI gaps are direct comparisons, not provisional.",
+    "QAT issue #239 (bd6ef) is directly comparable with the certified FCI result.",
+    "The 'ecore_eh = -8.95570250938335' entry for the live file in results/classical_record_campaign/2fe2s/HAMILTONIAN_PROVENANCE_AUDIT.json is a misparse: ECORE is 0.0 and -8.9557 is the h(20,20) integral.",
+    "Frozen certificates are left unedited; this file supersedes their 'not byte identical / not directly comparable' notes."
+  ],
+  "recommendation": "Pin Hamiltonians by the LF hash (or hash after normalizing line endings) and set .gitattributes '*.fcidump -text' to prevent recurrence."
+}

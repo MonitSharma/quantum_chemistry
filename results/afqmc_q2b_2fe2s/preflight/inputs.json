@@ -1,0 +1,84 @@
+{
+  "Cholesky_sha256": "3048c3b40ee7571a3c1d98b594a749cdf5bd041766ac10927106767ed8e5e3fb",
+  "Hamiltonian_sha256": "60910788e7f606a21c7bf704b6ca43710b5e7602a39ad507b331d5999ddd26ba",
+  "MPI_implementation": "MPICH 4.1.2 (mpi4py-mpich 3.1.5)",
+  "active_space": "CAS(30e,20o), 15 alpha / 15 beta",
+  "blocks_tau20": 800,
+  "branch": "2fe2s",
+  "dt": 0.005,
+  "global_walkers": 1024,
+  "input_reuse": "Existing Q2a Hamiltonian and trial files; no Hamiltonian rebuild or trial optimization",
+  "ipie_version": "0.7.1",
+  "nchol": 210,
+  "primary_seeds": [
+    2801,
+    2802,
+    2803
+  ],
+  "primary_trials": {
+    "100": {
+      "E_var_Eh": -116.3277089733142,
+      "K": 100,
+      "coefficient_entropy_nats": 1.7934541180712542,
+      "coefficient_norm": 1.0,
+      "delta_parent_Eh": 0.07876004672243653,
+      "energy_Eh": -116.32770897331388,
+      "energy_components_Eh": {
+        "one_body": -225.9013631833941,
+        "two_body": 109.57365421007991
+      },
+      "external_candidate_count": 411250,
+      "external_residual_Eh": 0.255635912592597,
+      "family": "reoptimized_topK",
+      "full_residual_Eh": 0.255635912592597,
+      "largest_abs_coefficient": 0.8377809553215088,
+      "loaded_trial": {
+        "actual_ndets": 100,
+        "ndets_density_mean_field": 100,
+        "ndets_trial_observables": 100,
+        "num_det_chunks": 1,
+        "requested_ndets": 100,
+        "support_sha256": "5692a1c8ef7cb20302011a624cd126e84688975a69d81e781a8eeb9e38191136"
+      },
+      "participation_ratio": 2.0183399463716305,
+      "projected_residual_Eh": 9.152447248286801e-14,
+      "support_sha256": "5692a1c8ef7cb20302011a624cd126e84688975a69d81e781a8eeb9e38191136",
+      "trial_file_sha256": "5e00a73ba1cc1a91c55f4dd58264ddc47cdee40380e490ded7359e572ccc6c43",
+      "variance_Eh2": 0.06534971980704989
+    },
+    "1000": {
+      "E_var_Eh": -116.38027447171825,
+      "K": 1000,
+      "coefficient_entropy_nats": 2.6296254161242145,
+      "coefficient_norm": 0.9999999999999999,
+      "delta_parent_Eh": 0.026194548318386524,
+      "energy_Eh": -116.38027447171983,
+      "energy_components_Eh": {
+        "one_body": -226.1742608967903,
+        "two_body": 109.79398642507186
+      },
+      "external_candidate_count": 2439566,
+      "external_residual_Eh": 0.21146422092592862,
+      "family": "reoptimized_topK",
+      "full_residual_Eh": 0.21146422092592862,
+      "largest_abs_coefficient": 0.7793980216801374,
+      "loaded_trial": {
+        "actual_ndets": 1000,
+        "ndets_density_mean_field": 1000,
+        "ndets_trial_observables": 1000,
+        "num_det_chunks": 1,
+        "requested_ndets": 1000,
+        "support_sha256": "d9d473df7cfde5885b19550ac93ad44f5898ed067e432655ea2284039ad94186"
+      },
+      "participation_ratio": 2.6860739672322698,
+      "projected_residual_Eh": 1.4848739344372738e-13,
+      "support_sha256": "d9d473df7cfde5885b19550ac93ad44f5898ed067e432655ea2284039ad94186",
+      "trial_file_sha256": "9f137df516b4c6f95b28943857d65ee8fdbfbea1893a716065d0660bb6ffd68e",
+      "variance_Eh2": 0.04471711673180995
+    }
+  },
+  "q2a_trial_family": "reoptimized_topK",
+  "reference_energy_read_for_q2b_decisions": false,
+  "starting_commit": "32746cbf60ee2229679ac29ed114e1eef98914ec",
+  "steps_per_block": 5
+}

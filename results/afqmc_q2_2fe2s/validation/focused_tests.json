@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "passed": 51,
+  "failed": 0,
+  "wall_seconds": 104.19,
+  "command": ".venv/bin/pytest -q tests/test_afqmc_q2_bridge.py tests/test_fulqrum_bridge.py tests/test_dynamic_sci.py tests/test_slater_condon_random.py",
+  "cpu_binding": "numactl --physcpubind=18 --membind=1",
+  "thread_environment": {
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "NUMBA_NUM_THREADS": "1"
+  },
+  "log": "results/afqmc_q2_2fe2s/diagnostics/focused_tests_final.log"
+}

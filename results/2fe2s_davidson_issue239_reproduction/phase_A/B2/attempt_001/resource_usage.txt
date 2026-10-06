@@ -1,0 +1,23 @@
+	Command being timed: "/home/hclau/quantum_chemistry/.venv-2fe2s-davidson-repro/bin/python /home/hclau/quantum_chem/reference/2fe2s-variational-benchmark/code/continue_fci_checkpointed.py /home/hclau/quantum_chemistry/results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump /home/hclau/quantum_chemistry/results/2fe2s_davidson_issue239_reproduction/phase_A/B1/attempt_001/fci_ritz_vector.npy /home/hclau/quantum_chemistry/results/2fe2s_davidson_issue239_reproduction/phase_A/B2/attempt_001"
+	User time (seconds): 21813.25
+	System time (seconds): 458.47
+	Percent of CPU this job got: 1968%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 18:51.15
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 74875404
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1427297
+	Voluntary context switches: 21465
+	Involuntary context switches: 30025
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 11267872
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

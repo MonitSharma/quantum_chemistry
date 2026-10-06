@@ -1,0 +1,65 @@
+{
+  "status": "COMPLETE_AND_CACHED",
+  "pid": 4172617,
+  "command": "nohup numactl --physcpubind=36-53 --membind=2 env OMP_NUM_THREADS=18 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMBA_NUM_THREADS=1 .venv/bin/python -u /tmp/precompute_2fe2s_core12_fci.py > results/2fe2s_core_oracle/core12_precompute.log 2>&1 < /dev/null &",
+  "script_sha256": "afb7138b9a37059e1b2b8c1c0a9e56f301945ee4e187e7bc845eae1117b06c28",
+  "core12_fcidump_sha256": "8b8f6226bb8d77468fb629b9ce0c3b8e8f0571a4eeb2909729dfbbf1a1f44578",
+  "parent_fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+  "numa_nodes": [
+    2
+  ],
+  "physical_cpu_ids": [
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53
+  ],
+  "environment": {
+    "OMP_NUM_THREADS": "18",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "NUMBA_NUM_THREADS": "1"
+  },
+  "stdout_log": "results/2fe2s_core_oracle/core12_precompute.log",
+  "started_unix": 1790300853.629221,
+  "finished_unix": 1790301065.9980092,
+  "fcidump_hash_verified": true,
+  "vector_sha256": "b7b71317b1a5c21ffb6d13e8e9cc7715d2d73b4c3a2ae4c69035752ee0fd4403",
+  "ranked_manifest_sha256": "b65f4787358c3dc4d1e6c829b1c94567e9d9eef4e0399e884fbeebf3f1bb94d6",
+  "fci": {
+    "method": "PySCF direct_spin1, 3 roots",
+    "dimension": 627264,
+    "norb": 12,
+    "nelec": [
+      7,
+      7
+    ],
+    "energy_eh": -116.30306855823433,
+    "solver_residual_norm": 7.525079463435749e-08,
+    "independent_replay_residual_norm": 7.525079467781528e-08,
+    "s2": 5.293543381412746e-13,
+    "norm": 0.9999999999999996,
+    "solver_replay_passed": true
+  },
+  "verification": {
+    "energy_match_eh": 0.0,
+    "vector_hash_matches": true,
+    "core_fcidump_hash_matches": true,
+    "ranked_manifest_hash_matches": true
+  },
+  "verification_command": "PySCF direct_spin1.absorb_h1e + contract_2e replay of cached vector; independently recomputed norm, Rayleigh energy, residual, S2 and hashes"
+}

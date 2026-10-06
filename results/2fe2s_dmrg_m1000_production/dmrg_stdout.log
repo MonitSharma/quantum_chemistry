@@ -1,0 +1,234 @@
+symmetrize error =  0.0
+integral symmetrize error =  0.0
+integral cutoff error =  0.0
+mpo terms =      86130
+
+Build MPO | Nsites =    20 | Nterms =      86130 | Algorithm = FastBIP | Cutoff = 1.00e-20
+ Site =     0 /    20 .. Mmpo =    13 DW = 0.00e+00 NNZ =       13 SPT = 0.0000 Tmvc = 0.005 T = 0.011
+ Site =     1 /    20 .. Mmpo =    46 DW = 0.00e+00 NNZ =       54 SPT = 0.9097 Tmvc = 0.006 T = 0.015
+ Site =     2 /    20 .. Mmpo =    84 DW = 0.00e+00 NNZ =     1059 SPT = 0.7259 Tmvc = 0.006 T = 0.019
+ Site =     3 /    20 .. Mmpo =   114 DW = 0.00e+00 NNZ =     1318 SPT = 0.8624 Tmvc = 0.007 T = 0.021
+ Site =     4 /    20 .. Mmpo =   152 DW = 0.00e+00 NNZ =     2024 SPT = 0.8832 Tmvc = 0.008 T = 0.024
+ Site =     5 /    20 .. Mmpo =   198 DW = 0.00e+00 NNZ =     2822 SPT = 0.9062 Tmvc = 0.009 T = 0.026
+ Site =     6 /    20 .. Mmpo =   252 DW = 0.00e+00 NNZ =     3665 SPT = 0.9265 Tmvc = 0.009 T = 0.029
+ Site =     7 /    20 .. Mmpo =   314 DW = 0.00e+00 NNZ =     4517 SPT = 0.9429 Tmvc = 0.011 T = 0.031
+ Site =     8 /    20 .. Mmpo =   384 DW = 0.00e+00 NNZ =     5361 SPT = 0.9555 Tmvc = 0.011 T = 0.032
+ Site =     9 /    20 .. Mmpo =   462 DW = 0.00e+00 NNZ =     6141 SPT = 0.9654 Tmvc = 0.011 T = 0.032
+ Site =    10 /    20 .. Mmpo =   384 DW = 0.00e+00 NNZ =    37518 SPT = 0.7885 Tmvc = 0.012 T = 0.061
+ Site =    11 /    20 .. Mmpo =   314 DW = 0.00e+00 NNZ =     5364 SPT = 0.9555 Tmvc = 0.004 T = 0.016
+ Site =    12 /    20 .. Mmpo =   252 DW = 0.00e+00 NNZ =     4524 SPT = 0.9428 Tmvc = 0.003 T = 0.012
+ Site =    13 /    20 .. Mmpo =   198 DW = 0.00e+00 NNZ =     3670 SPT = 0.9264 Tmvc = 0.002 T = 0.009
+ Site =    14 /    20 .. Mmpo =   152 DW = 0.00e+00 NNZ =     2833 SPT = 0.9059 Tmvc = 0.002 T = 0.007
+ Site =    15 /    20 .. Mmpo =   114 DW = 0.00e+00 NNZ =     2031 SPT = 0.8828 Tmvc = 0.001 T = 0.005
+ Site =    16 /    20 .. Mmpo =    84 DW = 0.00e+00 NNZ =     1331 SPT = 0.8610 Tmvc = 0.001 T = 0.003
+ Site =    17 /    20 .. Mmpo =    48 DW = 0.00e+00 NNZ =     1100 SPT = 0.7272 Tmvc = 0.000 T = 0.002
+ Site =    18 /    20 .. Mmpo =    14 DW = 0.00e+00 NNZ =       56 SPT = 0.9167 Tmvc = 0.000 T = 0.000
+ Site =    19 /    20 .. Mmpo =     1 DW = 0.00e+00 NNZ =       14 SPT = 0.0000 Tmvc = 0.000 T = 0.000
+Ttotal =      0.356 Tmvc-total = 0.106 MPO bond dimension =   462 MaxDW = 0.00e+00
+NNZ =        85415 SIZE =       977209 SPT = 0.9126
+
+Rank =     0 Ttotal =      0.359 MPO method = FastBipartite bond dimension =     462 NNZ =        85415 SIZE =       977209 SPT = 0.9126
+
+Sweep =    0 | Direction =  forward | Bond dimension =  500 | Noise =  1.00e-04 | Dav threshold =  1.00e-06
+Time elapsed =      7.445 | E =    -116.2221587012 | DW = 1.69621e-09
+
+ATTENTION: DMRG is not converged to desired tolerance of 1.00000e-08
+
+Sweep =    0 | Direction = backward | Bond dimension =  500 | Noise =  1.00e-04 | Dav threshold =  1.00e-06
+Time elapsed =     22.286 | E =    -116.4927033711 | DW = 1.92316e-04
+
+ATTENTION: DMRG is not converged to desired tolerance of 1.00000e-08
+
+Sweep =    0 | Direction =  forward | Bond dimension =  500 | Noise =  1.00e-04 | Dav threshold =  1.00e-06
+Time elapsed =     20.918 | E =    -116.5318445210 | DW = 1.37896e-04
+
+ATTENTION: DMRG is not converged to desired tolerance of 1.00000e-08
+
+Sweep =    0 | Direction = backward | Bond dimension =  500 | Noise =  1.00e-04 | Dav threshold =  1.00e-06
+Time elapsed =     15.885 | E =    -116.5351847409 | DW = 3.22432e-04
+
+ATTENTION: DMRG is not converged to desired tolerance of 1.00000e-08
+
+Sweep =    0 | Direction =  forward | Bond dimension =  500 | Noise =  1.00e-04 | Dav threshold =  1.00e-06
+Time elapsed =     16.951 | E =    -116.5352647476 | DW = 3.22612e-04
+
+ATTENTION: DMRG is not converged to desired tolerance of 1.00000e-08
+
+Sweep =    0 | Direction = backward | Bond dimension =  500 | Noise =  0.00e+00 | Dav threshold =  1.00e-09
+Time elapsed =     34.718 | E =    -116.5369213082 | DW = 3.90695e-04
+
+ATTENTION: DMRG is not converged to desired tolerance of 1.00000e-08
+
+Sweep =    0 | Direction =  forward | Bond dimension =  500 | Noise =  0.00e+00 | Dav threshold =  1.00e-09
+Time elapsed =     37.320 | E =    -116.5779763350 | DW = 4.34993e-04
+
+ATTENTION: DMRG is not converged to desired tolerance of 1.00000e-08
+
+Sweep =    0 | Direction = backward | Bond dimension =  500 | Noise =  0.00e+00 | Dav threshold =  1.00e-09
+Time elapsed =     23.769 | E =    -116.5958138664 | DW = 5.71614e-05
+
+ATTENTION: DMRG is not converged to desired tolerance of 1.00000e-08
+
+Sweep =    0 | Direction =  forward | Bond dimension =  500 | Noise =  0.00e+00 | Dav threshold =  1.00e-09
+Time elapsed =     22.438 | E =    -116.6000407170 | DW = 1.27920e-04
+
+ATTENTION: DMRG is not converged to desired tolerance of 1.00000e-08
+
+Sweep =    0 | Direction = backward | Bond dimension =  500 | Noise =  0.00e+00 | Dav threshold =  1.00e-09
+Time elapsed =     18.957 | E =    -116.6016625543 | DW = 2.07471e-04
+
+ATTENTION: DMRG is not converged to desired tolerance of 1.00000e-08
+
+Sweep =    0 | Direction =  forward | Bond dimension =  500 | Noise =  0.00e+00 | Dav threshold =  1.00e-09
+Time elapsed =     18.986 | E =    -116.6021950208 | DW = 2.29035e-04
+
+ATTENTION: DMRG is not converged to desired tolerance of 1.00000e-08
+
+Sweep =    0 | Direction = backward | Bond dimension =  500 | Noise =  0.00e+00 | Dav threshold =  1.00e-09
+Time elapsed =     16.965 | E =    -116.6026670207 | DW = 2.33566e-04
+
+ATTENTION: DMRG is not converged to desired tolerance of 1.00000e-08
+
+Sweep =    0 | Direction =  forward | Bond dimension =  500 | Noise =  0.00e+00 | Dav threshold =  1.00e-09
+Time elapsed =     17.577 | E =    -116.6027172443 | DW = 2.34481e-04
+
+ATTENTION: DMRG is not converged to desired tolerance of 1.00000e-08
+
+Sweep =    0 | Direction = backward | Bond dimension =  500 | Noise =  0.00e+00 | Dav threshold =  1.00e-09
+Time elapsed =     16.629 | E =    -116.6029627211 | DW = 2.39392e-04
+
+ATTENTION: DMRG is not converged to desired tolerance of 1.00000e-08
+
+Sweep =    0 | Direction =  forward | Bond dimension =  500 | Noise =  0.00e+00 | Dav threshold =  1.00e-09
+Time elapsed =     17.046 | E =    -116.6029783454 | DW = 2.39041e-04
+
+ATTENTION: DMRG is not converged to desired tolerance of 1.00000e-08
+
+Sweep =    0 | Direction = backward | Bond dimension =  500 | Noise =  0.00e+00 | Dav threshold =  1.00e-09
+Time elapsed =     16.171 | E =    -116.6030287989 | DW = 2.43858e-04
+
+ATTENTION: DMRG is not converged to desired tolerance of 1.00000e-08
+
+Sweep =    0 | Direction =  forward | Bond dimension =  500 | Noise =  0.00e+00 | Dav threshold =  1.00e-09
+Time elapsed =     16.851 | E =    -116.6030308024 | DW = 2.42750e-04
+
+ATTENTION: DMRG is not converged to desired tolerance of 1.00000e-08
+
+Sweep =    0 | Direction = backward | Bond dimension =  500 | Noise =  0.00e+00 | Dav threshold =  1.00e-09
+Time elapsed =     16.303 | E =    -116.6030436819 | DW = 2.39553e-04
+
+ATTENTION: DMRG is not converged to desired tolerance of 1.00000e-08
+
+Sweep =    0 | Direction =  forward | Bond dimension =  500 | Noise =  0.00e+00 | Dav threshold =  1.00e-09
+Time elapsed =     16.691 | E =    -116.6030448210 | DW = 2.39060e-04
+
+ATTENTION: DMRG is not converged to desired tolerance of 1.00000e-08
+
+Sweep =    0 | Direction = backward | Bond dimension =  500 | Noise =  0.00e+00 | Dav threshold =  1.00e-09
+Time elapsed =     16.288 | E =    -116.6030514810 | DW = 2.41222e-04
+
+ATTENTION: DMRG is not converged to desired tolerance of 1.00000e-08
+
+Sweep =    0 | Direction =  forward | Bond dimension = 1000 | Noise =  1.00e-05 | Dav threshold =  1.00e-06
+Time elapsed =     39.270 | E =    -116.6044885310 | DW = 7.76435e-06
+
+ATTENTION: DMRG is not converged to desired tolerance of 1.00000e-08
+
+Sweep =    0 | Direction = backward | Bond dimension = 1000 | Noise =  1.00e-05 | Dav threshold =  1.00e-06
+Time elapsed =     63.913 | E =    -116.6049852061 | DW = 6.27219e-05
+
+ATTENTION: DMRG is not converged to desired tolerance of 1.00000e-08
+
+Sweep =    0 | Direction =  forward | Bond dimension = 1000 | Noise =  1.00e-05 | Dav threshold =  1.00e-06
+Time elapsed =     60.404 | E =    -116.6050517723 | DW = 6.83590e-05
+
+ATTENTION: DMRG is not converged to desired tolerance of 1.00000e-08
+
+Sweep =    0 | Direction = backward | Bond dimension = 1000 | Noise =  1.00e-05 | Dav threshold =  1.00e-06
+Time elapsed =     58.548 | E =    -116.6051337584 | DW = 7.19220e-05
+
+ATTENTION: DMRG is not converged to desired tolerance of 1.00000e-08
+
+Sweep =    0 | Direction =  forward | Bond dimension = 1000 | Noise =  1.00e-05 | Dav threshold =  1.00e-06
+Time elapsed =     57.081 | E =    -116.6051358363 | DW = 7.27213e-05
+
+ATTENTION: DMRG is not converged to desired tolerance of 1.00000e-08
+
+Sweep =    0 | Direction = backward | Bond dimension = 1000 | Noise =  0.00e+00 | Dav threshold =  1.00e-09
+Time elapsed =     82.791 | E =    -116.6051453450 | DW = 7.43012e-05
+
+ATTENTION: DMRG is not converged to desired tolerance of 1.00000e-08
+
+Sweep =    0 | Direction =  forward | Bond dimension = 1000 | Noise =  0.00e+00 | Dav threshold =  1.00e-09
+Time elapsed =     81.139 | E =    -116.6051450578 | DW = 7.42695e-05
+
+ATTENTION: DMRG is not converged to desired tolerance of 1.00000e-08
+
+Sweep =    0 | Direction = backward | Bond dimension = 1000 | Noise =  0.00e+00 | Dav threshold =  1.00e-09
+Time elapsed =     79.192 | E =    -116.6051481141 | DW = 7.52376e-05
+
+ATTENTION: DMRG is not converged to desired tolerance of 1.00000e-08
+
+Sweep =    0 | Direction =  forward | Bond dimension = 1000 | Noise =  0.00e+00 | Dav threshold =  1.00e-09
+Time elapsed =     82.059 | E =    -116.6051477652 | DW = 7.50423e-05
+
+ATTENTION: DMRG is not converged to desired tolerance of 1.00000e-08
+
+Sweep =    0 | Direction = backward | Bond dimension = 1000 | Noise =  0.00e+00 | Dav threshold =  1.00e-09
+Time elapsed =     78.377 | E =    -116.6051490503 | DW = 7.53491e-05
+
+ATTENTION: DMRG is not converged to desired tolerance of 1.00000e-08
+
+Sweep =    0 | Direction =  forward | Bond dimension = 1000 | Noise =  0.00e+00 | Dav threshold =  1.00e-09
+Time elapsed =     81.910 | E =    -116.6051490488 | DW = 7.53266e-05
+
+ATTENTION: DMRG is not converged to desired tolerance of 1.00000e-08
+
+Sweep =    0 | Direction = backward | Bond dimension = 1000 | Noise =  0.00e+00 | Dav threshold =  1.00e-09
+Time elapsed =     78.570 | E =    -116.6051500752 | DW = 7.56956e-05
+
+ATTENTION: DMRG is not converged to desired tolerance of 1.00000e-08
+
+Sweep =    0 | Direction =  forward | Bond dimension = 1000 | Noise =  0.00e+00 | Dav threshold =  1.00e-09
+Time elapsed =     82.173 | E =    -116.6051500905 | DW = 7.56859e-05
+
+ATTENTION: DMRG is not converged to desired tolerance of 1.00000e-08
+
+Sweep =    0 | Direction = backward | Bond dimension = 1000 | Noise =  0.00e+00 | Dav threshold =  1.00e-09
+Time elapsed =     78.132 | E =    -116.6051506807 | DW = 7.58672e-05
+
+ATTENTION: DMRG is not converged to desired tolerance of 1.00000e-08
+
+Sweep =    0 | Direction =  forward | Bond dimension = 1000 | Noise =  0.00e+00 | Dav threshold =  1.00e-09
+Time elapsed =     82.482 | E =    -116.6051506898 | DW = 7.58638e-05
+
+ATTENTION: DMRG is not converged to desired tolerance of 1.00000e-08
+
+Sweep =    0 | Direction = backward | Bond dimension = 1000 | Noise =  0.00e+00 | Dav threshold =  1.00e-09
+Time elapsed =     78.499 | E =    -116.6051509740 | DW = 7.59486e-05
+
+ATTENTION: DMRG is not converged to desired tolerance of 1.00000e-08
+
+Sweep =    0 | Direction =  forward | Bond dimension = 1000 | Noise =  0.00e+00 | Dav threshold =  1.00e-09
+Time elapsed =     82.240 | E =    -116.6051509818 | DW = 7.59480e-05
+
+ATTENTION: DMRG is not converged to desired tolerance of 1.00000e-08
+
+Sweep =    0 | Direction = backward | Bond dimension = 1000 | Noise =  0.00e+00 | Dav threshold =  1.00e-09
+Time elapsed =     78.899 | E =    -116.6051511935 | DW = 7.60240e-05
+
+ATTENTION: DMRG is not converged to desired tolerance of 1.00000e-08
+
+Sweep =    0 | Direction =  forward | Bond dimension = 1000 | Noise =  0.00e+00 | Dav threshold =  1.00e-09
+Time elapsed =     82.469 | E =    -116.6051512007 | DW = 7.60240e-05
+
+ATTENTION: DMRG is not converged to desired tolerance of 1.00000e-08
+
+Sweep =    0 | Direction = backward | Bond dimension = 1000 | Noise =  0.00e+00 | Dav threshold =  1.00e-09
+Time elapsed =     79.642 | E =    -116.6051513728 | DW = 7.60931e-05
+
+ATTENTION: DMRG is not converged to desired tolerance of 1.00000e-08
+Traceback (most recent call last):
+  File "/home/hclau/quantum_chemistry/results/2fe2s_dmrg_m1000_production/run_production.py", line 51, in <module>
+    raise RuntimeError(f"DMRG did not meet the convergence gate: status={result.status}; see result.json")
+RuntimeError: DMRG did not meet the convergence gate: status=partial; see result.json

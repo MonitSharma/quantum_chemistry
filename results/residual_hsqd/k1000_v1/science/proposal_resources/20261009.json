@@ -1,0 +1,75 @@
+{
+  "families": {
+    "RC-HSQD-v1": {
+      "alpha_stream_hash": "f4756b132ebb06459c44fa12f6f4fb773e4ed522f32405a4b76ae9e0cfaf6983",
+      "beta_stream_hash": "eb1f51805cb1b01bcea31480d58b6ee81d78b2e23b599d4778f1ca914ebc08cf",
+      "proposal_hash": "92778c8886a56d9239acc14d3f72ce2662c01feae89039edc5685884e731282d",
+      "proposal_metadata": {
+        "gates_max": 10,
+        "gates_mean": 10.0,
+        "proposer_version": "RC-HSQD-v1",
+        "reference_circuit_count": 383,
+        "runtime_seconds": 0.5553599169943482,
+        "support_max": 16,
+        "support_mean": 16.0,
+        "total_spin_sector_shots": 1024,
+        "unique_alpha": 60,
+        "unique_beta": 55
+      },
+      "proposal_wall_seconds": 0.5555260828696191,
+      "support_shortfalls": 0,
+      "unique_alpha": 60,
+      "unique_beta": 55
+    },
+    "matched-feature-dephased-givens-v1": {
+      "alpha_stream_hash": "26137ef7c41d02f6c2d2e5e09228520b632c471da8e8b034bc74c17a71fb5485",
+      "beta_stream_hash": "096233c313c245002b3c293cbc4278de4046825d824753a2c5e1bc234941f4c5",
+      "proposal_hash": "c518496ad22be3048f5db47ed5e12b5ee0a2cd923d1ca594e7afe441b9ddbae1",
+      "proposal_metadata": {
+        "proposer_version": "matched-feature-dephased-givens-v1"
+      },
+      "proposal_wall_seconds": 0.40979299996979535,
+      "support_shortfalls": 0,
+      "unique_alpha": 176,
+      "unique_beta": 188
+    },
+    "matched-feature-spin-swap-v1": {
+      "alpha_stream_hash": "f083c19dbe6704101020cd40982b9a204057e3838c7ded86a6243652b1ff53b9",
+      "beta_stream_hash": "0c5f4ff8bb14d963b90218440e76258a1395eacf05a457d46f0cb2118d7c3289",
+      "proposal_hash": "3e0337357eb2cbd1ae9c421fda2bee46321f73a6e0829e08661b26bc3319eee9",
+      "proposal_metadata": {
+        "proposer_version": "matched-feature-spin-swap-v1"
+      },
+      "proposal_wall_seconds": 1.0679245409555733,
+      "support_shortfalls": 0,
+      "unique_alpha": 311,
+      "unique_beta": 293
+    },
+    "ordinary-half-space-v1": {
+      "alpha_stream_hash": "bf0a011cca99684ef44657bbb7e54b7c43d81dc8d98df1c5818e461b3aa3c7af",
+      "beta_stream_hash": "07c9c4b4b84bcf26f9fe215f6bdf0fcc70156b3aa1ed9fb7c479dd9b98f6187c",
+      "proposal_hash": "90b1bad45392d79bf91493bbea871b5f65fd2d5db5bd36e362ca65f40b3ab4d4",
+      "proposal_metadata": {
+        "proposer_version": "ordinary-half-space-v1"
+      },
+      "proposal_wall_seconds": 0.6406429170165211,
+      "support_shortfalls": 0,
+      "unique_alpha": 484,
+      "unique_beta": 486
+    },
+    "sector_random": {
+      "alpha_stream_hash": "8683a62b2c2b6bc7e4b43186a1fe332598e05f6f80aa0ac3672e91a658341915",
+      "beta_stream_hash": "05642fe7f925d34db1b5a65acd8535b403e5cb14236c64e7bfe2715706044264",
+      "proposal_hash": "67fc30b211e4c779d0c5b64f987772c94f5f19e0e7132c52812fff22186a473c",
+      "proposal_metadata": {
+        "proposer_version": "sector-random-v1"
+      },
+      "proposal_wall_seconds": 0.004585666814818978,
+      "support_shortfalls": 0,
+      "unique_alpha": 504,
+      "unique_beta": 504
+    }
+  },
+  "reference_manifest_hash": "070a53d966f21cf89db249301c0aa34d2d01c6f83e618ef106258f296cf7f31e",
+  "seed": 20261009
+}

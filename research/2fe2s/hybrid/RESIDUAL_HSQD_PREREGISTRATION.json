@@ -1,0 +1,96 @@
+{
+  "budgets_unique_novel_joint_determinants": [
+    100,
+    250,
+    500,
+    1000
+  ],
+  "core": {
+    "K_C": 1000,
+    "core_size": 1000,
+    "design_rationale": "Declared primary design scale; K_C=100 is engineering-only. K_C is not tuned from future proposer performance.",
+    "iterations": 1,
+    "method": "chemistry.budget_sqd.matched_proposal_baselines.generate_asci_proposals",
+    "search_size": 500,
+    "seed": 0
+  },
+  "decoder": {
+    "alpha_beta_pair_score": "f_alpha * f_beta",
+    "cap_rationale": "K_C=100 engineering decoded B=100 after at most 102 considered pairs (including core/duplicate skips). A cap of 20,000 is a computational ceiling 20 times the largest primary B, allowing 19,000 skips while bounding heap traversal; the decoder never materializes the Cartesian product. This cap was selected from deterministic engineering limits and support behavior, not energy outcomes.",
+    "pair_candidate_cap": 20000,
+    "tie_break": "alpha_first_seen,beta_first_seen,alpha_bits,beta_bits",
+    "version": "frequency-product-heap-v1"
+  },
+  "engineering_cost_gate": {
+    "K_C": 100,
+    "budgets": [
+      25,
+      50,
+      100
+    ],
+    "core_coefficients_sha256": "52f86f3fa15c4f61720f33aa8b44fbe05b9b7f64d58113482ac9c942bfb4e504",
+    "core_hash": "61d5f36f35a3181493d4a04eba9fab5508f1d5efc3cd25722dccb5e441c2c0b2",
+    "maximum_pairs_examined": 102,
+    "ordered_core_hash": "d54f0abf5d0841f9600ee7774a416cf3878a22b60b78d3431681af66b4ff2427",
+    "pair_candidate_cap": 20000,
+    "peak_process_rss_bytes": 240009216,
+    "primary_run_executed": false,
+    "samples_per_spin": 512
+  },
+  "execution_boundary": {
+    "K_C_1000_run_authorized_by_this_file": false,
+    "emulator_hqc": 0,
+    "physical_hqc": 0,
+    "provider_calls": 0,
+    "quantum_circuit": false
+  },
+  "experiment": "RC-HSQD offline algorithm-utility calibration",
+  "feature_definition": "Residual weights |r_D|^2 normalized by total; alpha/beta occupation marginals; within-spin pair occupancy moments; excitation-class weight using minimum excitation-rank core parent with deterministic ties.",
+  "feature_schema": "residual-features-v1",
+  "hamiltonian": {
+    "integral_npz": "results/fe2s2_classical/fe2s2_40q_rhf_basis.npz",
+    "integral_npz_sha256": "60910788e7f606a21c7bf704b6ca43710b5e7602a39ad507b331d5999ddd26ba",
+    "nelec": [
+      15,
+      15
+    ],
+    "norb": 20
+  },
+  "oracle_access": false,
+  "oracle_policy": "No full-CAS amplitudes, rankings, residual rankings, or support data enter core, features, proposer, decoder, tuning, stopping, or primary scores. Any retained-state diagnostics occur only after proposal manifests are immutable.",
+  "parent_protocol": "research/2fe2s/hybrid/QUANTUM_SENTINEL_PLAN.md",
+  "primary_metric": {
+    "G_M_B": "E(C)-E(C union D_M(B))",
+    "X_Q_B": "G_RC-HSQD(B)-G_matched-classical(B)",
+    "lower_energy_is_better": true
+  },
+  "proposers": {
+    "primary_classical_control": "matched_feature_classical / matched-feature-spin-swap-v1",
+    "quantum_proposer": "future residual-conditioned half-space proposer; not implemented",
+    "random_floor": "sector_random / sector-random-v1"
+  },
+  "schema_version": 1,
+  "seed_policy": {
+    "core_seed": 0,
+    "proposer_replicates": [
+      20261001,
+      20261002,
+      20261003
+    ],
+    "same_seeds_for_all_proposers": true
+  },
+  "source_sha256": {
+    "chemistry/budget_sqd/external_residual.py": "c027019914d386eae4cacc1fb9ab8d3601633a392aea731887abbaff5f1cdc0d",
+    "chemistry/budget_sqd/fixed_budget.py": "c5e790bc2683f260437eb7f5e2babd426896dfbc8f6eedf08210ad53a2e53ef7",
+    "chemistry/budget_sqd/fixed_subspace_solver.py": "23a549e2c9c10447825f0ae233a9a1bcdedf4c4a1fda35ef70c6d58d892f04d3",
+    "chemistry/budget_sqd/half_space.py": "f8565fb97b7dbbd2b1bcc591bef72a05366de131e2837872d78a171bbe9591b2",
+    "chemistry/budget_sqd/half_space_decoder.py": "662aa245396d44b502f28bdf98644f89675cb8776c663deae18ebc358e3b2a65",
+    "chemistry/budget_sqd/matched_feature_proposer.py": "a096aadee67fce24bd6a5a1d8d1f8a6be1cbad11f69c961213818acc68324a15",
+    "chemistry/budget_sqd/matched_proposal_baselines.py": "c94fdd7f8eb78fded2435aaf4c8851d2f04d4c0b322ef553455faf7a4af44168",
+    "chemistry/budget_sqd/residual_features.py": "65127dd8b01ca34a3229efb96e16220029e19ad0acd3042cf1ea7b02ca577c8f",
+    "research/2fe2s/hybrid/RESIDUAL_HSQD_EXPERIMENT.md": "5c4a785b8051c3880d4f438421908ecd22f0ffcef4e9d19461535d2264572405",
+    "scripts/analysis/run_residual_hsqd_offline.py": "c4172df3ba066af8cb59da60a429bff85c37ba1d56e9deaf928bd4d476ff9595"
+  },
+  "status": "FROZEN_PRIMARY_CONFIGURATION_NOT_EXECUTED",
+  "support_shortfall": "Return actual count and status support_shortfall; no padding or cross-proposer fallback."
+}

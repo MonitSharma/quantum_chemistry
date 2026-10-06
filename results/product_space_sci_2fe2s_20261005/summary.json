@@ -1,0 +1,130 @@
+{
+ "status": "EXPLORATORY_CLASSICAL_FEASIBILITY_ZERO_PROVIDER_CALLS",
+ "date": "2026-10-05",
+ "hamiltonian": "results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump",
+ "hamiltonian_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+ "sector": {
+  "norb": 20,
+  "nalpha": 15,
+  "nbeta": 15
+ },
+ "solver": "scripts/product_space_sci/psci.py (exact projected H on S x S product space, numba; parity-tested vs PySCF FCI and selected_ci)",
+ "orbital_rotation_note": "All runs rotate orbitals within the active space; the CAS spectrum is invariant, so energies are variational upper bounds for the same Hamiltonian. Rotation matrices were not retained in Git (*.npy ignored).",
+ "references": {
+  "phase_b_rayleigh_eh": -116.60560912042881,
+  "qat_hivqe_eh": -116.6046821,
+  "qat_hci_eh": -116.605425
+ },
+ "machine": "4 vCPU / 15 GiB cloud container, NUMBA threads=4",
+ "s2_penalty_eh": 0.05,
+ "runs": [
+  {
+   "label": "ER-localized, <=0 ligand holes",
+   "basis": "Edmiston-Ruedenberg localized (10 Fe-3d / 10 S-3p)",
+   "n_strings": 252,
+   "energy_eh": -116.0525627877,
+   "s2": 0.0,
+   "note": "singlet via S^2 penalty; unpenalized lowest state is S=5 (S^2=30) at -116.0561512287 (PySCF selected_ci parity run)",
+   "dimension": 63504,
+   "gap_to_phase_b_meh": 553.046,
+   "gap_to_hivqe_meh": 552.119
+  },
+  {
+   "label": "ER-localized, <=1 ligand hole",
+   "basis": "Edmiston-Ruedenberg localized",
+   "n_strings": 2352,
+   "energy_eh": -116.4779329827,
+   "s2": 0.120192,
+   "note": "penalized Davidson residual 6.7e-6",
+   "dimension": 5531904,
+   "gap_to_phase_b_meh": 127.676,
+   "gap_to_hivqe_meh": 126.749
+  },
+  {
+   "label": "NO-ranked top-2352",
+   "basis": "natural orbitals of the <=1-hole solution",
+   "n_strings": 2352,
+   "energy_eh": -116.5826286926,
+   "s2": 0.02569,
+   "note": "strings ranked by independent-NO-occupation likelihood; no sample data used",
+   "dimension": 5531904,
+   "gap_to_phase_b_meh": 22.98,
+   "gap_to_hivqe_meh": 22.053
+  },
+  {
+   "label": "NO-ranked top-3500",
+   "basis": "same natural orbitals",
+   "n_strings": 3500,
+   "energy_eh": -116.5951392499,
+   "s2": 0.01332,
+   "note": "initial guess embedded from top-2352 solution",
+   "dimension": 12250000,
+   "gap_to_phase_b_meh": 10.47,
+   "gap_to_hivqe_meh": 9.543
+  }
+ ],
+ "ideal_sampling_coverage_from_top3500_alpha_marginal": {
+  "per_rank": {
+   "50": {
+    "cumulative_weight": 0.5592127821366971,
+    "p_k": 0.003996495138960054,
+    "shots_for_95pct_detection": 374.7949352358682
+   },
+   "100": {
+    "cumulative_weight": 0.6942013946788156,
+    "p_k": 0.001986740565354589,
+    "shots_for_95pct_detection": 753.9314205877
+   },
+   "250": {
+    "cumulative_weight": 0.8511236675149493,
+    "p_k": 0.0006398496929867044,
+    "shots_for_95pct_detection": 2340.9656255131154
+   },
+   "500": {
+    "cumulative_weight": 0.9276879612750889,
+    "p_k": 0.00016130261589026592,
+    "shots_for_95pct_detection": 9286.06227809717
+   },
+   "1000": {
+    "cumulative_weight": 0.9726912650650891,
+    "p_k": 4.5788837155612616e-05,
+    "shots_for_95pct_detection": 32712.47382165487
+   },
+   "1500": {
+    "cumulative_weight": 0.9881379676304969,
+    "p_k": 2.1063648225141687e-05,
+    "shots_for_95pct_detection": 71111.42954757164
+   },
+   "2000": {
+    "cumulative_weight": 0.995479262663636,
+    "p_k": 9.929810283006672e-06,
+    "shots_for_95pct_detection": 150845.3932237115
+   },
+   "2352": {
+    "cumulative_weight": 0.9978822852463763,
+    "p_k": 4.69280490539372e-06,
+    "shots_for_95pct_detection": 319183.5516229129
+   },
+   "3000": {
+    "cumulative_weight": 0.9996395708955387,
+    "p_k": 1.4144478790149363e-06,
+    "shots_for_95pct_detection": 1058975.8442143193
+   }
+  },
+  "expected_distinct_strings_vs_shots": {
+   "100": 117,
+   "500": 324,
+   "1000": 470,
+   "1500": 577,
+   "10000": 1338,
+   "100000": 2555
+  },
+  "assumption": "two half-strings per shot drawn independently from the exact alpha marginal of the top-3500 solution; this is an optimistic bound for any hardware sampler"
+ },
+ "extrapolation": {
+  "model": "exponential in N through the two NO points (22.980 -> 10.470 mEh per +1148 strings)",
+  "predicted_n_strings_for_gap_below_hivqe": "~7100 (dimension ~5e7)",
+  "caveat": "two-point estimate, same frozen NOs; refreshed NOs should lower it; must be measured"
+ },
+ "claim_boundary": "Classical exploratory numbers. Not a tracker submission, not a certified result, no quantum data used."
+}

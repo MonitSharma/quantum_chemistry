@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import itertools
 import multiprocessing
+import os
 import sys
 import time
 from dataclasses import dataclass, asdict
@@ -224,29 +225,21 @@ def connected_joint_matvec(
     return result
 
 
-def build_sparse_hamiltonian(
-    determinants: Sequence[Determinant],
-    norb: int,
-    h1e: np.ndarray,
-    eri: np.ndarray,
-    ecore: float,
-    nelec: tuple[int, int] | None = None,
-) -> tuple[csr_matrix, SparseBuildStats]:
-    """Build only selected-space connected edges; never scan determinant pairs."""
-    dets = list(dict.fromkeys(determinants))
-    if nelec is not None:
-        for det in dets:
-            det.validate(norb, nelec)
-    index = {det: i for i, det in enumerate(dets)}
-    started = time.perf_counter()
+_SPARSE_BUILDER_CONTEXT = None
+
+def _sparse_builder_chunk(bounds: tuple[int, int]):
+    """Build one deterministic source-row chunk from inherited read-only context."""
+    if _SPARSE_BUILDER_CONTEXT is None:
+        raise RuntimeError("sparse-builder worker context is not initialized")
+    dets, index, norb, h1e, eri, ecore = _SPARSE_BUILDER_CONTEXT
+    start, stop = bounds
     rows: list[int] = []
     cols: list[int] = []
     values: list[float] = []
-    for i, det in enumerate(dets):
-        rows.append(i); cols.append(i); values.append(_diagonal(det, norb, h1e, eri, ecore))
     raw = 0
     edges = 0
-    for i, det in enumerate(dets):
+    for i in range(start, stop):
+        det = dets[i]
         for excitation in iter_connected_excitations(det, norb):
             raw += 1
             candidate = excitation.target
@@ -256,7 +249,65 @@ def build_sparse_hamiltonian(
             value = joint_matrix_element(det, candidate, norb, h1e, eri, ecore)
             if value == 0.0:
                 continue
-            rows.extend((i, j)); cols.extend((j, i)); values.extend((value, value)); edges += 1
+            rows.extend((i, j))
+            cols.extend((j, i))
+            values.extend((value, value))
+            edges += 1
+    return rows, cols, values, raw, edges
+
+
+def build_sparse_hamiltonian(
+    determinants: Sequence[Determinant],
+    norb: int,
+    h1e: np.ndarray,
+    eri: np.ndarray,
+    ecore: float,
+    nelec: tuple[int, int] | None = None,
+    workers: int | None = None,
+) -> tuple[csr_matrix, SparseBuildStats]:
+    """Build exact selected-space edges, optionally using fork workers.
+
+    Serial execution is the default. Set CORE_ORACLE_WORKERS for a large
+    oracle solve; fork shares the immutable index and ERIs copy-on-write.
+    """
+    global _SPARSE_BUILDER_CONTEXT
+    dets = list(dict.fromkeys(determinants))
+    if nelec is not None:
+        for det in dets:
+            det.validate(norb, nelec)
+    if not dets:
+        raise ValueError("determinants must be non-empty")
+    index = {det: i for i, det in enumerate(dets)}
+    if workers is None:
+        workers = int(os.environ.get("CORE_ORACLE_WORKERS", "1"))
+    if not isinstance(workers, int) or workers < 1:
+        raise ValueError("workers must be a positive integer")
+    if hasattr(os, "sched_getaffinity"):
+        workers = min(workers, len(os.sched_getaffinity(0)))
+    workers = min(workers, len(dets))
+    started = time.perf_counter()
+    rows: list[int] = list(range(len(dets)))
+    cols: list[int] = list(range(len(dets)))
+    values: list[float] = [_diagonal(det, norb, h1e, eri, ecore) for det in dets]
+    raw = 0
+    edges = 0
+    _SPARSE_BUILDER_CONTEXT = (dets, index, norb, h1e, eri, ecore)
+    chunks = [(start, min(start + 64, len(dets))) for start in range(0, len(dets), 64)]
+    try:
+        if workers == 1:
+            results = map(_sparse_builder_chunk, chunks)
+            for rr, cc, vv, nraw, nedges in results:
+                rows.extend(rr); cols.extend(cc); values.extend(vv)
+                raw += nraw; edges += nedges
+        else:
+            # HPC execution is Linux; fork preserves shared read-only inputs.
+            context = multiprocessing.get_context("fork")
+            with context.Pool(processes=workers) as pool:
+                for rr, cc, vv, nraw, nedges in pool.imap(_sparse_builder_chunk, chunks, chunksize=1):
+                    rows.extend(rr); cols.extend(cc); values.extend(vv)
+                    raw += nraw; edges += nedges
+    finally:
+        _SPARSE_BUILDER_CONTEXT = None
     matrix = coo_matrix((values, (rows, cols)), shape=(len(dets), len(dets)), dtype=float).tocsr()
     return matrix, SparseBuildStats(len(dets), raw, edges, time.perf_counter() - started)
 
@@ -284,12 +335,12 @@ class DynamicSCIRecord:
 
 # The worker context is initialized once per process.  Keeping the integral
 # tensors out of every task payload is important on the later NUMA server.
-_CANDIDATE_CONTEXT: tuple[int, np.ndarray, np.ndarray, float] | None = None
+_CANDIDATE_CONTEXT: tuple[int, np.ndarray, np.ndarray, float, set[Determinant] | None] | None = None
 
 
-def _init_candidate_worker(norb: int, h1e: np.ndarray, eri: np.ndarray, ecore: float) -> None:
+def _init_candidate_worker(norb: int, h1e: np.ndarray, eri: np.ndarray, ecore: float, targets: set[Determinant] | None = None) -> None:
     global _CANDIDATE_CONTEXT
-    _CANDIDATE_CONTEXT = (norb, h1e, eri, ecore)
+    _CANDIDATE_CONTEXT = (norb, h1e, eri, ecore, targets)
 
 
 def _candidate_partials(task: tuple[int, Determinant, float]) -> tuple[int, int, list[tuple[Determinant, float, float]]]:
@@ -301,12 +352,14 @@ def _candidate_partials(task: tuple[int, Determinant, float]) -> tuple[int, int,
     """
     if _CANDIDATE_CONTEXT is None:
         raise RuntimeError("candidate worker was not initialized")
-    norb, h1e, eri, ecore = _CANDIDATE_CONTEXT
+    norb, h1e, eri, ecore, targets = _CANDIDATE_CONTEXT
     source_index, source, coefficient = task
     rows: list[tuple[Determinant, float, float]] = []
     generated = 0
     for candidate in connected_determinants(source, norb):
         generated += 1
+        if targets is not None and candidate not in targets:
+            continue
         coupling = joint_matrix_element(candidate, source, norb, h1e, eri, ecore)
         rows.append((candidate, abs(coupling * coefficient), coupling * coefficient))
     return source_index, generated, rows
@@ -321,6 +374,7 @@ def generate_candidate_partials(
     *,
     workers: int = 1,
     current: set[Determinant] | None = None,
+    targets: set[Determinant] | None = None,
 ) -> tuple[dict[Determinant, tuple[float, float]], dict[str, int]]:
     """Generate external candidates serially or with deterministic processes."""
     if not isinstance(workers, int) or workers < 1:
@@ -328,12 +382,15 @@ def generate_candidate_partials(
     current = current or set()
     started = time.perf_counter()
     tasks = [(int(i), det, float(c)) for i, det, c in sources]
+    if hasattr(os, "sched_getaffinity"):
+        workers = min(workers, len(os.sched_getaffinity(0)))
+    workers = min(workers, max(1, len(tasks)))
     if workers == 1:
-        _init_candidate_worker(norb, h1e, eri, ecore)
+        _init_candidate_worker(norb, h1e, eri, ecore, targets)
         results = [_candidate_partials(task) for task in tasks]
     else:
         ctx = multiprocessing.get_context("spawn" if multiprocessing.current_process().name == "MainProcess" and sys.platform == "win32" else None)
-        with ctx.Pool(processes=workers, initializer=_init_candidate_worker, initargs=(norb, h1e, eri, ecore)) as pool:
+        with ctx.Pool(processes=workers, initializer=_init_candidate_worker, initargs=(norb, h1e, eri, ecore, targets)) as pool:
             results = pool.map(_candidate_partials, tasks)
     generated_finished = time.perf_counter()
     candidates: dict[Determinant, tuple[float, float]] = {}
@@ -356,7 +413,8 @@ def generate_candidate_partials(
     return candidates, {"generated": generated, "coupling_evaluations": couplings, "source_count": len(tasks), "workers": workers, "candidate_generation_s": generated_finished - started, "merge_s": merged_finished - generated_finished, "peak_rss_bytes": peak_rss}
 
 
-def solve_sparse_ground_state(matrix: csr_matrix, tolerance: float = 1e-8) -> tuple[float, np.ndarray, float]:
+def solve_sparse_ground_state(matrix: csr_matrix, tolerance: float = 1e-8, *, v0: np.ndarray | None = None,
+                              ncv: int | None = None) -> tuple[float, np.ndarray, float]:
     if matrix.ndim != 2 or matrix.shape[0] != matrix.shape[1] or matrix.shape[0] == 0:
         raise ValueError("matrix must be a non-empty square matrix")
     if not np.isfinite(tolerance) or tolerance <= 0:
@@ -367,13 +425,24 @@ def solve_sparse_ground_state(matrix: csr_matrix, tolerance: float = 1e-8) -> tu
         vector = np.asarray(vectors[:, 0], dtype=float)
         residual = float(np.linalg.norm(matrix @ vector - energy * vector))
         return energy, vector, residual
-    v0 = np.ones(matrix.shape[0], dtype=float)
-    v0 /= np.linalg.norm(v0)
+    if v0 is None:
+        v0 = np.ones(matrix.shape[0], dtype=float)
+    else:
+        v0 = np.asarray(v0, dtype=float).copy()
+        if v0.shape != (matrix.shape[0],):
+            raise ValueError("initial vector shape does not match matrix")
+    norm = np.linalg.norm(v0)
+    if not np.isfinite(norm) or norm == 0.0:
+        raise ValueError("initial vector must have finite nonzero norm")
+    v0 /= norm
     # Large selected spaces do not benefit from the historical ncv=K//2
     # setting: it creates a very large Krylov basis and can dominate the
     # recovery runtime.  A bounded subspace is also used by the matched exact
     # solver; the residual below remains the acceptance check.
-    ncv = min(max(20, matrix.shape[0] // 2, 0), 200, matrix.shape[0] - 1)
+    if ncv is None:
+        ncv = min(max(20, matrix.shape[0] // 2, 0), 200, matrix.shape[0] - 1)
+    elif not isinstance(ncv, int) or not (2 <= ncv < matrix.shape[0]):
+        raise ValueError("ncv must satisfy 2 <= ncv < matrix dimension")
     values, vectors = eigsh(matrix, k=1, which="SA", tol=tolerance, v0=v0, ncv=ncv)
     energy = float(values[0])
     vector = np.asarray(vectors[:, 0], dtype=float)

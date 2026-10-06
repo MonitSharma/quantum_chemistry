@@ -1,0 +1,141 @@
+{
+  "Hamiltonian_sha256": "60910788e7f606a21c7bf704b6ca43710b5e7602a39ad507b331d5999ddd26ba",
+  "K": 1000,
+  "aggregate_peak_rss_bytes_sum": 28058685440,
+  "blocks": 10,
+  "coefficients_sha256": "6c8855b99be9bbf0843ae6a2af0f3fe7fdf6628fad3bc6ef561c584930b18ae5",
+  "command": "numactl --cpunodebind=0-3 --membind=0-3 mpiexec -np 8 -bind-to core -map-by numa python -u scripts/afqmc_q2b/run_q2b.py --k 1000 --total-walkers 1024 --seed 2711 --dt 0.005 --steps-per-block 5 --blocks 10 --label mpi_scaling/r8",
+  "cpu_affinity": [
+    [
+      0,
+      72
+    ],
+    [
+      18,
+      90
+    ],
+    [
+      36,
+      108
+    ],
+    [
+      54,
+      126
+    ],
+    [
+      1,
+      73
+    ],
+    [
+      19,
+      91
+    ],
+    [
+      37,
+      109
+    ],
+    [
+      55,
+      127
+    ]
+  ],
+  "dt": 0.005,
+  "energy_series_Eh": [
+    -116.38027447171947,
+    -116.38046412818245,
+    -116.38067199296512,
+    -116.38088220725746,
+    -116.38111570247077,
+    -116.38135128455563,
+    -116.38161058366529,
+    -116.38187244879205,
+    -116.38211056612624,
+    -116.38236910322587,
+    -116.38260135378226
+  ],
+  "env": {
+    "MKL_NUM_THREADS": "1",
+    "NUMBA_NUM_THREADS": "1",
+    "OMP_DYNAMIC": "FALSE",
+    "OMP_NUM_THREADS": "1",
+    "OMP_PLACES": null,
+    "OMP_PROC_BIND": null,
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "estimator_rows": 11,
+  "estimator_sha256": "3e7b1487a8f503f52318a8d1838e3c877bf9a9c1f2b2ce9df42fa059c77f72af",
+  "factorization": {
+    "integral_frobenius": 6.928282451844181,
+    "max_pair_eigenvalue": 6.10149708465731,
+    "min_pair_eigenvalue": -7.39418027215167e-16,
+    "nchol": 210,
+    "reconstruction_frobenius": 1.0555896154778381e-14,
+    "reconstruction_max_abs": 9.81094545882133e-16,
+    "tolerance_eigenvalue": 1e-11
+  },
+  "ipie_version": "0.7.1",
+  "label": "mpi_scaling/r8",
+  "loaded_ndets": 1000,
+  "mpi4py_version": "3.1.5",
+  "mpi_library": "MPICH Version:      4.1.2",
+  "mpi_ranks": 8,
+  "nchol": 210,
+  "numa_binding": "two ranks on each NUMA node 0-3; Hydra bind-to core/map-by numa",
+  "propagation_seconds": 39.0327672958374,
+  "propagation_seconds_per_tau": 156.1310691833496,
+  "rank_affinities": [
+    [
+      0,
+      72
+    ],
+    [
+      18,
+      90
+    ],
+    [
+      36,
+      108
+    ],
+    [
+      54,
+      126
+    ],
+    [
+      1,
+      73
+    ],
+    [
+      19,
+      91
+    ],
+    [
+      37,
+      109
+    ],
+    [
+      55,
+      127
+    ]
+  ],
+  "rank_peak_rss_bytes": [
+    3509522432,
+    3504013312,
+    3508928512,
+    3506171904,
+    3508797440,
+    3504652288,
+    3510194176,
+    3506405376
+  ],
+  "requested_total_walkers": 1024,
+  "seed": 2711,
+  "status": "COMPLETE",
+  "steps_per_block": 5,
+  "support_sha256": "d9d473df7cfde5885b19550ac93ad44f5898ed067e432655ea2284039ad94186",
+  "tau": 0.25,
+  "total_steps": 50,
+  "total_walkers": 1024,
+  "trial_file_sha256": "9f137df516b4c6f95b28943857d65ee8fdbfbea1893a716065d0660bb6ffd68e",
+  "walkers_per_rank": 128,
+  "wall_seconds": 50.541314125061035
+}

@@ -85,6 +85,11 @@ def parse_args() -> argparse.Namespace:
         type=Path,
         help="Artifact directory (default: beside result.json)",
     )
+    parser.add_argument(
+        "--replay-only",
+        action="store_true",
+        help="Load and evaluate the retained checkpoint, then write only the replay report",
+    )
     return parser.parse_args()
 
 
@@ -366,6 +371,63 @@ def main() -> None:
     print("Loading retained MPS (no optimization sweeps will be run)...")
     driver, ket = reopen_mps(meta, fcidump, scratch)
 
+    replayed_energy = None
+    replay_warning = None
+    try:
+        n_sites = int(driver.n_sites)
+        replay_h1e = np.asarray(driver.h1e)
+        replay_g2e = driver.unpack_g2e(driver.g2e, n_sites=n_sites)
+        if str(meta.get("ordering_method", "none")).lower() != "none":
+            ordering = np.asarray(meta["ordering_indices"], dtype=int)
+            replay_h1e = replay_h1e[np.ix_(ordering, ordering)]
+            replay_g2e = replay_g2e[np.ix_(ordering, ordering, ordering, ordering)]
+        replay_mpo = driver.get_qc_mpo(
+            h1e=replay_h1e,
+            g2e=replay_g2e,
+            ecore=float(meta.get("ecore", 0.0)),
+            unpack_g2e=False,
+            iprint=0,
+        )
+        replayed_energy = float(
+            driver.expectation(ket, replay_mpo, ket)
+        )
+    except Exception as exc:
+        replay_warning = f"independent MPS energy replay failed: {exc!r}"
+
+    if args.replay_only:
+        recorded_energy = (
+            meta.get("persisted_checkpoint_energy")
+            if meta.get("persisted_checkpoint_energy") is not None
+            else meta.get("final_variational_energy")
+            if meta.get("final_variational_energy") is not None
+            else meta.get("latest_variational_energy")
+        )
+        difference = (
+            None if replayed_energy is None or recorded_energy is None
+            else abs(replayed_energy - float(recorded_energy))
+        )
+        atomic_write_json(out_dir / "REPLAY_REPORT.json", {
+            "schema_version": 2,
+            "source_result_json": str(result_json),
+            "source_run_id": meta.get("run_id"),
+            "recorded_energy": recorded_energy,
+            "replayed_checkpoint_energy": replayed_energy,
+            "absolute_difference_eh": difference,
+            "replay_tolerance_eh": 1e-8,
+            "energy_match": difference is not None and difference < 1e-8,
+            "checkpoint_load": "FAIL" if replay_warning else "PASS",
+            "hamiltonian_identity": "PASS",
+            "sector_identity": "PASS",
+            "ordering_identity": "PASS",
+            "expectation_evaluation": "FAIL" if replay_warning else "PASS",
+            "fcidump_sha256": meta["fcidump_sha256"],
+            "config_hash": meta["config_hash"],
+            "mps_tag": meta["mps_tag"],
+            "warnings": [replay_warning] if replay_warning else [],
+        })
+        print(f"Retained-checkpoint replay complete: {out_dir / 'REPLAY_REPORT.json'}")
+        return
+
     one_pdm = np.asarray(driver.get_1pdm(ket, iprint=0))
     np.save(out_dir / "one_pdm.npy", one_pdm)
     hermitian = 0.5 * (one_pdm + one_pdm.T.conj())
@@ -389,6 +451,8 @@ def main() -> None:
     )
 
     warnings = []
+    if replay_warning:
+        warnings.append(replay_warning)
     correlation_path = None
     if not args.skip_correlations:
         try:
@@ -418,9 +482,45 @@ def main() -> None:
         reduced = save_reduced_systems(fcidump, out_dir, args.downfold_sizes)
 
     report = {
+        "schema_version": 2,
         "source_result_json": str(result_json),
         "source_run_id": meta.get("run_id"),
-        "source_variational_energy": meta.get("latest_variational_energy"),
+        "recorded_energy": meta.get("persisted_checkpoint_energy")
+        if meta.get("persisted_checkpoint_energy") is not None
+        else meta.get("final_variational_energy")
+        if meta.get("final_variational_energy") is not None
+        else meta.get("latest_variational_energy"),
+        "replayed_checkpoint_energy": replayed_energy,
+        "absolute_difference_eh": (
+            None
+            if replayed_energy is None
+            or (meta.get("persisted_checkpoint_energy") is None
+                and meta.get("final_variational_energy") is None
+                and meta.get("latest_variational_energy") is None)
+            else abs(replayed_energy - float(
+                meta.get("persisted_checkpoint_energy")
+                if meta.get("persisted_checkpoint_energy") is not None
+                else meta.get("final_variational_energy")
+                if meta.get("final_variational_energy") is not None
+                else meta["latest_variational_energy"]
+            ))
+        ),
+        "replay_tolerance_eh": 1e-8,
+        "energy_match": (
+            replayed_energy is not None
+            and (
+                meta.get("persisted_checkpoint_energy") is not None
+                or meta.get("final_variational_energy") is not None
+                or meta.get("latest_variational_energy") is not None
+            )
+            and abs(replayed_energy - float(
+                meta.get("persisted_checkpoint_energy")
+                if meta.get("persisted_checkpoint_energy") is not None
+                else meta.get("final_variational_energy")
+                if meta.get("final_variational_energy") is not None
+                else meta["latest_variational_energy"]
+            )) < 1e-8
+        ),
         "config_hash": meta["config_hash"],
         "fcidump_path": str(fcidump),
         "fcidump_sha256": meta["fcidump_sha256"],

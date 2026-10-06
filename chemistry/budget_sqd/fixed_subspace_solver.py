@@ -7,6 +7,7 @@ import time
 import tracemalloc
 import sys
 import math
+import os
 import threading
 from dataclasses import dataclass
 import numpy as np
@@ -192,6 +193,15 @@ class ExactJointSCIResult:
     peak_python_allocated_bytes: int | None = None
     peak_rss_sampling_interval_ms: float | None = None
     peak_rss_sampling_method: str | None = None
+    sparse_build_workers: int | None = None
+    sparse_build_wall_time_s: float | None = None
+    backend_name: str = "legacy_auto"
+    matrix_build_seconds: float | None = None
+    eigensolver_iterations: int | None = None
+    matrix_nnz: int | None = None
+    matrix_bytes: int | None = None
+    ncv: int | None = None
+    warm_start_used: bool = False
 
 def solve_exact_joint_subspace(
     determinants: Sequence[Determinant],
@@ -201,6 +211,8 @@ def solve_exact_joint_subspace(
     nelec: Tuple[int, int],
     tolerance: float = 1e-8,
     dense_limit: int = 500,
+    backend: str = "legacy_auto",
+    initial_vector: np.ndarray | None = None,
 ) -> ExactJointSCIResult:
     """
     Primary matched solver.
@@ -210,6 +222,23 @@ def solve_exact_joint_subspace(
         raise ValueError("tolerance must be a finite positive number")
     if not isinstance(dense_limit, int) or dense_limit <= 0:
         raise ValueError("dense_limit must be a positive integer")
+    if backend != "legacy_auto":
+        from .projected_solver_backends import BACKENDS, solve_projected
+        if backend not in BACKENDS:
+            raise ValueError(f"backend must be 'legacy_auto' or one of {BACKENDS}")
+        norb = h1e.shape[0]
+        solved = solve_projected(determinants,norb,h1e,eri,ecore,nelec,backend=backend,
+                                 tolerance=tolerance,v0=initial_vector)
+        return ExactJointSCIResult(
+            variational_energy=solved.energy,coefficients=solved.coefficients,
+            basis_size=len(determinants),wall_time_seconds=solved.wall_seconds,
+            cpu_time_seconds=solved.cpu_seconds,peak_rss_bytes=get_process_rss_bytes(),
+            residual_acceptance_tolerance=tolerance,effective_eigensolver_tolerance=tolerance,
+            residual_norm=solved.residual_norm,converged=solved.converged,
+            nonzero_count=solved.matrix_nnz,backend_name=solved.backend,
+            matrix_build_seconds=solved.matrix_build_seconds,
+            eigensolver_iterations=solved.matvec_count,matrix_nnz=solved.matrix_nnz,
+            matrix_bytes=solved.matrix_bytes,ncv=solved.ncv,warm_start_used=solved.warm_start_used)
     wall_start = time.time()
     cpu_start = time.process_time()
     rss_start = get_process_rss_bytes()
@@ -256,25 +285,21 @@ def solve_exact_joint_subspace(
                 e_val = evals[0]
                 coeffs = evecs[:, 0]
             else:
-                # Use connected-neighbor enumeration for larger spaces.  The
-                # dense matrix is retained only for small-space oracle
-                # validation; production callers must not allocate K x K or
-                # scan all determinant pairs on every Davidson matvec.
-                from scipy.sparse.linalg import LinearOperator
-                from .dynamic_sci import connected_joint_matvec
+                # Build the selected-space sparse Hamiltonian once. Rebuilding
+                # connected excitations inside every Davidson matvec is costly
+                # as K grows; CSR reuses exact Slater-Condon edges and remains
+                # O(nnz), without allocating a dense K-by-K matrix.
+                from .dynamic_sci import build_sparse_hamiltonian
 
-                operator = LinearOperator(
-                    (K, K),
-                    matvec=lambda vector: connected_joint_matvec(
-                        determinants, vector, norb, h1e, eri, ecore, nelec
-                    ),
-                    dtype=float,
+                sparse_workers = max(1, int(os.environ.get("CORE_ORACLE_WORKERS", "1")))
+                H_matrix, sparse_stats = build_sparse_hamiltonian(
+                    determinants, norb, h1e, eri, ecore, nelec, workers=sparse_workers
                 )
                 effective_solver_tolerance = float(tolerance)
                 ncv = min(K - 1, max(40, min(200, K // 2)))
                 maxiter = max(1000, 20 * K)
                 evals, evecs = eigsh(
-                    operator, k=1, which="SA", tol=effective_solver_tolerance,
+                    H_matrix, k=1, which="SA", tol=effective_solver_tolerance,
                     ncv=ncv, maxiter=maxiter,
                 )
                 e_val = evals[0]
@@ -282,8 +307,7 @@ def solve_exact_joint_subspace(
                 
             # Verify residual against the declared acceptance tolerance, not
             # a looser undocumented multiple of it.
-            if K <= dense_limit:
-                assert H_matrix is not None
+            if H_matrix is not None:
                 h_times_coeffs = H_matrix @ coeffs
             else:
                 from .dynamic_sci import connected_joint_matvec
@@ -318,4 +342,7 @@ def solve_exact_joint_subspace(
         peak_python_allocated_bytes=int(peak_python_allocated),
         peak_rss_sampling_interval_ms=rss_sampler.interval_seconds * 1000.0,
         peak_rss_sampling_method="psutil_background_sampler" if rss_sampler.process is not None else "start_end_snapshot",
+        sparse_build_workers=(sparse_workers if K > dense_limit else None),
+        sparse_build_wall_time_s=(sparse_stats.wall_time_s if K > dense_limit else None),
+        backend_name="legacy_auto",
     )

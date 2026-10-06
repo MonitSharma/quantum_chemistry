@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[2]
 GENERATORS = (
     ROOT / "scripts/analysis/generate_research_figures.py",
     ROOT / "scripts/analysis/generate_n2_geometry_figures.py",
-    ROOT / "scripts/analysis/generate_2fe_primary_figures.py",
+    ROOT / "scripts/reporting/generate_2fe_primary_figures.py",
 )
 
 

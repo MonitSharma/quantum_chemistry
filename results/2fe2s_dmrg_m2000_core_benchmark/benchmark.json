@@ -1,0 +1,201 @@
+{
+  "status": "complete",
+  "source_state_hash": "ddf9fbc9a356e2aa450cb0d991ccd70bc58cac5fac836526cc7fdebd4c083762",
+  "target_M": 2000,
+  "sweeps_per_configuration": 2,
+  "mean_dmrg_seconds_per_sweep": {
+    "18": 416.0943256886676,
+    "36": 261.1843557744287
+  },
+  "mean_end_to_end_seconds_per_sweep": {
+    "18": 484.9909016690217,
+    "36": 302.8002825952135
+  },
+  "speedup_36_vs_18_percent": 37.22953194755809,
+  "peak_rss_gib": {
+    "18": 48.088741302490234,
+    "36": 49.2524299621582
+  },
+  "starting_energy_eh": -116.6050357755166,
+  "numerical_consistency": {
+    "sweep1_ritz_abs_difference_eh": 1.1623626505752327e-09,
+    "sweep2_ritz_abs_difference_eh": 1.8464447748556267e-09,
+    "sweep1_direct_abs_difference_eh": 1.1623058071563719e-09,
+    "sweep2_direct_abs_difference_eh": 1.8466863593857852e-09
+  },
+  "runs": {
+    "18": {
+      "status": "complete",
+      "cores": 18,
+      "physical_cores": 18,
+      "numa_nodes": [
+        0
+      ],
+      "cpu_ids": "0-17",
+      "membind": "0",
+      "n_threads": 18,
+      "target_M": 2000,
+      "source_checkpoint": "scratch_refinement::KET_BEST",
+      "source_state_hash": "ddf9fbc9a356e2aa450cb0d991ccd70bc58cac5fac836526cc7fdebd4c083762",
+      "starting_direct_energy_eh": -116.6050357755166,
+      "starting_norm": 1.0000000000000004,
+      "fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+      "ordering_indices": [
+        3,
+        2,
+        18,
+        17,
+        19,
+        16,
+        12,
+        13,
+        9,
+        10,
+        8,
+        5,
+        4,
+        6,
+        7,
+        1,
+        14,
+        11,
+        0,
+        15
+      ],
+      "block2": "0.5.3",
+      "sweeps": [
+        {
+          "sweep": 1,
+          "target_M": 2000,
+          "actual_bond_dimension": 2000,
+          "ritz_energy_eh": -116.6054551670513,
+          "direct_persisted_mps_energy_eh": -116.60545516705106,
+          "norm": 1.0000000000000016,
+          "discarded_weight": 3.5928199097540552e-06,
+          "dmrg_wall_time_s": 283.1430638069287,
+          "direct_energy_eval_wall_time_s": 68.61882436461747,
+          "sweep_end_to_end_s": 351.76188817154616,
+          "block2_direction": "backward"
+        },
+        {
+          "sweep": 2,
+          "target_M": 2000,
+          "actual_bond_dimension": 2000,
+          "ritz_energy_eh": -116.60553094423075,
+          "direct_persisted_mps_energy_eh": -116.60553094423054,
+          "norm": 1.000000000000002,
+          "discarded_weight": 1.1058447545527197e-05,
+          "dmrg_wall_time_s": 549.0455875704065,
+          "direct_energy_eval_wall_time_s": 69.17432759609073,
+          "sweep_end_to_end_s": 618.2199151664972,
+          "block2_direction": "forward"
+        }
+      ],
+      "started_unix": 1790145657.2232733,
+      "finished_unix": 1790146646.782929,
+      "peak_rss_kib": 50424700,
+      "peak_rss_gib": 48.088741302490234,
+      "scratch_bytes_after": 227073951,
+      "scratch_bytes_after_gib": 0.211479096673429,
+      "python_main_thread_cpu": 0,
+      "metadata_recovered_after_serialization_error": true,
+      "observed_sweep_directions": [
+        "backward",
+        "forward"
+      ],
+      "mean_dmrg_seconds_per_sweep": 416.0943256886676,
+      "mean_end_to_end_seconds_per_sweep": 484.9909016690217,
+      "sweeps_wall_s": 832.1886513773352,
+      "time_wrapper_exit_status": 1,
+      "sweeps_completed_and_flushed": 2
+    },
+    "36": {
+      "status": "complete",
+      "cores": 36,
+      "physical_cores": 36,
+      "numa_nodes": [
+        0,
+        1
+      ],
+      "cpu_ids": "0-35",
+      "membind": "0,1",
+      "n_threads": 36,
+      "target_M": 2000,
+      "source_checkpoint": "scratch_refinement::KET_BEST",
+      "source_state_hash": "ddf9fbc9a356e2aa450cb0d991ccd70bc58cac5fac836526cc7fdebd4c083762",
+      "starting_direct_energy_eh": -116.6050357755166,
+      "starting_norm": 1.0000000000000004,
+      "fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+      "ordering_indices": [
+        3,
+        2,
+        18,
+        17,
+        19,
+        16,
+        12,
+        13,
+        9,
+        10,
+        8,
+        5,
+        4,
+        6,
+        7,
+        1,
+        14,
+        11,
+        0,
+        15
+      ],
+      "block2": "0.5.3",
+      "sweeps": [
+        {
+          "sweep": 1,
+          "target_M": 2000,
+          "actual_bond_dimension": 2000,
+          "ritz_energy_eh": -116.60545516588894,
+          "direct_persisted_mps_energy_eh": -116.60545516588876,
+          "norm": 1.0000000000000007,
+          "discarded_weight": 3.5928948592348776e-06,
+          "dmrg_wall_time_s": 178.49591454863548,
+          "direct_energy_eval_wall_time_s": 41.91433507949114,
+          "sweep_end_to_end_s": 220.41024962812662,
+          "block2_direction": "backward"
+        },
+        {
+          "sweep": 2,
+          "target_M": 2000,
+          "actual_bond_dimension": 2000,
+          "ritz_energy_eh": -116.6055309460772,
+          "direct_persisted_mps_energy_eh": -116.60553094607722,
+          "norm": 0.9999999999999993,
+          "discarded_weight": 1.1058361463373267e-05,
+          "dmrg_wall_time_s": 343.8727970002219,
+          "direct_energy_eval_wall_time_s": 41.317518562078476,
+          "sweep_end_to_end_s": 385.1903155623004,
+          "block2_direction": "forward"
+        }
+      ],
+      "started_unix": 1790146810.1747534,
+      "finished_unix": 1790147428.508966,
+      "scratch_bytes_after": 227050207,
+      "scratch_bytes_after_gib": 0.21145698335021734,
+      "host": "LHC-104-070",
+      "python_main_thread_cpu": 0,
+      "observed_sweep_directions": [
+        "backward",
+        "forward"
+      ],
+      "peak_rss_kib": 51644916,
+      "peak_rss_gib": 49.2524299621582,
+      "mean_dmrg_seconds_per_sweep": 261.1843557744287,
+      "mean_end_to_end_seconds_per_sweep": 302.8002825952135,
+      "sweeps_wall_s": 522.3687115488574,
+      "time_wrapper_exit_status": 0
+    }
+  },
+  "recommendation": "36 cores",
+  "recommendation_reason": "Measured speedup 37.2% versus doubling physical cores; use a 30% wall-time threshold for this short benchmark.",
+  "execution_notes": "The 18-core DMRG worker completed both sweeps and flushed both per-sweep records. Its final metadata write then raised a JSON serialization error for a Python CPU-affinity set, so /usr/bin/time recorded wrapper exit status 1. Peak RSS was recovered from the completed time report; no DMRG sweep was rerun. The serialization issue was fixed before the 36-core run, which exited normally."
+}

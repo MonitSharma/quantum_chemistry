@@ -1,0 +1,20 @@
+{
+  "environment_recreated": false,
+  "gpu_used": false,
+  "h5py": "3.16.0",
+  "installation_command": ".venv/bin/python -m pip install --no-deps ipie==0.7.1; plum-dispatch is available in the existing environment",
+  "ipie_compiled_wicks_helper": false,
+  "ipie_source_files": 273,
+  "ipie_source_tree_sha256": "d424cfff016a83fd3dfe8ad8b516b9bc307a681ca8f27155686f6e8c8ad2a877",
+  "ipie_version": "0.7.1",
+  "mpi4py": null,
+  "mpi_handler_world_size": 1,
+  "mpirun": null,
+  "numba": "0.67.0",
+  "numpy": "2.4.6",
+  "plum_dispatch_version": "2.10.1",
+  "python": "3.11.16",
+  "python_executable": "/home/hclau/quantum_chemistry/.venv/bin/python",
+  "qpu_or_quantum_provider_used": false,
+  "scipy": "1.17.1"
+}

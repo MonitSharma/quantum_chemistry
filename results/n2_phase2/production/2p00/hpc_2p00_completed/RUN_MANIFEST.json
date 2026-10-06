@@ -1,0 +1,1 @@
+{"job":"n2_2p00_dmrg","pid":1990792,"execution_sha":"4914e24d1f59bf4438e2339509961092f47ab21a","system":"N2","geometry":"2.00A","command":"numactl --physcpubind=36-53 --membind=2 ... run_n2_curve.py --bonds 2.0 --profile hpc_forward --threads 18","numa_affinity":"NUMA node 2, physical CPUs 36-53","memory_guard_gib":100,"provider_calls":0,"emulator_hqc":0,"physical_hqc":0}

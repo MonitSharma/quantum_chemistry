@@ -1,0 +1,34 @@
+{
+  "status": "BOUNDED_PROJECTION_REPLAY_PASSED",
+  "hqc_spent": 0,
+  "provider_calls": 0,
+  "rows": [
+    {
+      "batch_index": 0,
+      "dimension": 38,
+      "physical_projected_energy_eh": -116.20581784207592,
+      "projected_residual_eh": 5.840648442291948e-12,
+      "diagonal_parity_max": 2.8421709430404007e-13,
+      "interpretation": "Small unpenalized projection; no singlet/record claim; not a reproduction of the published large-space energy."
+    },
+    {
+      "batch_index": 1,
+      "dimension": 36,
+      "physical_projected_energy_eh": -116.20581611838413,
+      "projected_residual_eh": 1.4155229319679462e-12,
+      "diagonal_parity_max": 2.984279490192421e-13,
+      "interpretation": "Small unpenalized projection; no singlet/record claim; not a reproduction of the published large-space energy."
+    },
+    {
+      "batch_index": 2,
+      "dimension": 32,
+      "physical_projected_energy_eh": -116.20581611838413,
+      "projected_residual_eh": 1.5039636143999204e-11,
+      "diagonal_parity_max": 3.126388037344441e-13,
+      "interpretation": "Small unpenalized projection; no singlet/record claim; not a reproduction of the published large-space energy."
+    }
+  ],
+  "decoder_caveat": "Standard Qiskit/ffsim convention; raw archive has no embedded decoder certificate.",
+  "classical_hf_added": true,
+  "configuration_recovery": false
+}

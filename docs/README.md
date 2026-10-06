@@ -13,6 +13,7 @@ They are **not current instructions** unless linked in the "Current" sections be
 |---|---|
 | [`status/CAMPAIGN_LEDGER.md`](status/CAMPAIGN_LEDGER.md) | **Master ledger** — every approach, result, success, failure, ranked next steps |
 | [`status/2FE2S_STATUS.md`](status/2FE2S_STATUS.md) | 2Fe–2S: results, blockers, rerun config, claim discipline |
+| [`../research/2fe2s/classical/BLOCK2_DMRG_LADDER.md`](../research/2fe2s/classical/BLOCK2_DMRG_LADDER.md) | 2Fe–2S Block2 MPS ladder, resource probe, and quantum/SQD exploration guide |
 | [`status/N2_STATUS.md`](status/N2_STATUS.md) | N2: provenance conflict, memory wall, nine-point schedule |
 | [`status/4FE4S_STATUS.md`](status/4FE4S_STATUS.md) | 4Fe–4S: hold rationale, what a credible attack needs |
 | [`status/QUANTUM_SAMPLING_CLOSEOUT.md`](status/QUANTUM_SAMPLING_CLOSEOUT.md) | ~30 falsified sampler families, hardware ledger, negative ablations |

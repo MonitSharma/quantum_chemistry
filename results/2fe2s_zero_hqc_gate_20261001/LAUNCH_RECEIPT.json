@@ -1,0 +1,40 @@
+{
+  "date_singapore": "2026-10-01",
+  "review_date_singapore": "2026-10-02",
+  "server_alias": "smu_server",
+  "verified_hostname": "LHC-104-070",
+  "verified_branch": "2fe2s",
+  "server_root": "/home/hclau/quantum_chemistry",
+  "preexisting_server_changes_preserved": true,
+  "source_mps": "results/2fe2s_dmrg_m2000_production/replay_best::KET_BEST",
+  "source_mps_copied_before_use": true,
+  "pilot": {"pid": 3612659, "state": "completed", "draws": 32},
+  "production": {
+    "pid": 3613716,
+    "cpu_ids": "18-25",
+    "threads": 8,
+    "virtual_memory_cap_gib": 64,
+    "launch_mode": "nohup",
+    "log": "results/2fe2s_zero_hqc_gate_20261001/production/nohup.log",
+    "result": "results/2fe2s_zero_hqc_gate_20261001/production/gate_result.json"
+  },
+  "recovery": {
+    "controller_pid": 3617099,
+    "cpu_ids": "54-61",
+    "threads": 8,
+    "virtual_memory_cap_gib": 64,
+    "execution_timeout_hours": 10,
+    "launch_mode": "nohup",
+    "waits_for": "production/sample_manifest.json",
+    "requires": "occupation-convention validation against retained-MPS 1-RDM",
+    "log": "results/2fe2s_zero_hqc_gate_20261001/recovery/nohup.log",
+    "result": "results/2fe2s_zero_hqc_gate_20261001/recovery/recovery_result.json"
+  },
+  "n2_workers_verified_active": [3605082, 3605084],
+  "n2_worker_cpu_ids": ["0-17", "36-53"],
+  "paid_emulator_jobs_submitted": 0,
+  "hardware_jobs_submitted": 0,
+  "hqc_spent": 0,
+  "costing": "Helios-1SC only; explicit unfitted scaffold quotes saved locally",
+  "status_command": "ssh smu_server 'cd /home/hclau/quantum_chemistry && bash scripts/status_2fe2s_zero_hqc.sh'"
+}

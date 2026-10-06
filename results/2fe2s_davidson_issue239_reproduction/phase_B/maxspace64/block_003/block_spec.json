@@ -1,0 +1,15 @@
+{
+  "checkpoint_every": 8,
+  "created_at": "2026-09-24T16:12:48.863464+00:00",
+  "fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+  "input_diagnostics": {
+    "energy_rayleigh_eh": -116.60560912042868,
+    "norm2": 1.0,
+    "residual_norm_eh": 1.684542772229142e-07
+  },
+  "input_vector_path": "/home/hclau/quantum_chemistry/results/2fe2s_davidson_issue239_reproduction/phase_B/maxspace64/block_002/attempt_001/fci_ritz_vector.npy",
+  "input_vector_sha256": "7861eacc7ff7a92a44974ce668d7f35e7376e259575b6276ae804a470d13c132",
+  "label": "B64 block 003",
+  "max_space": 64,
+  "updates": 32
+}

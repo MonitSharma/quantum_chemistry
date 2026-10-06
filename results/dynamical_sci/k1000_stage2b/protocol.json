@@ -1,0 +1,56 @@
+{
+  "L_arm_A_candidate_pool": 10000,
+  "beam_size": 100,
+  "budgets": [
+    100,
+    250,
+    500,
+    1000
+  ],
+  "common_basis": "frozen 1000 core + top L Arm A residual/two-hop candidates",
+  "frozen_core_size": 1000,
+  "limitations": [
+    "Exploratory, not confirmatory.",
+    "Propagation is exact only within the common projected basis.",
+    "The universe is generated from Arm A top L; dynamics cannot discover outside that classical-generated universe.",
+    "No Phase-B/full-CAS oracle, quantum hardware, cloud, provider API, or emulator is accessed."
+  ],
+  "packet_sizes": [
+    2,
+    4,
+    8
+  ],
+  "phase_scrambled_slices": 4,
+  "phase_scrambled_trajectories_per_time": 128,
+  "preflight": false,
+  "provenance": {
+    "branch": "2fe2s",
+    "code_sha256": {
+      "dynamics_proposer": "db09f7a2554a034dd91ab7326ff54b22600a7cc3f531e0ebeb61a481f333c468",
+      "stage2b_helpers": "f4db86eb499e5a14c9ad9d5cb09b2c983374a152ee0a468a7d572369c3d8f8a3",
+      "stage2b_runner": "f707dbc2dc05071b28818981a9bd1ccc8f684981ba95c6bcedce435de25fd5a2"
+    },
+    "commit": "f80fa0868946591ef06f3af01e53ea26ca40ec6f",
+    "exact_command": "cd /home/hclau/quantum_chemistry && nohup env MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 .venv/bin/python -u scripts/dynamical_sci/run_k1000_stage2b.py > results/dynamical_sci/k1000_stage2b/nohup.log 2>&1 < /dev/null & echo $! > results/dynamical_sci/k1000_stage2b/job.pid",
+    "host": "LHC-104-070",
+    "input_sha256": {
+      "canonical_hamiltonian_npz": "60910788e7f606a21c7bf704b6ca43710b5e7602a39ad507b331d5999ddd26ba",
+      "core_coefficients_npy": "c1d4137bd2711390f5ad829b458ff87973a7fc00d6059f99e429fee61bfcfaa4",
+      "core_manifest": "8dba1451de75996c8c559e59b91e2fcad045e5cb8dbfa4a0b3564d92aa2b4d40",
+      "recovery_manifest": "a40de16ee61c3934dbd6d27784bcfbb1129198b7e518825f7dae944a0a825ead"
+    },
+    "numa_policy": "OS default; workload is single-threaded with BLAS/OpenMP thread counts pinned to 1",
+    "process_id_file": "results/dynamical_sci/k1000_stage2b/job.pid",
+    "stdout_log": "results/dynamical_sci/k1000_stage2b/nohup.log"
+  },
+  "residual_acceptance_limit_Eh": 2e-08,
+  "seed": 20260927,
+  "solver_tolerance": 1e-09,
+  "status": "EXPLORATORY_K1000_STAGE2B_EXPANDED_CANDIDATE_PANEL",
+  "times_au": [
+    0.1,
+    0.25,
+    0.5,
+    1.0
+  ]
+}

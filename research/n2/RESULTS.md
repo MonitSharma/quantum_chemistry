@@ -1,19 +1,72 @@
 # N₂ dissociation results
 
-All tables use the accepted external classical HCI value at 3.00 Å, `−108.9614962 Ha`, as the reference for `Δ ref`. The programme does not yet have a single certified result across all nine geometries.
+All tables use the accepted external classical HCI value at the same geometry as the reference for `Δ ref`. The programme does not yet have a single certified result across all nine geometries.
 
 ## 1. External reference results
 
 | Method | Energy (Ha) | Δ ref (mHa) | Variational? | Converged? | Scale | Runtime | Status |
 |---|---:|---:|---|---|---|---|---|
-| HCI, 3.00 Å, QAT issue 188 | −108.9614962 | 0 | — | — | External selected CI | Not recorded | Accepted classical reference |
-| HI-VQE, 3.00 Å, QAT issue 115 | −108.9612287 | +0.268 | — | — | External hybrid | Not recorded | Accepted quantum/hybrid reference |
+| HCI, 0.80 Å, QAT issue 196 | -108.6659613 | 0 | — | — | External selected CI | QAT record | Accepted classical reference |
+| HI-VQE, 0.80 Å, QAT issue 123 | -108.6659061 | — | — | — | External hybrid | QAT record | Accepted quantum/hybrid reference |
+| HCI, 0.90 Å, QAT issue 195 | -109.0626004 | 0 | — | — | External selected CI | QAT record | Accepted classical reference |
+| HI-VQE, 0.90 Å, QAT issue 122 | -109.0625337 | — | — | — | External hybrid | QAT record | Accepted quantum/hybrid reference |
+| HCI, 1.00 Å, QAT issue 194 | -109.2323757 | 0 | — | — | External selected CI | QAT record | Accepted classical reference |
+| HI-VQE, 1.00 Å, QAT issue 121 | -109.2322559 | — | — | — | External hybrid | QAT record | Accepted quantum/hybrid reference |
+| HCI, 1.10 Å, QAT issue 193 | -109.2811222 | 0 | — | — | External selected CI | QAT record | Accepted classical reference |
+| HI-VQE, 1.10 Å, QAT issue 120 | -109.2810451 | — | — | — | External hybrid | QAT record | Accepted quantum/hybrid reference |
+| HCI, 1.20 Å, QAT issue 192 | -109.2685746 | 0 | — | — | External selected CI | QAT record | Accepted classical reference |
+| HI-VQE, 1.20 Å, QAT issue 119 | -109.2684836 | — | — | — | External hybrid | QAT record | Accepted quantum/hybrid reference |
+| HCI, 1.50 Å, QAT issue 191 | -109.1285470 | 0 | — | — | External selected CI | QAT record | Accepted classical reference |
+| HI-VQE, 1.50 Å, QAT issue 118 | -109.1284202 | — | — | — | External hybrid | QAT record | Accepted quantum/hybrid reference |
+| HCI, 2.00 Å, QAT issue 190 | -108.9851887 | 0 | — | — | External selected CI | QAT record | Accepted classical reference |
+| HI-VQE, 2.00 Å, QAT issue 117 | -108.9849804 | — | — | — | External hybrid | QAT record | Accepted quantum/hybrid reference |
+| HCI, 2.50 Å, QAT issue 189 | -108.9641991 | 0 | — | — | External selected CI | QAT record | Accepted classical reference |
+| HI-VQE, 2.50 Å, QAT issue 116 | -108.9640293 | — | — | — | External hybrid | QAT record | Accepted quantum/hybrid reference |
+| HCI, 3.00 Å, QAT issue 188 | -108.9614962 | 0 | — | — | External selected CI | QAT record | Accepted classical reference |
+| HI-VQE, 3.00 Å, QAT issue 115 | -108.9612287 | — | — | — | External hybrid | QAT record | Accepted quantum/hybrid reference |
 
 ## 2. Classical calculations
 
 | Method | Energy (Ha) | Δ ref (mHa) | Variational? | Converged? | Scale | Runtime | Status |
 |---|---:|---:|---|---|---|---|---|
-| DMRG / MPS pilot, 3.00 Å | −108.9612723893 | +0.224 | Yes | No | M=1000 | Not recorded | Historical pilot; not a family certificate |
+| DMRG / MPS HPC run, 3.00 Å | **−108.9614568676** | +0.039 | Yes | No | M=2000 | 6h47m wall; 54.1 GiB RSS | Exploratory; live-hash run; replay −108.9614476662 |
+| DMRG / MPS HPC run, 2.00 Å | −108.9851329122 | — | Yes | No | M=2000 | 5h11m wall; 48.0 GiB RSS | Exploratory; live-hash run |
+
+### Original production snapshots
+
+These are the source `latest_variational_energy` values before independent
+checkpoint replay. They are retained for provenance and are not the promoted
+energies.
+
+| Geometry | Latest energy (Ha) | QAT HCI (Ha) | Δ HCI (mHa) | M schedule | Status |
+|---:|---:|---:|---:|---|---|
+| 0.80 Å | -108.6659427338 | -108.6659613 | +0.0186 | 250–2000 | Partial |
+| 0.90 Å | -109.0626017266 | -109.0626004 | -0.0013 | 250–2000 | Partial; replay required |
+| 1.00 Å | -109.2323494552 | -109.2323757 | +0.0262 | 250–2000 | Partial |
+| 1.10 Å | -109.2810850961 | -109.2811222 | +0.0371 | 250–2000 | Partial |
+| 1.20 Å | -109.2685276493 | -109.2685746 | +0.0470 | 250–2000 | Partial |
+| 1.50 Å | -109.1284768421 | -109.1285470 | +0.0702 | 250–2000 | Partial; completed |
+| 2.00 Å | -108.9851329566 | -108.9851887 | +0.0557 | 250–2000 | Partial; completed |
+| 2.50 Å | -108.9641089538 | -108.9641991 | +0.0901 | 250–2000 | Running |
+
+### Retained-checkpoint replay results
+
+The nine retained checkpoints were independently loaded and evaluated without
+optimization sweeps. Hamiltonian, sector, and ordering checks passed for every
+geometry. Every source/checkpoint energy comparison fails the `1e-8 Ha`
+match gate, so all results remain exploratory.
+
+| Geometry | Replayed energy (Ha) | QAT HCI (Ha) | Delta HCI (mHa) | Source energy (Ha) | Match | Status |
+|---:|---:|---:|---:|---:|---|---|
+| 0.80 A | -108.6659408354 | -108.6659613 | +0.0205 | -108.6659427338 | FAIL | EXPLORATORY |
+| 0.90 A | -109.0625994822 | -109.0626004 | +0.0009 | -109.0626017266 | FAIL | EXPLORATORY |
+| 1.00 A | -109.2323403098 | -109.2323757 | +0.0354 | -109.2323494552 | FAIL | EXPLORATORY |
+| 1.10 A | -109.2810750718 | -109.2811222 | +0.0471 | -109.2810850961 | FAIL | EXPLORATORY |
+| 1.20 A | -109.2685163866 | -109.2685746 | +0.0582 | -109.2685276493 | FAIL | EXPLORATORY |
+| 1.50 A | -109.1284588166 | -109.1285470 | +0.0882 | -109.1284768421 | FAIL | EXPLORATORY |
+| 2.00 A | -108.9851195621 | -108.9851887 | +0.0691 | -108.9851329566 | FAIL | EXPLORATORY |
+| 2.50 A | -108.9641580445 | -108.9641991 | +0.0411 | -108.9641662341 | FAIL | EXPLORATORY |
+| 3.00 A | -108.9614475463 | -108.9614962 | +0.0487 | -108.9614566106 | FAIL | EXPLORATORY |
 
 ## 3. Selected-CI calculations
 
@@ -23,7 +76,7 @@ All tables use the accepted external classical HCI value at 3.00 Å, `−108.961
 
 ## 4. DMRG calculations
 
-The 3.00 Å DMRG/MPS value is a historical pilot and is not promoted as a result for the full geometry family. Runtime and convergence history were not retained in the canonical record.
+The 2.00 Å and 3.00 Å DMRG/MPS records are live-hash exploratory runs. They include sweep histories and resource metadata, but neither is converged or certified, and they do not establish a complete nine-geometry curve.
 
 ## 5. Quantum/hybrid experiments
 

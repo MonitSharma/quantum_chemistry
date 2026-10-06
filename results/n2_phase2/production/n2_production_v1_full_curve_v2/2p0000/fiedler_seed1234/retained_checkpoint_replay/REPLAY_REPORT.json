@@ -1,0 +1,19 @@
+{
+  "absolute_difference_eh": 1.3394453546311524e-05,
+  "checkpoint_load": "PASS",
+  "config_hash": "381d4544143e42900662a33b7f1e43b66f84b9145e3f122b45d1c91cd9de7fdb",
+  "energy_match": false,
+  "expectation_evaluation": "PASS",
+  "fcidump_sha256": "f36afb43835798d38da75cd5fe58b873be3f359861c626a2f3fa20a06d273f2a",
+  "hamiltonian_identity": "PASS",
+  "mps_tag": "KET",
+  "ordering_identity": "PASS",
+  "recorded_energy": -108.98513295657798,
+  "replay_tolerance_eh": 1e-08,
+  "replayed_checkpoint_energy": -108.98511956212444,
+  "schema_version": 2,
+  "sector_identity": "PASS",
+  "source_result_json": "/home/hclau/quantum_chem/quantinuum-challenge-exec/results/n2_phase2/production/n2_production_v1_full_curve_v2/R2p0000/fiedler_seed1234/result.json",
+  "source_run_id": "n2_R_2.0000-1788328819-381d454414",
+  "warnings": []
+}

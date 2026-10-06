@@ -23,6 +23,7 @@ import os
 import platform
 import shutil
 import socket
+import subprocess
 import sys
 import threading
 import time
@@ -108,6 +109,16 @@ def package_versions() -> dict[str, Optional[str]]:
     return versions
 
 
+def current_git_sha() -> Optional[str]:
+    """Return the execution checkout revision when the run has one."""
+    try:
+        return subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], text=True, stderr=subprocess.DEVNULL
+        ).strip()
+    except (OSError, subprocess.CalledProcessError):
+        return os.environ.get("DMRG_GIT_SHA") or os.environ.get("GIT_SHA")
+
+
 def directory_size_bytes(path: str | Path) -> int:
     root = Path(path)
     if not root.exists():
@@ -131,6 +142,11 @@ class ResourceMonitor:
         self.peak_rss_bytes = 0
         self.peak_scratch_bytes = 0
         self.cpu_time_s = 0.0
+        self.current_rss_bytes = 0
+        self.current_scratch_bytes = 0
+        self.stage_peak_rss_bytes = 0
+        self.stage_peak_scratch_bytes = 0
+        self.stage_start_cpu_time_s = 0.0
         self._stop = threading.Event()
         self._thread: Optional[threading.Thread] = None
         self._process: Any = None
@@ -172,15 +188,23 @@ class ResourceMonitor:
                         pass
                 self.peak_rss_bytes = max(self.peak_rss_bytes, int(total_rss))
                 self.cpu_time_s = max(self.cpu_time_s, float(total_cpu))
+                self.current_rss_bytes = int(total_rss)
             except Exception:
                 pass
         try:
-            self.peak_scratch_bytes = max(
-                self.peak_scratch_bytes,
-                directory_size_bytes(self.scratch),
-            )
+            current_scratch = directory_size_bytes(self.scratch)
+            self.current_scratch_bytes = current_scratch
+            self.peak_scratch_bytes = max(self.peak_scratch_bytes, current_scratch)
+            self.stage_peak_scratch_bytes = max(self.stage_peak_scratch_bytes, current_scratch)
+            self.stage_peak_rss_bytes = max(self.stage_peak_rss_bytes, self.current_rss_bytes)
         except Exception:
             pass
+
+    def reset_stage(self) -> None:
+        """Begin stage-local accounting without resetting run totals."""
+        self.stage_peak_rss_bytes = self.current_rss_bytes
+        self.stage_peak_scratch_bytes = self.current_scratch_bytes
+        self.stage_start_cpu_time_s = self.cpu_time_s
 
     def stop(self) -> None:
         self._stop.set()
@@ -223,6 +247,9 @@ class StageResult:
     n_sweeps_completed: int
     converged: bool
     sweep_history: list[SweepRecord] = field(default_factory=list)
+    peak_rss_bytes: Optional[int] = None
+    peak_scratch_bytes: Optional[int] = None
+    cpu_time_s: Optional[float] = None
 
 
 @dataclass
@@ -272,12 +299,25 @@ class DMRGResult:
     n_threads: int
     scratch: str
     mps_tag: str
+    ordering_sha256: Optional[str] = None
 
     forward_stages: list[StageResult] = field(default_factory=list)
     reverse_stages: list[StageResult] = field(default_factory=list)
 
     latest_variational_energy: Optional[float] = None
     final_variational_energy: Optional[float] = None
+    # These fields deliberately distinguish a historical sweep minimum from
+    # the state that was actually retained.  A sweep minimum is not promotable
+    # unless the corresponding MPS is persisted and replayed.
+    best_sweep_energy: Optional[float] = None
+    best_sweep_stage_bond_dimension: Optional[int] = None
+    best_sweep_index: Optional[int] = None
+    final_in_memory_energy: Optional[float] = None
+    persisted_checkpoint_energy: Optional[float] = None
+    persisted_checkpoint_path: Optional[str] = None
+    replayed_checkpoint_energy: Optional[float] = None
+    replay_tolerance_eh: Optional[float] = None
+    energy_match: Optional[bool] = None
     extrapolation: Optional[ExtrapolationResult] = None
 
     wall_time_s: Optional[float] = None
@@ -290,6 +330,17 @@ class DMRGResult:
     environment: dict[str, Optional[str]] = field(default_factory=dict)
     analysis_files: dict[str, str] = field(default_factory=dict)
     warnings: list[str] = field(default_factory=list)
+
+    # Explicit Phase-2 provenance fields.  Defaults preserve compatibility with
+    # result records written before this schema extension.
+    git_sha: Optional[str] = None
+    orbital_transform_sha256: Optional[str] = None
+    zero_noise_spread: Optional[float] = None
+    optimization_converged: Optional[bool] = None
+    representation_converged: Optional[bool] = None
+    mps_location: Optional[str] = None
+    mps_manifest: Optional[str] = None
+    failure_reason: Optional[str] = None
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -478,6 +529,9 @@ def _parse_stage(
     thresholds: Sequence[float],
     energy_tolerance: float,
     n_stable_sweeps: int = 3,
+    peak_rss_bytes: Optional[int] = None,
+    peak_scratch_bytes: Optional[int] = None,
+    cpu_time_s: Optional[float] = None,
 ) -> StageResult:
     bond_dimensions, discarded_weights, energies = driver.get_dmrg_results()
     bond_dimensions = np.asarray(bond_dimensions, dtype=int).ravel()
@@ -547,7 +601,77 @@ def _parse_stage(
         n_sweeps_completed=n,
         converged=converged,
         sweep_history=records,
+        peak_rss_bytes=peak_rss_bytes,
+        peak_scratch_bytes=peak_scratch_bytes,
+        cpu_time_s=cpu_time_s,
     )
+
+
+def _run_stage_with_best_checkpoint(
+    driver: Any,
+    mpo: Any,
+    ket: Any,
+    *,
+    bond_dimension: int,
+    noises: Sequence[float],
+    thresholds: Sequence[float],
+    tol: float,
+    iprint: int,
+    best_tag: str,
+    best_energy: Optional[float],
+    copy_warnings: list[str],
+) -> tuple[list[SweepRecord], Optional[float]]:
+    """Run a stage one sweep at a time and persist its best Ritz state.
+
+    ``DMRGDriver.dmrg`` only exposes sweep statistics after a multi-sweep call,
+    by which time the in-memory ket is the final sweep.  Calling it one sweep
+    at a time lets us copy the actual best state immediately, preventing a
+    better state from disappearing at a restart boundary.
+    """
+    records: list[SweepRecord] = []
+    previous: Optional[float] = None
+    for index, (noise, threshold) in enumerate(zip(noises, thresholds), start=1):
+        driver.dmrg(
+            mpo,
+            ket,
+            n_sweeps=1,
+            bond_dims=[bond_dimension],
+            noises=[noise],
+            thrds=[threshold],
+            iprint=iprint,
+            tol=tol,
+        )
+        _bond_dims, discarded_weights, energies = driver.get_dmrg_results()
+        energy_array = np.asarray(energies, dtype=float)
+        if energy_array.ndim > 1:
+            energy_array = energy_array[:, 0]
+        energy = float(energy_array[-1])
+        discarded = None
+        if len(discarded_weights) and math.isfinite(float(discarded_weights[-1])):
+            discarded = float(discarded_weights[-1])
+        records.append(
+            SweepRecord(
+                phase="forward",
+                stage_bond_dimension=int(bond_dimension),
+                sweep_index=index,
+                actual_bond_dimension=int(bond_dimension),
+                energy=energy,
+                delta_energy=None if previous is None else energy - previous,
+                discarded_weight=discarded,
+                requested_noise=float(noise),
+                requested_davidson_threshold=float(threshold),
+            )
+        )
+        previous = energy
+        if best_energy is None or energy < best_energy:
+            try:
+                driver.copy_mps(ket, best_tag)
+                best_energy = energy
+            except Exception as exc:
+                copy_warnings.append(
+                    f"Could not persist best MPS at sweep {index} of M={bond_dimension}: {exc!r}"
+                )
+    return records, best_energy
 
 
 def _result_config_payload(
@@ -567,6 +691,7 @@ def _result_config_payload(
     final_davidson_threshold: float,
     early_davidson_threshold: float,
     max_peak_rss_gib_before_next_stage: Optional[float],
+    experiment_profile_sha256: Optional[str] = None,
 ) -> dict[str, Any]:
     payload = {
         "fcidump_sha256": fcidump_sha256,
@@ -590,6 +715,8 @@ def _result_config_payload(
         payload["max_peak_rss_gib_before_next_stage"] = float(
             max_peak_rss_gib_before_next_stage
         )
+    if experiment_profile_sha256 is not None:
+        payload["experiment_profile_sha256"] = str(experiment_profile_sha256)
     return payload
 
 
@@ -608,6 +735,52 @@ def _rss_promotion_stop_message(
         f"M={int(next_bond_dimension)}: measured peak RSS "
         f"{int(measured_peak_bytes) / (1024**3):.3f} GiB reached the "
         f"{float(limit_gib):.3f} GiB promotion limit"
+    )
+
+
+def _resume_compatible(
+    previous: DMRGResult,
+    *,
+    fcidump_sha256: str,
+    symm: str,
+    point_group: str,
+    reorder: str,
+    ordering_indices: Optional[list[int]],
+    seed: int,
+    n_threads: int,
+    scratch_path: Path,
+    mps_tag: str,
+    forward_dims: Sequence[int],
+    reverse_dims: Sequence[int],
+) -> bool:
+    """Check whether an existing MPS may be extended in place.
+
+    A bond-dimension extension intentionally changes the configuration hash,
+    but it is still a valid warm start when all Hamiltonian/solver identity
+    fields match and every completed stage is present in the new schedule.
+    This prevents an M=250,500 checkpoint from being discarded merely because
+    the caller requests M=1000.
+    """
+    completed = list(previous.completed_bond_dimensions)
+    requested = list(previous.requested_bond_dimensions)
+    forward = list(map(int, forward_dims))
+    reverse = list(map(int, reverse_dims))
+    return bool(
+        previous.fcidump_sha256 == fcidump_sha256
+        and previous.symmetry.upper() == symm.upper()
+        and previous.point_group.lower() == point_group.lower()
+        and previous.ordering_method.lower() == reorder.lower()
+        and previous.ordering_indices == ordering_indices
+        and previous.seed == int(seed)
+        and previous.n_threads == int(n_threads)
+        and Path(previous.scratch).resolve() == scratch_path
+        and previous.mps_tag == mps_tag
+        and completed == sorted(completed)
+        and all(stage in forward for stage in completed)
+        and all(stage in forward for stage in requested)
+        and all(stage in forward for stage in completed)
+        and not previous.reverse_stages
+        and not reverse
     )
 
 
@@ -633,6 +806,7 @@ def run_dmrg(
     early_davidson_threshold: float = 1e-6,
     stack_mem_gb: float = 8.0,
     max_peak_rss_gib_before_next_stage: Optional[float] = None,
+    experiment_profile_sha256: Optional[str] = None,
     resume: bool = True,
     skip_if_complete: bool = True,
     compute_observables: bool = False,
@@ -648,8 +822,9 @@ def run_dmrg(
       tolerance is met during a zero-noise sweep.
     * ``minimum_sweeps`` is recorded and checked as part of the final status;
       block2 itself does not expose a separate minimum-sweep argument.
-    * Resume works only when the checkpoint, scratch directory, Hamiltonian,
-      and complete configuration hash match.
+    * Resume requires matching Hamiltonian/solver identity. A schedule may be
+      extended (for example M=250,500 to M=250,500,1000) without discarding
+      the existing MPS; the result record receives the new configuration hash.
     * When ``max_peak_rss_gib_before_next_stage`` is set, the runner
       checkpoints and returns a partial result instead of beginning another
       bond-dimension stage after the measured peak reaches that limit.
@@ -701,6 +876,7 @@ def run_dmrg(
         final_davidson_threshold=final_davidson_threshold,
         early_davidson_threshold=early_davidson_threshold,
         max_peak_rss_gib_before_next_stage=max_peak_rss_gib_before_next_stage,
+        experiment_profile_sha256=experiment_profile_sha256,
     )
     config_hash = stable_hash(config_payload)
 
@@ -768,6 +944,7 @@ def run_dmrg(
             if orbital_symmetries is not None:
                 orbital_symmetries = [orbital_symmetries[index] for index in indices]
             ordering_indices = indices.tolist()
+        ordering_sha256 = stable_hash({"ordering_indices": ordering_indices or list(range(n_sites))})
 
         driver.initialize_system(
             n_sites=n_sites,
@@ -786,15 +963,33 @@ def run_dmrg(
         if (
             resume
             and previous is not None
-            and previous.config_hash == config_hash
-            and previous.fcidump_sha256 == fcidump_digest
-            and Path(previous.scratch).resolve() == scratch_path
+            and _resume_compatible(
+                previous,
+                fcidump_sha256=fcidump_digest,
+                symm=symm,
+                point_group=point_group,
+                reorder=reorder,
+                ordering_indices=ordering_indices,
+                seed=seed,
+                n_threads=n_threads,
+                scratch_path=scratch_path,
+                mps_tag=mps_tag,
+                ordering_sha256=ordering_sha256,
+                forward_dims=forward_dims,
+                reverse_dims=reverse_dims,
+            )
         ):
             result = previous
+            result.config_hash = config_hash
+            result.requested_bond_dimensions = forward_dims
+            result.reverse_bond_dimensions = reverse_dims
             result.status = "running"
             result.error_message = None
             result.traceback = None
-            result.warnings.append("Resumed from existing checkpoint and scratch MPS")
+            result.warnings.append(
+                "Resumed from existing checkpoint and scratch MPS; "
+                "configuration schedule may have been extended"
+            )
             try:
                 ket = driver.load_mps(mps_tag, nroots=1)
                 driver.fix_restarting_mps(ket)
@@ -843,6 +1038,7 @@ def run_dmrg(
                 n_threads=n_threads,
                 scratch=str(scratch_path),
                 mps_tag=mps_tag,
+                ordering_sha256=None,
                 hardware=detect_hardware(),
                 software=package_versions(),
                 environment={
@@ -861,6 +1057,11 @@ def run_dmrg(
                 nroots=1,
             )
 
+        result.git_sha = result.git_sha or current_git_sha()
+        result.mps_location = f"{scratch_path}::{mps_tag}"
+        result.optimization_converged = result.converged
+        result.representation_converged = False
+        result.failure_reason = result.error_message
         result.save(checkpoint)
         completed = set(result.completed_bond_dimensions)
 
@@ -903,29 +1104,70 @@ def run_dmrg(
                 early_davidson_threshold,
             )
             stage_start = time.perf_counter()
-            driver.dmrg(
+            monitor.reset_stage()
+            stage_records, result.best_sweep_energy = _run_stage_with_best_checkpoint(
+                driver,
                 mpo,
                 ket,
-                n_sweeps=maximum_sweeps,
-                bond_dims=[bond_dimension] * maximum_sweeps,
-                noises=noises,
-                thrds=thresholds,
-                iprint=iprint,
-                tol=energy_tolerance,
-            )
-            stage = _parse_stage(
-                driver,
-                phase="forward",
-                requested_bond_dimension=bond_dimension,
-                wall_time_s=time.perf_counter() - stage_start,
+                bond_dimension=bond_dimension,
                 noises=noises,
                 thresholds=thresholds,
-                energy_tolerance=energy_tolerance,
-                n_stable_sweeps=n_stable_sweeps,
+                tol=energy_tolerance,
+                iprint=iprint,
+                best_tag=f"{mps_tag}_BEST",
+                best_energy=result.best_sweep_energy,
+                copy_warnings=result.warnings,
+            )
+            stage_energies = np.asarray([record.energy for record in stage_records])
+            stage_deltas = np.diff(stage_energies)
+            stage_converged = bool(
+                len(stage_records) >= max(int(n_stable_sweeps), 1) + 1
+                and all(
+                    record.requested_noise == 0.0
+                    for record in stage_records[-max(int(n_stable_sweeps), 1):]
+                )
+                and np.max(np.abs(stage_deltas[-max(int(n_stable_sweeps), 1):]))
+                <= energy_tolerance
+            )
+            stage = StageResult(
+                phase="forward",
+                requested_bond_dimension=int(bond_dimension),
+                energy=float(stage_records[-1].energy),
+                discarded_weight=stage_records[-1].discarded_weight,
+                wall_time_s=round(time.perf_counter() - stage_start, 3),
+                n_sweeps_completed=len(stage_records),
+                converged=stage_converged,
+                sweep_history=stage_records,
+                peak_rss_bytes=(monitor.sample() or monitor.stage_peak_rss_bytes),
+                peak_scratch_bytes=monitor.stage_peak_scratch_bytes,
+                cpu_time_s=max(0.0, monitor.cpu_time_s - monitor.stage_start_cpu_time_s),
             )
             result.forward_stages.append(stage)
             result.completed_bond_dimensions.append(bond_dimension)
             result.latest_variational_energy = stage.energy
+            result.final_in_memory_energy = stage.energy
+            sweep_candidates = [
+                (sweep.energy, completed_stage.requested_bond_dimension, sweep.sweep_index)
+                for completed_stage in result.forward_stages
+                for sweep in completed_stage.sweep_history
+            ]
+            if sweep_candidates:
+                best = min(sweep_candidates, key=lambda item: item[0])
+                result.best_sweep_energy = float(best[0])
+                result.best_sweep_stage_bond_dimension = int(best[1])
+                result.best_sweep_index = int(best[2])
+            # Make the canonical KET tag refer to the best state, so existing
+            # replay and resume paths load the state whose energy is recorded.
+            try:
+                best_ket = driver.load_mps(f"{mps_tag}_BEST", nroots=1)
+                driver.copy_mps(best_ket, mps_tag)
+                ket = best_ket
+                result.persisted_checkpoint_energy = result.best_sweep_energy
+            except Exception as exc:
+                result.warnings.append(f"Could not install best MPS as canonical checkpoint: {exc!r}")
+            # The checkpoint energy is intentionally not called a replay until
+            # an independent read-only evaluation has been performed.
+            result.persisted_checkpoint_path = str(checkpoint)
             result.wall_time_s = round(time.perf_counter() - start_time, 3)
             result.peak_rss_bytes = monitor.peak_rss_bytes
             result.peak_scratch_bytes = monitor.peak_scratch_bytes
@@ -942,6 +1184,7 @@ def run_dmrg(
         )
         if forward_converged:
             result.final_variational_energy = final_stage.energy
+            result.final_in_memory_energy = final_stage.energy
             try:
                 driver.copy_mps(ket, f"{mps_tag}_BEST")
             except Exception as exc:
@@ -962,6 +1205,7 @@ def run_dmrg(
             reverse_thresholds = [float(final_davidson_threshold)] * maximum_sweeps
             for bond_dimension in reverse_dims:
                 stage_start = time.perf_counter()
+                monitor.reset_stage()
                 driver.dmrg(
                     mpo,
                     reverse_ket,
@@ -981,6 +1225,9 @@ def run_dmrg(
                     thresholds=reverse_thresholds,
                     energy_tolerance=energy_tolerance,
                     n_stable_sweeps=n_stable_sweeps,
+                    peak_rss_bytes=(monitor.sample() or monitor.stage_peak_rss_bytes),
+                    peak_scratch_bytes=monitor.stage_peak_scratch_bytes,
+                    cpu_time_s=max(0.0, monitor.cpu_time_s - monitor.stage_start_cpu_time_s),
                 )
                 result.reverse_stages.append(stage)
                 result.wall_time_s = round(time.perf_counter() - start_time, 3)
@@ -1128,6 +1375,21 @@ def run_dmrg(
         result.peak_rss_bytes = monitor.peak_rss_bytes
         result.peak_scratch_bytes = monitor.peak_scratch_bytes
         result.cpu_time_s = monitor.cpu_time_s
+        result.git_sha = result.git_sha or current_git_sha()
+        result.optimization_converged = result.converged
+        result.representation_converged = False
+        result.failure_reason = result.error_message
+        zero_noise_energies = [
+            sweep.energy
+            for stage in result.forward_stages
+            for sweep in stage.sweep_history
+            if sweep.requested_noise == 0.0
+        ]
+        result.zero_noise_spread = (
+            float(max(zero_noise_energies) - min(zero_noise_energies))
+            if zero_noise_energies
+            else None
+        )
         result.save(checkpoint)
         return result
 
@@ -1176,6 +1438,9 @@ def run_dmrg(
         result.peak_rss_bytes = monitor.peak_rss_bytes
         result.peak_scratch_bytes = monitor.peak_scratch_bytes
         result.cpu_time_s = monitor.cpu_time_s
+        result.git_sha = result.git_sha or current_git_sha()
+        result.mps_location = f"{scratch_path}::{mps_tag}"
+        result.failure_reason = result.error_message
         result.save(checkpoint)
         raise
 

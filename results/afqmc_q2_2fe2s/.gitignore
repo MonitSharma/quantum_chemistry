@@ -1,0 +1,20 @@
+# Raw ipie estimator/checkpoint-like outputs and transient nohup files stay on the server.
+*.h5
+*.log
+*.pid
+running.pid
+*.tmp
+# Per-run estimator metadata/progress stays on the server; compact summaries are versioned.
+/convergence_timestep/
+/convergence_walkers/
+/equilibration_tau10/
+/equilibration_tau20/
+/preflight/
+/preflight_cost/
+/preflight_cpu/
+/preflight_cpu1/
+/preflight_cpu1_matched/
+/production/
+/trials/
+/plots/
+*_progress.json

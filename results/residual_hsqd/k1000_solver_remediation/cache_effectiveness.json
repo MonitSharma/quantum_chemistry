@@ -1,0 +1,72 @@
+{
+  "H_AA_build_count_per_stream": 1,
+  "H_AA_build_cpu_seconds": 1.4949300000000108,
+  "H_AA_build_wall_seconds": 1.4956334168091416,
+  "H_CA_build_count_per_stream": 1,
+  "H_CA_build_cpu_seconds": 2.8341409999999883,
+  "H_CA_build_wall_seconds": 2.835008833091706,
+  "H_CC_build_count": 1,
+  "H_CC_build_cpu_seconds": 1.189171000000016,
+  "H_CC_build_wall_seconds": 1.1895992499776185,
+  "H_CC_dense_bytes": 8000000,
+  "all_four_nested_solves_wall_seconds": 4.476951959077269,
+  "backend": "csr_numba",
+  "core_hash": "b5fda58727e63135567bae926624c60a11812367ebce81a79e6e3d9fd6f03f81",
+  "max_augmented_build_wall_seconds": 4.336964665912092,
+  "nested_B": [
+    100,
+    250,
+    500,
+    1000
+  ],
+  "nested_matrices_are_principal_slices": true,
+  "prefix_order_verified": true,
+  "schema_version": 1,
+  "warm_cold": {
+    "100": {
+      "both_converged": true,
+      "cold_energy": -116.32894235282394,
+      "cold_matvecs": 201,
+      "cold_residual": 9.662359755011168e-14,
+      "cold_wall": 0.030824374873191118,
+      "warm_energy": -116.32894235282394,
+      "warm_matvecs": 201,
+      "warm_residual": 8.370039517735222e-14,
+      "warm_wall": 0.03103341697715223
+    },
+    "1000": {
+      "both_converged": true,
+      "cold_energy": -116.32894235676153,
+      "cold_matvecs": 201,
+      "cold_residual": 1.3161206509289995e-13,
+      "cold_wall": 0.03901333315297961,
+      "warm_energy": -116.32894235676154,
+      "warm_matvecs": 201,
+      "warm_residual": 8.052673577417219e-14,
+      "warm_wall": 0.039241041988134384
+    },
+    "250": {
+      "both_converged": true,
+      "cold_energy": -116.32894235282394,
+      "cold_matvecs": 201,
+      "cold_residual": 1.270515113932542e-13,
+      "cold_wall": 0.03223441704176366,
+      "warm_energy": -116.32894235282386,
+      "warm_matvecs": 201,
+      "warm_residual": 1.3246265253902838e-13,
+      "warm_wall": 0.03256550012156367
+    },
+    "500": {
+      "both_converged": true,
+      "cold_energy": -116.32894235282401,
+      "cold_matvecs": 201,
+      "cold_residual": 1.3561686125376755e-13,
+      "cold_wall": 0.03619799995794892,
+      "warm_energy": -116.32894235282406,
+      "warm_matvecs": 201,
+      "warm_residual": 1.2212129845081825e-13,
+      "warm_wall": 0.036100999917835
+    }
+  },
+  "warm_start_effect": "No measured matvec or wall-time reduction; both used 201 ARPACK matvecs and energies/residuals agreed."
+}

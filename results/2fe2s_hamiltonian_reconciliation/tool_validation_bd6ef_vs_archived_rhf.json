@@ -1,0 +1,42 @@
+{
+  "direct": {
+    "eri_max_abs_diff": 4.3212619800489516e-05,
+    "h1_max_abs_diff": 0.00018322029228190484
+  },
+  "ecore_abs_diff_eh": 0.0,
+  "files": {
+    "a": {
+      "bytes": 959069,
+      "ecore": 0.0,
+      "ecore_lines": 1,
+      "ms2": 0,
+      "nelec": 30,
+      "norb": 20,
+      "path": "tracker_2fe2s_30e_20o_canonical.fcidump",
+      "sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7"
+    },
+    "b": {
+      "bytes": 959085,
+      "ecore": 0.0,
+      "ecore_lines": 1,
+      "ms2": 0,
+      "nelec": 30,
+      "norb": 20,
+      "path": "tracker_2fe2s_30e_20o_rhf.fcidump",
+      "sha256": "0c743f3d5ef692d68483574eee558144c3ca1c776d0d611bacf3aa1731000992"
+    }
+  },
+  "header_match": true,
+  "rotation_invariant_diffs": {
+    "eri_frobenius": 4.440892098500626e-15,
+    "eri_supermatrix_eigenvalues": 5.329070518200751e-15,
+    "h1_eigenvalues": 1.270095140171179e-13,
+    "h1_trace": 2.842170943040401e-14
+  },
+  "rotation_invariants_match": true,
+  "schema_version": 1,
+  "timestamp_utc": "2026-09-23T12:41:43.402080+00:00",
+  "tolerance_eh": 1e-09,
+  "tool": "chemistry/validate/compare_fcidump.py",
+  "verdict": "INVARIANTS_MATCH_ONLY"
+}
