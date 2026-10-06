@@ -11,3 +11,5 @@ research/n2/figures/readme/*.csv text eol=lf
 
 # Hamiltonian files are hash-pinned: never convert line endings
 *.fcidump -text
+# Public QAT Hamiltonians are hash-pinned; never rewrite their bytes.
+benchmarks/hamiltonians/**/*.fcidump -text
