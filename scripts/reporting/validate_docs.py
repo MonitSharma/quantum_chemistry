@@ -22,6 +22,23 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def origin_hash_matches(path: Path, expected: str) -> bool:
+    raw = path.read_bytes()
+    candidates = [raw]
+    # Historical text manifests were frozen on Windows. Git checks out those
+    # files with LF on Linux; preserve the recorded digest and only accept
+    # newline-equivalent text, never a changed scientific value or binary file.
+    if path.suffix.lower() in {'.json', '.csv', '.md', '.txt', '.py', '.sh'}:
+        try:
+            raw.decode('utf-8')
+        except UnicodeDecodeError:
+            pass
+        else:
+            lf = raw.replace(b'\r\n', b'\n')
+            candidates.extend([lf, lf.replace(b'\n', b'\r\n')])
+    return any(hashlib.sha256(data).hexdigest() == expected for data in candidates)
+
+
 def fail(message: str) -> None:
     raise AssertionError(message)
 
@@ -60,7 +77,7 @@ def validate_promoted_hashes() -> None:
                 origin = ROOT / artifact["origin_path"]
                 if not promoted.is_file() or not origin.is_file():
                     fail(f"promotion artifact path missing: {manifest_path.relative_to(ROOT)}")
-                if sha256(origin) != artifact["origin_sha256"]:
+                if not origin_hash_matches(origin, artifact["origin_sha256"]):
                     fail(f"promotion origin hash mismatch: {origin.relative_to(ROOT)}")
 
 
