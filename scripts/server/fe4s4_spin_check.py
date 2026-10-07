@@ -46,6 +46,12 @@ def main():
     inv = np.argsort(idx)
     drv = make_driver(out, a.threads, a.stack_gib)
     ket = drv.load_mps(tag="KET")
+    recanonicalized = False
+    if ket.center not in (0, ket.n_sites - ket.dot):  # stopped mid-sweep: repair the copy, no truncation
+        drv.fix_restarting_mps(ket)
+        drv.align_mps_center(ket, 0)
+        recanonicalized = True
+        log(f"moved canonical centre to site 0 (copy only); max bond dimension {ket.info.get_max_bond_dimension()}")
     dm1 = np.asarray(drv.get_1pdm(ket))[np.ix_(inv, inv)]
     log("1-RDM done")
     dm2 = np.asarray(drv.get_2pdm(ket))[np.ix_(inv, inv, inv, inv)]
@@ -74,7 +80,7 @@ def main():
     occ = np.sort(np.linalg.eigvalsh(dm1))[::-1]
     pairs = {f"Fe{i+1}-Fe{j+1}": round(float(sab[i, j]), 4) for i in range(4) for j in range(i + 1, 4)}
     ferro = sorted([k for k, v in pairs.items() if v > 0])
-    res = dict(source_run=src, source_status=S.get("status"), rdm_trace=trace, run_basis=a.run_basis,
+    res = dict(source_run=src, source_status=S.get("status"), recanonicalized=recanonicalized, rdm_trace=trace, run_basis=a.run_basis,
                source_energy=e_ref, M=(S["stages"].get("polish") or S["ladder"][-1])["M"],
                rdm_convention=conv, rdm_energy=e_rdm, rdm_energy_delta_eh=e_rdm - e_ref,
                total_S2=float(ss.sum()), site_charge=[round(float(np.trace(dm1[np.ix_(x, x)])), 4) for x in groups],
