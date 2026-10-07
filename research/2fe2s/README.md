@@ -8,6 +8,18 @@ is the [Helios-1 joint correlated sampler plan](quantum/HELIOS_1_TRANSFER_PLAN.m
 aimed at transfer to 4Fe–4S without exact-wavefunction circuit inputs.
 It is not hardware ready. [Current plots](figures/README.md) show raw diagnostics.
 
+## Product-space truth curve — 6 October 2026
+
+**Ideal string selection in natural orbitals passes the HI-VQE entry at 7,000 strings per
+spin** (−116.6047286 Eh, 4.9×10⁷ determinants, 0.047 mEh below HI-VQE) and reaches 0.12 mEh of
+the Phase-B record at 10,000. A blind classical ladder (no knowledge of the answer) is still
+0.110 mEh above HI-VQE at 9,000 strings, and the same ideal selection in canonical orbitals is
+11.5 mEh above it at 7,000. Any sampler therefore has a 7,000-string target and Stage B as its
+matched control. The run read the tracker FCIDUMP copy with SHA-256
+`bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7`; its energy check against
+the Phase-B vector passed, so it is the same Hamiltonian as `e95634a8…` below.
+[Full table and logs](../../results/server_campaigns_20261006/README.md).
+
 ## A. What is the problem?
 
 This is an open-shell electronic-structure benchmark with:

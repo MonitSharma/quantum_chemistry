@@ -1,5 +1,16 @@
 # [4Fe-4S] status
 
+## Server baseline P1 — 7 October 2026
+
+- **Gate G1 passed.** SU(2) DMRG, ER-localized orbitals, M = 2,000:
+  **−327.2369974 Eh**, polished and replayed to 7e-13 Eh, 62.0 mEh below
+  QAT TrimCI. [Records](../../results/server_campaigns_20261006/README.md).
+- Lane B (occupation-biased start) is 10 mEh higher at M = 1,000 with 18
+  open orbitals; a P3 spin check is running. P2 (split-localized natural
+  orbitals, M to 3,000) is running.
+- The canonical block below is not yet updated; promoting the P1 energy is
+  the next ledger change.
+
 ## Pre-run experiments — 6 October 2026
 
 Six workstation-scale experiments ([report](prerun/README.md)) changed the

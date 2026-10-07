@@ -4,6 +4,22 @@
 
 This programme follows CAS(14e,28o) N2 from 0.80 A to 3.00 A. Each geometry has its own FCIDUMP and public QAT references. Lower energy is better; values are in Hartree.
 
+## D2h + natural-orbital campaign — 6 October 2026
+
+**All nine geometries now sit 0.6–15.9 µEh below QAT HCI**, each a polished SU(2) DMRG state
+replayed in a fresh process to within 4e-13 Eh. The campaign switched to D2h symmetry and
+natural orbitals and climbed M = 500 → 4000. 1.50 Å first ended 132.7 µEh above HCI; a rerun
+in natural orbitals refined from its own M = 4000 state reached −109.1285628783 Eh at M = 5000
+(15.9 µEh below HCI). Energies still fell 5–21 µEh from M = 3000 to 4000, so these are
+finite-M upper bounds, not converged limits, and the canonical ledger below is not yet updated.
+
+| R (Å) | 0.80 | 0.90 | 1.00 | 1.10 | 1.20 | 1.50 | 2.00 | 2.50 | 3.00 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Project − HCI (µEh) | −9.0 | −13.0 | −13.4 | −9.6 | −5.7 | −15.9 | −0.6 | −8.3 | −8.9 |
+
+Energies, replay records and logs: [server campaigns, 6–7 October](../../results/server_campaigns_20261006/README.md).
+Scripts: `scripts/server/n2_d2h_no_worker.py`, `n2_refine_no.py`, `n2_replay.py`.
+
 ## Latest copied-state diagnostic — 6 October 2026
 
 The detached diagnostic has finished and stopped at its predefined convergence gate; M3000 was not launched. Canonical-form equivalence and independent replay passed. The polished M2500 diagnostic energy is −108.9614831044819 Eh, with four-sweep spread 0.104577 µHa versus the unchanged 0.100000 µHa threshold. This remains distinct from the canonical headline below. [Completed review](../../results/reviews/20261006/N2_SERVER_RESULTS_REVIEW.md). New work uses `main`; programme documentation stays in this folder.

@@ -17,6 +17,13 @@ All tables use the accepted external classical TrimCI value, `−327.175 Ha`, as
 | TrimCI with EN-PT2 | −327.0724849889 | +102.515 | No; PT2 estimate | No | K=10,000 selected determinants | Not recorded | Lower diagnostic; not a certificate |
 | DMRG / MPS pilot | — | — | Yes, finite-M in principle | No | M=500 | Resource-limited | Not promoted |
 
+### Server baseline P1, 6–7 October 2026 (replayed)
+
+| Method | Energy (Ha) | Δ ref (mHa) | Variational? | Converged? | Scale | Runtime | Status |
+|---|---:|---:|---|---|---|---|---|
+| SU(2) DMRG, ER-localized, lane A | **−327.2369973766** | **−61.997** | Yes; replay Δ 7e-13 | No; dw 8.0e-5 at M = 2,000 | M = 2,000 | 6.7 h for the M = 2,000 stage, 18 threads, 160 GiB | Gate G1 passed |
+| SU(2) DMRG, ER-localized, lane B | −327.2203028327 | −45.303 | Yes; replay Δ 4e-13 | No; memory gate at M = 1,000 | M = 1,000 | 1.0 h for M = 1,000, 36 GiB | Likely different spin basin; P3 check running |
+
 ### Pre-run experiments, 6 October 2026 (exploratory, not replayed)
 
 All on the live QAT FCIDUMP (`4ef1d575…`, LF bytes). Details: [prerun/README.md](prerun/README.md).

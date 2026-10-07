@@ -7,9 +7,9 @@ before it passes.
 | Phase | Work | Gate to pass |
 |---|---|---|
 | P0 · done | Pre-run diagnostics E1–E6 on a laptop: orbital structure, broken-symmetry UHF, DMRG basis pilots, spin ladder, reduced models, CSF compactness. Best −327.21534 Eh (SU(2) DMRG, M = 400, ER-localized orbitals). | — |
-| P1 · next | Server SU(2) DMRG in ER-localized orbitals, Fiedler order, M = 500 → 1,000 → 2,000. Two initial states (random singlet; broken-symmetry-guided). Retained MPS, final zero-noise one-site polish, fresh-process replay, resource log, nohup controller as for N2. | **G1**: retained-state energy ≤ −327.230 Eh; replay within 1e-9 Eh; S = 0 confirmed. |
-| P2 | Orbital work and extrapolation: rotate to DMRG natural orbitals and split-localize them, genetic-algorithm ordering, M up to 4,000; energy against discarded weight with at least four points per orbital set. | **G2**: two independent orbital sets extrapolate to within 2 mEh. |
-| P3 | Spin-basin map: lowest singlet started from each of the three Fe-pair broken-symmetry patterns; spin ladder S = 0–4 at M ≥ 1,000; compare with the literature BS1 and BS3 basins. | **G3**: ground basin identified and its gap to the next basin measured. |
+| P1 · done (G1 passed 7 Oct) | Server SU(2) DMRG in ER-localized orbitals, Fiedler order, M = 500 → 1,000 → 2,000. Two initial states (random singlet; broken-symmetry-guided). Retained MPS, final zero-noise one-site polish, fresh-process replay, resource log, nohup controller as for N2. | **G1**: retained-state energy ≤ −327.230 Eh; replay within 1e-9 Eh; S = 0 confirmed. |
+| P2 · running | Orbital work and extrapolation: rotate to DMRG natural orbitals and split-localize them, genetic-algorithm ordering, M up to 4,000; energy against discarded weight with at least four points per orbital set. | **G2**: two independent orbital sets extrapolate to within 2 mEh. |
+| P3 · check running | Spin-basin map: lowest singlet started from each of the three Fe-pair broken-symmetry patterns; spin ladder S = 0–4 at M ≥ 1,000; compare with the literature BS1 and BS3 basins. | **G3**: ground basin identified and its gap to the next basin measured. |
 | P4 | Selected-space truth curve, as 2Fe-2S Stage A: sample determinants and CSFs from the converged MPS, build selected spaces of 10⁶–10⁸, record energy against size. | **G4**: the space size that beats QAT TrimCI and the size that reaches 1 mEh of the DMRG limit are both known. |
 | P5 | Quantum and hybrid design, only with the G4 size budget: choose a reduced model from E5-type tests, and run every sampler against matched classical controls. | — |
 
@@ -31,9 +31,10 @@ before it passes.
 
 ## Resource guide
 
-Laptop measurements (block2 SU(2), 36 sites): M = 400 peaks at 7.5 GiB and
-takes 8.5 min per four sweeps on 10 threads. Time grows roughly as M³, so
-M = 1,000 is about 2 h per four sweeps on one 18-core NUMA node. Memory at
-M = 2,000 is uncertain (60–120 GiB estimated); P1 measures it at M = 1,000
-before committing a node. P1 should wait until the 6 October N2 and 2Fe-2S
-campaigns release their NUMA nodes.
+Measured on the server (P1, 18 threads per lane): M = 1,000 took 1.1 h and 42 GiB; M = 2,000
+took 6.7 h and 160 GiB. Memory grows about as M², so M = 3,000 needs roughly 360 GiB (several
+NUMA nodes) and M = 4,000 about 640 GiB, more than the server's 503 GiB. P2 therefore relies
+on better orbitals and extrapolation up to M = 3,000.
+
+Laptop pre-run, for comparison: M = 400 peaked at 7.5 GiB and took 8.5 min per four sweeps on
+10 threads. The laptop estimate of 60–120 GiB at M = 2,000 was low; the server measured 160 GiB.

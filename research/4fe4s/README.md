@@ -27,6 +27,20 @@ converting LF to CRLF reproduces `6ab501c8…` exactly (checked 6 October 2026).
 
 ## C. Current answer
 
+### Server baseline P1 (6–7 October 2026) — gate G1 passed
+
+SU(2) DMRG in ER-localized orbitals on the SMU server reached **−327.2369974 Eh at M = 2,000**
+(lane A, random singlet start), polished and replayed in a fresh process to 7e-13 Eh. That is
+**62.0 mEh below the QAT TrimCI entry**, and 2.6–10.0 mEh above the published finite DMRG and
+TrimCI+COO values. It passes gate G1 (≤ −327.230 Eh, replayed, singlet). A three-point fit
+against discarded weight gives about −327.244 Eh, indicative only. Lane B, started from the
+pre-run occupations, stopped at M = 1,000 by its memory gate 10 mEh higher with 18 instead of
+20 open natural orbitals, a likely different spin basin. M = 2,000 needed 160 GiB.
+[Records](../../results/server_campaigns_20261006/README.md).
+
+P2 (split-localized natural orbitals from lane A, M = 500 → 3,000) and a P3 spin-coupling
+check of both lanes started on 7 October.
+
 ### Pre-run findings (6 October 2026)
 
 Six workstation experiments ([full report](prerun/README.md)) reached a new
@@ -108,7 +122,8 @@ The plotted values come from [Zhang and Otten, arXiv:2605.22977](https://arxiv.o
 
 | Method | Best project energy (Eh) | Outcome |
 |---|---:|---|
-| SU(2) DMRG, ER-localized orbitals (pre-run) | **−327.21534** | M = 400, not replayed; primary route |
+| SU(2) DMRG, ER-localized orbitals, server P1 | **−327.2369974** | M = 2,000, replayed; gate G1 passed |
+| SU(2) DMRG, ER-localized orbitals (pre-run) | −327.21534 | M = 400 laptop, not replayed |
 | SU(2) DMRG, canonical RHF orbitals (pre-run) | −326.82443 | Trapped at M = 400; dropped |
 | Broken-symmetry UHF (pre-run) | −327.08987 | One determinant; diagnostic and initial states |
 | TrimCI full-COO, K = 10,000 | −327.04270 | Strict selected-space replay; superseded |
@@ -140,10 +155,9 @@ energy spuriously low.
 
 ## Next gate
 
-P1 in the [plan](PLAN.md): a server SU(2) DMRG baseline in localized
-orbitals, M = 500 → 2,000, with a retained MPS, fresh-process replay, spin
-check and resource log. Gate G1 asks for a retained-state energy at or below
-−327.230 Eh. Literature Hamiltonians still need an integral-by-integral audit,
+P1 passed gate G1 on 7 October. Next are P2 (a second orbital set and a
+four-point extrapolation, running) and P3 (spin basins; the lane B check is
+running). Gate G2 asks two orbital sets to extrapolate within 2 mEh. Literature Hamiltonians still need an integral-by-integral audit,
 including the core-energy convention, before their energies count as direct
 references. Quantum work stays behind gate G4.
 

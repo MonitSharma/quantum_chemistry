@@ -1,0 +1,5 @@
+{"campaign": "/home/hclau/quantum_chemistry_main/results/fe4s4_p1_dmrg_20261006T104151Z", "host": "LHC-104-070", "git_sha": "ab46f5299a5a400ee3dd6eeaa1a6a6440e01fe40",
+ "started_utc": "2026-10-06T10:41:58Z", "python": "/home/hclau/quantum_chemistry/.venv/bin/python", "fcidump": "/home/hclau/software/fulqrum/docs/data/fcidump_Fe4S4_MO.txt", "basis": "/home/hclau/quantum_chemistry_main/research/4fe4s/prerun/results/localized_basis.npz",
+ "lanes": "A B", "node_a": 0, "mem_a": "0,1", "max_rss_a": 220,
+ "node_b": 2, "mem_b": "2", "max_rss_b": 115, "threads": 18, "stack_gib": 80,
+ "ladder": "500:6,1000:6,2000:6"}
