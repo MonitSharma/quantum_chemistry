@@ -2,7 +2,28 @@
 
 Completed follow-up: 2026-10-05. Current replayed energies are −109.06261017679297 Eh (0.90 Å, M3000) and −108.96148285727604 Eh (3.00 Å, M2500). The 3.00 Å retained stability gate failed; no automatic M3000 escalation occurred. See the current review at `research/n2/phase2/production/FOLLOWUP_20261005_REVIEW.md` and canonical ledger. Earlier dated sections below remain historical.
 
-## Current anchor results (2026-10-02)
+## Current results: D2h + natural-orbital DMRG (6–7 October 2026)
+
+All values are polished SU(2) DMRG states replayed in a fresh process (|Δ| ≤ 4×10⁻¹³ Eh), on
+Hamiltonians checked against both the tracker and live FCIDUMPs. Label: VALIDATED (replayed
+retained state); not converged in bond dimension.
+
+| R (Å) | Energy (Eh) | M | − QAT HCI (µEh) | − QAT HI-VQE (µEh) | Last-step change (µEh) |
+|---:|---:|---:|---:|---:|---:|
+| 0.80 | −108.6659702759 | 4000 | −9.0 | −64.2 | −1.7 |
+| 0.90 | −109.0626133982 | 4000 | −13.0 | −79.7 | −2.2 |
+| 1.00 | −109.2323891319 | 4000 | −13.4 | −133.2 | −3.9 |
+| 1.10 | −109.2811318364 | 4000 | −9.6 | −86.7 | −7.2 |
+| 1.20 | −109.2685803068 | 4000 | −5.7 | −96.7 | −8.8 |
+| 1.50 | −109.1285628783 | 5000 | −15.9 | −142.7 | −5.6 |
+| 2.00 | −108.9851893105 | 4000 | −0.6 | −208.9 | −21.0 |
+| 2.50 | −108.9642073810 | 4000 | −8.3 | −178.1 | −11.4 |
+| 3.00 | −108.9615051153 | 4000 | −8.9 | −276.4 | −7.5 |
+
+1.50 Å uses natural orbitals refined from a first D2h attempt (−109.1284142597 Eh, +132.7 µEh
+above HCI; SUPERSEDED). Records: [server campaigns](../../results/server_campaigns_20261006/README.md).
+
+## Previous anchor results (2026-10-02; superseded)
 
 | Geometry | Retained-state energy (Eh) | Difference from recorded HCI (µHa) | Status |
 |---:|---:|---:|---|

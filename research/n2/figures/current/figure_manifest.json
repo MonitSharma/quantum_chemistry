@@ -1,0 +1,22 @@
+{
+  "generator": "scripts/reporting/build_programme_figures.py",
+  "sources": [
+    "results/project_state/CANONICAL_STATUS.json",
+    "results/server_campaigns_20261006",
+    "research/4fe4s/prerun/results"
+  ],
+  "figures": {
+    "n2_curve_vs_tracker": {
+      "n2_curve_vs_tracker.csv": "af1520343047318d410dc0b634432fbb87aadb5773be741965cfc724192da7ca",
+      "n2_curve_vs_tracker.pdf": "e6d79af61aadd5997e09d1f980553be306c6e87b897ec61d8b287d66aed46387",
+      "n2_curve_vs_tracker.png": "045492dedb3cc7b0fe0b32e2a9434beff0199c1a13a509732f84aed6cad6dd7d",
+      "n2_curve_vs_tracker.svg": "25a599e473dafd7e4f5549bb44fae405c892178860a9a78646dc4bbe6ca7b639"
+    },
+    "n2_bond_dimension_convergence": {
+      "n2_bond_dimension_convergence.csv": "dcc7c3766ec84909542ac4fa25209ec96d0ef1d3bf5fcdceabbd7ec844531d01",
+      "n2_bond_dimension_convergence.pdf": "3aec104fec09911bacc202e5eb20234fb8f35a8c9dfedbdb4e8f166a7d324663",
+      "n2_bond_dimension_convergence.png": "30dc16abe81016aa9404a0ada98f056d1fca45d974ca92ed1acf849840ed6ef1",
+      "n2_bond_dimension_convergence.svg": "e66ec2f98204324a8968428e3ac27d5a9da65b6e9167bcead9d5a23c6837add1"
+    }
+  }
+}

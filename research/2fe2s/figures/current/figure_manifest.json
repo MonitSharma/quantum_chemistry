@@ -1,0 +1,16 @@
+{
+  "generator": "scripts/reporting/build_programme_figures.py",
+  "sources": [
+    "results/project_state/CANONICAL_STATUS.json",
+    "results/server_campaigns_20261006",
+    "research/4fe4s/prerun/results"
+  ],
+  "figures": {
+    "fe2s2_truth_curve": {
+      "fe2s2_truth_curve.csv": "d8dc5e6cb8231dbbb65071c0b61402fed09b79fe22589eac2179cc890130fccf",
+      "fe2s2_truth_curve.pdf": "c8ac11ff9e4ad01b91b9c73601d7572d893d44fc0bde4cab08c12f8454133d96",
+      "fe2s2_truth_curve.png": "5bd5b35f99a0168b624b17778a0da124776ee944e5694f7577c3ae4bd7526ba3",
+      "fe2s2_truth_curve.svg": "e13b0e14fa8a6ab18c0756fd758fd32018b9c72d983888725fad1b7ed288f90a"
+    }
+  }
+}

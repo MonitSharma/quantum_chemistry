@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "generated_by": "scripts/certification/validate_project_state.py",
-  "last_reviewed": "2026-10-05",
+  "last_reviewed": "2026-10-07",
   "policy": {
     "energy_units": "Eh",
     "lower_energy_is_better": true,
@@ -141,24 +141,55 @@
             "source": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/123"
           },
           "our_best_variational": {
-            "energy_eh": -108.66594083541695,
-            "method": "HPC DMRG/MPS Fiedler; retained-checkpoint replay",
-            "bond_dimension": 2000,
-            "discarded_weight": 1.0277617362724972e-07,
+            "energy_eh": -108.66597027591806,
+            "method": "DMRG SU(2) D2h, natural orbitals from canonical M500; one-site polish; independent replay",
+            "bond_dimension": 4000,
+            "discarded_weight": 6.507577776859099e-09,
+            "last_step_energy_change_eh": -1.6518828545031283e-06,
+            "last_step": "M3000->M4000",
             "optimization_converged": false,
             "representation_converged": false,
             "certified": false,
-            "scientific_label": "EXPLORATORY",
-            "result_path": "results/n2_phase2/production/n2_production_v1_full_curve_v2/0p8000/fiedler_seed1234/result.json",
-            "mps_available": false,
-            "resource_record": "results/n2_phase2/production/n2_production_v1_full_curve_v2/0p8000/fiedler_seed1234/result.json",
-            "ordering_sha256": "f906ef5ae914f9be49b898889bd222e17a95c62f9b3a595ec8fed68d581691e2",
-            "source_ordering_sha256": null,
-            "independent_replay_energy_eh": -108.66594083541695,
-            "replay_energy_match": false,
-            "replay_report": "results/n2_phase2/production/n2_production_v1_full_curve_v2/0p8000/fiedler_seed1234/retained_checkpoint_replay/REPLAY_REPORT.json",
-            "mps_availability_note": "Original tensors not located in the current server project trees; archived numerical replay evidence remains historical."
-          }
+            "scientific_label": "VALIDATED",
+            "result_path": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R0-80/progress.json",
+            "mps_available": true,
+            "mps_location": "server:LHC-104-070 /home/hclau/quantum_chemistry_main/results/n2_d2h_no_campaign_20261006T034945Z/R0-80/scratch",
+            "resource_record": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R0-80/progress.json",
+            "peak_rss_gib": 52.90412521362305,
+            "independent_replay_energy_eh": -108.66597027591806,
+            "replay_energy_match": true,
+            "replay_delta_eh": -2.7000623958883807e-13,
+            "replay_report": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R0-80/replay.json",
+            "hamiltonian_equivalence": {
+              "tracker_fcidump_sha256": "c2ab2fe9fd662d6d1c1991e941ca7ff5a3c83748aab79c3a590ef51a489a98c3",
+              "live_fcidump_sha256": "b746f4343e5ebd670ea05f7346448bde00e0bc88229e8a280c3dcfe61fb75d54",
+              "max_eigenvalue_deviation_eh": 1.9198635704025595e-12
+            },
+            "note": "VALIDATED describes retained-state evaluation with a matching fresh-process replay. Energies still fell between the last two bond dimensions; not a converged limit."
+          },
+          "historical_project_results": [
+            {
+              "energy_eh": -108.66594083541695,
+              "method": "HPC DMRG/MPS Fiedler; retained-checkpoint replay",
+              "bond_dimension": 2000,
+              "discarded_weight": 1.0277617362724972e-07,
+              "optimization_converged": false,
+              "representation_converged": false,
+              "certified": false,
+              "scientific_label": "EXPLORATORY",
+              "result_path": "results/n2_phase2/production/n2_production_v1_full_curve_v2/0p8000/fiedler_seed1234/result.json",
+              "mps_available": false,
+              "resource_record": "results/n2_phase2/production/n2_production_v1_full_curve_v2/0p8000/fiedler_seed1234/result.json",
+              "ordering_sha256": "f906ef5ae914f9be49b898889bd222e17a95c62f9b3a595ec8fed68d581691e2",
+              "source_ordering_sha256": null,
+              "independent_replay_energy_eh": -108.66594083541695,
+              "replay_energy_match": false,
+              "replay_report": "results/n2_phase2/production/n2_production_v1_full_curve_v2/0p8000/fiedler_seed1234/retained_checkpoint_replay/REPLAY_REPORT.json",
+              "mps_availability_note": "Original tensors not located in the current server project trees; archived numerical replay evidence remains historical.",
+              "superseded_by": "results/server_campaigns_20261006",
+              "superseded_on": "2026-10-07"
+            }
+          ]
         },
         "0.90A": {
           "geometry_angstrom": 0.9,
@@ -182,26 +213,57 @@
             "source": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/122"
           },
           "our_best_variational": {
-            "energy_eh": -109.06261017679297,
-            "method": "DMRG M3000; independent retained-state replay; retained gate passed",
-            "bond_dimension": 3000,
-            "discarded_weight": 5.200511928708299e-08,
-            "optimization_converged": true,
+            "energy_eh": -109.06261339824962,
+            "method": "DMRG SU(2) D2h, natural orbitals from canonical M500; one-site polish; independent replay",
+            "bond_dimension": 4000,
+            "discarded_weight": 1.7506546889289042e-08,
+            "last_step_energy_change_eh": -2.19651860788872e-06,
+            "last_step": "M3000->M4000",
+            "optimization_converged": false,
             "representation_converged": false,
             "certified": false,
             "scientific_label": "VALIDATED",
-            "result_path": "results/n2_phase2/production/followup_20261002/0p90_M3000/FINAL_SUMMARY.json",
+            "result_path": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R0-90/progress.json",
             "mps_available": true,
-            "resource_record": "results/n2_phase2/production/followup_20261002/0p90_M3000_STATUS.json",
-            "ordering_sha256": "e84f2d66b2b52d32e763e7e7d410fbf1679d5226fada76d5e8483a671d3a7472",
-            "source_ordering_sha256": "e84f2d66b2b52d32e763e7e7d410fbf1679d5226fada76d5e8483a671d3a7472",
-            "independent_replay_energy_eh": -109.06261017679297,
+            "mps_location": "server:LHC-104-070 /home/hclau/quantum_chemistry_main/results/n2_d2h_no_campaign_20261006T034945Z/R0-90/scratch",
+            "resource_record": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R0-90/progress.json",
+            "peak_rss_gib": 89.680908203125,
+            "independent_replay_energy_eh": -109.06261339824962,
             "replay_energy_match": true,
-            "replay_report": "results/n2_phase2/production/followup_20261002/0p90_M3000/final_replay/REPLAY.json",
-            "retained_tail_spread_eh": 8.943416673901083e-08,
-            "retained_stability_gate_eh": 1e-07,
-            "retained_stability_gate_pass": true
-          }
+            "replay_delta_eh": 1.1368683772161603e-13,
+            "replay_report": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R0-90/replay.json",
+            "hamiltonian_equivalence": {
+              "tracker_fcidump_sha256": "ddb16b7935ca424452b25a69389e10380b4336a44b4c87c7425b352842b0cc14",
+              "live_fcidump_sha256": "3c45f4fcfad72abc12c9bc450c880f23287dc714030a01f185c7581d302e61a4",
+              "max_eigenvalue_deviation_eh": 1.3095843853783151e-12
+            },
+            "note": "VALIDATED describes retained-state evaluation with a matching fresh-process replay. Energies still fell between the last two bond dimensions; not a converged limit."
+          },
+          "historical_project_results": [
+            {
+              "energy_eh": -109.06261017679297,
+              "method": "DMRG M3000; independent retained-state replay; retained gate passed",
+              "bond_dimension": 3000,
+              "discarded_weight": 5.200511928708299e-08,
+              "optimization_converged": true,
+              "representation_converged": false,
+              "certified": false,
+              "scientific_label": "VALIDATED",
+              "result_path": "results/n2_phase2/production/followup_20261002/0p90_M3000/FINAL_SUMMARY.json",
+              "mps_available": true,
+              "resource_record": "results/n2_phase2/production/followup_20261002/0p90_M3000_STATUS.json",
+              "ordering_sha256": "e84f2d66b2b52d32e763e7e7d410fbf1679d5226fada76d5e8483a671d3a7472",
+              "source_ordering_sha256": "e84f2d66b2b52d32e763e7e7d410fbf1679d5226fada76d5e8483a671d3a7472",
+              "independent_replay_energy_eh": -109.06261017679297,
+              "replay_energy_match": true,
+              "replay_report": "results/n2_phase2/production/followup_20261002/0p90_M3000/final_replay/REPLAY.json",
+              "retained_tail_spread_eh": 8.943416673901083e-08,
+              "retained_stability_gate_eh": 1e-07,
+              "retained_stability_gate_pass": true,
+              "superseded_by": "results/server_campaigns_20261006",
+              "superseded_on": "2026-10-07"
+            }
+          ]
         },
         "1.00A": {
           "geometry_angstrom": 1.0,
@@ -225,24 +287,55 @@
             "source": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/121"
           },
           "our_best_variational": {
-            "energy_eh": -109.23234030978854,
-            "method": "HPC DMRG/MPS Fiedler; retained-checkpoint replay",
-            "bond_dimension": 2000,
-            "discarded_weight": 7.216102088233402e-07,
+            "energy_eh": -109.23238913192596,
+            "method": "DMRG SU(2) D2h, natural orbitals from canonical M500; one-site polish; independent replay",
+            "bond_dimension": 4000,
+            "discarded_weight": 2.4740545923315464e-08,
+            "last_step_energy_change_eh": -3.878943886093111e-06,
+            "last_step": "M3000->M4000",
             "optimization_converged": false,
             "representation_converged": false,
             "certified": false,
-            "scientific_label": "EXPLORATORY",
-            "result_path": "results/n2_phase2/production/n2_production_v1_full_curve_v2/1p0000/fiedler_seed1234/result.json",
-            "mps_available": false,
-            "resource_record": "results/n2_phase2/production/n2_production_v1_full_curve_v2/1p0000/fiedler_seed1234/result.json",
-            "ordering_sha256": "87ec10e76eaed05897365fbf88a2167d0d882a8693f167719a6c360c4bef7618",
-            "source_ordering_sha256": null,
-            "independent_replay_energy_eh": -109.23234030978854,
-            "replay_energy_match": false,
-            "replay_report": "results/n2_phase2/production/n2_production_v1_full_curve_v2/1p0000/fiedler_seed1234/retained_checkpoint_replay/REPLAY_REPORT.json",
-            "mps_availability_note": "Original tensors not located in the current server project trees; archived numerical replay evidence remains historical."
-          }
+            "scientific_label": "VALIDATED",
+            "result_path": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R1-00/progress.json",
+            "mps_available": true,
+            "mps_location": "server:LHC-104-070 /home/hclau/quantum_chemistry_main/results/n2_d2h_no_campaign_20261006T034945Z/R1-00/scratch",
+            "resource_record": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R1-00/progress.json",
+            "peak_rss_gib": 56.002525329589844,
+            "independent_replay_energy_eh": -109.23238913192596,
+            "replay_energy_match": true,
+            "replay_delta_eh": -4.263256414560601e-14,
+            "replay_report": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R1-00/replay.json",
+            "hamiltonian_equivalence": {
+              "tracker_fcidump_sha256": "6f3ad188a19bed2ef1096df80fa2bd6897f295cc00cc3bb28ec07283d2ff7e03",
+              "live_fcidump_sha256": "1a5dcc82bb07fce1e4bcd2be8f52dfb6f15ae7e202e6a3b5ca0121012d882525",
+              "max_eigenvalue_deviation_eh": 1.5723125926236925e-12
+            },
+            "note": "VALIDATED describes retained-state evaluation with a matching fresh-process replay. Energies still fell between the last two bond dimensions; not a converged limit."
+          },
+          "historical_project_results": [
+            {
+              "energy_eh": -109.23234030978854,
+              "method": "HPC DMRG/MPS Fiedler; retained-checkpoint replay",
+              "bond_dimension": 2000,
+              "discarded_weight": 7.216102088233402e-07,
+              "optimization_converged": false,
+              "representation_converged": false,
+              "certified": false,
+              "scientific_label": "EXPLORATORY",
+              "result_path": "results/n2_phase2/production/n2_production_v1_full_curve_v2/1p0000/fiedler_seed1234/result.json",
+              "mps_available": false,
+              "resource_record": "results/n2_phase2/production/n2_production_v1_full_curve_v2/1p0000/fiedler_seed1234/result.json",
+              "ordering_sha256": "87ec10e76eaed05897365fbf88a2167d0d882a8693f167719a6c360c4bef7618",
+              "source_ordering_sha256": null,
+              "independent_replay_energy_eh": -109.23234030978854,
+              "replay_energy_match": false,
+              "replay_report": "results/n2_phase2/production/n2_production_v1_full_curve_v2/1p0000/fiedler_seed1234/retained_checkpoint_replay/REPLAY_REPORT.json",
+              "mps_availability_note": "Original tensors not located in the current server project trees; archived numerical replay evidence remains historical.",
+              "superseded_by": "results/server_campaigns_20261006",
+              "superseded_on": "2026-10-07"
+            }
+          ]
         },
         "1.10A": {
           "geometry_angstrom": 1.1,
@@ -266,24 +359,55 @@
             "source": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/120"
           },
           "our_best_variational": {
-            "energy_eh": -109.28107507177046,
-            "method": "HPC DMRG/MPS Fiedler; retained-checkpoint replay",
-            "bond_dimension": 2000,
-            "discarded_weight": 8.228219794643584e-07,
+            "energy_eh": -109.28113183640608,
+            "method": "DMRG SU(2) D2h, natural orbitals from canonical M500; one-site polish; independent replay",
+            "bond_dimension": 4000,
+            "discarded_weight": 3.8977579810387094e-08,
+            "last_step_energy_change_eh": -7.228414460769272e-06,
+            "last_step": "M3000->M4000",
             "optimization_converged": false,
             "representation_converged": false,
             "certified": false,
-            "scientific_label": "EXPLORATORY",
-            "result_path": "results/n2_phase2/production/n2_production_v1_full_curve_v2/1p1000/fiedler_seed1234/result.json",
-            "mps_available": false,
-            "resource_record": "results/n2_phase2/production/n2_production_v1_full_curve_v2/1p1000/fiedler_seed1234/result.json",
-            "ordering_sha256": "85e6c360f4b4cddf40a10acbf88685cb9498f36b90ff13a0c6a2bbd2a8b87504",
-            "source_ordering_sha256": null,
-            "independent_replay_energy_eh": -109.28107507177046,
-            "replay_energy_match": false,
-            "replay_report": "results/n2_phase2/production/n2_production_v1_full_curve_v2/1p1000/fiedler_seed1234/retained_checkpoint_replay/REPLAY_REPORT.json",
-            "mps_availability_note": "Original tensors not located in the current server project trees; archived numerical replay evidence remains historical."
-          }
+            "scientific_label": "VALIDATED",
+            "result_path": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R1-10/progress.json",
+            "mps_available": true,
+            "mps_location": "server:LHC-104-070 /home/hclau/quantum_chemistry_main/results/n2_d2h_no_campaign_20261006T034945Z/R1-10/scratch",
+            "resource_record": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R1-10/progress.json",
+            "peak_rss_gib": 53.41331100463867,
+            "independent_replay_energy_eh": -109.28113183640608,
+            "replay_energy_match": true,
+            "replay_delta_eh": 4.263256414560601e-14,
+            "replay_report": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R1-10/replay.json",
+            "hamiltonian_equivalence": {
+              "tracker_fcidump_sha256": "e7496ffef9b7d890cd1b496ff339125f8c0a9ef4743621ca1b63189cc1f0caf1",
+              "live_fcidump_sha256": "af0a4908868e1f69bcb552a42065282b014ba51cf28a3a404c94cc06bd8280c0",
+              "max_eigenvalue_deviation_eh": 2.2026824808563106e-13
+            },
+            "note": "VALIDATED describes retained-state evaluation with a matching fresh-process replay. Energies still fell between the last two bond dimensions; not a converged limit."
+          },
+          "historical_project_results": [
+            {
+              "energy_eh": -109.28107507177046,
+              "method": "HPC DMRG/MPS Fiedler; retained-checkpoint replay",
+              "bond_dimension": 2000,
+              "discarded_weight": 8.228219794643584e-07,
+              "optimization_converged": false,
+              "representation_converged": false,
+              "certified": false,
+              "scientific_label": "EXPLORATORY",
+              "result_path": "results/n2_phase2/production/n2_production_v1_full_curve_v2/1p1000/fiedler_seed1234/result.json",
+              "mps_available": false,
+              "resource_record": "results/n2_phase2/production/n2_production_v1_full_curve_v2/1p1000/fiedler_seed1234/result.json",
+              "ordering_sha256": "85e6c360f4b4cddf40a10acbf88685cb9498f36b90ff13a0c6a2bbd2a8b87504",
+              "source_ordering_sha256": null,
+              "independent_replay_energy_eh": -109.28107507177046,
+              "replay_energy_match": false,
+              "replay_report": "results/n2_phase2/production/n2_production_v1_full_curve_v2/1p1000/fiedler_seed1234/retained_checkpoint_replay/REPLAY_REPORT.json",
+              "mps_availability_note": "Original tensors not located in the current server project trees; archived numerical replay evidence remains historical.",
+              "superseded_by": "results/server_campaigns_20261006",
+              "superseded_on": "2026-10-07"
+            }
+          ]
         },
         "1.20A": {
           "geometry_angstrom": 1.2,
@@ -307,24 +431,55 @@
             "source": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/119"
           },
           "our_best_variational": {
-            "energy_eh": -109.26851638660963,
-            "method": "HPC DMRG/MPS Fiedler; retained-checkpoint replay",
-            "bond_dimension": 2000,
-            "discarded_weight": 9.87387862971234e-07,
+            "energy_eh": -109.26858030684602,
+            "method": "DMRG SU(2) D2h, natural orbitals from canonical M500; one-site polish; independent replay",
+            "bond_dimension": 4000,
+            "discarded_weight": 5.420099019791025e-08,
+            "last_step_energy_change_eh": -8.754912983022223e-06,
+            "last_step": "M3000->M4000",
             "optimization_converged": false,
             "representation_converged": false,
             "certified": false,
-            "scientific_label": "EXPLORATORY",
-            "result_path": "results/n2_phase2/production/n2_production_v1_full_curve_v2/1p2000/fiedler_seed1234/result.json",
-            "mps_available": false,
-            "resource_record": "results/n2_phase2/production/n2_production_v1_full_curve_v2/1p2000/fiedler_seed1234/result.json",
-            "ordering_sha256": "2514006b47fefd20c54b43a507282e5f60e427b7373a48ab54d53a998bc4652e",
-            "source_ordering_sha256": null,
-            "independent_replay_energy_eh": -109.26851638660963,
-            "replay_energy_match": false,
-            "replay_report": "results/n2_phase2/production/n2_production_v1_full_curve_v2/1p2000/fiedler_seed1234/retained_checkpoint_replay/REPLAY_REPORT.json",
-            "mps_availability_note": "Original tensors not located in the current server project trees; archived numerical replay evidence remains historical."
-          }
+            "scientific_label": "VALIDATED",
+            "result_path": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R1-20/progress.json",
+            "mps_available": true,
+            "mps_location": "server:LHC-104-070 /home/hclau/quantum_chemistry_main/results/n2_d2h_no_campaign_20261006T034945Z/R1-20/scratch",
+            "resource_record": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R1-20/progress.json",
+            "peak_rss_gib": 54.51639175415039,
+            "independent_replay_energy_eh": -109.26858030684602,
+            "replay_energy_match": true,
+            "replay_delta_eh": 2.1316282072803006e-13,
+            "replay_report": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R1-20/replay.json",
+            "hamiltonian_equivalence": {
+              "tracker_fcidump_sha256": "81dabcc34ae8be1492975d98e1adc18fef0f7122e1b8fb54db67cdfe0dff05b3",
+              "live_fcidump_sha256": "56d5e824208aca5a665b3e2c2a174653b5fe85237a4ba23863d80f508a61023f",
+              "max_eigenvalue_deviation_eh": 1.1141066368069996e-13
+            },
+            "note": "VALIDATED describes retained-state evaluation with a matching fresh-process replay. Energies still fell between the last two bond dimensions; not a converged limit."
+          },
+          "historical_project_results": [
+            {
+              "energy_eh": -109.26851638660963,
+              "method": "HPC DMRG/MPS Fiedler; retained-checkpoint replay",
+              "bond_dimension": 2000,
+              "discarded_weight": 9.87387862971234e-07,
+              "optimization_converged": false,
+              "representation_converged": false,
+              "certified": false,
+              "scientific_label": "EXPLORATORY",
+              "result_path": "results/n2_phase2/production/n2_production_v1_full_curve_v2/1p2000/fiedler_seed1234/result.json",
+              "mps_available": false,
+              "resource_record": "results/n2_phase2/production/n2_production_v1_full_curve_v2/1p2000/fiedler_seed1234/result.json",
+              "ordering_sha256": "2514006b47fefd20c54b43a507282e5f60e427b7373a48ab54d53a998bc4652e",
+              "source_ordering_sha256": null,
+              "independent_replay_energy_eh": -109.26851638660963,
+              "replay_energy_match": false,
+              "replay_report": "results/n2_phase2/production/n2_production_v1_full_curve_v2/1p2000/fiedler_seed1234/retained_checkpoint_replay/REPLAY_REPORT.json",
+              "mps_availability_note": "Original tensors not located in the current server project trees; archived numerical replay evidence remains historical.",
+              "superseded_by": "results/server_campaigns_20261006",
+              "superseded_on": "2026-10-07"
+            }
+          ]
         },
         "1.50A": {
           "geometry_angstrom": 1.5,
@@ -348,24 +503,83 @@
             "source": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/118"
           },
           "our_best_variational": {
-            "energy_eh": -109.12845881656031,
-            "method": "HPC DMRG/MPS Fiedler; retained-checkpoint replay",
-            "bond_dimension": 2000,
-            "discarded_weight": 1.608129883510876e-06,
+            "energy_eh": -109.1285628782754,
+            "method": "DMRG SU(2) D2h, natural orbitals refined from a finished M4000 state; one-site polish; independent replay",
+            "bond_dimension": 5000,
+            "discarded_weight": 1.2882041934549079e-07,
+            "last_step_energy_change_eh": -5.601553752399013e-06,
+            "last_step": "M4000->M5000",
             "optimization_converged": false,
             "representation_converged": false,
             "certified": false,
-            "scientific_label": "EXPLORATORY",
-            "result_path": "results/n2_phase2/production/n2_production_v1_full_curve_v2/1p5000/fiedler_seed1234/result.json",
-            "mps_available": false,
-            "resource_record": "results/n2_phase2/production/n2_production_v1_full_curve_v2/1p5000/fiedler_seed1234/result.json",
-            "ordering_sha256": "eb345a5ea4d117cbdeaf35df0a33c3c5147674969123ceba50efcf391c3c1560",
-            "source_ordering_sha256": null,
-            "independent_replay_energy_eh": -109.12845881656031,
-            "replay_energy_match": false,
-            "replay_report": "results/n2_phase2/production/n2_production_v1_full_curve_v2/1p5000/fiedler_seed1234/retained_checkpoint_replay/REPLAY_REPORT.json",
-            "mps_availability_note": "Original tensors not located in the current server project trees; archived numerical replay evidence remains historical."
-          }
+            "scientific_label": "VALIDATED",
+            "result_path": "results/server_campaigns_20261006/n2_refined_no_20261006T104146Z/R1-50/progress.json",
+            "mps_available": true,
+            "mps_location": "server:LHC-104-070 /home/hclau/quantum_chemistry_main/results/n2_refined_no_20261006T104146Z/R1-50/scratch",
+            "resource_record": "results/server_campaigns_20261006/n2_refined_no_20261006T104146Z/R1-50/progress.json",
+            "peak_rss_gib": 87.13302993774414,
+            "independent_replay_energy_eh": -109.1285628782754,
+            "replay_energy_match": true,
+            "replay_delta_eh": -4.405364961712621e-13,
+            "replay_report": "results/server_campaigns_20261006/n2_refined_no_20261006T104146Z/R1-50/replay.json",
+            "hamiltonian_equivalence": {
+              "tracker_fcidump_sha256": "947a5413ab8b223e680bfbe5fe139411b5a1d83324921cd1939fe188beec3516",
+              "live_fcidump_sha256": "1a9e570dc5b4ceefaac10eca089b4112d225d942052c4722a84481676c17d724",
+              "max_eigenvalue_deviation_eh": 2.842170943040401e-14
+            },
+            "note": "VALIDATED describes retained-state evaluation with a matching fresh-process replay. Energies still fell between the last two bond dimensions; not a converged limit."
+          },
+          "historical_project_results": [
+            {
+              "energy_eh": -109.12845881656031,
+              "method": "HPC DMRG/MPS Fiedler; retained-checkpoint replay",
+              "bond_dimension": 2000,
+              "discarded_weight": 1.608129883510876e-06,
+              "optimization_converged": false,
+              "representation_converged": false,
+              "certified": false,
+              "scientific_label": "EXPLORATORY",
+              "result_path": "results/n2_phase2/production/n2_production_v1_full_curve_v2/1p5000/fiedler_seed1234/result.json",
+              "mps_available": false,
+              "resource_record": "results/n2_phase2/production/n2_production_v1_full_curve_v2/1p5000/fiedler_seed1234/result.json",
+              "ordering_sha256": "eb345a5ea4d117cbdeaf35df0a33c3c5147674969123ceba50efcf391c3c1560",
+              "source_ordering_sha256": null,
+              "independent_replay_energy_eh": -109.12845881656031,
+              "replay_energy_match": false,
+              "replay_report": "results/n2_phase2/production/n2_production_v1_full_curve_v2/1p5000/fiedler_seed1234/retained_checkpoint_replay/REPLAY_REPORT.json",
+              "mps_availability_note": "Original tensors not located in the current server project trees; archived numerical replay evidence remains historical.",
+              "superseded_by": "results/server_campaigns_20261006",
+              "superseded_on": "2026-10-07"
+            },
+            {
+              "energy_eh": -109.12841425965334,
+              "method": "DMRG SU(2) D2h, natural orbitals from canonical M500; one-site polish; independent replay",
+              "bond_dimension": 4000,
+              "discarded_weight": 2.5795894610587245e-07,
+              "last_step_energy_change_eh": -1.3988466761816198e-05,
+              "last_step": "M3000->M4000",
+              "optimization_converged": false,
+              "representation_converged": false,
+              "certified": false,
+              "scientific_label": "SUPERSEDED",
+              "result_path": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R1-50/progress.json",
+              "mps_available": true,
+              "mps_location": "server:LHC-104-070 /home/hclau/quantum_chemistry_main/results/n2_d2h_no_campaign_20261006T034945Z/R1-50/scratch",
+              "resource_record": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R1-50/progress.json",
+              "peak_rss_gib": 57.07920837402344,
+              "independent_replay_energy_eh": -109.12841425965334,
+              "replay_energy_match": true,
+              "replay_delta_eh": -7.105427357601002e-14,
+              "replay_report": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R1-50/replay.json",
+              "hamiltonian_equivalence": {
+                "tracker_fcidump_sha256": "947a5413ab8b223e680bfbe5fe139411b5a1d83324921cd1939fe188beec3516",
+                "live_fcidump_sha256": "1a9e570dc5b4ceefaac10eca089b4112d225d942052c4722a84481676c17d724",
+                "max_eigenvalue_deviation_eh": 2.842170943040401e-14
+              },
+              "note": "First D2h + NO attempt; ended 132.7 microHa above HCI. Superseded by the refined-NO rerun.",
+              "superseded_by": "results/server_campaigns_20261006/n2_refined_no_20261006T104146Z/R1-50/progress.json"
+            }
+          ]
         },
         "2.00A": {
           "geometry_angstrom": 2.0,
@@ -389,24 +603,55 @@
             "source": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/117"
           },
           "our_best_variational": {
-            "energy_eh": -108.98511956212444,
-            "method": "HPC DMRG/MPS Fiedler; retained-checkpoint replay",
-            "bond_dimension": 2000,
-            "discarded_weight": 1.5053408549248583e-06,
+            "energy_eh": -108.98518931052013,
+            "method": "DMRG SU(2) D2h, natural orbitals from canonical M500; one-site polish; independent replay",
+            "bond_dimension": 4000,
+            "discarded_weight": 3.385254102157257e-07,
+            "last_step_energy_change_eh": -2.0957666677645648e-05,
+            "last_step": "M3000->M4000",
             "optimization_converged": false,
             "representation_converged": false,
             "certified": false,
-            "scientific_label": "EXPLORATORY",
-            "result_path": "results/n2_phase2/production/n2_production_v1_full_curve_v2/2p0000/fiedler_seed1234/result.json",
-            "mps_available": false,
-            "resource_record": "results/n2_phase2/production/n2_production_v1_full_curve_v2/2p0000/fiedler_seed1234/result.json",
-            "ordering_sha256": "e871e80934248fcd4d199ad6fcf4c2dde96b4b8ebcdda85c3c28baaa4fa167f8",
-            "source_ordering_sha256": null,
-            "independent_replay_energy_eh": -108.98511956212444,
-            "replay_energy_match": false,
-            "replay_report": "results/n2_phase2/production/n2_production_v1_full_curve_v2/2p0000/fiedler_seed1234/retained_checkpoint_replay/REPLAY_REPORT.json",
-            "mps_availability_note": "Original tensors not located in the current server project trees; archived numerical replay evidence remains historical."
-          }
+            "scientific_label": "VALIDATED",
+            "result_path": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R2-00/progress.json",
+            "mps_available": true,
+            "mps_location": "server:LHC-104-070 /home/hclau/quantum_chemistry_main/results/n2_d2h_no_campaign_20261006T034945Z/R2-00/scratch",
+            "resource_record": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R2-00/progress.json",
+            "peak_rss_gib": 54.175289154052734,
+            "independent_replay_energy_eh": -108.98518931052013,
+            "replay_energy_match": true,
+            "replay_delta_eh": 1.4210854715202004e-13,
+            "replay_report": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R2-00/replay.json",
+            "hamiltonian_equivalence": {
+              "tracker_fcidump_sha256": "946fa3c8aff867deb008cd3498c940fb23f582f9478c7101ba523a327114a00a",
+              "live_fcidump_sha256": "f36afb43835798d38da75cd5fe58b873be3f359861c626a2f3fa20a06d273f2a",
+              "max_eigenvalue_deviation_eh": 5.684341886080802e-14
+            },
+            "note": "VALIDATED describes retained-state evaluation with a matching fresh-process replay. Energies still fell between the last two bond dimensions; not a converged limit."
+          },
+          "historical_project_results": [
+            {
+              "energy_eh": -108.98511956212444,
+              "method": "HPC DMRG/MPS Fiedler; retained-checkpoint replay",
+              "bond_dimension": 2000,
+              "discarded_weight": 1.5053408549248583e-06,
+              "optimization_converged": false,
+              "representation_converged": false,
+              "certified": false,
+              "scientific_label": "EXPLORATORY",
+              "result_path": "results/n2_phase2/production/n2_production_v1_full_curve_v2/2p0000/fiedler_seed1234/result.json",
+              "mps_available": false,
+              "resource_record": "results/n2_phase2/production/n2_production_v1_full_curve_v2/2p0000/fiedler_seed1234/result.json",
+              "ordering_sha256": "e871e80934248fcd4d199ad6fcf4c2dde96b4b8ebcdda85c3c28baaa4fa167f8",
+              "source_ordering_sha256": null,
+              "independent_replay_energy_eh": -108.98511956212444,
+              "replay_energy_match": false,
+              "replay_report": "results/n2_phase2/production/n2_production_v1_full_curve_v2/2p0000/fiedler_seed1234/retained_checkpoint_replay/REPLAY_REPORT.json",
+              "mps_availability_note": "Original tensors not located in the current server project trees; archived numerical replay evidence remains historical.",
+              "superseded_by": "results/server_campaigns_20261006",
+              "superseded_on": "2026-10-07"
+            }
+          ]
         },
         "2.50A": {
           "geometry_angstrom": 2.5,
@@ -430,24 +675,55 @@
             "source": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/116"
           },
           "our_best_variational": {
-            "energy_eh": -108.96415804448405,
-            "method": "HPC DMRG/MPS Fiedler; retained-checkpoint replay",
-            "bond_dimension": 2000,
-            "discarded_weight": 8.247696621870451e-07,
+            "energy_eh": -108.96420738101538,
+            "method": "DMRG SU(2) D2h, natural orbitals from canonical M500; one-site polish; independent replay",
+            "bond_dimension": 4000,
+            "discarded_weight": 1.6675543461655933e-07,
+            "last_step_energy_change_eh": -1.1360528418435933e-05,
+            "last_step": "M3000->M4000",
             "optimization_converged": false,
             "representation_converged": false,
             "certified": false,
-            "scientific_label": "EXPLORATORY",
-            "result_path": "results/n2_phase2/production/n2_production_v1_full_curve_v2/2p5000/fiedler_seed1234/result.json",
-            "mps_available": false,
-            "resource_record": "results/n2_phase2/production/n2_production_v1_full_curve_v2/2p5000/fiedler_seed1234/result.json",
-            "ordering_sha256": "5a1c382cfebe4ac27d3d77fb280f98c34775f488ef12f291061f9e3cc6d4b726",
-            "source_ordering_sha256": null,
-            "independent_replay_energy_eh": -108.96415804448405,
-            "replay_energy_match": false,
-            "replay_report": "results/n2_phase2/production/n2_production_v1_full_curve_v2/2p5000/fiedler_seed1234/retained_checkpoint_replay/REPLAY_REPORT.json",
-            "mps_availability_note": "Original tensors not located in the current server project trees; archived numerical replay evidence remains historical."
-          }
+            "scientific_label": "VALIDATED",
+            "result_path": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R2-50/progress.json",
+            "mps_available": true,
+            "mps_location": "server:LHC-104-070 /home/hclau/quantum_chemistry_main/results/n2_d2h_no_campaign_20261006T034945Z/R2-50/scratch",
+            "resource_record": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R2-50/progress.json",
+            "peak_rss_gib": 54.30490493774414,
+            "independent_replay_energy_eh": -108.96420738101538,
+            "replay_energy_match": true,
+            "replay_delta_eh": -1.1368683772161603e-13,
+            "replay_report": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R2-50/replay.json",
+            "hamiltonian_equivalence": {
+              "tracker_fcidump_sha256": "9efba9861849b58319f2001a43daaeae54533aa811faad5570b44c50745b7fea",
+              "live_fcidump_sha256": "373ed359a9f5d5fc040a6ae9ea1fe6b163ac7e26f50d9b1e9ff383ea6a69a88e",
+              "max_eigenvalue_deviation_eh": 6.750155989720952e-14
+            },
+            "note": "VALIDATED describes retained-state evaluation with a matching fresh-process replay. Energies still fell between the last two bond dimensions; not a converged limit."
+          },
+          "historical_project_results": [
+            {
+              "energy_eh": -108.96415804448405,
+              "method": "HPC DMRG/MPS Fiedler; retained-checkpoint replay",
+              "bond_dimension": 2000,
+              "discarded_weight": 8.247696621870451e-07,
+              "optimization_converged": false,
+              "representation_converged": false,
+              "certified": false,
+              "scientific_label": "EXPLORATORY",
+              "result_path": "results/n2_phase2/production/n2_production_v1_full_curve_v2/2p5000/fiedler_seed1234/result.json",
+              "mps_available": false,
+              "resource_record": "results/n2_phase2/production/n2_production_v1_full_curve_v2/2p5000/fiedler_seed1234/result.json",
+              "ordering_sha256": "5a1c382cfebe4ac27d3d77fb280f98c34775f488ef12f291061f9e3cc6d4b726",
+              "source_ordering_sha256": null,
+              "independent_replay_energy_eh": -108.96415804448405,
+              "replay_energy_match": false,
+              "replay_report": "results/n2_phase2/production/n2_production_v1_full_curve_v2/2p5000/fiedler_seed1234/retained_checkpoint_replay/REPLAY_REPORT.json",
+              "mps_availability_note": "Original tensors not located in the current server project trees; archived numerical replay evidence remains historical.",
+              "superseded_by": "results/server_campaigns_20261006",
+              "superseded_on": "2026-10-07"
+            }
+          ]
         },
         "3.00A": {
           "geometry_angstrom": 3.0,
@@ -471,28 +747,31 @@
             "source": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/115"
           },
           "our_best_variational": {
-            "energy_eh": -108.96148285727604,
-            "method": "DMRG M2500; independent retained-state replay; retained gate failed",
-            "bond_dimension": 2500,
-            "discarded_weight": 4.866124024427257e-07,
+            "energy_eh": -108.96150511525835,
+            "method": "DMRG SU(2) D2h, natural orbitals from canonical M500; one-site polish; independent replay",
+            "bond_dimension": 4000,
+            "discarded_weight": 1.4846654762424698e-07,
+            "last_step_energy_change_eh": -7.5184914294368355e-06,
+            "last_step": "M3000->M4000",
             "optimization_converged": false,
             "representation_converged": false,
             "certified": false,
             "scientific_label": "VALIDATED",
-            "result_path": "results/n2_phase2/production/followup_20261002/3p00_M2500_continuation/FINAL_SUMMARY.json",
+            "result_path": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R3-00/progress.json",
             "mps_available": true,
-            "resource_record": "results/n2_phase2/production/followup_20261002/3p00_M2500_continuation_STATUS.json",
-            "ordering_sha256": "3b8d39ec80348e9268da6731f6a9eb8ea0a31a76b0ac4c1c93709acf8c707f60",
-            "source_ordering_sha256": "3b8d39ec80348e9268da6731f6a9eb8ea0a31a76b0ac4c1c93709acf8c707f60",
-            "independent_replay_energy_eh": -108.96148285727604,
+            "mps_location": "server:LHC-104-070 /home/hclau/quantum_chemistry_main/results/n2_d2h_no_campaign_20261006T034945Z/R3-00/scratch",
+            "resource_record": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R3-00/progress.json",
+            "peak_rss_gib": 60.25978469848633,
+            "independent_replay_energy_eh": -108.96150511525835,
             "replay_energy_match": true,
-            "replay_report": "results/n2_phase2/production/followup_20261002/3p00_M2500_continuation/final_replay/REPLAY.json",
-            "completed_top_stage": false,
-            "note": "VALIDATED describes retained-state evaluation only. No saved M2500 stage energy exists for an optimizer/checkpoint match gate.",
-            "repeat_evaluation_match": true,
-            "retained_tail_spread_eh": 3.103002228499463e-07,
-            "retained_stability_gate_eh": 1e-07,
-            "retained_stability_gate_pass": false
+            "replay_delta_eh": -7.105427357601002e-14,
+            "replay_report": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R3-00/replay.json",
+            "hamiltonian_equivalence": {
+              "tracker_fcidump_sha256": "5c80d819ebedf73bfdc3c2a9c9507378aad82a15dd9b27096812194fee47e4fb",
+              "live_fcidump_sha256": "ec6ce6eff33f73f521004a919fcbd8e2d38601fa0df44892529ce306a3862d0e",
+              "max_eigenvalue_deviation_eh": 2.4868995751603507e-14
+            },
+            "note": "VALIDATED describes retained-state evaluation with a matching fresh-process replay. Energies still fell between the last two bond dimensions; not a converged limit."
           },
           "historical_project_results": [
             {
@@ -512,11 +791,37 @@
               "result_path": "results/n2_phase2/production/corrective_campaign_20260929/anchor_3p00/R3p0000/fiedler_seed1234/result.json",
               "scientific_label": "VALIDATED",
               "source_ordering_sha256": "3b8d39ec80348e9268da6731f6a9eb8ea0a31a76b0ac4c1c93709acf8c707f60"
+            },
+            {
+              "energy_eh": -108.96148285727604,
+              "method": "DMRG M2500; independent retained-state replay; retained gate failed",
+              "bond_dimension": 2500,
+              "discarded_weight": 4.866124024427257e-07,
+              "optimization_converged": false,
+              "representation_converged": false,
+              "certified": false,
+              "scientific_label": "VALIDATED",
+              "result_path": "results/n2_phase2/production/followup_20261002/3p00_M2500_continuation/FINAL_SUMMARY.json",
+              "mps_available": true,
+              "resource_record": "results/n2_phase2/production/followup_20261002/3p00_M2500_continuation_STATUS.json",
+              "ordering_sha256": "3b8d39ec80348e9268da6731f6a9eb8ea0a31a76b0ac4c1c93709acf8c707f60",
+              "source_ordering_sha256": "3b8d39ec80348e9268da6731f6a9eb8ea0a31a76b0ac4c1c93709acf8c707f60",
+              "independent_replay_energy_eh": -108.96148285727604,
+              "replay_energy_match": true,
+              "replay_report": "results/n2_phase2/production/followup_20261002/3p00_M2500_continuation/final_replay/REPLAY.json",
+              "completed_top_stage": false,
+              "note": "VALIDATED describes retained-state evaluation only. No saved M2500 stage energy exists for an optimizer/checkpoint match gate.",
+              "repeat_evaluation_match": true,
+              "retained_tail_spread_eh": 3.103002228499463e-07,
+              "retained_stability_gate_eh": 1e-07,
+              "retained_stability_gate_pass": false,
+              "superseded_by": "results/server_campaigns_20261006",
+              "superseded_on": "2026-10-07"
             }
           ]
         }
       },
-      "display_name": "N\u2082 dissociation programme",
+      "display_name": "N₂ dissociation programme",
       "hamiltonian_id": "n2_ccpvdz_geometry_family",
       "fcidump": {
         "canonical_path": null,
@@ -578,22 +883,22 @@
         "evidence": null
       },
       "our_best_exploratory": {
-        "energy_eh": -108.96148285727604,
-        "method": "DMRG M2500 at 3.00A; independently replayed continuation; retained stability gate failed",
+        "energy_eh": -108.96150511525835,
+        "method": "DMRG M4000 at 3.00A, D2h natural orbitals; one-site polish; independent replay",
         "scientific_label": "VALIDATED",
         "variational": true,
         "converged": false,
         "residual": null,
         "wavefunction_or_vector": true,
-        "evidence": "results/n2_phase2/production/followup_20261002/3p00_M2500_continuation/FINAL_SUMMARY.json"
+        "evidence": "results/server_campaigns_20261006/README.md"
       },
-      "current_state": "followup_complete_3p00_directional_gate_failed",
-      "current_blocker": "3.00A retained tail spread 0.310300 microHa exceeds the unchanged 0.100 microHa gate despite stable Ritz energies. At 0.90A the M2500-to-M3000 gain is 3.500726 microHa, so representation convergence is unestablished. Seven historical geometry tensor sets and historical FCIDUMP bytes remain unavailable.",
-      "next_experiment": "Copied-checkpoint equivalent-canonical-form audit at 3.00A, four one-site zero-noise M2500 sweeps and independent replay. A distinct evidence gate may permit at most twelve M3000 sweeps; preserve the original failure. Defer larger-M 0.90A until a resource budget and accuracy target justify it.",
+      "current_state": "d2h_no_curve_replayed_all_nine_below_hci",
+      "current_blocker": "All nine geometries are 0.6-15.9 microHa below QAT HCI as replayed finite-M states, but energies still fell 5-21 microHa from M3000 to M4000, so no geometry is a converged limit.",
+      "next_experiment": "Decide a per-geometry convergence claim: extrapolate in discarded weight from the recorded M2000-M4000 ladders and, where the target needs it, add one larger-M or refined-orbital step. Submission to the tracker is a team decision.",
       "resources": {
         "hpc": {
           "used": true,
-          "summary": "October follow-up finished: 0.90A M3000 peak RSS 156.98 GiB; 3.00A M2500 peak RSS 127.20 GiB and failed retained stability gate. New 3.00A copied-state diagnostic uses 36 physical cores 36-71, NUMA2,3, BLAS1; polish cap180 GiB/8h, conditional M3000 cap220 GiB/24h. Source checkpoints are preserved."
+          "summary": "6 Oct 2026 D2h+NO campaign: two lanes, 18 threads each, about 1 h per geometry to M4000, peak RSS 90 GiB; 1.50A rerun to M5000 peak 87 GiB."
         },
         "qpu": {
           "used": false,
@@ -617,7 +922,8 @@
         "source": "live QAT snapshot recorded in results/weekend_budget_sqd/HAMILTONIAN_MANIFEST.json",
         "historical_hashes": [
           "4ef1d5750ddd9896bb418c5cec7ce89df4fe6da92c8ff772d4c5e19d06cd0e53"
-        ]
+        ],
+        "line_ending_note": "6ab501c8... is the CRLF form of the live LF file 4ef1d5750ddd9896bb418c5cec7ce89df4fe6da92c8ff772d4c5e19d06cd0e53."
       },
       "qat_snapshot": {
         "sha256": "6ab501c86d32d01d2194a7dbc74260483985f803f09bd032375633aef258a3af",
@@ -654,28 +960,43 @@
         "evidence": null
       },
       "our_best_exploratory": {
-        "energy_eh": -327.0427023211641,
-        "method": "TrimCI full-COO K=10,000 with strict replay",
+        "energy_eh": -327.2369973765813,
+        "method": "SU(2) DMRG M2000, ER-localized orbitals (plan P1 lane A); one-site polish; independent replay",
         "scientific_label": "VALIDATED",
         "variational": true,
-        "converged": true,
-        "residual": 5.033e-13,
+        "converged": false,
+        "residual": null,
+        "discarded_weight": 7.991731409700086e-05,
         "wavefunction_or_vector": true,
-        "evidence": "docs/full_trimci_coo/STRICT_SELECTED_SPACE_CERTIFICATION.md"
+        "fcidump_sha256_lf": "4ef1d5750ddd9896bb418c5cec7ce89df4fe6da92c8ff772d4c5e19d06cd0e53",
+        "evidence": "results/server_campaigns_20261006/README.md"
       },
-      "current_state": "classical_first_hold",
-      "current_blocker": "The best replayable result is a 10,000-determinant selected-space certificate, still 132.298 mHa above the external TrimCI reference; a scalable representation or solver architecture is required.",
-      "next_experiment": "Design a scalable selected-CI/DMRG baseline with a larger representation, persisted vector, independent replay, residual, and resource accounting before any quantum work.",
+      "current_state": "p1_dmrg_baseline_g1_passed",
+      "current_blocker": "The replayed M2000 state is 62.0 mHa below QAT TrimCI but 2.6-10.0 mHa above published finite DMRG; M4000 would need about 640 GiB, beyond the 503 GiB server.",
+      "next_experiment": "P2: split-localized natural orbitals and a four-point M500-M3000 extrapolation (running); P3: spin-basin check of the 10 mHa lane-B deficit (running).",
       "resources": {
         "hpc": {
           "used": true,
-          "summary": "TrimCI K10k and DMRG M=500 results recorded."
+          "summary": "P1 lane A M2000: 6.7 h, 18 threads, peak RSS 160 GiB across two NUMA nodes; lane B stopped at M1000 by a 115 GiB gate."
         },
         "qpu": {
           "used": false,
           "hqc": 0
         }
-      }
+      },
+      "historical_exploratory": [
+        {
+          "energy_eh": -327.0427023211641,
+          "method": "TrimCI full-COO K=10,000 with strict replay",
+          "scientific_label": "VALIDATED",
+          "variational": true,
+          "converged": true,
+          "residual": 5.033e-13,
+          "wavefunction_or_vector": true,
+          "evidence": "docs/full_trimci_coo/STRICT_SELECTED_SPACE_CERTIFICATION.md",
+          "superseded_on": "2026-10-07"
+        }
+      ]
     }
   }
 }

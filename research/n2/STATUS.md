@@ -1,12 +1,12 @@
 # N₂ status
 
 <!-- CANONICAL-STATUS:BEGIN -->
-- State: `followup_complete_3p00_directional_gate_failed`
+- State: `d2h_no_curve_replayed_all_nine_below_hci`
 - Hamiltonian: `n2_ccpvdz_geometry_family`
 - Certified energy: `null`
-- Exploratory energy: `-108.96148285727604 Eh` (`DMRG M2500 at 3.00A; independently replayed continuation; retained stability gate failed`, unconverged)
-- Blocker: 3.00A retained tail spread 0.310300 microHa exceeds the unchanged 0.100 microHa gate despite stable Ritz energies. At 0.90A the M2500-to-M3000 gain is 3.500726 microHa, so representation convergence is unestablished. Seven historical geometry tensor sets and historical FCIDUMP bytes remain unavailable.
-- Next experiment: Copied-checkpoint equivalent-canonical-form audit at 3.00A, four one-site zero-noise M2500 sweeps and independent replay. A distinct evidence gate may permit at most twelve M3000 sweeps; preserve the original failure. Defer larger-M 0.90A until a resource budget and accuracy target justify it.
+- Exploratory energy: `-108.96150511525835 Eh` (`DMRG M4000 at 3.00A, D2h natural orbitals; one-site polish; independent replay`, unconverged)
+- Blocker: All nine geometries are 0.6-15.9 microHa below QAT HCI as replayed finite-M states, but energies still fell 5-21 microHa from M3000 to M4000, so no geometry is a converged limit.
+- Next experiment: Decide a per-geometry convergence claim: extrapolate in discarded weight from the recorded M2000-M4000 ladders and, where the target needs it, add one larger-M or refined-orbital step. Submission to the tracker is a team decision.
 <!-- CANONICAL-STATUS:END -->
 
 The geometry-specific FCIDUMP SHA-256 values live in `CANONICAL_STATUS.json`; the 3.00 Å tracker result is not the only N₂ geometry in scope.

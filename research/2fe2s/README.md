@@ -1,24 +1,46 @@
-# 2Fe-2S
+# [2Fe–2S] · CAS(30e,20o)
 
-New work uses the shared `main` branch, with this folder as the programme entry point. See the [server guide](../../docs/server/SMU_SERVER_ACCESS.md) and [latest strategy review](../../docs/STRATEGY_REVIEW_20261005.md).
+**2Fe–2S is solved classically and now serves as ground truth.** The project holds a full-space
+variational vector at **−116.60560912042881 Eh** (residual 9.9×10⁻⁸ Eh), 0.93 mEh below the
+Quantum Advantage Tracker (QAT) HI-VQE entry and 0.18 mEh below QAT HCI. With that vector, the
+project measured how large a selected product space must be to reach the tracker's numbers, and
+which classical control any sampler has to beat.
 
-Current update (2026-10-02): the [zero-HQC follow-up](../../results/2fe2s_zero_hqc_gate_20261002/README.md)
-completed with validated sampling and no accepted crossing. The current design
-is the [Helios-1 joint correlated sampler plan](quantum/HELIOS_1_TRANSFER_PLAN.md),
-aimed at transfer to 4Fe–4S without exact-wavefunction circuit inputs.
-It is not hardware ready. [Current plots](figures/README.md) show raw diagnostics.
+## Product-space truth curve (6 October 2026)
 
-## Product-space truth curve — 6 October 2026
+![2Fe-2S product-space truth curve](figures/current/fe2s2_truth_curve.png)
 
-**Ideal string selection in natural orbitals passes the HI-VQE entry at 7,000 strings per
-spin** (−116.6047286 Eh, 4.9×10⁷ determinants, 0.047 mEh below HI-VQE) and reaches 0.12 mEh of
-the Phase-B record at 10,000. A blind classical ladder (no knowledge of the answer) is still
-0.110 mEh above HI-VQE at 9,000 strings, and the same ideal selection in canonical orbitals is
-11.5 mEh above it at 7,000. Any sampler therefore has a 7,000-string target and Stage B as its
-matched control. The run read the tracker FCIDUMP copy with SHA-256
-`bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7`; its energy check against
-the Phase-B vector passed, so it is the same Hamiltonian as `e95634a8…` below.
-[Full table and logs](../../results/server_campaigns_20261006/README.md).
+*Energy above the Phase-B record against the number of alpha (and beta) strings kept; the
+determinant space is the product of the two string sets. Blue: the top strings of the exact
+vector in natural orbitals, re-diagonalized (ideal selection, Stage A). Vermilion: the same
+ideal selection in canonical orbitals. Green: a natural-orbital ladder with no knowledge of the
+answer (Stage B). Data: [`figures/current/fe2s2_truth_curve.csv`](figures/current/fe2s2_truth_curve.csv).*
+
+| Strings per spin | Determinants | Stage A, natural orbitals (Eh) | − HI-VQE (mEh) | Stage B, blind ladder (Eh) | − HI-VQE (mEh) |
+|---:|---:|---:|---:|---:|---:|
+| 5,000 | 2.5×10⁷ | −116.6026455762 | +2.037 | −116.5953264994 | +9.356 |
+| 7,000 | 4.9×10⁷ | −116.6047286209 | **−0.047** | −116.6012855729 | +3.397 |
+| 8,000 | 6.4×10⁷ | −116.6051325989 | −0.450 | — | — |
+| 9,000 | 8.1×10⁷ | — | — | −116.6045719285 | +0.110 |
+| 10,000 | 1.0×10⁸ | −116.6054888024 | −0.807 | — | — |
+
+- **Size target:** ideal selection passes HI-VQE at 7,000 strings per spin (49 million
+  determinants) and reaches 0.12 mEh of the record at 10,000.
+- **Orbitals first:** the same ideal selection in canonical orbitals is still 11.5 mEh above
+  HI-VQE at 7,000 strings (47.8 mEh at 3,500).
+- **Matched control:** the blind ladder is 0.11 mEh above HI-VQE at 9,000 strings. A quantum or
+  learned sampler shows value only if it beats this ladder at equal size.
+
+The runs read the tracker FCIDUMP copy `tracker_2fe2s_30e_20o_canonical.fcidump` (SHA-256
+`bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7`); Stage A's check against
+the Phase-B vector energy passed (−116.605609120429 Eh), so it is the same Hamiltonian as the
+`e95634a8…` file below. Full table, timings and logs:
+[server campaign records](../../results/server_campaigns_20261006/README.md). Workers:
+`scripts/server/fe2s_exact_truncation.py`, `fe2s_control_ladder.py`.
+
+Earlier sampling studies are summarized below: the [zero-HQC follow-up](../../results/2fe2s_zero_hqc_gate_20261002/README.md)
+closed without an accepted crossing, and the [Helios-1 joint sampler plan](quantum/HELIOS_1_TRANSFER_PLAN.md)
+remains a design, not hardware-ready. Server work follows the [access guide](../../docs/server/SMU_SERVER_ACCESS.md).
 
 ## A. What is the problem?
 
@@ -94,6 +116,7 @@ oracle failed the energy gate. Use the current joint-sampler design above.
 
 ## E. What did we learn?
 
+- Ideal string selection needs 7,000 natural-orbital strings per spin to pass HI-VQE, and canonical orbitals cost 11.5 mEh at that size (6 October truth curve).
 - Full CAS is tractable on the available CPU/HPC configuration. The Phase B residual is materially smaller, but the eigensolver target remains open after a linear-dependency stop.
 - Orbital optimization can substantially improve compact selected spaces.
 - Near-Gaussian and fixed-budget samplers missed important correlated support.
@@ -113,19 +136,21 @@ For the research plan, reproduction instructions, and lane summaries, see [STATU
 
 ## Curated primary figures
 
-- [Historical sampler closeout and matched controls](figures/sampler_closeout.png)
+| Figure | Shows | Built by |
+|---|---|---|
+| [Product-space truth curve](figures/current/fe2s2_truth_curve.png) | Energy against strings per spin for ideal, canonical and blind selection (6 Oct 2026) | `scripts/reporting/build_programme_figures.py` |
+| [Energy ladder](figures/energy_ladder.png) | Every method against the Phase-B record | `scripts/reporting/generate_2fe_primary_figures.py` |
+| [Convergence to the final energy](figures/convergence_to_final_energy.png) | Full-space solvers approaching the record | same |
+| [Phase B residual and Rayleigh trajectory](figures/davidson_phase_b_progress.png) | Davidson progress per block | same |
+| [Phase B resources by block](figures/davidson_phase_b_block_resources.png) | Wall time and memory | same |
+| [DMRG error against discarded weight](figures/dmrg_discarded_weight.png) | Block2 M = 1000–4000 ladder | same |
+| [Representation size against energy error](figures/representation_size_vs_error.png) | Selected-CI, DMRG and FCI on one axis | same |
+| [Resources against achieved error](figures/resources_vs_error.png) | Cost of each route | same |
+| [Sampler closeout and matched controls](figures/sampler_closeout.png) | Historical sampling results | same |
+| [Best local quantum-sampled recovery](figures/quantum_best_result.png) | Best sampled recovery, not an accepted quantum result | same |
 
-These figures are the programme-level visual summary; regenerate them with `python scripts/reporting/generate_2fe_primary_figures.py`. Use `--only-energy-ladder` to update just the method comparison. The larger historical plot inventory remains archived in its original result directories.
-
-- [Energy ladder](figures/energy_ladder.png)
-- [Best local quantum-sampled recovery](figures/quantum_best_result.png)
-- [Convergence toward the best verified full-space CI value](figures/convergence_to_final_energy.png)
-- [Phase B residual and Rayleigh trajectory](figures/davidson_phase_b_progress.png)
-- [Phase B wall time and memory by block](figures/davidson_phase_b_block_resources.png)
-- [DMRG error versus discarded weight](figures/dmrg_discarded_weight.png)
-- [Representation size versus energy error](figures/representation_size_vs_error.png)
-- [Recorded resources versus achieved error](figures/resources_vs_error.png)
-
+Use `--only-energy-ladder` with the second script to refresh only the method comparison. The
+larger historical plot inventory stays in its original result directories.
 
 ## Zero-HQC core-embedding gate — final result
 

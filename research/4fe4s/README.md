@@ -1,184 +1,148 @@
-# 4Fe–4S · CAS(54e,36o)
+# [4Fe–4S] cubane · CAS(54e,36o)
+
+**The first replayed project result beats the tracker: −327.2369974 Eh**, spin-adapted DMRG in
+Edmiston–Ruedenberg (ER) localized orbitals at bond dimension M = 2000. It is **62.0 mEh below
+the Quantum Advantage Tracker (QAT) TrimCI entry** and 2.6–10.0 mEh above the best published
+finite DMRG and TrimCI+COO values. The decisive change was the orbital basis: the same solver in
+the tracker's canonical orbitals stays trapped 390–1,000 mEh higher.
+
+![4Fe-4S energy landscape](figures/current/fe4s4_energy_landscape.png)
+
+*Energies relative to QAT TrimCI (−327.175 Eh). Black: tracker entries; grey: the project's
+previous best; light blue: pre-run and intermediate project results; dark blue: the replayed
+M = 2000 state; purple: published finite values for the nominal CAS(54e,36o), whose integrals
+and spin basins are not audited against the tracker FCIDUMP. Data:
+[`figures/current/fe4s4_energy_landscape.csv`](figures/current/fe4s4_energy_landscape.csv).*
 
 ## A. What is the problem?
 
-The 4Fe–4S cubane is a mixed-valence iron–sulfur model with a large,
-strongly correlated active space. The research priority is to establish a
-scalable classical baseline before judging quantum or hybrid results.
+The [4Fe–4S]²⁺ cubane holds four iron centres bridged by sulfur, with nominally 22 electrons in 20 Fe
+3d orbitals coupled through 16 sulfur orbitals. Its low-energy states are spin-coupled,
+mixed-valence and nearly degenerate, which makes the active space hard for every method class.
+The tracker records a classical TrimCI value (−327.175 Eh, about 6.2×10⁷ determinants) and a
+hybrid SQD value (−326.913 Eh). The programme asks for a replayable classical baseline on the
+tracker's own Hamiltonian before any quantum result is interpreted.
 
 ## B. Benchmark definition
 
 | Quantity | Value |
 |---|---|
-| Active space | CAS(54 electrons, 36 spatial orbitals) |
-| Spin populations | `Nα = Nβ = 27`, hence `MS = 0` |
-| Fixed-`MS` determinant count | `C(36,27)^2 = 8,862,957,169,158,400` |
+| Active space | CAS(54 electrons, 36 spatial orbitals); ECORE = 0; C1 orbital symmetry |
+| Sector | `Nα = Nβ = 27`, `MS = 0`; target the S = 0 ground state |
+| Fixed-MS determinants | C(36,27)² = 8,862,957,169,158,400 |
 | Hamiltonian ID | `4fe_4s_54e_36o` |
-| FCIDUMP SHA-256 (live QAT file, LF) | `4ef1d5750ddd9896bb418c5cec7ce89df4fe6da92c8ff772d4c5e19d06cd0e53` |
+| FCIDUMP SHA-256, live tracker file (LF) | `4ef1d5750ddd9896bb418c5cec7ce89df4fe6da92c8ff772d4c5e19d06cd0e53` |
 | Same file with CRLF line endings | `6ab501c86d32d01d2194a7dbc74260483985f803f09bd032375633aef258a3af` |
 
-Equal alpha and beta populations specify `MS = 0`, not total spin `S = 0`.
-The desired singlet state must be checked with a spin-adapted method or an
-explicit spin diagnostic such as `⟨S²⟩`. The determinant count above is for the
-fixed-population sector and includes multiple total-spin sectors.
-
-The two hashes are one Hamiltonian: hashing the live tracker file after
-converting LF to CRLF reproduces `6ab501c8…` exactly (checked 6 October 2026).
+The two hashes are one Hamiltonian: converting the live LF file to CRLF reproduces `6ab501c8…`
+exactly (checked 6 October 2026). `MS = 0` is not `S = 0`; the DMRG here is spin-adapted, so
+its states are exact singlets by construction.
 
 ## C. Current answer
 
-### Server baseline P1 (6–7 October 2026) — gate G1 passed
+### Server DMRG baseline, plan phase P1 (6–7 October 2026)
 
-SU(2) DMRG in ER-localized orbitals on the SMU server reached **−327.2369974 Eh at M = 2,000**
-(lane A, random singlet start), polished and replayed in a fresh process to 7e-13 Eh. That is
-**62.0 mEh below the QAT TrimCI entry**, and 2.6–10.0 mEh above the published finite DMRG and
-TrimCI+COO values. It passes gate G1 (≤ −327.230 Eh, replayed, singlet). A three-point fit
-against discarded weight gives about −327.244 Eh, indicative only. Lane B, started from the
-pre-run occupations, stopped at M = 1,000 by its memory gate 10 mEh higher with 18 instead of
-20 open natural orbitals, a likely different spin basin. M = 2,000 needed 160 GiB.
-[Records](../../results/server_campaigns_20261006/README.md).
+![4Fe-4S DMRG convergence](figures/current/fe4s4_dmrg_convergence.png)
 
-P2 (split-localized natural orbitals from lane A, M = 500 → 3,000) and a P3 spin-coupling
-check of both lanes started on 7 October.
+*(a) Energy relative to QAT TrimCI against bond dimension: laptop pre-run (light blue) and the
+two server lanes; dotted lines are published finite values. (b) Lane A energy against the last
+sweep's discarded weight with a straight-line fit. Data:
+[`figures/current/fe4s4_dmrg_convergence.csv`](figures/current/fe4s4_dmrg_convergence.csv).*
 
-### Pre-run findings (6 October 2026)
+| Lane | Start | M = 500 (Eh) | M = 1000 (Eh) | M = 2000 (Eh) | Polished, replayed (Eh) | Peak memory |
+|---|---|---:|---:|---:|---:|---:|
+| A | random singlet | −327.2203721 | −327.2304815 | −327.2370068 | **−327.2369974** (Δ 7×10⁻¹³) | 160 GiB |
+| B | biased to pre-run occupations | −327.2028370 | −327.2204465 | stopped by its 115 GiB gate | −327.2203028 (Δ 4×10⁻¹³) | 36 GiB |
 
-Six workstation experiments ([full report](prerun/README.md)) reached a new
-best project energy and identified what blocked earlier attempts:
+- **Gate G1 passed** (retained energy ≤ −327.230 Eh, replay within 10⁻⁹ Eh, singlet). The
+  ledger now records lane A as the project's best exploratory 4Fe–4S energy, labelled
+  VALIDATED: a replayed finite-M state, not a converged limit.
+- **Extrapolation:** a straight line through the three lane-A points gives about −327.244 Eh,
+  close to the published extrapolations (−327.244 to −327.249 Eh). Three points are too few to
+  quote; plan phase P2 records four.
+- **Lane B is 10 mEh higher at equal M**, with 18 instead of 20 open natural orbitals. That
+  points to a different spin basin, which a running P3 check is testing.
+- **Cost:** M = 1000 took 1.1 h and 42 GiB; M = 2000 took 6.7 h and 160 GiB on 18 threads.
+  Memory grows about as M², so M = 4000 (about 640 GiB) does not fit the 503 GiB server.
 
-- **SU(2) DMRG in Edmiston–Ruedenberg localized orbitals reaches
-  −327.21534 Eh at M = 400** on a laptop: 40 mEh below the QAT TrimCI
-  entry and 172 mEh below the K = 10k value below. It is exploratory: not
-  replayed and not converged in M.
-- **Canonical orbitals were the obstacle.** The same DMRG in the tracker's
-  canonical RHF orbitals stays trapped 390–1,000 mEh higher, and a single
-  broken-symmetry UHF determinant (−327.0899 Eh) already beats the
-  10k-determinant selected space.
-- **Structure:** 20 Fe 3d orbitals in four sites of five, 4 thiolate and 12
-  bridging sulfur orbitals. The DMRG singlet couples two ferromagnetic Fe
-  pairs antiparallel, with local Fe spins near S = 2.
-- **No shortcuts:** the singlet has no CSF with weight above 0.001, and
+### Pre-run experiments (6 October 2026)
+
+Six laptop-scale experiments ([report](prerun/README.md)) explained why earlier attempts stalled
+and set up P1:
+
+- **Structure:** ER localization yields 20 Fe 3d orbitals in four sites of five, 4 thiolate and
+  12 bridging (μ₃) sulfur orbitals; direct Fe–Fe exchange is below 1 mEh.
+- **Mean field:** one broken-symmetry UHF determinant (−327.0899 Eh) already beats the earlier
+  10,000-determinant selected space by 47 mEh.
+- **Orbitals:** at M = 400, localized orbitals give −327.21534 Eh; canonical ones stay trapped
+  0.39–1.0 Eh higher in a nearly closed-shell state.
+- **Spin coupling:** the DMRG singlet pairs two ferromagnetic Fe pairs antiparallel, with local
+  Fe spins near S = 2; UHF prefers a different pairing.
+- **No shortcuts:** no configuration state function carries more than 0.1% of the singlet, and
   freezing 16 or 12 localized ligand orbitals costs 0.81 or 0.37 Eh.
-
-![Pre-run energy ladder](figures/prerun_energy_ladder.png)
 
 ![DMRG convergence by orbital basis](figures/prerun_dmrg_bases.png)
 
-### Canonical project result (unchanged until replay)
+### Published context
 
-The strongest project result is a variational eigenpair in a frozen
-10,000-determinant selected space:
+| Calculation | Energy (Eh) | − QAT TrimCI (mEh) | Note |
+|---|---:|---:|---|
+| Li–Chan DMRG, D = 4,000 | −327.2396369 | −64.6 | Described as unconverged |
+| TrimCI+COO, 5.12×10⁹ determinants | −327.242156 | −67.2 | BS1 basin, optimized orbitals |
+| GPU SU(2)-DMRG, D = 12,288 | −327.24466 | −69.7 | |
+| EMO-DMRG, D = 20,000 | −327.247036 | −72.0 | BS3 basin; best finite value found |
+| EMO-DMRG extrapolation | −327.248858 | −73.9 | Extrapolated, not variational |
 
-| Property | Value |
-|---|---:|
-| Energy | **−327.0427023211641 Eh** |
-| Strict replay residual | `5.03e−13` |
-| Selected-space result variational? | Yes |
-| Full-CAS certified? | No |
-| EN-PT2 diagnostic | `−327.0724849889 Eh`, nonvariational |
-| DMRG pilot | `M=500`; no promoted energy |
-| Programme state | `classical_first_hold` |
+These use the nominal CAS(54e,36o), but their integral files, core conventions and electronic
+states are not audited against the tracker FCIDUMP, so they are context rather than references.
+The TrimCI+COO series ([Zhang & Otten, arXiv:2605.22977](https://arxiv.org/abs/2605.22977),
+Table S8) is shown below; an older TrimCI extrapolation near −327.263 Eh disagrees with newer
+large-D work and should not be quoted as a settled energy.
 
-The local directory name `full_trimci_coo` and historical method label
-`full-COO` do not indicate use of the 2026 **Core-Optimized Orbitals** (COO)
-procedure. No orbital change was made for this project result.
-
-### Energy context
-
-The accepted QAT entries remain useful as a tracker reference: TrimCI at
-`−327.175 Eh` (about `6.2×10⁷` determinants) and SQD at `−326.913 Eh`. The
-strict project result is 132.298 mHa above the accepted TrimCI reference. The
-project's PT2 estimate is lower but cannot be used as a variational bound.
-
-Recent papers report lower finite energies in this nominal CAS(54e,36o):
-
-- Li–Chan's `D=4,000` DMRG value, `−327.2396369 Eh`, was explicitly described
-  as unconverged.
-- TrimCI+COO reports `−327.242156 Eh` at `5.12×10⁹` determinants for the BS1
-  basin.
-- GPU SU(2)-DMRG reports `−327.24466 Eh` at `D=12,288`.
-- EMO-DMRG reports `−327.247036 Eh` at `D=20,000` for BS3, the strongest
-  finite variational value identified in the sources reviewed here.
-
-These are contextual literature results, not canonical project references.
-The calculations differ in spin basin and orbital treatment; their integral
-files, core-energy conventions, and electronic states have not been matched
-to the branch's FCIDUMP. The `−327.248858 Eh` BS3 EMO-DMRG estimate and other
-reported limits are extrapolations, not variational calculations. An older
-TrimCI extrapolation near `−327.263 Eh` also differs materially from newer
-large-D estimates and should not be advertised as a settled ground-state
-energy.
-
-![Reported energy landscape relative to the accepted QAT TrimCI entry](figures/readme_energy_landscape.svg)
-
-The literature TrimCI+COO trajectory provides a useful example of scale and
-orbital optimization, but belongs to a different reported BS1 calculation:
-
-![Fourteen finite TrimCI+COO variational results versus determinant count](figures/readme_coo_convergence.svg)
-
-The plotted values come from [Zhang and Otten, arXiv:2605.22977](https://arxiv.org/abs/2605.22977), including Supplementary Table S8. Its variational series spans 10⁶ to 5.12×10⁹ determinants; the paper's `−327.2441 Eh` fit is shown separately as an extrapolation.
+![TrimCI plus Core-Optimized Orbitals convergence](figures/readme_coo_convergence.svg)
 
 ## D. What methods did we try?
 
 | Method | Best project energy (Eh) | Outcome |
 |---|---:|---|
-| SU(2) DMRG, ER-localized orbitals, server P1 | **−327.2369974** | M = 2,000, replayed; gate G1 passed |
-| SU(2) DMRG, ER-localized orbitals (pre-run) | −327.21534 | M = 400 laptop, not replayed |
-| SU(2) DMRG, canonical RHF orbitals (pre-run) | −326.82443 | Trapped at M = 400; dropped |
-| Broken-symmetry UHF (pre-run) | −327.08987 | One determinant; diagnostic and initial states |
-| TrimCI full-COO, K = 10,000 | −327.04270 | Strict selected-space replay; superseded |
+| **SU(2) DMRG, ER-localized orbitals, server P1** | **−327.2369974** | M = 2000, replayed; gate G1 passed |
+| SU(2) DMRG, ER-localized orbitals, laptop | −327.21534 | M = 400, not replayed |
+| SU(2) DMRG, canonical RHF orbitals, laptop | −326.82443 | Trapped at M = 400; dropped |
+| Broken-symmetry UHF | −327.08987 | One determinant; diagnostic and source of initial states |
+| TrimCI, K = 10,000, canonical orbitals | −327.04270 | Strict selected-space replay; superseded |
 | EN-PT2 on K = 10,000 | −327.07248 | Non-variational diagnostic |
-| Ligand-frozen CAS(22e,20o) / CAS(30e,24o) (pre-run) | −326.84779 best | 0.37–0.81 Eh above full space; not faithful |
+| Ligand-frozen CAS(22e,20o) and CAS(30e,24o) | −326.84779 (best) | 0.37–0.81 Eh above the full space; not faithful |
 
-The full ranking with reasons is in [METHODS.md](METHODS.md).
+The ranking with reasons is in [METHODS.md](METHODS.md); the phases and gates are in
+[PLAN.md](PLAN.md).
 
 ## E. What did we learn?
 
-- Orbitals decide whether DMRG works here: localized orbitals beat canonical ones by 390–1,000 mEh at equal M.
-- A canonical-orbital selected space of 10,000 determinants is worse than one broken-symmetry determinant.
-- The singlet is spread over very many CSFs, and the sulfur ligands cannot be frozen, so sampling and small-qubit models need a measured size budget first.
-- Spin basins are close: DMRG and UHF prefer different Fe pairings.
+- **Orbitals decide whether DMRG works.** Localized orbitals beat canonical ones by 0.39–1.0 Eh
+  at equal M, and at M = 2000 they reach within 10 mEh of the best published finite value.
+- **Canonical-orbital selected CI is the wrong starting point.** 10,000 determinants lose to one
+  broken-symmetry determinant.
+- **The singlet is spread out and the ligands matter,** so sampling methods and small-qubit
+  models need a measured size budget (plan phase P4) before any quantum design.
+- **Spin basins are close.** Two P1 starts landed 10 mEh apart, and DMRG and UHF prefer
+  different Fe pairings.
 
-### Scientific context
+The foundational Fe–S work emphasized dense low-lying states and metal-centred d→d excitations
+([Sharma et al., 2014](https://doi.org/10.1038/nchem.2041)). For future AFQMC or SQD work the
+trial state needs the right configurations, phases and spin structure; a low stochastic energy
+alone is not evidence ([Danilov et al., arXiv:2605.03981](https://arxiv.org/abs/2605.03981)).
 
-The challenge is not only the nominal Hilbert-space size. The many open-shell
-orbitals lead to strong multireference character, and distinct local spin
-couplings can produce low-energy competing basins. The foundational
-Fe–S-cluster work emphasized dense low-lying states and metal-centered
-`d→d` excitations that simple spin-only models may omit ([Sharma et al.,
-2014](https://doi.org/10.1038/nchem.2041)).
-
-For future AFQMC or SQD work, the trial needs the important configurations,
-their relative phases, and the correct spin structure. A low trial energy by
-itself is not enough; overlap decay and sampling bias can make a stochastic
-energy spuriously low.
-
-## Next gate
-
-P1 passed gate G1 on 7 October. Next are P2 (a second orbital set and a
-four-point extrapolation, running) and P3 (spin basins; the lane B check is
-running). Gate G2 asks two orbital sets to extrapolate within 2 mEh. Literature Hamiltonians still need an integral-by-integral audit,
-including the core-energy convention, before their energies count as direct
-references. Quantum work stays behind gate G4.
+**Next:** P2 (split-localized natural orbitals from lane A, M = 500 → 3000, four-point
+extrapolation; gate G2 asks two orbital sets to agree within 2 mEh) and P3 (spin-basin map,
+starting with the lane-B check) are running. Quantum work stays behind gate G4.
 
 ## F. Evidence
 
-- [Pre-run experiments, 6 October 2026](prerun/README.md)
-- [Canonical project state](../../results/project_state/CANONICAL_STATUS.json)
-- [Hamiltonian manifest](../../results/weekend_budget_sqd/HAMILTONIAN_MANIFEST.json)
-- [Strict selected-space certification](../../docs/full_trimci_coo/STRICT_SELECTED_SPACE_CERTIFICATION.md)
-- [Canonical results and claim boundaries](RESULTS.md)
-- [Status and certification gate](STATUS.md)
-- [Classical-first plan](PLAN.md)
-- [Methods](METHODS.md)
-- [Reproduction guide](REPRODUCE.md)
-- [QAT TrimCI issue #58](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker/issues/58) · [QAT SQD issue #8](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker/issues/8)
-- [Zhai et al., arXiv:2601.04621](https://arxiv.org/abs/2601.04621) · [Legeza et al., arXiv:2603.28648](https://arxiv.org/abs/2603.28648)
-- [Danilov et al., ph-AFQMC trial-state study, arXiv:2605.03981](https://arxiv.org/abs/2605.03981)
-- [Li & Chan, 2017 Fe–S model and spin-projected MPS](https://doi.org/10.1021/acs.jctc.7b00270)
-
-Rebuild the README figures with:
-
-```bash
-python scripts/reporting/build_4fe4s_readme_figures.py
-```
+- [Server campaign records](../../results/server_campaigns_20261006/README.md): P1 progress, replays, logs and 1-RDMs
+- [Pre-run experiments](prerun/README.md): scripts E1–E6, results and figures
+- [Canonical ledger](../../results/project_state/CANONICAL_STATUS.json) · [Status](STATUS.md) · [Results and claim boundaries](RESULTS.md)
+- [Plan](PLAN.md) · [Methods](METHODS.md) · [History](HISTORY.md) · [Reproduce](REPRODUCE.md)
+- [Hamiltonian manifest](../../results/weekend_budget_sqd/HAMILTONIAN_MANIFEST.json) · [Strict selected-space certification (K = 10,000)](../../docs/full_trimci_coo/STRICT_SELECTED_SPACE_CERTIFICATION.md)
+- Tracker entries: [TrimCI, issue 58](https://github.com/Quantinuum/quantinuum-challenge/issues/58) · [SQD, issue 8](https://github.com/Quantinuum/quantinuum-challenge/issues/8)
+- Literature: [Li & Chan 2017](https://doi.org/10.1021/acs.jctc.7b00270) · [Zhai et al., arXiv:2601.04621](https://arxiv.org/abs/2601.04621) · [Legeza et al., arXiv:2603.28648](https://arxiv.org/abs/2603.28648) · [Zhang & Otten, arXiv:2605.22977](https://arxiv.org/abs/2605.22977)
+- Figures: `python scripts/reporting/build_programme_figures.py` (`figures/current/`), `python research/4fe4s/prerun/make_figures.py` (pre-run), `python scripts/reporting/build_4fe4s_readme_figures.py` (literature SVGs)

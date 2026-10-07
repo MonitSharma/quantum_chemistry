@@ -1,34 +1,68 @@
 # Quantum chemistry benchmark programmes
 
-N2 and 2Fe-2S now share the `main` branch. Each programme has its own research folder, documentation, plots, and evidence links. Shared scientific implementations remain in `chemistry/` and launch/report tools in `scripts/`; historical result paths are preserved for reproducibility.
+Classical reference calculations for three strongly correlated benchmarks tracked by the
+[Quantum Advantage Tracker](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io)
+(QAT): the N₂ dissociation curve, the [2Fe–2S] cluster and the [4Fe–4S] cubane. Each programme
+asks what a classical method can certify on the tracker's own Hamiltonian, so that any quantum or
+hybrid result is judged against a matched, replayable classical baseline. Energies are in
+hartree (Eh); lower is better.
 
-| Programme | Research folder | Current evidence |
-|---|---|---|
-| N₂ dissociation, cc-pVDZ CAS(14e,28o) | [research/n2](research/n2/README.md) | Two independently replayed anchors; seven historical records; convergence remains open |
-| 2Fe–2S CAS(30e,20o) | [research/2fe2s](research/2fe2s/README.md) | Independently rechecked Phase B Rayleigh state; quantum sampling studies retain negative results |
-| 4Fe–4S CAS(54e,36o) | [research/4fe4s](research/4fe4s/README.md) | Separate frontier programme; existing evidence retained |
+| Programme | Active space | Best project result | Against the tracker | State (7 October 2026) |
+|---|---|---|---|---|
+| [N₂, cc-pVDZ, nine bond lengths](research/n2/README.md) | CAS(14e,28o) | SU(2) DMRG, D2h natural orbitals, M = 4000–5000, replayed | All nine geometries **0.6–15.9 µEh below QAT HCI** | Curve complete; convergence claim open |
+| [2Fe–2S](research/2fe2s/README.md) | CAS(30e,20o) | Full-space Davidson vector **−116.60560912042881 Eh**, residual 9.9×10⁻⁸ Eh | 0.93 mEh below QAT HI-VQE | Classical record certified; truth curve measured |
+| [4Fe–4S](research/4fe4s/README.md) | CAS(54e,36o) | SU(2) DMRG, localized orbitals, M = 2000, **−327.2369974 Eh**, replayed | **62.0 mEh below QAT TrimCI** | Gate G1 passed; P2 and P3 running |
 
-## N₂
+"Replayed" means the stored wavefunction was reloaded in a fresh process and its energy
+recomputed from the written integrals; every replay above agrees with the source to better than
+10⁻¹² Eh. None of these finite-M or finite-space energies is a converged ground-state limit.
 
-The full published nine-point reference curve spans 0.80–3.00 Å. HCI and HI-VQE are external references; project states have distinct evidence labels.
+## N₂ dissociation
 
-![Full N2 reference curve and project evidence](research/n2/figures/readme/full_dissociation_curve.svg)
+![N2 energies against the QAT HCI and HI-VQE references](research/n2/figures/current/n2_curve_vs_tracker.png)
 
-The 5 October copied-state audit passed canonical-form equivalence and independent replay. Four M2500 one-site sweeps at 3.00 Å reached **−108.9614831044819 Eh**, but the unchanged stability and successive-energy gates failed. M3000 was not launched. The canonical headline is preserved separately. At 0.90 Å, M3000's 3.50 µHa improvement over M2500 leaves representation convergence open.
-
-[N2 research and methods](research/n2/README.md) · [Completed diagnostic review](results/reviews/20261006/N2_SERVER_RESULTS_REVIEW.md) · [Server evidence inventory](results/reviews/20261006/N2_SERVER_ARCHIVE_MANIFEST.json)
+Switching from canonical to D2h natural orbitals moved every geometry from 13–88 µEh above HCI
+to below it at the same bond dimension. The 1.50 Å point needed a second, refined set of natural
+orbitals. Energies still fall 5–21 µEh between M = 3000 and 4000, so the next step is a
+per-geometry convergence claim. [Programme page](research/n2/README.md) ·
+[Campaign records](results/server_campaigns_20261006/README.md)
 
 ## 2Fe–2S
 
-The best independently rechecked explicit Phase B Rayleigh state is **−116.60560912042881 Eh**, with residual **9.8649e−8 Eh**. It is a variational upper bound, not a two-sided exact-energy enclosure. The solver stopped on linear dependence before its residual target. Tested quantum proposal routes have not demonstrated an advantage over the documented classical controls.
+![2Fe-2S product-space truth curve](research/2fe2s/figures/current/fe2s2_truth_curve.png)
 
-![2Fe2S classical energy ladder](research/2fe2s/figures/energy_ladder.png)
+With the exact full-space vector in hand, the project measured how many alpha/beta strings an
+ideal selection needs: in natural orbitals it passes the HI-VQE entry at 7,000 strings per spin
+(49 million determinants). A classical ladder with no knowledge of the answer is still 0.11 mEh
+short at 9,000 strings, and the same ideal selection in canonical orbitals is 11.5 mEh short at
+7,000. That ladder is the matched control for any sampler. [Programme page](research/2fe2s/README.md)
 
-[2Fe2S research and methods](research/2fe2s/README.md) · [Current status](research/2fe2s/STATUS.md) · [Strategy review and exploratory efficiency studies](docs/STRATEGY_REVIEW_20261005.md)
+## 4Fe–4S
 
-## Working on the server
+![4Fe-4S energy landscape](research/4fe4s/figures/current/fe4s4_energy_landscape.png)
 
-Use the [server access guide](docs/server/SMU_SERVER_ACCESS.md), [connection metadata](config/server.env.example), and [agent instructions](AGENTS.md). The common main checkout is documented there; historical programme checkouts and checkpoint paths remain available. Authentication uses the existing SSH configuration. GitHub Actions workflows have been removed; validation commands remain available for manual use.
+Localized orbitals were the missing ingredient: the same DMRG in the tracker's canonical
+orbitals stays trapped 390–1,000 mEh higher. The replayed M = 2000 state is 62.0 mEh below the
+QAT TrimCI entry and 2.6–10.0 mEh above published finite DMRG. Quantum work stays behind four
+classical gates. [Programme page](research/4fe4s/README.md) · [Plan](research/4fe4s/PLAN.md) ·
+[Pre-run experiments](research/4fe4s/prerun/README.md)
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| [`research/`](research/README.md) | One folder per programme: README, STATUS, RESULTS, METHODS, PLAN, HISTORY, REPRODUCE, figures |
+| [`results/project_state/CANONICAL_STATUS.json`](results/project_state/CANONICAL_STATUS.json) | The authoritative ledger of project results, references and provenance |
+| [`results/server_campaigns_20261006/`](results/server_campaigns_20261006/README.md) | Records of the 6–7 October server campaigns |
+| [`scripts/server/`](scripts/server/) | Resumable nohup workers, replays and launchers for the SMU server |
+| [`scripts/reporting/`](scripts/reporting/) | Ledger harvest, figure builders and page generators |
+| [`chemistry/`](chemistry/), [`methods/`](methods/README.md) | Shared scientific implementations |
+| [`benchmarks/`](benchmarks/) | Tracker Hamiltonians and reference values with hashes |
+
+Rebuild the figures with `python scripts/reporting/build_programme_figures.py` (matplotlib) and
+the status pages with `python scripts/reporting/build_system_pages.py` and
+`python scripts/certification/generate_readme.py`. Server work follows the
+[access guide](docs/server/SMU_SERVER_ACCESS.md) and [agent instructions](AGENTS.md).
 
 ## Navigation
 
@@ -40,8 +74,10 @@ Use the [server access guide](docs/server/SMU_SERVER_ACCESS.md), [connection met
 | System | Our best result (Eh) | Classical reference (Eh) | Difference (mHa) | Scientific label |
 |---|---:|---:|---:|---|
 | 2Fe-2S | -116.605609120429 | -116.605425000000 | -0.184120 | CERTIFIED |
-| N2 3.00 A | -108.961482857276 | -108.961496200000 | 0.013343 | VALIDATED |
-| 4Fe-4S | -327.042702321164 | -327.175000000000 | 132.297679 | VALIDATED |
+| N2 3.00 A | -108.961505115258 | -108.961496200000 | -0.008915 | VALIDATED |
+| 4Fe-4S | -327.236997376581 | -327.175000000000 | -61.997377 | VALIDATED |
 <!-- GENERATED:HEADLINE_RESULTS:END -->
 
-The headline preserves the canonical record; diagnostic results and their failed gates are reported separately above.
+The table is generated from the canonical ledger. VALIDATED means a retained state with a
+matching independent replay; CERTIFIED adds the full-space residual evidence documented for
+2Fe–2S. The classical reference is QAT HCI for N₂ and 2Fe–2S and QAT TrimCI for 4Fe–4S.

@@ -8,8 +8,8 @@
 - Lane B (occupation-biased start) is 10 mEh higher at M = 1,000 with 18
   open orbitals; a P3 spin check is running. P2 (split-localized natural
   orbitals, M to 3,000) is running.
-- The canonical block below is not yet updated; promoting the P1 energy is
-  the next ledger change.
+- The canonical block below now carries the replayed P1 energy (ledger
+  harvest of 7 October).
 
 ## Pre-run experiments — 6 October 2026
 
@@ -30,10 +30,10 @@ server run passes replay (gate G1 in [PLAN.md](PLAN.md)).
   once the N2 and 2Fe-2S campaigns release their NUMA nodes.
 
 <!-- CANONICAL-STATUS:BEGIN -->
-- State: `classical_first_hold`
+- State: `p1_dmrg_baseline_g1_passed`
 - Hamiltonian: `4fe_4s_54e_36o`
 - Certified energy: `null`
-- Exploratory energy: `-327.0427023211641 Eh` (`TrimCI full-COO K=10,000 with strict replay`)
-- Blocker: The best replayable result is a 10,000-determinant selected-space certificate, still 132.298 mHa above the external TrimCI reference; a scalable representation or solver architecture is required.
-- Next experiment: Design a scalable selected-CI/DMRG baseline with a larger representation, persisted vector, independent replay, residual, and resource accounting before any quantum work.
+- Exploratory energy: `-327.2369973765813 Eh` (`SU(2) DMRG M2000, ER-localized orbitals (plan P1 lane A); one-site polish; independent replay`, unconverged)
+- Blocker: The replayed M2000 state is 62.0 mHa below QAT TrimCI but 2.6-10.0 mHa above published finite DMRG; M4000 would need about 640 GiB, beyond the 503 GiB server.
+- Next experiment: P2: split-localized natural orbitals and a four-point M500-M3000 extrapolation (running); P3: spin-basin check of the 10 mHa lane-B deficit (running).
 <!-- CANONICAL-STATUS:END -->

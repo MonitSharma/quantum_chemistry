@@ -1,11 +1,28 @@
 # Research programmes
 
-This is the canonical navigation layer for the three benchmark programmes. It does not move or rewrite historical result directories. Current state is authoritative only in [`results/project_state/CANONICAL_STATUS.json`](../results/project_state/CANONICAL_STATUS.json); programme pages are short, human-readable views of that file.
+Each folder is the entry point for one benchmark. The authoritative values live in
+[`results/project_state/CANONICAL_STATUS.json`](../results/project_state/CANONICAL_STATUS.json);
+the pages below explain them, show the figures and link the evidence. Historical result
+directories stay at their original paths.
 
-- [`2fe2s/`](2fe2s/): [2Fe-2S], 20 spatial orbitals / 30 electrons
-- [`n2/`](n2/): N₂ dissociation geometry family, 28 spatial orbitals / 14 electrons
-- [`4fe4s/`](4fe4s/): [4Fe-4S], 36 spatial orbitals / 54 electrons
+| Programme | Active space | Fixed-MS determinants | Best project result | Page |
+|---|---|---:|---|---|
+| N₂ dissociation, cc-pVDZ | CAS(14e,28o), nine bond lengths | 1.4×10¹² | All nine geometries 0.6–15.9 µEh below QAT HCI (DMRG, replayed) | [n2/README.md](n2/README.md) |
+| [2Fe–2S] | CAS(30e,20o) | 2.4×10⁸ | −116.60560912042881 Eh, full-space vector, residual 9.9×10⁻⁸ Eh | [2fe2s/README.md](2fe2s/README.md) |
+| [4Fe–4S] | CAS(54e,36o) | 8.9×10¹⁵ | −327.2369974 Eh, DMRG M = 2000, replayed; 62.0 mEh below QAT TrimCI | [4fe4s/README.md](4fe4s/README.md) |
 
-Each programme separates `classical/`, `quantum/`, `hybrid/`, and `certificates/`. Existing historical artifacts remain under their original paths until a later, individually audited migration.
+Every programme folder has the same documents:
 
-Phase 1 is closed for 2Fe-2S. Phase 2 now prioritizes N2 Hamiltonian provenance and retained-MPS/representation analysis, using the certified 2Fe-2S vector as the ground-truth calibration reference.
+| Document | Purpose |
+|---|---|
+| `README.md` | The problem, current answer, methods, lessons and evidence (sections A–F) |
+| `STATUS.md` | Current state; the block between the CANONICAL-STATUS markers is generated from the ledger |
+| `RESULTS.md` | Every recorded result with its claim boundary |
+| `METHODS.md`, `PLAN.md` | What was tried, what is next, and the gates between steps |
+| `HISTORY.md`, `REPRODUCE.md` | How the programme got here and how to rerun it |
+| `figures/current/` | Publication figures with their plotted data (CSV) and a hash manifest |
+| `classical/`, `quantum/`, `hybrid/`, `certificates/` | Lane notes |
+
+2Fe–2S is the calibration system: its full-space vector is the ground truth used to measure
+sampling and selected-CI methods. N₂ tests geometry-wide accuracy against the tracker's HCI and
+HI-VQE entries. 4Fe–4S is the frontier system, where classical baselines are still being built.

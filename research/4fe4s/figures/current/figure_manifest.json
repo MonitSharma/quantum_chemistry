@@ -1,0 +1,22 @@
+{
+  "generator": "scripts/reporting/build_programme_figures.py",
+  "sources": [
+    "results/project_state/CANONICAL_STATUS.json",
+    "results/server_campaigns_20261006",
+    "research/4fe4s/prerun/results"
+  ],
+  "figures": {
+    "fe4s4_dmrg_convergence": {
+      "fe4s4_dmrg_convergence.csv": "cd84accea4120820a5022a0ec1b883f743a3dc4c9c8fc02b0869b5987523dff9",
+      "fe4s4_dmrg_convergence.pdf": "8426845af40d127c7a867000677d4c8f73b89d91cd275030476f7966ed5d028c",
+      "fe4s4_dmrg_convergence.png": "3df57131ca7346bd3126f41053ceaf0149bd620f6b40cbb25b2e3095c52c18e7",
+      "fe4s4_dmrg_convergence.svg": "8dd104088b8b4024823cdeb9f1b667e89c2b3389ff02992af73080ad6335ad60"
+    },
+    "fe4s4_energy_landscape": {
+      "fe4s4_energy_landscape.csv": "7ab87414998851af7134dd83581def83117ee116786ce802036f523dcd85b601",
+      "fe4s4_energy_landscape.pdf": "1aa6ef8a547f6b8bee9448b23355d70741fb477e8b1d76c0cd4904f0e5fefdc6",
+      "fe4s4_energy_landscape.png": "e2f8d773b7e7ec5cc93ed273001a05a2ac5a17dee1a193460c6a4c21772df3ab",
+      "fe4s4_energy_landscape.svg": "7b47809adec878e977af76a7fa6927599e2bb5ed20232530f51a2873023f4697"
+    }
+  }
+}
