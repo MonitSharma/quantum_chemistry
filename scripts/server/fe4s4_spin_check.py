@@ -6,7 +6,12 @@ from the RDMs matches the run's polished energy, and sum_ij <s_i.s_j> = 0 (singl
 Fe-site charges, Fe-Fe <S_A.S_B>, local spins and natural occupations, using site labels of
 the ER-localized basis (valid when the run used that basis). Writes OUT/spin_check.json.
 
+Runs that used another orbital basis (e.g. P2 split natural orbitals) pass --run-basis; the RDMs
+are then rotated into the localized basis of --sites before site sums. A run that was stopped
+without replay can be checked with --allow-unreplayed; its energy is then taken from the RDMs.
+
 Usage: python fe4s4_spin_check.py --source-run RUN --out-dir OUT --sites localized_basis.npz --threads 18
+          [--run-basis RUN_BASIS.npz] [--allow-unreplayed]
 """
 import argparse, json, os, shutil, time
 import numpy as np
@@ -21,12 +26,15 @@ def main():
     ap.add_argument("--sites", required=True, help="npz with site_labels (Fe site 0-3, ligand -1)")
     ap.add_argument("--threads", type=int, default=18)
     ap.add_argument("--stack-gib", type=float, default=80)
+    ap.add_argument("--run-basis", help="npz with the run's orbital columns 'u' (if not the localized basis)")
+    ap.add_argument("--allow-unreplayed", action="store_true")
     a = ap.parse_args()
     src, out = os.path.abspath(a.source_run), os.path.abspath(a.out_dir)
     t0 = time.time()
     log = lambda *x: print(time.strftime("%Y-%m-%dT%H:%M:%S"), f"[P3 {os.path.basename(src)}]", *x, flush=True)
     S = json.load(open(os.path.join(src, "progress.json")))
-    assert S.get("status") == "replayed", S.get("status")
+    if not a.allow_unreplayed:
+        assert S.get("status") == "replayed", S.get("status")
     ham = S["stages"]["hamiltonian"]
     assert sha256(ham["rotated_fcidump"]) == ham["rotated_sha256"]
     os.makedirs(out, exist_ok=True)
@@ -43,10 +51,19 @@ def main():
     dm2 = np.asarray(drv.get_2pdm(ket))[np.ix_(inv, inv, inv, inv)]
     log("2-RDM done")
     e_ref = (S["stages"].get("polish") or S["ladder"][-1])["energy"]
-    conv = min([(0, 3, 1, 2), (0, 2, 1, 3), (0, 1, 2, 3)], key=lambda p: abs(
-        ecore + np.sum(h1 * dm1) + 0.5 * np.einsum("pqrs,pqrs->", g2, dm2.transpose(p)) - e_ref))
+    if S.get("status") == "replayed":
+        conv = min([(0, 3, 1, 2), (0, 2, 1, 3), (0, 1, 2, 3)], key=lambda p: abs(
+            ecore + np.sum(h1 * dm1) + 0.5 * np.einsum("pqrs,pqrs->", g2, dm2.transpose(p)) - e_ref))
+    else:
+        conv = (0, 3, 1, 2)  # block2 SU2 -> PySCF convention, established on every replayed run
     d2 = dm2.transpose(conv)
     e_rdm = float(ecore + np.sum(h1 * dm1) + 0.5 * np.einsum("pqrs,pqrs->", g2, d2))
+    trace = float(np.trace(dm1))
+    if a.run_basis:  # rotate RDMs into the localized basis so the Fe-site partition applies
+        w = np.load(a.sites)["u"].T @ np.load(a.run_basis)["u"]
+        assert np.abs(w @ w.T - np.eye(len(w))).max() < 1e-10
+        dm1 = w @ dm1 @ w.T
+        d2 = np.einsum("pqrs,ap,bq,cr,ds->abcd", d2, w, w, w, w, optimize=True)
     n = np.diag(dm1)
     p2 = np.einsum("iiii->i", d2) / 2.0
     ss = -0.5 * np.einsum("ijji->ij", d2) - 0.25 * np.einsum("iijj->ij", d2)
@@ -57,7 +74,8 @@ def main():
     occ = np.sort(np.linalg.eigvalsh(dm1))[::-1]
     pairs = {f"Fe{i+1}-Fe{j+1}": round(float(sab[i, j]), 4) for i in range(4) for j in range(i + 1, 4)}
     ferro = sorted([k for k, v in pairs.items() if v > 0])
-    res = dict(source_run=src, source_energy=e_ref, M=(S["stages"].get("polish") or S["ladder"][-1])["M"],
+    res = dict(source_run=src, source_status=S.get("status"), rdm_trace=trace, run_basis=a.run_basis,
+               source_energy=e_ref, M=(S["stages"].get("polish") or S["ladder"][-1])["M"],
                rdm_convention=conv, rdm_energy=e_rdm, rdm_energy_delta_eh=e_rdm - e_ref,
                total_S2=float(ss.sum()), site_charge=[round(float(np.trace(dm1[np.ix_(x, x)])), 4) for x in groups],
                local_spin=[round(float((-1 + np.sqrt(1 + 4 * sab[k, k])) / 2), 4) for k in range(4)],

@@ -3,7 +3,7 @@
 Resumable stages, recorded in <run>/progress.json:
   hamiltonian   FCIDUMP SHA-256 check (LF bytes), rotation to the committed localized basis,
                 orthonormality check, rotated FCIDUMP written for the replay.
-  order         Fiedler ordering of the rotated integrals.
+  order         Fiedler ordering of the rotated integrals, or --order-file.
   warmup        M=250 (--warmup-m) from a random singlet (or an occupation-biased start), large noise.
   ladder        warm M ladder; MPS retained in <run>/scratch (tag KET). Before each stage the
                 peak RSS is projected as rss * (M_next / M_prev)^2; above --max-rss-gib the
@@ -89,6 +89,7 @@ def main():
     ap.add_argument("--occ-from", help="npz with 'dm1' in the localized basis (for --init occ)")
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--warmup-m", type=int, default=250)
+    ap.add_argument("--order-file", help="JSON list of orbital indices (overrides Fiedler ordering)")
     ap.add_argument("--max-rss-gib", type=float, default=110)
     ap.add_argument("--expect-sha", default=LIVE_QAT_LF_SHA)
     a = ap.parse_args()
@@ -129,7 +130,13 @@ def main():
 
     drv = make_driver(run, a.threads, a.stack_gib)
     if "order" not in P.d:
-        P.d["order"] = [int(i) for i in drv.orbital_reordering(h1, g2)]; P.save()
+        if a.order_file:
+            order = [int(i) for i in json.load(open(a.order_file))]
+            assert sorted(order) == list(range(NORB)), "order file is not a permutation"
+            P.d["order"], P.d["order_source"] = order, os.path.abspath(a.order_file)
+        else:
+            P.d["order"] = [int(i) for i in drv.orbital_reordering(h1, g2)]
+        P.save()
     idx = P.d["order"]
     mpo = drv.get_qc_mpo(h1e=h1[np.ix_(idx, idx)], g2e=g2[np.ix_(idx, idx, idx, idx)], ecore=ecore, iprint=0)
 
