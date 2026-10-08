@@ -141,8 +141,11 @@ def main():
     mpo = drv.get_qc_mpo(h1e=h1[np.ix_(idx, idx)], g2e=g2[np.ix_(idx, idx, idx, idx)], ecore=ecore, iprint=0)
 
     done = {s["M"] for s in P.d["ladder"]}
+    forward = None
     if done:
         ket = drv.load_mps(tag="KET")
+        if ket.dot == 1:  # a polished (one-site) MPS: back to two-site form to continue the ladder
+            ket, forward = drv.adjust_mps(ket, dot=2)
         log("resumed from retained MPS after M =", max(done))
     else:
         drv.bw.b.Random.rand_seed(a.seed)
@@ -174,7 +177,8 @@ def main():
             break
         t = time.time()
         e = drv.dmrg(mpo, ket, n_sweeps=ns, bond_dims=[M] * ns, noises=schedule(ns, k == 0),
-                     thrds=[1e-8] * (ns - 1) + [1e-9], iprint=0)
+                     thrds=[1e-8] * (ns - 1) + [1e-9], iprint=0, forward=forward)
+        forward = None
         rec = dict(M=M, sweeps=ns, energy=float(e), wall_s=time.time() - t, peak_rss_gib=peak_rss_gib(),
                    **sweep_records(drv))
         P.d["ladder"].append(rec); P.d["peak_rss_gib"] = peak_rss_gib(); P.save()
