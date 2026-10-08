@@ -3,20 +3,27 @@
   "sources": [
     "results/project_state/CANONICAL_STATUS.json",
     "results/server_campaigns_20261006",
+    "results/server_campaigns_20261007",
     "research/4fe4s/prerun/results"
   ],
   "figures": {
     "fe4s4_dmrg_convergence": {
       "fe4s4_dmrg_convergence.csv": "cd84accea4120820a5022a0ec1b883f743a3dc4c9c8fc02b0869b5987523dff9",
-      "fe4s4_dmrg_convergence.pdf": "8426845af40d127c7a867000677d4c8f73b89d91cd275030476f7966ed5d028c",
+      "fe4s4_dmrg_convergence.pdf": "760a7eeb01a2e155ea39252c2d451eb0d3010c96ed23d6db4166b28b30a60522",
       "fe4s4_dmrg_convergence.png": "3df57131ca7346bd3126f41053ceaf0149bd620f6b40cbb25b2e3095c52c18e7",
-      "fe4s4_dmrg_convergence.svg": "8dd104088b8b4024823cdeb9f1b667e89c2b3389ff02992af73080ad6335ad60"
+      "fe4s4_dmrg_convergence.svg": "b8296ae89386b5d21615e81e222736292a369dae25042918b416d9d992b55feb"
     },
     "fe4s4_energy_landscape": {
       "fe4s4_energy_landscape.csv": "7ab87414998851af7134dd83581def83117ee116786ce802036f523dcd85b601",
-      "fe4s4_energy_landscape.pdf": "1aa6ef8a547f6b8bee9448b23355d70741fb477e8b1d76c0cd4904f0e5fefdc6",
+      "fe4s4_energy_landscape.pdf": "1c2cd4546bec796948f1b99d1b392935fc550a77d78b431faae10521421a66c3",
       "fe4s4_energy_landscape.png": "e2f8d773b7e7ec5cc93ed273001a05a2ac5a17dee1a193460c6a4c21772df3ab",
-      "fe4s4_energy_landscape.svg": "7b47809adec878e977af76a7fa6927599e2bb5ed20232530f51a2873023f4697"
+      "fe4s4_energy_landscape.svg": "a36fb695db85137ddb0a4d24a7b31c183e40b2e7acf5a071d8f30e4b2fb1e5bd"
+    },
+    "fe4s4_spin_basins": {
+      "fe4s4_spin_basins.csv": "2cf88d63b2f6eb29c8e7a88f033df505bb5476a7e742fd8a4d3b7474a547846a",
+      "fe4s4_spin_basins.pdf": "043ad3d81a4310b243efb635724bf5f450411c2389e0417824d499fedd3c19b7",
+      "fe4s4_spin_basins.png": "d03e90217112ab6b245f6b3864ef7c41022b8a924e8fc373d65d00bb2143fee4",
+      "fe4s4_spin_basins.svg": "2f14fa33f850151c02eec85642f1f7807effe6e299229c817b24d418f82b3d96"
     }
   }
 }

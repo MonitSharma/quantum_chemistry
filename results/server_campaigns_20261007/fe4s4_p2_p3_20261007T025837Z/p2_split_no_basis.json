@@ -1,0 +1,64 @@
+{
+ "fcidump_sha256": "4ef1d5750ddd9896bb418c5cec7ce89df4fe6da92c8ff772d4c5e19d06cd0e53",
+ "loc_basis": "/home/hclau/quantum_chemistry_main/research/4fe4s/prerun/results/localized_basis.npz",
+ "rdm": "/home/hclau/quantum_chemistry_main/results/fe4s4_p1_dmrg_20261006T104151Z/lane_A/rdm1_localized.npz",
+ "rdm_trace": 54.00000000000023,
+ "thresholds": [
+  0.1,
+  1.9
+ ],
+ "blocks": {
+  "doubly": {
+   "n": 16,
+   "occupations": [
+    1.99803,
+    1.9977,
+    1.9976,
+    1.99743,
+    1.9968,
+    1.9884,
+    1.98586,
+    1.98272,
+    1.97782,
+    1.96969,
+    1.96031,
+    1.95819,
+    1.95478,
+    1.94158,
+    1.9382,
+    1.92839
+   ],
+   "er_sweeps": 8,
+   "er_objective": 7.115547791368788
+  },
+  "open": {
+   "n": 20,
+   "occupations": [
+    1.86142,
+    1.84954,
+    1.44029,
+    1.2893,
+    1.27644,
+    1.26757,
+    1.24162,
+    1.22296,
+    1.17473,
+    1.10586,
+    1.06679,
+    1.0467,
+    1.00518,
+    0.90866,
+    0.85366,
+    0.82616,
+    0.8128,
+    0.80265,
+    0.7713,
+    0.60288
+   ],
+   "er_sweeps": 25,
+   "er_objective": 14.062059291557766
+  }
+ },
+ "orthonormality_maxdev": 4.218847493575595e-15,
+ "out_sha256": "a4b685da0c4f6b3738d8c5d359906ae25bfda3c03f26b7bcb8179df5b1d5aaa3"
+}

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "generated_by": "scripts/certification/validate_project_state.py",
-  "last_reviewed": "2026-10-07",
+  "last_reviewed": "2026-10-08",
   "policy": {
     "energy_units": "Eh",
     "lower_energy_is_better": true,
@@ -971,9 +971,9 @@
         "fcidump_sha256_lf": "4ef1d5750ddd9896bb418c5cec7ce89df4fe6da92c8ff772d4c5e19d06cd0e53",
         "evidence": "results/server_campaigns_20261006/README.md"
       },
-      "current_state": "p1_dmrg_baseline_g1_passed",
-      "current_blocker": "The replayed M2000 state is 62.0 mHa below QAT TrimCI but 2.6-10.0 mHa above published finite DMRG; M4000 would need about 640 GiB, beyond the 503 GiB server.",
-      "next_experiment": "P2: split-localized natural orbitals and a four-point M500-M3000 extrapolation (running); P3: spin-basin check of the 10 mHa lane-B deficit (running).",
+      "current_state": "p3_ground_basin_identified",
+      "current_blocker": "The replayed M2000 state (ground basin Fe1-Fe2|Fe3-Fe4) is 62.0 mHa below QAT TrimCI but 2.6-10.0 mHa above published finite DMRG; the other Fe pairings lie 2.4 and 5.1 mHa higher at M1000.",
+      "next_experiment": "Extend P1 lane A to M3000 for a four-point extrapolation (running) and confirm a second orbital set (split-localized natural orbitals) in the ground basin (P2b, running) for gate G2.",
       "resources": {
         "hpc": {
           "used": true,
@@ -996,7 +996,54 @@
           "evidence": "docs/full_trimci_coo/STRICT_SELECTED_SPACE_CERTIFICATION.md",
           "superseded_on": "2026-10-07"
         }
-      ]
+      ],
+      "spin_basins": {
+        "method": "SU(2) DMRG M1000, ER-localized orbitals, pairing-biased ordering; replayed; RDM spin check",
+        "ground_basin": "Fe1-Fe2|Fe3-Fe4",
+        "basins": [
+          {
+            "pairing": "Fe1-Fe2|Fe3-Fe4",
+            "bond_dimension": 1000,
+            "energy_eh": -327.2231060453249,
+            "replay_delta_eh": 3.410605131648481e-13,
+            "total_S2": 4.1522341120980855e-14,
+            "ferromagnetic_pairs": [
+              "Fe1-Fe2",
+              "Fe3-Fe4"
+            ],
+            "evidence": "results/server_campaigns_20261007/fe4s4_p3_20261007T094824Z/pair_12_34_spin/spin_check.json",
+            "minus_lowest_mha": 0.0
+          },
+          {
+            "pairing": "Fe1-Fe4|Fe2-Fe3",
+            "bond_dimension": 1000,
+            "energy_eh": -327.2207234800094,
+            "replay_delta_eh": -5.684341886080802e-14,
+            "total_S2": 1.698086116164177e-13,
+            "ferromagnetic_pairs": [
+              "Fe1-Fe4",
+              "Fe2-Fe3"
+            ],
+            "evidence": "results/server_campaigns_20261007/fe4s4_p3_20261007T094824Z/pair_14_23_spin/spin_check.json",
+            "minus_lowest_mha": 2.3826
+          },
+          {
+            "pairing": "Fe1-Fe3|Fe2-Fe4",
+            "bond_dimension": 1000,
+            "energy_eh": -327.21805215154626,
+            "replay_delta_eh": 7.389644451905042e-13,
+            "total_S2": 9.919842725025774e-14,
+            "ferromagnetic_pairs": [
+              "Fe1-Fe3",
+              "Fe2-Fe4"
+            ],
+            "evidence": "results/server_campaigns_20261007/fe4s4_p3_20261007T094824Z/pair_13_24_spin/spin_check.json",
+            "minus_lowest_mha": 5.0539
+          }
+        ],
+        "note": "Finite-M gaps; the ground basin matches P1 lane A (M2000, -327.2369974 Eh).",
+        "summary": "results/server_campaigns_20261007/README.md"
+      }
     }
   }
 }

@@ -11,7 +11,7 @@ hartree (Eh); lower is better.
 |---|---|---|---|---|
 | [N₂, cc-pVDZ, nine bond lengths](research/n2/README.md) | CAS(14e,28o) | SU(2) DMRG, D2h natural orbitals, M = 4000–5000, replayed | All nine geometries **0.6–15.9 µEh below QAT HCI** | Curve complete; convergence claim open |
 | [2Fe–2S](research/2fe2s/README.md) | CAS(30e,20o) | Full-space Davidson vector **−116.60560912042881 Eh**, residual 9.9×10⁻⁸ Eh | 0.93 mEh below QAT HI-VQE | Classical record certified; truth curve measured |
-| [4Fe–4S](research/4fe4s/README.md) | CAS(54e,36o) | SU(2) DMRG, localized orbitals, M = 2000, **−327.2369974 Eh**, replayed | **62.0 mEh below QAT TrimCI** | Gate G1 passed; P2 and P3 running |
+| [4Fe–4S](research/4fe4s/README.md) | CAS(54e,36o) | SU(2) DMRG, localized orbitals, M = 2000, **−327.2369974 Eh**, replayed | **62.0 mEh below QAT TrimCI** | Gates G1 and G3 met; M = 3000 extension and P2b running |
 
 "Replayed" means the stored wavefunction was reloaded in a fresh process and its energy
 recomputed from the written integrals; every replay above agrees with the source to better than
@@ -43,8 +43,9 @@ short at 9,000 strings, and the same ideal selection in canonical orbitals is 11
 
 Localized orbitals were the missing ingredient: the same DMRG in the tracker's canonical
 orbitals stays trapped 390–1,000 mEh higher. The replayed M = 2000 state is 62.0 mEh below the
-QAT TrimCI entry and 2.6–10.0 mEh above published finite DMRG. Quantum work stays behind four
-classical gates. [Programme page](research/4fe4s/README.md) · [Plan](research/4fe4s/PLAN.md) ·
+QAT TrimCI entry and 2.6–10.0 mEh above published finite DMRG. A spin-basin map places it in the
+Fe1–Fe2 / Fe3–Fe4 coupling, 2.4 and 5.1 mEh below the other two pairings. Quantum work stays
+behind four classical gates. [Programme page](research/4fe4s/README.md) · [Plan](research/4fe4s/PLAN.md) ·
 [Pre-run experiments](research/4fe4s/prerun/README.md)
 
 ## Repository layout

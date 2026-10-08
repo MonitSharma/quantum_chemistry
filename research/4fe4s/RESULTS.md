@@ -17,6 +17,15 @@ All tables use the accepted external classical TrimCI value, `−327.175 Ha`, as
 | TrimCI with EN-PT2 | −327.0724849889 | +102.515 | No; PT2 estimate | No | K=10,000 selected determinants | Not recorded | Lower diagnostic; not a certificate |
 | DMRG / MPS pilot | — | — | Yes, finite-M in principle | No | M=500 | Resource-limited | Not promoted |
 
+### Spin basins P3, 7 October 2026 (replayed)
+
+| Method | Energy (Ha) | Δ ref (mHa) | Variational? | Converged? | Scale | Runtime | Status |
+|---|---:|---:|---|---|---|---|---|
+| SU(2) DMRG, Fe1–Fe2 / Fe3–Fe4 coupling | −327.2231060453 | −48.106 | Yes; replay Δ 3e-13 | No | M = 1,000 | about 1 h, 18 threads | Ground basin |
+| SU(2) DMRG, Fe1–Fe4 / Fe2–Fe3 coupling | −327.2207234800 | −45.723 | Yes; replay Δ 6e-14 | No | M = 1,000 | about 1 h | +2.4 mEh |
+| SU(2) DMRG, Fe1–Fe3 / Fe2–Fe4 coupling | −327.2180521515 | −43.052 | Yes; replay Δ 7e-13 | No | M = 1,000 | about 1 h | +5.1 mEh |
+| SU(2) DMRG, split-localized NOs (P2, Fiedler) | −327.2245994635 | −49.599 | Not replayed (stopped) | No | M = 2,000 | 5.3 h, 36 threads, 155 GiB | 12.4 mEh above lane A; stopped |
+
 ### Server baseline P1, 6–7 October 2026 (replayed)
 
 | Method | Energy (Ha) | Δ ref (mHa) | Variational? | Converged? | Scale | Runtime | Status |

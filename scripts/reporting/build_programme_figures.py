@@ -308,16 +308,66 @@ def fe4s4_figures(state: dict) -> None:
             for n, ev, k in entries])
 
 
+def fe4s4_spin_basins() -> None:
+    base = ROOT / "results/server_campaigns_20261007/fe4s4_p3_20261007T094824Z"
+    runs = [("12_34", "Fe1–Fe2 | Fe3–Fe4"), ("14_23", "Fe1–Fe4 | Fe2–Fe3"), ("13_24", "Fe1–Fe3 | Fe2–Fe4")]
+    data = []
+    for tag, label in runs:
+        spin = load(base / f"pair_{tag}_spin/spin_check.json")
+        rep = load(base / f"pair_{tag}/replay.json")
+        mat = np.array(spin["site_SS_matrix_Fe1_Fe4_ligands"])[:4, :4]
+        data.append(dict(tag=tag, label=label, energy=rep["replay_energy"], ss=mat, charges=spin["site_charge"][:4]))
+    e0 = min(d["energy"] for d in data)
+    fig = plt.figure(figsize=(10.6, 3.6))
+    gs = fig.add_gridspec(1, 4, width_ratios=[1.15, 1, 1, 1], wspace=0.35)
+    a = fig.add_subplot(gs[0])
+    colours = [BLUE, GREY, GREY]
+    for i, d in enumerate(data):
+        v = 1e3 * (d["energy"] - e0)
+        a.vlines(i, 0, v, color=colours[i], lw=2)
+        a.plot(i, v, "o", color=colours[i], ms=9)
+        a.text(i + 0.12, v + 0.15, f"{v:.2f}", fontsize=8.5, color=colours[i])
+    a.set_xlim(-0.5, 2.6)
+    a.set_xticks(range(3), [d["label"].replace(" | ", "\n") for d in data], fontsize=8)
+    a.set_ylabel("E − E$_{\mathrm{lowest}}$ (mEh)")
+    a.set_ylim(-0.4, 6.2)
+    a.set_title("Replayed singlets, M = 1000", loc="left")
+    a.grid(axis="x", visible=False)
+    panel(a, "a")
+    for k, d in enumerate(data):
+        ax = fig.add_subplot(gs[k + 1])
+        off = d["ss"].copy()
+        im = ax.imshow(off, cmap="RdBu_r", vmin=-6.5, vmax=6.5)
+        for i in range(4):
+            for j in range(4):
+                ax.text(j, i, f"{off[i, j]:+.1f}" if i != j else f"{off[i, j]:.1f}", ha="center", va="center",
+                        fontsize=7.5, color="white" if abs(off[i, j]) > 4 else BLACK)
+        ax.set_xticks(range(4), ["Fe1", "Fe2", "Fe3", "Fe4"], fontsize=8)
+        ax.set_yticks(range(4), ["Fe1", "Fe2", "Fe3", "Fe4"], fontsize=8)
+        ax.grid(False)
+        ax.set_title(d["label"], loc="left", fontsize=9.5)
+        panel(ax, "bcd"[k])
+    cb = fig.colorbar(im, ax=fig.axes[1:], fraction=0.025, pad=0.06)
+    cb.set_label("⟨S$_A$·S$_B$⟩ (diagonal: ⟨S$_A^2$⟩)", fontsize=8.5)
+    fig.suptitle("4Fe-4S spin basins: the Fe1–Fe2 | Fe3–Fe4 coupling is lowest", x=0.06, ha="left", y=1.03, fontsize=11)
+    rows = [{"pairing": d["label"], "energy_eh": d["energy"], "minus_lowest_meh": 1e3 * (d["energy"] - e0),
+             **{f"SS_Fe{i + 1}Fe{j + 1}": round(float(d["ss"][i, j]), 4) for i in range(4) for j in range(i, 4)},
+             **{f"charge_Fe{i + 1}": d["charges"][i] for i in range(4)}} for d in data]
+    export(fig, "4fe4s", "fe4s4_spin_basins", rows)
+
+
 def main() -> None:
     state = load(STATE)
     n2_figures(state)
     fe2s2_figure(state)
     fe4s4_figures(state)
+    fe4s4_spin_basins()
     for programme, figs in MANIFEST.items():
         path = ROOT / "research" / programme / "figures" / "current" / "figure_manifest.json"
         path.write_text(json.dumps({"generator": "scripts/reporting/build_programme_figures.py",
                                     "sources": ["results/project_state/CANONICAL_STATUS.json",
                                                 "results/server_campaigns_20261006",
+                                                "results/server_campaigns_20261007",
                                                 "research/4fe4s/prerun/results"],
                                     "figures": figs}, indent=2) + "\n", encoding="utf-8", newline="\n")
         print(programme, sorted(figs))

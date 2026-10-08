@@ -60,10 +60,34 @@ sweep's discarded weight with a straight-line fit. Data:
 - **Extrapolation:** a straight line through the three lane-A points gives about −327.244 Eh,
   close to the published extrapolations (−327.244 to −327.249 Eh). Three points are too few to
   quote; plan phase P2 records four.
-- **Lane B is 10 mEh higher at equal M**, with 18 instead of 20 open natural orbitals. That
-  points to a different spin basin, which a running P3 check is testing.
+- **Lane B is 10 mEh higher at equal M**, with 18 instead of 20 open natural orbitals: P3 showed
+  it sits in a different spin basin (below).
 - **Cost:** M = 1000 took 1.1 h and 42 GiB; M = 2000 took 6.7 h and 160 GiB on 18 threads.
   Memory grows about as M², so M = 4000 (about 640 GiB) does not fit the 503 GiB server.
+
+### Spin basins, plan phase P3 (7 October 2026)
+
+![4Fe-4S spin basins](figures/current/fe4s4_spin_basins.png)
+
+*(a) Replayed singlet energies of the three Fe-pair couplings at M = 1000, relative to the lowest.
+(b–d) Fe–Fe spin correlations ⟨S_A·S_B⟩ from each state's 2-RDM; positive (red) pairs are
+ferromagnetically aligned. Data: [`figures/current/fe4s4_spin_basins.csv`](figures/current/fe4s4_spin_basins.csv).*
+
+The [4Fe–4S]²⁺ singlet couples two ferromagnetic Fe pairs antiparallel, and four irons can be
+paired three ways. One run per pairing, each biased by an orbital ordering that keeps a pair's
+d orbitals together, landed in the intended coupling (checked from its 2-RDM, total ⟨S²⟩ ≤ 2×10⁻¹³):
+
+| Coupling | M = 1000, replayed (Eh) | Above lowest (mEh) |
+|---|---:|---:|
+| **Fe1–Fe2 / Fe3–Fe4** | **−327.2231060** | 0 |
+| Fe1–Fe4 / Fe2–Fe3 | −327.2207235 | +2.4 |
+| Fe1–Fe3 / Fe2–Fe4 | −327.2180522 | +5.1 |
+
+**Gate G3 is met at M = 1000:** the ground basin is Fe1–Fe2 / Fe3–Fe4, the coupling of the
+M = 2000 headline state, with the other two 2.4 and 5.1 mEh higher. These gaps are measured at
+finite bond dimension. P1 lane B's 10 mEh deficit came from sitting in the Fe1–Fe3 coupling with
+localized valence, and the first P2 run's constant 12.4 mEh offset is consistent with the same kind of
+basin trap. [Records](../../results/server_campaigns_20261007/README.md).
 
 ### Pre-run experiments (6 October 2026)
 
@@ -124,21 +148,23 @@ The ranking with reasons is in [METHODS.md](METHODS.md); the phases and gates ar
   broken-symmetry determinant.
 - **The singlet is spread out and the ligands matter,** so sampling methods and small-qubit
   models need a measured size budget (plan phase P4) before any quantum design.
-- **Spin basins are close.** Two P1 starts landed 10 mEh apart, and DMRG and UHF prefer
-  different Fe pairings.
+- **Spin basins are close, so every energy needs its basin.** The three Fe-pair couplings lie
+  within 5.1 mEh at M = 1000; two P1 starts landed 10 mEh apart, and broken-symmetry UHF prefers a
+  different pairing (Fe1–Fe3) from the correlated ground state.
 
 The foundational Fe–S work emphasized dense low-lying states and metal-centred d→d excitations
 ([Sharma et al., 2014](https://doi.org/10.1038/nchem.2041)). For future AFQMC or SQD work the
 trial state needs the right configurations, phases and spin structure; a low stochastic energy
 alone is not evidence ([Danilov et al., arXiv:2605.03981](https://arxiv.org/abs/2605.03981)).
 
-**Next:** P2 (split-localized natural orbitals from lane A, M = 500 → 3000, four-point
-extrapolation; gate G2 asks two orbital sets to agree within 2 mEh) and P3 (spin-basin map,
-starting with the lane-B check) are running. Quantum work stays behind gate G4.
+**Next (running since 8 October):** lane A continues to M = 3000 for a four-point
+extrapolation, and P2b reruns the split-localized natural orbitals in the ground-basin ordering;
+gate G2 asks the two orbital sets to agree within 2 mEh after extrapolation. Quantum work stays
+behind gate G4.
 
 ## F. Evidence
 
-- [Server campaign records](../../results/server_campaigns_20261006/README.md): P1 progress, replays, logs and 1-RDMs
+- [Server campaign records](../../results/server_campaigns_20261006/README.md): P1 progress, replays, logs and 1-RDMs · [P2 and P3 records](../../results/server_campaigns_20261007/README.md)
 - [Pre-run experiments](prerun/README.md): scripts E1–E6, results and figures
 - [Canonical ledger](../../results/project_state/CANONICAL_STATUS.json) · [Status](STATUS.md) · [Results and claim boundaries](RESULTS.md)
 - [Plan](PLAN.md) · [Methods](METHODS.md) · [History](HISTORY.md) · [Reproduce](REPRODUCE.md)

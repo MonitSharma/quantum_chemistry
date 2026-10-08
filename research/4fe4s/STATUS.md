@@ -1,13 +1,20 @@
 # [4Fe-4S] status
 
+## Spin basins P3 and next runs — 8 October 2026
+
+- **Gate G3 met at M = 1,000.** One run per Fe-pair coupling, each replayed and
+  spin-checked: Fe1–Fe2 / Fe3–Fe4 is lowest (−327.2231060 Eh), Fe1–Fe4 / Fe2–Fe3
+  +2.4 mEh, Fe1–Fe3 / Fe2–Fe4 +5.1 mEh. [Records](../../results/server_campaigns_20261007/README.md).
+- P2 stopped at M = 2,000 (12.4 mEh above lane A, basin trap); its spin check of the
+  interrupted state is invalid. Running: lane A to M = 3,000 and P2b in the ground basin.
+
 ## Server baseline P1 — 7 October 2026
 
 - **Gate G1 passed.** SU(2) DMRG, ER-localized orbitals, M = 2,000:
   **−327.2369974 Eh**, polished and replayed to 7e-13 Eh, 62.0 mEh below
   QAT TrimCI. [Records](../../results/server_campaigns_20261006/README.md).
 - Lane B (occupation-biased start) is 10 mEh higher at M = 1,000 with 18
-  open orbitals; a P3 spin check is running. P2 (split-localized natural
-  orbitals, M to 3,000) is running.
+  open orbitals; P3 later placed it in the Fe1–Fe3 coupling.
 - The canonical block below now carries the replayed P1 energy (ledger
   harvest of 7 October).
 
@@ -30,10 +37,10 @@ server run passes replay (gate G1 in [PLAN.md](PLAN.md)).
   once the N2 and 2Fe-2S campaigns release their NUMA nodes.
 
 <!-- CANONICAL-STATUS:BEGIN -->
-- State: `p1_dmrg_baseline_g1_passed`
+- State: `p3_ground_basin_identified`
 - Hamiltonian: `4fe_4s_54e_36o`
 - Certified energy: `null`
 - Exploratory energy: `-327.2369973765813 Eh` (`SU(2) DMRG M2000, ER-localized orbitals (plan P1 lane A); one-site polish; independent replay`, unconverged)
-- Blocker: The replayed M2000 state is 62.0 mHa below QAT TrimCI but 2.6-10.0 mHa above published finite DMRG; M4000 would need about 640 GiB, beyond the 503 GiB server.
-- Next experiment: P2: split-localized natural orbitals and a four-point M500-M3000 extrapolation (running); P3: spin-basin check of the 10 mHa lane-B deficit (running).
+- Blocker: The replayed M2000 state (ground basin Fe1-Fe2|Fe3-Fe4) is 62.0 mHa below QAT TrimCI but 2.6-10.0 mHa above published finite DMRG; the other Fe pairings lie 2.4 and 5.1 mHa higher at M1000.
+- Next experiment: Extend P1 lane A to M3000 for a four-point extrapolation (running) and confirm a second orbital set (split-localized natural orbitals) in the ground basin (P2b, running) for gate G2.
 <!-- CANONICAL-STATUS:END -->

@@ -11,9 +11,9 @@
 | Scientific label | `VALIDATED` |
 | Variational | True |
 | Converged | False |
-| Current state | `p1_dmrg_baseline_g1_passed` |
-| Current blocker | The replayed M2000 state is 62.0 mHa below QAT TrimCI but 2.6-10.0 mHa above published finite DMRG; M4000 would need about 640 GiB, beyond the 503 GiB server. |
-| Next experiment | P2: split-localized natural orbitals and a four-point M500-M3000 extrapolation (running); P3: spin-basin check of the 10 mHa lane-B deficit (running). |
+| Current state | `p3_ground_basin_identified` |
+| Current blocker | The replayed M2000 state (ground basin Fe1-Fe2|Fe3-Fe4) is 62.0 mHa below QAT TrimCI but 2.6-10.0 mHa above published finite DMRG; the other Fe pairings lie 2.4 and 5.1 mHa higher at M1000. |
+| Next experiment | Extend P1 lane A to M3000 for a four-point extrapolation (running) and confirm a second orbital set (split-localized natural orbitals) in the ground basin (P2b, running) for gate G2. |
 
 | Promotion scope | Scientific label | Packaging status | Artifacts |
 |---|---|---|---:|
