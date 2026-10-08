@@ -17,6 +17,12 @@ All tables use the accepted external classical TrimCI value, `−327.175 Ha`, as
 | TrimCI with EN-PT2 | −327.0724849889 | +102.515 | No; PT2 estimate | No | K=10,000 selected determinants | Not recorded | Lower diagnostic; not a certificate |
 | DMRG / MPS pilot | — | — | Yes, finite-M in principle | No | M=500 | Resource-limited | Not promoted |
 
+### P2b, 8 October 2026 (replayed)
+
+| Method | Energy (Ha) | Δ ref (mHa) | Variational? | Converged? | Scale | Runtime | Status |
+|---|---:|---:|---|---|---|---|---|
+| SU(2) DMRG, split-localized NOs, ground-basin order | −327.2316745866 | −56.675 | Yes; replay Δ 1e-13 | No; dw 3.4e-5 | M = 1,000 | 1.2 h for M = 1,000, 18 threads, 48 GiB | Ground basin confirmed; 1.0 mEh below lane A at M = 1,000 |
+
 ### Spin basins P3, 7 October 2026 (replayed)
 
 | Method | Energy (Ha) | Δ ref (mHa) | Variational? | Converged? | Scale | Runtime | Status |

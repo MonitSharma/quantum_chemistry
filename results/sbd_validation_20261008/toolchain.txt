@@ -1,0 +1,7 @@
+Host: LHC-104-070 (4 x Xeon Gold 6154, 503 GiB), user-space toolchain at /home/hclau/sbd_validation
+SBD: https://github.com/r-ccs-cms/sbd commit 95bf45a5be9ffd977fac7b0aaa359833caf3401a (v1.3.0-366-g95bf45a)
+App: apps/chemistry_tpb_selected_basis_diagonalization, built with Makefile.smu / Configuration.smu
+conda-forge (micromamba): openmpi 5.0.11, openblas/libopenblas 0.3.34, gcc_impl/gxx_impl 16.2.0, make 4.4.1
+Flags: -O3 -std=c++17 -fopenmp -march=native -DSBD_TRADMODE; linked to libopenblas, rpath into the env
+Run: 4 MPI ranks x 4 OpenMP threads on NUMA node 3, --method 0 --block 20 --iteration 50 --tolerance 1e-6,
+     --adet_comm_size 2 --bdet_comm_size 2 --task_comm_size 1 --shuffle 0 --carryover_type 0 --rdm 0

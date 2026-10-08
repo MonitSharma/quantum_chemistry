@@ -13,7 +13,7 @@
 | Converged | False |
 | Current state | `p3_ground_basin_identified` |
 | Current blocker | The replayed M2000 state (ground basin Fe1-Fe2|Fe3-Fe4) is 62.0 mHa below QAT TrimCI but 2.6-10.0 mHa above published finite DMRG; the other Fe pairings lie 2.4 and 5.1 mHa higher at M1000. |
-| Next experiment | Extend P1 lane A to M3000 for a four-point extrapolation (running) and confirm a second orbital set (split-localized natural orbitals) in the ground basin (P2b, running) for gate G2. |
+| Next experiment | Paused at the 8 Oct 2026 checkpoint (research/CHECKPOINT_20261008.md). Lane A M3000 extension still running; gate G2 then needs the split-NO set (P2b, -327.2316746 Eh at M1000) at M2000. |
 
 | Promotion scope | Scientific label | Packaging status | Artifacts |
 |---|---|---|---:|

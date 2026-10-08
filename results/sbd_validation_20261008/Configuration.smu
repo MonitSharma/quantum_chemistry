@@ -1,0 +1,6 @@
+# SMU LHC-104-070 CPU build (conda-forge OpenMPI + OpenBLAS in /home/hclau/sbd_validation/env)
+SBD_PATH=../..
+CCCOM=/home/hclau/sbd_validation/env/bin/mpicxx
+CCFLAGS = -O3 -std=c++17 -fopenmp -march=native -DSBD_TRADMODE
+LDFLAGS = -fopenmp
+SYSLIB = -L/home/hclau/sbd_validation/env/lib -lopenblas -Wl,-rpath,/home/hclau/sbd_validation/env/lib

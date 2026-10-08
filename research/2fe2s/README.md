@@ -38,6 +38,12 @@ the Phase-B vector energy passed (−116.605609120429 Eh), so it is the same Ham
 [server campaign records](../../results/server_campaigns_20261006/README.md). Workers:
 `scripts/server/fe2s_exact_truncation.py`, `fe2s_control_ladder.py`.
 
+**SBD eigensolver validated (8 October 2026).** The RIKEN SBD tensor-product-basis solver, the
+diagonalizer in IBM's C++ SQD workflow, was built on the server and reproduces the project solver
+to 3.9×10⁻¹² Eh on the 2,000-string space (4×10⁶ determinants). The lowest state of that space is
+spin-mixed (⟨S²⟩ = 2.46, 4.6 mEh below the singlet value), so unpenalized SQD/SBD energies at
+modest sizes need ⟨S²⟩ reported with them. [Validation record](../../results/sbd_validation_20261008/README.md).
+
 Earlier sampling studies are summarized below: the [zero-HQC follow-up](../../results/2fe2s_zero_hqc_gate_20261002/README.md)
 closed without an accepted crossing, and the [Helios-1 joint sampler plan](quantum/HELIOS_1_TRANSFER_PLAN.md)
 remains a design, not hardware-ready. Server work follows the [access guide](../../docs/server/SMU_SERVER_ACCESS.md).

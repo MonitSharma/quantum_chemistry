@@ -1,5 +1,12 @@
 # [4Fe-4S] status
 
+## Checkpoint — 8 October 2026
+
+- **P2b done:** split-localized natural orbitals in the ground basin, −327.2316746 Eh at M = 1,000
+  (replayed), 1.0 mEh below lane A at equal M. [Records](../../results/server_campaigns_20261008/README.md).
+- **Paused** at the [checkpoint](../CHECKPOINT_20261008.md); only lane A's M = 3,000 extension is
+  still running. G2 needs P2b at M = 2,000.
+
 ## Spin basins P3 and next runs — 8 October 2026
 
 - **Gate G3 met at M = 1,000.** One run per Fe-pair coupling, each replayed and
@@ -42,5 +49,5 @@ server run passes replay (gate G1 in [PLAN.md](PLAN.md)).
 - Certified energy: `null`
 - Exploratory energy: `-327.2369973765813 Eh` (`SU(2) DMRG M2000, ER-localized orbitals (plan P1 lane A); one-site polish; independent replay`, unconverged)
 - Blocker: The replayed M2000 state (ground basin Fe1-Fe2|Fe3-Fe4) is 62.0 mHa below QAT TrimCI but 2.6-10.0 mHa above published finite DMRG; the other Fe pairings lie 2.4 and 5.1 mHa higher at M1000.
-- Next experiment: Extend P1 lane A to M3000 for a four-point extrapolation (running) and confirm a second orbital set (split-localized natural orbitals) in the ground basin (P2b, running) for gate G2.
+- Next experiment: Paused at the 8 Oct 2026 checkpoint (research/CHECKPOINT_20261008.md). Lane A M3000 extension still running; gate G2 then needs the split-NO set (P2b, -327.2316746 Eh at M1000) at M2000.
 <!-- CANONICAL-STATUS:END -->

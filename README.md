@@ -17,6 +17,9 @@ hartree (Eh); lower is better.
 recomputed from the written integrals; every replay above agrees with the source to better than
 10⁻¹² Eh. None of these finite-M or finite-space energies is a converged ground-state limit.
 
+**Paused at the [8 October 2026 checkpoint](research/CHECKPOINT_20261008.md)**, a reading guide to
+what is established for each molecule, how far to trust it, and the decisions waiting.
+
 ## N₂ dissociation
 
 ![N2 energies against the QAT HCI and HI-VQE references](research/n2/figures/current/n2_curve_vs_tracker.png)

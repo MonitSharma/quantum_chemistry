@@ -65,6 +65,14 @@ sweep's discarded weight with a straight-line fit. Data:
 - **Cost:** M = 1000 took 1.1 h and 42 GiB; M = 2000 took 6.7 h and 160 GiB on 18 threads.
   Memory grows about as M², so M = 4000 (about 640 GiB) does not fit the 503 GiB server.
 
+### A better orbital set in the ground basin, P2b (8 October 2026)
+
+Split-localized natural orbitals (P2's set) rerun with an ordering for the Fe1–Fe2 / Fe3–Fe4
+basin reached **−327.2316746 Eh at M = 1000**, polished and replayed (Δ 1×10⁻¹³), and its spin
+check confirms the ground basin. That is 1.0 mEh below lane A at the same M, with a discarded weight
+of 3.4×10⁻⁵ against 1.5×10⁻⁴: in the right basin these orbitals converge faster.
+[Records](../../results/server_campaigns_20261008/README.md).
+
 ### Spin basins, plan phase P3 (7 October 2026)
 
 ![4Fe-4S spin basins](figures/current/fe4s4_spin_basins.png)
@@ -157,14 +165,13 @@ The foundational Fe–S work emphasized dense low-lying states and metal-centred
 trial state needs the right configurations, phases and spin structure; a low stochastic energy
 alone is not evidence ([Danilov et al., arXiv:2605.03981](https://arxiv.org/abs/2605.03981)).
 
-**Next (running since 8 October):** lane A continues to M = 3000 for a four-point
-extrapolation, and P2b reruns the split-localized natural orbitals in the ground-basin ordering;
-gate G2 asks the two orbital sets to agree within 2 mEh after extrapolation. Quantum work stays
-behind gate G4.
+**Paused at the [8 October checkpoint](../CHECKPOINT_20261008.md).** Lane A's extension to
+M = 3000 is still running and will add a fourth extrapolation point. Gate G2 (two orbital sets
+within 2 mEh after extrapolation) then needs P2b at M = 2000. Quantum work stays behind gate G4.
 
 ## F. Evidence
 
-- [Server campaign records](../../results/server_campaigns_20261006/README.md): P1 progress, replays, logs and 1-RDMs · [P2 and P3 records](../../results/server_campaigns_20261007/README.md)
+- [Server campaign records](../../results/server_campaigns_20261006/README.md): P1 progress, replays, logs and 1-RDMs · [P2 and P3 records](../../results/server_campaigns_20261007/README.md) · [P2b records](../../results/server_campaigns_20261008/README.md)
 - [Pre-run experiments](prerun/README.md): scripts E1–E6, results and figures
 - [Canonical ledger](../../results/project_state/CANONICAL_STATUS.json) · [Status](STATUS.md) · [Results and claim boundaries](RESULTS.md)
 - [Plan](PLAN.md) · [Methods](METHODS.md) · [History](HISTORY.md) · [Reproduce](REPRODUCE.md)

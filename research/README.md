@@ -11,6 +11,9 @@ directories stay at their original paths.
 | [2Fe–2S] | CAS(30e,20o) | 2.4×10⁸ | −116.60560912042881 Eh, full-space vector, residual 9.9×10⁻⁸ Eh | [2fe2s/README.md](2fe2s/README.md) |
 | [4Fe–4S] | CAS(54e,36o) | 8.9×10¹⁵ | −327.2369974 Eh, DMRG M = 2000, replayed; 62.0 mEh below QAT TrimCI | [4fe4s/README.md](4fe4s/README.md) |
 
+Start with the [8 October 2026 checkpoint](CHECKPOINT_20261008.md): one page per molecule on what
+is established, how much to trust it, what is open, and the decisions waiting.
+
 Every programme folder has the same documents:
 
 | Document | Purpose |
