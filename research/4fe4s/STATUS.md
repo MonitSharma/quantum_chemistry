@@ -1,5 +1,15 @@
 # [4Fe-4S] status
 
+## Lane A at M = 3,000 — harvested 3 November 2026
+
+- **Finished 9 October** (after the checkpoint): −327.2395754 Eh at M = 3,000, polished and
+  replayed (Δ 1e-13), ⟨S²⟩ = 1.5e-13, Fe1–Fe2 / Fe3–Fe4 coupling, discarded weight 5.5e-5.
+  2.58 mEh below M = 2,000; 7.5 mEh above the best published finite value.
+  [Records](../../results/server_campaigns_20261008/README.md). Not to be relaunched.
+- **Spin-basin gaps are provisional:** lane A at M = 1,000 is 7.4 mEh below the P3 run in the
+  same coupling, more than the 2.4 and 5.1 mEh gaps.
+- Next: G2 needs P2b at M = 2,000 and 3,000.
+
 ## Checkpoint — 8 October 2026
 
 - **P2b done:** split-localized natural orbitals in the ground basin, −327.2316746 Eh at M = 1,000
@@ -44,10 +54,10 @@ server run passes replay (gate G1 in [PLAN.md](PLAN.md)).
   once the N2 and 2Fe-2S campaigns release their NUMA nodes.
 
 <!-- CANONICAL-STATUS:BEGIN -->
-- State: `p3_ground_basin_identified`
+- State: `p2_lane_a_m3000_replayed`
 - Hamiltonian: `4fe_4s_54e_36o`
 - Certified energy: `null`
-- Exploratory energy: `-327.2369973765813 Eh` (`SU(2) DMRG M2000, ER-localized orbitals (plan P1 lane A); one-site polish; independent replay`, unconverged)
-- Blocker: The replayed M2000 state (ground basin Fe1-Fe2|Fe3-Fe4) is 62.0 mHa below QAT TrimCI but 2.6-10.0 mHa above published finite DMRG; the other Fe pairings lie 2.4 and 5.1 mHa higher at M1000.
-- Next experiment: Paused at the 8 Oct 2026 checkpoint (research/CHECKPOINT_20261008.md). Lane A M3000 extension still running; gate G2 then needs the split-NO set (P2b, -327.2316746 Eh at M1000) at M2000.
+- Exploratory energy: `-327.2395754389692 Eh` (`SU(2) DMRG M3000, ER-localized orbitals (plan P1 lane A extended from its M2000 state); one-site polish; independent replay`, unconverged)
+- Blocker: The replayed M3000 state (Fe1-Fe2|Fe3-Fe4 spin pattern) is 64.6 mHa below QAT TrimCI, matches Li-Chan D=4000 to 0.06 mHa, and is 7.5 mHa above the best published finite DMRG (-327.247036, not audited against the tracker FCIDUMP). Energy against discarded weight still drifts (4-point -327.2442, last 3 points -327.2446 Eh), so no limit is quoted.
+- Next experiment: Gate G2: take the split-NO set (P2b, -327.2316746 Eh at M1000) to M2000 and M3000 under the same protocol as lane A, then compare the two extrapolations. Do not relaunch lane A M3000; it finished on 9 Oct 2026.
 <!-- CANONICAL-STATUS:END -->

@@ -1,10 +1,13 @@
 # [4Fe–4S] cubane · CAS(54e,36o)
 
-**The first replayed project result beats the tracker: −327.2369974 Eh**, spin-adapted DMRG in
-Edmiston–Ruedenberg (ER) localized orbitals at bond dimension M = 2000. It is **62.0 mEh below
-the Quantum Advantage Tracker (QAT) TrimCI entry** and 2.6–10.0 mEh above the best published
-finite DMRG and TrimCI+COO values. The decisive change was the orbital basis: the same solver in
-the tracker's canonical orbitals stays trapped 390–1,000 mEh higher.
+**The best replayed project result is −327.2395754 Eh**, spin-adapted DMRG in
+Edmiston–Ruedenberg (ER) localized orbitals at bond dimension M = 3000 (finished 9 October 2026,
+harvested 3 November). It is **64.6 mEh below the Quantum Advantage Tracker (QAT) TrimCI
+entry**, matches Li–Chan DMRG at D = 4,000 to 0.06 mEh, and is 7.5 mEh above the best published
+finite value found. The decisive change was the orbital basis: the same solver in the tracker's
+canonical orbitals stays trapped 390–1,000 mEh higher.
+
+*The figures below were drawn before the M = 3000 harvest and show M = 2000 as the headline.*
 
 ![4Fe-4S energy landscape](figures/current/fe4s4_energy_landscape.png)
 
@@ -51,19 +54,24 @@ sweep's discarded weight with a straight-line fit. Data:
 
 | Lane | Start | M = 500 (Eh) | M = 1000 (Eh) | M = 2000 (Eh) | Polished, replayed (Eh) | Peak memory |
 |---|---|---:|---:|---:|---:|---:|
-| A | random singlet | −327.2203721 | −327.2304815 | −327.2370068 | **−327.2369974** (Δ 7×10⁻¹³) | 160 GiB |
+| A | random singlet | −327.2203721 | −327.2304815 | −327.2370068 | −327.2369974 (Δ 7×10⁻¹³) | 160 GiB |
+| A, extended | from lane A's M = 2000 state | | | M = 3000: −327.2396068 | **−327.2395754** (Δ 1×10⁻¹³) | 374 GiB |
 | B | biased to pre-run occupations | −327.2028370 | −327.2204465 | stopped by its 115 GiB gate | −327.2203028 (Δ 4×10⁻¹³) | 36 GiB |
 
 - **Gate G1 passed** (retained energy ≤ −327.230 Eh, replay within 10⁻⁹ Eh, singlet). The
   ledger now records lane A as the project's best exploratory 4Fe–4S energy, labelled
   VALIDATED: a replayed finite-M state, not a converged limit.
-- **Extrapolation:** a straight line through the three lane-A points gives about −327.244 Eh,
-  close to the published extrapolations (−327.244 to −327.249 Eh). Three points are too few to
-  quote; plan phase P2 records four.
+- **M = 3000 extension (9 October):** 2.58 mEh below M = 2000, discarded weight 5.5×10⁻⁵,
+  ⟨S²⟩ = 1.5×10⁻¹³, same Fe1–Fe2 / Fe3–Fe4 coupling. Six sweeps took 8.4 h on 54 threads and the
+  polish 3.1 h more. [Records](../../results/server_campaigns_20261008/README.md).
+- **Extrapolation:** lines through the lane-A points against discarded weight give −327.2442
+  (four points), −327.2446 (last three) and −327.2454 Eh (last two). The estimate still drifts
+  with the points chosen, so no limit is quoted; gate G2 needs a second orbital set.
 - **Lane B is 10 mEh higher at equal M**, with 18 instead of 20 open natural orbitals: P3 showed
   it sits in a different spin basin (below).
-- **Cost:** M = 1000 took 1.1 h and 42 GiB; M = 2000 took 6.7 h and 160 GiB on 18 threads.
-  Memory grows about as M², so M = 4000 (about 640 GiB) does not fit the 503 GiB server.
+- **Cost:** M = 1000 took 1.1 h and 42 GiB; M = 2000 took 6.7 h and 160 GiB on 18 threads;
+  M = 3000 peaked at 374 GiB. Memory grows about as M², so M = 4000 (about 640 GiB) does not fit
+  the 503 GiB server.
 
 ### A better orbital set in the ground basin, P2b (8 October 2026)
 
@@ -91,9 +99,12 @@ d orbitals together, landed in the intended coupling (checked from its 2-RDM, to
 | Fe1–Fe4 / Fe2–Fe3 | −327.2207235 | +2.4 |
 | Fe1–Fe3 / Fe2–Fe4 | −327.2180522 | +5.1 |
 
-**Gate G3 is met at M = 1000:** the ground basin is Fe1–Fe2 / Fe3–Fe4, the coupling of the
-M = 2000 headline state, with the other two 2.4 and 5.1 mEh higher. These gaps are measured at
-finite bond dimension. P1 lane B's 10 mEh deficit came from sitting in the Fe1–Fe3 coupling with
+**Gate G3 is met at M = 1000:** the lowest run is Fe1–Fe2 / Fe3–Fe4, the coupling of the
+headline state, with the other two 2.4 and 5.1 mEh higher. **This ordering is provisional.** Each
+coupling had one run, and lane A, in the same coupling, reached −327.2304815 Eh at M = 1000:
+7.4 mEh below this map's lowest run. Run-to-run spread is therefore larger than the gaps, which
+are not excitation energies. Settling the order needs comparable convergence for each coupling,
+state overlaps and explicit root tracking. P1 lane B's 10 mEh deficit came from sitting in the Fe1–Fe3 coupling with
 localized valence, and the first P2 run's constant 12.4 mEh offset is consistent with the same kind of
 basin trap. [Records](../../results/server_campaigns_20261007/README.md).
 
@@ -137,7 +148,7 @@ large-D work and should not be quoted as a settled energy.
 
 | Method | Best project energy (Eh) | Outcome |
 |---|---:|---|
-| **SU(2) DMRG, ER-localized orbitals, server P1** | **−327.2369974** | M = 2000, replayed; gate G1 passed |
+| **SU(2) DMRG, ER-localized orbitals, server P1 lane A** | **−327.2395754** | M = 3000, replayed (M = 2000: −327.2369974; gate G1 passed) |
 | SU(2) DMRG, ER-localized orbitals, laptop | −327.21534 | M = 400, not replayed |
 | SU(2) DMRG, canonical RHF orbitals, laptop | −326.82443 | Trapped at M = 400; dropped |
 | Broken-symmetry UHF | −327.08987 | One determinant; diagnostic and source of initial states |
@@ -151,23 +162,24 @@ The ranking with reasons is in [METHODS.md](METHODS.md); the phases and gates ar
 ## E. What did we learn?
 
 - **Orbitals decide whether DMRG works.** Localized orbitals beat canonical ones by 0.39–1.0 Eh
-  at equal M, and at M = 2000 they reach within 10 mEh of the best published finite value.
+  at equal M, and at M = 3000 they reach within 7.5 mEh of the best published finite value.
 - **Canonical-orbital selected CI is the wrong starting point.** 10,000 determinants lose to one
   broken-symmetry determinant.
 - **The singlet is spread out and the ligands matter,** so sampling methods and small-qubit
   models need a measured size budget (plan phase P4) before any quantum design.
 - **Spin basins are close, so every energy needs its basin.** The three Fe-pair couplings lie
-  within 5.1 mEh at M = 1000; two P1 starts landed 10 mEh apart, and broken-symmetry UHF prefers a
-  different pairing (Fe1–Fe3) from the correlated ground state.
+  within 5.1 mEh at M = 1000, less than the 7.4 mEh spread between two runs of the same coupling;
+  two P1 starts landed 10 mEh apart, and broken-symmetry UHF prefers a different pairing (Fe1–Fe3)
+  from the lowest correlated state.
 
 The foundational Fe–S work emphasized dense low-lying states and metal-centred d→d excitations
 ([Sharma et al., 2014](https://doi.org/10.1038/nchem.2041)). For future AFQMC or SQD work the
 trial state needs the right configurations, phases and spin structure; a low stochastic energy
 alone is not evidence ([Danilov et al., arXiv:2605.03981](https://arxiv.org/abs/2605.03981)).
 
-**Paused at the [8 October checkpoint](../CHECKPOINT_20261008.md).** Lane A's extension to
-M = 3000 is still running and will add a fourth extrapolation point. Gate G2 (two orbital sets
-within 2 mEh after extrapolation) then needs P2b at M = 2000. Quantum work stays behind gate G4.
+**Status, 3 November 2026.** Lane A's extension to M = 3000 finished on 9 October, after the
+[8 October checkpoint](../CHECKPOINT_20261008.md), and supplies the fourth extrapolation point.
+Gate G2 (two orbital sets within 2 mEh after extrapolation) now needs P2b at M = 2000 and 3000. Quantum work stays behind gate G4.
 
 ## F. Evidence
 

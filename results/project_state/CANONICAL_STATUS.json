@@ -960,24 +960,27 @@
         "evidence": null
       },
       "our_best_exploratory": {
-        "energy_eh": -327.2369973765813,
-        "method": "SU(2) DMRG M2000, ER-localized orbitals (plan P1 lane A); one-site polish; independent replay",
+        "energy_eh": -327.2395754389692,
+        "method": "SU(2) DMRG M3000, ER-localized orbitals (plan P1 lane A extended from its M2000 state); one-site polish; independent replay",
         "scientific_label": "VALIDATED",
         "variational": true,
         "converged": false,
         "residual": null,
-        "discarded_weight": 7.991731409700086e-05,
+        "discarded_weight": 5.504563125667851e-05,
+        "replay_delta_eh": 1.1368683772161603e-13,
+        "total_S2": 1.4854784069484595e-13,
+        "basin": "Fe1-Fe2|Fe3-Fe4",
         "wavefunction_or_vector": true,
         "fcidump_sha256_lf": "4ef1d5750ddd9896bb418c5cec7ce89df4fe6da92c8ff772d4c5e19d06cd0e53",
-        "evidence": "results/server_campaigns_20261006/README.md"
+        "evidence": "results/server_campaigns_20261008/fe4s4_ext_p2b_20261008T045424Z/laneA_to_M3000/replay.json"
       },
-      "current_state": "p3_ground_basin_identified",
-      "current_blocker": "The replayed M2000 state (ground basin Fe1-Fe2|Fe3-Fe4) is 62.0 mHa below QAT TrimCI but 2.6-10.0 mHa above published finite DMRG; the other Fe pairings lie 2.4 and 5.1 mHa higher at M1000.",
-      "next_experiment": "Paused at the 8 Oct 2026 checkpoint (research/CHECKPOINT_20261008.md). Lane A M3000 extension still running; gate G2 then needs the split-NO set (P2b, -327.2316746 Eh at M1000) at M2000.",
+      "current_state": "p2_lane_a_m3000_replayed",
+      "current_blocker": "The replayed M3000 state (Fe1-Fe2|Fe3-Fe4 spin pattern) is 64.6 mHa below QAT TrimCI, matches Li-Chan D=4000 to 0.06 mHa, and is 7.5 mHa above the best published finite DMRG (-327.247036, not audited against the tracker FCIDUMP). Energy against discarded weight still drifts (4-point -327.2442, last 3 points -327.2446 Eh), so no limit is quoted.",
+      "next_experiment": "Gate G2: take the split-NO set (P2b, -327.2316746 Eh at M1000) to M2000 and M3000 under the same protocol as lane A, then compare the two extrapolations. Do not relaunch lane A M3000; it finished on 9 Oct 2026.",
       "resources": {
         "hpc": {
           "used": true,
-          "summary": "P1 lane A M2000: 6.7 h, 18 threads, peak RSS 160 GiB across two NUMA nodes; lane B stopped at M1000 by a 115 GiB gate."
+          "summary": "Lane A M3000: 8.4 h of M3000 sweeps plus 3.1 h polish on 54 threads, peak RSS 374 GiB; M2000 took 6.7 h on 18 threads, 160 GiB. Lane B stopped at M1000 by a 115 GiB gate."
         },
         "qpu": {
           "used": false,
@@ -985,6 +988,18 @@
         }
       },
       "historical_exploratory": [
+        {
+          "energy_eh": -327.2369973765813,
+          "method": "SU(2) DMRG M2000, ER-localized orbitals (plan P1 lane A); one-site polish; independent replay",
+          "scientific_label": "VALIDATED",
+          "variational": true,
+          "converged": false,
+          "residual": null,
+          "discarded_weight": 7.991731409700086e-05,
+          "wavefunction_or_vector": true,
+          "evidence": "results/server_campaigns_20261006/README.md",
+          "superseded_on": "2026-10-09"
+        },
         {
           "energy_eh": -327.0427023211641,
           "method": "TrimCI full-COO K=10,000 with strict replay",
@@ -1041,7 +1056,7 @@
             "minus_lowest_mha": 5.0539
           }
         ],
-        "note": "Finite-M gaps; the ground basin matches P1 lane A (M2000, -327.2369974 Eh).",
+        "note": "Provisional ordering. Finite-M gaps from one run per pairing; lane A, with the same Fe1-Fe2|Fe3-Fe4 pattern, reached -327.2304815 Eh at M1000, 7.4 mHa below this map's lowest run, so run-to-run spread exceeds the 2.4 and 5.1 mHa gaps. They are not excitation energies; settling the order needs comparable convergence, overlaps and root tracking.",
         "summary": "results/server_campaigns_20261007/README.md"
       },
       "second_orbital_set": {

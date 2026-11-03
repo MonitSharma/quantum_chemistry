@@ -51,6 +51,24 @@ Stage A in canonical orbitals: 3,500 strings +47.797 mEh, 7,000 strings +11.471 
 stages read `tracker_2fe2s_30e_20o_canonical.fcidump` (SHA-256 `bd6ef317…`); Stage A's
 check against the Phase-B vector energy passed (Rayleigh −116.605609120429).
 
+**Qualifications (added 3 November 2026).**
+- *Spin and residual.* These are physical Rayleigh energies, so they remain variational upper
+  bounds in the particle-number sector, but none is a clean singlet: Stage A ⟨S²⟩ falls from
+  0.029 (2,000 strings) to 0.0017 (7,000) and 2.2×10⁻⁴ (10,000), all above the 10⁻⁵ Helios
+  readiness criterion. The stored residual is that of the spin-penalized problem; the physical
+  projected residual was not recorded, and the final vectors were not kept for replay.
+- *Oracle ranking.* Stage A ranks strings by the exact Phase-B marginal in its natural orbitals,
+  so 7,000 is the first tested crossing for that ranking and basis, not a minimum for any method.
+  The non-oracle Stage B ladder is still +0.110 mEh at 9,000.
+- *Coverage.* The archived `progress.json` coverage step treated the two halves of a shot as
+  independent draws from the pooled marginal. [`coverage_joint.json`](2fe2s_product_space_campaign_20261006T034951Z/stage_A/coverage_joint.json)
+  recomputes it with each shot drawn from the joint |c(α,β)|². For this vector the change is
+  below 0.1%. The larger correction is that `shots_95pct` is the shot count for seeing
+  string k itself. Collecting the whole top-k set with 95% confidence (`set_shots_95pct`,
+  union bound) takes about 2.5–2.8 times more: for example 1.56×10⁷ rather than 5.8×10⁶ ideal
+  shots for the top 7,000 natural-orbital strings. Both are ideal sampling of the exact vector,
+  not a hardware sampler.
+
 ## 4Fe-4S CAS(54e,36o): plan phase P1
 
 `fe4s4_p1_dmrg_20261006T104151Z` (main@ab46f52). SU(2) DMRG in ER-localized orbitals,

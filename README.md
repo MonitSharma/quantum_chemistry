@@ -79,7 +79,7 @@ the status pages with `python scripts/reporting/build_system_pages.py` and
 |---|---:|---:|---:|---|
 | 2Fe-2S | -116.605609120429 | -116.605425000000 | -0.184120 | CERTIFIED |
 | N2 3.00 A | -108.961505115258 | -108.961496200000 | -0.008915 | VALIDATED |
-| 4Fe-4S | -327.236997376581 | -327.175000000000 | -61.997377 | VALIDATED |
+| 4Fe-4S | -327.239575438969 | -327.175000000000 | -64.575439 | VALIDATED |
 <!-- GENERATED:HEADLINE_RESULTS:END -->
 
 The table is generated from the canonical ledger. VALIDATED means a retained state with a

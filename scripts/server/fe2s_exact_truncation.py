@@ -81,7 +81,7 @@ def main():
         pa = (vec ** 2).sum(1); pb = (vec ** 2).sum(0)
         marg[basis] = (pa + pb) / 2
     if "coverage" not in P.d["steps"]:
-        P.d["steps"]["coverage"] = {b: coverage(p) for b, p in marg.items()}; P.save()
+        P.d["steps"]["coverage"] = {b: coverage(v) for b, v in (("canonical", ci), ("natural", ci_no))}; P.save()
         np.save(os.path.join(run, "marginals.npy"), np.stack([marg["canonical"], marg["natural"]]))
 
     jobs = [("natural", int(x)) for x in a.sizes.split(",") if x] + \

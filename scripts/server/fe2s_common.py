@@ -1,5 +1,5 @@
 """Shared helpers for the 2Fe-2S product-space server campaign."""
-import hashlib, json, os, resource, sys, time
+import hashlib, json, os, sys, time
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -23,6 +23,7 @@ def sha256(p):
 
 
 def peak_rss_gib():
+    import resource  # POSIX only; imported here so the helpers load on Windows
     return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024 ** 2
 
 
@@ -59,16 +60,53 @@ def gaps(E):
                 gap_to_hci_meh=1e3 * (E - E_HCI))
 
 
-def coverage(p, ranks=(50, 100, 250, 500, 1000, 2000, 3000, 5000, 7000, 10000),
+def _shots_until(f, target, hi=1 << 62):
+    """Smallest integer T with f(T) <= target for decreasing f, or None past hi."""
+    if f(hi) > target:
+        return None
+    lo = 0
+    while hi - lo > 1:
+        mid = (lo + hi) // 2
+        lo, hi = (mid, hi) if f(mid) > target else (lo, mid)
+    return hi
+
+
+def coverage(c, ranks=(50, 100, 250, 500, 1000, 2000, 3000, 5000, 7000, 10000),
              shots=(100, 500, 1500, 10000, 100000, 1000000)):
-    """Ideal-sampling coverage of a half-string marginal p (two half-strings per shot)."""
-    q = np.sort(np.asarray(p) / np.sum(p))[::-1]
-    cum = np.cumsum(q)
-    per_rank = {str(k): dict(cumulative_weight=float(cum[k - 1]), p_k=float(q[k - 1]),
-                             shots_95pct=float(np.log(20) / (2 * q[k - 1])) if q[k - 1] > 0 else None)
-                for k in ranks if k <= len(q)}
-    distinct = {str(s): float((1 - (1 - q) ** (2 * s)).sum()) for s in shots}
-    return dict(per_rank=per_rank, expected_distinct_vs_shots=distinct)
+    """Ideal-sampling coverage of pooled half-strings for a CI matrix c[alpha, beta].
+
+    Each shot draws one (alpha, beta) pair from P = |c|^2 / sum|c|^2, so string i
+    appears in a shot with probability u_i = p_alpha(i) + p_beta(i) - P_ii; the two
+    halves of a shot are not independent marginal draws. Strings are ranked by the
+    pooled marginal (p_alpha + p_beta) / 2, the order the product-space selection uses.
+    shots_95pct is for seeing string k itself; set_shots_95pct is the smallest T with
+    sum_{i<=k} (1-u_i)^T <= 0.05, which by the union bound gives P(all top-k seen) >= 0.95.
+    """
+    c = np.asarray(c)
+    if c.ndim != 2 or c.shape[0] != c.shape[1]:
+        raise ValueError("coverage needs the square CI matrix c[alpha, beta], not a marginal")
+    norm = float(np.einsum("ij,ij->", c, c))
+    pa = np.einsum("ij,ij->i", c, c) / norm
+    pb = np.einsum("ij,ij->j", c, c) / norm
+    u = np.clip(pa + pb - np.diagonal(c) ** 2 / norm, 0.0, 1.0)
+    pooled = (pa + pb) / 2
+    order = np.argsort(-pooled, kind="stable")
+    cum = np.cumsum(pooled[order])
+    log_miss = np.log1p(-np.minimum(u[order], 1 - 1e-16))
+
+    def t95(lm):
+        return float(np.ceil(np.log(0.05) / lm)) if lm < 0 else None
+
+    per_rank = {}
+    for k in ranks:
+        if k > len(order):
+            continue
+        lm = log_miss[:k]
+        per_rank[str(k)] = dict(cumulative_weight=float(cum[k - 1]), p_k=float(pooled[order[k - 1]]),
+                                u_k=float(u[order[k - 1]]), shots_95pct=t95(log_miss[k - 1]),
+                                set_shots_95pct=_shots_until(lambda T: float(np.exp(T * lm).sum()), 0.05))
+    distinct = {str(s): float((1 - np.exp(s * log_miss)).sum()) for s in shots}
+    return dict(model="joint (alpha, beta) per shot", per_rank=per_rank, expected_distinct_vs_shots=distinct)
 
 
 class Progress:

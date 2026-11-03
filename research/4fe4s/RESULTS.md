@@ -17,6 +17,12 @@ All tables use the accepted external classical TrimCI value, `−327.175 Ha`, as
 | TrimCI with EN-PT2 | −327.0724849889 | +102.515 | No; PT2 estimate | No | K=10,000 selected determinants | Not recorded | Lower diagnostic; not a certificate |
 | DMRG / MPS pilot | — | — | Yes, finite-M in principle | No | M=500 | Resource-limited | Not promoted |
 
+### Lane A extension to M = 3,000, finished 9 October 2026 (replayed)
+
+| Method | Energy (Ha) | Δ ref (mHa) | Variational? | Converged? | Scale | Runtime | Status |
+|---|---:|---:|---|---|---|---|---|
+| SU(2) DMRG, ER-localized, lane A extended | **−327.2395754390** | **−64.575** | Yes; replay Δ 1e-13 | No; dw 5.5e-5 | M = 3,000 | 8.4 h sweeps + 3.1 h polish, 54 threads, 374 GiB | Best project energy; Fe1–Fe2 / Fe3–Fe4 |
+
 ### P2b, 8 October 2026 (replayed)
 
 | Method | Energy (Ha) | Δ ref (mHa) | Variational? | Converged? | Scale | Runtime | Status |
@@ -27,7 +33,7 @@ All tables use the accepted external classical TrimCI value, `−327.175 Ha`, as
 
 | Method | Energy (Ha) | Δ ref (mHa) | Variational? | Converged? | Scale | Runtime | Status |
 |---|---:|---:|---|---|---|---|---|
-| SU(2) DMRG, Fe1–Fe2 / Fe3–Fe4 coupling | −327.2231060453 | −48.106 | Yes; replay Δ 3e-13 | No | M = 1,000 | about 1 h, 18 threads | Ground basin |
+| SU(2) DMRG, Fe1–Fe2 / Fe3–Fe4 coupling | −327.2231060453 | −48.106 | Yes; replay Δ 3e-13 | No | M = 1,000 | about 1 h, 18 threads | Lowest of the three runs; ordering provisional (lane A, same coupling, is 7.4 mHa lower at M = 1,000) |
 | SU(2) DMRG, Fe1–Fe4 / Fe2–Fe3 coupling | −327.2207234800 | −45.723 | Yes; replay Δ 6e-14 | No | M = 1,000 | about 1 h | +2.4 mEh |
 | SU(2) DMRG, Fe1–Fe3 / Fe2–Fe4 coupling | −327.2180521515 | −43.052 | Yes; replay Δ 7e-13 | No | M = 1,000 | about 1 h | +5.1 mEh |
 | SU(2) DMRG, split-localized NOs (P2, Fiedler) | −327.2245994635 | −49.599 | Not replayed (stopped) | No | M = 2,000 | 5.3 h, 36 threads, 155 GiB | 12.4 mEh above lane A; stopped |
@@ -36,7 +42,7 @@ All tables use the accepted external classical TrimCI value, `−327.175 Ha`, as
 
 | Method | Energy (Ha) | Δ ref (mHa) | Variational? | Converged? | Scale | Runtime | Status |
 |---|---:|---:|---|---|---|---|---|
-| SU(2) DMRG, ER-localized, lane A | **−327.2369973766** | **−61.997** | Yes; replay Δ 7e-13 | No; dw 8.0e-5 at M = 2,000 | M = 2,000 | 6.7 h for the M = 2,000 stage, 18 threads, 160 GiB | Gate G1 passed |
+| SU(2) DMRG, ER-localized, lane A | −327.2369973766 | −61.997 | Yes; replay Δ 7e-13 | No; dw 8.0e-5 at M = 2,000 | M = 2,000 | 6.7 h for the M = 2,000 stage, 18 threads, 160 GiB | Gate G1 passed; superseded by M = 3,000 |
 | SU(2) DMRG, ER-localized, lane B | −327.2203028327 | −45.303 | Yes; replay Δ 4e-13 | No; memory gate at M = 1,000 | M = 1,000 | 1.0 h for M = 1,000, 36 GiB | Likely different spin basin; P3 check running |
 
 ### Pre-run experiments, 6 October 2026 (exploratory, not replayed)

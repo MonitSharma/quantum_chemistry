@@ -4,16 +4,16 @@
 | Field | Value |
 |---|---|
 | Hamiltonian | `4fe_4s_54e_36o` |
-| Best project energy (Eh) | -327.236997376581 |
+| Best project energy (Eh) | -327.239575438969 |
 | Classical reference (Eh) | -327.175000000000 |
-| Δ ref (mHa) | -61.997377 |
-| Method | SU(2) DMRG M2000, ER-localized orbitals (plan P1 lane A); one-site polish; independent replay |
+| Δ ref (mHa) | -64.575439 |
+| Method | SU(2) DMRG M3000, ER-localized orbitals (plan P1 lane A extended from its M2000 state); one-site polish; independent replay |
 | Scientific label | `VALIDATED` |
 | Variational | True |
 | Converged | False |
-| Current state | `p3_ground_basin_identified` |
-| Current blocker | The replayed M2000 state (ground basin Fe1-Fe2|Fe3-Fe4) is 62.0 mHa below QAT TrimCI but 2.6-10.0 mHa above published finite DMRG; the other Fe pairings lie 2.4 and 5.1 mHa higher at M1000. |
-| Next experiment | Paused at the 8 Oct 2026 checkpoint (research/CHECKPOINT_20261008.md). Lane A M3000 extension still running; gate G2 then needs the split-NO set (P2b, -327.2316746 Eh at M1000) at M2000. |
+| Current state | `p2_lane_a_m3000_replayed` |
+| Current blocker | The replayed M3000 state (Fe1-Fe2|Fe3-Fe4 spin pattern) is 64.6 mHa below QAT TrimCI, matches Li-Chan D=4000 to 0.06 mHa, and is 7.5 mHa above the best published finite DMRG (-327.247036, not audited against the tracker FCIDUMP). Energy against discarded weight still drifts (4-point -327.2442, last 3 points -327.2446 Eh), so no limit is quoted. |
+| Next experiment | Gate G2: take the split-NO set (P2b, -327.2316746 Eh at M1000) to M2000 and M3000 under the same protocol as lane A, then compare the two extrapolations. Do not relaunch lane A M3000; it finished on 9 Oct 2026. |
 
 | Promotion scope | Scientific label | Packaging status | Artifacts |
 |---|---|---|---:|
