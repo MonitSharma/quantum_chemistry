@@ -134,7 +134,26 @@ def solve_product(h, g, H, S, C0=None, budget_gib=40.0, tol=1e-5, s2shift=0.05):
     t = time.time()
     E, c, res = P.davidson(C0=C0, tol=tol, s2shift=s2shift, maxit=500,
                            maxsub=maxsub_for(len(S), budget_gib))
+    davidson_s = time.time() - t
     rec = dict(n_strings=int(len(S)), dimension=int(len(S)) ** 2, energy_eh=float(E), s2=float(P.s2(c)),
-               penalized_residual=float(res), s2_penalty=s2shift, projected_guess_energy_eh=e0,
-               setup_s=setup, davidson_s=time.time() - t, peak_rss_gib=peak_rss_gib(), **gaps(E))
+               physical_residual=physical_residual(P, c), penalized_residual=float(res), s2_penalty=s2shift,
+               solver_tol=tol, projected_guess_energy_eh=e0, setup_s=setup, davidson_s=davidson_s,
+               peak_rss_gib=peak_rss_gib(), **gaps(E))
     return P, c, rec
+
+
+def physical_residual(P, c):
+    """||(H_SS - E) c|| for the unpenalized Hamiltonian projected on the product space, E = <c|H|c>."""
+    c = c / np.linalg.norm(c)
+    hc = P.sigma(c)
+    hc -= np.vdot(c, hc) * c
+    return float(np.linalg.norm(hc))
+
+
+def save_vector(path, U, S, c, rec, H):
+    """Retain a product-space state for fresh-process replay (orbitals U, strings S, CI matrix c)."""
+    tmp = path + ".tmp.npz"
+    np.savez(tmp, U=U, S=np.asarray(S, np.int64), c=np.asarray(c, np.float64),
+             energy_eh=rec["energy_eh"], fcidump_sha256=H["sha256"])
+    os.replace(tmp, path)
+    return dict(path=os.path.basename(path), sha256=sha256(path))

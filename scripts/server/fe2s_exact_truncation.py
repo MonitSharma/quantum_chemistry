@@ -15,7 +15,7 @@ import argparse, os, time
 import numpy as np
 
 from fe2s_common import (E_PHASE_B, Progress, coverage, gaps, load_hamiltonian, log, peak_rss_gib, rotate,
-                         sha256, solve_product)
+                         save_vector, sha256, solve_product)
 
 
 def main():
@@ -25,6 +25,11 @@ def main():
     ap.add_argument("--sizes", default="2000,3000,4000,5000,6000,7000,8000,10000")
     ap.add_argument("--canonical-sizes", default="3500,7000")
     ap.add_argument("--budget-gib", type=float, default=40.0, help="Davidson subspace memory budget")
+    ap.add_argument("--s2shift", type=float, default=0.05, help="spin penalty in the Davidson operator; 0 = physical H")
+    ap.add_argument("--tol", type=float, default=1e-5, help="Davidson residual tolerance of the solved operator")
+    ap.add_argument("--no-save-vectors", action="store_true", help="do not retain <run>/<basis>_<N>.npz")
+    ap.add_argument("--replay", action="store_true",
+                    help="after the ladder, replay every retained vector in a fresh process (with --pyscf)")
     ap.add_argument("--verify-energy", action="store_true")
     ap.add_argument("--fcidump", default=None, help="testing only; skips the canonical hash check")
     a = ap.parse_args()
@@ -98,15 +103,26 @@ def main():
         C0 = vecs[basis][np.ix_(sel, sel)]
         log(f"{key}: dim {N * N:,}, captured weight {float((C0 ** 2).sum()):.6f}")
         h, g = ham[basis]
-        _, c, rec = solve_product(h, g, H, S, C0=C0, budget_gib=a.budget_gib)
+        _, c, rec = solve_product(h, g, H, S, C0=C0, budget_gib=a.budget_gib, s2shift=a.s2shift, tol=a.tol)
         rec.update(basis=basis, captured_weight_exact=float((C0 ** 2).sum()))
         if rec["projected_guess_energy_eh"] is not None:
             rec.update({f"projected_{k}": v for k, v in gaps(rec["projected_guess_energy_eh"]).items()})
+        if not a.no_save_vectors:
+            rec["vector"] = save_vector(os.path.join(run, f"{key}.npz"), U if basis == "natural" else np.eye(n),
+                                        S, c, rec, H)
         P.d["steps"][key] = rec; P.d["peak_rss_gib"] = peak_rss_gib(); P.save()
-        log(f"{key}: E={rec['energy_eh']:.10f} S2={rec['s2']:.2e} gap_PB={rec['gap_to_phase_b_meh']:.3f} mEh "
+        log(f"{key}: E={rec['energy_eh']:.10f} S2={rec['s2']:.2e} r_phys={rec['physical_residual']:.2e} "
+            f"gap_PB={rec['gap_to_phase_b_meh']:.3f} mEh "
             f"gap_HIVQE={rec['gap_to_hivqe_meh']:.3f} mEh  t={rec['davidson_s']:.0f}s rss={rec['peak_rss_gib']:.1f}GiB")
     P.d["status"] = "complete"; P.save()
     log("complete")
+    vecs = [os.path.join(run, f"{b}_{N}.npz") for b, N in jobs]
+    vecs = [v for v in vecs if os.path.exists(v)]
+    if a.replay and vecs:
+        import subprocess, sys
+        cmd = [sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "fe2s_replay_vector.py"),
+               *vecs, "--pyscf"] + (["--fcidump", a.fcidump] if a.fcidump else [])
+        P.d["replay_returncode"] = subprocess.run(cmd).returncode; P.save()
 
 
 if __name__ == "__main__":

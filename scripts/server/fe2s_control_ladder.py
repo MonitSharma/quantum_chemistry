@@ -11,7 +11,7 @@ classical upper-bound ladder in its own right. Resumable per step; results in <r
 import argparse, itertools, os, sys
 import numpy as np
 
-from fe2s_common import HERE, Progress, load_hamiltonian, log, peak_rss_gib, rdm1, rotate, solve_product
+from fe2s_common import HERE, Progress, load_hamiltonian, log, peak_rss_gib, rdm1, rotate, save_vector, solve_product
 
 sys.path.insert(0, os.path.join(HERE, "..", "product_space_sci"))
 from er_localize import er_localize  # noqa: E402
@@ -49,9 +49,10 @@ def main():
     bits = ((allS[:, None] >> np.arange(n)) & 1).astype(float)
 
     def save(tag, U, S, c, rec):
-        np.savez(os.path.join(run, f"{tag}.npz"), U=U, S=S, c=c)
+        rec["vector"] = save_vector(os.path.join(run, f"{tag}.npz"), U, S, c, rec, H)
         P.d["steps"][tag] = rec; P.d["peak_rss_gib"] = peak_rss_gib(); P.save()
         log(f"{tag}: N={rec['n_strings']} E={rec['energy_eh']:.10f} S2={rec['s2']:.2e} "
+            f"r_phys={rec['physical_residual']:.2e} "
             f"gap_PB={rec['gap_to_phase_b_meh']:.3f} mEh gap_HIVQE={rec['gap_to_hivqe_meh']:.3f} mEh "
             f"t={rec['davidson_s']:.0f}s rss={rec['peak_rss_gib']:.1f}GiB")
 

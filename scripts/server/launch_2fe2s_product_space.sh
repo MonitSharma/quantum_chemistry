@@ -4,6 +4,7 @@
 #   Stage B (classical natural-orbital control ladder)          NODE_B (default 0)
 # Usage (from the repo root on the server):  bash scripts/server/launch_2fe2s_product_space.sh
 #   STAGES=A bash ...   or   STAGES=B bash ...   to launch one stage only.
+#   EXTRA_A="--s2shift 0 --replay" passes options to Stage A (physical solve, fresh-process replay).
 # Re-running with the same CAMPAIGN dir resumes completed steps.
 set -euo pipefail
 REPO="$(cd "$(dirname "$0")/../.." && pwd)"
@@ -56,7 +57,8 @@ cat > "$CAMPAIGN/LAUNCH_RECEIPT.json" <<JSON
 {"campaign": "$CAMPAIGN", "host": "$(hostname)", "git_sha": "$(git -C "$REPO" rev-parse HEAD)",
  "started_utc": "$(date -u +%Y-%m-%dT%H:%M:%SZ)", "python": "$PY", "stages": "$STAGES", "ci": "$CI",
  "node_a": $NODE_A, "node_b": $NODE_B, "threads": $THREADS, "budget_gib": $BUDGET_GIB,
- "sizes_a": "$SIZES_A", "canonical_a": "$CANON_A", "sizes_b": "$SIZES_B"}
+ "sizes_a": "$SIZES_A", "canonical_a": "$CANON_A", "sizes_b": "$SIZES_B",
+ "extra_a": "${EXTRA_A:-}", "extra_b": "${EXTRA_B:-}"}
 JSON
 
 for st in $STAGES; do
