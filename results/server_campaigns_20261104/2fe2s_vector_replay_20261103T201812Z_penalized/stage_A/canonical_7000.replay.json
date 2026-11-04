@@ -1,0 +1,32 @@
+{
+ "vector": "/home/hclau/quantum_chemistry_main/results/2fe2s_vector_replay_20261103T201812Z_penalized/stage_A/canonical_7000.npz",
+ "vector_sha256": "d5fbc0b280f65fbfe64999f18f3893f957da2ca589cdc241b0ff1d526df423c4",
+ "fcidump": "/home/hclau/quantum_chemistry_main/results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump",
+ "fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+ "n_strings": 7000,
+ "dimension": 49000000,
+ "norm": 1.0000000000000002,
+ "replay_energy_eh": -116.59321107468242,
+ "recorded_energy_eh": -116.59321107468246,
+ "delta_eh": 4.263256414560601e-14,
+ "physical_residual": 0.013435005929140752,
+ "s2": 0.021737782134039207,
+ "pyscf_energy_eh": -116.5932110746825,
+ "pyscf_s2": 0.021737782134027196,
+ "pyscf_energy_fcidump_basis_eh": -116.5932110746825,
+ "checks": {
+  "replay": true,
+  "physical_residual": false,
+  "singlet": false,
+  "pyscf_energy": true,
+  "pyscf_fcidump_basis": true
+ },
+ "readiness_pass": false,
+ "tolerances": {
+  "replay_eh": 1e-08,
+  "physical_residual_eh": 1e-07,
+  "s2": 1e-05
+ },
+ "wall_s": 799.2040641307831,
+ "peak_rss_gib": 54.115013122558594
+}

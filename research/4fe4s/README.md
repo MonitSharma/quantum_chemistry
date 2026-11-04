@@ -6,14 +6,11 @@ harvested 3 November). It is **64.6 mEh below the Quantum Advantage Tracker (QAT
 entry**, matches Li–Chan DMRG at D = 4,000 to 0.06 mEh, and is 7.5 mEh above the best published
 finite value found. The decisive change was the orbital basis: the same solver in the tracker's
 canonical orbitals stays trapped 390–1,000 mEh higher.
-
-*The figures below were drawn before the M = 3000 harvest and show M = 2000 as the headline.*
-
 ![4Fe-4S energy landscape](figures/current/fe4s4_energy_landscape.png)
 
 *Energies relative to QAT TrimCI (−327.175 Eh). Black: tracker entries; grey: the project's
 previous best; light blue: pre-run and intermediate project results; dark blue: the replayed
-M = 2000 state; purple: published finite values for the nominal CAS(54e,36o), whose integrals
+M = 3000 state; purple: published finite values for the nominal CAS(54e,36o), whose integrals
 and spin basins are not audited against the tracker FCIDUMP. Data:
 [`figures/current/fe4s4_energy_landscape.csv`](figures/current/fe4s4_energy_landscape.csv).*
 
@@ -47,9 +44,10 @@ its states are exact singlets by construction.
 
 ![4Fe-4S DMRG convergence](figures/current/fe4s4_dmrg_convergence.png)
 
-*(a) Energy relative to QAT TrimCI against bond dimension: laptop pre-run (light blue) and the
-two server lanes; dotted lines are published finite values. (b) Lane A energy against the last
-sweep's discarded weight with a straight-line fit. Data:
+*(a) Energy relative to QAT TrimCI against bond dimension: laptop pre-run (light blue), the two
+server lanes (lane A extended to M = 3000) and P2b split-localized natural orbitals (green); dotted
+lines are published finite values. (b) Lane A and P2b energies against the last sweep's discarded
+weight, with a straight-line fit through lane A that still drifts and is not quoted. Data:
 [`figures/current/fe4s4_dmrg_convergence.csv`](figures/current/fe4s4_dmrg_convergence.csv).*
 
 | Lane | Start | M = 500 (Eh) | M = 1000 (Eh) | M = 2000 (Eh) | Polished, replayed (Eh) | Peak memory |

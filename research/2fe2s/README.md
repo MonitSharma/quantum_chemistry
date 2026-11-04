@@ -38,6 +38,16 @@ the Phase-B vector energy passed (−116.605609120429 Eh), so it is the same Ham
 [server campaign records](../../results/server_campaigns_20261006/README.md). Workers:
 `scripts/server/fe2s_exact_truncation.py`, `fe2s_control_ladder.py`.
 
+**Retained vectors and physical replay (4 November 2026).** Stage A was rerun at 7,000 and
+10,000 natural-orbital strings with and without the spin penalty, keeping every vector and
+replaying it in a fresh process and in the full space with PySCF (agreement 3×10⁻¹² Eh or better).
+The penalized vectors reproduce the table above but are not physical eigenvectors (physical
+projected residual 1.3–3.7×10⁻³ Eh); the unpenalized solves converge (9×10⁻⁹ Eh) and are
+0.002–0.034 mEh lower, with ⟨S²⟩ 0.030 and 7.8×10⁻⁴. **No product-space state meets the singlet
+gate** (residual < 10⁻⁷ Eh with |S²| < 10⁻⁵), so the 7,000-string crossing is an energy statement,
+not a singlet result. [Records](../../results/server_campaigns_20261104/README.md) ·
+replay tool `scripts/server/fe2s_replay_vector.py`.
+
 **SBD eigensolver validated (8 October 2026).** The RIKEN SBD tensor-product-basis solver, the
 diagonalizer in IBM's C++ SQD workflow, was built on the server and reproduces the project solver
 to 3.9×10⁻¹² Eh on the 2,000-string space (4×10⁶ determinants). The lowest state of that space is

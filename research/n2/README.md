@@ -30,9 +30,12 @@ geometry, which sets the bar any quantum entry has to clear.
 | Geometries | 0.80, 0.90, 1.00, 1.10, 1.20, 1.50, 2.00, 2.50, 3.00 Å |
 | Hamiltonians | Tracker FCIDUMPs in [`benchmarks/hamiltonians/qat_n2_ccpvdz/`](../../benchmarks/hamiltonians/qat_n2_ccpvdz/); live-file hashes per geometry in the [canonical ledger](../../results/project_state/CANONICAL_STATUS.json) |
 
-The tracker FCIDUMPs are exact orbital rotations of the PySCF D2h Hamiltonian (identical
-constant, integral eigenvalues equal to 3×10⁻¹²). Every run re-checks that equivalence against
-both the tracker copy and the live file before it starts.
+The tracker FCIDUMPs match the PySCF D2h Hamiltonian in every invariant checked (identical
+constant, one- and two-electron integral eigenvalues equal to 3×10⁻¹²), and every run re-checks
+this against both the tracker copy and the live file before it starts. That is strong consistency
+evidence, not a proof of equivalence: the single orbital transformation mapping both tensors onto
+the tracker's was not retained, so tensor-level equivalence remains open (see the
+[classical closeout](../CHECKPOINT_20261104.md)).
 
 ## C. Current answer
 

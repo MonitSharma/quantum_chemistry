@@ -13,7 +13,7 @@
 | Converged | False |
 | Current state | `2FE2S_CLASSICAL_VARIATIONAL_RECORD_CERTIFIED` |
 | Current blocker | The Phase-B explicit vector has residual 9.8649e-8 Eh after a sevenfold reduction, but the 1e-8 Eh target and a two-sided spectral enclosure remain open. |
-| Next experiment | Keep 2Fe-2S as the classical calibration benchmark. Develop selected-CI methods with an optional correlated quantum proposal step; only promote hardware work after it beats matched classical controls under a declared resource budget. |
+| Next experiment | Classical work closed on 4 Nov 2026 (research/CHECKPOINT_20261104.md). Keep 2Fe-2S as the calibration benchmark: develop samplers against the full-space vector and the retained product-space controls (results/server_campaigns_20261104), with physical projected residual and S2 reported for every selected-space energy; promote hardware work only after it beats matched classical proposals under a declared resource budget. |
 
 | Promotion scope | Scientific label | Packaging status | Artifacts |
 |---|---|---|---:|

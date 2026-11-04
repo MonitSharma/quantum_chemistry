@@ -1,0 +1,5 @@
+{"campaign": "/home/hclau/quantum_chemistry_main/results/2fe2s_vector_replay_20261103T201812Z_physical", "host": "LHC-104-070", "git_sha": "42fa85b0d345af0406bc00f59c91c1ea23ea8b98",
+ "started_utc": "2026-11-03T20:18:18Z", "python": "/home/hclau/quantum_chemistry/.venv/bin/python", "stages": "A", "ci": "/home/hclau/quantum_chemistry/results/2fe2s_davidson_issue239_reproduction/phase_B/maxspace64/block_003/attempt_001/fci_ritz_vector.npy",
+ "node_a": 2, "node_b": 0, "threads": 18, "budget_gib": 40,
+ "sizes_a": "7000,10000", "canonical_a": "3500,7000", "sizes_b": "3500,5000,7000,9000",
+ "extra_a": "--s2shift 0 --tol 1e-8 --replay", "extra_b": ""}

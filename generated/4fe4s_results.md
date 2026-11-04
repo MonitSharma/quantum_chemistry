@@ -13,7 +13,7 @@
 | Converged | False |
 | Current state | `p2_lane_a_m3000_replayed` |
 | Current blocker | The replayed M3000 state (Fe1-Fe2|Fe3-Fe4 spin pattern) is 64.6 mHa below QAT TrimCI, matches Li-Chan D=4000 to 0.06 mHa, and is 7.5 mHa above the best published finite DMRG (-327.247036, not audited against the tracker FCIDUMP). Energy against discarded weight still drifts (4-point -327.2442, last 3 points -327.2446 Eh), so no limit is quoted. |
-| Next experiment | Gate G2: take the split-NO set (P2b, -327.2316746 Eh at M1000) to M2000 and M3000 under the same protocol as lane A, then compare the two extrapolations. Do not relaunch lane A M3000; it finished on 9 Oct 2026. |
+| Next experiment | Classical work closed on 4 Nov 2026 (research/CHECKPOINT_20261104.md); 4Fe-4S is the flagship quantum target. Deferred classical items: gate G2 (P2b split-NO set at M2000 and M3000) and the P4 selected-space truth curve. Do not relaunch lane A M3000; it finished on 9 Oct 2026. |
 
 | Promotion scope | Scientific label | Packaging status | Artifacts |
 |---|---|---|---:|

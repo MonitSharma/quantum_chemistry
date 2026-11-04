@@ -9,10 +9,11 @@ directories stay at their original paths.
 |---|---|---:|---|---|
 | N₂ dissociation, cc-pVDZ | CAS(14e,28o), nine bond lengths | 1.4×10¹² | All nine geometries 0.6–15.9 µEh below QAT HCI (DMRG, replayed) | [n2/README.md](n2/README.md) |
 | [2Fe–2S] | CAS(30e,20o) | 2.4×10⁸ | −116.60560912042881 Eh, full-space vector, residual 9.9×10⁻⁸ Eh | [2fe2s/README.md](2fe2s/README.md) |
-| [4Fe–4S] | CAS(54e,36o) | 8.9×10¹⁵ | −327.2369974 Eh, DMRG M = 2000, replayed; 62.0 mEh below QAT TrimCI | [4fe4s/README.md](4fe4s/README.md) |
+| [4Fe–4S] | CAS(54e,36o) | 8.9×10¹⁵ | −327.2395754 Eh, DMRG M = 3000, replayed; 64.6 mEh below QAT TrimCI | [4fe4s/README.md](4fe4s/README.md) |
 
-Start with the [8 October 2026 checkpoint](CHECKPOINT_20261008.md): one page per molecule on what
-is established, how much to trust it, what is open, and the decisions waiting.
+Start with the [4 November 2026 classical closeout](CHECKPOINT_20261104.md): what each classical
+reference is, how far to trust it, the open audit items, and what the quantum programme inherits.
+The [8 October checkpoint](CHECKPOINT_20261008.md) is the reading guide to the campaigns.
 
 Every programme folder has the same documents:
 

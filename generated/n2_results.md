@@ -13,7 +13,7 @@
 | Converged | False |
 | Current state | `d2h_no_curve_replayed_all_nine_below_hci` |
 | Current blocker | All nine geometries are 0.6-15.9 microHa below QAT HCI as replayed finite-M states, but energies still fell 5-21 microHa from M3000 to M4000, so no geometry is a converged limit. |
-| Next experiment | Decide a per-geometry convergence claim: extrapolate in discarded weight from the recorded M2000-M4000 ladders and, where the target needs it, add one larger-M or refined-orbital step. Submission to the tracker is a team decision. |
+| Next experiment | Classical work closed on 4 Nov 2026 (research/CHECKPOINT_20261104.md); N2 is the geometry-transfer benchmark for quantum methods. Deferred classical items: a per-geometry convergence error bar, and tensor-level Hamiltonian equivalence (the common orbital transformation between the tracker and rebuilt PySCF integrals was not retained; only invariants were matched). Submission to the tracker is a team decision. |
 
 | Promotion scope | Scientific label | Packaging status | Artifacts |
 |---|---|---|---:|

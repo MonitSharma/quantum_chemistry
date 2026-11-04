@@ -1,0 +1,322 @@
+{
+ "steps": {
+  "input": {
+   "ci_sha256": "1afb972c2f3b8e255e9f55b8a9d095b30705511b1497741e9117817b39e2f347",
+   "ci_norm": 0.9999999999999979,
+   "shape": [
+    15504,
+    15504
+   ],
+   "rayleigh_energy_eh": -116.60560912042874,
+   "verify_s": 48.2629280090332,
+   "delta_vs_phase_b": 7.105427357601002e-14
+  },
+  "natural": {
+   "occupations_per_spin": [
+    0.9992547936738294,
+    0.9985118732923434,
+    0.9983816288951042,
+    0.9943380784492647,
+    0.98923496558458,
+    0.9860972516868052,
+    0.9739950966654056,
+    0.9732566810343942,
+    0.9718574761284585,
+    0.9709696966776918,
+    0.7340877904067296,
+    0.703785234001564,
+    0.6216072788440544,
+    0.5601617525214624,
+    0.5385434303563474,
+    0.4725079422963316,
+    0.47034648461144113,
+    0.41050128254702145,
+    0.3304132390393567,
+    0.302148021990596
+   ],
+   "wall_s": 744.3630771636963,
+   "norm_after": 0.9999999999998725,
+   "rayleigh_energy_no_basis_eh": -116.60560912040054
+  },
+  "coverage": {
+   "canonical": {
+    "model": "joint (alpha, beta) per shot",
+    "per_rank": {
+     "50": {
+      "cumulative_weight": 0.2686247854921344,
+      "p_k": 0.002688389503566424,
+      "u_k": 0.0051068977931000865,
+      "shots_95pct": 586.0,
+      "set_shots_95pct": 991
+     },
+     "100": {
+      "cumulative_weight": 0.3696251222821331,
+      "p_k": 0.0016033937899487683,
+      "u_k": 0.003098023545885779,
+      "shots_95pct": 966.0,
+      "set_shots_95pct": 1848
+     },
+     "250": {
+      "cumulative_weight": 0.5334133632274529,
+      "p_k": 0.0007767147234981086,
+      "u_k": 0.0015383038030838342,
+      "shots_95pct": 1946.0,
+      "set_shots_95pct": 4288
+     },
+     "500": {
+      "cumulative_weight": 0.6707172604248297,
+      "p_k": 0.0003867467312701805,
+      "u_k": 0.00077193778070542,
+      "shots_95pct": 3880.0,
+      "set_shots_95pct": 8940
+     },
+     "1000": {
+      "cumulative_weight": 0.800646974350892,
+      "p_k": 0.0001740155069568248,
+      "u_k": 0.00034784250000916185,
+      "shots_95pct": 8611.0,
+      "set_shots_95pct": 21172
+     },
+     "2000": {
+      "cumulative_weight": 0.9015564598604728,
+      "p_k": 6.091180549860178e-05,
+      "u_k": 0.00012182360552992384,
+      "shots_95pct": 24590.0,
+      "set_shots_95pct": 64705
+     },
+     "3000": {
+      "cumulative_weight": 0.9442863451011874,
+      "p_k": 2.9832537793297506e-05,
+      "u_k": 5.9665004199262126e-05,
+      "shots_95pct": 50208.0,
+      "set_shots_95pct": 136104
+     },
+     "5000": {
+      "cumulative_weight": 0.9799396177799133,
+      "p_k": 1.0044692616254637e-05,
+      "u_k": 2.0088817100405686e-05,
+      "shots_95pct": 149123.0,
+      "set_shots_95pct": 414725
+     },
+     "7000": {
+      "cumulative_weight": 0.9924323889602348,
+      "p_k": 3.7443318500218268e-06,
+      "u_k": 7.487328696901281e-06,
+      "shots_95pct": 400106.0,
+      "set_shots_95pct": 1131062
+     },
+     "10000": {
+      "cumulative_weight": 0.9985858243061957,
+      "p_k": 9.202880981523e-07,
+      "u_k": 1.8405672047288795e-06,
+      "shots_95pct": 1627613.0,
+      "set_shots_95pct": 4539511
+     }
+    },
+    "expected_distinct_vs_shots": {
+     "100": 165.94264865693347,
+     "500": 600.4960411824195,
+     "1500": 1250.313070042921,
+     "10000": 3380.2035135972205,
+     "100000": 7551.30545573743,
+     "1000000": 11717.277215238884
+    }
+   },
+   "natural": {
+    "model": "joint (alpha, beta) per shot",
+    "per_rank": {
+     "50": {
+      "cumulative_weight": 0.5995914573135775,
+      "p_k": 0.004623304659276666,
+      "u_k": 0.009239581131259599,
+      "shots_95pct": 323.0,
+      "set_shots_95pct": 594
+     },
+     "100": {
+      "cumulative_weight": 0.7442992855333844,
+      "p_k": 0.0020499237429966307,
+      "u_k": 0.00409948319471922,
+      "shots_95pct": 730.0,
+      "set_shots_95pct": 1402
+     },
+     "250": {
+      "cumulative_weight": 0.8917109098561327,
+      "p_k": 0.00042809896896376775,
+      "u_k": 0.0008216269336183515,
+      "shots_95pct": 3645.0,
+      "set_shots_95pct": 7000
+     },
+     "500": {
+      "cumulative_weight": 0.9359526561620808,
+      "p_k": 8.845430338238271e-05,
+      "u_k": 0.0001768146256711973,
+      "shots_95pct": 16942.0,
+      "set_shots_95pct": 38029
+     },
+     "1000": {
+      "cumulative_weight": 0.9645814435103265,
+      "p_k": 3.902837943846217e-05,
+      "u_k": 7.805658924831648e-05,
+      "shots_95pct": 38378.0,
+      "set_shots_95pct": 96964
+     },
+     "2000": {
+      "cumulative_weight": 0.9861626143720745,
+      "p_k": 1.1572614929506168e-05,
+      "u_k": 2.3144932155999085e-05,
+      "shots_95pct": 129433.0,
+      "set_shots_95pct": 333073
+     },
+     "3000": {
+      "cumulative_weight": 0.9938005110582763,
+      "p_k": 4.759168198112103e-06,
+      "u_k": 9.518335695231932e-06,
+      "shots_95pct": 314732.0,
+      "set_shots_95pct": 831328
+     },
+     "5000": {
+      "cumulative_weight": 0.9985103099486258,
+      "p_k": 1.0103378863693088e-06,
+      "u_k": 2.0206754577818607e-06,
+      "shots_95pct": 1482539.0,
+      "set_shots_95pct": 3962576
+     },
+     "7000": {
+      "cumulative_weight": 0.9996259063987472,
+      "p_k": 2.5871880628119036e-07,
+      "u_k": 5.174373724759757e-07,
+      "shots_95pct": 5789554.0,
+      "set_shots_95pct": 15564123
+     },
+     "10000": {
+      "cumulative_weight": 0.9999596654096279,
+      "p_k": 3.1807634582732395e-08,
+      "u_k": 6.361526414064037e-08,
+      "shots_95pct": 47091406.0,
+      "set_shots_95pct": 123198870
+     }
+    },
+    "expected_distinct_vs_shots": {
+     "100": 108.00251152694827,
+     "500": 286.0543494876838,
+     "1500": 513.6531843699313,
+     "10000": 1423.3739643373267,
+     "100000": 3744.3053644954744,
+     "1000000": 6884.137393901842
+    }
+   }
+  },
+  "natural_7000": {
+   "n_strings": 7000,
+   "dimension": 49000000,
+   "energy_eh": -116.6047286216008,
+   "s2": 0.0016887351835332964,
+   "physical_residual": 0.003693866060219918,
+   "penalized_residual": 9.743782319054282e-09,
+   "s2_penalty": 0.05,
+   "solver_tol": 1e-08,
+   "projected_guess_energy_eh": -116.6046276556688,
+   "setup_s": 6.657488822937012,
+   "davidson_s": 4071.587870359421,
+   "peak_rss_gib": 31.57437515258789,
+   "gap_to_phase_b_meh": 0.8804988280104453,
+   "gap_to_hivqe_meh": -0.04652160079388068,
+   "gap_to_hci_meh": 0.6963783991977834,
+   "basis": "natural",
+   "captured_weight_exact": 0.9992529233695859,
+   "projected_gap_to_phase_b_meh": 0.9814647600023818,
+   "projected_gap_to_hivqe_meh": 0.054444331198055806,
+   "projected_gap_to_hci_meh": 0.7973443311897199,
+   "vector": {
+    "path": "natural_7000.npz",
+    "sha256": "3b7634388ee85a2f3298030526282327e92ac327ae34097c19ccdd2b96597027"
+   }
+  },
+  "natural_10000": {
+   "n_strings": 10000,
+   "dimension": 100000000,
+   "energy_eh": -116.60548880380802,
+   "s2": 0.00022191268029736477,
+   "physical_residual": 0.0013465376783796112,
+   "penalized_residual": 9.369888625584519e-09,
+   "s2_penalty": 0.05,
+   "solver_tol": 1e-08,
+   "projected_guess_energy_eh": -116.60547908080794,
+   "setup_s": 5.148025751113892,
+   "davidson_s": 11410.893783330917,
+   "peak_rss_gib": 54.115013122558594,
+   "gap_to_phase_b_meh": 0.12031662079436956,
+   "gap_to_hivqe_meh": -0.8067038080099564,
+   "gap_to_hci_meh": -0.06380380801829233,
+   "basis": "natural",
+   "captured_weight_exact": 0.9999193586320975,
+   "projected_gap_to_phase_b_meh": 0.13003962087054788,
+   "projected_gap_to_hivqe_meh": -0.7969808079337781,
+   "projected_gap_to_hci_meh": -0.054080807942114006,
+   "vector": {
+    "path": "natural_10000.npz",
+    "sha256": "a62a3b2553e9e757962cc500235b4fac390d6552c8ec670d84b0f601dbcf6007"
+   }
+  },
+  "canonical_3500": {
+   "n_strings": 3500,
+   "dimension": 12250000,
+   "energy_eh": -116.55688540563283,
+   "s2": 0.07809394026390848,
+   "physical_residual": 0.026489256790407933,
+   "penalized_residual": 8.740818814466688e-09,
+   "s2_penalty": 0.05,
+   "solver_tol": 1e-08,
+   "projected_guess_energy_eh": -116.53371138326034,
+   "setup_s": 4.4000818729400635,
+   "davidson_s": 966.6940588951111,
+   "peak_rss_gib": 54.115013122558594,
+   "gap_to_phase_b_meh": 48.72371479598314,
+   "gap_to_hivqe_meh": 47.796694367178816,
+   "gap_to_hci_meh": 48.53959436717048,
+   "basis": "canonical",
+   "captured_weight_exact": 0.9191829724629476,
+   "projected_gap_to_phase_b_meh": 71.89773716847014,
+   "projected_gap_to_hivqe_meh": 70.97071673966582,
+   "projected_gap_to_hci_meh": 71.71361673965748,
+   "vector": {
+    "path": "canonical_3500.npz",
+    "sha256": "340d355684d5940ff99f04afa4e4771f8840cffc98f839723086280cdbb99805"
+   }
+  },
+  "canonical_7000": {
+   "n_strings": 7000,
+   "dimension": 49000000,
+   "energy_eh": -116.59321107468246,
+   "s2": 0.021737782134039207,
+   "physical_residual": 0.013435005929140752,
+   "penalized_residual": 9.293975478377266e-09,
+   "s2_penalty": 0.05,
+   "solver_tol": 1e-08,
+   "projected_guess_energy_eh": -116.58913193553973,
+   "setup_s": 4.6580891609191895,
+   "davidson_s": 4477.33552479744,
+   "peak_rss_gib": 54.115013122558594,
+   "gap_to_phase_b_meh": 12.398045746351727,
+   "gap_to_hivqe_meh": 11.4710253175474,
+   "gap_to_hci_meh": 12.213925317539065,
+   "basis": "canonical",
+   "captured_weight_exact": 0.9850490899867677,
+   "projected_gap_to_phase_b_meh": 16.477184889083674,
+   "projected_gap_to_hivqe_meh": 15.550164460279348,
+   "projected_gap_to_hci_meh": 16.29306446027101,
+   "vector": {
+    "path": "canonical_7000.npz",
+    "sha256": "d5fbc0b280f65fbfe64999f18f3893f957da2ca589cdc241b0ff1d526df423c4"
+   }
+  }
+ },
+ "pid": 4191980,
+ "host": "LHC-104-070",
+ "fcidump": "/home/hclau/quantum_chemistry_main/results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump",
+ "fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+ "ci": "/home/hclau/quantum_chemistry/results/2fe2s_davidson_issue239_reproduction/phase_B/maxspace64/block_003/attempt_001/fci_ritz_vector.npy",
+ "status": "complete",
+ "peak_rss_gib": 54.115013122558594,
+ "replay_returncode": 0
+}

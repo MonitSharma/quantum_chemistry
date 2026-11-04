@@ -56,7 +56,9 @@ check against the Phase-B vector energy passed (Rayleigh −116.605609120429).
   bounds in the particle-number sector, but none is a clean singlet: Stage A ⟨S²⟩ falls from
   0.029 (2,000 strings) to 0.0017 (7,000) and 2.2×10⁻⁴ (10,000), all above the 10⁻⁵ Helios
   readiness criterion. The stored residual is that of the spin-penalized problem; the physical
-  projected residual was not recorded, and the final vectors were not kept for replay.
+  projected residual was not recorded, and the final vectors were not kept for replay. The
+  [4 November reruns](../server_campaigns_20261104/README.md) close this: penalized physical
+  residuals are 1.3–3.7×10⁻³ Eh, and no retained state passes the singlet gate.
 - *Oracle ranking.* Stage A ranks strings by the exact Phase-B marginal in its natural orbitals,
   so 7,000 is the first tested crossing for that ranking and basis, not a minimum for any method.
   The non-oracle Stage B ladder is still +0.110 mEh at 9,000.

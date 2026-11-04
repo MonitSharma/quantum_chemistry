@@ -1,5 +1,14 @@
 # [2Fe-2S] status
 
+## Classical closeout — 2026-11-04
+
+Classical work is closed ([checkpoint](../CHECKPOINT_20261104.md)); 2Fe-2S is the calibration
+system for quantum samplers. The Stage A product-space vectors are now retained and replayed
+(fresh process and PySCF full space, 3e-12 Eh). Penalized vectors have physical projected
+residuals of 1.3–3.7e-3 Eh; unpenalized ones converge to 9e-9 Eh but have ⟨S²⟩ 0.030 (7,000
+strings) and 7.8e-4 (10,000). None passes the singlet gate. The ideal-sampling coverage model now
+uses the joint α/β shot distribution. [Records](../../results/server_campaigns_20261104/README.md).
+
 ## Helios zero-HQC preparation — 2026-10-02
 
 The Phase A / QAT plot annotation is fixed. The independent physical-H/S² audit
@@ -40,7 +49,7 @@ The certified classical record below is unchanged. Paid execution remains on hol
 - Certified energy: `-116.60560912042881 Eh` (`PySCF direct_spin1 Davidson Phase B with independent Rayleigh verification`)
 - Exploratory energy: `-116.60560902656542 Eh` (`PySCF direct FCI`, unconverged)
 - Blocker: The Phase-B explicit vector has residual 9.8649e-8 Eh after a sevenfold reduction, but the 1e-8 Eh target and a two-sided spectral enclosure remain open.
-- Next experiment: Keep 2Fe-2S as the classical calibration benchmark. Develop selected-CI methods with an optional correlated quantum proposal step; only promote hardware work after it beats matched classical controls under a declared resource budget.
+- Next experiment: Classical work closed on 4 Nov 2026 (research/CHECKPOINT_20261104.md). Keep 2Fe-2S as the calibration benchmark: develop samplers against the full-space vector and the retained product-space controls (results/server_campaigns_20261104), with physical projected residual and S2 reported for every selected-space energy; promote hardware work only after it beats matched classical proposals under a declared resource budget.
 <!-- CANONICAL-STATUS:END -->
 
 ## Phase 1 disposition

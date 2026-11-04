@@ -1,5 +1,21 @@
 # 2Fe–2S results
 
+## Retained product-space vectors — 2026-11-04
+
+Stage A natural-orbital product spaces, replayed in a fresh process and in the full space with
+PySCF. Energies are physical Rayleigh quotients (variational in the particle-number sector);
+HI-VQE = −116.6046821 Eh.
+
+| Strings per spin | Spin penalty | Energy (Ha) | − HI-VQE (mHa) | ⟨S²⟩ | Physical projected residual (Ha) | Singlet gate |
+|---:|---|---:|---:|---:|---:|---|
+| 7,000 | 0.05 | −116.6047286216 | −0.047 | 1.69e−3 | 3.7e−3 | Fail |
+| 7,000 | none | −116.6047621806 | −0.080 | 3.02e−2 | 8.8e−9 | Fail (spin) |
+| 10,000 | 0.05 | −116.6054888038 | −0.807 | 2.22e−4 | 1.3e−3 | Fail |
+| 10,000 | none | −116.6054906716 | −0.809 | 7.83e−4 | 9.2e−9 | Fail (spin) |
+
+Same-set α×β product spaces are not spin-closed; none of these is an accepted singlet result.
+[Records](../../results/server_campaigns_20261104/README.md).
+
 ## Latest sampling diagnostic — 2026-10-02
 
 The zero-HQC 1 October run is **inconclusive**. Its lowest raw energy estimate,

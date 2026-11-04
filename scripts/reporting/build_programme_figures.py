@@ -223,45 +223,56 @@ QAT_TRIMCI, QAT_SQD = -327.175, -326.913
 
 def fe4s4_figures(state: dict) -> None:
     p1 = CAMP / "fe4s4_p1_dmrg_20261006T104151Z"
+    ext = ROOT / "results/server_campaigns_20261008/fe4s4_ext_p2b_20261008T045424Z"
+    # lane A is read from its M = 3000 extension, whose ladder repeats the P1 steps up to M = 2000
+    sources = {"A": ext / "laneA_to_M3000", "B": p1 / "lane_B", "P2b": ext / "p2b_split_no_12_34"}
     lanes = {}
-    for lane in "AB":
-        lad = [s for s in load(p1 / f"lane_{lane}/progress.json")["ladder"] if s.get("discarded_weights")]
-        rep = load(p1 / f"lane_{lane}/replay.json")
+    for lane, src in sources.items():
+        lad = [s for s in load(src / "progress.json")["ladder"] if s.get("discarded_weights")]
+        rep = load(src / "replay.json")
         lanes[lane] = dict(M=[s["M"] for s in lad], E=[s["energy"] for s in lad],
                            dw=[s["discarded_weights"][-1] for s in lad], replay=rep["replay_energy"],
+                           replay_M=rep["source_M"],
                            rss=[s.get("peak_rss_gib") for s in lad], wall=[s.get("wall_s") for s in lad])
+    m2000 = load(p1 / "lane_A/replay.json")["replay_energy"]
     e3 = load(PRERUN / "e3_dmrg_localized_fiedler.json")["stages"]
-    fig, (a, b) = plt.subplots(1, 2, figsize=(10.4, 4.1))
+    fig, (a, b) = plt.subplots(1, 2, figsize=(10.4, 4.4))
     for name, e in LIT_FINITE:
         a.axhline(1e3 * (e - QAT_TRIMCI), color=GREY, lw=0.7, ls=":")
     a.text(105, 1e3 * (LIT_FINITE[0][1] - QAT_TRIMCI) + 1.5, "published finite DMRG and TrimCI+COO (dotted)",
            color=GREY, fontsize=7.5, ha="left")
     a.axhline(0, color=BLACK, lw=0.8)
-    a.text(1900, 1.5, "QAT TrimCI", fontsize=7.5, ha="right")
+    a.text(2900, 1.5, "QAT TrimCI", fontsize=7.5, ha="right")
     a.plot([s["M"] for s in e3], [1e3 * (s["energy"] - QAT_TRIMCI) for s in e3], "o--", color=SKY, ms=4,
            label="Laptop pre-run, localized orbitals")
     a.plot(lanes["A"]["M"], 1e3 * (np.array(lanes["A"]["E"]) - QAT_TRIMCI), "o-", color=BLUE, ms=5,
-           label="Server P1 lane A, random start")
+           label="Server lane A, ER-localized, to M = 3000")
+    a.plot(lanes["P2b"]["M"], 1e3 * (np.array(lanes["P2b"]["E"]) - QAT_TRIMCI), "D-", color=GREEN, ms=4.5,
+           label="P2b, split-localized natural orbitals")
     a.plot(lanes["B"]["M"], 1e3 * (np.array(lanes["B"]["E"]) - QAT_TRIMCI), "s-", color=VERMILION, ms=4.5,
            label="Server P1 lane B, occupation-biased start")
-    a.annotate(f"{lanes['A']['replay']:.5f} Eh\n(replayed)", (2000, 1e3 * (lanes["A"]["replay"] - QAT_TRIMCI)),
-               xytext=(1150, -38), fontsize=8, color=BLUE, arrowprops=dict(arrowstyle="->", color=BLUE, lw=0.8))
+    a.annotate(f"{lanes['A']['replay']:.5f} Eh\n(M = {lanes['A']['replay_M']}, replayed)",
+               (lanes["A"]["replay_M"], 1e3 * (lanes["A"]["replay"] - QAT_TRIMCI)),
+               xytext=(700, -40), fontsize=8, color=BLUE, arrowprops=dict(arrowstyle="->", color=BLUE, lw=0.8))
     a.set_xscale("log")
-    a.set_xticks([100, 200, 400, 1000, 2000])
+    a.set_xticks([100, 200, 400, 1000, 2000, 3000])
     a.get_xaxis().set_major_formatter(FuncFormatter(lambda v, _: f"{int(v)}"))
     a.set_ylim(-80, 10)
     a.set_xlabel("Bond dimension M (SU(2) multiplets)")
     a.set_ylabel("E − E$_{\\mathrm{QAT\\,TrimCI}}$ (mEh)")
     a.set_title("4Fe-4S CAS(54e,36o): SU(2) DMRG, localized orbitals", loc="left")
-    a.legend(loc="upper right", fontsize=7.8)
+    a.legend(loc="upper center", bbox_to_anchor=(0.5, -0.15), ncol=2, fontsize=7.8)
     panel(a, "a")
     dw, e = np.array(lanes["A"]["dw"]), np.array(lanes["A"]["E"])
     sel = np.array(lanes["A"]["M"]) >= 500
     fit = np.polyfit(dw[sel], e[sel], 1)
     xs = np.linspace(0, dw[sel].max() * 1.05, 30)
-    b.plot(dw[sel] * 1e4, 1e3 * (e[sel] - QAT_TRIMCI), "o", color=BLUE, ms=5, label="Lane A, M = 500–2000")
+    b.plot(dw[sel] * 1e4, 1e3 * (e[sel] - QAT_TRIMCI), "o", color=BLUE, ms=5, label="Lane A, M = 500–3000")
     b.plot(xs * 1e4, 1e3 * (np.polyval(fit, xs) - QAT_TRIMCI), "-", color=BLUE, lw=1, alpha=0.7,
-           label=f"linear fit → {fit[1]:.3f} Eh (3 points, indicative)")
+           label=f"linear fit → {fit[1]:.4f} Eh\n({sel.sum()} points; drifts, not quoted)")
+    pb = np.array(lanes["P2b"]["M"]) >= 500
+    b.plot(np.array(lanes["P2b"]["dw"])[pb] * 1e4, 1e3 * (np.array(lanes["P2b"]["E"])[pb] - QAT_TRIMCI), "D",
+           color=GREEN, ms=4.5, label="P2b, M = 500–1000")
     for name, ev in LIT_FINITE:
         b.axhline(1e3 * (ev - QAT_TRIMCI), color=GREY, lw=0.7, ls=":")
     b.axhline(1e3 * (-327.248858 - QAT_TRIMCI), color=PURPLE, lw=0.9, ls="--", label="EMO-DMRG extrapolation (BS3)")
@@ -269,7 +280,8 @@ def fe4s4_figures(state: dict) -> None:
     b.set_xlabel("Discarded weight of the last sweep (×10$^{-4}$)")
     b.set_ylabel("E − E$_{\\mathrm{QAT\\,TrimCI}}$ (mEh)")
     b.set_title("Energy against truncation", loc="left")
-    b.legend(loc="upper left", fontsize=7.8)
+    b.legend(loc="upper left", bbox_to_anchor=(0.18, 1.0), fontsize=7.8, frameon=True, framealpha=0.95,
+             edgecolor="none")
     b.text(b.get_xlim()[1] * 0.98, 1e3 * (LIT_FINITE[0][1] - QAT_TRIMCI) + 0.4, "published finite values (dotted)",
            color=GREY, fontsize=7.5, ha="right", va="bottom")
     panel(b, "b")
@@ -284,7 +296,9 @@ def fe4s4_figures(state: dict) -> None:
                ("Broken-symmetry UHF, 1 determinant", bs, "pre"), ("QAT TrimCI, ~6.2×10⁷ det.", QAT_TRIMCI, "qat"),
                ("Laptop DMRG, localized, M = 400", e3[-1]["energy"], "pre"),
                ("Server P1 lane B, M = 1,000 (replayed)", lanes["B"]["replay"], "pre"),
-               ("Server P1 lane A, M = 2,000 (replayed)", lanes["A"]["replay"], "best")] + \
+               ("P2b split-localized NOs, M = 1,000 (replayed)", lanes["P2b"]["replay"], "pre"),
+               ("Server lane A, M = 2,000 (replayed)", m2000, "pre"),
+               ("Server lane A, M = 3,000 (replayed)", lanes["A"]["replay"], "best")] + \
               [(n, ev, "lit") for n, ev in LIT_FINITE]
     colours = {"qat": BLACK, "old": GREY, "pre": SKY, "best": BLUE, "lit": PURPLE}
     fig, ax = plt.subplots(figsize=(7.6, 4.6))
@@ -298,7 +312,8 @@ def fe4s4_figures(state: dict) -> None:
     ax.set_yticks(ys, [e[0] for e in entries], fontsize=8.5)
     ax.set_xlabel("E − E$_{\\mathrm{QAT\\,TrimCI}}$ (mEh; QAT TrimCI = −327.175 Eh)")
     ax.set_xlim(-100, 290)
-    ax.set_title("4Fe-4S: replayed server DMRG is 62 mEh below the QAT TrimCI entry", loc="left")
+    best = 1e3 * (QAT_TRIMCI - lanes["A"]["replay"])
+    ax.set_title(f"4Fe-4S: replayed server DMRG is {best:.1f} mEh below the QAT TrimCI entry", loc="left")
     ax.grid(axis="y", visible=False)
     fig.text(0.01, -0.01, "Purple: published finite values for the nominal CAS(54e,36o); integrals and spin "
              "basins not audited against the tracker FCIDUMP.", fontsize=7.2, color=GREY)
@@ -349,7 +364,8 @@ def fe4s4_spin_basins() -> None:
         panel(ax, "bcd"[k])
     cb = fig.colorbar(im, ax=fig.axes[1:], fraction=0.025, pad=0.06)
     cb.set_label("⟨S$_A$·S$_B$⟩ (diagonal: ⟨S$_A^2$⟩)", fontsize=8.5)
-    fig.suptitle("4Fe-4S spin basins: the Fe1–Fe2 | Fe3–Fe4 coupling is lowest", x=0.06, ha="left", y=1.03, fontsize=11)
+    fig.suptitle("4Fe-4S spin basins at M = 1000: Fe1–Fe2 | Fe3–Fe4 lowest of one run each "
+                 "(provisional; run-to-run spread 7.4 mEh)", x=0.06, ha="left", y=1.03, fontsize=11)
     rows = [{"pairing": d["label"], "energy_eh": d["energy"], "minus_lowest_meh": 1e3 * (d["energy"] - e0),
              **{f"SS_Fe{i + 1}Fe{j + 1}": round(float(d["ss"][i, j]), 4) for i in range(4) for j in range(i, 4)},
              **{f"charge_Fe{i + 1}": d["charges"][i] for i in range(4)}} for d in data]
@@ -368,6 +384,7 @@ def main() -> None:
                                     "sources": ["results/project_state/CANONICAL_STATUS.json",
                                                 "results/server_campaigns_20261006",
                                                 "results/server_campaigns_20261007",
+                                                "results/server_campaigns_20261008",
                                                 "research/4fe4s/prerun/results"],
                                     "figures": figs}, indent=2) + "\n", encoding="utf-8", newline="\n")
         print(programme, sorted(figs))

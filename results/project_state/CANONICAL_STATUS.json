@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "generated_by": "scripts/certification/validate_project_state.py",
-  "last_reviewed": "2026-10-08",
+  "last_reviewed": "2026-11-04",
   "policy": {
     "energy_units": "Eh",
     "lower_energy_is_better": true,
@@ -105,7 +105,7 @@
       },
       "numerical_convergence": "OPEN_NONPRIORITY",
       "current_blocker": "The Phase-B explicit vector has residual 9.8649e-8 Eh after a sevenfold reduction, but the 1e-8 Eh target and a two-sided spectral enclosure remain open.",
-      "next_experiment": "Keep 2Fe-2S as the classical calibration benchmark. Develop selected-CI methods with an optional correlated quantum proposal step; only promote hardware work after it beats matched classical controls under a declared resource budget.",
+      "next_experiment": "Classical work closed on 4 Nov 2026 (research/CHECKPOINT_20261104.md). Keep 2Fe-2S as the calibration benchmark: develop samplers against the full-space vector and the retained product-space controls (results/server_campaigns_20261104), with physical projected residual and S2 reported for every selected-space energy; promote hardware work only after it beats matched classical proposals under a declared resource budget.",
       "resources": {
         "hpc": {
           "used": true,
@@ -894,7 +894,7 @@
       },
       "current_state": "d2h_no_curve_replayed_all_nine_below_hci",
       "current_blocker": "All nine geometries are 0.6-15.9 microHa below QAT HCI as replayed finite-M states, but energies still fell 5-21 microHa from M3000 to M4000, so no geometry is a converged limit.",
-      "next_experiment": "Decide a per-geometry convergence claim: extrapolate in discarded weight from the recorded M2000-M4000 ladders and, where the target needs it, add one larger-M or refined-orbital step. Submission to the tracker is a team decision.",
+      "next_experiment": "Classical work closed on 4 Nov 2026 (research/CHECKPOINT_20261104.md); N2 is the geometry-transfer benchmark for quantum methods. Deferred classical items: a per-geometry convergence error bar, and tensor-level Hamiltonian equivalence (the common orbital transformation between the tracker and rebuilt PySCF integrals was not retained; only invariants were matched). Submission to the tracker is a team decision.",
       "resources": {
         "hpc": {
           "used": true,
@@ -976,7 +976,7 @@
       },
       "current_state": "p2_lane_a_m3000_replayed",
       "current_blocker": "The replayed M3000 state (Fe1-Fe2|Fe3-Fe4 spin pattern) is 64.6 mHa below QAT TrimCI, matches Li-Chan D=4000 to 0.06 mHa, and is 7.5 mHa above the best published finite DMRG (-327.247036, not audited against the tracker FCIDUMP). Energy against discarded weight still drifts (4-point -327.2442, last 3 points -327.2446 Eh), so no limit is quoted.",
-      "next_experiment": "Gate G2: take the split-NO set (P2b, -327.2316746 Eh at M1000) to M2000 and M3000 under the same protocol as lane A, then compare the two extrapolations. Do not relaunch lane A M3000; it finished on 9 Oct 2026.",
+      "next_experiment": "Classical work closed on 4 Nov 2026 (research/CHECKPOINT_20261104.md); 4Fe-4S is the flagship quantum target. Deferred classical items: gate G2 (P2b split-NO set at M2000 and M3000) and the P4 selected-space truth curve. Do not relaunch lane A M3000; it finished on 9 Oct 2026.",
       "resources": {
         "hpc": {
           "used": true,

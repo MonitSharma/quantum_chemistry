@@ -7,18 +7,20 @@ asks what a classical method can certify on the tracker's own Hamiltonian, so th
 hybrid result is judged against a matched, replayable classical baseline. Energies are in
 hartree (Eh); lower is better.
 
-| Programme | Active space | Best project result | Against the tracker | State (7 October 2026) |
+| Programme | Active space | Best project result | Against the tracker | State (classical closeout, 4 November 2026) |
 |---|---|---|---|---|
-| [N₂, cc-pVDZ, nine bond lengths](research/n2/README.md) | CAS(14e,28o) | SU(2) DMRG, D2h natural orbitals, M = 4000–5000, replayed | All nine geometries **0.6–15.9 µEh below QAT HCI** | Curve complete; convergence claim open |
-| [2Fe–2S](research/2fe2s/README.md) | CAS(30e,20o) | Full-space Davidson vector **−116.60560912042881 Eh**, residual 9.9×10⁻⁸ Eh | 0.93 mEh below QAT HI-VQE | Classical record certified; truth curve measured |
-| [4Fe–4S](research/4fe4s/README.md) | CAS(54e,36o) | SU(2) DMRG, localized orbitals, M = 2000, **−327.2369974 Eh**, replayed | **62.0 mEh below QAT TrimCI** | Gates G1 and G3 met; M = 3000 extension and P2b running |
+| [N₂, cc-pVDZ, nine bond lengths](research/n2/README.md) | CAS(14e,28o) | SU(2) DMRG, D2h natural orbitals, M = 4000–5000, replayed | All nine geometries **0.6–15.9 µEh below QAT HCI** | Curve complete; convergence and tensor-equivalence claims open |
+| [2Fe–2S](research/2fe2s/README.md) | CAS(30e,20o) | Full-space Davidson vector **−116.60560912042881 Eh**, residual 9.9×10⁻⁸ Eh | 0.93 mEh below QAT HI-VQE | Classical record certified; product-space vectors retained and replayed |
+| [4Fe–4S](research/4fe4s/README.md) | CAS(54e,36o) | SU(2) DMRG, localized orbitals, M = 3000, **−327.2395754 Eh**, replayed | **64.6 mEh below QAT TrimCI** | Gates G1 and G3 met; G2 deferred |
 
 "Replayed" means the stored wavefunction was reloaded in a fresh process and its energy
 recomputed from the written integrals; every replay above agrees with the source to better than
 10⁻¹² Eh. None of these finite-M or finite-space energies is a converged ground-state limit.
 
-**Paused at the [8 October 2026 checkpoint](research/CHECKPOINT_20261008.md)**, a reading guide to
-what is established for each molecule, how far to trust it, and the decisions waiting.
+**Classical work closed at the [4 November 2026 checkpoint](research/CHECKPOINT_20261104.md)**:
+what each classical reference is, how far to trust it, which audit items are open, and what the
+quantum programme inherits. The earlier [8 October checkpoint](research/CHECKPOINT_20261008.md)
+remains as the reading guide to the campaigns.
 
 ## N₂ dissociation
 
@@ -38,17 +40,20 @@ With the exact full-space vector in hand, the project measured how many alpha/be
 ideal selection needs: in natural orbitals it passes the HI-VQE entry at 7,000 strings per spin
 (49 million determinants). A classical ladder with no knowledge of the answer is still 0.11 mEh
 short at 9,000 strings, and the same ideal selection in canonical orbitals is 11.5 mEh short at
-7,000. That ladder is the matched control for any sampler. [Programme page](research/2fe2s/README.md)
+7,000. That ladder is the matched control for any sampler. The selected-space vectors are now
+retained and replayed: none is both a physical eigenvector and a singlet (residual < 10⁻⁷ Eh with
+|S²| < 10⁻⁵), so the 7,000-string crossing is an energy statement, not a singlet result.
+[Programme page](research/2fe2s/README.md) · [Vector replays](results/server_campaigns_20261104/README.md)
 
 ## 4Fe–4S
 
 ![4Fe-4S energy landscape](research/4fe4s/figures/current/fe4s4_energy_landscape.png)
 
 Localized orbitals were the missing ingredient: the same DMRG in the tracker's canonical
-orbitals stays trapped 390–1,000 mEh higher. The replayed M = 2000 state is 62.0 mEh below the
-QAT TrimCI entry and 2.6–10.0 mEh above published finite DMRG. A spin-basin map places it in the
-Fe1–Fe2 / Fe3–Fe4 coupling, 2.4 and 5.1 mEh below the other two pairings. Quantum work stays
-behind four classical gates. [Programme page](research/4fe4s/README.md) · [Plan](research/4fe4s/PLAN.md) ·
+orbitals stays trapped 390–1,000 mEh higher. The replayed M = 3000 state is 64.6 mEh below the
+QAT TrimCI entry, matches Li–Chan DMRG at D = 4,000, and is 7.5 mEh above the best published
+finite value. It sits in the Fe1–Fe2 / Fe3–Fe4 coupling; the 2.4 and 5.1 mEh gaps to the other
+pairings are provisional, since two runs in the same coupling differ by 7.4 mEh. [Programme page](research/4fe4s/README.md) · [Plan](research/4fe4s/PLAN.md) ·
 [Pre-run experiments](research/4fe4s/prerun/README.md)
 
 ## Repository layout
