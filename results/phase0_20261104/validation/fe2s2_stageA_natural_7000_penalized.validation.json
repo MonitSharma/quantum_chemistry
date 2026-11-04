@@ -1,0 +1,63 @@
+{
+ "manifest": "/home/hclau/phase0_scratch/out/teachers/fe2s2_stageA_natural_7000_penalized.json",
+ "name": "fe2s2_stageA_natural_7000_penalized",
+ "lane": "oracle",
+ "source_norm": 1.0,
+ "pyscf_energy_eh": -116.60472862159993,
+ "pyscf_s2": 0.0016887351835888319,
+ "recorded": {
+  "energy_eh": -116.6047286216008,
+  "s2": 0.0016887351835332964,
+  "physical_residual_eh": 0.003693866060219918,
+  "replay_record": "/home/hclau/phase0_scratch/repo/results/2fe2s_vector_replay_20261103T201812Z_penalized/stage_A/natural_7000.replay.json",
+  "source_norm": 1.0
+ },
+ "support_dimension": 49000000,
+ "masked_energy_eh": -116.60472862160076,
+ "masked_s2": 0.0016887351835888273,
+ "support_residual_eh": 0.0036938660602203214,
+ "support_spin_closed": false,
+ "support_completed_dimension": 116912564,
+ "support_completion": {
+  "n_patterns": 3545367,
+  "by_open_count": {
+   "0": {
+    "patterns": 7000,
+    "per_pattern": 1
+   },
+   "2": {
+    "patterns": 190503,
+    "per_pattern": 2
+   },
+   "4": {
+    "patterns": 984721,
+    "per_pattern": 6
+   },
+   "6": {
+    "patterns": 1498008,
+    "per_pattern": 20
+   },
+   "8": {
+    "patterns": 754714,
+    "per_pattern": 70
+   },
+   "10": {
+    "patterns": 110421,
+    "per_pattern": 252
+   }
+  }
+ },
+ "checks": {
+  "energy": true,
+  "s2": true,
+  "masked_vs_pyscf_energy": true,
+  "support_residual": true
+ },
+ "passed": true,
+ "tolerances": {
+  "energy_eh": 1e-08,
+  "s2": 1e-08,
+  "residual_eh": 1e-09
+ },
+ "wall_s": 275.5959048271179
+}

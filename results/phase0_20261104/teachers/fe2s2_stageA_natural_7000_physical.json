@@ -1,0 +1,31 @@
+{
+ "schema": "teacher-package/1",
+ "name": "fe2s2_stageA_natural_7000_physical",
+ "lane": "oracle",
+ "source_format": "psci_npz",
+ "source": "/home/hclau/phase0_scratch/repo/results/2fe2s_vector_replay_20261103T201812Z_physical/stage_A/natural_7000.npz",
+ "source_sha256": "eefa5a35e5501a9ce2a14520779488efd1f898180e8533289af0792a8705fb53",
+ "basis": null,
+ "basis_sha256": null,
+ "fcidump": "/home/hclau/phase0_scratch/repo/results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump",
+ "fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+ "norb": 20,
+ "nelec": [
+  15,
+  15
+ ],
+ "encoding": {
+  "string_bit": "bit p set = spatial orbital p occupied",
+  "qubit_order": "alpha p -> qubit p; beta p -> qubit norb+p",
+  "grid": "C[i,j] over sorted alpha_strings[i], beta_strings[j]",
+  "sign_convention": "PySCF: alpha creators left of beta, ascending orbital order",
+  "orbitals": "fcidump rotated by U: h' = U^T h U"
+ },
+ "recorded": {
+  "energy_eh": -116.60476218064157,
+  "s2": 0.030192853649154472,
+  "physical_residual_eh": 8.80728965347187e-09,
+  "replay_record": "/home/hclau/phase0_scratch/repo/results/2fe2s_vector_replay_20261103T201812Z_physical/stage_A/natural_7000.replay.json"
+ },
+ "notes": "Stage A top-7000 natural-orbital strings, product space S x S, spin penalty none."
+}

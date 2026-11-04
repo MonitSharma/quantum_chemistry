@@ -1,0 +1,63 @@
+{
+ "manifest": "/home/hclau/phase0_scratch/out/teachers/fe2s2_stageA_natural_10000_physical.json",
+ "name": "fe2s2_stageA_natural_10000_physical",
+ "lane": "oracle",
+ "source_norm": 0.9999999999999998,
+ "pyscf_energy_eh": -116.60549067159374,
+ "pyscf_s2": 0.0007829388956537015,
+ "recorded": {
+  "energy_eh": -116.60549067159648,
+  "s2": 0.0007829388954458949,
+  "physical_residual_eh": 9.200425737137678e-09,
+  "replay_record": "/home/hclau/phase0_scratch/repo/results/2fe2s_vector_replay_20261103T201812Z_physical/stage_A/natural_10000.replay.json",
+  "source_norm": 0.9999999999999998
+ },
+ "support_dimension": 100000000,
+ "masked_energy_eh": -116.6054906715965,
+ "masked_s2": 0.0007829388956537433,
+ "support_residual_eh": 9.20042246216456e-09,
+ "support_spin_closed": false,
+ "support_completed_dimension": 179156382,
+ "support_completion": {
+  "n_patterns": 5608446,
+  "by_open_count": {
+   "0": {
+    "patterns": 10000,
+    "per_pattern": 1
+   },
+   "2": {
+    "patterns": 307626,
+    "per_pattern": 2
+   },
+   "4": {
+    "patterns": 1601132,
+    "per_pattern": 6
+   },
+   "6": {
+    "patterns": 2373586,
+    "per_pattern": 20
+   },
+   "8": {
+    "patterns": 1154973,
+    "per_pattern": 70
+   },
+   "10": {
+    "patterns": 161129,
+    "per_pattern": 252
+   }
+  }
+ },
+ "checks": {
+  "energy": true,
+  "s2": true,
+  "masked_vs_pyscf_energy": true,
+  "support_residual": true
+ },
+ "passed": true,
+ "tolerances": {
+  "energy_eh": 1e-08,
+  "s2": 1e-08,
+  "residual_eh": 1e-09
+ },
+ "wall_s": 197.29244589805603
+}

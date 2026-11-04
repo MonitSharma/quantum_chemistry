@@ -1,0 +1,62 @@
+{
+ "manifest": "/home/hclau/phase0_scratch/out/teachers/fe2s2_phaseB_full_natural.json",
+ "name": "fe2s2_phaseB_full_natural",
+ "lane": "oracle",
+ "source_norm": 0.9999999999998725,
+ "pyscf_energy_eh": -116.6056091204303,
+ "pyscf_s2": 5.963512645199318e-11,
+ "recorded": {
+  "energy_eh": -116.60560912042881,
+  "s2": 6e-11,
+  "s2_is_upper_bound": true,
+  "full_space_residual_eh": 9.9e-08,
+  "source_norm": 0.9999999999998725
+ },
+ "support_dimension": 240374016,
+ "masked_energy_eh": -116.60560912043027,
+ "masked_s2": 5.963512643176185e-11,
+ "support_residual_eh": 9.864908789250883e-08,
+ "support_spin_closed": true,
+ "support_completed_dimension": 240374016,
+ "support_completion": {
+  "n_patterns": 8533660,
+  "by_open_count": {
+   "0": {
+    "patterns": 15504,
+    "per_pattern": 1
+   },
+   "2": {
+    "patterns": 581400,
+    "per_pattern": 2
+   },
+   "4": {
+    "patterns": 2713200,
+    "per_pattern": 6
+   },
+   "6": {
+    "patterns": 3527160,
+    "per_pattern": 20
+   },
+   "8": {
+    "patterns": 1511640,
+    "per_pattern": 70
+   },
+   "10": {
+    "patterns": 184756,
+    "per_pattern": 252
+   }
+  }
+ },
+ "checks": {
+  "energy": true,
+  "s2": true,
+  "masked_vs_pyscf_energy": true
+ },
+ "passed": true,
+ "tolerances": {
+  "energy_eh": 1e-08,
+  "s2": 1e-08,
+  "residual_eh": 1e-09
+ },
+ "wall_s": 259.4992928504944
+}

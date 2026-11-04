@@ -1,0 +1,133 @@
+"""Phase 0 fixtures: teacher packages, configuration completion, masked physical solver.
+
+All on a six-orbital H6 ring (3 alpha, 3 beta; 400 determinants), small enough to build the
+projected Hamiltonian densely and compare with the Davidson solver.
+"""
+import json
+
+import numpy as np
+import pytest
+
+pyscf = pytest.importorskip("pyscf")
+from pyscf import ao2mo, fci, gto, scf  # noqa: E402
+from pyscf.fci import cistring, spin_op  # noqa: E402
+from pyscf.tools import fcidump  # noqa: E402
+
+from chemistry.spinsafe import completion  # noqa: E402
+from chemistry.spinsafe.solver import MaskedHamiltonian, davidson, solve  # noqa: E402
+from chemistry.spinsafe.workflow import Context, describe  # noqa: E402
+from chemistry.teacher.hamiltonian import teacher_hamiltonian  # noqa: E402
+from chemistry.teacher.package import load_teacher, sha256_file, write_manifest  # noqa: E402
+
+NORB, NELEC = 6, (3, 3)
+
+
+@pytest.fixture(scope="module")
+def system(tmp_path_factory):
+    d = tmp_path_factory.mktemp("h6")
+    r = 1.6
+    atoms = "; ".join(f"H {r * np.cos(2 * np.pi * k / 6):.6f} {r * np.sin(2 * np.pi * k / 6):.6f} 0" for k in range(6))
+    mol = gto.M(atom=atoms, basis="sto-3g", verbose=0)
+    mf = scf.RHF(mol).run()
+    path = str(d / "h6.fcidump")
+    fcidump.from_scf(mf, path)
+    D = fcidump.read(path, verbose=0)
+    h1, eri, ecore = D["H1"], ao2mo.restore(1, D["H2"], NORB), D["ECORE"]
+    e_fci, ci = fci.direct_spin1.kernel(h1, eri, NORB, NELEC, ecore=ecore, tol=1e-12)
+    A, B = completion.full_strings(NORB, NELEC)
+    return dict(dir=d, fcidump=path, sha=sha256_file(path), h1=h1, eri=eri, ecore=ecore, e_fci=e_fci, ci=ci, A=A, B=B)
+
+
+def dense_projected(h1, eri, mask, ecore=0.0, penalty=0.0):
+    op = MaskedHamiltonian(h1, eri, NORB, NELEC, mask, ecore)
+    I = np.eye(op.dim)
+    H = np.column_stack([op.h(I[:, k]) for k in range(op.dim)])
+    S = np.column_stack([op.ss(I[:, k]) for k in range(op.dim)])
+    return op, H, S
+
+
+def test_strings_sorted_and_full_space(system):
+    assert np.all(np.diff(system["A"]) > 0)
+    full = np.ones((20, 20), bool)
+    op = MaskedHamiltonian(system["h1"], system["eri"], NORB, NELEC, full, system["ecore"])
+    x, info = davidson(op, tol=1e-10)
+    d = op.diagnostics(x)
+    assert abs(d["energy_eh"] - system["e_fci"]) < 1e-9
+    assert d["physical_residual_eh"] < 1e-9
+
+
+def test_completion_closed_and_superset(system):
+    rng = np.random.default_rng(1)
+    m = rng.random((20, 20)) < 0.08
+    cm, stats = completion.complete_mask(m, system["A"], system["B"])
+    assert np.all(cm[m])
+    assert completion.is_spin_closed(cm, system["A"], system["B"])
+    d, o = completion.patterns_of_mask(m, system["A"], system["B"])
+    assert completion.completed_size(o) == int(cm.sum())
+    assert stats["n_patterns"] == len(d)
+
+
+def test_completed_space_is_s2_invariant(system):
+    rng = np.random.default_rng(2)
+    m = rng.random((20, 20)) < 0.1
+    cm, _ = completion.complete_mask(m, system["A"], system["B"])
+    for mask, closed in ((cm, True), (m, completion.is_spin_closed(m, system["A"], system["B"]))):
+        x = np.zeros(400)
+        x[np.flatnonzero(mask.ravel())] = rng.normal(size=int(mask.sum()))
+        y = spin_op.contract_ss(x.reshape(20, 20), NORB, NELEC).ravel()
+        leak = np.linalg.norm(y[~mask.ravel()])
+        assert (leak < 1e-12) == closed
+
+
+def test_masked_davidson_matches_dense_singlet(system):
+    ci = system["ci"]
+    flat = np.argsort(-np.abs(ci).ravel())[:40]
+    m = np.zeros(400, bool)
+    m[flat] = True
+    cm, _ = completion.complete_mask(m.reshape(20, 20), system["A"], system["B"])
+    op, H, S = dense_projected(system["h1"], system["eri"], cm, system["ecore"])
+    assert np.allclose(H @ S, S @ H, atol=1e-10)  # S^2-invariant space
+    ws, vs = np.linalg.eigh((S + S.T) / 2)
+    Q = vs[:, np.abs(ws) < 1e-8]  # singlet subspace of the completed space
+    e_singlet = np.linalg.eigvalsh(Q.T @ H @ Q)[0] + system["ecore"]
+    x, _, rec = solve(system["h1"], system["eri"], NORB, NELEC, cm, system["ecore"], spin_closed=True, penalty=0.5,
+                      tol=1e-10)
+    assert abs(rec["energy_eh"] - e_singlet) < 1e-9
+    assert rec["physical_residual_eh"] < 1e-8 and abs(rec["s2"]) < 1e-9
+    assert rec["energy_eh"] >= system["e_fci"] - 1e-10
+
+
+def test_penalty_refused_on_open_mask(system):
+    m = np.zeros((20, 20), bool)
+    m[0, :5] = True
+    if not completion.is_spin_closed(m, system["A"], system["B"]):
+        with pytest.raises(ValueError):
+            solve(system["h1"], system["eri"], NORB, NELEC, m, spin_closed=False, penalty=0.1)
+
+
+def test_teacher_roundtrip_psci_format(system):
+    ci = system["ci"]
+    marg = (ci ** 2).sum(1)
+    keep = np.sort(np.argsort(-marg)[:12])
+    S = system["A"][keep]
+    c = ci[np.ix_(keep, keep)]
+    U = np.eye(NORB)
+    src = str(system["dir"] / "natural_12.npz")
+    np.savez(src, U=U, S=S, c=c, energy_eh=0.0, fcidump_sha256=system["sha"])
+    full = np.zeros((20, 20))
+    full[np.ix_(keep, keep)] = c / np.linalg.norm(c)
+    e = fci.direct_spin1.energy(system["h1"], system["eri"], full, NORB, NELEC) + system["ecore"]
+    s2 = spin_op.spin_square0(full, NORB, NELEC)[0]
+    man = str(system["dir"] / "t.json")
+    write_manifest(man, name="t", lane="oracle", source_format="psci_npz", source=src, fcidump=system["fcidump"],
+                   fcidump_sha256=system["sha"], norb=NORB, nelec=NELEC, recorded=dict(energy_eh=e, s2=s2))
+    T = load_teacher(man)
+    h, g, ecore, _ = teacher_hamiltonian(T)
+    ctx = Context(T, h, g, ecore)
+    assert np.allclose(ctx.full, full)
+    assert abs(ctx.weight(ctx.mask_support()) - 1) < 1e-12
+    _, cm, rec = describe(ctx, "support")
+    assert rec["completed_dimension"] >= rec["selected_dimension"] == 144
+    m = ctx.mask("shots:500:3")
+    assert m.sum() <= 144 and np.all(ctx.mask_support()[m])  # shots stay in the teacher support
+    assert json.load(open(man))["encoding"]["qubit_order"].startswith("alpha p -> qubit p")
