@@ -1,0 +1,130 @@
+# Quantum programme: where we are and what comes next
+
+Last updated **5 November 2026, 09:45 server time**. This is the plain-language companion to the
+technical [plan](QUANTUM_PROGRAMME_PLAN.md) and the [Phase 0 records](../results/phase0_20261104/README.md).
+Update the "Waiting for" and "Checklist" sections whenever a job finishes or a gate is decided.
+
+## In one paragraph
+
+The classical work is finished. For all three molecules we have very good classical answers, and for
+2Fe–2S we have the exact answer. We now want to find out whether the Helios quantum computer can add
+something useful. The plan is to use it as a **sampler**: it prepares a quantum state and is measured
+many times, and each measurement gives one electron configuration (a determinant). A classical computer
+then solves the chemistry exactly inside the set of configurations collected. The question is whether
+the quantum samples, possibly helped by machine learning, find a better set of configurations than
+classical methods can at the same cost. Before spending any quantum credit, we are building and checking
+the classical half of that pipeline. That is Phase 0.
+
+## What we hope to achieve
+
+Three separate results, which we will always report separately:
+
+1. **Best hybrid energy.** The lowest checked energy on the exact 2Fe–2S, N₂ and 4Fe–4S Hamiltonians,
+   with spin and convergence verified. For 2Fe–2S, the stated target is to beat the recorded HI-VQE
+   value (−116.6046821 Eh) with a genuine singlet.
+2. **Best prepared quantum state.** How good the state actually run on Helios is.
+3. **A demonstrated quantum contribution.** The headline result we are after: a reproducible case where
+   adding Helios samples beats an equally strong classical-only workflow at the same total cost.
+   This is the one that would make the work stand out.
+
+Order of molecules: **2Fe–2S first.** It is the only one where we know the exact answer and can simulate
+any circuit exactly on the server. Then **N₂**, to test whether recipes carry across the bond curve. Then
+**4Fe–4S**, the flagship hardware target.
+
+## What we did on 4 November
+
+| Step | Result |
+|---|---|
+| Checked the external proposal against the code | Its claims hold. The current circuits were never trained on energy, and circuit "C" is mathematically the same as circuit "A" with doubled angles, so it should be retired. |
+| Wrote the plan | [QUANTUM_PROGRAMME_PLAN.md](QUANTUM_PROGRAMME_PLAN.md): 4 phases, each ending in a pass/fail gate. |
+| **WP0.1 Teacher packages** | Five stored 2Fe–2S wavefunctions are now packaged with hashes, orbital and bit-order metadata. All five reproduce their recorded energies in a fresh process. **Gate passed.** |
+| Found why earlier 2Fe states failed the spin test | None of the earlier selected spaces was "spin complete". A spin-complete space contains every way of arranging the unpaired electrons' spins. Without it, an exact singlet cannot be represented. |
+| **WP0.2 Spin completion, counts** | Making a space spin complete multiplies its size by about 2–3. Solves to test it are running (below). |
+| **WP0.3 Teacher-sampling control, counts** | Even perfect sampling of the exact answer finds few distinct configurations: 10 million shots find about 244,000. Spin completion supplies most of the missing weight. Any quantum circuit must beat this baseline. |
+| Committed and synced | Commit `a34d09a` is on GitHub `main`, and the server checkout `quantum_chemistry_main` is at the same commit. |
+
+No quantum credit (HQC) has been spent.
+
+## What we learned overnight (5 November)
+
+All three server jobs finished between 22:13 and 02:12 and every solve converged. Details are in the
+[Phase 0 records](../results/phase0_20261104/README.md).
+
+1. **The spin problem is solved.** Every spin-complete space gave an exact singlet (⟨S²⟩ ≈ 10⁻¹⁷) that is a
+   true solution of the physical Hamiltonian, and each one reproduced in a fresh process to 4×10⁻¹³ Eh.
+   These are the **first retained 2Fe–2S states that pass the full Stage 1 gate.** WP0.2 passed.
+2. **Spin safety has a small, shrinking cost.** At equal size, the spin-complete space is 0.57 mEh higher than
+   a plain space of 2.7 million configurations, 0.14 mEh at 7.8 million and 0.02 mEh at 24 million. The plain
+   spaces are lower only because they are not singlets.
+3. **How good a spin-safe space can get.** With configurations chosen using the exact answer, 7.8 million
+   gives 0.67 mEh below HI-VQE and 24 million gives 0.90 mEh below HI-VQE, only 0.03 mEh above exact.
+   Because the exact answer was used to choose them, this is a ceiling, not a claim.
+4. **Sampling alone is not enough.** Perfect sampling of the exact answer, with spin completion, reaches only
+   2.9 mEh above exact at 10 million shots: still **2.0 mEh short of HI-VQE.** Taking the best configurations
+   directly does better at the same size (1.15 mEh above exact). So any quantum workflow also needs a
+   classical step that grows the sampled set using the Hamiltonian. A circuit that only copies its teacher
+   cannot beat this.
+
+## Waiting for
+
+**Nothing is running on the server.** The next step needs a decision from you (below).
+
+## Checklist
+
+### Phase 0: build and check the classical half (0 HQC)
+- [x] Plan written and checked against the code
+- [x] WP0.1 teacher packages for 2Fe–2S, gate passed
+- [x] WP0.2 spin-completion code and size measurements
+- [x] WP0.2 solves finished; **singlet gate passed**, with fresh-process replay
+- [x] WP0.3 sampling-control code and counts
+- [x] WP0.3 control energies at 10⁵ / 10⁶ / 10⁷ shots (one seed)
+- [x] Phase 0 README updated with final numbers. The code that ran is byte-identical to commit `a34d09a` plus the replay script.
+- [ ] Faster solver for small spaces. Each step currently costs a full-space operation, so the control took 7.5 h.
+- [ ] Control energies for seeds 1–4 (seed-to-seed spread)
+- [ ] Arm A baseline: sampled or top-K core plus Hamiltonian-driven expansion, then completion, at fixed final size
+- [ ] Teacher packages for N₂ and 4Fe–4S (convert the stored DMRG states)
+
+### Phase 1: train real circuits in exact 2Fe–2S simulation (0 HQC)
+- [ ] Energy-trained one-layer UCJ circuit, replacing the untrained A/B/C probes
+- [ ] Spin-preserving circuit (spin-free rotations plus Jastrow on a singlet reference)
+- [ ] Compressed-and-compiled teacher state at several gate budgets
+- [ ] Compare orbital bases (localized, natural, preparation-oriented)
+- [ ] Free Helios cost quotes for each candidate
+- [ ] **Gate:** a circuit beats the sampling control and the blind classical ladder at equal size, in ≥ 4 of 5 seeds
+
+### Phase 2: machine-learning proposals (0 HQC)
+- [ ] Cluster-aware recovery on existing samples
+- [ ] Small joint generative proposer, compared with the existing residual ranker
+- [ ] Transformer only if the small model shows a reproducible gain
+- [ ] **Gate:** beats the residual baseline on held-out seeds and geometries
+
+### Phase 3: the four-arm experiment (emulator, then Helios)
+- [ ] Arms A–D in exact simulation: classical alone, plus ML, plus quantum, plus both
+- [ ] Freeze the acceptance thresholds before any hardware run
+- [ ] Emulator run of the finalist
+- [ ] Helios pilot (≤ 100 HQC), then three batches (≤ 200 HQC each), **only with your explicit go-ahead**
+
+### Phase 4: later pilots
+- [ ] Small coherent-correction (2–4 state) experiment on 2Fe–2S
+- [ ] Mixed-estimator pilot on 2Fe–2S
+
+## Decisions that will come to you
+
+- **Now:** adopt spin-complete reconstruction as the standard for every later comparison (recommended; the
+  gate passed). Then choose between finishing Phase 0 (faster small-space solver, remaining control seeds,
+  Arm A expansion baseline) and starting Phase 1 (energy-trained UCJ circuit). The recommendation is to
+  finish Phase 0 first, because the faster solver and Arm A are what every Phase 1 comparison will use.
+- After Phase 1: which circuit family to carry forward, based on cost quotes.
+- Before Phase 3 hardware: approval to spend HQC. The existing ceilings are 1,000 hardware and 5,500 emulator HQC.
+
+## Words used here
+
+- **Determinant / configuration:** one specific arrangement of electrons in orbitals. One quantum measurement gives one.
+- **Teacher:** a stored classical wavefunction used to train or judge quantum methods.
+- **Oracle lane / deployable lane:** results that used the exact answer (useful for diagnosis only)
+  versus results that did not (these can support claims).
+- **Spin complete:** the configuration set contains every spin arrangement of its unpaired electrons.
+  This is needed for a clean singlet.
+- **Residual:** how far a computed state is from being an exact solution in its space. Smaller is better.
+- **Gate:** a pre-agreed pass/fail test at the end of a step. If it fails, we stop and record it.
+- **HQC:** Helios quantum credits.

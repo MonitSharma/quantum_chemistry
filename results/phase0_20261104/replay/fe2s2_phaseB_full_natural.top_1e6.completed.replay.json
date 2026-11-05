@@ -1,0 +1,26 @@
+{
+ "vector": "/home/hclau/phase0_scratch/out/solve_truth_small/fe2s2_phaseB_full_natural.top_1e6.completed.npz",
+ "vector_sha256": "5f8c72b895a62099675dc27cad1e82895c6003c782727291eaaf1b8fd6a849ed",
+ "dimension": 2727183,
+ "recorded_energy_eh": -116.60446382490343,
+ "pyscf_energy_eh": -116.60446382490329,
+ "delta_eh": 1.4210854715202004e-13,
+ "pyscf_s2": 1.946776867411144e-17,
+ "physical_residual_eh": 8.215970978519405e-09,
+ "masked_energy_eh": -116.60446382490343,
+ "support_spin_closed": true,
+ "checks": {
+  "replay": true,
+  "physical_residual": true,
+  "singlet": true,
+  "masked_vs_pyscf": true,
+  "spin_closed": true
+ },
+ "stage1_pass": true,
+ "tolerances": {
+  "replay_eh": 1e-08,
+  "residual_eh": 1e-07,
+  "s2": 1e-05
+ },
+ "wall_s": 131.23032593727112
+}

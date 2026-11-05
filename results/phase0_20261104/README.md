@@ -6,7 +6,7 @@ run on `LHC-104-070` from a scratch copy of the new code (`~/phase0_scratch/repo
 are read through symlinks. 0 HQC spent. All 2Fe–2S teachers here are **oracle lane**.
 
 Code: `chemistry/teacher/` (packages and loader), `chemistry/spinsafe/` (configuration completion and the
-masked physical solver), `scripts/phase0/`, and fixtures in `tests/test_phase0_spinsafe.py` (6 passed on the server).
+masked physical solver), `scripts/phase0/`, and fixtures in `tests/test_phase0_spinsafe.py` (6 passed on the server). Solves ran 4 Nov 18:39 to 5 Nov 02:12.
 
 ## WP0.1 teacher packages: gate passed, 5 of 5
 
@@ -26,7 +26,7 @@ The WP0.1 gate checks that the records are reproduced, not that the states are g
 reproduce their large physical residuals, as they should. The closure test confirms the closeout's
 diagnosis: none of the Stage A supports is configuration complete.
 
-## WP0.2 completion cost (counts; solves running)
+## WP0.2 completion cost (counts)
 
 Completion = every kept spatial pattern carries all C(k, k/2) Ms = 0 spin distributions of its k open shells.
 Full space: 240,374,016 determinants.
@@ -44,7 +44,7 @@ Completion multiplies the dimension by 2–3. The open-shell patterns with 8 and
 (70 and 252 distributions each) dominate. Completing the Stage A product space gives 75% of the full space,
 so it is not a useful selected space. Completed top-K spaces are the useful ladder.
 
-## WP0.3 teacher-sampling control (counts; solves running)
+## WP0.3 teacher-sampling control (counts)
 
 Ideal shots drawn from the Phase-B joint |c(α,β)|², 5 seeds, mean (spread across seeds is < 1%).
 
@@ -60,16 +60,68 @@ Even perfect sampling of the exact state discovers few distinct determinants: 10
 Completion is the main source of weight at every shot count. For reference, the top 10⁶ completed reaches
 0.99905 with 2.7×10⁶ determinants.
 
-## Running (launched 18:39–18:40 local server time, `~/phase0_scratch/logs/`)
+## WP0.2 solves: gate passed
 
-| Job | PID (wrapper) | NUMA | What |
+Physical Hamiltonian on each mask. Completed spaces were solved with a 0.05 S² penalty, which is exact on an
+S²-invariant space. Uncompleted spaces were solved with no penalty. Energy, residual and ⟨S²⟩ are
+evaluated at zero penalty. All solves converged (Davidson tolerance 10⁻⁸). Truth-curve solves were
+warm-started from the teacher (oracle lane; recorded). Exact = −116.60560912042881 Eh;
+HI-VQE = −116.6046821 Eh.
+
+| Space | Dimension | Energy (Eh) | − exact (mEh) | − HI-VQE (mEh) | ⟨S²⟩ | Residual (Eh) | Stage 1 |
+|---|---:|---:|---:|---:|---:|---:|---|
+| top 10⁶, completed | 2,727,183 | −116.6044638249 | 1.145 | +0.218 | 2×10⁻¹⁷ | 8.2×10⁻⁹ | **pass** |
+| top 2,727,183, not completed | 2,727,183 | −116.6050319258 | 0.577 | −0.350 | 1.85×10⁻³ | 9.4×10⁻⁹ | fail (spin) |
+| top 3×10⁶, completed | 7,846,277 | −116.6053512311 | 0.258 | −0.669 | 2×10⁻¹⁷ | 8.0×10⁻⁹ | **pass** |
+| top 7,846,277, not completed | 7,846,277 | −116.6054951795 | 0.114 | −0.813 | 1.97×10⁻⁴ | 9.9×10⁻⁹ | fail (spin) |
+| top 10⁷, completed | 23,946,713 | −116.6055780846 | 0.031 | −0.896 | 1×10⁻¹⁷ | 9.2×10⁻⁹ | **pass** |
+| top 23,946,713, not completed | 23,946,713 | −116.6055979093 | 0.011 | −0.916 | 1.35×10⁻⁵ | 9.5×10⁻⁹ | fail (spin, narrowly) |
+
+The three completed vectors were replayed in a fresh process (`scripts/phase0/replay_masked_vector.py`:
+PySCF `direct_spin1.energy` and `spin_square0` on the embedded vector, plus a closure re-check). Replay Δ is at
+most 4×10⁻¹³ Eh and every check passes (`replay/`). **These are the first retained 2Fe–2S states that meet the
+full Stage 1 gate.**
+
+What this establishes:
+
+- **Spin completion works.** Completed spaces give exact singlets (⟨S²⟩ ≈ 10⁻¹⁷) that are stationary under the
+  physical Hamiltonian. Penalty and physical results now agree, unlike the 6 October and 4 November product spaces.
+- **Spin safety costs energy at fixed dimension**: 0.57, 0.14 and 0.02 mEh at 2.7×10⁶, 7.8×10⁶ and 2.4×10⁷. The
+  uncompleted spaces spend their slots on high-weight determinants and leave out low-weight spin partners. The
+  cost shrinks with size. The uncompleted energies are lower but are not singlets, so they cannot be reported
+  as singlet results.
+- **Oracle-lane caveat.** The completed 7.8×10⁶ and 2.4×10⁷ singlets lie 0.67 and 0.90 mEh below HI-VQE, but they
+  were selected using the exact vector's coefficients. They show what a spin-safe space of that size can
+  reach. They are **not** a deployable result or a claim against HI-VQE.
+
+## WP0.3 control solves
+
+Shots drawn from the exact Phase-B state, seed 0 only, completed and solved cold (no teacher warm start).
+
+| Shots | Distinct | Completed dimension | Energy (Eh) | − exact (mEh) | − HI-VQE (mEh) | ⟨S²⟩ | Residual (Eh) |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 10⁵ | 13,862 | 207,774 | −116.5791091058 | 26.50 | +25.57 | 2×10⁻¹⁶ | 8.7×10⁻⁹ |
+| 10⁶ | 64,286 | 751,558 | −116.5960308036 | 9.58 | +8.65 | 2×10⁻¹⁶ | 7.7×10⁻⁹ |
+| 10⁷ | 243,591 | 2,269,427 | −116.6026645410 | 2.94 | +2.02 | 8×10⁻¹⁷ | 8.0×10⁻⁹ |
+
+All three are converged singlets. **Even perfect sampling of the exact answer does not reach HI-VQE at 10⁷ shots.**
+It is 2.9 mEh above exact, against 1.15 mEh for the top-10⁶ completed space of similar size. Sampling followed by
+completion is therefore not enough on its own. A competitive workflow also needs Hamiltonian-driven expansion
+from the sampled core, which is Arm A of the four-arm design. A circuit that only reproduces its teacher's
+distribution cannot beat this curve. The control used one seed; the counts above show < 1% seed-to-seed spread in
+distinct determinants, but the energy spread was not measured.
+
+## Costs and files
+
+| Job | Wall | Peak RSS | Solves |
 |---|---:|---:|---|
-| `truth_small` | 409767 | 2 | completed top 10⁶, 3×10⁶ vs uncompleted top-K at the same dimension |
-| `truth_large` | 409768 | 3 | completed top 10⁷ vs uncompleted top 23,946,713 |
-| `control` | 409769 | 1 | teacher-sampling control at 10⁵, 10⁶, 10⁷ shots, seed 0, cold start |
+| `truth_small` (NUMA 2) | 7.1 h | 12.3 GiB | 4 |
+| `truth_large` (NUMA 3) | 3.6 h | 15.9 GiB | 2 |
+| `control` (NUMA 1) | 7.5 h | 12.5 GiB | 3 |
 
-Completed spaces are solved with a 0.05 S² penalty (exact on an S²-invariant space). Uncompleted spaces are
-solved with no penalty. The physical energy, physical projected residual and ⟨S²⟩ are evaluated afterwards
-at zero penalty, and each state is checked against the Stage 1 tolerances (residual < 10⁻⁷ Eh,
-|S²| < 10⁻⁵). Truth-curve solves are warm-started from the teacher, which is allowed in the oracle lane and
-recorded. Control solves are not. About 60 s per Davidson iteration on 18 threads.
+About 60 s per Davidson iteration on 18 threads. Each iteration costs a full-grid sigma whatever the selected
+dimension, so small spaces are needlessly slow. 80–92 iterations for completed spaces and 144–209 for
+uncompleted or cold-started ones. Vectors (44–383 MB each) stay on the server in
+`~/phase0_scratch/out/solve_*/`; their hashes are in the `replay/` records. Code run is byte-identical to
+commit `a34d09a` plus `replay_masked_vector.py` (`code_sha256.txt`). The manifests record source paths through
+the scratch symlinks into `~/quantum_chemistry_main/results/`.

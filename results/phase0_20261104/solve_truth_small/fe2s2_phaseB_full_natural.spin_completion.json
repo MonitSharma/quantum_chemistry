@@ -1,0 +1,245 @@
+{
+ "manifest": "/home/hclau/phase0_scratch/out/teachers/fe2s2_phaseB_full_natural.json",
+ "teacher": "fe2s2_phaseB_full_natural",
+ "lane": "oracle",
+ "args": {
+  "manifest": "/home/hclau/phase0_scratch/out/teachers/fe2s2_phaseB_full_natural.json",
+  "out": "/home/hclau/phase0_scratch/out/solve_truth_small",
+  "selections": "top:1e6,top:3e6",
+  "solve": true,
+  "matched": true,
+  "penalty": 0.05,
+  "warm_start": "teacher",
+  "tol": 1e-08,
+  "maxsub": 12,
+  "save_vectors": true
+ },
+ "full_dimension": 240374016,
+ "rows": [
+  {
+   "selection": "top:1e6",
+   "selected_dimension": 1000000,
+   "selected_teacher_weight": 0.9982527017217856,
+   "completed_dimension": 2727183,
+   "completion_ratio": 2.727183,
+   "completed_teacher_weight": 0.9990465024450079,
+   "already_closed": false,
+   "n_patterns": 101399,
+   "by_open_count": {
+    "0": {
+     "patterns": 1653,
+     "per_pattern": 1
+    },
+    "2": {
+     "patterns": 8336,
+     "per_pattern": 2
+    },
+    "4": {
+     "patterns": 34460,
+     "per_pattern": 6
+    },
+    "6": {
+     "patterns": 38111,
+     "per_pattern": 20
+    },
+    "8": {
+     "patterns": 16525,
+     "per_pattern": 70
+    },
+    "10": {
+     "patterns": 2314,
+     "per_pattern": 252
+    }
+   },
+   "wall_s": 5.611755847930908,
+   "completed_solve": {
+    "dimension": 2727183,
+    "spin_closed": true,
+    "warm_start": true,
+    "solver": {
+     "iterations": 85,
+     "solved_operator_residual": 8.303318112058398e-09,
+     "solved_operator_eigenvalue_eh": -116.60446382490345,
+     "converged": true,
+     "penalty": 0.05,
+     "tol": 1e-08,
+     "maxsub": 12,
+     "wall_s": 5104.120235919952,
+     "n_sigma": 85,
+     "sigma_wall_s": 4059.0986897945404
+    },
+    "energy_eh": -116.60446382490343,
+    "physical_residual_eh": 8.215970978519405e-09,
+    "s2": 1.946776902814457e-17,
+    "warm_start_source": "teacher",
+    "lane": "oracle",
+    "overlap_with_teacher": 0.9993904515086985,
+    "vector": "/home/hclau/phase0_scratch/out/solve_truth_small/fe2s2_phaseB_full_natural.top_1e6.completed.npz",
+    "vector_sha256": "5f8c72b895a62099675dc27cad1e82895c6003c782727291eaaf1b8fd6a849ed",
+    "gate": {
+     "checks": {
+      "physical_residual": true,
+      "singlet": true,
+      "converged": true
+     },
+     "passed": true,
+     "tolerances": {
+      "residual_eh": 1e-07,
+      "s2": 1e-05
+     }
+    }
+   },
+   "matched_uncompleted_solve": {
+    "dimension": 2727183,
+    "spin_closed": false,
+    "warm_start": true,
+    "solver": {
+     "iterations": 161,
+     "solved_operator_residual": 9.34736889423231e-09,
+     "solved_operator_eigenvalue_eh": -116.60503192582998,
+     "converged": true,
+     "penalty": 0.0,
+     "tol": 1e-08,
+     "maxsub": 12,
+     "wall_s": 7496.469646453857,
+     "n_sigma": 161,
+     "sigma_wall_s": 7498.82425236702
+    },
+    "energy_eh": -116.60503192582992,
+    "physical_residual_eh": 9.347366709312173e-09,
+    "s2": 0.0018507793558830894,
+    "warm_start_source": "teacher",
+    "lane": "oracle",
+    "overlap_with_teacher": 0.9996727067919629,
+    "vector": "/home/hclau/phase0_scratch/out/solve_truth_small/fe2s2_phaseB_full_natural.top_1e6.matched.npz",
+    "vector_sha256": "824b6043258077f07e8b1a7d87444996b5bcf3103394882ad57abc0e3adfbe0f",
+    "selection": "top:2727183",
+    "gate": {
+     "checks": {
+      "physical_residual": true,
+      "singlet": false,
+      "converged": true
+     },
+     "passed": false,
+     "tolerances": {
+      "residual_eh": 1e-07,
+      "s2": 1e-05
+     }
+    }
+   }
+  },
+  {
+   "selection": "top:3e6",
+   "selected_dimension": 3000000,
+   "selected_teacher_weight": 0.9996189899311024,
+   "completed_dimension": 7846277,
+   "completion_ratio": 2.615425666666667,
+   "completed_teacher_weight": 0.9998151735310363,
+   "already_closed": false,
+   "n_patterns": 270760,
+   "by_open_count": {
+    "0": {
+     "patterns": 2447,
+     "per_pattern": 1
+    },
+    "2": {
+     "patterns": 19911,
+     "per_pattern": 2
+    },
+    "4": {
+     "patterns": 86888,
+     "per_pattern": 6
+    },
+    "6": {
+     "patterns": 106219,
+     "per_pattern": 20
+    },
+    "8": {
+     "patterns": 48220,
+     "per_pattern": 70
+    },
+    "10": {
+     "patterns": 7075,
+     "per_pattern": 252
+    }
+   },
+   "wall_s": 7.5739991664886475,
+   "completed_solve": {
+    "dimension": 7846277,
+    "spin_closed": true,
+    "warm_start": true,
+    "solver": {
+     "iterations": 85,
+     "solved_operator_residual": 8.068846710133813e-09,
+     "solved_operator_eigenvalue_eh": -116.60535123108188,
+     "converged": true,
+     "penalty": 0.05,
+     "tol": 1e-08,
+     "maxsub": 12,
+     "wall_s": 5140.313924312592,
+     "n_sigma": 85,
+     "sigma_wall_s": 3964.4326622486115
+    },
+    "energy_eh": -116.60535123108164,
+    "physical_residual_eh": 7.991793923785886e-09,
+    "s2": 1.5439996593682943e-17,
+    "warm_start_source": "teacher",
+    "lane": "oracle",
+    "overlap_with_teacher": 0.999888168528362,
+    "vector": "/home/hclau/phase0_scratch/out/solve_truth_small/fe2s2_phaseB_full_natural.top_3e6.completed.npz",
+    "vector_sha256": "4c1e30926841132ff456b1b8cf7b7b844781620c925ac9c7343bf7e5b757525a",
+    "gate": {
+     "checks": {
+      "physical_residual": true,
+      "singlet": true,
+      "converged": true
+     },
+     "passed": true,
+     "tolerances": {
+      "residual_eh": 1e-07,
+      "s2": 1e-05
+     }
+    }
+   },
+   "matched_uncompleted_solve": {
+    "dimension": 7846277,
+    "spin_closed": false,
+    "warm_start": true,
+    "solver": {
+     "iterations": 153,
+     "solved_operator_residual": 9.851652562431197e-09,
+     "solved_operator_eigenvalue_eh": -116.60549517950628,
+     "converged": true,
+     "penalty": 0.0,
+     "tol": 1e-08,
+     "maxsub": 12,
+     "wall_s": 7300.515481233597,
+     "n_sigma": 153,
+     "sigma_wall_s": 7158.246788024902
+    },
+    "energy_eh": -116.60549517950597,
+    "physical_residual_eh": 9.851651456125274e-09,
+    "s2": 0.00019699659828650122,
+    "warm_start_source": "teacher",
+    "lane": "oracle",
+    "overlap_with_teacher": 0.9999536391162127,
+    "vector": "/home/hclau/phase0_scratch/out/solve_truth_small/fe2s2_phaseB_full_natural.top_3e6.matched.npz",
+    "vector_sha256": "d7551cd6379c216604b8d99ffad24336d9879826f3f00230caeadd7c8dc7c7ee",
+    "selection": "top:7846277",
+    "gate": {
+     "checks": {
+      "physical_residual": true,
+      "singlet": false,
+      "converged": true
+     },
+     "passed": false,
+     "tolerances": {
+      "residual_eh": 1e-07,
+      "s2": 1e-05
+     }
+    }
+   }
+  }
+ ],
+ "wall_s": 25623.912705659866
+}
