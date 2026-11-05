@@ -1,6 +1,6 @@
 # Quantum programme: where we are and what comes next
 
-Last updated **5 November 2026, 10:45 server time**. This is the plain-language companion to the
+Last updated **5 November 2026, 11:20 server time**. This is the plain-language companion to the
 technical [plan](QUANTUM_PROGRAMME_PLAN.md) and the [Phase 0 records](../results/phase0_20261104/README.md).
 Update the "Waiting for" and "Checklist" sections whenever a job finishes or a gate is decided.
 
@@ -84,7 +84,12 @@ All three server jobs finished between 22:13 and 02:12 and every solve converged
   spaces use the old full-grid solver automatically.
 - [x] Control energies for seeds 1–4: the spread is tiny (0.0075 mEh standard deviation at 10⁷ shots). The bar a
   circuit must beat at 10⁷ shots is 2.94 mEh above exact.
-- [ ] Arm A baseline: sampled or top-K core plus Hamiltonian-driven expansion, then completion, at fixed final size
+- [x] Arm A expansion machinery: score outside configurations with the Hamiltonian and grow in spin-safe steps.
+  From a good starting set (10⁵ ideal shots of the exact answer) it reaches 1.31 mEh above exact at 2.27 million
+  configurations. Sampling alone needs 100 times more shots to reach only 2.94 mEh.
+- [ ] Deployable Arm A core: starting from a single determinant fails (74 mEh above exact). The fair classical
+  competitor needs a cheap multireference start, such as a low-bond-dimension DMRG sample, built without the
+  exact answer.
 - [ ] Teacher packages for N₂ and 4Fe–4S (convert the stored DMRG states)
 
 ### Phase 1: train real circuits in exact 2Fe–2S simulation (0 HQC)
@@ -113,10 +118,12 @@ All three server jobs finished between 22:13 and 02:12 and every solve converged
 
 ## Decisions that will come to you
 
-- **Now:** the fast solver and the control seeds are done. The remaining Phase 0 item is the Arm A baseline:
-  grow a sampled core with the Hamiltonian, then spin-complete it, at a fixed final size. It is the strongest
-  classical competitor, and every later quantum arm is measured against it. The recommendation is to build it
-  before Phase 1 circuits.
+- **Now:** Arm A shows that a good *starting set* is what decides the result. Expansion from a good start nearly
+  halves the error, while expansion from one determinant goes the wrong way. This is the exact place where
+  a quantum sampler could help, and it sets up the key fair comparison. The next step is a deployable
+  classical start, for example samples from a cheap low-bond-dimension DMRG run on 2Fe–2S. That gives the real
+  classical competitor (Arm A), and Phase 1 circuits then have to beat it. The recommendation is to do this before
+  training circuits.
 - After Phase 1: which circuit family to carry forward, based on cost quotes.
 - Before Phase 3 hardware: approval to spend HQC. The existing ceilings are 1,000 hardware and 5,500 emulator HQC.
 

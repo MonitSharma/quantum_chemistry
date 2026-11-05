@@ -1,0 +1,160 @@
+{
+ "teacher": "fe2s2_phaseB_full_natural",
+ "basis": "natural",
+ "core": "shots:1000000:0",
+ "core_dimension": 751558,
+ "lane": "oracle",
+ "args": {
+  "manifest": "/home/hclau/phase0_scratch/out/teachers/fe2s2_phaseB_full_natural.json",
+  "basis": "natural",
+  "core": "shots:1000000:0",
+  "targets": "2269851",
+  "growth": 2.0,
+  "penalty": 0.05,
+  "tol": 1e-08,
+  "out": "/home/hclau/phase0_scratch/out/arm_a",
+  "label": null
+ },
+ "method": "EN-scored spin-complete pattern growth, exact full-space residual",
+ "steps": [
+  {
+   "dimension": 751558,
+   "spin_closed": true,
+   "warm_start": false,
+   "solver": {
+    "iterations": 151,
+    "solved_operator_residual": 8.974566768983551e-09,
+    "solved_operator_eigenvalue_eh": -116.59603080361924,
+    "converged": true,
+    "penalty": 0.05,
+    "tol": 1e-08,
+    "maxsub": 30,
+    "wall_s": 29.63076615333557,
+    "n_sigma": 151,
+    "sigma_wall_s": 10.545166730880737
+   },
+   "backend": "detlist",
+   "nnz": 251942382,
+   "build_wall_s": 22.942665576934814,
+   "energy_eh": -116.59603080361923,
+   "physical_residual_eh": 8.35869025875567e-09,
+   "s2": 1.433896493415538e-16,
+   "pt2_en_eh": -0.006397664182393947,
+   "energy_plus_pt2_eh": -116.60242846780162,
+   "step_wall_s": 107.20843148231506,
+   "gap_to_exact_meh": 9.578316809580656,
+   "gap_to_hivqe_meh": 8.65129638077633,
+   "pt2_gap_to_exact_meh": 3.180652627193581,
+   "gate": {
+    "checks": {
+     "physical_residual": true,
+     "singlet": true,
+     "converged": true
+    },
+    "passed": true,
+    "tolerances": {
+     "residual_eh": 1e-07,
+     "s2": 1e-05
+    }
+   },
+   "growth": {
+    "patterns_added": 42776,
+    "determinants_added": 751522,
+    "candidate_patterns": 4359422,
+    "captured_score_fraction": 0.8468727764358472,
+    "grown_to": 1503080
+   }
+  },
+  {
+   "dimension": 1503080,
+   "spin_closed": true,
+   "warm_start": true,
+   "solver": {
+    "iterations": 76,
+    "solved_operator_residual": 9.24382612496408e-09,
+    "solved_operator_eigenvalue_eh": -116.60313049570505,
+    "converged": true,
+    "penalty": 0.05,
+    "tol": 1e-08,
+    "maxsub": 30,
+    "wall_s": 37.80848836898804,
+    "n_sigma": 76,
+    "sigma_wall_s": 17.268292903900146
+   },
+   "backend": "detlist",
+   "nnz": 811084348,
+   "build_wall_s": 45.45704507827759,
+   "energy_eh": -116.60313049570492,
+   "physical_residual_eh": 9.13720973231594e-09,
+   "s2": 2.0815131995306416e-17,
+   "pt2_en_eh": -0.0017776629007343646,
+   "energy_plus_pt2_eh": -116.60490815860565,
+   "step_wall_s": 136.42706537246704,
+   "gap_to_exact_meh": 2.4786247238921533,
+   "gap_to_hivqe_meh": 1.5516042950878273,
+   "pt2_gap_to_exact_meh": 0.7009618231563763,
+   "gate": {
+    "checks": {
+     "physical_residual": true,
+     "singlet": true,
+     "converged": true
+    },
+    "passed": true,
+    "tolerances": {
+     "residual_eh": 1e-07,
+     "s2": 1e-05
+    }
+   },
+   "growth": {
+    "patterns_added": 37695,
+    "determinants_added": 766771,
+    "candidate_patterns": 5267576,
+    "captured_score_fraction": 0.5460991170173108,
+    "grown_to": 2269851
+   }
+  },
+  {
+   "dimension": 2269851,
+   "spin_closed": true,
+   "warm_start": true,
+   "solver": {
+    "iterations": 73,
+    "solved_operator_residual": 9.509250660721562e-09,
+    "solved_operator_eigenvalue_eh": -116.60425763809644,
+    "converged": true,
+    "penalty": 0.05,
+    "tol": 1e-08,
+    "maxsub": 30,
+    "wall_s": 58.709946155548096,
+    "n_sigma": 73,
+    "sigma_wall_s": 26.805298566818237
+   },
+   "backend": "detlist",
+   "nnz": 1514836621,
+   "build_wall_s": 71.3789234161377,
+   "energy_eh": -116.60425763809646,
+   "physical_residual_eh": 9.36543226166647e-09,
+   "s2": 2.2664900689533223e-17,
+   "pt2_en_eh": -0.000978343606911722,
+   "energy_plus_pt2_eh": -116.60523598170337,
+   "step_wall_s": 183.6217942237854,
+   "final_for_target": 2269851,
+   "gap_to_exact_meh": 1.351482332353271,
+   "gap_to_hivqe_meh": 0.424461903548945,
+   "pt2_gap_to_exact_meh": 0.3731387254362062,
+   "gate": {
+    "checks": {
+     "physical_residual": true,
+     "singlet": true,
+     "converged": true
+    },
+    "passed": true,
+    "tolerances": {
+     "residual_eh": 1e-07,
+     "s2": 1e-05
+    }
+   }
+  }
+ ],
+ "wall_s": 481.3726382255554
+}

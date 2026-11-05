@@ -147,6 +147,57 @@ couplings per determinant. `make_operator(backend="auto")` therefore uses the CS
 budget, roughly 5×10⁶ determinants for 2Fe–2S, and falls back to the full grid above that. Records are in
 `bench_detlist/`.
 
+## Arm A: Hamiltonian-driven spin-complete expansion (5 November)
+
+`chemistry/spinsafe/expansion.py` and `scripts/phase0/arm_a_expansion.py` implement the baseline. The loop
+repeats four steps:
+
+1. Solve on the current spin-complete space.
+2. Take one full-grid sigma to get the exact residual on every outside determinant. This is affordable only
+   for 2Fe–2S; N₂ and 4Fe–4S will need a screened version.
+3. Score each outside determinant by its Epstein–Nesbet contribution.
+4. Add whole spatial patterns, best score per determinant first, doubling the size each step until the
+   target is reached.
+
+Every intermediate state was a singlet passing the gate. Results at the control sizes, in mEh, with the
+same-size sampling control (5-seed mean) for comparison:
+
+| Run | Lane | Core | Final dimension | E − exact | E − HI-VQE | E + PT2 − exact | Control at that size | Wall |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| canonical orbitals, HF core | deployable | 1 | 205,484 | 164.56 | +163.64 | 154.03 | 26.36 | |
+| | | | 747,505 | 93.73 | +92.81 | 82.08 | 9.58 | |
+| | | | 2,269,833 | 74.18 | +73.25 | 70.59 | 2.94 | 30 min |
+| natural orbitals, HF core | oracle | 252 | 205,459 | 114.21 | +113.29 | 104.09 | 26.36 | |
+| | | | 747,489 | 83.22 | +82.30 | 34.13 | 9.58 | |
+| | | | 2,269,840 | 2.41 | +1.48 | 0.67 | 2.94 | 22 min |
+| natural, 10⁵-shot core | oracle | 207,774 | 747,506 | 4.59 | +3.66 | 1.51 | 9.58 | |
+| | | | 2,269,841 | **1.305** | **+0.378** | 0.364 | 2.94 | 11 min |
+| natural, 10⁶-shot core | oracle | 751,558 | 2,269,851 | 1.352 | +0.425 | 0.373 | 2.94 | 8 min |
+
+What this establishes:
+
+- **Expansion is worth much more than extra shots.** Starting from the 10⁵-shot core and growing it with the
+  Hamiltonian reaches 1.31 mEh above exact at 2.27×10⁶ determinants. Sampling alone reaches 2.94 mEh at the
+  same size using 100 times as many shots, and the result is close to the oracle top-K selection (1.15 mEh
+  at 2.73×10⁶). A 10⁶-shot core gives no further gain (1.35 mEh). Past about 10⁵ shots, the quality of the
+  starting core matters more than the shot count.
+- **This greedy schedule fails from a single determinant.** From canonical Hartree–Fock it is still 74 mEh above
+  exact at 2.27×10⁶, and its PT2 correction (3.6 mEh) is far smaller than the gap. That indicates
+  growth into the wrong electronic basin, not slow convergence. From the natural-orbital HF determinant it
+  stays above 80 mEh up to 7.5×10⁵, then escapes to 2.4 mEh. This shows that this particular deterministic
+  schedule cannot find the multireference character of 2Fe–2S from one determinant. It is **not** a verdict on
+  tuned selected-CI methods, which converge 2Fe–2S with many more determinants and different selection.
+- **The deployable classical Arm A is therefore not yet strong.** No deployable run is near HI-VQE at this size.
+  The oracle-lane runs show that the missing ingredient is a good multireference core. That is precisely what a
+  quantum sampler is meant to supply, and it is also what a cheap classical teacher (low-M DMRG, CASSCF-type
+  references) can supply. The fair Arm A competitor must use the best such *deployable* core.
+- All energies are variational singlet Rayleigh quotients. The PT2 column is an estimate and is reported
+  separately.
+
+Peak memory reached 63 GiB for the canonical run on NUMA 2 (63 GiB free at launch). The full-grid residual,
+pattern ids and the CSR matrix together approach a node's capacity at 2.3×10⁶ determinants. Runs
+larger than this need one job per node or the screened residual.
+
 ## Costs and files
 
 | Job | Wall | Peak RSS | Solves |

@@ -159,3 +159,20 @@ def test_detlist_operator_matches_pyscf(system):
     _, _, rec2 = solve(system["h1"], system["eri"], NORB, NELEC, cm, system["ecore"], spin_closed=True, penalty=0.5,
                        tol=1e-10, backend="full")
     assert abs(rec["energy_eh"] - rec2["energy_eh"]) < 1e-10 and rec["backend"] == "detlist"
+
+
+def test_arm_a_expansion_reaches_fci_and_stays_spin_safe(system):
+    from chemistry.spinsafe.expansion import FullSpace, expand
+    fs = FullSpace(system["h1"], system["eri"], NORB, NELEC, system["ecore"])
+    core = fs.hf_mask()
+    assert core.sum() == 1
+    steps, mask = expand(fs, core, [60, 400], growth=2.0, penalty=0.5, tol=1e-10)
+    sizes = [r["dimension"] for r in steps]
+    assert all(b >= a for a, b in zip(sizes, sizes[1:]))
+    for r in steps:
+        assert abs(r["s2"]) < 1e-8 and r["physical_residual_eh"] < 1e-8
+        assert r["pt2_en_eh"] <= 1e-12
+    finals = [r for r in steps if "final_for_target" in r]
+    assert finals[0]["dimension"] <= 60
+    assert abs(finals[-1]["energy_eh"] - system["e_fci"]) < 1e-9 and abs(finals[-1]["pt2_en_eh"]) < 1e-12
+    assert completion.is_spin_closed(mask, fs.A, fs.B)
