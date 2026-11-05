@@ -1,0 +1,72 @@
+{
+ "bond_dim": 200,
+ "sweeps": 16,
+ "reorder": "fiedler",
+ "site_to_orbital": [
+  3,
+  2,
+  18,
+  17,
+  19,
+  16,
+  12,
+  13,
+  9,
+  10,
+  8,
+  5,
+  4,
+  6,
+  7,
+  1,
+  14,
+  11,
+  0,
+  15
+ ],
+ "dmrg_energy_eh": -116.52654710619193,
+ "csf_cutoff": 0.0001,
+ "n_csf": 314908,
+ "csf_weight": 0.9978350487170167,
+ "n_patterns_found": 151902,
+ "n_patterns_kept": 10471,
+ "kept_csf_weight": 0.9594801521487081,
+ "completed_dimension": 205484,
+ "completion": {
+  "n_patterns": 10471,
+  "by_open_count": {
+   "0": {
+    "patterns": 240,
+    "per_pattern": 1
+   },
+   "2": {
+    "patterns": 1323,
+    "per_pattern": 2
+   },
+   "4": {
+    "patterns": 3882,
+    "per_pattern": 6
+   },
+   "6": {
+    "patterns": 3716,
+    "per_pattern": 20
+   },
+   "8": {
+    "patterns": 1237,
+    "per_pattern": 70
+   },
+   "10": {
+    "patterns": 73,
+    "per_pattern": 252
+   }
+  }
+ },
+ "core": "/home/hclau/phase0_scratch/out/dmrg_core/dmrg_core_M200.npz",
+ "core_sha256": "2dbe8cf723a65854dc06f5557836df4b0eefa0b27b221cdbc11bb4b3c5d8d326",
+ "fcidump": "/home/hclau/phase0_scratch/repo2/results/qat_phase_b1_2fe2s2/hamiltonian/tracker_2fe2s_30e_20o_canonical.fcidump",
+ "fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+ "lane": "deployable",
+ "dmrg_wall_s": 45.70144057273865,
+ "extract_wall_s": 8.649610042572021,
+ "wall_s": 55.41158604621887
+}

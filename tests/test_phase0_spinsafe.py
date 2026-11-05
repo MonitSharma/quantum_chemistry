@@ -176,3 +176,39 @@ def test_arm_a_expansion_reaches_fci_and_stays_spin_safe(system):
     assert finals[0]["dimension"] <= 60
     assert abs(finals[-1]["energy_eh"] - system["e_fci"]) < 1e-9 and abs(finals[-1]["pt2_en_eh"]) < 1e-12
     assert completion.is_spin_closed(mask, fs.A, fs.B)
+
+
+def test_dmrg_core_patterns(system, tmp_path):
+    """Exact-M DMRG on the fixture: energy equals FCI and the kept patterns are valid, complete-able cores."""
+    pytest.importorskip("pyblock2")
+    import subprocess
+    import sys
+    out = tmp_path / "dmrg"
+    subprocess.run([sys.executable, "scripts/phase0/dmrg_core.py", system["fcidump"], "--bond-dims", "20",
+                    "--core-dim", "400", "--cutoff", "1e-6", "--sweeps", "8", "--threads", "2", "--out", str(out)],
+                   check=True)
+    rec = json.load(open(out / "dmrg_core_M20.json"))
+    assert abs(rec["dmrg_energy_eh"] - system["e_fci"]) < 1e-6
+    Z = np.load(out / "dmrg_core_M20.npz")
+    m = completion.mask_from_determinants(Z["alpha"], Z["beta"], system["A"], system["B"])
+    cm, _ = completion.complete_mask(m, system["A"], system["B"])
+    assert int(cm.sum()) == rec["completed_dimension"] <= 400
+    # every FCI determinant with weight above the cutoff lies in a kept pattern
+    big = np.abs(system["ci"]) > 1e-3
+    assert np.all(cm[big])
+
+
+def test_dmrg_natural_orbitals_match_fci(system, tmp_path):
+    pytest.importorskip("pyblock2")
+    import subprocess
+    import sys
+    out = tmp_path / "no"
+    subprocess.run([sys.executable, "scripts/phase0/dmrg_natural_orbitals.py", system["fcidump"], "--bond-dims", "20",
+                    "--threads", "2", "--out", str(out)], check=True)
+    rec = json.load(open(out / "dmrg_no_M20.json"))
+    assert abs(rec["dmrg_energy_eh"] - system["e_fci"]) < 1e-6 and abs(rec["pdm_trace"] - 6) < 1e-8
+    rdm = fci.direct_spin1.make_rdm1(system["ci"], NORB, NELEC)
+    assert np.allclose(np.sort(rec["occupations"])[::-1], np.sort(np.linalg.eigvalsh(rdm))[::-1], atol=1e-5)
+    D = fcidump.read(str(out / "dmrg_no_M20.fcidump"), verbose=0)
+    e, _ = fci.direct_spin1.kernel(D["H1"], ao2mo.restore(1, D["H2"], NORB), NORB, NELEC, ecore=D["ECORE"], tol=1e-12)
+    assert abs(e - system["e_fci"]) < 1e-9

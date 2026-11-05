@@ -1,0 +1,302 @@
+{
+ "teacher": "fe2s2_phaseB_full_natural",
+ "basis": "canonical",
+ "core": "file:/home/hclau/phase0_scratch/out/dmrg_core/dmrg_core_M50.npz",
+ "core_file": {
+  "path": "/home/hclau/phase0_scratch/out/dmrg_core/dmrg_core_M50.npz",
+  "sha256": "584731b5f66cd8a95f9f25f5af836699f71d7e48e85dd24fe71782a645a31556"
+ },
+ "core_dimension": 205435,
+ "lane": "deployable",
+ "args": {
+  "manifest": "/home/hclau/phase0_scratch/out/teachers/fe2s2_phaseB_full_natural.json",
+  "basis": "canonical",
+  "core": "file:/home/hclau/phase0_scratch/out/dmrg_core/dmrg_core_M50.npz",
+  "targets": "747507,2269851",
+  "growth": 2.0,
+  "penalty": 0.05,
+  "tol": 1e-08,
+  "out": "/home/hclau/phase0_scratch/out/arm_a_dmrg",
+  "label": null
+ },
+ "method": "EN-scored spin-complete pattern growth, exact full-space residual",
+ "steps": [
+  {
+   "dimension": 205435,
+   "spin_closed": true,
+   "warm_start": false,
+   "solver": {
+    "iterations": 90,
+    "solved_operator_residual": 9.660467039247313e-09,
+    "solved_operator_eigenvalue_eh": -116.48931978170941,
+    "converged": true,
+    "penalty": 0.05,
+    "tol": 1e-08,
+    "maxsub": 30,
+    "wall_s": 5.024676561355591,
+    "n_sigma": 90,
+    "sigma_wall_s": 2.2216992378234863
+   },
+   "backend": "detlist",
+   "nnz": 102310015,
+   "build_wall_s": 7.3022990226745605,
+   "energy_eh": -116.4893197817095,
+   "physical_residual_eh": 9.572514747275642e-09,
+   "s2": 2.1024304165025943e-17,
+   "pt2_en_eh": -0.022536090561666,
+   "energy_plus_pt2_eh": -116.51185587227117,
+   "step_wall_s": 65.29370999336243,
+   "gap_to_exact_meh": 116.28933871931224,
+   "gap_to_hivqe_meh": 115.36231829050791,
+   "pt2_gap_to_exact_meh": 93.75324815763975,
+   "gate": {
+    "checks": {
+     "physical_residual": true,
+     "singlet": true,
+     "converged": true
+    },
+    "passed": true,
+    "tolerances": {
+     "residual_eh": 1e-07,
+     "s2": 1e-05
+    }
+   },
+   "growth": {
+    "patterns_added": 19435,
+    "determinants_added": 205433,
+    "candidate_patterns": 1890526,
+    "captured_score_fraction": 0.7490806675064922,
+    "grown_to": 410868
+   }
+  },
+  {
+   "dimension": 410868,
+   "spin_closed": true,
+   "warm_start": true,
+   "solver": {
+    "iterations": 70,
+    "solved_operator_residual": 8.683802446413306e-09,
+    "solved_operator_eigenvalue_eh": -116.51621242983646,
+    "converged": true,
+    "penalty": 0.05,
+    "tol": 1e-08,
+    "maxsub": 30,
+    "wall_s": 9.578789234161377,
+    "n_sigma": 70,
+    "sigma_wall_s": 5.302121639251709
+   },
+   "backend": "detlist",
+   "nnz": 266900196,
+   "build_wall_s": 14.036701440811157,
+   "energy_eh": -116.51621242983641,
+   "physical_residual_eh": 8.591506773500961e-09,
+   "s2": 1.3377983342036639e-17,
+   "pt2_en_eh": -0.010724277189477856,
+   "energy_plus_pt2_eh": -116.5269367070259,
+   "step_wall_s": 76.56164121627808,
+   "gap_to_exact_meh": 89.39669059239463,
+   "gap_to_hivqe_meh": 88.46967016359031,
+   "pt2_gap_to_exact_meh": 78.67241340291287,
+   "gate": {
+    "checks": {
+     "physical_residual": true,
+     "singlet": true,
+     "converged": true
+    },
+    "passed": true,
+    "tolerances": {
+     "residual_eh": 1e-07,
+     "s2": 1e-05
+    }
+   },
+   "growth": {
+    "patterns_added": 23883,
+    "determinants_added": 336635,
+    "candidate_patterns": 3153177,
+    "captured_score_fraction": 0.5606778665730476,
+    "grown_to": 747503
+   }
+  },
+  {
+   "dimension": 747503,
+   "spin_closed": true,
+   "warm_start": true,
+   "solver": {
+    "iterations": 70,
+    "solved_operator_residual": 9.870594965738716e-09,
+    "solved_operator_eigenvalue_eh": -116.52410407985205,
+    "converged": true,
+    "penalty": 0.05,
+    "tol": 1e-08,
+    "maxsub": 30,
+    "wall_s": 19.078569650650024,
+    "n_sigma": 70,
+    "sigma_wall_s": 11.21573281288147
+   },
+   "backend": "detlist",
+   "nnz": 586845677,
+   "build_wall_s": 26.470721006393433,
+   "energy_eh": -116.52410407985214,
+   "physical_residual_eh": 9.74834190355483e-09,
+   "s2": 2.1695203284798285e-17,
+   "pt2_en_eh": -0.006994729041102429,
+   "energy_plus_pt2_eh": -116.53109880889323,
+   "step_wall_s": 98.87458109855652,
+   "final_for_target": 747507,
+   "gap_to_exact_meh": 81.50504057667263,
+   "gap_to_hivqe_meh": 80.5780201478683,
+   "pt2_gap_to_exact_meh": 74.51031153557608,
+   "gate": {
+    "checks": {
+     "physical_residual": true,
+     "singlet": true,
+     "converged": true
+    },
+    "passed": true,
+    "tolerances": {
+     "residual_eh": 1e-07,
+     "s2": 1e-05
+    }
+   }
+  },
+  {
+   "dimension": 747503,
+   "spin_closed": true,
+   "warm_start": true,
+   "solver": {
+    "iterations": 1,
+    "solved_operator_residual": 9.870595200624769e-09,
+    "solved_operator_eigenvalue_eh": -116.52410407985215,
+    "converged": true,
+    "penalty": 0.05,
+    "tol": 1e-08,
+    "maxsub": 30,
+    "wall_s": 0.005459785461425781,
+    "n_sigma": 1,
+    "sigma_wall_s": 0.14122486114501953
+   },
+   "backend": "detlist",
+   "nnz": 586845677,
+   "build_wall_s": 26.456233501434326,
+   "energy_eh": -116.52410407985214,
+   "physical_residual_eh": 9.74834190355483e-09,
+   "s2": 2.1695203284798285e-17,
+   "pt2_en_eh": -0.006994729041102431,
+   "energy_plus_pt2_eh": -116.53109880889323,
+   "step_wall_s": 79.74614334106445,
+   "gap_to_exact_meh": 81.50504057667263,
+   "gap_to_hivqe_meh": 80.5780201478683,
+   "pt2_gap_to_exact_meh": 74.51031153557608,
+   "gate": {
+    "checks": {
+     "physical_residual": true,
+     "singlet": true,
+     "converged": true
+    },
+    "passed": true,
+    "tolerances": {
+     "residual_eh": 1e-07,
+     "s2": 1e-05
+    }
+   },
+   "growth": {
+    "patterns_added": 45091,
+    "determinants_added": 747489,
+    "candidate_patterns": 3989809,
+    "captured_score_fraction": 0.5973046013256967,
+    "grown_to": 1494992
+   }
+  },
+  {
+   "dimension": 1494992,
+   "spin_closed": true,
+   "warm_start": true,
+   "solver": {
+    "iterations": 82,
+    "solved_operator_residual": 9.529864063918798e-09,
+    "solved_operator_eigenvalue_eh": -116.52958686465722,
+    "converged": true,
+    "penalty": 0.05,
+    "tol": 1e-08,
+    "maxsub": 30,
+    "wall_s": 49.05342745780945,
+    "n_sigma": 82,
+    "sigma_wall_s": 27.800947189331055
+   },
+   "backend": "detlist",
+   "nnz": 1536559814,
+   "build_wall_s": 56.74576807022095,
+   "energy_eh": -116.52958686465719,
+   "physical_residual_eh": 9.391420039505889e-09,
+   "s2": 1.8289373185691568e-17,
+   "pt2_en_eh": -0.004409204508540041,
+   "energy_plus_pt2_eh": -116.53399606916572,
+   "step_wall_s": 159.614901304245,
+   "gap_to_exact_meh": 76.02225577161903,
+   "gap_to_hivqe_meh": 75.0952353428147,
+   "pt2_gap_to_exact_meh": 71.61305126308548,
+   "gate": {
+    "checks": {
+     "physical_residual": true,
+     "singlet": true,
+     "converged": true
+    },
+    "passed": true,
+    "tolerances": {
+     "residual_eh": 1e-07,
+     "s2": 1e-05
+    }
+   },
+   "growth": {
+    "patterns_added": 42434,
+    "determinants_added": 774855,
+    "candidate_patterns": 4854183,
+    "captured_score_fraction": 0.46876379119037165,
+    "grown_to": 2269847
+   }
+  },
+  {
+   "dimension": 2269847,
+   "spin_closed": true,
+   "warm_start": true,
+   "solver": {
+    "iterations": 88,
+    "solved_operator_residual": 8.691453395612975e-09,
+    "solved_operator_eigenvalue_eh": -116.53216324058731,
+    "converged": true,
+    "penalty": 0.05,
+    "tol": 1e-08,
+    "maxsub": 30,
+    "wall_s": 97.26228260993958,
+    "n_sigma": 88,
+    "sigma_wall_s": 57.91556239128113
+   },
+   "backend": "detlist",
+   "nnz": 2721679613,
+   "build_wall_s": 90.54614305496216,
+   "energy_eh": -116.53216324058745,
+   "physical_residual_eh": 8.578080792238128e-09,
+   "s2": 1.2631090956575269e-17,
+   "pt2_en_eh": -0.0031921027308456445,
+   "energy_plus_pt2_eh": -116.5353553433183,
+   "step_wall_s": 242.48163485527039,
+   "final_for_target": 2269851,
+   "gap_to_exact_meh": 73.44587984135842,
+   "gap_to_hivqe_meh": 72.5188594125541,
+   "pt2_gap_to_exact_meh": 70.25377711050851,
+   "gate": {
+    "checks": {
+     "physical_residual": true,
+     "singlet": true,
+     "converged": true
+    },
+    "passed": true,
+    "tolerances": {
+     "residual_eh": 1e-07,
+     "s2": 1e-05
+    }
+   }
+  }
+ ],
+ "wall_s": 772.1596496105194
+}

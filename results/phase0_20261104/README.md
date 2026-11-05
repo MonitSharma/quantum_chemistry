@@ -194,6 +194,81 @@ What this establishes:
 - All energies are variational singlet Rayleigh quotients. The PT2 column is an estimate and is reported
   separately.
 
+### Deployable cores from cheap DMRG (5 November)
+
+`scripts/phase0/dmrg_core.py` runs a fresh SU(2) block2 DMRG on the canonical FCIDUMP (Fiedler ordering,
+16 sweeps, random start). It reduces the MPS configurations above |c| = 10⁻⁴ to spatial patterns, ranks them
+by weight, and keeps patterns until the completed core reaches about 205,000 determinants (the 10⁵-shot core
+size). Only the Hamiltonian is used, so this is the deployable lane. Arm A then grows each core in canonical orbitals.
+
+| DMRG M | DMRG energy − exact (mEh) | DMRG time | Core patterns kept | Exact-state weight in core* | Arm A at 747,507 | Arm A at 2,269,851 | E + PT2 at 2.27×10⁶ |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 50 | 126.94 | 24 s | 12,020 | 0.013 | 81.51 | 73.45 | 70.25 |
+| 100 | 95.71 | 34 s | 11,276 | 0.058 | 81.22 | 73.44 | 70.25 |
+| 200 | 79.06 | 56 s | 10,471 | 0.087 | 81.16 | 73.43 | 70.24 |
+| *reference*: canonical HF core | — | — | 1 | 0.000 | 93.73 | 74.18 | 70.59 |
+| *reference*: 10⁵ shots of exact, natural orbitals | — | — | — | 0.965 | 4.59 | 1.31 | 0.36 |
+
+\*Diagnostic only (`dmrg_core/core_weight_check.*`), computed afterwards from the exact canonical vector and not
+used by the runs. In canonical orbitals the exact state's largest determinant weight is only 0.005, and its own
+top patterns at a similar size hold 0.80.
+
+What this establishes:
+
+- **All deployable canonical-orbital runs converge to the same wrong state**, about 73.4 mEh above exact at 2.27×10⁶.
+  PT2 recovers only about 3 mEh, and the cores hold 1–9% of the true ground state's weight. Improving the core from
+  M = 50 to M = 200 changes the end point by only 0.02 mEh. The expansion is following a different, higher-lying
+  singlet, not converging slowly toward the ground state. The low-M DMRG energies (79–127 mEh above exact) show
+  that DMRG at M ≤ 200 in these orbitals finds the same wrong region.
+- **Orbitals decide the deployable result.** The same expansion in natural orbitals reaches 2.4 mEh from a single
+  determinant, but those orbitals came from the exact answer. A fair deployable Arm A needs orbitals that are
+  good for this state *and* obtained without the exact answer. Candidates are natural orbitals of a moderately
+  converged DMRG (the repository's M = 1000–4000 production runs exist), or localized orbitals.
+- This is a negative result for **this cheap recipe**, not for classical methods. Converged DMRG reaches the exact
+  energy, and the strong deployable competitor has to be built with a better start.
+
+### Deployable Arm A in DMRG natural orbitals (5 November)
+
+`scripts/phase0/dmrg_natural_orbitals.py` runs a fresh SU(2) DMRG on the canonical FCIDUMP with a ramped schedule
+(M = 100 → 250 → M, noise 10⁻⁴ → 0, Fiedler ordering). It takes the spin-summed 1-RDM, maps it from site to
+orbital order and diagonalizes it, then writes U and the rotated FCIDUMP. Arm A then runs in that basis
+(`--basis file:`), starting from the HF determinant or from a cheap M = 100 DMRG core computed in the same
+basis. Only the FCIDUMP is used: **deployable lane**.
+
+| NO source | DMRG energy − exact | DMRG time | Start | Arm A at 747,507 | Arm A at 2,269,851 | − HI-VQE | E + PT2 − exact | Arm A wall |
+|---|---:|---:|---|---:|---:|---:|---:|---:|
+| DMRG M = 250 | 75.71 mEh | 50 s | HF (252) | 75.30 | 70.46 | +69.53 | 68.85 | 22 min |
+| | | | DMRG core | 9.48 | 3.54 | +2.61 | 1.32 | 12 min |
+| DMRG M = 500 | **2.71 mEh** | 3.5 min | HF (252) | 4.25 | **1.281** | **+0.354** | 0.378 | 20 min |
+| | | | DMRG core | 4.38 | 1.285 | +0.358 | 0.380 | 11 min |
+| *oracle reference*: exact NOs, 10⁵-shot core | — | — | 207,774 | 4.59 | 1.305 | +0.378 | 0.364 | 11 min |
+| *control*: 10⁷ ideal shots | — | — | — | — | 2.938 | +2.01 | — | — |
+
+Diagnostics (oracle, afterwards; `dmrg_no/no_diagnostic.*`). The exact record lists occupations per spin;
+×2 gives the comparison.
+- M = 500 natural orbitals match the exact ones closely. The smallest principal-angle cosine between the
+  15-orbital occupied spans is 0.9998, and the occupations agree (frontier 1.45 against 2×0.734 = 1.47). The cheap
+  core holds 0.970 of the exact state.
+- M = 250 converged to the wrong region again (cosine 0.07). Its HF start fails exactly like canonical HF.
+  Yet the cheap DMRG core in that basis holds 0.951 of the exact state, and Arm A recovers to 3.5 mEh.
+
+What this establishes:
+
+- **A strong, cheap, deployable classical Arm A exists**: 3.5 min of DMRG plus 11–20 min of expansion reaches
+  1.28 mEh above exact at 2.27×10⁶ determinants. That is 0.35 mEh short of HI-VQE, slightly *better* than the
+  oracle 10⁵-shot core, and 2.3 times closer to exact than ideal sampling at 10⁷ shots. All states are
+  gate-passing singlets.
+- **In good orbitals the starting set barely matters.** HF and a 205,000-determinant DMRG core end within
+  0.004 mEh of each other. The starting set mattered only when the orbitals were wrong.
+- **Implication for the quantum arms.** At this size, a quantum sampler cannot add value by supplying a better
+  starting set once good orbitals are available, because Arm A already finds the same space from one
+  determinant. A quantum contribution has to come elsewhere: smaller final spaces, cases where
+  the full-space residual used here is unavailable (N₂ and 4Fe–4S, where Arm A must be screened), or cases
+  where cheap classical orbitals are wrong, as at M = 250. These are the comparisons Phase 1 should target.
+- The record target is still open. Every deployable result at 2.27×10⁶ is above HI-VQE. The oracle top-K
+  ladder crossed it at 7.8×10⁶, so a deployable crossing needs spaces above the current CSR memory budget
+  (full-grid backend, or one job per node).
+
 Peak memory reached 63 GiB for the canonical run on NUMA 2 (63 GiB free at launch). The full-grid residual,
 pattern ids and the CSR matrix together approach a node's capacity at 2.3×10⁶ determinants. Runs
 larger than this need one job per node or the screened residual.

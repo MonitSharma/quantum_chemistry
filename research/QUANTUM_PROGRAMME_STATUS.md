@@ -1,6 +1,6 @@
 # Quantum programme: where we are and what comes next
 
-Last updated **5 November 2026, 11:20 server time**. This is the plain-language companion to the
+Last updated **5 November 2026, 13:30 server time**. This is the plain-language companion to the
 technical [plan](QUANTUM_PROGRAMME_PLAN.md) and the [Phase 0 records](../results/phase0_20261104/README.md).
 Update the "Waiting for" and "Checklist" sections whenever a job finishes or a gate is decided.
 
@@ -87,9 +87,16 @@ All three server jobs finished between 22:13 and 02:12 and every solve converged
 - [x] Arm A expansion machinery: score outside configurations with the Hamiltonian and grow in spin-safe steps.
   From a good starting set (10⁵ ideal shots of the exact answer) it reaches 1.31 mEh above exact at 2.27 million
   configurations. Sampling alone needs 100 times more shots to reach only 2.94 mEh.
-- [ ] Deployable Arm A core: starting from a single determinant fails (74 mEh above exact). The fair classical
-  competitor needs a cheap multireference start, such as a low-bond-dimension DMRG sample, built without the
-  exact answer.
+- [x] Tried a deployable start from cheap DMRG (M = 50–200, under 1 minute each). It fails the same way as a
+  single determinant: everything lands about 73 mEh above exact, on a different electronic state. The cheap
+  starts hold only 1–9% of the true ground state, because in the original (canonical) orbitals the true state
+  is extremely spread out.
+- [x] Deployable Arm A with DMRG natural orbitals: **works.** A fresh DMRG at M = 500 (3.5 min) gives orbitals
+  almost identical to the exact ones. Arm A in that basis reaches 1.28 mEh above exact at 2.27 million
+  configurations in about 20 min, without the exact answer. That is 0.35 mEh short of HI-VQE and better than
+  every sampling result so far.
+- [ ] Deployable run at larger size (about 8 million configurations) to try to cross HI-VQE with a clean singlet
+  (needs more memory per job)
 - [ ] Teacher packages for N₂ and 4Fe–4S (convert the stored DMRG states)
 
 ### Phase 1: train real circuits in exact 2Fe–2S simulation (0 HQC)
@@ -118,12 +125,13 @@ All three server jobs finished between 22:13 and 02:12 and every solve converged
 
 ## Decisions that will come to you
 
-- **Now:** Arm A shows that a good *starting set* is what decides the result. Expansion from a good start nearly
-  halves the error, while expansion from one determinant goes the wrong way. This is the exact place where
-  a quantum sampler could help, and it sets up the key fair comparison. The next step is a deployable
-  classical start, for example samples from a cheap low-bond-dimension DMRG run on 2Fe–2S. That gives the real
-  classical competitor (Arm A), and Phase 1 circuits then have to beat it. The recommendation is to do this before
-  training circuits.
+- **Now:** Phase 0 is complete, and the classical competitor is strong: good orbitals plus expansion find the
+  right space even from one determinant. So on 2Fe–2S at this size, a quantum sampler can't help just by giving
+  a better starting set. Two directions remain:
+  (a) push the deployable classical result past HI-VQE at about 8 million configurations, a clean classical
+  record attempt; or
+  (b) start Phase 1, aiming the circuits where the classical route is weak: smaller final spaces, N₂ and
+  4Fe–4S (where the exact residual trick is unavailable), and bad-orbital cases.
 - After Phase 1: which circuit family to carry forward, based on cost quotes.
 - Before Phase 3 hardware: approval to spend HQC. The existing ceilings are 1,000 hardware and 5,500 emulator HQC.
 

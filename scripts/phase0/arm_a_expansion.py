@@ -22,8 +22,8 @@ import numpy as np  # noqa: E402
 from chemistry.spinsafe import completion  # noqa: E402
 from chemistry.spinsafe.expansion import FullSpace, expand  # noqa: E402
 from chemistry.spinsafe.workflow import Context, gate, log, write_json  # noqa: E402
-from chemistry.teacher.hamiltonian import load_fcidump, teacher_hamiltonian  # noqa: E402
-from chemistry.teacher.package import load_teacher  # noqa: E402
+from chemistry.teacher.hamiltonian import load_fcidump, rotate, teacher_hamiltonian  # noqa: E402
+from chemistry.teacher.package import load_teacher, sha256_file  # noqa: E402
 
 E_EXACT = -116.60560912042881
 E_HIVQE = -116.6046821
@@ -32,7 +32,8 @@ E_HIVQE = -116.6046821
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("manifest")
-    ap.add_argument("--basis", choices=["canonical", "natural"], required=True)
+    ap.add_argument("--basis", required=True,
+                    help="canonical | natural (teacher NOs, oracle) | file:<npz with U> (e.g. dmrg_natural_orbitals.py)")
     ap.add_argument("--core", default="hf")
     ap.add_argument("--targets", required=True, help="comma list of final dimensions")
     ap.add_argument("--growth", type=float, default=2.0)
@@ -44,25 +45,49 @@ def main():
     t0 = time.time()
     os.makedirs(a.out, exist_ok=True)
     T = load_teacher(a.manifest)
+    basis_record = None
+    core_sha_expected = T.fcidump_sha256
     if a.basis == "natural":
         h, g, ecore, _ = teacher_hamiltonian(T)
     else:
-        if a.core != "hf":
+        if not (a.core == "hf" or a.core.startswith("file:")):
             raise SystemExit("teacher cores live in the natural basis; use --basis natural")
         H = load_fcidump(T.fcidump, T.fcidump_sha256)
         h, g, ecore = H["h1"], H["eri"], H["ecore"]
-    lane = "deployable" if (a.basis == "canonical" and a.core == "hf") else "oracle"
+        if a.basis.startswith("file:"):
+            Zb = np.load(a.basis[5:])
+            if str(Zb["fcidump_sha256"]) != T.fcidump_sha256:
+                raise SystemExit("basis file was built from a different FCIDUMP")
+            U = np.asarray(Zb["U"])
+            h, g = rotate(H, U)
+            core_sha_expected = str(Zb["rotated_fcidump_sha256"])
+            basis_record = dict(path=os.path.abspath(a.basis[5:]), sha256=sha256_file(a.basis[5:]),
+                                rotated_fcidump_sha256=core_sha_expected)
+        elif a.basis != "canonical":
+            raise SystemExit("unknown basis")
+    deployable_core = a.core == "hf" or a.core.startswith("file:")
+    lane = "deployable" if (a.basis != "natural" and deployable_core) else "oracle"
     fs = FullSpace(h, g, T.norb, T.nelec, ecore)
+    core_record = None
     if a.core == "hf":
         core = fs.hf_mask()
+    elif a.core.startswith("file:"):
+        # a determinant file in the run's orbitals (e.g. scripts/phase0/dmrg_core.py); completed here
+        Z = np.load(a.core[5:])
+        if str(Z["fcidump_sha256"]) != core_sha_expected:
+            raise SystemExit("core file was built from a different FCIDUMP / orbital basis")
+        m = completion.mask_from_determinants(Z["alpha"], Z["beta"], fs.A, fs.B)
+        core, _ = completion.complete_mask(m, fs.A, fs.B)
+        core_record = dict(path=os.path.abspath(a.core[5:]), sha256=sha256_file(a.core[5:]))
     else:
         ctx = Context(T, h, g, ecore)
         m = ctx.mask(a.core)
         core, _ = completion.complete_mask(m, ctx.A, ctx.B)
         del ctx
-    label = a.label or f"{a.basis}_{a.core.replace(':', '_')}"
+    btag = os.path.splitext(os.path.basename(a.basis))[0] if a.basis.startswith('file:') else a.basis
+    label = a.label or f"{btag}_{os.path.splitext(os.path.basename(a.core))[0] if a.core.startswith('file:') else a.core.replace(':', '_')}"
     out = os.path.join(a.out, f"arm_a_{label}.json")
-    report = dict(teacher=T.name, basis=a.basis, core=a.core, core_dimension=int(core.sum()), lane=lane,
+    report = dict(teacher=T.name, basis=a.basis, core=a.core, core_file=core_record, basis_file=basis_record, core_dimension=int(core.sum()), lane=lane,
                   args=vars(a), method="EN-scored spin-complete pattern growth, exact full-space residual", steps=[])
 
     def on_step(rec):
