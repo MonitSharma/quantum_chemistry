@@ -121,18 +121,76 @@ def davidson(op, x0=None, penalty=0.0, tol=1e-8, maxit=400, maxsub=16, keep=3, l
                    n_sigma=op.n_sigma, sigma_wall_s=op.t_sigma)
 
 
-def solve(h1, eri, norb, nelec, mask, ecore=0.0, *, spin_closed, penalty=0.0, x0_full=None, log=None, **kw):
+class DetListHamiltonian(MaskedHamiltonian):
+    """P H P and P S^2 P as explicit CSR matrices over the masked determinants (chemistry/spinsafe/detlist.py).
+
+    Cost per product scales with the number of stored couplings, not with the full grid. Same
+    interface as MaskedHamiltonian; ``idx`` indexes the full grid. Raises MemoryError when the matrices
+    would exceed ``max_bytes``.
+    """
+
+    def __init__(self, h1, eri, norb, nelec, mask, ecore=0.0, max_bytes=None):
+        from pyscf.fci import cistring
+        from chemistry.spinsafe import detlist
+        self.norb, self.nelec, self.ecore = norb, tuple(nelec), float(ecore)
+        self.shape = mask.shape
+        A = np.asarray(cistring.make_strings(range(norb), self.nelec[0]), np.int64)
+        B = A if self.nelec[1] == self.nelec[0] else np.asarray(cistring.make_strings(range(norb), self.nelec[1]),
+                                                                np.int64)
+        self.idx, dets = detlist.determinants_from_mask(mask, A, B, norb)
+        self.dim = int(self.idx.size)
+        t = time.time()
+        self.H = detlist.build(self.idx, dets, norb, h1, eri, A, B, mask.shape, 0, max_bytes)
+        self.S2 = detlist.build(self.idx, dets, norb, h1, eri, A, B, mask.shape, 1, max_bytes)
+        self.t_build = time.time() - t
+        self.hdiag = self.H.diagonal()
+        self.n_sigma = 0
+        self.t_sigma = 0.0
+
+    def h(self, x):
+        t = time.time()
+        y = self.H.matvec(x)
+        self.n_sigma += 1
+        self.t_sigma += time.time() - t
+        return y
+
+    def ss(self, x):
+        return self.S2.matvec(x)
+
+
+def make_operator(h1, eri, norb, nelec, mask, ecore=0.0, backend="auto", max_bytes=64 * 2 ** 30):
+    """``full``: MaskedHamiltonian (one full-grid sigma per product). ``detlist``: DetListHamiltonian.
+    ``auto``: detlist when its matrices fit in ``max_bytes``, otherwise full."""
+    op = None
+    if backend in ("auto", "detlist"):
+        try:
+            op = DetListHamiltonian(h1, eri, norb, nelec, mask, ecore, max_bytes=max_bytes)
+            backend = "detlist"
+        except MemoryError:
+            if backend == "detlist":
+                raise
+            backend = "full"
+    if op is None:
+        op = MaskedHamiltonian(h1, eri, norb, nelec, mask, ecore)
+    op.backend = backend
+    return op
+
+
+def solve(h1, eri, norb, nelec, mask, ecore=0.0, *, spin_closed, penalty=0.0, x0_full=None, log=None,
+          backend="auto", **kw):
     """Solve on a mask and return (compressed vector, record). ``spin_closed`` must be stated by the
     caller (from ``completion.is_spin_closed`` or by construction)."""
     if penalty and not spin_closed:
         raise ValueError("a spin penalty on a mask that is not configuration complete biases the physical state")
-    op = MaskedHamiltonian(h1, eri, norb, nelec, mask, ecore)
+    op = make_operator(h1, eri, norb, nelec, mask, ecore, backend)
     x0 = None
     if x0_full is not None:
         x0 = np.asarray(x0_full).ravel()[op.idx].copy()
         if np.linalg.norm(x0) == 0:
             x0 = None
     x, info = davidson(op, x0=x0, penalty=penalty, log=log, **kw)
-    rec = dict(dimension=op.dim, spin_closed=bool(spin_closed), warm_start=x0 is not None, solver=info)
+    rec = dict(dimension=op.dim, spin_closed=bool(spin_closed), warm_start=x0 is not None, solver=info,
+               backend=op.backend, nnz=getattr(getattr(op, "H", None), "nnz", None),
+               build_wall_s=getattr(op, "t_build", None))
     rec.update(op.diagnostics(x))
     return x, op, rec

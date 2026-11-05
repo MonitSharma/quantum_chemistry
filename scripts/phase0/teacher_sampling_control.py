@@ -31,6 +31,8 @@ def main():
     ap.add_argument("--penalty", type=float, default=0.05)
     ap.add_argument("--tol", type=float, default=1e-8)
     ap.add_argument("--maxsub", type=int, default=12)
+    ap.add_argument("--keep", type=int, default=3, help="vectors kept on Davidson restart")
+    ap.add_argument("--backend", choices=["auto", "full", "detlist"], default="auto")
     a = ap.parse_args()
     t0 = time.time()
     os.makedirs(a.out, exist_ok=True)
@@ -51,7 +53,7 @@ def main():
             if a.solve and (solve_set is None or shots in solve_set):
                 # never warm-started from the teacher: the control may only use what the shots supply
                 rec["completed_solve"] = s = run_solve(ctx, cm, spin_closed=True, penalty=a.penalty, warm_start="none",
-                                                       tol=a.tol, maxsub=a.maxsub, label=spec)
+                                                       tol=a.tol, maxsub=a.maxsub, keep=a.keep, backend=a.backend, label=spec)
                 s["gate"] = gate(s)
                 write_json(out, report)
     report["wall_s"] = time.time() - t0

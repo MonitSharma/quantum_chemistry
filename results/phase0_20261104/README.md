@@ -108,8 +108,44 @@ All three are converged singlets. **Even perfect sampling of the exact answer do
 It is 2.9 mEh above exact, against 1.15 mEh for the top-10⁶ completed space of similar size. Sampling followed by
 completion is therefore not enough on its own. A competitive workflow also needs Hamiltonian-driven expansion
 from the sampled core, which is Arm A of the four-arm design. A circuit that only reproduces its teacher's
-distribution cannot beat this curve. The control used one seed; the counts above show < 1% seed-to-seed spread in
-distinct determinants, but the energy spread was not measured.
+distribution cannot beat this curve.
+
+**Seed spread (5 November).** Seeds 1–4 were solved with the fast backend (16 min for all twelve) and combined
+with seed 0. All 15 states are converged singlets that pass the gate (⟨S²⟩ ≤ 3×10⁻¹⁶, residual ≤ 9.1×10⁻⁹ Eh).
+Records are in `control_seeds_detlist/` and `bench_detlist/`.
+
+| Shots | Seeds | Mean − exact (mEh) | Std. dev. (mEh) | Range (mEh) | Mean − HI-VQE (mEh) | Completed dimension |
+|---:|---:|---:|---:|---:|---:|---:|
+| 10⁵ | 5 | 26.359 | 0.183 | 0.466 | +25.43 | 205,491 ± 2,442 |
+| 10⁶ | 5 | 9.579 | 0.070 | 0.179 | +8.65 | 747,507 ± 5,176 |
+| 10⁷ | 5 | 2.938 | 0.0075 | 0.017 | +2.01 | 2,269,851 ± 6,355 |
+
+The spread is far smaller than the gaps between shot counts and the 2.0 mEh shortfall from HI-VQE, so a single
+seed was representative. In later comparisons, a circuit-derived space at 10⁷ shots must beat about 2.94 mEh
+above exact by much more than 0.02 mEh.
+
+## Fast solver for sparse spaces (5 November)
+
+The full-grid operator spends a whole 2.4×10⁸-point sigma on every product. That is wasteful for these spaces,
+which fill only 0.3–0.5% of the grid formed by the strings they use (about 9,000–12,000 of 15,504 per spin).
+A sub-grid variant built on PySCF `selected_ci` was tried and rejected: 180 s per product against 46 s on the
+full grid. The new backend `chemistry/spinsafe/detlist.py` builds P H P and P S² P as explicit CSR matrices
+over the determinant list. Each determinant enumerates its singles and doubles and looks them up in a
+full-grid position table. A fixture test checks every matrix element of both against PySCF on random,
+completed and full spaces.
+
+Same three control spaces, `--backend detlist --maxsub 30 --keep 8`, NUMA 3, 18 threads:
+
+| Control | Dimension | Stored couplings | Build | Solve | Before (full grid) | Δ energy vs before |
+|---|---:|---:|---:|---:|---:|---:|
+| 10⁵ shots | 207,774 | 3.5×10⁷ (0.4 GiB) | 7 s | 3 s | 5,407 s | −1.8×10⁻¹³ Eh |
+| 10⁶ shots | 751,558 | 2.5×10⁸ (2.8 GiB) | 22 s | 30 s | 12,374 s | −7×10⁻¹⁴ Eh |
+| 10⁷ shots | 2,269,427 | 1.4×10⁹ (15.6 GiB) | 72 s | 101 s | 8,950 s | −2×10⁻¹³ Eh |
+
+That is a 50–540× speed-up, with identical states (all pass the gate). Memory grows at about 600–1,100
+couplings per determinant. `make_operator(backend="auto")` therefore uses the CSR backend up to a 64 GiB
+budget, roughly 5×10⁶ determinants for 2Fe–2S, and falls back to the full grid above that. Records are in
+`bench_detlist/`.
 
 ## Costs and files
 

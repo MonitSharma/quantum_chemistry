@@ -131,3 +131,31 @@ def test_teacher_roundtrip_psci_format(system):
     m = ctx.mask("shots:500:3")
     assert m.sum() <= 144 and np.all(ctx.mask_support()[m])  # shots stay in the teacher support
     assert json.load(open(man))["encoding"]["qubit_order"].startswith("alpha p -> qubit p")
+
+
+def test_detlist_operator_matches_pyscf(system):
+    """Every matrix element of the CSR H and S^2 equals the PySCF full-grid operator, on random,
+    completed and full masks (singles, same-spin and opposite-spin doubles, spin flips)."""
+    from chemistry.spinsafe.solver import DetListHamiltonian, make_operator
+    rng = np.random.default_rng(5)
+    m = rng.random((20, 20)) < 0.15
+    cm, _ = completion.complete_mask(m, system["A"], system["B"])
+    for mask in (m, cm, np.ones((20, 20), bool)):
+        full = MaskedHamiltonian(system["h1"], system["eri"], NORB, NELEC, mask, system["ecore"])
+        det = DetListHamiltonian(system["h1"], system["eri"], NORB, NELEC, mask, system["ecore"])
+        assert np.array_equal(full.idx, det.idx)
+        I = np.eye(full.dim)
+        Hf = np.column_stack([full.h(I[:, k]) for k in range(full.dim)])
+        Hd = np.column_stack([det.h(I[:, k]) for k in range(full.dim)])
+        Sf = np.column_stack([full.ss(I[:, k]) for k in range(full.dim)])
+        Sd = np.column_stack([det.ss(I[:, k]) for k in range(full.dim)])
+        assert np.abs(Hf - Hd).max() < 1e-11
+        assert np.abs(Sf - Sd).max() < 1e-11
+        assert np.allclose(full.hdiag, det.hdiag, atol=1e-11)
+    assert make_operator(system["h1"], system["eri"], NORB, NELEC, cm).backend == "detlist"
+    assert make_operator(system["h1"], system["eri"], NORB, NELEC, cm, max_bytes=10).backend == "full"
+    _, _, rec = solve(system["h1"], system["eri"], NORB, NELEC, cm, system["ecore"], spin_closed=True, penalty=0.5,
+                      tol=1e-10, backend="detlist")
+    _, _, rec2 = solve(system["h1"], system["eri"], NORB, NELEC, cm, system["ecore"], spin_closed=True, penalty=0.5,
+                       tol=1e-10, backend="full")
+    assert abs(rec["energy_eh"] - rec2["energy_eh"]) < 1e-10 and rec["backend"] == "detlist"

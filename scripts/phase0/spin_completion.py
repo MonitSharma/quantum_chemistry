@@ -33,6 +33,8 @@ def main():
     ap.add_argument("--warm-start", choices=["teacher", "none"], default="none")
     ap.add_argument("--tol", type=float, default=1e-8)
     ap.add_argument("--maxsub", type=int, default=12)
+    ap.add_argument("--keep", type=int, default=3, help="vectors kept on Davidson restart")
+    ap.add_argument("--backend", choices=["auto", "full", "detlist"], default="auto")
     ap.add_argument("--save-vectors", action="store_true")
     a = ap.parse_args()
     t0 = time.time()
@@ -53,7 +55,7 @@ def main():
             continue
         tag = spec.replace(":", "_")
         rec["completed_solve"] = s = run_solve(
-            ctx, cm, spin_closed=True, penalty=a.penalty, warm_start=a.warm_start, tol=a.tol, maxsub=a.maxsub,
+            ctx, cm, spin_closed=True, penalty=a.penalty, warm_start=a.warm_start, tol=a.tol, maxsub=a.maxsub, keep=a.keep, backend=a.backend,
             out_npz=os.path.join(a.out, f"{T.name}.{tag}.completed.npz") if a.save_vectors else None,
             label=f"{spec} completed")
         s["gate"] = gate(s)
@@ -62,7 +64,7 @@ def main():
             k = rec["completed_dimension"]
             mm = ctx.mask_top(k)
             rec["matched_uncompleted_solve"] = s = run_solve(
-                ctx, mm, spin_closed=False, penalty=0.0, warm_start=a.warm_start, tol=a.tol, maxsub=a.maxsub,
+                ctx, mm, spin_closed=False, penalty=0.0, warm_start=a.warm_start, tol=a.tol, maxsub=a.maxsub, keep=a.keep, backend=a.backend,
                 out_npz=os.path.join(a.out, f"{T.name}.{tag}.matched.npz") if a.save_vectors else None,
                 label=f"top:{k} uncompleted")
             s["selection"] = f"top:{k}"

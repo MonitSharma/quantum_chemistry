@@ -1,6 +1,6 @@
 # Quantum programme: where we are and what comes next
 
-Last updated **5 November 2026, 09:45 server time**. This is the plain-language companion to the
+Last updated **5 November 2026, 10:45 server time**. This is the plain-language companion to the
 technical [plan](QUANTUM_PROGRAMME_PLAN.md) and the [Phase 0 records](../results/phase0_20261104/README.md).
 Update the "Waiting for" and "Checklist" sections whenever a job finishes or a gate is decided.
 
@@ -79,8 +79,11 @@ All three server jobs finished between 22:13 and 02:12 and every solve converged
 - [x] WP0.3 sampling-control code and counts
 - [x] WP0.3 control energies at 10⁵ / 10⁶ / 10⁷ shots (one seed)
 - [x] Phase 0 README updated with final numbers. The code that ran is byte-identical to commit `a34d09a` plus the replay script.
-- [ ] Faster solver for small spaces. Each step currently costs a full-space operation, so the control took 7.5 h.
-- [ ] Control energies for seeds 1–4 (seed-to-seed spread)
+- [x] Faster solver for sparse spaces (`detlist` backend): 50–540× faster on the controls, identical energies,
+  every matrix element checked against PySCF. It covers spaces up to about 5 million configurations; larger
+  spaces use the old full-grid solver automatically.
+- [x] Control energies for seeds 1–4: the spread is tiny (0.0075 mEh standard deviation at 10⁷ shots). The bar a
+  circuit must beat at 10⁷ shots is 2.94 mEh above exact.
 - [ ] Arm A baseline: sampled or top-K core plus Hamiltonian-driven expansion, then completion, at fixed final size
 - [ ] Teacher packages for N₂ and 4Fe–4S (convert the stored DMRG states)
 
@@ -110,10 +113,10 @@ All three server jobs finished between 22:13 and 02:12 and every solve converged
 
 ## Decisions that will come to you
 
-- **Now:** adopt spin-complete reconstruction as the standard for every later comparison (recommended; the
-  gate passed). Then choose between finishing Phase 0 (faster small-space solver, remaining control seeds,
-  Arm A expansion baseline) and starting Phase 1 (energy-trained UCJ circuit). The recommendation is to
-  finish Phase 0 first, because the faster solver and Arm A are what every Phase 1 comparison will use.
+- **Now:** the fast solver and the control seeds are done. The remaining Phase 0 item is the Arm A baseline:
+  grow a sampled core with the Hamiltonian, then spin-complete it, at a fixed final size. It is the strongest
+  classical competitor, and every later quantum arm is measured against it. The recommendation is to build it
+  before Phase 1 circuits.
 - After Phase 1: which circuit family to carry forward, based on cost quotes.
 - Before Phase 3 hardware: approval to spend HQC. The existing ceilings are 1,000 hardware and 5,500 emulator HQC.
 

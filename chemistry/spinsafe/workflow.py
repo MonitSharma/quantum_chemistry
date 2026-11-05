@@ -81,11 +81,12 @@ def describe(ctx, spec, complete=True):
     return m, cm, rec
 
 
-def run_solve(ctx, mask, *, spin_closed, penalty, warm_start, tol, maxsub, out_npz=None, label=""):
+def run_solve(ctx, mask, *, spin_closed, penalty, warm_start, tol, maxsub, out_npz=None, label="", backend="auto",
+              keep=3):
     x0 = ctx.full if warm_start == "teacher" else None
     x, op, rec = solve(ctx.h1, ctx.eri, ctx.teacher.norb, ctx.teacher.nelec, mask, ctx.ecore,
-                       spin_closed=spin_closed, penalty=penalty, x0_full=x0, tol=tol, maxsub=maxsub,
-                       log=lambda s: log(label, s))
+                       spin_closed=spin_closed, penalty=penalty, x0_full=x0, tol=tol, maxsub=maxsub, keep=keep,
+                       backend=backend, log=lambda s: log(label, s))
     rec["warm_start_source"] = warm_start
     rec["lane"] = ctx.teacher.lane
     full_x = np.zeros(ctx.full.size)
