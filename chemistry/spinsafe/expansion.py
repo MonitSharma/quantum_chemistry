@@ -109,7 +109,7 @@ def schedule(start, target, growth):
 
 
 def expand(fs, core_mask, targets, *, growth=2.0, penalty=0.05, tol=1e-8, maxsub=30, keep=8, log=None,
-           on_step=None):
+           on_step=None, max_bytes=64 * 2 ** 30):
     """Grow from ``core_mask`` through a geometric schedule, recording a full solve at each final
     size in ``targets`` (ascending). ``core_mask`` must be configuration complete."""
     if not completion.is_spin_closed(core_mask, fs.A, fs.B):
@@ -121,14 +121,16 @@ def expand(fs, core_mask, targets, *, growth=2.0, penalty=0.05, tol=1e-8, maxsub
         for size in schedule(int(mask.sum()), target, growth) if mask.sum() < target else []:
             t0 = time.time()
             x, op, rec = solve(fs.h1, fs.eri, fs.norb, fs.nelec, mask, fs.ecore, spin_closed=True, penalty=penalty,
-                               x0_full=x_prev, tol=tol, maxsub=maxsub, keep=keep, log=log)
-            s, pt2 = score_outside(fs, mask, x, op.idx, rec["energy_eh"])
+                               x0_full=x_prev, tol=tol, maxsub=maxsub, keep=keep, log=log, max_bytes=max_bytes)
+            idx = op.idx
+            del op  # free the CSR matrices before the full-space residual
+            s, pt2 = score_outside(fs, mask, x, idx, rec["energy_eh"])
             rec.update(pt2_en_eh=pt2, energy_plus_pt2_eh=rec["energy_eh"] + pt2, step_wall_s=time.time() - t0)
             steps.append(rec)
             if on_step:
                 on_step(rec)
             x_prev = np.zeros(mask.size)
-            x_prev[op.idx] = x
+            x_prev[idx] = x
             mask, info = grow(fs, mask, s, size)
             info["grown_to"] = int(mask.sum())
             rec["growth"] = info
@@ -136,13 +138,15 @@ def expand(fs, core_mask, targets, *, growth=2.0, penalty=0.05, tol=1e-8, maxsub
                 log(f"dim {rec['dimension']} E={rec['energy_eh']:.10f} PT2={pt2:.6f} -> grown to {info['grown_to']}")
         t0 = time.time()
         x, op, rec = solve(fs.h1, fs.eri, fs.norb, fs.nelec, mask, fs.ecore, spin_closed=True, penalty=penalty,
-                           x0_full=x_prev, tol=tol, maxsub=maxsub, keep=keep, log=log)
-        s, pt2 = score_outside(fs, mask, x, op.idx, rec["energy_eh"])
+                           x0_full=x_prev, tol=tol, maxsub=maxsub, keep=keep, log=log, max_bytes=max_bytes)
+        idx = op.idx
+        del op
+        s, pt2 = score_outside(fs, mask, x, idx, rec["energy_eh"])
         rec.update(pt2_en_eh=pt2, energy_plus_pt2_eh=rec["energy_eh"] + pt2, step_wall_s=time.time() - t0,
                    final_for_target=target)
         steps.append(rec)
         if on_step:
             on_step(rec)
         x_prev = np.zeros(mask.size)
-        x_prev[op.idx] = x
-    return steps, mask
+        x_prev[idx] = x
+    return steps, mask, x_prev

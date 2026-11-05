@@ -166,7 +166,8 @@ def test_arm_a_expansion_reaches_fci_and_stays_spin_safe(system):
     fs = FullSpace(system["h1"], system["eri"], NORB, NELEC, system["ecore"])
     core = fs.hf_mask()
     assert core.sum() == 1
-    steps, mask = expand(fs, core, [60, 400], growth=2.0, penalty=0.5, tol=1e-10)
+    steps, mask, x_last = expand(fs, core, [60, 400], growth=2.0, penalty=0.5, tol=1e-10)
+    assert abs(np.linalg.norm(x_last) - 1) < 1e-10 and np.all(x_last[~mask.ravel()] == 0)
     sizes = [r["dimension"] for r in steps]
     assert all(b >= a for a, b in zip(sizes, sizes[1:]))
     for r in steps:

@@ -177,12 +177,12 @@ def make_operator(h1, eri, norb, nelec, mask, ecore=0.0, backend="auto", max_byt
 
 
 def solve(h1, eri, norb, nelec, mask, ecore=0.0, *, spin_closed, penalty=0.0, x0_full=None, log=None,
-          backend="auto", **kw):
+          backend="auto", max_bytes=64 * 2 ** 30, **kw):
     """Solve on a mask and return (compressed vector, record). ``spin_closed`` must be stated by the
     caller (from ``completion.is_spin_closed`` or by construction)."""
     if penalty and not spin_closed:
         raise ValueError("a spin penalty on a mask that is not configuration complete biases the physical state")
-    op = make_operator(h1, eri, norb, nelec, mask, ecore, backend)
+    op = make_operator(h1, eri, norb, nelec, mask, ecore, backend, max_bytes=max_bytes)
     x0 = None
     if x0_full is not None:
         x0 = np.asarray(x0_full).ravel()[op.idx].copy()

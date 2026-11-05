@@ -41,6 +41,10 @@ def main():
     ap.add_argument("--tol", type=float, default=1e-8)
     ap.add_argument("--out", required=True)
     ap.add_argument("--label", default=None)
+    ap.add_argument("--max-csr-gib", type=float, default=64.0,
+                    help="largest CSR operator allowed; bigger spaces use the full-grid solver")
+    ap.add_argument("--save-final", action="store_true",
+                    help="save the last state for scripts/phase0/replay_masked_vector.py")
     a = ap.parse_args()
     t0 = time.time()
     os.makedirs(a.out, exist_ok=True)
@@ -102,8 +106,21 @@ def main():
                    f"{rec['pt2_gap_to_exact_meh']:.4f} mEh  S2 {rec['s2']:.1e} res {rec['physical_residual_eh']:.1e} "
                    f"backend {rec['backend']} {rec['step_wall_s']:.0f}s")
 
-    expand(fs, core, [int(float(x)) for x in a.targets.split(",")], growth=a.growth, penalty=a.penalty, tol=a.tol,
-           log=None, on_step=on_step)
+    _, mask, x_last = expand(fs, core, [int(float(x)) for x in a.targets.split(",")], growth=a.growth,
+                             penalty=a.penalty, tol=a.tol, log=None, on_step=on_step,
+                             max_bytes=int(a.max_csr_gib * 2 ** 30))
+    if a.save_final:
+        if a.basis == "natural":
+            U_run = T.U
+        elif a.basis.startswith("file:"):
+            U_run = U
+        else:
+            U_run = np.eye(T.norb)
+        idx = np.flatnonzero(mask.ravel())
+        npz = os.path.join(a.out, f"arm_a_{label}.final.npz")
+        np.savez(npz, idx=idx, x=x_last[idx], energy_eh=report["steps"][-1]["energy_eh"],
+                 fcidump_sha256=T.fcidump_sha256, U=U_run, norb=T.norb, nelec=np.array(T.nelec))
+        report["final_vector"] = dict(path=os.path.abspath(npz), sha256=sha256_file(npz), dimension=int(idx.size))
     report["wall_s"] = time.time() - t0
     write_json(out, report)
     log("wrote", out)

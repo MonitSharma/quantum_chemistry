@@ -269,6 +269,36 @@ What this establishes:
   ladder crossed it at 7.8×10⁶, so a deployable crossing needs spaces above the current CSR memory budget
   (full-grid backend, or one job per node).
 
+### Deployable singlet below HI-VQE (5 November)
+
+Same recipe, pushed further. The basis is the M = 500 DMRG natural orbitals and the start is HF.
+Arm A runs to 7,846,277 determinants (`arm_a_record/`, `--max-csr-gib 50`). The CSR solver handled sizes up to
+4.5×10⁶ and the full-grid solver the last step. The final vector was saved and replayed in a fresh process.
+
+| Dimension | Energy (Eh) | E − exact (mEh) | E − HI-VQE (mEh) | E + PT2 − exact (mEh) | ⟨S²⟩ | Residual (Eh) | Solver | Step wall |
+|---:|---:|---:|---:|---:|---:|---:|---|---:|
+| 2,269,842 | −116.6043449 | 1.264 | +0.337 | 0.372 | 1.8×10⁻¹⁷ | 8.5×10⁻⁹ | CSR | 3 min |
+| 4,539,617 | −116.6050742 | 0.535 | **−0.392** | 0.144 | 1.6×10⁻¹⁷ | 8.3×10⁻⁹ | CSR | 7 min |
+| **7,846,183** | **−116.6053717059** | **0.237** | **−0.690** | 0.059 | 2.0×10⁻¹⁷ | 9.5×10⁻⁹ | full grid | 82 min |
+
+**Fresh-process replay of the 7,846,183 state passes every Stage 1 check** (`arm_a_record/replay/`). The PySCF energy
+is −116.60537170592822 Eh (Δ = −2×10⁻¹³ Eh), PySCF ⟨S²⟩ = 2.0×10⁻¹⁷, the projected residual is 9.5×10⁻⁹ Eh and
+the support is configuration complete. Vector SHA-256: `1bc1577c…a4`.
+
+The total cost is 3.5 min of DMRG plus 1 h 51 min of Arm A on one NUMA node (18 threads, peak 63 GiB). The
+oracle top-K completed space of almost the same size (7,846,277) was 0.258 mEh above exact, so the deployable
+space is slightly *better* than the one chosen with the exact answer.
+
+**What this result is and is not.**
+- It is a **physical singlet Rayleigh energy on the full CAS(30e,20o) Hamiltonian, 0.69 mEh below the recorded
+  HI-VQE comparison** (−116.6046821 Eh). It meets the 0.2 mEh margin in the Helios plan. It is built without
+  using the exact answer: deployable lane, with the exact energy used only for reporting.
+- It is **classical**. No quantum samples were used. It is the strong Arm A baseline that any quantum arm must now beat.
+- It is **not a verified record**. Stage 0 of the Helios plan, the audit of HI-VQE's Hamiltonian, spin treatment and
+  definitions, is still open, so the right wording is "below the recorded HI-VQE comparison". The two results also
+  use different resources (determinant count, shots, classical time), so this is not a matched-cost comparison.
+- The full-space residual makes the expansion exact in its selection. That trick is available for 2Fe–2S only.
+
 Peak memory reached 63 GiB for the canonical run on NUMA 2 (63 GiB free at launch). The full-grid residual,
 pattern ids and the CSR matrix together approach a node's capacity at 2.3×10⁶ determinants. Runs
 larger than this need one job per node or the screened residual.

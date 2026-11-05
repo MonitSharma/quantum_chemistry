@@ -1,6 +1,6 @@
 # Quantum programme: where we are and what comes next
 
-Last updated **5 November 2026, 13:30 server time**. This is the plain-language companion to the
+Last updated **5 November 2026, 15:50 server time**. This is the plain-language companion to the
 technical [plan](QUANTUM_PROGRAMME_PLAN.md) and the [Phase 0 records](../results/phase0_20261104/README.md).
 Update the "Waiting for" and "Checklist" sections whenever a job finishes or a gate is decided.
 
@@ -95,8 +95,12 @@ All three server jobs finished between 22:13 and 02:12 and every solve converged
   almost identical to the exact ones. Arm A in that basis reaches 1.28 mEh above exact at 2.27 million
   configurations in about 20 min, without the exact answer. That is 0.35 mEh short of HI-VQE and better than
   every sampling result so far.
-- [ ] Deployable run at larger size (about 8 million configurations) to try to cross HI-VQE with a clean singlet
-  (needs more memory per job)
+- [x] **Deployable singlet below HI-VQE.** At 7.85 million configurations the energy is −116.6053717 Eh: 0.24 mEh
+  above exact and **0.69 mEh below the recorded HI-VQE value**. It is a clean singlet, replayed independently,
+  built without the exact answer, and took about 2 hours on one server node. It is purely classical. It becomes
+  the bar for the quantum arms. Calling it a record still needs the Stage 0 audit of how HI-VQE was defined.
+- [ ] Stage 0 audit of the HI-VQE comparison (Hamiltonian, spin, energy definitions), so the comparison can be
+  stated firmly
 - [ ] Teacher packages for N₂ and 4Fe–4S (convert the stored DMRG states)
 
 ### Phase 1: train real circuits in exact 2Fe–2S simulation (0 HQC)
@@ -125,13 +129,11 @@ All three server jobs finished between 22:13 and 02:12 and every solve converged
 
 ## Decisions that will come to you
 
-- **Now:** Phase 0 is complete, and the classical competitor is strong: good orbitals plus expansion find the
-  right space even from one determinant. So on 2Fe–2S at this size, a quantum sampler can't help just by giving
-  a better starting set. Two directions remain:
-  (a) push the deployable classical result past HI-VQE at about 8 million configurations, a clean classical
-  record attempt; or
-  (b) start Phase 1, aiming the circuits where the classical route is weak: smaller final spaces, N₂ and
-  4Fe–4S (where the exact residual trick is unavailable), and bad-orbital cases.
+- **Now:** the classical route has beaten the recorded HI-VQE value on 2Fe–2S by 0.69 mEh with a verified singlet.
+  The next choices are:
+  (a) the Stage 0 audit, to turn "below the recorded HI-VQE comparison" into a firm statement; and
+  (b) Phase 1, with circuits aimed where this classical route is weak: smaller final spaces, N₂ and 4Fe–4S
+  (where the exact-residual trick is unavailable), and cases where cheap orbitals are wrong.
 - After Phase 1: which circuit family to carry forward, based on cost quotes.
 - Before Phase 3 hardware: approval to spend HQC. The existing ceilings are 1,000 hardware and 5,500 emulator HQC.
 
