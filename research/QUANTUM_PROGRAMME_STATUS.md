@@ -1,8 +1,12 @@
 # Quantum programme: where we are and what comes next
 
-Last updated **5 November 2026, 15:50 server time**. This is the plain-language companion to the
+Last updated **5 November 2026, 16:00 server time**. This is the plain-language companion to the
 technical [plan](QUANTUM_PROGRAMME_PLAN.md) and the [Phase 0 records](../results/phase0_20261104/README.md).
-Update the "Waiting for" and "Checklist" sections whenever a job finishes or a gate is decided.
+Update the "Status" and "Checklist" sections whenever a job finishes or a gate is decided.
+
+> **PAUSED on 5 November 2026.** The server is needed for other work. Nothing from this programme is
+> running, everything is committed (`96f7230` on `main`), and the server checkout is at that commit.
+> See [How to resume](#how-to-resume).
 
 ## In one paragraph
 
@@ -39,7 +43,7 @@ any circuit exactly on the server. Then **N₂**, to test whether recipes carry 
 | Wrote the plan | [QUANTUM_PROGRAMME_PLAN.md](QUANTUM_PROGRAMME_PLAN.md): 4 phases, each ending in a pass/fail gate. |
 | **WP0.1 Teacher packages** | Five stored 2Fe–2S wavefunctions are now packaged with hashes, orbital and bit-order metadata. All five reproduce their recorded energies in a fresh process. **Gate passed.** |
 | Found why earlier 2Fe states failed the spin test | None of the earlier selected spaces was "spin complete". A spin-complete space contains every way of arranging the unpaired electrons' spins. Without it, an exact singlet cannot be represented. |
-| **WP0.2 Spin completion, counts** | Making a space spin complete multiplies its size by about 2–3. Solves to test it are running (below). |
+| **WP0.2 Spin completion, counts** | Making a space spin complete multiplies its size by about 2–3. The solves that tested it finished overnight (below). |
 | **WP0.3 Teacher-sampling control, counts** | Even perfect sampling of the exact answer finds few distinct configurations: 10 million shots find about 244,000. Spin completion supplies most of the missing weight. Any quantum circuit must beat this baseline. |
 | Committed and synced | Commit `a34d09a` is on GitHub `main`, and the server checkout `quantum_chemistry_main` is at the same commit. |
 
@@ -65,9 +69,46 @@ All three server jobs finished between 22:13 and 02:12 and every solve converged
    classical step that grows the sampled set using the Hamiltonian. A circuit that only copies its teacher
    cannot beat this.
 
-## Waiting for
+## What we learned on 5 November (day)
 
-**Nothing is running on the server.** The next step needs a decision from you (below).
+1. **A much faster solver.** Storing only the couplings that exist inside the chosen space made solves
+   50–540× faster with identical answers, for spaces up to about 5 million configurations.
+2. **The spread between sampling seeds is tiny.** At 10 million shots, ideal sampling lands 2.94 mEh above
+   exact, with a standard deviation of 0.0075 mEh over 5 seeds.
+3. **Growing the set with the Hamiltonian ("Arm A") is worth far more than extra shots.** From 10⁵ ideal shots
+   it reaches 1.31 mEh above exact at 2.27 million configurations. Sampling alone needs 100 times more shots
+   to reach only 2.94 mEh.
+4. **The orbitals decide everything.** In the original (canonical) orbitals, every cheap classical start
+   (Hartree–Fock, or DMRG at M = 50–200) slides into a wrong state about 73 mEh above exact. In natural
+   orbitals from a fresh DMRG at M = 500 (3.5 minutes, no exact answer used), even a single determinant grows
+   into the right answer.
+5. **A classical singlet below HI-VQE.** In those orbitals, Arm A at 7.85 million configurations gives
+   −116.6053717 Eh: 0.24 mEh above exact and **0.69 mEh below the recorded HI-VQE value**. It passes every
+   check, including independent replay, and took about 2 hours on one node. No quantum samples were used.
+6. **What this means for the quantum side.** With good orbitals, the classical route finds the same
+   configuration set from almost any start. So on 2Fe–2S, a quantum sampler cannot win just by supplying a
+   better starting set. Its chances are in smaller final spaces, in N₂ and 4Fe–4S (where the exact-residual
+   shortcut used here is unavailable), and in cases where cheap orbitals are wrong.
+
+## Status
+
+**Paused. Nothing from this programme is running on the server.**
+
+| Item | Where it is |
+|---|---|
+| Code, records, docs | GitHub `main` at `96f7230`; server checkout `~/quantum_chemistry_main` at the same commit |
+| Large vectors (not in git) | Server `~/phase0_scratch/out/` (1.2 GB total), including the 7.85-million-configuration state in `arm_a_record/`; hashes are in the committed records |
+| Logs | Server `~/phase0_scratch/logs/` |
+| Quantum credit spent | 0 HQC |
+
+## How to resume
+
+1. Check the server is free: CPU, memory per NUMA node, and running jobs (see the [server access guide](../docs/server/SMU_SERVER_ACCESS.md)).
+2. Run from the committed checkout (`~/quantum_chemistry_main`) rather than the scratch copies. Then results trace
+   to a commit. The scratch copy `~/phase0_scratch/repo2` matches commit `96f7230` and can be removed.
+3. Resource guide from Phase 0. One 2Fe–2S Arm A run up to 2.3 million configurations needs one NUMA node
+   (18 threads, about 45–63 GiB, 20–30 min). The 7.85-million run took 2 h at 66 GiB peak. Run one large job per node.
+4. Pick up the next step from the decisions below.
 
 ## Checklist
 
@@ -129,11 +170,13 @@ All three server jobs finished between 22:13 and 02:12 and every solve converged
 
 ## Decisions that will come to you
 
-- **Now:** the classical route has beaten the recorded HI-VQE value on 2Fe–2S by 0.69 mEh with a verified singlet.
-  The next choices are:
-  (a) the Stage 0 audit, to turn "below the recorded HI-VQE comparison" into a firm statement; and
+- **On resume:** the classical route has beaten the recorded HI-VQE value on 2Fe–2S by 0.69 mEh with a verified
+  singlet. The next choices are:
+  (a) the Stage 0 audit, to turn "below the recorded HI-VQE comparison" into a firm statement. This is mostly
+  reading and checking files, so it needs little server time;
   (b) Phase 1, with circuits aimed where this classical route is weak: smaller final spaces, N₂ and 4Fe–4S
   (where the exact-residual trick is unavailable), and cases where cheap orbitals are wrong.
+  The recommendation is (a) first, because it is cheap and settles the headline claim.
 - After Phase 1: which circuit family to carry forward, based on cost quotes.
 - Before Phase 3 hardware: approval to spend HQC. The existing ceilings are 1,000 hardware and 5,500 emulator HQC.
 

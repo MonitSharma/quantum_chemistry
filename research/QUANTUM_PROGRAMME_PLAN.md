@@ -1,8 +1,11 @@
 # Quantum programme plan, from 4 November 2026
 
-Status: **PHASE 0 RUNNING (classical, 0 HQC).** WP0.1 gate passed for all five 2Fe–2S teachers. WP0.2 and
-WP0.3 counts are done and their solves are running; see [Phase 0 records](../results/phase0_20261104/README.md).
-Plain-language status and checklist: [QUANTUM_PROGRAMME_STATUS.md](QUANTUM_PROGRAMME_STATUS.md). This page turns the external programme proposal
+Status: **PAUSED 5 November 2026, Phase 0 complete for 2Fe–2S (classical, 0 HQC).** WP0.1 and WP0.2 gates passed.
+WP0.3 controls are done (5 seeds). A deployable Arm A baseline exists: DMRG natural orbitals plus spin-complete
+expansion gives a replayed singlet 0.69 mEh below the recorded HI-VQE comparison at 7.85×10⁶ determinants. Open
+items are the Stage 0 audit of that comparison and the N₂/4Fe–4S teacher packages; Phase 1 has not started. See the
+[Phase 0 records](../results/phase0_20261104/README.md) and the plain-language
+[status and checklist](QUANTUM_PROGRAMME_STATUS.md). This page turns the external programme proposal
 (trained spin-preserving sampler → AI-assisted selection → validated eigensolve, plus a smaller
 phase-sensitive correction pilot) into a staged plan for this repository. It inherits the rules in the
 [classical closeout](CHECKPOINT_20261104.md) and the budget envelopes in the
