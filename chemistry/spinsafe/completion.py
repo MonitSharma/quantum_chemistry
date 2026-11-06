@@ -1,7 +1,7 @@
 """Configuration (spatial-occupation) completion of Ms = 0 determinant sets.
 
 A determinant (alpha, beta) has a spatial pattern: doubly occupied set ``d = alpha & beta`` and open
-set ``o = alpha ^ beta``. S^2 (and H) map a determinant only into determinants of the same pattern
+set ``o = alpha ^ beta``. S^2 maps a determinant only into determinants of the same pattern
 with the open electrons redistributed, so the span of a set is S^2-invariant exactly when every kept
 pattern carries all C(|o|, |o|/2) Ms = 0 spin distributions. A same-set alpha x beta product space
 does not have this property; that is why no retained Stage A vector passes the singlet gate.
@@ -17,7 +17,20 @@ from math import comb
 import numpy as np
 
 
+def check_grid(norb, nelec, max_entries=300_000_000):
+    """Guard the legacy Ms=0, signed packed-word implementation before allocation."""
+    if not 1 <= norb <= 31:
+        raise ValueError("legacy full-grid backend supports at most 31 spatial orbitals")
+    if len(nelec) != 2 or nelec[0] != nelec[1] or any(x < 0 or x > norb for x in nelec):
+        raise ValueError("legacy full-grid backend requires a valid Ms=0 sector")
+    entries = comb(norb, nelec[0]) * comb(norb, nelec[1])
+    if entries > max_entries:
+        raise MemoryError(f"full grid has {entries} entries; use sparse paired occupations or MPS")
+    return entries
+
+
 def full_strings(norb, nelec):
+    check_grid(norb, nelec)
     from pyscf.fci import cistring
     A = np.asarray(cistring.make_strings(range(norb), nelec[0]), np.int64)
     B = A if nelec[1] == nelec[0] else np.asarray(cistring.make_strings(range(norb), nelec[1]), np.int64)

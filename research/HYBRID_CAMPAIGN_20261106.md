@@ -1,0 +1,91 @@
+# Hybrid chemistry campaign from 6 November 2026
+
+The objective is an accurate hybrid quantum–classical result in which Helios samples improve
+the final energy or the classical work required. Start on 2Fe–2S, transfer to selected N₂
+geometries, then consider 4Fe–4S. The user authorized this sequence, documentation updates,
+GitHub synchronization, and detached SMU execution on 6 November.
+
+## Current milestone
+
+Validation and representation fixes are implemented. The final SMU regression run passed **19 tests in 12.97 seconds**, including all prior fixtures,
+negative validation commands, sparse sampling, orbital-identity rejection, seeded block2
+initialization, 36-orbital matrix-element parity, fragment-product parity and retained ordinary-DMRG
+replay. A repeated run exposed insufficient final 1-RDM precision; tighter noise-free optimization
+fixed it without relaxing test tolerances. Earlier failed evidence is retained on SMU.
+No paid job has been submitted.
+
+The legacy full-grid backend now explicitly refuses unsupported encodings and oversized grids.
+The new sparse backend stores alpha and beta occupations separately and looks up only retained
+determinants. It supports up to 63 spatial orbitals without a full-space position array;
+the selected CSR matrix can still be too large. This is representation support, not a claim
+that a 4Fe–4S production calculation is already affordable.
+
+Teacher packages accept the retained masked-vector format and a portable paired-occupation
+format, with direct sampling and coefficient lookup. Classical Arm A reads Hamiltonian metadata
+without opening an oracle wavefunction. New DMRG orbital/core files record basis identity and
+Hamiltonian-only provenance; absent provenance is labelled unverified, never inferred deployable.
+Validation commands return failure after writing their diagnostic JSON. Arm A stops on a failed
+physical gate. DMRG seeds now initialize block2.Random before the initial MPS is created.
+
+## Execution order and gates
+
+1. Finish regression tests, then run ordinary SU(2) DMRG comparisons with retained checkpoints,
+   physical expectations and fresh-process replay. Compare multiple initialization seeds and
+   finite bond dimensions; replay alone does not establish ground-state convergence.
+2. Use identical saved samples at 1,000, 3,000, 10,000 and 30,000 shots across five seeds to compare
+   spin-complete selection, Hamiltonian expansion and fragment reconstruction. Start with the
+   retained deployable sparse state. Its preparation cost is part of the classical comparator.
+3. Train complementary circuits on downstream reconstructed utility and compare against direct
+   classical sampling, Hamiltonian proposals and correlation ablations. Count training costs.
+4. Only a replicated ideal improvement over the strong classical controls can advance to hardware.
+   Freeze circuits, compiled hashes, acquisition/postselection rules, costs and endpoints first.
+5. Transfer only successful recipes to N₂ and 4Fe–4S; retain every failed gate.
+
+The first fragment implementation is an **exact capped fragment product**, not SqDMRG/MPS.
+It retains all local spin components, permits the observed local charge sectors, and constrains
+global electron counts. Hamiltonian matrix elements come from the original integrals and complete
+fermionic operator action. Count sector size before allocation. Products above the cap are recorded
+as capacity failures; they must not be silently truncated or described as completed SqDMRG runs.
+A projected MPS backend and local-state compression follow only if this pilot warrants them.
+
+Scientific gates: normalized physical Rayleigh energy, |S²| < 1e-5, projected residual < 1e-7 Eh
+for selected-space solves, explicit solver convergence, and fresh-process replay within 1e-8 Eh.
+MPS runs report their own optimization/convergence diagnostics; do not substitute a projected
+determinant residual or infer convergence from a low energy. Compare error against time, peak RAM,
+shots and HQC; equal determinant counts alone do not equate different representations.
+
+## Hardware budget
+
+User-reported allocation: **15,000 hardware HQC**. An initial pilot may use at most **500 HQC**
+after the ideal gate, with at most **2,500 additional HQC** for replicated follow-up. Preserve
+the remaining **12,000 HQC** until the measured evidence justifies production. Historical emulator
+balances are separate; this campaign has no newly allocated paid emulator budget. Free costing
+does not authorize an arbitrary paid target. Check exact backend names and maintain an append-only
+ledger of actual charges plus unresolved maximum-cost commitments.
+
+## Server execution and reconnection
+
+Use `smu_server`, hostname `LHC-104-070`, and `/home/hclau/quantum_chemistry_main` on `main`.
+Before launch recheck processes, CPUs, NUMA memory and scheduler availability. Use one bounded
+campaign per selected CPU/NUMA allocation. Long jobs run under `nohup` with stdin detached,
+dedicated logs and recorded PIDs, then are checked after the launching SSH session has ended.
+Large vectors and checkpoints remain on SMU; compact results, launch receipts, gates and docs
+are committed. Do not clean existing result directories or rerun controllers to obtain status.
+
+The initial isolated regression directory is `/home/hclau/quantum_fix_test_20261106_TaZnWS`.
+The initial test PID was 2001431; this is historical evidence, not proof that a job is running.
+Production launch paths and read-only status commands will be appended when launched.
+
+## Comparison updates
+
+The fresh 6 November replay of the 7,846,183-determinant singlet gives
+−116.60537170592809 Eh, 0.2374 mEh above the full-space reference. All checks pass.
+See `results/reviews/20261106/`. The current HI-VQE Table 3 minimum is approximately
+−116.604779 Eh, making the numerical difference about 0.593 mEh, not 0.690 mEh.
+Hamiltonian/spin audit remains required before a record comparison. Historical numbers in archived
+records are not rewritten. Neither this classical state nor a teacher-sampling replay establishes
+quantum benefit.
+
+Sources: [SqDMRG](https://arxiv.org/html/2611.05975v1),
+[HI-VQE](https://arxiv.org/html/2601.06935v2),
+[block2 custom Hamiltonians](https://block2.readthedocs.io/en/latest/tutorial/custom-hamiltonians.html).

@@ -25,6 +25,7 @@ class FullSpace:
     """Full Ms = 0 grid for one Hamiltonian: strings, diagonal, full sigma and spatial-pattern ids."""
 
     def __init__(self, h1, eri, norb, nelec, ecore):
+        completion.check_grid(norb, nelec)
         from pyscf.fci import cistring, direct_spin1
         self.h1, self.eri, self.norb, self.nelec, self.ecore = h1, eri, norb, tuple(nelec), float(ecore)
         self.A, self.B = completion.full_strings(norb, self.nelec)
@@ -88,8 +89,14 @@ def grow(fs, mask, s, target_dim):
     cand = np.flatnonzero(~inside & (pscore > 0))
     order = cand[np.argsort(-pscore[cand] / size[cand], kind="stable")]
     room = target_dim - int(flat.sum())
-    csum = np.cumsum(size[order])
-    take = order[: int(np.searchsorted(csum, room, side="right"))]
+    selected = []
+    for candidate in order:
+        if size[candidate] <= room:
+            selected.append(candidate)
+            room -= int(size[candidate])
+        if room == 0:
+            break
+    take = np.asarray(selected, dtype=np.int64)
     add = np.zeros(size.size, bool)
     add[take] = True
     new = flat | add[pid]
@@ -99,10 +106,12 @@ def grow(fs, mask, s, target_dim):
 
 
 def schedule(start, target, growth):
+    if start < 1 or target < start or not np.isfinite(growth) or growth <= 1:
+        raise ValueError("require 1 <= start <= target and finite growth > 1")
     sizes = []
-    d = start
-    while d * growth < target:
-        d = int(d * growth)
+    d = int(start)
+    while max(d + 1, int(d * growth)) < target:
+        d = max(d + 1, int(d * growth))
         sizes.append(d)
     sizes.append(int(target))
     return sizes

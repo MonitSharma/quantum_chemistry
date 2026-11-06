@@ -229,6 +229,8 @@ class CSR:
 
 
 def determinants_from_mask(mask, A, B, n):
+    if not 1 <= n <= 31:
+        raise ValueError("packed determinant backend supports at most 31 spatial orbitals")
     idx = np.flatnonzero(mask.ravel())
     nB = mask.shape[1]
     return idx, A[idx // nB] | (B[idx % nB] << n)

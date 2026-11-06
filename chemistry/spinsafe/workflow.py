@@ -33,6 +33,10 @@ class Context:
 
     def mask_support(self):
         m = np.zeros(self.full.shape, bool)
+        from chemistry.teacher.sparse import SparseTeacher
+        if isinstance(self.teacher, SparseTeacher):
+            m[completion.grid_index(self.teacher.alpha, self.A), completion.grid_index(self.teacher.beta, self.B)] = True
+            return m
         ia = completion.grid_index(self.teacher.alpha_strings, self.A)
         ib = completion.grid_index(self.teacher.beta_strings, self.B)
         m[np.ix_(ia, ib)] = True

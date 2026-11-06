@@ -24,11 +24,15 @@ sys.path.insert(0, ROOT)
 import numpy as np  # noqa: E402
 
 from chemistry.spinsafe import completion  # noqa: E402
+from chemistry.teacher.basis import basis_identity, provenance
 from chemistry.teacher.package import sha256_file  # noqa: E402
 
 
 def run_dmrg(fcidump, M, scratch, threads, sweeps, reorder, seed):
     from pyblock2.driver.core import DMRGDriver, SymmetryTypes
+    import block2
+    block2.Random.rand_seed(seed)
+    np.random.seed(seed)
     driver = DMRGDriver(scratch=scratch, symm_type=SymmetryTypes.SU2, n_threads=threads, stack_mem=int(8e9))
     driver.read_fcidump(filename=fcidump, pg="c1", iprint=0)
     n = int(driver.n_sites)
@@ -46,13 +50,14 @@ def run_dmrg(fcidump, M, scratch, threads, sweeps, reorder, seed):
     bdims = [M] * nsw
     noises = [1e-4] * (nsw // 2) + [1e-5] * (nsw // 4) + [0.0] * (nsw - nsw // 2 - nsw // 4)
     thrds = [1e-6] * (nsw // 2) + [1e-8] * (nsw - nsw // 2)
-    np.random.seed(seed)
     energy = float(driver.dmrg(mpo, ket, n_sweeps=nsw, bond_dims=bdims, noises=noises, thrds=thrds, iprint=0))
     return driver, ket, energy, order, n, int(driver.n_elec)
 
 
 def patterns_from_csfs(confs, weights, order, n):
     """Spatial pattern per configuration in *orbital* order: (doubly occupied bits, open bits)."""
+    if not 1 <= n <= 31:
+        raise ValueError("legacy DMRG core packing supports at most 31 spatial orbitals")
     confs = np.asarray(confs, np.int64)
     bits = np.int64(1) << np.asarray(order, np.int64)  # site k is orbital order[k]
     dbl = ((confs == 3) * bits).sum(1)
@@ -113,8 +118,10 @@ def main():
         m = completion.mask_from_determinants(alpha, beta, A, B)
         cm, stats = completion.complete_mask(m, A, B)
         npz = os.path.join(a.out, f"dmrg_core_M{M}.npz")
-        np.savez(npz, alpha=alpha, beta=beta, pattern_weight=w[keep], fcidump_sha256=sha256_file(a.fcidump))
-        rec = dict(bond_dim=M, sweeps=a.sweeps, reorder=a.reorder, site_to_orbital=order, dmrg_energy_eh=energy,
+        prov = provenance("su2-dmrg-core", sha256_file(a.fcidump), a.seed)
+        bid = basis_identity(sha256_file(a.fcidump), np.eye(n), n, (ne // 2, ne // 2))
+        np.savez(npz, basis_identity_json=json.dumps(bid), provenance_json=json.dumps(prov), alpha=alpha, beta=beta, pattern_weight=w[keep], fcidump_sha256=sha256_file(a.fcidump))
+        rec = dict(seed=a.seed, provenance=prov, basis_identity=bid, bond_dim=M, sweeps=a.sweeps, reorder=a.reorder, site_to_orbital=order, dmrg_energy_eh=energy,
                    csf_cutoff=a.cutoff, n_csf=int(len(coefs)), csf_weight=float(np.sum(coefs ** 2)),
                    n_patterns_found=int(len(w)), n_patterns_kept=int(len(keep)), kept_csf_weight=float(w[keep].sum()),
                    completed_dimension=int(cm.sum()), completion=stats, core=os.path.abspath(npz),

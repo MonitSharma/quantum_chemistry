@@ -71,8 +71,19 @@ class Teacher:
         i, j = np.unravel_index(idx, self.C.shape)
         return self.alpha_strings[i], self.beta_strings[j], self.C[i, j]
 
+    def sample(self, shots, seed=0):
+        idx = np.random.default_rng(seed).choice(self.C.size, size=int(shots), p=self.probabilities())
+        i, j = np.unravel_index(idx, self.C.shape)
+        return self.alpha_strings[i], self.beta_strings[j]
+
+    def coefficient(self, alpha, beta):
+        i, j = np.searchsorted(self.alpha_strings, alpha), np.searchsorted(self.beta_strings, beta)
+        if i == len(self.alpha_strings) or j == len(self.beta_strings):
+            return 0.0
+        return self.C[i, j] if self.alpha_strings[i] == alpha and self.beta_strings[j] == beta else 0.0
+
     def probabilities(self):
-        p = self.C.ravel() ** 2
+        p = np.abs(self.C.ravel()) ** 2
         return p / p.sum()
 
 
@@ -84,7 +95,7 @@ def _check_sorted(s, what):
 
 
 def _check_popcount(s, n, what):
-    pc = np.array([bin(int(x)).count("1") for x in s[: min(len(s), 4096)]])
+    pc = np.array([bin(int(x)).count("1") for x in s])
     if np.any(pc != n):
         raise ValueError(f"{what}: strings do not all have {n} electrons")
 
@@ -122,9 +133,26 @@ def load_teacher(manifest_path, verify_hash=True):
             if m.get(key) and sha256_file(m[key]) != m[f"{key}_sha256"]:
                 raise ValueError(f"{key} hash mismatch for {m[key]}")
     norb, nelec = m["norb"], tuple(m["nelec"])
+    if m.get("lane") not in (*LANES, "unverified"):
+        raise ValueError("invalid provenance lane")
     if nelec[0] != nelec[1]:
         raise ValueError("only Ms = 0 teachers are supported")
     fmt = m["source_format"]
+    if fmt in ("masked_npz", "sparse_npz"):
+        from .sparse import SparseTeacher, load_sparse_arrays
+        from .basis import basis_identity
+        with np.load(m["source"]) as Z:
+            if str(Z["fcidump_sha256"]) != m["fcidump_sha256"]:
+                raise ValueError("vector Hamiltonian hash mismatch")
+            if int(Z["norb"]) != norb or tuple(Z["nelec"]) != nelec:
+                raise ValueError("vector dimensions disagree with manifest")
+            U = np.asarray(Z["U"])
+            bid = basis_identity(m["fcidump_sha256"], U, norb, nelec)
+            if m.get("basis_identity") and m["basis_identity"] != bid:
+                raise ValueError("orbital basis identity mismatch")
+            alpha, beta, x = load_sparse_arrays(Z, norb, nelec)
+        return SparseTeacher(m["name"], m["lane"], norb, nelec, U, alpha, beta, x,
+                             m["fcidump"], m["fcidump_sha256"], dict(m.get("recorded", {})), m)
     if fmt == "psci_npz":
         Z = np.load(m["source"])
         if "fcidump_sha256" in Z.files and str(Z["fcidump_sha256"]) != m["fcidump_sha256"]:
@@ -145,9 +173,11 @@ def load_teacher(manifest_path, verify_hash=True):
     _check_popcount(beta, nelec[1], "beta")
     if C.shape != (len(alpha), len(beta)):
         raise ValueError(f"grid shape {C.shape} does not match strings {len(alpha)} x {len(beta)}")
-    if U.shape != (norb, norb) or not np.allclose(U.T @ U, np.eye(norb), atol=1e-10):
+    if U.shape != (norb, norb) or not np.allclose(U.T @ U, np.eye(norb), atol=1e-10, rtol=0):
         raise ValueError("U is not an orthogonal norb x norb matrix")
     nrm = float(np.linalg.norm(C))
+    if not np.isfinite(nrm) or nrm == 0 or not np.isfinite(C).all():
+        raise ValueError("wavefunction must have finite nonzero norm")
     C /= nrm
     rec = dict(m.get("recorded", {}))
     rec["source_norm"] = nrm
@@ -160,8 +190,15 @@ def embed_full(teacher):
     """Embed a teacher grid in the full PySCF FCI grid (cistring order) of its own orbital basis."""
     from pyscf.fci import cistring
     n, ne = teacher.norb, teacher.nelec
+    from chemistry.spinsafe.completion import check_grid
+    check_grid(n, ne)
     A = cistring.make_strings(range(n), ne[0])
     B = cistring.make_strings(range(n), ne[1])
+    from .sparse import SparseTeacher
+    if isinstance(teacher, SparseTeacher):
+        full = np.zeros((len(A), len(B)), dtype=teacher.coefficients.dtype)
+        full[np.searchsorted(A, teacher.alpha), np.searchsorted(B, teacher.beta)] = teacher.coefficients
+        return full
     ia = np.searchsorted(A, teacher.alpha_strings)
     ib = np.searchsorted(B, teacher.beta_strings)
     if not (np.array_equal(A[ia], teacher.alpha_strings) and np.array_equal(B[ib], teacher.beta_strings)):

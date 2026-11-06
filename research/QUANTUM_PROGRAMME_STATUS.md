@@ -1,12 +1,13 @@
 # Quantum programme: where we are and what comes next
 
-Last updated **5 November 2026, 16:00 server time**. This is the plain-language companion to the
-technical [plan](QUANTUM_PROGRAMME_PLAN.md) and the [Phase 0 records](../results/phase0_20261104/README.md).
-Update the "Status" and "Checklist" sections whenever a job finishes or a gate is decided.
+Last updated **6 November 2026 (Singapore time)**.
 
-> **PAUSED on 5 November 2026.** The server is needed for other work. Nothing from this programme is
-> running, everything is committed (`96f7230` on `main`), and the server checkout is at that commit.
-> See [How to resume](#how-to-resume).
+**Resumed with user authorization on 6 November.** Validation and representation fixes are being
+verified before the new low-shot reconstruction campaign. The latest execution record and gates are in
+[the hybrid campaign plan](HYBRID_CAMPAIGN_20261106.md). Historical results below remain unchanged.
+The current hardware allocation is **15,000 HQC**: at most 500 for an evidence-gated pilot,
+then at most 2,500 additional for replicated follow-up, with 12,000 reserved pending measured results.
+This supersedes the older hardware envelopes; it does not allocate emulator credits.
 
 ## In one paragraph
 
@@ -86,13 +87,12 @@ All three server jobs finished between 22:13 and 02:12 and every solve converged
    −116.6053717 Eh: 0.24 mEh above exact and **0.69 mEh below the recorded HI-VQE value**. It passes every
    check, including independent replay, and took about 2 hours on one node. No quantum samples were used.
 6. **What this means for the quantum side.** With good orbitals, the classical route finds the same
-   configuration set from almost any start. So on 2Fe–2S, a quantum sampler cannot win just by supplying a
-   better starting set. Its chances are in smaller final spaces, in N₂ and 4Fe–4S (where the exact-residual
+   configuration set from almost any start. For the tested 2Fe–2S recipe and sizes, changing the starting set supplied little gain. Its chances are in smaller final spaces, in N₂ and 4Fe–4S (where the exact-residual
    shortcut used here is unavailable), and in cases where cheap orbitals are wrong.
 
 ## Status
 
-**Paused. Nothing from this programme is running on the server.**
+**Resumed: see the dated hybrid campaign record for live job receipts and status commands.**
 
 | Item | Where it is |
 |---|---|
@@ -101,7 +101,7 @@ All three server jobs finished between 22:13 and 02:12 and every solve converged
 | Logs | Server `~/phase0_scratch/logs/` |
 | Quantum credit spent | 0 HQC |
 
-## How to resume
+## Historical resume guidance
 
 1. Check the server is free: CPU, memory per NUMA node, and running jobs (see the [server access guide](../docs/server/SMU_SERVER_ACCESS.md)).
 2. Run from the committed checkout (`~/quantum_chemistry_main`) rather than the scratch copies. Then results trace

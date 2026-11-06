@@ -23,6 +23,7 @@ sys.path.insert(0, ROOT)
 import numpy as np  # noqa: E402
 
 from chemistry.teacher.hamiltonian import load_fcidump, rotate  # noqa: E402
+from chemistry.teacher.basis import basis_identity, provenance
 from chemistry.teacher.package import sha256_file  # noqa: E402
 
 
@@ -55,6 +56,9 @@ def main():
     for M in (int(x) for x in a.bond_dims.split(",")):
         t0 = time.time()
         scratch = os.path.join(a.out, f"scratch_no_M{M}")
+        import block2
+        block2.Random.rand_seed(a.seed)
+        np.random.seed(a.seed)
         driver = DMRGDriver(scratch=scratch, symm_type=SymmetryTypes.SU2, n_threads=a.threads, stack_mem=int(16e9))
         driver.read_fcidump(filename=a.fcidump, pg="c1", iprint=0)
         n = int(driver.n_sites)
@@ -69,9 +73,11 @@ def main():
         mpo = driver.get_qc_mpo(h1e=h1e, g2e=g2e, ecore=float(driver.ecore), unpack_g2e=False, iprint=0)
         ket = driver.get_random_mps(tag=f"NO{M}", bond_dim=min(M, 100), nroots=1)
         bdims, noises, thrds = schedule(M)
-        np.random.seed(a.seed)
         energy = float(driver.dmrg(mpo, ket, n_sweeps=len(bdims), bond_dims=bdims, noises=noises, thrds=thrds,
                                    iprint=0))
+        # Energy stopping alone can leave a noisy 1-RDM, especially in near-degenerate blocks.
+        energy = float(driver.dmrg(mpo, ket, n_sweeps=4, bond_dims=[M] * 4,
+                                   noises=[0.0] * 4, thrds=[1e-13] * 4, tol=1e-13, iprint=0))
         t1 = time.time()
         pdm_site = np.asarray(driver.get_1pdm(ket))
         if pdm_site.ndim == 3:  # some versions return (alpha, beta)
@@ -90,9 +96,11 @@ def main():
         rot = os.path.join(a.out, f"dmrg_no_M{M}.fcidump")
         fd.from_integrals(rot, h, g, n, int(driver.n_elec), nuc=H["ecore"], ms=0, tol=1e-15)
         npz = os.path.join(a.out, f"dmrg_no_M{M}.npz")
-        np.savez(npz, U=U, occ=occ, energy_eh=energy, fcidump_sha256=H["sha256"],
+        prov = provenance("su2-dmrg-natural-orbitals", H["sha256"], a.seed)
+        bid = basis_identity(H["sha256"], U, n, H["nelec"])
+        np.savez(npz, provenance_json=json.dumps(prov), basis_identity_json=json.dumps(bid), U=U, occ=occ, energy_eh=energy, fcidump_sha256=H["sha256"],
                  rotated_fcidump_sha256=sha256_file(rot), rotated_fcidump=os.path.abspath(rot))
-        rec = dict(bond_dim=M, schedule=dict(bond_dims=bdims, noises=noises, thrds=thrds), reorder=a.reorder,
+        rec = dict(seed=a.seed, provenance=prov, basis_identity=bid, bond_dim=M, schedule=dict(bond_dims=bdims, noises=noises, thrds=thrds), reorder=a.reorder,
                    site_to_orbital=order, dmrg_energy_eh=energy, pdm_trace=float(np.trace(pdm)),
                    occupations=occ.tolist(), orthogonality_error=float(np.abs(U.T @ U - np.eye(n)).max()),
                    fcidump=os.path.abspath(a.fcidump), fcidump_sha256=H["sha256"], rotated_fcidump=os.path.abspath(rot),

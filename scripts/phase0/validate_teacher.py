@@ -67,6 +67,8 @@ def main():
                wall_s=time.time() - t0)
     write_json(os.path.join(a.out, T.name + ".validation.json"), rec)
     log("passed" if rec["passed"] else "FAILED", checks)
+    if not rec["passed"]:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

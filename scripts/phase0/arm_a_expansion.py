@@ -11,6 +11,8 @@ Basis
   python scripts/phase0/arm_a_expansion.py <manifest> --basis canonical --core hf --targets 2269851 --out <dir>
 """
 import argparse
+import json
+from types import SimpleNamespace
 import os
 import sys
 import time
@@ -23,10 +25,11 @@ from chemistry.spinsafe import completion  # noqa: E402
 from chemistry.spinsafe.expansion import FullSpace, expand  # noqa: E402
 from chemistry.spinsafe.workflow import Context, gate, log, write_json  # noqa: E402
 from chemistry.teacher.hamiltonian import load_fcidump, rotate, teacher_hamiltonian  # noqa: E402
+from chemistry.teacher.basis import basis_identity, read_metadata, verified_lane, npz_provenance
 from chemistry.teacher.package import load_teacher, sha256_file  # noqa: E402
 
 E_EXACT = -116.60560912042881
-E_HIVQE = -116.6046821
+E_HIVQE = -116.604779  # current paper Table 3; Hamiltonian/spin audit remains open
 
 
 def main():
@@ -48,29 +51,41 @@ def main():
     a = ap.parse_args()
     t0 = time.time()
     os.makedirs(a.out, exist_ok=True)
-    T = load_teacher(a.manifest)
+    metadata = read_metadata(a.manifest)
+    H = load_fcidump(metadata["fcidump"], metadata["fcidump_sha256"])
+    if H["norb"] != metadata["norb"] or tuple(H["nelec"]) != tuple(metadata["nelec"]):
+        raise ValueError("Hamiltonian metadata dimensions disagree")
+    T = SimpleNamespace(name=metadata.get("name", "hamiltonian-only"), norb=H["norb"],
+                        nelec=H["nelec"], fcidump=metadata["fcidump"], fcidump_sha256=H["sha256"])
     basis_record = None
-    core_sha_expected = T.fcidump_sha256
+    core_sha_expected = H["sha256"]
+    lane = "deployable"
+    U = np.eye(T.norb)
     if a.basis == "natural":
-        h, g, ecore, _ = teacher_hamiltonian(T)
-    else:
-        if not (a.core == "hf" or a.core.startswith("file:")):
-            raise SystemExit("teacher cores live in the natural basis; use --basis natural")
-        H = load_fcidump(T.fcidump, T.fcidump_sha256)
-        h, g, ecore = H["h1"], H["eri"], H["ecore"]
-        if a.basis.startswith("file:"):
-            Zb = np.load(a.basis[5:])
-            if str(Zb["fcidump_sha256"]) != T.fcidump_sha256:
-                raise SystemExit("basis file was built from a different FCIDUMP")
+        T = load_teacher(a.manifest)
+        U = T.U
+        core_sha_expected = None  # canonical bitstrings cannot be used in teacher orbitals
+        lane = T.lane
+    elif a.basis.startswith("file:"):
+        with np.load(a.basis[5:]) as Zb:
+            if str(Zb["fcidump_sha256"]) != H["sha256"]:
+                raise ValueError("basis file was built from a different FCIDUMP")
             U = np.asarray(Zb["U"])
-            h, g = rotate(H, U)
             core_sha_expected = str(Zb["rotated_fcidump_sha256"])
+            prov = npz_provenance(Zb)
+            lane = verified_lane(prov, H["sha256"])
+            bid = basis_identity(H["sha256"], U, T.norb, T.nelec)
+            if "basis_identity_json" in Zb.files and json.loads(str(Zb["basis_identity_json"])) != bid:
+                raise ValueError("basis identity does not match orbital transformation")
             basis_record = dict(path=os.path.abspath(a.basis[5:]), sha256=sha256_file(a.basis[5:]),
-                                rotated_fcidump_sha256=core_sha_expected)
-        elif a.basis != "canonical":
-            raise SystemExit("unknown basis")
-    deployable_core = a.core == "hf" or a.core.startswith("file:")
-    lane = "deployable" if (a.basis != "natural" and deployable_core) else "oracle"
+                                rotated_fcidump_sha256=core_sha_expected, provenance=prov)
+    elif a.basis != "canonical":
+        raise ValueError("unknown basis")
+    if a.basis != "natural" and not (a.core == "hf" or a.core.startswith("file:")):
+        raise ValueError("teacher cores require --basis natural")
+    run_basis = basis_identity(H["sha256"], U, T.norb, T.nelec)
+    h, g = rotate(H, U)
+    ecore = H["ecore"]
     fs = FullSpace(h, g, T.norb, T.nelec, ecore)
     core_record = None
     if a.core == "hf":
@@ -78,8 +93,19 @@ def main():
     elif a.core.startswith("file:"):
         # a determinant file in the run's orbitals (e.g. scripts/phase0/dmrg_core.py); completed here
         Z = np.load(a.core[5:])
-        if str(Z["fcidump_sha256"]) != core_sha_expected:
+        core_bid = json.loads(str(Z["basis_identity_json"])) if "basis_identity_json" in Z.files else None
+        matched_identity = core_bid == run_basis
+        if core_bid is not None and not matched_identity:
+            canonical_core = basis_identity(str(Z["fcidump_sha256"]), np.eye(T.norb), T.norb, T.nelec)
+            if core_bid != canonical_core:
+                raise ValueError("core has incompatible explicit orbital identity")
+        if not matched_identity and (core_sha_expected is None or str(Z["fcidump_sha256"]) != core_sha_expected):
             raise SystemExit("core file was built from a different FCIDUMP / orbital basis")
+        core_lane = verified_lane(npz_provenance(Z), str(Z["fcidump_sha256"]))
+        if core_lane == "oracle" or lane == "oracle":
+            lane = "oracle"
+        elif core_lane != "deployable":
+            lane = "unverified"
         m = completion.mask_from_determinants(Z["alpha"], Z["beta"], fs.A, fs.B)
         core, _ = completion.complete_mask(m, fs.A, fs.B)
         core_record = dict(path=os.path.abspath(a.core[5:]), sha256=sha256_file(a.core[5:]))
@@ -91,7 +117,7 @@ def main():
     btag = os.path.splitext(os.path.basename(a.basis))[0] if a.basis.startswith('file:') else a.basis
     label = a.label or f"{btag}_{os.path.splitext(os.path.basename(a.core))[0] if a.core.startswith('file:') else a.core.replace(':', '_')}"
     out = os.path.join(a.out, f"arm_a_{label}.json")
-    report = dict(teacher=T.name, basis=a.basis, core=a.core, core_file=core_record, basis_file=basis_record, core_dimension=int(core.sum()), lane=lane,
+    report = dict(basis_identity=run_basis, teacher=T.name, basis=a.basis, core=a.core, core_file=core_record, basis_file=basis_record, core_dimension=int(core.sum()), lane=lane,
                   args=vars(a), method="EN-scored spin-complete pattern growth, exact full-space residual", steps=[])
 
     def on_step(rec):
@@ -102,6 +128,8 @@ def main():
         report["steps"].append(rec)
         report["wall_s"] = time.time() - t0
         write_json(out, report)
+        if not rec["gate"]["passed"]:
+            raise RuntimeError(f"Arm A physical gate failed; diagnostic saved in {out}")
         log(label, f"dim {rec['dimension']} E-exact {rec['gap_to_exact_meh']:.4f} mEh  E+PT2-exact "
                    f"{rec['pt2_gap_to_exact_meh']:.4f} mEh  S2 {rec['s2']:.1e} res {rec['physical_residual_eh']:.1e} "
                    f"backend {rec['backend']} {rec['step_wall_s']:.0f}s")
@@ -118,7 +146,7 @@ def main():
             U_run = np.eye(T.norb)
         idx = np.flatnonzero(mask.ravel())
         npz = os.path.join(a.out, f"arm_a_{label}.final.npz")
-        np.savez(npz, idx=idx, x=x_last[idx], energy_eh=report["steps"][-1]["energy_eh"],
+        np.savez(npz, basis_identity_json=json.dumps(run_basis), lane=lane, idx=idx, x=x_last[idx], energy_eh=report["steps"][-1]["energy_eh"],
                  fcidump_sha256=T.fcidump_sha256, U=U_run, norb=T.norb, nelec=np.array(T.nelec))
         report["final_vector"] = dict(path=os.path.abspath(npz), sha256=sha256_file(npz), dimension=int(idx.size))
     report["wall_s"] = time.time() - t0

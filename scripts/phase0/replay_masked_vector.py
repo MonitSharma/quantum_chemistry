@@ -38,6 +38,7 @@ def main():
     H = load_fcidump(m["fcidump"], m["fcidump_sha256"])
     n, ne = H["norb"], tuple(H["nelec"])
     A, B = completion.full_strings(n, ne)
+    all_passed = True
     for path in a.vectors:
         t = time.time()
         Z = np.load(path)
@@ -45,6 +46,12 @@ def main():
             raise SystemExit(f"{path}: written for a different FCIDUMP")
         h, g = rotate(H, np.asarray(Z["U"]))
         idx, x = np.asarray(Z["idx"]), np.asarray(Z["x"])
+        if not np.isfinite(x).all() or np.linalg.norm(x) == 0:
+            raise ValueError("vector must have finite nonzero norm")
+        if idx.ndim != 1 or x.shape != idx.shape or np.any(np.diff(idx) <= 0):
+            raise ValueError("indices must be unique, sorted and aligned with coefficients")
+        if np.any(idx < 0) or np.any(idx >= len(A) * len(B)):
+            raise ValueError("vector index out of bounds")
         x = x / np.linalg.norm(x)
         full = np.zeros(len(A) * len(B))
         full[idx] = x
@@ -66,8 +73,11 @@ def main():
                    tolerances=dict(replay_eh=REPLAY_TOL, residual_eh=RESIDUAL_TOL, s2=S2_TOL), wall_s=time.time() - t)
         out = os.path.join(a.out, os.path.basename(path).replace(".npz", ".replay.json"))
         write_json(out, rec)
+        all_passed = all_passed and rec["stage1_pass"]
         log(os.path.basename(path), "E", e, "dE", rec["delta_eh"], "S2", s2, "res", d["physical_residual_eh"],
             "PASS" if rec["stage1_pass"] else "FAIL", checks)
+    if not all_passed:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

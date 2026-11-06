@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-06",
+  "host": "LHC-104-070",
+  "directory": "/home/hclau/quantum_fix_test_20261106_TaZnWS",
+  "log": "tests_precision.log",
+  "passed": 19,
+  "failed": 0,
+  "skipped": 0,
+  "wall_s": 12.97,
+  "prior_failed_log": "tests_final.log",
+  "prior_failure": "DMRG 1-RDM occupations insufficiently converged; fixed final noise-free optimization",
+  "source_sha256": {
+    "chemistry/teacher/basis.py": "93b848d228d175e8e06844d7bd091e789941f5036eac1bcf8c1aa2f35facb0cf",
+    "chemistry/teacher/package.py": "0ab06cabe37266c4adb5eb9960f6db5ef3535128dff5499cf6aeda34a6d88d33",
+    "chemistry/teacher/sparse.py": "0b0fc171026ff2db6b773eac9c2eee39fae44bd91c133b87c5244e44eaced93a",
+    "chemistry/spinsafe/sparse.py": "183c08af170fe5a8d612bb6f124396d1d3057c2b86b2e4f4dd2e15aba0ce36e7",
+    "chemistry/spinsafe/fragments.py": "8cd5e94ffaa057fe644b6a7bca3e3f32c927af081d07b3f48d90bffae53d35eb",
+    "scripts/phase0/arm_a_expansion.py": "fc70833c29fa2ab2d2e2723730225e42861cbc81c3f06f294e5ec95d32b58f5a",
+    "scripts/phase0/dmrg_reference.py": "a2f722521f488766671db5e44577e9f8bad574a2d84e115ffe6c7bd2bfe6a8ac",
+    "tests/test_phase0_spinsafe.py": "8256b74651efedbe4991ab4aaa2e6bd423740866e8fc8577f741611971cc8b9f"
+  }
+}

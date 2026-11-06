@@ -1,0 +1,63 @@
+{
+  "review_date": "2026-11-06",
+  "timezone": "Asia/Singapore",
+  "local_commit": "1437bea",
+  "server": {
+    "alias": "smu_server",
+    "hostname": "LHC-104-070",
+    "checkout": "/home/hclau/quantum_chemistry_main",
+    "branch": "main",
+    "commit": "96f7230",
+    "source_checkout_modified": false,
+    "preexisting_untracked_paths_preserved": true,
+    "observed_available_memory_gib": 487,
+    "observed_load_1min": 0.07,
+    "scheduler_commands_found": [],
+    "review_output": "/home/hclau/quantum_review_20261106_LaT3Q9"
+  },
+  "tests": {
+    "command": "python -m pytest tests/test_phase0_spinsafe.py -q -p no:cacheprovider",
+    "passed": 10,
+    "skipped": 0,
+    "wall_s": 11.07,
+    "threads": 2,
+    "cpus": "54,55",
+    "numa_node": 3
+  },
+  "independent_replay": {
+    "file": "arm_a_dmrg_no_M500_hf.final.replay.json",
+    "pid": 1993444,
+    "completed": true,
+    "threads": 18,
+    "cpus": "54-71",
+    "numa_node": 3,
+    "launch": "nohup, dedicated replay.log, replay.pid",
+    "note": "Fresh process on retained vector; not an independently implemented solver. Residual is projected, not full-space."
+  },
+  "new_paid_quantum_jobs": 0,
+  "new_hqc_spent": 0,
+  "user_reported_hardware_budget_hqc": 15000,
+  "account_balance_independently_queried": false,
+  "review_scope": [
+    "Phase 0 selected-space and teacher code",
+    "Quantum programme plan and status",
+    "Classical closeout and system references",
+    "Historical H2 and emulator manuscript",
+    "Helios preparation and historical cost quotes",
+    "Current primary literature"
+  ],
+  "research_sources": [
+    "https://arxiv.org/html/2611.05975v1",
+    "https://arxiv.org/html/2601.06935v2",
+    "https://arxiv.org/html/2607.21337",
+    "https://arxiv.org/html/2609.01264v1",
+    "https://arxiv.org/pdf/2605.24617",
+    "https://arxiv.org/abs/2609.07972",
+    "https://arxiv.org/html/2408.07965v1",
+    "https://arxiv.org/html/2405.05068v3",
+    "https://arxiv.org/abs/2501.07231",
+    "https://arxiv.org/abs/2603.03496",
+    "https://arxiv.org/html/2609.05957",
+    "https://docs.quantinuum.com/nexus/nexus_api/hugr.html"
+  ]
+}

@@ -213,3 +213,159 @@ def test_dmrg_natural_orbitals_match_fci(system, tmp_path):
     D = fcidump.read(str(out / "dmrg_no_M20.fcidump"), verbose=0)
     e, _ = fci.direct_spin1.kernel(D["H1"], ao2mo.restore(1, D["H2"], NORB), NORB, NELEC, ecore=D["ECORE"], tol=1e-12)
     assert abs(e - system["e_fci"]) < 1e-9
+
+
+def test_growth_schedule_and_skipping_oversized_pattern():
+    from chemistry.spinsafe.expansion import schedule, grow
+    from types import SimpleNamespace
+    assert schedule(1, 10, 1.5) == [2, 3, 4, 6, 9, 10]
+    for factor in (0, 1, -2, float("inf"), float("nan")):
+        with pytest.raises(ValueError):
+            schedule(1, 10, factor)
+    fs = SimpleNamespace(patterns=lambda: (np.array([0, 1, 1, 1, 1, 1, 1, 2, 2]),
+                                          np.array([1, 6, 2]), None))
+    mask = np.array([True] + [False] * 8)
+    new, rec = grow(fs, mask, np.array([0] + [10] * 6 + [5] * 2), 3)
+    assert new.sum() == 3 and new[-2:].all()
+
+
+def test_sparse_pairs_match_all_pyscf_matrix_elements(system):
+    from chemistry.spinsafe.sparse import SparseHamiltonian, complete
+    rng = np.random.default_rng(29)
+    mask, _ = completion.complete_mask(rng.random((20, 20)) < 0.12, system["A"], system["B"])
+    i, j = np.nonzero(mask)
+    pairs = np.column_stack((system["A"][i], system["B"][j]))
+    assert np.array_equal(complete(pairs[:, 0], pairs[:, 1], 6, (3, 3)), pairs)
+    sparse = SparseHamiltonian(system["h1"], system["eri"], 6, (3, 3), pairs)
+    ref = MaskedHamiltonian(system["h1"], system["eri"], 6, (3, 3), mask)
+    for x in np.eye(len(pairs)):
+        assert np.allclose(sparse.h(x), ref.h(x), atol=1e-11)
+        assert np.allclose(sparse.ss(x), ref.ss(x), atol=1e-11)
+
+
+def test_sparse_36_orbital_high_bits_match_small_system():
+    from chemistry.spinsafe.sparse import SparseHamiltonian, complete
+    h2 = np.array([[-1.1, 0.3], [0.3, -0.7]])
+    g2 = np.zeros((2,) * 4)
+    g2[0, 0, 0, 0], g2[1, 1, 1, 1] = 0.5, 0.4
+    h, g = np.zeros((36, 36)), np.zeros((36,) * 4)
+    h[np.ix_([0, 35], [0, 35])] = h2
+    g[np.ix_([0, 35], [0, 35], [0, 35], [0, 35])] = g2
+    pairs = complete(np.array([1, 1 << 35, 1]), np.array([1, 1 << 35, 1 << 35]), 36, (1, 1))
+    sparse = SparseHamiltonian(h, g, 36, (1, 1), pairs)
+    ref = MaskedHamiltonian(h2, g2, 2, (1, 1), np.ones((2, 2), bool))
+    for x in np.eye(4):
+        assert np.allclose(sparse.h(x), ref.h(x), atol=1e-12)
+        assert np.allclose(sparse.ss(x), ref.ss(x), atol=1e-12)
+    with pytest.raises(ValueError):
+        completion.full_strings(36, (27, 27))
+    with pytest.raises(MemoryError):
+        completion.full_strings(28, (7, 7))
+
+
+def test_sparse_teacher_roundtrip_and_no_grid(system, tmp_path, monkeypatch):
+    from chemistry.teacher.package import embed_full
+    idx = np.array([0, 3, 24, 399])
+    path = tmp_path / "sparse.npz"
+    np.savez(path, idx=idx, x=np.array([1.0, -2.0, 3.0, 4.0]), U=np.eye(6), norb=6,
+             nelec=np.array([3, 3]), fcidump_sha256=system["sha"])
+    man = tmp_path / "sparse.json"
+    write_manifest(man, name="sparse", lane="deployable", source_format="masked_npz", source=str(path),
+                   fcidump=system["fcidump"], fcidump_sha256=system["sha"], norb=6, nelec=(3, 3))
+    teacher = load_teacher(man)
+    assert np.allclose(embed_full(teacher).ravel()[idx], np.array([1, -2, 3, 4]) / np.sqrt(30))
+    assert teacher.coefficient(teacher.alpha[1], teacher.beta[1]) < 0
+    monkeypatch.setattr(cistring, "make_strings", lambda *a, **k: pytest.fail("full-grid enumeration"))
+    teacher = load_teacher(man)
+    a, b = teacher.sample(5000, 3)
+    assert set(zip(a, b)) == set(zip(teacher.alpha, teacher.beta))
+    assert abs(np.mean((a == teacher.alpha[-1]) & (b == teacher.beta[-1])) - 16 / 30) < 0.03
+
+
+def test_validation_failure_exits_nonzero(system, tmp_path):
+    import subprocess
+    import sys
+    src = tmp_path / "vector.npz"
+    np.savez(src, S=system["A"], c=system["ci"], U=np.eye(6), fcidump_sha256=system["sha"])
+    man = tmp_path / "bad.json"
+    write_manifest(man, name="bad", lane="oracle", source_format="psci_npz", source=str(src),
+                   fcidump=system["fcidump"], fcidump_sha256=system["sha"], norb=6, nelec=(3, 3),
+                   recorded=dict(energy_eh=system["e_fci"] + 1, s2=0))
+    result = subprocess.run([sys.executable, "scripts/phase0/validate_teacher.py", str(man), "--out", str(tmp_path)])
+    assert result.returncode != 0
+    assert json.load(open(tmp_path / "bad.validation.json"))["passed"] is False
+    sparse = tmp_path / "bad_sparse.npz"
+    np.savez(sparse, idx=np.arange(400), x=system["ci"].ravel(), energy_eh=system["e_fci"] + 1,
+             U=np.eye(6), norb=6, nelec=[3, 3], fcidump_sha256=system["sha"])
+    result = subprocess.run([sys.executable, "scripts/phase0/replay_masked_vector.py", str(man), str(sparse),
+                             "--out", str(tmp_path)])
+    assert result.returncode != 0
+    assert json.load(open(tmp_path / "bad_sparse.replay.json"))["stage1_pass"] is False
+
+
+def test_hamiltonian_only_arm_a_and_basis_rejection(system, tmp_path):
+    import subprocess
+    import sys
+    from chemistry.teacher.basis import basis_identity
+    man = tmp_path / "metadata.json"
+    man.write_text(json.dumps(dict(fcidump=system["fcidump"], fcidump_sha256=system["sha"],
+                                  norb=6, nelec=[3, 3], source="/nonexistent/oracle.npy")))
+    result = subprocess.run([sys.executable, "scripts/phase0/arm_a_expansion.py", str(man), "--basis", "canonical",
+                             "--core", "hf", "--targets", "400", "--out", str(tmp_path), "--penalty", "0.5"])
+    assert result.returncode == 0
+    assert json.load(open(tmp_path / "arm_a_canonical_hf.json"))["lane"] == "deployable"
+    u = np.eye(6)[:, ::-1]
+    bid = basis_identity(system["sha"], u, 6, (3, 3))
+    core = tmp_path / "wrong_core.npz"
+    np.savez(core, alpha=np.array([7]), beta=np.array([7]), fcidump_sha256=system["sha"],
+             basis_identity_json=json.dumps(bid))
+    result = subprocess.run([sys.executable, "scripts/phase0/arm_a_expansion.py", str(man), "--basis", "canonical",
+                             "--core", "file:" + str(core), "--targets", "400", "--out", str(tmp_path)])
+    assert result.returncode != 0
+
+
+def test_block2_seed_controls_initial_state(tmp_path):
+    block2 = pytest.importorskip("block2")
+    from pyblock2.driver.core import DMRGDriver, SymmetryTypes
+    coefficients = []
+    for repeat in range(2):
+        block2.Random.rand_seed(713)
+        driver = DMRGDriver(scratch=str(tmp_path / str(repeat)), symm_type=SymmetryTypes.SU2,
+                            n_threads=1, stack_mem=100_000_000)
+        driver.initialize_system(n_sites=4, n_elec=4, spin=0)
+        ket = driver.get_random_mps(tag="K", bond_dim=10, nroots=1)
+        confs, coeff = driver.get_csf_coefficients(ket, cutoff=0, iprint=0)
+        coefficients.append((np.asarray(confs), np.asarray(coeff)))
+        driver.finalize()
+    assert np.array_equal(coefficients[0][0], coefficients[1][0])
+    assert np.allclose(coefficients[0][1], coefficients[1][1], atol=1e-14)
+
+
+def test_fragment_product_spin_charge_and_matrix_parity(system):
+    from chemistry.spinsafe.fragments import reconstruct
+    from chemistry.spinsafe.sparse import SparseHamiltonian, complete
+    # Noncontiguous fragments, odd local electron counts and charge fluctuations.
+    a, b = np.array([7, 11, 13]), np.array([56, 52, 50])
+    pairs, info = reconstruct(a, b, 6, (3, 3), [[0, 2, 4], [1, 3, 5]], 400)
+    assert set(zip(a, b)).issubset(set(map(tuple, pairs)))
+    assert np.array_equal(complete(pairs[:, 0], pairs[:, 1], 6, (3, 3)), pairs)
+    mask = completion.mask_from_determinants(pairs[:, 0], pairs[:, 1], system["A"], system["B"])
+    ref = MaskedHamiltonian(system["h1"], system["eri"], 6, (3, 3), mask)
+    sparse = SparseHamiltonian(system["h1"], system["eri"], 6, (3, 3), pairs)
+    for x in np.eye(len(pairs)):
+        assert np.allclose(sparse.h(x), ref.h(x), atol=1e-11)
+    refused, gate = reconstruct(a, b, 6, (3, 3), [[0, 2, 4], [1, 3, 5]], 1)
+    assert refused is None and gate["sector_dimension"] == len(pairs)
+    assert gate["status"] == "capacity_gate"
+
+
+def test_ordinary_dmrg_retained_replay(system, tmp_path):
+    pytest.importorskip("pyblock2")
+    import subprocess
+    import sys
+    command = [sys.executable, "scripts/phase0/dmrg_reference.py", system["fcidump"],
+               "--bond-dim", "20", "--threads", "2", "--out", str(tmp_path)]
+    subprocess.run(command, check=True)
+    subprocess.run(command + ["--replay"], check=True)
+    result = json.load(open(tmp_path / "replay.json"))
+    assert result["passed"] and abs(result["energy_eh"] - system["e_fci"]) < 1e-8

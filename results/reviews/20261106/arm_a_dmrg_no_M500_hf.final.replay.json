@@ -1,0 +1,26 @@
+{
+  "vector": "/home/hclau/phase0_scratch/out/arm_a_record/arm_a_dmrg_no_M500_hf.final.npz",
+  "vector_sha256": "1bc1577cc0975907332983a4dd7a6e04fbb95620018095bae6b06a2ac214b8a4",
+  "dimension": 7846183,
+  "recorded_energy_eh": -116.60537170592802,
+  "pyscf_energy_eh": -116.60537170592809,
+  "delta_eh": -7.105427357601002e-14,
+  "pyscf_s2": 2.0420655173365542e-17,
+  "physical_residual_eh": 9.493058944017771e-9,
+  "masked_energy_eh": -116.60537170592734,
+  "support_spin_closed": true,
+  "checks": {
+    "replay": true,
+    "physical_residual": true,
+    "singlet": true,
+    "masked_vs_pyscf": true,
+    "spin_closed": true
+  },
+  "stage1_pass": true,
+  "tolerances": {
+    "replay_eh": 1e-8,
+    "residual_eh": 1e-7,
+    "s2": 0.00001
+  },
+  "wall_s": 134.47184562683105
+}
