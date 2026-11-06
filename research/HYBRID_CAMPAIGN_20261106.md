@@ -97,3 +97,25 @@ Sources: [SqDMRG](https://arxiv.org/html/2611.05975v1),
 The initial exact-product cap is 250,000 determinants and selected CSR storage is capped at 8 GiB. If no partition fits every case, the runner stops after the DMRG controls and retains the census. Otherwise it compares sampled spin completion, exact fragment products and Hamiltonian expansion using identical input files. Resource failures are explicit results, not valid energy comparisons.
 
 The SMU launcher uses CPUs 54–71 on NUMA node 3, only after measured availability is checked, with a 70 GiB observed-RSS limit, one hour per child and twelve hours per invocation. It requires at least 78 GiB free on that node, a clean tracked main checkout and a new output directory. It records the source revision, commands, PIDs, individual logs and exit codes. Successful jobs are reusable; interrupted or failed jobs require a new directory. The controller contains no hardware submission step.
+
+## Launched campaign and first census
+
+Launched on 6 November at 16:59 Singapore time from commit `bd110d08e390f9d9e7e48fd91978663c977661e8` under `nohup`. Output: `/home/hclau/hybrid_runs/20261106_lowshot_v1`; controller PID 2010575. A new SSH connection verified the controller was alive with parent PID 1 after the launch session ended. PID values and the committed status snapshot are historical receipts; always check live state. All nine pre-existing untracked result directories were preserved.
+
+All 20 sample files are frozen (four shot counts, five seeds). The three fragment partitions have these fixed-sector dimensions:
+
+| Partition | Smallest | Largest | Cases within 250,000 |
+|---|---:|---:|---:|
+| Contiguous halves | 79,156 | 3,034,471 | 5 / 20 |
+| Alternating orbitals | 184,839 | 7,981,242 | 4 / 20 |
+| Blocks of five orbitals | 11,174,989 | 103,461,581 | 0 / 20 |
+
+Spin-completed sampled spaces range from 6,298 to 99,882 determinants. Ordinary DMRG controls are running first. No partition fits every case, so this initial controller will stop at its recorded capacity gate after the four DMRG runs and four fresh-process replays (or earlier on a failed validation/resource gate). It will not run circuit training or hardware. The five 1,000-shot contiguous-half cases do fit and are suitable for a subsequent bounded comparison; larger cases require a separately justified cap or a compressed fragment backend. No reconstruction-energy conclusion follows from these counts.
+
+Read-only reconnect command, run from your local terminal:
+
+```powershell
+ssh smu_server 'cd /home/hclau/quantum_chemistry_main && /home/hclau/quantum_chemistry/.venv/bin/python scripts/phase0/status_lowshot_campaign.py --out /home/hclau/hybrid_runs/20261106_lowshot_v1'
+```
+
+Evidence: [launch receipt](../results/hybrid_20261106/LAUNCH_RECEIPT.json), [frozen census](../results/hybrid_20261106/census.json), and [runner validation](../results/hybrid_20261106/RUNNER_VALIDATION.json).

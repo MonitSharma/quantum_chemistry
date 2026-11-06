@@ -1,0 +1,837 @@
+{
+ "teacher": "/home/hclau/hybrid_runs/20261106_lowshot_v1/prepared/teacher.json",
+ "teacher_sha256": "3532dacf4c297afd66293ece8656b785776ce0e61cc6c2a0aabfa8832d093abf",
+ "basis_identity": {
+  "schema": "orbital-basis/1",
+  "source_fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+  "transformation_sha256": "2451be27c38f00bc6be90a4db46e378b07b5659136a18d4ddb6410d9f6a029c9",
+  "norb": 20,
+  "nelec": [
+   15,
+   15
+  ],
+  "encoding": "pyscf-alpha-first/lsb-orbital/1",
+  "id": "5819fd736f5b4ad8f5b2dea5a6f18bcc90cabd13cb51075ae6737182ad250b98"
+ },
+ "max_determinants": 250000,
+ "shots": [
+  1000,
+  3000,
+  10000,
+  30000
+ ],
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "partitions": {
+  "halves": [
+   [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ]
+  ],
+  "alternating": [
+   [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18
+   ],
+   [
+    1,
+    3,
+    5,
+    7,
+    9,
+    11,
+    13,
+    15,
+    17,
+    19
+   ]
+  ],
+  "blocks5": [
+   [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   [
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   [
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   [
+    15,
+    16,
+    17,
+    18,
+    19
+   ]
+  ]
+ },
+ "cases": [
+  {
+   "shots": 1000,
+   "seed": 0,
+   "sample": "/home/hclau/hybrid_runs/20261106_lowshot_v1/prepared/samples/shots1000_seed0.npz",
+   "sample_sha256": "e8af982c3d9fd4c5c2afdbd81a76561c8386ab2b6f1c6a3a0b95dc9dbd4cd6b9",
+   "distinct": 511,
+   "completed_dimension": 7324,
+   "fragments": {
+    "halves": {
+     "local_dimensions": [
+      181,
+      11232
+     ],
+     "sector_dimension": 79156,
+     "within_cap": true
+    },
+    "alternating": {
+     "local_dimensions": [
+      1941,
+      2185
+     ],
+     "sector_dimension": 218923,
+     "within_cap": true
+    },
+    "blocks5": {
+     "local_dimensions": [
+      17,
+      95,
+      634,
+      787
+     ],
+     "sector_dimension": 14068233,
+     "within_cap": false
+    }
+   }
+  },
+  {
+   "shots": 3000,
+   "seed": 0,
+   "sample": "/home/hclau/hybrid_runs/20261106_lowshot_v1/prepared/samples/shots3000_seed0.npz",
+   "sample_sha256": "c1e4ca5c09cd136557f4cfb0613b4533143aff6e212689c2b38f55b24b06633d",
+   "distinct": 1056,
+   "completed_dimension": 18908,
+   "fragments": {
+    "halves": {
+     "local_dimensions": [
+      363,
+      23290
+     ],
+     "sector_dimension": 370234,
+     "within_cap": false
+    },
+    "alternating": {
+     "local_dimensions": [
+      4149,
+      4817
+     ],
+     "sector_dimension": 931471,
+     "within_cap": false
+    },
+    "blocks5": {
+     "local_dimensions": [
+      24,
+      152,
+      814,
+      952
+     ],
+     "sector_dimension": 36954054,
+     "within_cap": false
+    }
+   }
+  },
+  {
+   "shots": 10000,
+   "seed": 0,
+   "sample": "/home/hclau/hybrid_runs/20261106_lowshot_v1/prepared/samples/shots10000_seed0.npz",
+   "sample_sha256": "2da0d9052e90f28c662bb47ab7c14bc268154f805ca7bbb393d1aa95841c7f25",
+   "distinct": 2405,
+   "completed_dimension": 49184,
+   "fragments": {
+    "halves": {
+     "local_dimensions": [
+      845,
+      44745
+     ],
+     "sector_dimension": 1293740,
+     "within_cap": false
+    },
+    "alternating": {
+     "local_dimensions": [
+      8528,
+      9438
+     ],
+     "sector_dimension": 3367917,
+     "within_cap": false
+    },
+    "blocks5": {
+     "local_dimensions": [
+      37,
+      230,
+      938,
+      998
+     ],
+     "sector_dimension": 64784704,
+     "within_cap": false
+    }
+   }
+  },
+  {
+   "shots": 30000,
+   "seed": 0,
+   "sample": "/home/hclau/hybrid_runs/20261106_lowshot_v1/prepared/samples/shots30000_seed0.npz",
+   "sample_sha256": "378ffdf113fedbd3adf89582a1a3625d0780603f7ab9e5a6d5738ca64fe83ea6",
+   "distinct": 5379,
+   "completed_dimension": 95024,
+   "fragments": {
+    "halves": {
+     "local_dimensions": [
+      1325,
+      68877
+     ],
+     "sector_dimension": 2896969,
+     "within_cap": false
+    },
+    "alternating": {
+     "local_dimensions": [
+      13794,
+      16413
+     ],
+     "sector_dimension": 7741686,
+     "within_cap": false
+    },
+    "blocks5": {
+     "local_dimensions": [
+      52,
+      348,
+      1000,
+      1024
+     ],
+     "sector_dimension": 97151890,
+     "within_cap": false
+    }
+   }
+  },
+  {
+   "shots": 1000,
+   "seed": 1,
+   "sample": "/home/hclau/hybrid_runs/20261106_lowshot_v1/prepared/samples/shots1000_seed1.npz",
+   "sample_sha256": "9ed8eff54a7a963f20e3ae56d27df83da0dd0eaa267247ca79da99ebc99e89d4",
+   "distinct": 492,
+   "completed_dimension": 9254,
+   "fragments": {
+    "halves": {
+     "local_dimensions": [
+      194,
+      12774
+     ],
+     "sector_dimension": 131578,
+     "within_cap": true
+    },
+    "alternating": {
+     "local_dimensions": [
+      2184,
+      2358
+     ],
+     "sector_dimension": 252426,
+     "within_cap": false
+    },
+    "blocks5": {
+     "local_dimensions": [
+      11,
+      102,
+      618,
+      795
+     ],
+     "sector_dimension": 11174989,
+     "within_cap": false
+    }
+   }
+  },
+  {
+   "shots": 3000,
+   "seed": 1,
+   "sample": "/home/hclau/hybrid_runs/20261106_lowshot_v1/prepared/samples/shots3000_seed1.npz",
+   "sample_sha256": "1a42695903edd81c5f9e957b9a1e25d40a53de574c6f4c8b384ee6b5ad8dcd23",
+   "distinct": 1057,
+   "completed_dimension": 20515,
+   "fragments": {
+    "halves": {
+     "local_dimensions": [
+      392,
+      23932
+     ],
+     "sector_dimension": 437296,
+     "within_cap": false
+    },
+    "alternating": {
+     "local_dimensions": [
+      4465,
+      4948
+     ],
+     "sector_dimension": 969955,
+     "within_cap": false
+    },
+    "blocks5": {
+     "local_dimensions": [
+      26,
+      173,
+      744,
+      940
+     ],
+     "sector_dimension": 35945872,
+     "within_cap": false
+    }
+   }
+  },
+  {
+   "shots": 10000,
+   "seed": 1,
+   "sample": "/home/hclau/hybrid_runs/20261106_lowshot_v1/prepared/samples/shots10000_seed1.npz",
+   "sample_sha256": "9ab81db26c5c9270fa92cb485f7e387a91abc9cfbda8e8068e52f55b7915a274",
+   "distinct": 2425,
+   "completed_dimension": 49690,
+   "fragments": {
+    "halves": {
+     "local_dimensions": [
+      679,
+      44750
+     ],
+     "sector_dimension": 1325900,
+     "within_cap": false
+    },
+    "alternating": {
+     "local_dimensions": [
+      8389,
+      10149
+     ],
+     "sector_dimension": 3393067,
+     "within_cap": false
+    },
+    "blocks5": {
+     "local_dimensions": [
+      38,
+      250,
+      924,
+      1006
+     ],
+     "sector_dimension": 61911316,
+     "within_cap": false
+    }
+   }
+  },
+  {
+   "shots": 30000,
+   "seed": 1,
+   "sample": "/home/hclau/hybrid_runs/20261106_lowshot_v1/prepared/samples/shots30000_seed1.npz",
+   "sample_sha256": "c54f1eec5b179d1f9d10a16b78b1a3e798bbc52b7220fadba3a164660898d2b4",
+   "distinct": 5318,
+   "completed_dimension": 99882,
+   "fragments": {
+    "halves": {
+     "local_dimensions": [
+      1062,
+      71117
+     ],
+     "sector_dimension": 2868498,
+     "within_cap": false
+    },
+    "alternating": {
+     "local_dimensions": [
+      14351,
+      16517
+     ],
+     "sector_dimension": 7896787,
+     "within_cap": false
+    },
+    "blocks5": {
+     "local_dimensions": [
+      54,
+      315,
+      996,
+      1024
+     ],
+     "sector_dimension": 90594397,
+     "within_cap": false
+    }
+   }
+  },
+  {
+   "shots": 1000,
+   "seed": 2,
+   "sample": "/home/hclau/hybrid_runs/20261106_lowshot_v1/prepared/samples/shots1000_seed2.npz",
+   "sample_sha256": "ce4dee5920ed020d902b07a99801aee43946f5d3d83b8861b1ec2a10dbab916d",
+   "distinct": 492,
+   "completed_dimension": 7780,
+   "fragments": {
+    "halves": {
+     "local_dimensions": [
+      259,
+      11180
+     ],
+     "sector_dimension": 100802,
+     "within_cap": true
+    },
+    "alternating": {
+     "local_dimensions": [
+      1904,
+      2239
+     ],
+     "sector_dimension": 217233,
+     "within_cap": true
+    },
+    "blocks5": {
+     "local_dimensions": [
+      12,
+      160,
+      628,
+      813
+     ],
+     "sector_dimension": 16884564,
+     "within_cap": false
+    }
+   }
+  },
+  {
+   "shots": 3000,
+   "seed": 2,
+   "sample": "/home/hclau/hybrid_runs/20261106_lowshot_v1/prepared/samples/shots3000_seed2.npz",
+   "sample_sha256": "684d9ee70fedfc6f91da3f6a15bc68598ee4e385f7503824566fcab8886c2254",
+   "distinct": 1030,
+   "completed_dimension": 18425,
+   "fragments": {
+    "halves": {
+     "local_dimensions": [
+      409,
+      21490
+     ],
+     "sector_dimension": 398298,
+     "within_cap": false
+    },
+    "alternating": {
+     "local_dimensions": [
+      4072,
+      4724
+     ],
+     "sector_dimension": 901563,
+     "within_cap": false
+    },
+    "blocks5": {
+     "local_dimensions": [
+      28,
+      174,
+      806,
+      934
+     ],
+     "sector_dimension": 38382473,
+     "within_cap": false
+    }
+   }
+  },
+  {
+   "shots": 10000,
+   "seed": 2,
+   "sample": "/home/hclau/hybrid_runs/20261106_lowshot_v1/prepared/samples/shots10000_seed2.npz",
+   "sample_sha256": "642e3886c36dd1d03193c0935970ff0cadcb4c092609fb848c174a3e58772f6d",
+   "distinct": 2391,
+   "completed_dimension": 49281,
+   "fragments": {
+    "halves": {
+     "local_dimensions": [
+      694,
+      43523
+     ],
+     "sector_dimension": 1275639,
+     "within_cap": false
+    },
+    "alternating": {
+     "local_dimensions": [
+      7697,
+      10640
+     ],
+     "sector_dimension": 3399334,
+     "within_cap": false
+    },
+    "blocks5": {
+     "local_dimensions": [
+      39,
+      258,
+      960,
+      1004
+     ],
+     "sector_dimension": 69586044,
+     "within_cap": false
+    }
+   }
+  },
+  {
+   "shots": 30000,
+   "seed": 2,
+   "sample": "/home/hclau/hybrid_runs/20261106_lowshot_v1/prepared/samples/shots30000_seed2.npz",
+   "sample_sha256": "dd563b139c4a6ef26948cd7900d8812faca8e0a9797c8c1a99ccb2ef19d40ffd",
+   "distinct": 5301,
+   "completed_dimension": 99432,
+   "fragments": {
+    "halves": {
+     "local_dimensions": [
+      1201,
+      70708
+     ],
+     "sector_dimension": 3034471,
+     "within_cap": false
+    },
+    "alternating": {
+     "local_dimensions": [
+      13187,
+      17112
+     ],
+     "sector_dimension": 7981242,
+     "within_cap": false
+    },
+    "blocks5": {
+     "local_dimensions": [
+      55,
+      344,
+      1002,
+      1022
+     ],
+     "sector_dimension": 99009208,
+     "within_cap": false
+    }
+   }
+  },
+  {
+   "shots": 1000,
+   "seed": 3,
+   "sample": "/home/hclau/hybrid_runs/20261106_lowshot_v1/prepared/samples/shots1000_seed3.npz",
+   "sample_sha256": "a32e61bd46b985b51a5e597f819a43fe719c5372fce86b788ce2cc1f4de3ccbe",
+   "distinct": 449,
+   "completed_dimension": 6298,
+   "fragments": {
+    "halves": {
+     "local_dimensions": [
+      173,
+      9172
+     ],
+     "sector_dimension": 83982,
+     "within_cap": true
+    },
+    "alternating": {
+     "local_dimensions": [
+      1717,
+      2124
+     ],
+     "sector_dimension": 184839,
+     "within_cap": true
+    },
+    "blocks5": {
+     "local_dimensions": [
+      19,
+      95,
+      614,
+      773
+     ],
+     "sector_dimension": 12920758,
+     "within_cap": false
+    }
+   }
+  },
+  {
+   "shots": 3000,
+   "seed": 3,
+   "sample": "/home/hclau/hybrid_runs/20261106_lowshot_v1/prepared/samples/shots3000_seed3.npz",
+   "sample_sha256": "5ddfcd29a2ef595c3251ec6d9793afd112de5cfcf0f1375c6ddca896a6d4fd4e",
+   "distinct": 991,
+   "completed_dimension": 16243,
+   "fragments": {
+    "halves": {
+     "local_dimensions": [
+      348,
+      20179
+     ],
+     "sector_dimension": 297717,
+     "within_cap": false
+    },
+    "alternating": {
+     "local_dimensions": [
+      3941,
+      4412
+     ],
+     "sector_dimension": 798657,
+     "within_cap": false
+    },
+    "blocks5": {
+     "local_dimensions": [
+      32,
+      153,
+      858,
+      928
+     ],
+     "sector_dimension": 37958612,
+     "within_cap": false
+    }
+   }
+  },
+  {
+   "shots": 10000,
+   "seed": 3,
+   "sample": "/home/hclau/hybrid_runs/20261106_lowshot_v1/prepared/samples/shots10000_seed3.npz",
+   "sample_sha256": "e9e00d402be11400b2f162f34dd39d2a8872dbe5ae30d788113e548ed123cfb0",
+   "distinct": 2334,
+   "completed_dimension": 44114,
+   "fragments": {
+    "halves": {
+     "local_dimensions": [
+      741,
+      41251
+     ],
+     "sector_dimension": 1088441,
+     "within_cap": false
+    },
+    "alternating": {
+     "local_dimensions": [
+      7712,
+      9465
+     ],
+     "sector_dimension": 3008454,
+     "within_cap": false
+    },
+    "blocks5": {
+     "local_dimensions": [
+      45,
+      233,
+      952,
+      1006
+     ],
+     "sector_dimension": 73151781,
+     "within_cap": false
+    }
+   }
+  },
+  {
+   "shots": 30000,
+   "seed": 3,
+   "sample": "/home/hclau/hybrid_runs/20261106_lowshot_v1/prepared/samples/shots30000_seed3.npz",
+   "sample_sha256": "25fe41183b2f8cab557e1c5bd54127962332a37778a6a247af247196b9777853",
+   "distinct": 5212,
+   "completed_dimension": 93777,
+   "fragments": {
+    "halves": {
+     "local_dimensions": [
+      1227,
+      68253
+     ],
+     "sector_dimension": 2762659,
+     "within_cap": false
+    },
+    "alternating": {
+     "local_dimensions": [
+      12927,
+      16676
+     ],
+     "sector_dimension": 7778808,
+     "within_cap": false
+    },
+    "blocks5": {
+     "local_dimensions": [
+      54,
+      341,
+      1002,
+      1024
+     ],
+     "sector_dimension": 96983669,
+     "within_cap": false
+    }
+   }
+  },
+  {
+   "shots": 1000,
+   "seed": 4,
+   "sample": "/home/hclau/hybrid_runs/20261106_lowshot_v1/prepared/samples/shots1000_seed4.npz",
+   "sample_sha256": "11f788f92d1395e1bb53fb20a926592740fc1b17864572f36d1f5955a3565c14",
+   "distinct": 499,
+   "completed_dimension": 8607,
+   "fragments": {
+    "halves": {
+     "local_dimensions": [
+      231,
+      10785
+     ],
+     "sector_dimension": 118336,
+     "within_cap": true
+    },
+    "alternating": {
+     "local_dimensions": [
+      2116,
+      2260
+     ],
+     "sector_dimension": 244191,
+     "within_cap": true
+    },
+    "blocks5": {
+     "local_dimensions": [
+      18,
+      106,
+      644,
+      811
+     ],
+     "sector_dimension": 14297746,
+     "within_cap": false
+    }
+   }
+  },
+  {
+   "shots": 3000,
+   "seed": 4,
+   "sample": "/home/hclau/hybrid_runs/20261106_lowshot_v1/prepared/samples/shots3000_seed4.npz",
+   "sample_sha256": "0d9a8760db543e05263bad447fd525f0bdd0a33a05fa4f7989286091c781c135",
+   "distinct": 1017,
+   "completed_dimension": 17520,
+   "fragments": {
+    "halves": {
+     "local_dimensions": [
+      385,
+      18890
+     ],
+     "sector_dimension": 339911,
+     "within_cap": false
+    },
+    "alternating": {
+     "local_dimensions": [
+      4081,
+      4356
+     ],
+     "sector_dimension": 801777,
+     "within_cap": false
+    },
+    "blocks5": {
+     "local_dimensions": [
+      24,
+      156,
+      805,
+      942
+     ],
+     "sector_dimension": 33829235,
+     "within_cap": false
+    }
+   }
+  },
+  {
+   "shots": 10000,
+   "seed": 4,
+   "sample": "/home/hclau/hybrid_runs/20261106_lowshot_v1/prepared/samples/shots10000_seed4.npz",
+   "sample_sha256": "7557fd0ae8d7dde058062f168e6c353da99e5aa7912e85b4fdca857b2645da52",
+   "distinct": 2299,
+   "completed_dimension": 45426,
+   "fragments": {
+    "halves": {
+     "local_dimensions": [
+      681,
+      41118
+     ],
+     "sector_dimension": 1072902,
+     "within_cap": false
+    },
+    "alternating": {
+     "local_dimensions": [
+      8385,
+      9117
+     ],
+     "sector_dimension": 3070708,
+     "within_cap": false
+    },
+    "blocks5": {
+     "local_dimensions": [
+      37,
+      229,
+      929,
+      1000
+     ],
+     "sector_dimension": 63996849,
+     "within_cap": false
+    }
+   }
+  },
+  {
+   "shots": 30000,
+   "seed": 4,
+   "sample": "/home/hclau/hybrid_runs/20261106_lowshot_v1/prepared/samples/shots30000_seed4.npz",
+   "sample_sha256": "12cfa59479d1bbf6248522ccdf42141cc59b6f2b672884869336f409e1841945",
+   "distinct": 5271,
+   "completed_dimension": 90758,
+   "fragments": {
+    "halves": {
+     "local_dimensions": [
+      1143,
+      68231
+     ],
+     "sector_dimension": 2593989,
+     "within_cap": false
+    },
+    "alternating": {
+     "local_dimensions": [
+      13011,
+      16358
+     ],
+     "sector_dimension": 7434881,
+     "within_cap": false
+    },
+    "blocks5": {
+     "local_dimensions": [
+      60,
+      355,
+      1004,
+      1024
+     ],
+     "sector_dimension": 103461581,
+     "within_cap": false
+    }
+   }
+  }
+ ],
+ "status": "complete"
+}

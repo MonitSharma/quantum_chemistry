@@ -1,0 +1,59 @@
+{
+  "host": "LHC-104-070",
+  "checkout": "/home/hclau/quantum_chemistry_main",
+  "branch": "main",
+  "commit": "bd110d08e390f9d9e7e48fd91978663c977661e8",
+  "out": "/home/hclau/hybrid_runs/20261106_lowshot_v1",
+  "controller_pid": 2010575,
+  "launch_time": "2026-11-06T16:59:23+08:00",
+  "launch_method": "nohup; stdin /dev/null; dedicated controller and per-child logs",
+  "survived_launch_ssh_disconnect": true,
+  "verified_parent_pid": 1,
+  "status_snapshot": "status_at_launch.json",
+  "status_snapshot_is_not_live": true,
+  "cpu_affinity": "54-71",
+  "numa_node": 3,
+  "threads": 18,
+  "max_observed_child_rss_gib": 70,
+  "job_timeout_s": 3600,
+  "max_hours": 12,
+  "initial_available_memory_gib": 487,
+  "initial_node3_free_mib": 84032,
+  "frozen_cases": 20,
+  "shots": [
+    1000,
+    3000,
+    10000,
+    30000
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "fragment_capacity_by_partition": [
+    {
+      "partition": "halves",
+      "min_dimension": 79156,
+      "max_dimension": 3034471,
+      "cases_within_250000": 5
+    },
+    {
+      "partition": "alternating",
+      "min_dimension": 184839,
+      "max_dimension": 7981242,
+      "cases_within_250000": 4
+    },
+    {
+      "partition": "blocks5",
+      "min_dimension": 11174989,
+      "max_dimension": 103461581,
+      "cases_within_250000": 0
+    }
+  ],
+  "expected_stop": "After ordinary DMRG controls and replay, no tested partition fits every case; exact-product capacity gate prevents the full reconstruction sweep.",
+  "hqc_spent": 0,
+  "preexisting_untracked_server_result_directories_preserved": 9
+}

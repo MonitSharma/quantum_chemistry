@@ -3,7 +3,7 @@
 Last updated **6 November 2026 (Singapore time)**.
 
 **Resumed with user authorization on 6 November.** Validation and representation fixes passed 20 regression tests. The bounded low-shot reconstruction
-campaign is ready for detached server execution. The latest execution record and gates are in
+campaign launched under nohup on SMU at 16:59 Singapore time on 6 November. Twenty sample files are frozen; ordinary DMRG controls are running. The latest execution record and gates are in
 [the hybrid campaign plan](HYBRID_CAMPAIGN_20261106.md). Historical results below remain unchanged.
 The current hardware allocation is **15,000 HQC**: at most 500 for an evidence-gated pilot,
 then at most 2,500 additional for replicated follow-up, with 12,000 reserved pending measured results.
@@ -33,7 +33,7 @@ Three separate results, which we will always report separately:
    This is the one that would make the work stand out.
 
 Order of molecules: **2Fe–2S first.** It is the only one where we know the exact answer and can simulate
-any circuit exactly on the server. Then **N₂**, to test whether recipes carry across the bond curve. Then
+particle-number-conserving circuits in this active-space sector on the server, subject to resources. Then **N₂**, to test whether recipes carry across the bond curve. Then
 **4Fe–4S**, the flagship hardware target.
 
 ## What we did on 4 November
@@ -48,7 +48,7 @@ any circuit exactly on the server. Then **N₂**, to test whether recipes carry 
 | **WP0.3 Teacher-sampling control, counts** | Even perfect sampling of the exact answer finds few distinct configurations: 10 million shots find about 244,000. Spin completion supplies most of the missing weight. Any quantum circuit must beat this baseline. |
 | Committed and synced | Commit `a34d09a` is on GitHub `main`, and the server checkout `quantum_chemistry_main` is at the same commit. |
 
-No quantum credit (HQC) has been spent.
+No quantum credit (HQC) has been spent on this chemistry campaign. Historical H₂ hardware experiments are separate.
 
 ## What we learned overnight (5 November)
 
@@ -96,10 +96,10 @@ All three server jobs finished between 22:13 and 02:12 and every solve converged
 
 | Item | Where it is |
 |---|---|
-| Code, records, docs | GitHub `main` at `96f7230`; server checkout `~/quantum_chemistry_main` at the same commit |
+| Code, records, docs | Validated fixes `ce1dc2f`, detached runner `bd110d0`; GitHub main includes compact launch evidence and updated docs |
 | Large vectors (not in git) | Server `~/phase0_scratch/out/` (1.2 GB total), including the 7.85-million-configuration state in `arm_a_record/`; hashes are in the committed records |
-| Logs | Server `~/phase0_scratch/logs/` |
-| Quantum credit spent | 0 HQC |
+| Current campaign and logs | Server `~/hybrid_runs/20261106_lowshot_v1/`; see the dated campaign record for the live status command |
+| Quantum credit spent in this campaign | 0 HQC |
 
 ## Historical resume guidance
 
@@ -110,9 +110,15 @@ All three server jobs finished between 22:13 and 02:12 and every solve converged
    (18 threads, about 45–63 GiB, 20–30 min). The 7.85-million run took 2 h at 66 GiB peak. Run one large job per node.
 4. Pick up the next step from the decisions below.
 
-## Checklist
+## Current checklist
+
+Historical energy differences above use the then-recorded literature value; the current HI-VQE minimum changes the Arm A difference to about 0.593 mEh, pending Hamiltonian audit.
 
 ### Phase 0: build and check the classical half (0 HQC)
+- [x] Validation exit codes, orbital/core identity, random initialization and sparse occupations fixed; 20 tests pass
+- [x] Four realistic shot counts × five seeds frozen from the retained deployable state
+- [ ] Ordinary DMRG at M=500/1000, two seeds, with retained checkpoints and independent replay (running)
+- [ ] Low-shot energy comparisons: initial full sweep exceeds the exact-fragment cap; retain the gate and evaluate the feasible 1,000-shot subset/compressed backend
 - [x] Plan written and checked against the code
 - [x] WP0.1 teacher packages for 2Fe–2S, gate passed
 - [x] WP0.2 spin-completion code and size measurements
@@ -145,12 +151,12 @@ All three server jobs finished between 22:13 and 02:12 and every solve converged
 - [ ] Teacher packages for N₂ and 4Fe–4S (convert the stored DMRG states)
 
 ### Phase 1: train real circuits in exact 2Fe–2S simulation (0 HQC)
-- [ ] Energy-trained one-layer UCJ circuit, replacing the untrained A/B/C probes
+- [ ] Complementary UCJ proposals trained for downstream reconstructed utility; prepared-state energy is a diagnostic
 - [ ] Spin-preserving circuit (spin-free rotations plus Jastrow on a singlet reference)
 - [ ] Compressed-and-compiled teacher state at several gate budgets
 - [ ] Compare orbital bases (localized, natural, preparation-oriented)
 - [ ] Free Helios cost quotes for each candidate
-- [ ] **Gate:** a circuit beats the sampling control and the blind classical ladder at equal size, in ≥ 4 of 5 seeds
+- [ ] **Gate:** replicated ideal improvement against direct teacher sampling, Hamiltonian proposals, circuit ablations and ordinary DMRG, accounting for total resources
 
 ### Phase 2: machine-learning proposals (0 HQC)
 - [ ] Cluster-aware recovery on existing samples
@@ -158,27 +164,22 @@ All three server jobs finished between 22:13 and 02:12 and every solve converged
 - [ ] Transformer only if the small model shows a reproducible gain
 - [ ] **Gate:** beats the residual baseline on held-out seeds and geometries
 
-### Phase 3: the four-arm experiment (emulator, then Helios)
+### Phase 3: the four-arm experiment and evidence-gated Helios pilot
 - [ ] Arms A–D in exact simulation: classical alone, plus ML, plus quantum, plus both
 - [ ] Freeze the acceptance thresholds before any hardware run
-- [ ] Emulator run of the finalist
-- [ ] Helios pilot (≤ 100 HQC), then three batches (≤ 200 HQC each), **only with your explicit go-ahead**
+- [ ] Free validation/costing of frozen finalists; no paid emulator allocation is assumed
+- [ ] Helios pilot ≤500 HQC only after the ideal gate; replicated follow-up ≤2,500 additional HQC; preserve 12,000 HQC pending measured evidence
 
 ### Phase 4: later pilots
 - [ ] Small coherent-correction (2–4 state) experiment on 2Fe–2S
 - [ ] Mixed-estimator pilot on 2Fe–2S
 
-## Decisions that will come to you
+## Remaining decisions driven by evidence
 
-- **On resume:** the classical route has beaten the recorded HI-VQE value on 2Fe–2S by 0.69 mEh with a verified
-  singlet. The next choices are:
-  (a) the Stage 0 audit, to turn "below the recorded HI-VQE comparison" into a firm statement. This is mostly
-  reading and checking files, so it needs little server time;
-  (b) Phase 1, with circuits aimed where this classical route is weak: smaller final spaces, N₂ and 4Fe–4S
-  (where the exact-residual trick is unavailable), and cases where cheap orbitals are wrong.
-  The recommendation is (a) first, because it is cheap and settles the headline claim.
-- After Phase 1: which circuit family to carry forward, based on cost quotes.
-- Before Phase 3 hardware: approval to spend HQC. The existing ceilings are 1,000 hardware and 5,500 emulator HQC.
+- Establish the ordinary-DMRG comparison and finish the HI-VQE Hamiltonian/spin audit.
+- Use the fragment-capacity census to choose a feasible subset or validate a compressed representation before claiming a complete low-shot comparison.
+- Carry successful complementary proposals into frozen, costed ideal comparisons before the authorized conditional hardware pilot.
+- Transfer only a successful recipe to N₂ and 4Fe–4S.
 
 ## Words used here
 
