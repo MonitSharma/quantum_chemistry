@@ -1,0 +1,61 @@
+{
+  "review_date_singapore": "2026-11-07",
+  "completed_at": "2026-11-06T17:48:43+08:00",
+  "total_elapsed_s": 2960,
+  "status": "stopped_at_fragment_capacity_gate",
+  "all_9_jobs_exit_zero": true,
+  "controller_running": false,
+  "hqc_spent": 0,
+  "rows": [
+    {
+      "bond_dim": 500,
+      "seed": 7,
+      "energy_eh": -116.60367955816425,
+      "error_to_full_reference_meh": 1.9295622645643107,
+      "final_minus_sweep_meh": 0.4233439864549382,
+      "wall_s": 253.45095682144165,
+      "peak_rss_gib": 3.758739471435547,
+      "replay_passed": true,
+      "replay_delta_eh": 1.4210854715202004e-14
+    },
+    {
+      "bond_dim": 500,
+      "seed": 19,
+      "energy_eh": -116.60368165824447,
+      "error_to_full_reference_meh": 1.9274621843408113,
+      "final_minus_sweep_meh": 0.4118049072587837,
+      "wall_s": 248.07772397994995,
+      "peak_rss_gib": 3.7062149047851562,
+      "replay_passed": true,
+      "replay_delta_eh": -1.4210854715202004e-14
+    },
+    {
+      "bond_dim": 1000,
+      "seed": 7,
+      "energy_eh": -116.60525670338774,
+      "error_to_full_reference_meh": 0.3524170410713623,
+      "final_minus_sweep_meh": 0.09923479177587069,
+      "wall_s": 1198.3870129585266,
+      "peak_rss_gib": 13.709964752197266,
+      "replay_passed": true,
+      "replay_delta_eh": 0
+    },
+    {
+      "bond_dim": 1000,
+      "seed": 19,
+      "energy_eh": -116.6052601597907,
+      "error_to_full_reference_meh": 0.34896063810663236,
+      "final_minus_sweep_meh": 0.10058340657792542,
+      "wall_s": 1183.5157828330994,
+      "peak_rss_gib": 13.499641418457031,
+      "replay_passed": true,
+      "replay_delta_eh": 0
+    }
+  ],
+  "assessment": "Retained finite-M states pass physical expectation and independent replay. Sweep logs report unmet tolerance. Final one-site refinement energies are higher than preceding two-site sweep energies; compare physical expectations on separately retained pre/post transition checkpoints before attributing this to a code defect or calling the baseline converged.",
+  "next_steps": [
+    "Audit two-site sweep versus retained-state physical energy and the one-site transition; preserve pre/post checkpoints and converge finite-M optimization.",
+    "Run the feasible five-seed 1000-shot contiguous-half comparison; validate a compressed fragment backend or separately justified resource cap for larger shot counts.",
+    "Do not advance to circuit training or hardware until the ideal comparison gates pass."
+  ]
+}

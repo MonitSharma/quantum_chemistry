@@ -1,9 +1,9 @@
 # Quantum programme: where we are and what comes next
 
-Last updated **6 November 2026 (Singapore time)**.
+Last updated **7 November 2026 (Singapore time)**.
 
 **Resumed with user authorization on 6 November.** Validation and representation fixes passed 20 regression tests. The bounded low-shot reconstruction
-campaign launched under nohup on SMU at 16:59 Singapore time on 6 November. Twenty sample files are frozen; ordinary DMRG controls are running. The latest execution record and gates are in
+campaign launched under nohup on SMU at 16:59 Singapore time on 6 November. Twenty sample files are frozen. Four finite-M DMRG runs and their replays finished at 17:48 on 6 November; the controller stopped at the fragment-capacity gate. Nothing from this batch is still running. DMRG convergence/transition auditing remains open. The latest execution record and gates are in
 [the hybrid campaign plan](HYBRID_CAMPAIGN_20261106.md). Historical results below remain unchanged.
 The current hardware allocation is **15,000 HQC**: at most 500 for an evidence-gated pilot,
 then at most 2,500 additional for replicated follow-up, with 12,000 reserved pending measured results.
@@ -117,7 +117,7 @@ Historical energy differences above use the then-recorded literature value; the 
 ### Phase 0: build and check the classical half (0 HQC)
 - [x] Validation exit codes, orbital/core identity, random initialization and sparse occupations fixed; 20 tests pass
 - [x] Four realistic shot counts × five seeds frozen from the retained deployable state
-- [ ] Ordinary DMRG at M=500/1000, two seeds, with retained checkpoints and independent replay (running)
+- [ ] Ordinary DMRG at M=500/1000, two seeds, with retained checkpoints and independent replay (completed; finite-M convergence audit remains open)
 - [ ] Low-shot energy comparisons: initial full sweep exceeds the exact-fragment cap; retain the gate and evaluate the feasible 1,000-shot subset/compressed backend
 - [x] Plan written and checked against the code
 - [x] WP0.1 teacher packages for 2Fe–2S, gate passed

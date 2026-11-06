@@ -110,7 +110,7 @@ All 20 sample files are frozen (four shot counts, five seeds). The three fragmen
 | Alternating orbitals | 184,839 | 7,981,242 | 4 / 20 |
 | Blocks of five orbitals | 11,174,989 | 103,461,581 | 0 / 20 |
 
-Spin-completed sampled spaces range from 6,298 to 99,882 determinants. Ordinary DMRG controls are running first. No partition fits every case, so this initial controller will stop at its recorded capacity gate after the four DMRG runs and four fresh-process replays (or earlier on a failed validation/resource gate). It will not run circuit training or hardware. The five 1,000-shot contiguous-half cases do fit and are suitable for a subsequent bounded comparison; larger cases require a separately justified cap or a compressed fragment backend. No reconstruction-energy conclusion follows from these counts.
+Spin-completed sampled spaces range from 6,298 to 99,882 determinants. The four ordinary DMRG runs and four fresh-process replays finished successfully; the controller stopped at its recorded capacity gate on 6 November at 17:48:43 Singapore time. No partition fits every case. Circuit training and hardware were not run. The five 1,000-shot contiguous-half cases do fit and are suitable for a subsequent bounded comparison; larger cases require a separately justified cap or a compressed fragment backend. No reconstruction-energy conclusion follows from these counts.
 
 Read-only reconnect command, run from your local terminal:
 
@@ -119,3 +119,22 @@ ssh smu_server 'cd /home/hclau/quantum_chemistry_main && /home/hclau/quantum_che
 ```
 
 Evidence: [launch receipt](../results/hybrid_20261106/LAUNCH_RECEIPT.json), [frozen census](../results/hybrid_20261106/census.json), and [runner validation](../results/hybrid_20261106/RUNNER_VALIDATION.json).
+
+## Completion review — 7 November
+
+The batch finished in 49 minutes 20 seconds on 6 November. All nine jobs (preparation, four optimizations, four replays) exited zero. A live check on 7 November found no campaign controller or DMRG worker running. All four retained states have unit norm within 3e-15, singlet S² within 4e-15 and replay energy differences at most 1.5e-14 Eh. No HQC was spent.
+
+| M | Seed | Retained physical energy (Eh) | Error to full reference (mEh) | Optimization minutes | Final minus preceding sweep (mEh) |
+|---:|---:|---:|---:|---:|---:|
+| 500 | 7 | -116.6036795582 | 1.9296 | 4.22 | 0.4233 |
+| 500 | 19 | -116.6036816582 | 1.9275 | 4.13 | 0.4118 |
+| 1000 | 7 | -116.6052567034 | 0.3524 | 19.97 | 0.0992 |
+| 1000 | 19 | -116.6052601598 | 0.3490 | 19.73 | 0.1006 |
+
+**Baseline convergence remains open.** The sweep logs report an unmet 1e-10 tolerance. The final one-site refinement energies are higher than the preceding two-site sweep energies by about 0.41–0.42 mEh at M=500 and 0.10 mEh at M=1000. A two-site local sweep energy and a retained truncated-state expectation need not be the same quantity. We must retain and evaluate checkpoints on both sides of that transition before attributing this difference to a software bug or claiming a converged comparison. The existing `passed` flags certify the stated physical/replay checks, not ground-state or finite-M optimization convergence.
+
+The best retained M=1000 state is 0.3490 mEh above the full reference and 0.1115 mEh above the previous Arm A state, with about 20 minutes optimization and 13.5 GiB peak RSS; these are solver costs, not complete end-to-end costs including the orbital preparation. This is useful baseline evidence, not quantum benefit.
+
+Next: audit and converge the retained DMRG comparison, then evaluate the feasible five-seed 1,000-shot fragment subset. Larger cases still need a validated compressed backend or a separately justified cap. No low-shot reconstruction energy comparison or proposal training has run in this batch.
+
+Evidence: [completion review](../results/hybrid_20261106/COMPLETION_REVIEW.json), [final controller state](../results/hybrid_20261106/status_final.json), and the four `dmrg_*` reference/replay pairs in that results directory.
