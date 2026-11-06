@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-06",
+  "host": "LHC-104-070",
+  "directory": "/home/hclau/quantum_fix_test_20261106_TaZnWS",
+  "log": "tests_campaign.log",
+  "historical_pid": 2009594,
+  "result": "20 passed in 22.98s",
+  "coverage": [
+    "shared frozen samples",
+    "sampled, fragment and expansion CLI physical gates",
+    "ordinary DMRG retained replay",
+    "controller census and resume without resampling"
+  ],
+  "hqc_spent": 0
+}

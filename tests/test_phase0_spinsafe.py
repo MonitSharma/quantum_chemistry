@@ -369,3 +369,42 @@ def test_ordinary_dmrg_retained_replay(system, tmp_path):
     subprocess.run(command + ["--replay"], check=True)
     result = json.load(open(tmp_path / "replay.json"))
     assert result["passed"] and abs(result["energy_eh"] - system["e_fci"]) < 1e-8
+
+
+def test_lowshot_shared_samples_and_reconstruction_workers(system, tmp_path):
+    from scripts.phase0.prepare_lowshot import prepare
+    import subprocess
+    import sys
+    source = tmp_path / "source.npz"
+    np.savez(source, idx=np.arange(400), x=system["ci"].ravel(), U=np.eye(6), norb=6, nelec=[3, 3],
+             fcidump_sha256=system["sha"], energy_eh=system["e_fci"])
+    record = tmp_path / "source.json"
+    # Synthetic provenance tests orchestration; this fixture is not a production claim.
+    record.write_text(json.dumps(dict(lane="deployable", steps=[dict(gate=dict(passed=True),
+        energy_eh=system["e_fci"], s2=0)], final_vector=dict(path=str(source), sha256=sha256_file(source)))))
+    metadata = tmp_path / "hamiltonian.json"
+    metadata.write_text(json.dumps(dict(fcidump=system["fcidump"], fcidump_sha256=system["sha"], norb=6, nelec=[3, 3])))
+    census = prepare(record, metadata, tmp_path / "prep", shots=(10, 30), seeds=(0,), cap=400)
+    short, long = [np.load(row["sample"]) for row in census["cases"]]
+    assert np.array_equal(short["alpha"], long["alpha"][:10])
+    energies = {}
+    for method in ("sampled", "fragment", "expand"):
+        out = tmp_path / method
+        subprocess.run([sys.executable, "scripts/phase0/reconstruction_case.py", "--teacher", census["teacher"],
+                        "--sample", census["cases"][-1]["sample"], "--method", method,
+                        "--fragments", json.dumps(census["partitions"]["halves"]),
+                        "--max-determinants", "400", "--out", str(out)], check=True)
+        result = json.load(open(out / "result.json"))
+        assert result["gate"]["passed"]
+        assert result["sample_sha256"] == census["cases"][-1]["sample_sha256"]
+        energies[method] = result["solution"]["energy_eh"]
+    assert energies["fragment"] <= energies["sampled"] + 1e-8
+    assert abs(energies["expand"] - system["e_fci"]) < 1e-8
+    campaign = tmp_path / "controller"
+    command = [sys.executable, "scripts/phase0/run_lowshot_campaign.py", "--source-record", str(record),
+               "--hamiltonian-metadata", str(metadata), "--out", str(campaign), "--census-only"]
+    subprocess.run(command, check=True)
+    status = json.load(open(campaign / "status.json"))
+    assert status["status"] == "census_complete" and status["jobs"][0]["exit_code"] == 0
+    subprocess.run(command, check=True)  # successful work is reused, samples are never redrawn
+    assert len(json.load(open(campaign / "status.json"))["jobs"]) == 1

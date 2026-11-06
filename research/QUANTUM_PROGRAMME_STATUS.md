@@ -2,8 +2,8 @@
 
 Last updated **6 November 2026 (Singapore time)**.
 
-**Resumed with user authorization on 6 November.** Validation and representation fixes are being
-verified before the new low-shot reconstruction campaign. The latest execution record and gates are in
+**Resumed with user authorization on 6 November.** Validation and representation fixes passed 20 regression tests. The bounded low-shot reconstruction
+campaign is ready for detached server execution. The latest execution record and gates are in
 [the hybrid campaign plan](HYBRID_CAMPAIGN_20261106.md). Historical results below remain unchanged.
 The current hardware allocation is **15,000 HQC**: at most 500 for an evidence-gated pilot,
 then at most 2,500 additional for replicated follow-up, with 12,000 reserved pending measured results.
@@ -11,8 +11,8 @@ This supersedes the older hardware envelopes; it does not allocate emulator cred
 
 ## In one paragraph
 
-The classical work is finished. For all three molecules we have very good classical answers, and for
-2Fe–2S we have the exact answer. We now want to find out whether the Helios quantum computer can add
+Classical results provide useful references, but baseline convergence and resource comparisons remain open.
+For 2Fe–2S we also have a full-space reference for validation. We now want to find out whether the Helios quantum computer can add
 something useful. The plan is to use it as a **sampler**: it prepares a quantum state and is measured
 many times, and each measurement gives one electron configuration (a determinant). A classical computer
 then solves the chemistry exactly inside the set of configurations collected. The question is whether
@@ -26,7 +26,7 @@ Three separate results, which we will always report separately:
 
 1. **Best hybrid energy.** The lowest checked energy on the exact 2Fe–2S, N₂ and 4Fe–4S Hamiltonians,
    with spin and convergence verified. For 2Fe–2S, the stated target is to beat the recorded HI-VQE
-   value (−116.6046821 Eh) with a genuine singlet.
+   minimum (approximately −116.604779 Eh in the current Table 3) with a genuine singlet, after auditing Hamiltonian equivalence. Earlier values below are historical.
 2. **Best prepared quantum state.** How good the state actually run on Helios is.
 3. **A demonstrated quantum contribution.** The headline result we are after: a reproducible case where
    adding Helios samples beats an equally strong classical-only workflow at the same total cost.

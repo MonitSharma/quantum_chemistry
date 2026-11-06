@@ -7,12 +7,12 @@ GitHub synchronization, and detached SMU execution on 6 November.
 
 ## Current milestone
 
-Validation and representation fixes are implemented. The final SMU regression run passed **19 tests in 12.97 seconds**, including all prior fixtures,
+Validation and representation fixes are implemented. The first SMU regression run passed **19 tests in 12.97 seconds**, including all prior fixtures,
 negative validation commands, sparse sampling, orbital-identity rejection, seeded block2
 initialization, 36-orbital matrix-element parity, fragment-product parity and retained ordinary-DMRG
 replay. A repeated run exposed insufficient final 1-RDM precision; tighter noise-free optimization
 fixed it without relaxing test tolerances. Earlier failed evidence is retained on SMU.
-No paid job has been submitted.
+The expanded campaign suite then passed **20 tests in 22.98 seconds**, including shared frozen samples, all three reconstruction workers, and controller resume without resampling. No paid job has been submitted.
 
 The legacy full-grid backend now explicitly refuses unsupported encodings and oversized grids.
 The new sparse backend stores alpha and beta occupations separately and looks up only retained
@@ -46,7 +46,7 @@ It retains all local spin components, permits the observed local charge sectors,
 global electron counts. Hamiltonian matrix elements come from the original integrals and complete
 fermionic operator action. Count sector size before allocation. Products above the cap are recorded
 as capacity failures; they must not be silently truncated or described as completed SqDMRG runs.
-A projected MPS backend and local-state compression follow only if this pilot warrants them.
+If every tested product exceeds the cap, the campaign records a capacity gate; projected MPS and local-state compression must be evaluated before a meaningful fragment comparison can proceed. A capacity failure is not evidence against the hybrid method.
 
 Scientific gates: normalized physical Rayleigh energy, |S²| < 1e-5, projected residual < 1e-7 Eh
 for selected-space solves, explicit solver convergence, and fresh-process replay within 1e-8 Eh.
@@ -89,3 +89,11 @@ quantum benefit.
 Sources: [SqDMRG](https://arxiv.org/html/2611.05975v1),
 [HI-VQE](https://arxiv.org/html/2601.06935v2),
 [block2 custom Hamiltonians](https://block2.readthedocs.io/en/latest/tutorial/custom-hamiltonians.html).
+
+## Bounded runner milestone
+
+`scripts/phase0/run_lowshot_campaign.py` freezes samples at all four shot counts for five seeds, then runs ordinary SU(2) DMRG at M=500 and M=1000 for seeds 7 and 19, each with fresh-process replay. These finite-M runs establish measured controls, not a ground-state convergence claim. The retained source and orbital identity are pinned. Three orbital partitions are counted before choosing any from energies.
+
+The initial exact-product cap is 250,000 determinants and selected CSR storage is capped at 8 GiB. If no partition fits every case, the runner stops after the DMRG controls and retains the census. Otherwise it compares sampled spin completion, exact fragment products and Hamiltonian expansion using identical input files. Resource failures are explicit results, not valid energy comparisons.
+
+The SMU launcher uses CPUs 54–71 on NUMA node 3, only after measured availability is checked, with a 70 GiB observed-RSS limit, one hour per child and twelve hours per invocation. It requires at least 78 GiB free on that node, a clean tracked main checkout and a new output directory. It records the source revision, commands, PIDs, individual logs and exit codes. Successful jobs are reusable; interrupted or failed jobs require a new directory. The controller contains no hardware submission step.
