@@ -104,6 +104,8 @@ See the [DMRG ladder and quantum exploration guide](classical/BLOCK2_DMRG_LADDER
 | Method | Energy (Ha) | Δ ref (mHa) | Variational? | Converged? | Scale | Runtime | Status |
 |---|---:|---:|---|---|---|---|---|
 | HI-VQE | −116.6046821 | +0.743 | Not established | Not established | External QAT result | Not recorded | Comparison point |
+| HI-VQE case 1.3 (Qunova + RIKEN, arXiv:2601.06935v2 Table 3) | −116.604779 | +0.646 | Yes; spin not reported | No | 63,857,547 dets; 50k shots, IBM Heron | Not recorded | Best published hybrid; 0.830 mEh above exact |
+| SQD (IBM + RIKEN), as quoted in 2601.06935v2 | ≈ −116.4537 | ≈ +151.7 | Yes | No | 56 M dets | Not recorded | Comparison point; see [QUANTUM_COMPETITION.md](../QUANTUM_COMPETITION.md) |
 
 ## 6. Certification results
 

@@ -30,3 +30,6 @@ Every programme folder has the same documents:
 2Fe–2S is the calibration system: its full-space vector is the ground truth used to measure
 sampling and selected-CI methods. N₂ tests geometry-wide accuracy against the tracker's HCI and
 HI-VQE entries. 4Fe–4S is the frontier system, where classical baselines are still being built.
+
+The published quantum and hybrid results on all three Hamiltonians, with who reported them and
+how far our retained results sit from them, are in [QUANTUM_COMPETITION.md](QUANTUM_COMPETITION.md).

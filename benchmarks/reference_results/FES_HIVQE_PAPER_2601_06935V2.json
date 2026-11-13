@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "source": "https://arxiv.org/abs/2601.06935v2",
+  "title": "Extending the Handover-Iterative VQE to Challenging Strongly Correlated Systems: N2 and Fe-S Cluster",
+  "authors": "Yoo, Kim, Elala, McFarthing, Pellow, Fuks, Kang, Nakliang, Kim, Pathak, Shirakawa, Yunoki, Rhee",
+  "institutions": ["Qunova Computing, Inc.", "RIKEN"],
+  "version": "2601.06935v2",
+  "revision_date": "2026-09-12",
+  "checked_date": "2026-11-13",
+  "checked_from": "local PDF supplied by the user, text extracted with pdftotext -layout",
+  "n2": "see N2_HIVQE_PAPER_2601_06935V2.json; Table 4 values are unchanged",
+  "fe2s2": {
+    "hamiltonian": "2fe_2s_30e_20o",
+    "active_space": {"electrons": 30, "spatial_orbitals": 20, "qubits": 40},
+    "basis": "TZP-DKH, geometry and active space from Robledo-Moreno et al. 2025 (ref. 27)",
+    "location": "Table 3",
+    "hardware_note": "Table 2 lists ibm_fez; Sec. 3.4 says the [2Fe-2S] samples came from ibm_kobe. Inconsistent in v2.",
+    "reference_casci_eh": -116.605609,
+    "reference_note": "Equals the project full-space Davidson vector -116.60560912042881 Eh to 6 decimals.",
+    "classical_rows": [
+      {"method": "Hartree-Fock", "energy_eh": -116.205816, "error_mha": 399.7930, "dets": 1},
+      {"method": "CCSD", "energy_eh": -116.405662, "error_mha": 199.7473},
+      {"method": "Arrow-HCI eps=5e-6", "energy_eh": -116.604878, "error_mha": 0.7310, "dets": 56665658},
+      {"method": "Arrow-HCI eps=2e-6", "energy_eh": -116.605333, "error_mha": 0.2760, "dets": 97503808},
+      {"method": "HCI, ref. 27", "energy_eh": -116.605409, "error_mha": 0.2000, "dets": 196112016}
+    ],
+    "hi_vqe_rows": [
+      {"case": "1.1", "ansatz": "EPA-L-R2", "shots": 50000, "energy_eh": -116.604576, "error_mha": 1.0332, "dets": 66861907},
+      {"case": "1.2", "ansatz": "EPA-L-R2", "shots": 50000, "energy_eh": -116.604682, "error_mha": 0.9269, "dets": 65456175, "note": "equals QAT issue 114 (-116.6046821)"},
+      {"case": "1.3", "ansatz": "EPA-L-R2", "shots": 50000, "energy_eh": -116.604779, "error_mha": 0.8298, "dets": 63857547, "note": "best HI-VQE [2Fe-2S] value"},
+      {"case": "2.1", "ansatz": "ad hoc", "shots": 50000, "energy_eh": -116.604742, "error_mha": 0.8666, "dets": 71377177},
+      {"case": "2.2", "ansatz": "ad hoc", "shots": 50000, "energy_eh": -116.604536, "error_mha": 1.0727, "dets": 64449164},
+      {"case": "2.3", "ansatz": "ad hoc", "shots": 50000, "energy_eh": -116.604543, "error_mha": 1.0660, "dets": 66330225},
+      {"case": "3", "shots": 25000, "energy_eh": -116.601723, "error_mha": 3.8859, "dets": 53871015, "note": "22 iterations, did not reach chemical accuracy"},
+      {"case": "4", "shots": 100000, "energy_eh": -116.604694, "error_mha": 0.9151, "dets": 72558573, "note": "6 iterations"}
+    ],
+    "table_parse_note": "pdftotext misaligns the Table 3 columns; rows were reassembled so that E - E_CASCI reproduces each error column to 1e-4 mHa.",
+    "sqd_comparison": {"method": "SQD, ref. 27 (IBM/RIKEN)", "error_mha": 151.9, "dets": 56000000, "note": "quoted in Sec. 3.1 and 4.2; implied energy about -116.4537 Eh"}
+  },
+  "fe4s4": {
+    "hamiltonian": "4fe_4s_54e_36o",
+    "active_space": {"electrons": 54, "spatial_orbitals": 36, "qubits": 72},
+    "active_space_note": "Table 1 prints (56e,36o); Sec. 3.4 and Table 7 say (54e,36o), which matches the tracker Hamiltonian.",
+    "location": "Sec. 3.4, Table 6, Table 7, Table 8, Fig. 9",
+    "circuit": "LUCJ, n_reps=2, zigzag embedding on ibm_kobe (156-qubit Heron r2): 80 physical qubits = 72 ansatz + 8 connectors; 10,786 CZ, depth 2,125",
+    "hardware_note": "Sec. 3.4 says the workload was executed on Fugaku with a sampler from an LUCJ circuit, using 12,000 shots (iterations 1-18) then 14,000 (19-27); the Table 7 caption says ibm_kobe with 16,000 shots per iteration. Whether every iteration used hardware samples is not unambiguous in v2.",
+    "reference_dmrg_eh": -327.2396369,
+    "reference_note": "DMRG D=4000 (Li-Chan, ref. 35); the paper calls it near-exact.",
+    "rows": [
+      {"method": "Hartree-Fock", "energy_eh": -326.547415, "error_mha": 692.2},
+      {"method": "CISD", "energy_eh": -326.742123, "error_mha": 497.5},
+      {"method": "CCSD", "energy_eh": -326.837633, "error_mha": 402.0},
+      {"method": "HI-VQE variational, iteration 32", "energy_eh": -327.17573255, "error_mha": 63.90, "dets": 225042563, "variational": true, "note": "Table 7 value; Table 6 prints -327.175695"},
+      {"method": "HI-VQE variational + PT2", "energy_eh": -327.192762, "error_mha": 47.16, "variational": false},
+      {"method": "HI-VQE iteration 2", "energy_eh": -326.98207035, "note": "already below SQD -326.913"}
+    ],
+    "cost": {"node_hours": 66249, "nodes": 1920, "wall_hours": 34.5, "iterations": 32, "max_sample_space_dim": 993951729, "max_nnz": 624788079997, "peak_mem_gb_per_rank": 23.9},
+    "trimci_cost_claim": "245,000 node-hours estimated for 64 TrimCI runs to reach -327.1747 Eh, versus 58,000 node-hours for HI-VQE at iteration 29 (-327.1746 Eh)"
+  },
+  "press_release_2026_11_12": {
+    "source": "https://thequantuminsider.com/2026/11/12/qunovas-hybrid-computing-method-matches-classical-benchmark-for-iron-sulfur-cluster/",
+    "system": "4Fe-4S, 80 qubits (consistent with 72 ansatz + 8 connector qubits above)",
+    "energy_eh": -327.2482,
+    "uncertainty_eh": 0.0007,
+    "kind": "extrapolated; not variational; not in arXiv v2",
+    "quoted_dmrg_eh": -327.2471,
+    "quoted_dmrg_note": "Matches EMO-DMRG D=20,000 (-327.247036) after rounding, not the D=4000 reference used in the paper.",
+    "other_claim": "-326.9821 Eh by iteration 2 with 2,518 Fugaku node-hours; equals Table 7 iteration 2 (1,228 + 1,289 node-hours)"
+  }
+}

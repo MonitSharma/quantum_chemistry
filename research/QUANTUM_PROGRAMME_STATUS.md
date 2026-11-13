@@ -27,6 +27,10 @@ Three separate results, which we will always report separately:
 1. **Best hybrid energy.** The lowest checked energy on the exact 2Fe–2S, N₂ and 4Fe–4S Hamiltonians,
    with spin and convergence verified. For 2Fe–2S, the stated target is to beat the recorded HI-VQE
    minimum (approximately −116.604779 Eh in the current Table 3) with a genuine singlet, after auditing Hamiltonian equivalence. Earlier values below are historical.
+   The full list of quantum/hybrid results to beat, with who reported them, is in
+   [QUANTUM_COMPETITION.md](QUANTUM_COMPETITION.md) (checked 13 November 2026). The paper's CASCI
+   −116.605609 Eh equals our full-space reference, which confirms the Hamiltonian match; the spin
+   comparison remains open because HI-VQE reports no ⟨S²⟩.
 2. **Best prepared quantum state.** How good the state actually run on Helios is.
 3. **A demonstrated quantum contribution.** The headline result we are after: a reproducible case where
    adding Helios samples beats an equally strong classical-only workflow at the same total cost.

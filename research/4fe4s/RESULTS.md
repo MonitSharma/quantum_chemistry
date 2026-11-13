@@ -8,6 +8,9 @@ All tables use the accepted external classical TrimCI value, `−327.175 Ha`, as
 |---|---:|---:|---|---|---|---|---|
 | TrimCI, QAT issue 58 | −327.175 | 0 | Reported selected-CI reference | — | ~6.2×10⁷ determinants | Not recorded | Accepted external classical reference |
 | SQD with circuit/orbital optimization, QAT issue 8 | −326.913 | +262.000 | Not established; projected | — | External hybrid | Not recorded | Accepted comparison point |
+| HI-VQE, iteration 32, arXiv:2601.06935v2 Table 7 (Qunova + RIKEN) | −327.1757326 | −0.733 | Yes, variational subspace | No | 225,042,563 dets; ibm_kobe LUCJ, 72 q | 66,249 node-h, 1,920 Fugaku nodes | Best variational hybrid; not on QAT |
+| HI-VQE var + PT2, same paper, Table 6 | −327.192762 | −17.762 | No; PT2 estimate | No | 225 M dets | — | Estimate |
+| HI-VQE, Qunova press release 12 Nov 2026 | −327.2482 ± 0.0007 | −73.200 | No; extrapolated | — | "80 qubits" (72 + 8 connectors) | — | Unaudited claim; see [QUANTUM_COMPETITION.md](../QUANTUM_COMPETITION.md) |
 
 ## 2. Classical calculations
 
@@ -75,6 +78,7 @@ The M=500 DMRG/MPS pilot is retained as a resource diagnostic. No converged ener
 | Method | Energy (Ha) | Δ ref (mHa) | Variational? | Converged? | Scale | Runtime | Status |
 |---|---:|---:|---|---|---|---|---|
 | SQD with circuit/orbital optimization | −326.913 | +262.000 | Not established | Not established | External QAT result | Not recorded | Comparison point |
+| HI-VQE (Qunova + RIKEN, arXiv:2601.06935v2) | −327.1757326 | −0.733 | Yes | No | External paper result | 66,249 node-h | Best variational hybrid; 63.8 mEh above our M=3000 |
 
 ## 6. Certification results
 
