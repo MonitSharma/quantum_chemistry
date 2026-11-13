@@ -151,7 +151,10 @@ Historical energy differences above use the then-recorded literature value; the 
   built without the exact answer, and took about 2 hours on one server node. It is purely classical. It becomes
   the bar for the quantum arms. Calling it a record still needs the Stage 0 audit of how HI-VQE was defined.
 - [ ] Stage 0 audit of the HI-VQE comparison (Hamiltonian, spin, energy definitions), so the comparison can be
-  stated firmly
+  stated firmly. **Partly done 13 November:** Hamiltonian confirmed, because the paper's CASCI
+  −116.605609 Eh equals our full-space vector. The target is the paper's best case, −116.604779 Eh
+  (Table 3), which is variational. Still open: spin, since HI-VQE reports no ⟨S²⟩ and its
+  ansatz is not spin-adapted. See [QUANTUM_COMPETITION.md](QUANTUM_COMPETITION.md).
 - [ ] Teacher packages for N₂ and 4Fe–4S (convert the stored DMRG states)
 
 ### Phase 1: train real circuits in exact 2Fe–2S simulation (0 HQC)

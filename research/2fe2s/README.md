@@ -6,6 +6,15 @@ Quantum Advantage Tracker (QAT) HI-VQE entry and 0.18 mEh below QAT HCI. With th
 project measured how large a selected product space must be to reach the tracker's numbers, and
 which classical control any sampler has to beat.
 
+**Published hybrid results (checked 13 November 2026).** The best HI-VQE value is
+**−116.604779 Eh** (case 1.3 in Table 3 of [arXiv:2601.06935v2](https://arxiv.org/abs/2601.06935v2), Qunova + RIKEN; 50,000 shots,
+63.9 M determinants), 0.830 mEh above exact. It is 0.097 mEh below the QAT entry, which is
+case 1.2 of the same table. The paper's CASCI reference, −116.605609 Eh, equals our full-space
+vector, so both use the same Hamiltonian. HI-VQE reports no ⟨S²⟩. IBM/RIKEN SQD on this
+Hamiltonian is about 152 mEh above exact. Our deployable classical Arm A singlet (−116.6053717 Eh,
+7.85 M determinants) is 0.593 mEh below the best HI-VQE value. The full list is in
+[QUANTUM_COMPETITION.md](../QUANTUM_COMPETITION.md). The tables below still measure against the QAT entry.
+
 ## Product-space truth curve (6 October 2026)
 
 ![2Fe-2S product-space truth curve](figures/current/fe2s2_truth_curve.png)
@@ -129,6 +138,8 @@ oracle failed the energy gate. Use the current joint-sampler design above.
 | Dice / SHCI | `−116.5277641310` | 1,573,366 determinants | Memory-limited |
 | BUDGET-SQD recovery | `−116.4213899080` | K=25,000 | Negative support/recovery result |
 | HI-VQE | `−116.6046821` | External QAT reference | Comparison point, not our result |
+| HI-VQE, paper best (case 1.3) | `−116.604779` | 63,857,547 determinants | External, arXiv:2601.06935v2 Table 3; best published hybrid |
+| Phase 0 Arm A singlet | `−116.6053717059` | 7,846,183 determinants | Deployable classical; ⟨S²⟩≈1e−17; replayed; [Phase 0 records](../../results/phase0_20261104/README.md) |
 
 ## E. What did we learn?
 

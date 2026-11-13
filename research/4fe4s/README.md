@@ -134,6 +134,20 @@ and set up P1:
 | EMO-DMRG, D = 20,000 | −327.247036 | −72.0 | BS3 basin; best finite value found |
 | EMO-DMRG extrapolation | −327.248858 | −73.9 | Extrapolated, not variational |
 
+Published quantum and hybrid results on this Hamiltonian (checked 13 November 2026; full list in
+[QUANTUM_COMPETITION.md](../QUANTUM_COMPETITION.md)):
+
+| Calculation | Energy (Eh) | − QAT TrimCI (mEh) | − our M = 3000 (mEh) | Note |
+|---|---:|---:|---:|---|
+| HI-VQE, Qunova press release, 12 Nov 2026 | −327.2482 ± 0.0007 | −73.2 | −8.6 | Extrapolated; not in the arXiv paper; method, spin and data unaudited |
+| HI-VQE var + PT2, arXiv:2601.06935v2 Table 6 | −327.192762 | −17.8 | +46.8 | PT2 estimate |
+| **HI-VQE variational, iteration 32, Table 7** | **−327.1757326** | **−0.7** | **+63.8** | Best variational hybrid; 225 M determinants, LUCJ on ibm_kobe (72 + 8 connector qubits), 66,249 Fugaku node-h |
+| SQD, 10¹⁰ determinants, extrapolated (Shirakawa et al., arXiv:2511.00224) | −327.118 ± 0.02 | +57.0 | +121.6 | Extrapolated |
+| SQD closed loop, QAT issue 8 (IBM + RIKEN) | −326.913 | +262.0 | +326.6 | Variational; 77 qubits |
+
+The press release's "DMRG −327.2471" matches EMO-DMRG at D = 20,000 above, not the Li–Chan
+D = 4,000 reference the paper uses.
+
 These use the nominal CAS(54e,36o), but their integral files, core conventions and electronic
 states are not audited against the tracker FCIDUMP, so they are context rather than references.
 The TrimCI+COO series ([Zhang & Otten, arXiv:2605.22977](https://arxiv.org/abs/2605.22977),
