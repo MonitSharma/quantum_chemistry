@@ -15,10 +15,11 @@ OUT="research/4fe4s/hybrid/bs_sqd_zenodo/results/overnight_${STAMP}"
 echo "repo: $ROOT"
 if [ ! -x .venv-overnight/bin/python ]; then
   python3 -m venv .venv-overnight
-  .venv-overnight/bin/python -m pip install --quiet --upgrade pip
-  .venv-overnight/bin/python -m pip install --quiet "numpy>=2.0" scipy pyscf
 fi
 PY=.venv-overnight/bin/python
+if ! "$PY" -c 'import numpy, scipy, pyscf; assert hasattr(numpy, "bitwise_count")' >/dev/null 2>&1; then
+  "$PY" -m pip install --quiet --prefer-binary "numpy>=2.0" scipy pyscf
+fi
 
 echo "== checksums of the Zenodo deposit"
 ( cd benchmarks/external/zenodo_23064186 && grep -v ' README.md$' checksums.sha256 | shasum -a 256 -c - )
