@@ -27,6 +27,12 @@ N₂ is a nine-geometry family. The live-hash 3.00 Å DMRG evidence is explorato
 unconverged; historical/live FCIDUMP equivalence is not established and no family-wide
 certified curve exists.
 
+External comparators (24 November 2026): IBM + RIKEN broken-symmetry SQD now holds the best
+quantum-assisted 4Fe–4S energy, −327.235076 Eh, 4.5 mEh above the project's exploratory M = 3000 DMRG
+(−327.2395754 Eh, see the programme page). See
+[research/QUANTUM_COMPETITION.md](research/QUANTUM_COMPETITION.md) and
+[research/4fe4s/hybrid/BS_SQD_LITERATURE_NOTE.md](research/4fe4s/hybrid/BS_SQD_LITERATURE_NOTE.md).
+
 4Fe–4S has a replayable K=10,000 selected-space variational result, but it remains above the
 external TrimCI reference and is not a full-CAS certification.
 

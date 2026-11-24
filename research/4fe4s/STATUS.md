@@ -1,5 +1,18 @@
 # [4Fe-4S] status
 
+## New comparator and hardware-sample check — 24 November 2026
+
+- IBM + RIKEN BS-SQD ([arXiv:2611.04496](https://arxiv.org/abs/2611.04496)) reports **−327.235076 Eh**
+  (variational, d = 3×10¹⁰, ibm_kingston samples). It is now the best quantum-assisted entry on this
+  Hamiltonian, 59 mEh below HI-VQE and **4.50 mEh above our M = 3000 DMRG**. Our state still leads.
+  Their extrapolation (−327.244468 ± 1.05) uses an ansatz that fails on exact 2Fe–2S
+  ([comment](hybrid/EXTRAPOLATION_COMMENT.md)).
+- Their Zenodo data were verified and their BS-UHF reproduced (−327.08091697, ⟨S²⟩ 8.877). Their FCIDUMP is
+  the tracker Hamiltonian in another basis.
+- Zero-HQC check on a VM ([results](hybrid/bs_sqd_zenodo/README.md)): at d = 65,536, in-sector hardware
+  strings give 0.08 mEh of correlation, a rank-matched random control gives 0.02 mEh, and
+  Hamiltonian-driven selection without samples gives 80.3 mEh. No canonical value changes.
+
 ## Lane A at M = 3,000 — harvested 3 November 2026
 
 - **Finished 9 October** (after the checkpoint): −327.2395754 Eh at M = 3,000, polished and

@@ -19,3 +19,7 @@ This path evaluates the quantum-generated (or simulated) many-body samples direc
 The Stage 2b result remains important: classical residual-plus-two-hop selection was stronger than determinant-proposal dynamics. The new path changes the source of the candidate subspace from a classical Hamiltonian-connected proposal to samples from the full many-body state. It does not imply those samples will improve the energy; recovery, coverage, subspace size, and matched classical sampling must be measured.
 
 This is a design note only. Do not begin Q3 or contact a quantum provider without a separate user decision.
+
+## Update — 2026-11-09
+
+[arXiv:2611.08151](https://arxiv.org/abs/2611.08151) reaches chemical accuracy with QC-QMC on the same CAS(30e,20o) problem using NOCI surrogates trained on hardware overlap data from FCI-taught circuits. The evaluation path above stays primary until a reference-blind Q2d trial test passes stationarity. See the [Q2d literature note](Q2D_LITERATURE_NOTE.md).

@@ -34,9 +34,11 @@ per-geometry convergence claim. [Programme page](research/n2/README.md) ·
 
 ## 2Fe–2S
 
-![2Fe-2S product-space truth curve](research/2fe2s/figures/current/fe2s2_truth_curve.png)
+![2Fe-2S error against determinant count](research/2fe2s/figures/current/fe2s2_truth_curve.png)
 
-With the exact full-space vector in hand, the project measured how many alpha/beta strings an
+The deployable record is the Arm A singlet, −116.6053717 Eh (+0.24 mEh above the full-space answer
+at 7.85 M determinants), 0.59 mEh below the best HI-VQE value and well ahead of IBM/RIKEN BS-SQD
+(+1.65 mEh at 210 M determinants). With the exact full-space vector in hand, the project also measured how many alpha/beta strings an
 ideal selection needs: in natural orbitals it passes the HI-VQE entry at 7,000 strings per spin
 (49 million determinants). A classical ladder with no knowledge of the answer is still 0.11 mEh
 short at 9,000 strings, and the same ideal selection in canonical orbitals is 11.5 mEh short at
@@ -52,7 +54,10 @@ retained and replayed: none is both a physical eigenvector and a singlet (residu
 Localized orbitals were the missing ingredient: the same DMRG in the tracker's canonical
 orbitals stays trapped 390–1,000 mEh higher. The replayed M = 3000 state is 64.6 mEh below the
 QAT TrimCI entry, matches Li–Chan DMRG at D = 4,000, and is 7.5 mEh above the best published
-finite value. It sits in the Fe1–Fe2 / Fe3–Fe4 coupling; the 2.4 and 5.1 mEh gaps to the other
+finite value. It is 4.5 mEh below the best quantum-assisted entry, IBM/RIKEN broken-symmetry SQD
+(−327.235076 Eh, 24 November check: [note](research/4fe4s/hybrid/BS_SQD_LITERATURE_NOTE.md)). The raw
+in-sector hardware strings and rank-matched controls yield similar small-subspace energies. The DMRG
+state sits in the Fe1–Fe2 / Fe3–Fe4 coupling; the 2.4 and 5.1 mEh gaps to the other
 pairings are provisional, since two runs in the same coupling differ by 7.4 mEh. [Programme page](research/4fe4s/README.md) · [Plan](research/4fe4s/PLAN.md) ·
 [Pre-run experiments](research/4fe4s/prerun/README.md)
 

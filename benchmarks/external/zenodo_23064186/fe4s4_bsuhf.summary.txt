@@ -1,0 +1,8 @@
+source_fcidump: algorithms/sbd/data/fcidump_Fe4S4_MO.txt
+af_groups: {"l1": [0, 1], "fe1": [2, 3, 4, 5, 6], "fe2": [7, 8, 9, 10, 11], "s": [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23], "fe3": [24, 25, 26, 27, 28], "fe4": [29, 30, 31, 32, 33], "l2": [34, 35], "up": ["fe1", "fe2"], "down": ["fe3", "fe4"], "pol": 1.0}
+norb: 36
+nelec: (27, 27)
+ecore: 0.0
+E_BSUHF: -327.08091697
+spin_sq: 8.877003
+multiplicity: 6.042186

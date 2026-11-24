@@ -1,6 +1,8 @@
 # Quantum and hybrid results to beat
 
-Checked **13 November 2026**. This page lists the best published quantum or hybrid energies on the
+Checked **13 November 2026**; updated **24 November 2026** with the IBM + RIKEN broken-symmetry SQD paper
+([arXiv:2611.04496](https://arxiv.org/abs/2611.04496), read in full; data Zenodo 10.5281/zenodo.23064186, verified).
+This page lists the best published quantum or hybrid energies on the
 three tracker Hamiltonians, who reported them, and how they compare with our retained results.
 Energies are in hartree (Eh); lower is better. "Variational" means an upper bound from a stored
 subspace. Extrapolated and PT2 numbers are estimates, not states, and are listed separately.
@@ -19,8 +21,9 @@ other papers. Rows marked *abstract only* were not checked against the paper bod
 |---|---:|---|---:|---:|
 | 2Fe–2S (30e,20o), 40 q | −116.604779 | Qunova + RIKEN, HI-VQE, IBM Heron | −116.6053717 (Arm A singlet, classical) | **ours 0.59 mEh lower** |
 | N₂ cc-pVDZ (14e,28o), 56 q | HI-VQE at 9 geometries | Qunova + RIKEN, HI-VQE, ibm_fez | DMRG M=4000–5000 | **ours 64–276 µEh lower everywhere** |
-| 4Fe–4S (54e,36o), 72 q | −327.1757326 | Qunova + RIKEN, HI-VQE, ibm_kobe + Fugaku | −327.2395754 (DMRG M=3000) | **ours 63.8 mEh lower** |
+| 4Fe–4S (54e,36o), 72 q | −327.235076 | IBM + RIKEN, BS-SQD, ibm_kingston + ROQUO/Miyabi-G (2611.04496) | −327.2395754 (DMRG M=3000) | **ours 4.50 mEh lower** (was 63.8 vs HI-VQE) |
 | 4Fe–4S, non-variational | −327.2482 ± 0.0007 (extrapolated) | Qunova press release | — | estimate is 8.6 mEh below our M=3000 state |
+| 4Fe–4S, non-variational | −327.244468 ± 0.00105 (extrapolated) | IBM + RIKEN, BS-SQD | — | estimate; the same ansatz fails on exact 2Fe–2S ([comment](4fe4s/hybrid/EXTRAPOLATION_COMMENT.md)) |
 
 So we lead every variational quantum/hybrid entry on all three tracker Hamiltonians, but all of
 our leading results are **classical**. No result here involves our own quantum samples (0 HQC
@@ -38,6 +41,8 @@ open: the paper says its ansatz is not spin-adapted and reports no ⟨S²⟩.
 | Result | Energy (Eh) | − exact (mEh) | Subspace | Who / where | Kind |
 |---|---:|---:|---:|---|---|
 | HI-VQE case 1.3 (EPA-L-R2, 50k shots) | −116.604779 | +0.830 | 63.9 M | Qunova + RIKEN, 2601.06935v2 Table 3 | Variational, spin not reported |
+| BS-SQD deepest point (ibm_fez 500k pool, BS-UHF reference) | −116.603964 | +1.645 | 210 M (87 % of space) | IBM + RIKEN, 2611.04496 Table III | Variational, spin not reported |
+| BS-SQD d → ∞ fit | −116.606298 ± 0.73 | −0.689 | — | same | **Extrapolated, below FCI**; see [comment](4fe4s/hybrid/EXTRAPOLATION_COMMENT.md) |
 | HI-VQE case 2.1 (ad hoc circuit) | −116.604742 | +0.867 | 71.4 M | same | Variational |
 | HI-VQE case 4 (100k shots, 6 iterations) | −116.604694 | +0.915 | 72.6 M | same | Variational |
 | HI-VQE, QAT issue 114 (= case 1.2) | −116.6046821 | +0.927 | 65.5 M | Qunova + RIKEN, tracker | Variational |
@@ -64,7 +69,10 @@ the zigzag layout on ibm_kobe (Fig. 9). It is not a larger active space.
 |---|---:|---:|---:|---|---|
 | HI-VQE, 12 Nov press release | −327.2482 ± 0.0007 | −8.6 | — | Qunova + RIKEN | **Extrapolated**, not in the arXiv paper, no method given |
 | HI-VQE var + PT2 | −327.192762 | +46.8 | 225 M | 2601.06935v2 Table 6 | PT2 estimate |
-| **HI-VQE variational, iteration 32** | **−327.1757326** | **+63.8** | 225 M | 2601.06935v2 Table 7; 66,249 node-h on 1,920 Fugaku nodes | Variational; spin not reported |
+| **BS-SQD deepest point, d = 3×10¹⁰, step 73** | **−327.235076** | **+4.50** | 3×10¹⁰ | IBM + RIKEN + NVIDIA, 2611.04496 Table IV; 5 M shots ibm_kingston, ~13–19 k GB200 node-h recovery | Variational; spin not reported |
+| BS-SQD d → ∞ fit | −327.244468 ± 1.05 | −4.89 | — | same | Extrapolated (5 points, 2 dof) |
+| BS-SQD HCI comparator, ε = 7×10⁻⁶, from BS-UHF, no PT2 | −327.2275124 | +12.06 | 22.7 M | same, Table IV | Classical, variational |
+| HI-VQE variational, iteration 32 | −327.1757326 | +63.8 | 225 M | 2601.06935v2 Table 7; 66,249 node-h on 1,920 Fugaku nodes | Variational; spin not reported |
 | SQD, 10¹⁰ dets, extrapolated | −327.118 ± 0.02 | +121.6 | 10¹⁰ | IBM + RIKEN (Shirakawa et al.), [2511.00224](https://arxiv.org/abs/2511.00224) | Extrapolated |
 | SQD, closed loop, QAT issue 8 | −326.913 (paper −326.912) | +326.6 | 10¹⁰ | IBM + RIKEN, 77 q on ibm_kobe / ibm_marrakesh | Variational |
 | HCI-HSQD | SQD error reduced by up to 26% | — | — | McFarthing et al., 2602.01165 | *abstract only* |
@@ -99,8 +107,10 @@ use a (10e,26o) frozen-core space and cannot be compared with these.
    smaller subspace or fewer shots would beat the best published hybrid on its own terms. Our
    Arm A already reaches 0.24 mEh at 7.85 M determinants classically, so the matched classical
    control is far stronger than the HCI baseline Qunova compares against.
-3. **4Fe–4S:** the variational quantum frontier is −327.176. The press-release figure is an
-   estimate that only a converged classical reference can judge. Our M=3000 state is 64 mEh
-   below the best variational hybrid. A hybrid entry from us would need to land below
-   −327.176 variationally to be the best quantum result, and below about −327.240 to beat our
-   own DMRG.
+3. **4Fe–4S (updated 24 November):** the variational quantum frontier is now **−327.235076** (BS-SQD),
+   59 mEh below HI-VQE and 4.5 mEh above our M=3000 DMRG. A hybrid entry from us must land below
+   −327.235 to lead the quantum entries. In our small-subspace check, the raw in-sector ibm_kingston
+   strings and rank-matched random controls give similar energies ([note](4fe4s/hybrid/BS_SQD_LITERATURE_NOTE.md)).
+   The contribution of the hardware after large-scale recovery remains open. Both extrapolated figures
+   (Qunova −327.2482, IBM −327.2445) are estimates that only a converged classical reference can
+   judge. Beating our own DMRG still needs a variational energy below about −327.240.

@@ -139,6 +139,11 @@ predicted |g|²/(e_q − E_C) exceeds measurement error.
 Transformer-scale neural refinement, shadow-AFQMC, hardware VQE loops, TNQE sweeps, QPE. Reopen each
 only when an earlier pilot identifies the specific bottleneck it addresses.
 
+Note (2026-11-09): [arXiv:2611.08151](https://arxiv.org/abs/2611.08151) runs ML-accelerated shadow-AFQMC
+on 2Fe–2S CAS(30e,20o) at 40 qubits on Willow with ~3×10⁸ snapshots. That shot count is far outside the
+Helios HQC allocation, so hardware shadow-AFQMC stays deferred. Its classical part (trial teaching to a known
+state) is captured as the proposed Q2d in [the Q2d literature note](2fe2s/sqd_afqmc/Q2D_LITERATURE_NOTE.md).
+
 ## 4. Order of molecules
 
 1. **2Fe–2S:** all of Phases 0–3; the only exactly simulable target.

@@ -1,6 +1,32 @@
 # Quantum programme: where we are and what comes next
 
-Last updated **7 November 2026 (Singapore time)**.
+Last updated **24 November 2026 (Singapore time)**.
+
+**24 November: new external result checked, 0 HQC.** IBM + RIKEN's broken-symmetry SQD
+(arXiv:2611.04496) raised the best quantum-assisted 4Fe–4S energy to −327.235076 Eh, 4.5 mEh above our
+DMRG. In a VM-scale check, raw in-sector 4Fe–4S hardware strings and rank-matched random controls gave
+similar energies. Hamiltonian-driven selection beat raw sampled selection by 26–80 mEh at matched
+size across the two clusters. Their
+extrapolation fails on exact 2Fe–2S. Details:
+[note](4fe4s/hybrid/BS_SQD_LITERATURE_NOTE.md), [results](4fe4s/hybrid/bs_sqd_zenodo/README.md),
+[comment](4fe4s/hybrid/EXTRAPOLATION_COMMENT.md). The 4Fe–4S hybrid target is now: beat −327.235
+variationally, with a sample contribution shown against Hamiltonian-driven selection at equal d.
+
+### Next steps (planned 24 November)
+
+1. **Overnight, laptop (0 HQC):** `research/4fe4s/hybrid/bs_sqd_zenodo/scripts/run_overnight.sh`. On the full
+   pools to K = 2048 (d ≈ 4×10⁶), it compares SQD-style recovery of hardware rows against the same
+   recovery of bit-shuffled rows, and both against no-sample PT2 selection. REC ≈ REC_SHUF would indicate
+   little sensitivity to the original orbital assignments in that test.
+2. **Share the extrapolation comment** with the authors or on the tracker, after the overnight data are in.
+3. **SMU, when free:** extend 4Fe–4S lane A to M = 4000–5000. Li–Chan D = 4000 is 0.06 mEh below our
+   M = 3000, and this is the bar any hybrid must clear. Then scale PT2 selection with spin completion in
+   the BS-UHF basis to d = 10⁷–10⁸ as the matched classical control.
+4. **Helios stays on hold** until some sampler beats PT2 selection at matched d on 2Fe–2S. The design
+   remains direction D (Hamiltonian evolution, residual projection, coupling-weighted ranking).
+5. **Write-up:** combine the Givens no-go, the BS-SQD sample check and the extrapolation comment into one
+   note on what hardware samples contribute to SQD on Fe–S clusters.
+6. **N₂:** the retained-MPS gate (STATUS.md) is still the critical path for a family-wide claim.
 
 **Resumed with user authorization on 6 November.** Validation and representation fixes passed 20 regression tests. The bounded low-shot reconstruction
 campaign launched under nohup on SMU at 16:59 Singapore time on 6 November. Twenty sample files are frozen. Four finite-M DMRG runs and their replays finished at 17:48 on 6 November; the controller stopped at the fragment-capacity gate. Nothing from this batch is still running. DMRG convergence/transition auditing remains open. The latest execution record and gates are in

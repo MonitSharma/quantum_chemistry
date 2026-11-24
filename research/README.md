@@ -33,3 +33,6 @@ HI-VQE entries. 4Fe–4S is the frontier system, where classical baselines are s
 
 The published quantum and hybrid results on all three Hamiltonians, with who reported them and
 how far our retained results sit from them, are in [QUANTUM_COMPETITION.md](QUANTUM_COMPETITION.md).
+The 24 November check of IBM/RIKEN's broken-symmetry SQD (arXiv:2611.04496), including a reuse of their
+public hardware samples and a comment on their extrapolation, is in
+[4fe4s/hybrid/BS_SQD_LITERATURE_NOTE.md](4fe4s/hybrid/BS_SQD_LITERATURE_NOTE.md).

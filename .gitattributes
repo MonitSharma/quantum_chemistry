@@ -8,8 +8,13 @@ research/n2/figures/followup_20261005/*.svg text eol=lf
 research/n2/figures/followup_20261005/*.csv text eol=lf
 research/n2/figures/readme/*.svg text eol=lf
 research/n2/figures/readme/*.csv text eol=lf
+research/*/figures/current/*.svg text eol=lf
+research/*/figures/current/*.csv text eol=lf
 
 # Hamiltonian files are hash-pinned: never convert line endings
 *.fcidump -text
 # Public QAT Hamiltonians are hash-pinned; never rewrite their bytes.
 benchmarks/hamiltonians/**/*.fcidump -text
+# The external deposit's summaries and checksum manifest are also hash-pinned.
+benchmarks/external/zenodo_23064186/*.summary.txt -text
+benchmarks/external/zenodo_23064186/checksums.sha256 -text

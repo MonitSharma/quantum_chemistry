@@ -8,11 +8,29 @@ finite value found. The decisive change was the orbital basis: the same solver i
 canonical orbitals stays trapped 390–1,000 mEh higher.
 ![4Fe-4S energy landscape](figures/current/fe4s4_energy_landscape.png)
 
-*Energies relative to QAT TrimCI (−327.175 Eh). Black: tracker entries; grey: the project's
-previous best; light blue: pre-run and intermediate project results; dark blue: the replayed
-M = 3000 state; purple: published finite values for the nominal CAS(54e,36o), whose integrals
-and spin basins are not audited against the tracker FCIDUMP. Data:
+*Energies relative to QAT TrimCI (−327.175 Eh), sorted. Vermilion diamonds: quantum-assisted
+entries (IBM SQD, HI-VQE, and the 24 November best, BS-SQD −327.235076 Eh); dark blue: the replayed
+M = 3000 state, 4.5 mEh below BS-SQD and 0.06 mEh above Li–Chan D = 4000; light blue: other project
+results, including the zero-HQC no-sample selection at d = 65,536; purple: published classical values
+(the BS-SQD paper's integrals equal the tracker Hamiltonian; the others are not audited). Data:
 [`figures/current/fe4s4_energy_landscape.csv`](figures/current/fe4s4_energy_landscape.csv).*
+
+### Public BS-SQD samples and extrapolation (24 November 2026)
+
+![BS-SQD sample check](figures/current/bs_sqd_sample_check.png)
+
+*(a) In-sector orbital occupations of the ibm_kingston pool are flat at ~0.75 against the BS-UHF
+reference step. (b) Excitation ranks are shifted modestly below the uniform mean, with no rank-0 or
+rank-1 strings. (c) 4Fe-4S
+correlation captured at matched size: no-sample PT2 selection against hardware strings and rank-matched
+random strings. (d) 2Fe-2S error at matched size, with the paper's one-pass and multi-step values.
+Details: [hybrid/bs_sqd_zenodo/README.md](hybrid/bs_sqd_zenodo/README.md).*
+
+![Extrapolation check](figures/current/extrapolation_check.png)
+
+*(a) The paper's Gaussian-in-log d ansatz fitted to this project's exact-known 2Fe-2S Arm A ladder
+lands below FCI. (b) The paper's own 2Fe-2S numbers against FCI. See
+[hybrid/EXTRAPOLATION_COMMENT.md](hybrid/EXTRAPOLATION_COMMENT.md).*
 
 ## A. What is the problem?
 
@@ -47,7 +65,8 @@ its states are exact singlets by construction.
 *(a) Energy relative to QAT TrimCI against bond dimension: laptop pre-run (light blue), the two
 server lanes (lane A extended to M = 3000) and P2b split-localized natural orbitals (green); dotted
 lines are published finite values. (b) Lane A and P2b energies against the last sweep's discarded
-weight, with a straight-line fit through lane A that still drifts and is not quoted. Data:
+weight, with a straight-line fit through lane A that still drifts and is not quoted. The
+dash-dot line in (a) is the best quantum-assisted energy (BS-SQD, −327.235076 Eh). Data:
 [`figures/current/fe4s4_dmrg_convergence.csv`](figures/current/fe4s4_dmrg_convergence.csv).*
 
 | Lane | Start | M = 500 (Eh) | M = 1000 (Eh) | M = 2000 (Eh) | Polished, replayed (Eh) | Peak memory |

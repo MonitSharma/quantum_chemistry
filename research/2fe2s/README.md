@@ -15,15 +15,19 @@ Hamiltonian is about 152 mEh above exact. Our deployable classical Arm A singlet
 7.85 M determinants) is 0.593 mEh below the best HI-VQE value. The full list is in
 [QUANTUM_COMPETITION.md](../QUANTUM_COMPETITION.md). The tables below still measure against the QAT entry.
 
-## Product-space truth curve (6 October 2026)
+## Error against space size, every route on one axis (figure updated 24 November 2026)
 
-![2Fe-2S product-space truth curve](figures/current/fe2s2_truth_curve.png)
+![2Fe-2S error against determinant count](figures/current/fe2s2_truth_curve.png)
 
-*Energy above the Phase-B record against the number of alpha (and beta) strings kept; the
-determinant space is the product of the two string sets. Blue: the top strings of the exact
-vector in natural orbitals, re-diagonalized (ideal selection, Stage A). Vermilion: the same
-ideal selection in canonical orbitals. Green: a natural-orbital ladder with no knowledge of the
-answer (Stage B). Data: [`figures/current/fe2s2_truth_curve.csv`](figures/current/fe2s2_truth_curve.csv).*
+*Energy above the full-space answer (−116.60560912 Eh) against determinants in the variational
+space. Dark blue: Arm A, Hamiltonian-driven spin-complete selection in DMRG M = 500 natural
+orbitals (deployable, singlets, replayed), ending at −116.6053717 Eh (+0.24 mEh, 7.85 M
+determinants). Grey dashed: the same from canonical orbitals, trapped in another state. Green:
+Stage B blind product-space ladder. Open symbols: Stage A oracle selections (they use the exact
+answer and fail the singlet gate; ceilings, not methods). Orange: HI-VQE (paper best and tracker
+entry). Vermilion: BS-SQD (arXiv:2611.04496) deepest point and one-pass value. Dotted: QAT HCI.
+Data: [`figures/current/fe2s2_truth_curve.csv`](figures/current/fe2s2_truth_curve.csv). The table below
+is the 6 October product-space truth curve.*
 
 | Strings per spin | Determinants | Stage A, natural orbitals (Eh) | − HI-VQE (mEh) | Stage B, blind ladder (Eh) | − HI-VQE (mEh) |
 |---:|---:|---:|---:|---:|---:|
@@ -165,7 +169,7 @@ For the research plan, reproduction instructions, and lane summaries, see [STATU
 
 | Figure | Shows | Built by |
 |---|---|---|
-| [Product-space truth curve](figures/current/fe2s2_truth_curve.png) | Energy against strings per spin for ideal, canonical and blind selection (6 Oct 2026) | `scripts/reporting/build_programme_figures.py` |
+| [Error against space size](figures/current/fe2s2_truth_curve.png) | Every route (Arm A, Stage A/B, HI-VQE, BS-SQD) against determinant count (updated 24 Nov 2026) | `scripts/reporting/build_programme_figures.py` |
 | [Energy ladder](figures/energy_ladder.png) | Every method against the Phase-B record | `scripts/reporting/generate_2fe_primary_figures.py` |
 | [Convergence to the final energy](figures/convergence_to_final_energy.png) | Full-space solvers approaching the record | same |
 | [Phase B residual and Rayleigh trajectory](figures/davidson_phase_b_progress.png) | Davidson progress per block | same |

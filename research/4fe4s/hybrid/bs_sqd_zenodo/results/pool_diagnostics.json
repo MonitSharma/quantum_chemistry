@@ -1,0 +1,150 @@
+{
+ "zenodo_record": "10.5281/zenodo.23064186",
+ "fetched": "2026-11-24, in the Claude desktop browser; all 9 data files match checksums.sha256",
+ "sha256": {
+  "fe2s2.fcidump": "95d8786af06eeea2107e19ffd98c66a6ca97fc8c9864175a4f6d64512b6f2df9",
+  "fe2s2_bsuhf.uhf.fcidump": "1ee0be83d2275adf81b567a74875c5d21fd124c8cd9d625afb23098c35978f95",
+  "fe4s4_bsuhf.uhf.fcidump": "419bc0ac9b8c79eac9cadf98f39838a91a003cf44112c9eea070de2607cc4c59",
+  "fe4s4_zhendongli.fcidump": "0b840102a4894fee4648944f2bf3bb5d85828deb4b7e71b964136bbc4c9e01ce",
+  "fe2s2_ibmfez_uhf_pool_100k.npz": "ec98117088004be1594cf8d9332f543d6316af59e0387c688deabfd1db058e04",
+  "fe2s2_ibmfez_uhf_pool_500k.npz": "e1c0318166f912992b4ef0413197631a77cf10457d588e9ec1cf99b88d733736",
+  "fe4s4_kingston_uhf_pool.npz": "f44d4530a8c00862cbb3234c6689b2ba1d8c2a223126dc9ee7404ed07fee4ff2",
+  "fe2s2_bsuhf.summary.txt": "5c967d5dc6212fb2d8b303d831e3930381b7dee9d425173213d867fd688bc8b1",
+  "fe4s4_bsuhf.summary.txt": "c287d15c9817ec1cc20d23bba97d07434c6d56f9b4c074ff8b3e910dc67865c5"
+ },
+ "hamiltonian_equivalence": {
+  "fe4s4_zhendongli vs tracker 4fe_4s_54e_36o (4ef1d575)": "same rotation invariants to ~1e-13 (tr h, |h|_F, |eri|_F, tr supermatrix, extreme eigenvalues); different orbital basis",
+  "fe2s2 (95d8786a) vs tracker 2fe_2s_30e_20o (bd6ef317)": "same invariants to ~1e-13; different (localized) orbital basis"
+ },
+ "bsuhf_reproduction": {
+  "4Fe-4S": {
+   "E": -327.0809169678654,
+   "S2": 8.877004,
+   "paper": [
+    -327.08091697,
+    8.877003
+   ]
+  },
+  "2Fe-2S": {
+   "E": -116.5126916989339,
+   "S2": 4.89315,
+   "paper": [
+    -116.5126917,
+    4.893151
+   ],
+   "note": "reached from the tracker basis via own ER localization + AF guess; canonical UHF orbitals identical up to sign if non-degenerate"
+  }
+ },
+ "bit_convention": "file row = beta half then alpha half, big-endian; within a half the rightmost bit is orbital 0 (most frequent 2Fe alpha string 00000111111111111111 = aufbau)",
+ "pools": {
+  "fe2s2_500k": {
+   "rows": 130964,
+   "alpha_in_sector": 14154,
+   "beta_in_sector": 7666,
+   "joint_in_sector": 878,
+   "unique_alpha": 8264,
+   "unique_beta": 5757,
+   "top_alpha_count": 34,
+   "top_alpha": "aufbau reference"
+  },
+  "fe2s2_100k": {
+   "rows": 25945,
+   "alpha_in_sector": 2912,
+   "beta_in_sector": 1505,
+   "joint_in_sector": 153,
+   "unique_alpha": 2496,
+   "unique_beta": 1428
+  },
+  "fe4s4_kingston": {
+   "rows": 1765772,
+   "note": "merged/deduplicated; every in-sector string appears once",
+   "alpha_in_sector": 10639,
+   "beta_in_sector": 29378,
+   "joint_in_sector": 166,
+   "electron_count_mode": "(alpha,beta)=(20,21),(20,20),(19,21) vs target (27,27)",
+   "in_sector_occupation_alpha": [
+    0.757,
+    0.754,
+    0.754,
+    0.761,
+    0.748,
+    0.743,
+    0.737,
+    0.745,
+    0.74,
+    0.761,
+    0.744,
+    0.776,
+    0.762,
+    0.751,
+    0.744,
+    0.757,
+    0.748,
+    0.762,
+    0.728,
+    0.766,
+    0.754,
+    0.771,
+    0.773,
+    0.761,
+    0.755,
+    0.743,
+    0.768,
+    0.734,
+    0.747,
+    0.74,
+    0.745,
+    0.75,
+    0.734,
+    0.736,
+    0.729,
+    0.722
+   ],
+   "in_sector_occupation_beta": [
+    0.825,
+    0.74,
+    0.769,
+    0.753,
+    0.728,
+    0.721,
+    0.736,
+    0.729,
+    0.719,
+    0.725,
+    0.751,
+    0.784,
+    0.767,
+    0.78,
+    0.791,
+    0.796,
+    0.78,
+    0.794,
+    0.761,
+    0.784,
+    0.78,
+    0.763,
+    0.758,
+    0.753,
+    0.734,
+    0.747,
+    0.772,
+    0.704,
+    0.745,
+    0.707,
+    0.709,
+    0.719,
+    0.72,
+    0.725,
+    0.731,
+    0.699
+   ],
+   "reference_occupation": "1 for orbitals 0-26, 0 for 27-35; uniform-random expectation 0.75 everywhere"
+  }
+ },
+ "subsets_transferred": {
+  "fe2_A/B.bin": "top 1024 in-sector strings per spin of the 500k pool by count (3-byte int + 1-byte count)",
+  "fe4_J.bin": "all 166 jointly in-sector rows (alpha 5 bytes, beta 5 bytes)",
+  "fe4_A.bin": "all 334 alpha strings of rank<=4 + 256 random others (seeded)",
+  "fe4_B.bin": "all 189 beta strings of rank<=3 + 256 random others (seeded)"
+ }
+}

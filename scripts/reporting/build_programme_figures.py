@@ -7,6 +7,9 @@ results/server_campaigns_20261006 and research/4fe4s/prerun/results. Literature 
 research/<programme>/figures/current/ as PNG (300 dpi), SVG and PDF, with a CSV of the
 plotted numbers and a manifest of SHA-256 hashes.
 
+Also builds the 24 November 2026 BS-SQD figures (sample check, extrapolation check) from
+research/4fe4s/hybrid/bs_sqd_zenodo/results and results/phase0_20261104.
+
 Usage: python scripts/reporting/build_programme_figures.py
 """
 from __future__ import annotations
@@ -27,6 +30,9 @@ ROOT = Path(__file__).resolve().parents[2]
 STATE = ROOT / "results/project_state/CANONICAL_STATUS.json"
 CAMP = ROOT / "results/server_campaigns_20261006"
 PRERUN = ROOT / "research/4fe4s/prerun/results"
+PHASE0 = ROOT / "results/phase0_20261104"
+BSSQD = ROOT / "research/4fe4s/hybrid/bs_sqd_zenodo/results"
+FCI_2FE = -116.60560912042881  # project full-space vector, residual 9.9e-8 Eh
 
 # Okabe-Ito colour-blind-safe palette
 BLUE, ORANGE, GREEN, VERMILION, PURPLE, SKY, BLACK = ("#0072B2", "#E69F00", "#009E73", "#D55E00",
@@ -64,7 +70,7 @@ def export(fig, programme: str, name: str, rows: list[dict] | None = None) -> No
     plt.close(fig)
     if rows:
         with (out / f"{name}.csv").open("w", newline="", encoding="utf-8") as fh:
-            w = csv.DictWriter(fh, fieldnames=list(rows[0]))
+            w = csv.DictWriter(fh, fieldnames=list(rows[0]), lineterminator="\n")
             w.writeheader()
             w.writerows(rows)
     MANIFEST.setdefault(programme, {})[name] = {
@@ -128,7 +134,7 @@ def n2_figures(state: dict) -> None:
 
     # Bond-dimension convergence and discarded-weight extrapolation
     fig, (a, b) = plt.subplots(1, 2, figsize=(10.2, 4.0))
-    cmap = plt.get_cmap("viridis")
+    cmap = lambda x: plt.get_cmap("plasma")(0.05 + 0.8 * x)  # avoid the pale yellow end
     keys = [k for k in ladders if not isinstance(k, str)]
     ext_rows = []
     for i, k in enumerate(sorted(keys)):
@@ -155,12 +161,15 @@ def n2_figures(state: dict) -> None:
     a.get_xaxis().set_minor_formatter(NullFormatter())
     a.set_yscale("symlog", linthresh=10, linscale=1.0)
     a.set_yticks([-10, 0, 10, 100, 1000])
+    a.yaxis.set_minor_locator(matplotlib.ticker.NullLocator())
+    a.set_ylim(-30, 3000)
     a.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:+.0f}" if v else "0"))
     a.set_xlabel("Bond dimension M (SU(2) multiplets)")
     a.set_ylabel("E(M) − E$_{\\mathrm{HCI}}$ (µEh, symlog)")
     a.set_title("Sweep energy along the bond-dimension ladder", loc="left")
     handles, labels = a.get_legend_handles_labels()
-    fig.legend(handles, labels, loc="lower center", ncol=10, fontsize=7.8, bbox_to_anchor=(0.5, -0.04))
+    fig.legend(handles, labels, loc="lower center", ncol=10, fontsize=7.8, bbox_to_anchor=(0.5, -0.04),
+               title="N–N bond length", title_fontsize=7.8)
     panel(a, "a")
     b.axhline(0, color=BLACK, lw=0.8)
     b.set_xlim(left=0)
@@ -174,44 +183,59 @@ def n2_figures(state: dict) -> None:
 
 # ---------------------------------------------------------------- 2Fe-2S
 def fe2s2_figure(state: dict) -> None:
+    """Error against the full-space answer as a function of determinant count, every route on one axis."""
     base = CAMP / "2fe2s_product_space_campaign_20261006T034951Z"
     A = load(base / "stage_A/progress.json")["steps"]
     B = load(base / "stage_B/progress.json")["steps"]
     pick = lambda steps, prefix: sorted([v for k, v in steps.items() if k.startswith(prefix)],
                                         key=lambda v: v["n_strings"])
     nat, can, blind = pick(A, "natural_"), pick(A, "canonical_"), pick(B, "no_")
-    hivqe_gap = nat[0]["gap_to_phase_b_meh"] - nat[0]["gap_to_hivqe_meh"]
-    hci_gap = nat[0]["gap_to_phase_b_meh"] - nat[0]["gap_to_hci_meh"]
-    fig, ax = plt.subplots(figsize=(7.4, 4.4))
-    for series, colour, marker, label, ls in [
-            (nat, BLUE, "o", "Stage A: top strings of the exact vector, natural orbitals", "-"),
-            (can, VERMILION, "s", "Stage A: same selection, canonical orbitals", "--"),
-            (blind, GREEN, "D", "Stage B: classical ladder with no prior knowledge", "-")]:
-        ax.plot([s["n_strings"] for s in series], [s["gap_to_phase_b_meh"] for s in series], ls,
-                marker=marker, color=colour, ms=5, label=label)
-    ax.axhline(hivqe_gap, color=ORANGE, lw=1.2, ls=":")
-    ax.text(1600, hivqe_gap * 1.12, f"QAT HI-VQE (+{hivqe_gap:.3f} mEh)", color=ORANGE, ha="left", fontsize=8)
-    ax.axhline(hci_gap, color=PURPLE, lw=1.0, ls=":")
-    ax.text(1600, hci_gap * 1.12, f"QAT HCI (+{hci_gap:.3f} mEh)", color=PURPLE, ha="left", fontsize=8)
-    cross = next(s for s in nat if s["gap_to_hivqe_meh"] < 0)
-    ax.annotate(f"passes HI-VQE at {cross['n_strings']:,} strings\n({cross['dimension'] / 1e6:.0f} million determinants)",
-                (cross["n_strings"], cross["gap_to_phase_b_meh"]), xytext=(3300, 0.25), fontsize=8,
-                arrowprops=dict(arrowstyle="->", color=BLUE, lw=0.8), color=BLUE)
+    arm = load(PHASE0 / "arm_a_record/arm_a_dmrg_no_M500_hf.json")["steps"]
+    arm_can = load(PHASE0 / "arm_a/arm_a_canonical_hf.json")["steps"]
+    dedup = lambda st: list({s["dimension"]: s for s in st}.values())
+    arm, arm_can = dedup(arm), dedup(arm_can)
+    err = lambda e: 1e3 * (e - FCI_2FE)
+    hci = nat[0]["gap_to_phase_b_meh"] - nat[0]["gap_to_hci_meh"]
+    fig, ax = plt.subplots(figsize=(7.6, 4.8))
+    ax.plot([s["dimension"] for s in arm], [err(s["energy_eh"]) for s in arm], "o-", color=BLUE, ms=4.5, lw=1.8,
+            label="Arm A: Hamiltonian-driven, DMRG M = 500 natural orbitals (deployable singlets)", zorder=5)
+    ax.plot([s["dimension"] for s in arm_can], [err(s["energy_eh"]) for s in arm_can], "o--", color=GREY, ms=3, lw=1,
+            label="Arm A from canonical orbitals (trapped in another state)")
+    ax.plot([s["dimension"] for s in blind], [err(s["energy_eh"]) for s in blind], "D-", color=GREEN, ms=4.5,
+            label="Stage B: classical product-space ladder, no prior knowledge")
+    ax.plot([s["dimension"] for s in nat], [err(s["energy_eh"]) for s in nat], "o:", mfc="white", mec=SKY, color=SKY,
+            ms=4.5, label="Stage A: top strings of the exact vector (oracle; fails singlet gate)")
+    ax.plot([s["dimension"] for s in can], [err(s["energy_eh"]) for s in can], "s:", mfc="white", mec=PURPLE,
+            color=PURPLE, ms=4, label="Stage A, canonical orbitals (oracle)")
+    ext = [("HI-VQE best (2601.06935 Table 3)", 63.9e6, -116.604779, ORANGE, "^"),
+           ("HI-VQE on the tracker (issue 114)", 65.5e6, -116.6046821, ORANGE, "v"),
+           ("BS-SQD deepest (2611.04496)", 209989081, -116.603964, VERMILION, "*"),
+           ("BS-SQD one pass, d ≈ 3×10⁶", 1732 ** 2, -116.554245, VERMILION, "X")]
+    for lbl, d, e, c, m in ext:
+        ax.plot(d, err(e), m, color=c, ms=9 if m == "*" else 7, mec="black", mew=0.5, label=lbl, zorder=6)
+    ax.axhline(hci, color=BLACK, lw=0.8, ls=":")
+    ax.text(1.2e3, hci * 1.15, f"QAT HCI (+{hci:.3f} mEh)", fontsize=7.5)
+    ax.axvline(15504 ** 2, color=GREY, lw=0.8, ls="-.")
+    ax.text(15504 ** 2 * 0.92, 60, "full space\n2.4×10⁸", fontsize=7.5, color=GREY, ha="right")
+    last = arm[-1]
+    ax.annotate(f"{last['energy_eh']:.7f} Eh, +{err(last['energy_eh']):.2f} mEh\nsinglet, replayed, {last['dimension'] / 1e6:.2f} M det.",
+                (last["dimension"], err(last["energy_eh"])), xytext=(1.3e5, 0.07), fontsize=7.8, color=BLUE,
+                arrowprops=dict(arrowstyle="->", color=BLUE, lw=0.8))
+    ax.set_xscale("log")
     ax.set_yscale("log")
-    ax.set_xlabel("Strings kept per spin (determinants = strings²)")
-    ax.set_ylabel("E − E$_{\\mathrm{Phase\\,B}}$ (mEh, log)")
-    ax.set_title("2Fe-2S CAS(30e,20o): product-space truth curve against the full-space record", loc="left")
-    ax.legend(loc="upper right", fontsize=8)
-    ax.set_xlim(1500, 10500)
-    top = ax.secondary_xaxis("top", functions=(lambda s: s, lambda s: s))
-    top.set_xticks([2000, 4000, 6000, 8000, 10000])
-    top.set_xticklabels([f"{(s * s) / 1e6:.0f}M" for s in [2000, 4000, 6000, 8000, 10000]], fontsize=8)
-    top.set_xlabel("Determinants", fontsize=8.5)
+    ax.set_xlim(0.8 * min(s["dimension"] for s in arm_can), 4e8)
+    ax.set_ylim(0.05, 600)
+    ax.set_xlabel("Determinants in the variational space")
+    ax.set_ylabel("E − E$_{\\mathrm{FCI}}$ (mEh, log)")
+    ax.set_title("2Fe-2S CAS(30e,20o): error against space size, every route on one axis", loc="left")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.13), ncol=2, fontsize=7.2)
+    fig.text(0.01, -0.005, "FCI = −116.60560912 Eh (project full-space vector). Oracle series use the exact "
+             "answer to choose strings and are ceilings, not methods.", fontsize=7, color=GREY)
     fig.tight_layout()
-    rows = [{"series": lbl, "n_strings": s["n_strings"], "determinants": s["dimension"], "energy_eh": s["energy_eh"],
-             "gap_to_phase_b_meh": s["gap_to_phase_b_meh"], "gap_to_hivqe_meh": s["gap_to_hivqe_meh"]}
-            for lbl, ser in (("stage_A_natural", nat), ("stage_A_canonical", can), ("stage_B_blind", blind))
-            for s in ser]
+    rows = [{"series": lbl, "determinants": s["dimension"], "energy_eh": s["energy_eh"], "minus_fci_meh": err(s["energy_eh"])}
+            for lbl, ser in (("arm_a_dmrg_no_m500", arm), ("arm_a_canonical", arm_can), ("stage_B_blind", blind),
+                             ("stage_A_natural_oracle", nat), ("stage_A_canonical_oracle", can)) for s in ser] + \
+           [{"series": lbl, "determinants": d, "energy_eh": e, "minus_fci_meh": err(e)} for lbl, d, e, _, _ in ext]
     export(fig, "2fe2s", "fe2s2_truth_curve", rows)
 
 
@@ -219,6 +243,7 @@ def fe2s2_figure(state: dict) -> None:
 LIT_FINITE = [("Li–Chan DMRG, D = 4,000", -327.2396369), ("TrimCI+COO, 5.1×10⁹ det. (BS1)", -327.242156),
               ("GPU SU(2)-DMRG, D = 12,288", -327.24466), ("EMO-DMRG, D = 20,000 (BS3)", -327.247036)]
 QAT_TRIMCI, QAT_SQD = -327.175, -326.913
+HIVQE_4FE, BS_SQD_4FE, BS_SQD_DMRG = -327.1757326, -327.235076, -327.2393952
 
 
 def fe4s4_figures(state: dict) -> None:
@@ -239,10 +264,13 @@ def fe4s4_figures(state: dict) -> None:
     fig, (a, b) = plt.subplots(1, 2, figsize=(10.4, 4.4))
     for name, e in LIT_FINITE:
         a.axhline(1e3 * (e - QAT_TRIMCI), color=GREY, lw=0.7, ls=":")
-    a.text(105, 1e3 * (LIT_FINITE[0][1] - QAT_TRIMCI) + 1.5, "published finite DMRG and TrimCI+COO (dotted)",
+    a.text(105, 1e3 * (LIT_FINITE[-1][1] - QAT_TRIMCI) - 5.5, "published finite DMRG and TrimCI+COO (dotted)",
            color=GREY, fontsize=7.5, ha="left")
     a.axhline(0, color=BLACK, lw=0.8)
     a.text(2900, 1.5, "QAT TrimCI", fontsize=7.5, ha="right")
+    a.axhline(1e3 * (BS_SQD_4FE - QAT_TRIMCI), color=VERMILION, lw=1.0, ls="-.")
+    a.text(105, 1e3 * (BS_SQD_4FE - QAT_TRIMCI) + 1.2, "BS-SQD, best quantum-assisted",
+           color=VERMILION, fontsize=7.5)
     a.plot([s["M"] for s in e3], [1e3 * (s["energy"] - QAT_TRIMCI) for s in e3], "o--", color=SKY, ms=4,
            label="Laptop pre-run, localized orbitals")
     a.plot(lanes["A"]["M"], 1e3 * (np.array(lanes["A"]["E"]) - QAT_TRIMCI), "o-", color=BLUE, ms=5,
@@ -280,8 +308,7 @@ def fe4s4_figures(state: dict) -> None:
     b.set_xlabel("Discarded weight of the last sweep (×10$^{-4}$)")
     b.set_ylabel("E − E$_{\\mathrm{QAT\\,TrimCI}}$ (mEh)")
     b.set_title("Energy against truncation", loc="left")
-    b.legend(loc="upper left", bbox_to_anchor=(0.18, 1.0), fontsize=7.8, frameon=True, framealpha=0.95,
-             edgecolor="none")
+    b.legend(loc="lower right", fontsize=7.8, frameon=True, framealpha=0.95, edgecolor="none")
     b.text(b.get_xlim()[1] * 0.98, 1e3 * (LIT_FINITE[0][1] - QAT_TRIMCI) + 0.4, "published finite values (dotted)",
            color=GREY, fontsize=7.5, ha="right", va="bottom")
     panel(b, "b")
@@ -292,31 +319,48 @@ def fe4s4_figures(state: dict) -> None:
 
     # Energy landscape relative to the tracker entry
     bs = load(PRERUN / "e2_broken_symmetry.json")["lowest_bs_ms0"]
-    entries = [("QAT SQD (hybrid)", QAT_SQD, "qat"), ("Project TrimCI, K = 10,000 (before)", -327.0427023211641, "old"),
-               ("Broken-symmetry UHF, 1 determinant", bs, "pre"), ("QAT TrimCI, ~6.2×10⁷ det.", QAT_TRIMCI, "qat"),
+    h_arm = [r for r in load(BSSQD / "fe4_results.json")["subspaces"] if r["arm"] == "H"][-1]
+    entries = [("QAT SQD, IBM + RIKEN 2025 (hybrid)", QAT_SQD, "qnt"),
+               ("Project TrimCI, K = 10,000 (before)", -327.0427023211641, "old"),
+               ("Broken-symmetry UHF, 1 determinant", bs, "pre"),
+               (f"No samples, PT2 selection, d = {h_arm['d']:,} (this work)", h_arm["E"], "pre"),
+               ("QAT TrimCI, ~6.2×10⁷ det.", QAT_TRIMCI, "ref"),
+               ("HI-VQE, Qunova + RIKEN (hybrid)", HIVQE_4FE, "qnt"),
                ("Laptop DMRG, localized, M = 400", e3[-1]["energy"], "pre"),
                ("Server P1 lane B, M = 1,000 (replayed)", lanes["B"]["replay"], "pre"),
                ("P2b split-localized NOs, M = 1,000 (replayed)", lanes["P2b"]["replay"], "pre"),
+               ("BS-SQD, IBM + RIKEN 2026, d = 3×10¹⁰ (hybrid)", BS_SQD_4FE, "qnt"),
                ("Server lane A, M = 2,000 (replayed)", m2000, "pre"),
+               ("BS-SQD paper's DMRG, D = 4,000", BS_SQD_DMRG, "lit"),
                ("Server lane A, M = 3,000 (replayed)", lanes["A"]["replay"], "best")] + \
-              [(n, ev, "lit") for n, ev in LIT_FINITE]
-    colours = {"qat": BLACK, "old": GREY, "pre": SKY, "best": BLUE, "lit": PURPLE}
-    fig, ax = plt.subplots(figsize=(7.6, 4.6))
+              [(n, ev, "lit") for n, ev in LIT_FINITE[1:]] + [(LIT_FINITE[0][0], LIT_FINITE[0][1], "lit")]
+    entries.sort(key=lambda t: -t[1])
+    colours = {"qnt": VERMILION, "ref": BLACK, "old": GREY, "pre": SKY, "best": BLUE, "lit": PURPLE}
+    fig, ax = plt.subplots(figsize=(7.8, 5.4))
     ys = np.arange(len(entries))[::-1]
     for y, (name, ev, kind) in zip(ys, entries):
         x = 1e3 * (ev - QAT_TRIMCI)
-        ax.plot(x, y, "o", color=colours[kind], ms=8 if kind == "best" else 6)
+        ax.plot(x, y, "D" if kind == "qnt" else "o", color=colours[kind], ms=8 if kind == "best" else 6)
         ax.text(x + (6 if x < 200 else -6), y, f"{x:+.1f}", va="center", ha="left" if x < 200 else "right",
                 fontsize=8, color=colours[kind], fontweight="bold" if kind == "best" else "normal")
     ax.axvline(0, color=BLACK, lw=0.8, ls="--")
-    ax.set_yticks(ys, [e[0] for e in entries], fontsize=8.5)
+    ax.set_yticks(ys, [e[0] for e in entries], fontsize=8.2)
+    for lbl, y in zip(ax.get_yticklabels(), ys):
+        kind = entries[len(entries) - 1 - y][2]
+        lbl.set_color(colours[kind] if kind in ("qnt", "best") else BLACK)
     ax.set_xlabel("E − E$_{\\mathrm{QAT\\,TrimCI}}$ (mEh; QAT TrimCI = −327.175 Eh)")
     ax.set_xlim(-100, 290)
-    best = 1e3 * (QAT_TRIMCI - lanes["A"]["replay"])
-    ax.set_title(f"4Fe-4S: replayed server DMRG is {best:.1f} mEh below the QAT TrimCI entry", loc="left")
+    best = 1e3 * (BS_SQD_4FE - lanes["A"]["replay"])
+    ax.set_title(f"4Fe-4S: replayed M = 3000 DMRG is {best:.1f} mEh below the best quantum-assisted entry",
+                 loc="left", fontsize=10)
     ax.grid(axis="y", visible=False)
-    fig.text(0.01, -0.01, "Purple: published finite values for the nominal CAS(54e,36o); integrals and spin "
-             "basins not audited against the tracker FCIDUMP.", fontsize=7.2, color=GREY)
+    from matplotlib.lines import Line2D
+    ax.legend(handles=[Line2D([], [], marker="D", ls="", color=VERMILION, label="quantum-assisted (hardware samples)"),
+                       Line2D([], [], marker="o", ls="", color=BLUE, label="this project, classical"),
+                       Line2D([], [], marker="o", ls="", color=PURPLE, label="published classical")],
+              loc="lower right", fontsize=7.8)
+    fig.text(0.01, -0.01, "All variational. The BS-SQD paper's integrals equal the tracker Hamiltonian (verified by "
+             "invariants); other purple values are not audited against it.", fontsize=7, color=GREY)
     fig.tight_layout()
     export(fig, "4fe4s", "fe4s4_energy_landscape",
            [{"entry": n, "energy_eh": ev, "minus_qat_trimci_meh": 1e3 * (ev - QAT_TRIMCI), "kind": k}
@@ -344,7 +388,7 @@ def fe4s4_spin_basins() -> None:
         a.text(i + 0.12, v + 0.15, f"{v:.2f}", fontsize=8.5, color=colours[i])
     a.set_xlim(-0.5, 2.6)
     a.set_xticks(range(3), [d["label"].replace(" | ", "\n") for d in data], fontsize=8)
-    a.set_ylabel("E − E$_{\mathrm{lowest}}$ (mEh)")
+    a.set_ylabel(r"E − E$_{\mathrm{lowest}}$ (mEh)")
     a.set_ylim(-0.4, 6.2)
     a.set_title("Replayed singlets, M = 1000", loc="left")
     a.grid(axis="x", visible=False)
@@ -372,12 +416,148 @@ def fe4s4_spin_basins() -> None:
     export(fig, "4fe4s", "fe4s4_spin_basins", rows)
 
 
+# ---------------------------------------------------------------- BS-SQD sample reuse and extrapolation
+def bs_sqd_figures() -> None:
+    """arXiv:2611.04496 check: what the public hardware pools contain and how they compare at matched size."""
+    diag = load(BSSQD / "pool_diagnostics.json")["pools"]["fe4s4_kingston"]
+    null = load(BSSQD / "rank_null_test.json")
+    f4 = load(BSSQD / "fe4_results.json")
+    f2 = load(BSSQD / "fe2_results.json")
+    fig, axs = plt.subplots(2, 2, figsize=(10.4, 7.4))
+    (a, b), (c, d) = axs
+    n = 36
+    x = np.arange(n)
+    ref = np.r_[np.ones(27), np.zeros(9)]
+    a.step(np.r_[x, n] - 0.5, np.r_[ref, 0], where="post", color=BLACK, lw=1.2, label="BS-UHF reference")
+    a.plot(x, diag["in_sector_occupation_alpha"], "o", color=BLUE, ms=3.5, label="hardware, α in sector")
+    a.plot(x, diag["in_sector_occupation_beta"], "s", color=ORANGE, ms=3.2, label="hardware, β in sector")
+    a.axhline(27 / 36, color=GREY, ls=":", lw=1)
+    a.text(35.5, 0.62, "random strings: 27/36 = 0.75 (dotted)", color=GREY, fontsize=7.5, ha="right")
+    a.set_xlabel("BS-UHF orbital (energy order)")
+    a.set_ylabel("Occupation")
+    a.set_ylim(-0.05, 1.12)
+    a.set_title("4Fe-4S ibm_kingston: in-sector occupations are flat", loc="left")
+    a.legend(loc="lower left", fontsize=7.5, frameon=True, framealpha=0.9, edgecolor="none")
+    panel(a, "a")
+    w = 0.38
+    for k, (key, col, lab) in enumerate((("4Fe_a", BLUE, "α"), ("4Fe_b", ORANGE, "β"))):
+        obs, exp = np.array(null[key]["obs"], float), np.array(null[key]["exp"], float)
+        ks = np.arange(len(obs))
+        b.bar(ks + (k - 0.5) * w, obs / obs.sum(), w, color=col, alpha=0.85,
+              label=f"hardware {lab} (mean {null[key]['mean_rank']:.2f})")
+        b.plot(ks + (k - 0.5) * w, exp / exp.sum(), "_", color=BLACK, ms=9, mew=1.6,
+               label="uniform random (mean 6.75)" if k == 0 else None)
+    b.set_xlabel("Excitation rank relative to the BS-UHF reference")
+    b.set_ylabel("Fraction of in-sector strings")
+    b.set_title("No rank-0 or rank-1 strings among 40,017", loc="left")
+    b.legend(fontsize=7.5, loc="upper left")
+    panel(b, "b")
+    rows = []
+    for arm, col, mk, lab in (("H", BLUE, "o", "no samples: PT2 string selection"),
+                              ("S", VERMILION, "D", "hardware strings (lowest rank first)"),
+                              ("Rm", GREY, "s", "random strings, same rank mix")):
+        pts = sorted((r["d"], r["below_ref_mEh"]) for r in f4["subspaces"] if r["arm"] == arm and r["d"] >= 1024)
+        c.plot(*zip(*pts), mk + "-", color=col, ms=5, label=lab)
+        rows += [{"system": "fe4s4", "arm": arm, "d": dd, "value_meh": v, "quantity": "below_BSUHF"} for dd, v in pts]
+    c.set_xscale("log")
+    c.set_yscale("log")
+    c.set_ylim(5e-3, 300)
+    c.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
+    c.set_xlabel("Determinants d = K² (K strings per spin)")
+    c.set_ylabel("Energy below the BS-UHF determinant (mEh)")
+    c.set_title("4Fe-4S: correlation captured at matched size", loc="left")
+    c.legend(fontsize=7.5, loc="center", bbox_to_anchor=(0.5, 0.56))
+    panel(c, "c")
+    for arm, col, mk, lab in (("H", BLUE, "o", "no samples: PT2 selection"),
+                              ("SH", GREEN, "^", "PT2 selection seeded with 64 hardware strings"),
+                              ("S", VERMILION, "D", "hardware strings, top-K by count"),
+                              ("R", GREY, "s", "random strings")):
+        pts = sorted((r["d"], r["err_mEh"]) for r in f2["rows"] if r.get("arm") == arm and r.get("d", 0) >= 4096)
+        d.plot(*zip(*pts), mk + "-", color=col, ms=5, label=lab)
+        rows += [{"system": "fe2s2", "arm": arm, "d": dd, "value_meh": v, "quantity": "minus_FCI"} for dd, v in pts]
+    d.plot(1732 ** 2, 1e3 * (-116.554245 - FCI_2FE), "X", color=VERMILION, mec=BLACK, ms=8,
+           label="paper: one recovery pass, d ≈ 3×10⁶")
+    d.plot(2.5e6, 1e3 * (-116.600807 - FCI_2FE), "*", color=VERMILION, mec=BLACK, ms=11,
+           label="paper: multi-step recovery, d = 2.5×10⁶")
+    d.set_xscale("log")
+    d.set_yscale("log")
+    d.set_xlabel("Determinants d")
+    d.set_ylabel(r"E − E$_{\mathrm{FCI}}$ (mEh)")
+    d.set_title("2Fe-2S ibm_fez 500k pool: error at matched size", loc="left")
+    d.legend(fontsize=7.2, loc="lower left")
+    panel(d, "d")
+    fig.text(0.01, -0.01, "Zero HQC. Product spaces in the BS-UHF basis; every energy is variational. VM-sized runs "
+             "(K ≤ 512). Source: research/4fe4s/hybrid/bs_sqd_zenodo.", fontsize=7, color=GREY)
+    fig.tight_layout()
+    export(fig, "4fe4s", "bs_sqd_sample_check", rows)
+
+    # extrapolation check on 2Fe-2S, where FCI is known
+    fits = load(BSSQD / "extrapolation_check.json")
+    arm = list({s["dimension"]: s for s in load(PHASE0 / "arm_a_record/arm_a_dmrg_no_M500_hf.json")["steps"]}.values())
+    D = np.array([s["dimension"] for s in arm], float)
+    E = np.array([s["energy_eh"] for s in arm])
+    fig, (a, b) = plt.subplots(1, 2, figsize=(10.4, 4.1), gridspec_kw={"width_ratios": [1.35, 1]})
+    a.plot(D, 1e3 * (E - FCI_2FE), "o", color=BLUE, ms=4.5, label="Arm A singlet ladder (variational)", zorder=4)
+    rows = []
+    dmax = 15504 ** 2
+    xs = np.logspace(5, np.log10(dmax * 3), 200)
+    for key, col in (("record_5_selected_to_2.27M", VERMILION), ("record_5_largest_to_7.85M", GREEN)):
+        fit = fits[key]
+        lo, hi = fit["d_range"]
+        sel = (D >= lo) & (D <= hi)
+        if key == "record_5_selected_to_2.27M":
+            sel &= D != 2064221
+        # Express the fitted curve relative to its stored value at the full dimension.
+        offset = (fit["E_at_dmax"] - fit["Einf"]) * np.exp(-fit["kappa"] * (np.log(xs)**2 - np.log(dmax)**2))
+        a.plot(xs, 1e3 * (fit["Einf"] + offset - FCI_2FE), "-", color=col, lw=1.1,
+               label=(f"5 fitted points, {lo / 1e6:.2g}–{hi / 1e6:.2g} M: "
+                      f"E∞ − FCI = {fit['Einf_minus_FCI_mEh']:+.2f} mEh"))
+        a.plot(D[sel], 1e3 * (E[sel] - FCI_2FE), "o", mfc="none", mec=col, ms=8)
+        rows.append({"window": f"{lo}-{hi}", "einf_eh": fit["Einf"], "einf_minus_fci_meh": fit["Einf_minus_FCI_mEh"],
+                     "kappa": fit["kappa"], "e_at_dmax_minus_fci_meh": fit["Edmax_minus_FCI_mEh"]})
+    a.axhline(0, color=BLACK, lw=0.9)
+    a.text(1.1e5, 0.08, "FCI (variational floor)", fontsize=7.5)
+    a.axvline(dmax, color=GREY, ls="-.", lw=0.8)
+    a.text(dmax * 0.9, -1.9, "full space", fontsize=7.5, color=GREY, ha="right")
+    a.set_xscale("log")
+    a.set_ylim(-2.2, 5)
+    a.set_xlim(1e5, dmax * 3)
+    a.set_xlabel("Determinants")
+    a.set_ylabel(r"E − E$_{\mathrm{FCI}}$ (mEh)")
+    a.set_title("Gaussian-in-log d fits overshoot below FCI", loc="left")
+    a.legend(fontsize=7.2, loc="upper right")
+    panel(a, "a")
+    items = [("deepest SQD point", -116.603964, None), ("fit at d = full space", -116.604150, None),
+             ("SQD d → ∞ fit", -116.606298, 0.73), ("DMRG DW extrapolation", -116.606205, 0.25),
+             ("DMRG D = 2400", -116.605417, None)]
+    for y, (lbl, ev, sig) in enumerate(items[::-1]):
+        v = 1e3 * (ev - FCI_2FE)
+        col = VERMILION if v < 0 else BLUE
+        b.errorbar(v, y, xerr=sig, fmt="o", color=col, ms=6, capsize=3)
+        b.text(v + (0.12 if v >= 0 else -0.12), y + 0.22, f"{v:+.2f}", fontsize=8, color=col,
+               ha="left" if v >= 0 else "right")
+        rows.append({"window": "paper_" + lbl, "einf_eh": ev, "einf_minus_fci_meh": v, "kappa": None,
+                     "e_at_dmax_minus_fci_meh": None})
+    b.axvline(0, color=BLACK, lw=0.9)
+    b.axvspan(-2.5, 0, color=VERMILION, alpha=0.06)
+    b.text(-1.25, 3.5, "below FCI:\nimpossible for\nany subspace", fontsize=7.5, color=VERMILION, ha="center", va="center")
+    b.set_yticks(range(len(items)), [i[0] for i in items[::-1]], fontsize=8)
+    b.set_xlim(-2.5, 2.3)
+    b.set_xlabel(r"E − E$_{\mathrm{FCI}}$ (mEh)")
+    b.set_title("The paper's own 2Fe-2S numbers", loc="left")
+    b.grid(axis="y", visible=False)
+    panel(b, "b")
+    fig.tight_layout()
+    export(fig, "4fe4s", "extrapolation_check", rows)
+
+
 def main() -> None:
     state = load(STATE)
     n2_figures(state)
     fe2s2_figure(state)
     fe4s4_figures(state)
     fe4s4_spin_basins()
+    bs_sqd_figures()
     for programme, figs in MANIFEST.items():
         path = ROOT / "research" / programme / "figures" / "current" / "figure_manifest.json"
         path.write_text(json.dumps({"generator": "scripts/reporting/build_programme_figures.py",
@@ -385,7 +565,9 @@ def main() -> None:
                                                 "results/server_campaigns_20261006",
                                                 "results/server_campaigns_20261007",
                                                 "results/server_campaigns_20261008",
-                                                "research/4fe4s/prerun/results"],
+                                                "research/4fe4s/prerun/results",
+                                                "results/phase0_20261104",
+                                                "research/4fe4s/hybrid/bs_sqd_zenodo/results"],
                                     "figures": figs}, indent=2) + "\n", encoding="utf-8", newline="\n")
         print(programme, sorted(figs))
 
