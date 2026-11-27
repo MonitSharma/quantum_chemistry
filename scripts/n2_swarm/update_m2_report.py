@@ -135,9 +135,9 @@ def main() -> int:
 
     lines += [
         "",
-        "## Ongoing Queue (SMU NUMA 2 + NUMA 3 — Final 2 Geometries to 9/9!)",
-        "- **NUMA 2 — `R = 1.10 Å` (`M=5000:6, 6000:6` -> polish -> replay):** Actively running (`PID 4137131`, wrapper `4137126`, Gate-1 verified `dg2=3.44e-13`).",
-        "- **NUMA 3 — `R = 1.00 Å` (`--mode qat-direct`, `M=5000:6` -> polish -> replay):** Actively running (`PID 4170923`, wrapper `3952152`, Gate-1 verified `dh1=1.78e-15, dg2=2.66e-15, orth=7.40e-16` — closing final legacy `#10` FAIL #3!).",
+        "## Ongoing Queue (SMU NUMA 2 — Final 1 of 9 Geometries!)",
+        "- **NUMA 2 — `R = 1.10 Å` (`M=5000:6, 6000:6` -> polish -> replay):** Actively sweeping `M=6000` (`PID 4137131`, wrapper `4137126`; `M=5000` done `-109.2811343175 Eh`, Gate-1 verified `dg2=3.44e-13`).",
+        "- **All 3 Legacy `#10` Short-Bond Gate-1 Failures (`0.80, 0.90, 1.00 Å`) REMEDIATED & FRESH-REPLAYED (`max|Δg2| <= 2.66e-15 Eh`)!** Short-bond WP0.1 teacher exports (`0.80, 0.90, 1.00 Å` -> 9/9 completeness) actively running on NUMA 3 (`PID 51574`).",
     ]
     out_md = Path("research/n2/MILESTONE2_HIGH_M_REPORT.md")
     out_md.write_text("\n".join(lines) + "\n", encoding="utf-8")
