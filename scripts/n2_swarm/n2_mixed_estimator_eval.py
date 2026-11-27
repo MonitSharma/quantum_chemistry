@@ -87,13 +87,13 @@ def eval_mixed_estimator_for_basis(
     dim_env = len(nz_i)
 
     # Shift H by E_CAS for numerical stability of complex expm_multiply(-i t (H - E_shift))
-    e_shift = float(d_cas["energy_eh"])
+    e_shift_elec = float(d_cas["energy_eh"]) - ecore
 
     def matvec_real(v: np.ndarray) -> np.ndarray:
         M = np.zeros((len(S_env), len(S_env)), dtype=np.float64)
         M[nz_i, nz_j] = v
-        HM = P_env.apply_H(M)
-        return HM[nz_i, nz_j] - e_shift * v
+        HM = P_env.sigma(M)
+        return HM[nz_i, nz_j] - e_shift_elec * v
 
     def matvec_complex(v: np.ndarray) -> np.ndarray:
         vr = matvec_real(np.ascontiguousarray(v.real, dtype=np.float64))
@@ -108,17 +108,16 @@ def eval_mixed_estimator_for_basis(
     v0 /= np.linalg.norm(v0)
 
     # Verify exact singlet purity of initial state
-    s2_v0 = float(np.sum(v0_mat * P_env.apply_S2(v0_mat)))
+    s2_v0 = float(P_env.s2(v0_mat))
 
     points = []
     for t_val in t_list:
         t0 = time.time()
         # Unitary real-time evolution |Psi(t)> = exp(-i t (H - e_shift)) |Phi_CAS>
-        # Note: use (-1j * t_val) * H_shifted via LinearOperator
         A_op = LinearOperator((dim_env, dim_env), matvec=lambda x, tv=t_val: (-1j * tv) * matvec_complex(x), dtype=np.complex128)
         psi_t = expm_multiply(A_op, v0, traceA=0.0)
         psi_t /= np.linalg.norm(psi_t)
-        h_psi_t = matvec_complex(psi_t) + e_shift * psi_t
+        h_psi_t = matvec_complex(psi_t) + float(d_cas["energy_eh"]) * psi_t
         wall_evo = round(time.time() - t0, 3)
 
         # Verify unitarity / energy conservation: <Psi(t)|H|Psi(t)> == <Phi_CAS|H|Phi_CAS>
@@ -132,6 +131,10 @@ def eval_mixed_estimator_for_basis(
             phi_r = ref_mat[nz_i, nz_j]
             phi_r /= np.linalg.norm(phi_r)
             e_ref = float(d_r["energy_eh"])
+            # Exact L1 norm ||(H - E_ref) Phi_ref||_1 for honest finite-shot variance disclosure (#76)
+            h_phi_r = matvec_real(phi_r) + (float(d_cas["energy_eh"]) - e_ref) * phi_r
+            l1_h_minus_e_phi = float(np.sum(np.abs(h_phi_r)))
+            l1_phi = float(np.sum(np.abs(phi_r)))
 
             ov = complex(np.vdot(phi_r, psi_t))
             h_ov = complex(np.vdot(phi_r, h_psi_t))
@@ -160,6 +163,8 @@ def eval_mixed_estimator_for_basis(
                 "ambient_dim": int(dim_env),
                 "ambient_gs_eh": float(d_env_gs["energy_eh"]),
                 "vs_hivqe_mix_meh": round((e_mix - refs["hivqe"]) * 1e3, 4),
+                "l1_phi_ref": round(l1_phi, 4),
+                "l1_h_minus_e_phi_eh": round(l1_h_minus_e_phi, 4),
                 "evo_wall_s": wall_evo,
             }
             points.append(pt)
