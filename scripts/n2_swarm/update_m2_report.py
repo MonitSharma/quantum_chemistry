@@ -57,7 +57,7 @@ def main() -> int:
         "",
         "## 1. Completed & Fresh-Process Replayed High-M Summary",
         "",
-        "| R (Å) | Top `M` | Fresh Replayed Energy (Eh) | `Δ` vs QAT HCI (µEh) | `Δ` vs QAT HI-VQE (µEh) | `Δ` vs Oct-6 `M=4000` (µEh) | Replay `|ΔE|` (Eh) | `<S^2>` | Gate-1 `max|Δg2|` (Eh) | Peak RSS (GiB) | Status |",
+        "| R (Å) | Top `M` | Fresh Replayed Energy (Eh) | `Δ` vs QAT HCI (µEh) | `Δ` vs QAT HI-VQE (µEh) | `Δ` vs Oct-6 Baseline (µEh) | Replay `|ΔE|` (Eh) | `<S^2>` | Gate-1 `max|Δg2|` (Eh) | Peak RSS (GiB) | Status |",
         "|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|",
     ]
     for tag, prog, rep, cb in completed:
@@ -135,9 +135,9 @@ def main() -> int:
 
     lines += [
         "",
-        "## Ongoing Queue (SMU NUMA 2 + NUMA 3 — Final 3 Geometries to 9/9!)",
+        "## Ongoing Queue (SMU NUMA 2 + NUMA 3 — Final 2 Geometries to 9/9!)",
         "- **NUMA 2 — `R = 1.10 Å` (`M=5000:6, 6000:6` -> polish -> replay):** Actively running (`PID 4137131`, wrapper `4137126`, Gate-1 verified `dg2=3.44e-13`).",
-        "- **NUMA 3 — `R = 0.90 Å` (in `M=5000` polish -> replay; `M=5000` done `-109.0626140986 Eh`, Gate-1 `8.88e-16`) -> `R = 1.00 Å` (`--mode qat-direct`, `M=5000:6`):** Active (`PID 4015262`, wrapper `3952152`; auto-skips completed `1.50 Å`).",
+        "- **NUMA 3 — `R = 1.00 Å` (`--mode qat-direct`, `M=5000:6` -> polish -> replay):** Actively running (`PID 4170923`, wrapper `3952152`, Gate-1 verified `dh1=1.78e-15, dg2=2.66e-15, orth=7.40e-16` — closing final legacy `#10` FAIL #3!).",
     ]
     out_md = Path("research/n2/MILESTONE2_HIGH_M_REPORT.md")
     out_md.write_text("\n".join(lines) + "\n", encoding="utf-8")
