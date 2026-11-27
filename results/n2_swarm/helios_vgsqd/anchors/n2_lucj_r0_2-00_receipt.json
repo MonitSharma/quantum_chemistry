@@ -1,0 +1,67 @@
+{
+  "name": "n2_lucj_r0_2-00",
+  "group": "anchors",
+  "geometry": "2.00A",
+  "ansatz": "lucj_1layer_baseline",
+  "system_name": "Helios-2E",
+  "qpu_submitted": false,
+  "mps_chi": 64,
+  "noisy_simulation": false,
+  "n_shots_requested": 150,
+  "max_cost_cap": 200,
+  "execute_job_id": "9d9d9a08-90ca-4825-885c-c079d73e452c",
+  "backend_config": {
+    "type": "HeliosConfig",
+    "system_name": "Helios-2E",
+    "emulator_config": {
+      "n_qubits": null,
+      "simulator": {
+        "type": "MatrixProductStateSimulator",
+        "seed": null,
+        "backend": "auto",
+        "precision": 64,
+        "chi": 64,
+        "truncation_fidelity": null,
+        "zero_threshold": null
+      },
+      "error_model": {
+        "type": "NoErrorModel",
+        "seed": null
+      },
+      "runtime": {
+        "type": "HeliosRuntime",
+        "seed": null
+      }
+    },
+    "max_cost": null,
+    "attempt_batching": false,
+    "batch_id": null,
+    "max_batch_cost": null,
+    "options": null
+  },
+  "raw_circuit": {
+    "n_qubits": 56,
+    "n_gates": 270,
+    "n_2q_gates": 136,
+    "depth": 54,
+    "qasm_sha256": "57984daa1cb4c50f6a1d52d9e30b07be51108802f83d9437b15616a005911a2d"
+  },
+  "rebased_circuit": {
+    "n_qubits": 56,
+    "n_gates": 270,
+    "n_2q_gates": 136,
+    "depth": 54,
+    "qir_bitcode_sha256": "52e66313b3d4ca024895df66aab892b63d2fa10afcdd5d285308155455400b9e"
+  },
+  "submitted_utc": "2026-11-27T05:18:34.634285+00:00",
+  "job_status": "JobStatusEnum.COMPLETED",
+  "job_cost_hqc": 72.62,
+  "shot_stats": {
+    "total_shots": 150,
+    "valid_shots": 150,
+    "retention_rate": 1.0,
+    "distinct_valid": 23
+  },
+  "samples_npz": "anchors/n2_lucj_r0_2-00_samples.npz",
+  "samples_sha256": "7ccc0399ebc889ee7ddb1f7075343626433d2051b87a7277681cd7026db57090"
+}
