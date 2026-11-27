@@ -100,6 +100,7 @@ def main() -> int:
             occupations=np.array(dep["occupations"], dtype=np.float64),
             fcidump_sha256=dep["fcidump_sha256"],
             basis_identity_json=json.dumps(dep["basis_identity"], sort_keys=True),
+            provenance_json=json.dumps(dep["provenance"], sort_keys=True),
         )
 
         r0 = select_deployable_qre_round0_excitations(

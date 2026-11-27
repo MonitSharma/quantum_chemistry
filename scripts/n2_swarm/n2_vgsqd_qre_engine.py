@@ -41,7 +41,7 @@ if not (ROOT / "chemistry").exists():
     ROOT = Path(os.environ.get("QC_REPO_ROOT", "/home/hclau/quantum_chemistry_main"))
 sys.path.insert(0, str(ROOT))
 
-from chemistry.teacher.basis import basis_identity  # noqa: E402
+from chemistry.teacher.basis import basis_identity, provenance as basis_provenance  # noqa: E402
 from chemistry.teacher.hamiltonian import load_fcidump, rotate  # noqa: E402
 from chemistry.teacher.package import sha256_file  # noqa: E402
 
@@ -185,6 +185,7 @@ def build_deployable_d2h_no_basis(
         "prep_dmrg_energy_eh": e_dep,
         "prep_wall_s": round(time.time() - t0, 3),
         "lane": "deployable",
+        "provenance": basis_provenance("su2-dmrg-natural-orbitals", H["sha256"], seed=seed),
         "basis_identity": basis_identity(H["sha256"], U_qat_to_dep, n, (7, 7)),
     }
 
