@@ -146,7 +146,11 @@ def main():
                         f"| {blbl} | {rv['actual_ref_dim']:,} | `{tn}` | `{v['e_ref_eh']:.6f}` | `{v['e_mix_full_eh']:.6f}` "
                         f"| {v['overlap_full_abs']:.4f} | **`{v['full_gain_vs_ref_meh']:+.3f}`** | `{v['full_bias_vs_fci_meh']:+.3f}` |"
                     )
-        lines.append("")
+        lines += [
+            "",
+            "> **Finite-Shot Variance & Non-Variational Disclosure (`arXiv:2610.26689`):** Table 4 reports exact infinite-shot non-variational mixed-estimator projections `E_mix = <Phi_ref | H | Psi_Q> / <Phi_ref | Psi_Q>`. In naive unsubtracted `H |Phi_ref>` form (`||H Phi_ref||_1 ~ 935–4,014 Eh`), finite-shot sampling noise at `top_k >= 1000` produces large `std ~ 0.6–24 Eh` at `1k–20k` shots (recorded explicitly in `m4_mixed_estimator_{dmrg_no,coo}.json`). Practical finite-shot deployment therefore requires residual-subtracted variance reduction `E_mix = E_ref + <Phi_ref | (H - E_ref) | Psi_Q> / <Phi_ref | Psi_Q>` (eliminating the dominant `E_ref * |Phi_ref>` term) together with high-overlap orbital-optimized trials (such as COO + Spin-Free SqDRIFT, which raises `|ov|` by `4.5x` from `0.0485` to `0.2175`).",
+            "",
+        ]
 
     if phase_int and phase_int.get("helios2e_runs"):
         lines += [

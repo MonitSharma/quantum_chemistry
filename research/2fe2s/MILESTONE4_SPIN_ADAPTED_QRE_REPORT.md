@@ -68,10 +68,19 @@
 | `coo_from_dmrg_no` | 10,000 | `ucj_L2_calib` | `-116.547573` | `-116.548070` | 0.1216 | **`+0.497`** | `+57.539` |
 | `coo_from_dmrg_no` | 10,000 | `sqdrift_t0p8` | `-116.547573` | `-116.547867` | 0.1423 | **`+0.295`** | `+57.742` |
 
+> **Finite-Shot Variance & Non-Variational Disclosure (`arXiv:2610.26689`):** Table 4 reports exact infinite-shot non-variational mixed-estimator projections `E_mix = <Phi_ref | H | Psi_Q> / <Phi_ref | Psi_Q>`. In naive unsubtracted `H |Phi_ref>` form (`||H Phi_ref||_1 ~ 935–4,014 Eh`), finite-shot sampling noise at `top_k >= 1000` produces large `std ~ 0.6–24 Eh` at `1k–20k` shots (recorded explicitly in `m4_mixed_estimator_{dmrg_no,coo}.json`). Practical finite-shot deployment therefore requires residual-subtracted variance reduction `E_mix = E_ref + <Phi_ref | (H - E_ref) | Psi_Q> / <Phi_ref | Psi_Q>` (eliminating the dominant `E_ref * |Phi_ref>` term) together with high-overlap orbital-optimized trials (such as COO + Spin-Free SqDRIFT, which raises `|ov|` by `4.5x` from `0.0485` to `0.2175`).
+
+### Live 40-Qubit Zero-Ancilla Phase-Interference Validation on `Helios-2E` (`228 RZZ + 3 CX`, Pair `(14α,14β)->(15α,15β)`)
+
+| Mode | Job ID | Shots | `n_+` | `n_-` | `2 Re(c_HF^* c_Dk)` Est | SE | HQC |
+|---|---|---:|---:|---:|---:|---:|---:|
+| `noiseless` | `2cfeddd4-4c08-46fe-aaae-dc47caf106b6` | 150 | 28 | 27 | `+0.0067` | `±0.0494` | 98.87 |
+| `qsystem_noisy` | `3ca5cb00-fa49-40d5-97ef-b2214c6e29b9` | 150 | 11 | 14 | `-0.0200` | `±0.0333` | 98.87 |
+
 ## 5. Full Resource Ledger (Gates 6 & 8)
 
 - **Real QPU submissions:** `0` (strictly `Helios-2E` emulator + `Helios-2SC` syntax checker).
 - **M4 `Helios-2E` 8-job 4-arm suite (`chi=128`):** `800` shots, `435.68 HQC` (plus M2 `ucj_L2` `chi=128` noiseless+noisy reused at `0` extra HQC).
-- **M4 `Helios-2E` zero-ancilla phase-interference (`chi=128`):** `0` shots, `0.00 HQC`.
+- **M4 `Helios-2E` zero-ancilla phase-interference (`chi=128`):** `300` shots, `197.74 HQC`.
 - **Classical basis prep (`COO from DMRG M=500 NOs`):** `1,254.8 s` (4t NUMA 3, `0.69 GiB` RSS).
 - **Production singlet solver (`PID 3372672`, 12t NUMA 3):** `1139.2 s`, peak RSS `21.30 GiB`.
