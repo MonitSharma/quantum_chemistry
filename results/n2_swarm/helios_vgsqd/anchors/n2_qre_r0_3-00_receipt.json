@@ -1,0 +1,67 @@
+{
+  "name": "n2_qre_r0_3-00",
+  "group": "anchors",
+  "geometry": "3.00A",
+  "ansatz": "spin_adapted_qre",
+  "system_name": "Helios-2E",
+  "qpu_submitted": false,
+  "mps_chi": 64,
+  "noisy_simulation": false,
+  "n_shots_requested": 150,
+  "max_cost_cap": 200,
+  "execute_job_id": "3cf1df0a-837e-4b8e-9eb5-9ab457efb1f7",
+  "backend_config": {
+    "type": "HeliosConfig",
+    "system_name": "Helios-2E",
+    "emulator_config": {
+      "n_qubits": null,
+      "simulator": {
+        "type": "MatrixProductStateSimulator",
+        "seed": null,
+        "backend": "auto",
+        "precision": 64,
+        "chi": 64,
+        "truncation_fidelity": null,
+        "zero_threshold": null
+      },
+      "error_model": {
+        "type": "NoErrorModel",
+        "seed": null
+      },
+      "runtime": {
+        "type": "HeliosRuntime",
+        "seed": null
+      }
+    },
+    "max_cost": null,
+    "attempt_batching": false,
+    "batch_id": null,
+    "max_batch_cost": null,
+    "options": null
+  },
+  "raw_circuit": {
+    "n_qubits": 56,
+    "n_gates": 434,
+    "n_2q_gates": 196,
+    "depth": 177,
+    "qasm_sha256": "d3e01ba162d3eb045ff572d002d4ee7d0189d9f4e1c3746d1f3658dd51e04d30"
+  },
+  "rebased_circuit": {
+    "n_qubits": 56,
+    "n_gates": 434,
+    "n_2q_gates": 196,
+    "depth": 177,
+    "qir_bitcode_sha256": "2c6514d9d0000063d4f7d2cf24259f63327f5e4021b77e2517822be4dcff2c26"
+  },
+  "submitted_utc": "2026-11-27T05:18:34.931858+00:00",
+  "job_status": "JobStatusEnum.COMPLETED",
+  "job_cost_hqc": 97.82,
+  "shot_stats": {
+    "total_shots": 150,
+    "valid_shots": 150,
+    "retention_rate": 1.0,
+    "distinct_valid": 10
+  },
+  "samples_npz": "anchors/n2_qre_r0_3-00_samples.npz",
+  "samples_sha256": "127595771f1fd047cea597d7ce7f9b8fb1788e333788576f3c6693eee4b5f318"
+}
