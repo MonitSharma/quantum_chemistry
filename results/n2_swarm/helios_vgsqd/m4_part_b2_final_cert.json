@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-11-27T17:59:43.924842+00:00",
+  "milestone": "N2 Milestone 4 Final (Complete 9/9 Geometries: 4 Anchors + 5 Held-Out Zero-Shot VGSQD + 72-pt Mixed Estimator + 18/18 Fresh Replays)",
+  "system": "N2 cc-pVDZ CAS(14e,28o) [56 qubits, all 9 geometries 0.80-3.00 A]",
+  "lane": "deployable",
+  "scope": "complete-9-geometry-vgsqd-and-mixed-estimator",
+  "quantum_involved": true,
+  "system_name": "Helios-2E",
+  "syntax_checker": "Helios-2SC",
+  "real_qpu_submissions": 0,
+  "safety_verified": true,
+  "artifacts": {
+    "batch_manifest": {
+      "path": "results/n2_swarm/helios_vgsqd/BATCH_JOB_MANIFEST.json",
+      "sha256": "5125e40e75d1abb9bde8a745378062a0a075442f6abbc848c40a92245712adec"
+    },
+    "complete_12job_summary": {
+      "path": "results/n2_swarm/helios_vgsqd/HELIOS2E_COMPLETE_12JOB_SUMMARY.json",
+      "sha256": "bbd0af80c5598eb7f872eb14ae1b2bd142118138e9e2b040534a2b5ba3ab74bc"
+    },
+    "chi_convergence_summary": {
+      "path": "results/n2_swarm/helios_vgsqd/chi_convergence_summary.json",
+      "sha256": "5429820a175ce7de6bf1e5ec2d265288868a9cc16ad203e62536de614c215034"
+    },
+    "compact_pools": {
+      "path": "results/n2_swarm/helios_vgsqd/HELIOS2E_POOLS_COMPACT.json",
+      "sha256": "ae6f812e00042256c2ddbed37f4e213434348dc6a7347c4c2b38dae57c5caf32"
+    },
+    "vgsqd_9geoms": {
+      "path": "results/n2_swarm/helios_vgsqd/m4_vgsqd_9geoms.json",
+      "sha256": "78456c096507746835792c862e2a6ba7a3b0771ffe4bb682b0b53ceda899efd6"
+    },
+    "mixed_estimator_4anchors": {
+      "path": "results/n2_swarm/helios_vgsqd/m4_mixed_estimator_4anchors.json",
+      "sha256": "9f72d078e1b56de3d9d6934c81f61665a7a900c2b58e1e51629618b53f6584e1"
+    },
+    "replay_receipt_18states": {
+      "path": "results/n2_swarm/helios_vgsqd/m4_replay_receipt_18states.json",
+      "sha256": "a1a39fdad5787b8d2c126fcf8d04bbd04ae869823643f99340b7321b9543d131"
+    },
+    "syntax_receipt_count": 8,
+    "sample_npz_count": 12
+  },
+  "verification_summary": {
+    "anchor_geometries": [
+      "1.10A",
+      "1.50A",
+      "2.00A",
+      "3.00A"
+    ],
+    "held_out_geometries": [
+      "0.80A",
+      "0.90A",
+      "1.00A",
+      "1.20A",
+      "2.50A"
+    ],
+    "total_geometries_completed": 9,
+    "total_variational_solves": 95,
+    "all_solves_passed_gates_4_5": true,
+    "max_abs_s2_across_all_solves": 1.687538997430238e-14,
+    "max_physical_residual_eh_across_all_solves": 3.834305204406647e-08,
+    "fresh_replay_states_count": 18,
+    "fresh_replay_all_passed": true,
+    "fresh_replay_max_delta_e_eh": 0.0,
+    "fresh_replay_max_abs_s2": 1.687538997430238e-14,
+    "fresh_replay_max_residual_eh": 3.834305204406647e-08,
+    "mixed_estimator_total_points": 72,
+    "mixed_estimator_overshoot_below_ambient_e0": 49,
+    "mixed_estimator_overshoot_below_fci": 8,
+    "smu_persisted_state_dir": "/home/hclau/swarm_runs/n2/m4_vgsqd_final/states"
+  },
+  "resource_ledger": {
+    "real_qpu_submissions": 0,
+    "helios2sc_syntax_checks": 8,
+    "helios2sc_hqc": 0.0,
+    "helios2e_jobs": 12,
+    "helios2e_total_shots": 1600,
+    "helios2e_total_hqc": 949.28,
+    "extra_quantum_shots_for_5_held_out_geoms": 0,
+    "classical_prep": {
+      "1.10A": {
+        "no_prep_wall_s": 156.796,
+        "coo_wall_s": 16.03,
+        "coo_gain_meh": 11.1014
+      },
+      "1.50A": {
+        "no_prep_wall_s": 176.527,
+        "coo_wall_s": 9.134,
+        "coo_gain_meh": 5.184
+      },
+      "2.00A": {
+        "no_prep_wall_s": 130.381,
+        "coo_wall_s": 4.35,
+        "coo_gain_meh": 8.3423
+      },
+      "3.00A": {
+        "no_prep_wall_s": 141.562,
+        "coo_wall_s": 3.029,
+        "coo_gain_meh": 0.0562
+      },
+      "0.80A": {
+        "no_prep_wall_s": 142.749,
+        "coo_wall_s": 9.059,
+        "coo_gain_meh": 4.2969
+      },
+      "0.90A": {
+        "no_prep_wall_s": 146.849,
+        "coo_wall_s": 4.72,
+        "coo_gain_meh": 4.8634
+      },
+      "1.00A": {
+        "no_prep_wall_s": 132.782,
+        "coo_wall_s": 4.006,
+        "coo_gain_meh": 3.4917
+      },
+      "1.20A": {
+        "no_prep_wall_s": 232.145,
+        "coo_wall_s": 13.264,
+        "coo_gain_meh": 18.4286
+      },
+      "2.50A": {
+        "no_prep_wall_s": 33.862,
+        "coo_wall_s": 2.417,
+        "coo_gain_meh": 31.0677
+      }
+    },
+    "vgsqd_held_out_tail_wall_s": 644.284,
+    "vgsqd_held_out_tail_peak_rss_gib": 2.013,
+    "mixed_estimator_72pt_wall_s": 248.904,
+    "mixed_estimator_72pt_peak_rss_gib": 0.437,
+    "fresh_replay_18states_wall_s": 261.958,
+    "fresh_replay_18states_peak_rss_gib": 0.91
+  }
+}
