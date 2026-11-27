@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-11-27T16:42:00.720795+00:00",
+  "milestone": "N2 Milestone 4 Part B1 (Complete 4-Anchor 56q Helios-2E VGSQD + D2h-COO + Ablation + QSystemErrorModel + 72-pt Mixed Estimator + 8/8 Fresh Replay)",
+  "system": "N2 cc-pVDZ CAS(14e,28o) [56 qubits]",
+  "lane": "deployable",
+  "scope": "4-anchor-complete-vgsqd-and-mixed-estimator",
+  "quantum_involved": true,
+  "system_name": "Helios-2E",
+  "syntax_checker": "Helios-2SC",
+  "real_qpu_submissions": 0,
+  "safety_verified": true,
+  "artifacts": {
+    "batch_manifest": {
+      "path": "results/n2_swarm/helios_vgsqd/BATCH_JOB_MANIFEST.json",
+      "sha256": "5125e40e75d1abb9bde8a745378062a0a075442f6abbc848c40a92245712adec"
+    },
+    "complete_12job_summary": {
+      "path": "results/n2_swarm/helios_vgsqd/HELIOS2E_COMPLETE_12JOB_SUMMARY.json",
+      "sha256": "bbd0af80c5598eb7f872eb14ae1b2bd142118138e9e2b040534a2b5ba3ab74bc"
+    },
+    "chi_convergence_summary": {
+      "path": "results/n2_swarm/helios_vgsqd/chi_convergence_summary.json",
+      "sha256": "5429820a175ce7de6bf1e5ec2d265288868a9cc16ad203e62536de614c215034"
+    },
+    "compact_pools": {
+      "path": "results/n2_swarm/helios_vgsqd/HELIOS2E_POOLS_COMPACT.json",
+      "sha256": "ae6f812e00042256c2ddbed37f4e213434348dc6a7347c4c2b38dae57c5caf32"
+    },
+    "vgsqd_4anchors": {
+      "path": "results/n2_swarm/helios_vgsqd/m4_vgsqd_4anchors.json",
+      "sha256": "5ecdd4b032cfe158b44517a5f2ae5fb196a7c9ff1a66f36fbb1729466a52df28"
+    },
+    "mixed_estimator_4anchors": {
+      "path": "results/n2_swarm/helios_vgsqd/m4_mixed_estimator_4anchors.json",
+      "sha256": "9f72d078e1b56de3d9d6934c81f61665a7a900c2b58e1e51629618b53f6584e1"
+    },
+    "replay_receipt_4anchors": {
+      "path": "results/n2_swarm/helios_vgsqd/m4_replay_receipt_4anchors.json",
+      "sha256": "1694e3537ec240aa693f555fbb74c34e8a1106e3896e53e4e49b5010c63b123c"
+    },
+    "syntax_receipt_count": 8,
+    "sample_npz_count": 12
+  },
+  "verification_summary": {
+    "geometries_completed": [
+      "1.10A",
+      "1.50A",
+      "2.00A",
+      "3.00A"
+    ],
+    "total_variational_solves": 65,
+    "all_solves_passed_gates_4_5": true,
+    "max_abs_s2_across_all_solves": 1.5987211554602254e-14,
+    "max_physical_residual_eh_across_all_solves": 3.834305204406647e-08,
+    "fresh_replay_states_count": 8,
+    "fresh_replay_all_passed": true,
+    "fresh_replay_max_delta_e_eh": 0.0,
+    "fresh_replay_max_abs_s2": 1.5987211554602254e-14,
+    "fresh_replay_max_residual_eh": 3.834305204406647e-08,
+    "mixed_estimator_total_points": 72,
+    "mixed_estimator_overshoot_below_ambient_e0": 49,
+    "mixed_estimator_overshoot_below_fci": 8,
+    "smu_persisted_state_dir": "/home/hclau/swarm_runs/n2/m4_vgsqd_final/states"
+  },
+  "held_out_extension_active": "Zero-shot VGSQD transfer onto 5 held-out geometries (0.80, 0.90, 1.00, 1.20, 2.50 A, K=500,1500) + final 18-state replay running live on SMU NUMA 2 (wrapper PID 3915144) for Part B2 addendum.",
+  "resource_ledger": {
+    "real_qpu_submissions": 0,
+    "helios2sc_syntax_checks": 8,
+    "helios2sc_hqc": 0.0,
+    "helios2e_jobs": 12,
+    "helios2e_total_shots": 1600,
+    "helios2e_total_hqc": 949.28,
+    "classical_prep": {
+      "1.10A": {
+        "no_prep_wall_s": 156.796,
+        "coo_wall_s": 16.03,
+        "coo_gain_meh": 11.1014
+      },
+      "1.50A": {
+        "no_prep_wall_s": 176.527,
+        "coo_wall_s": 9.134,
+        "coo_gain_meh": 5.184
+      },
+      "2.00A": {
+        "no_prep_wall_s": 130.381,
+        "coo_wall_s": 4.35,
+        "coo_gain_meh": 8.3423
+      },
+      "3.00A": {
+        "no_prep_wall_s": 141.562,
+        "coo_wall_s": 3.029,
+        "coo_gain_meh": 0.0562
+      }
+    },
+    "vgsqd_4anchors_final_run_wall_s": 3820.549,
+    "vgsqd_4anchors_peak_rss_gib": 4.715,
+    "mixed_estimator_72pt_wall_s": 248.904,
+    "mixed_estimator_72pt_peak_rss_gib": 0.437,
+    "fresh_replay_8states_wall_s": 166.912,
+    "fresh_replay_8states_peak_rss_gib": 0.946
+  }
+}
