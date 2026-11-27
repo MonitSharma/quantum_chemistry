@@ -72,23 +72,33 @@ def sweep_records(drv) -> dict:
 
 
 def fit_discarded_weight_bounds(ladder: list[dict]) -> dict:
-    """Compute linear and quadratic E(w_d -> 0) extrapolation bounds from M >= 1000 points."""
-    pts = []
+    """Compute linear E(w_d -> 0) extrapolation bounds from genuine 2-site M >= 1000 points.
+
+    Explicitly separates 1-site zero-noise sweeps (where dw ~ 1e-16 is machine zero, NOT
+    truncation error) from genuine 2-site discarded weights (dw > 1e-12) so 1-site sweeps
+    never corrupt discarded-weight linear extrapolations (Gate 5 integrity).
+    """
+    pts_2site = []
+    pts_all = []
     for rec in ladder:
         m = int(rec.get("M", 0))
         dws = rec.get("discarded_weights") or []
         ens = rec.get("energies") or []
         if m >= 1000 and dws and ens:
-            # Use last noise-free sweep's discarded weight and energy
-            pts.append((m, float(dws[-1]), float(ens[-1])))
-    pts.sort(key=lambda x: x[0])
+            dw_last = float(dws[-1])
+            e_last = float(ens[-1])
+            pts_all.append((m, dw_last, e_last))
+            if dw_last > 1e-12:
+                pts_2site.append((m, dw_last, e_last))
+    pts_2site.sort(key=lambda x: x[0])
+    pts_all.sort(key=lambda x: x[0])
     out: dict = {
-        "points": [{"M": m, "discarded_weight": dw, "energy_eh": e} for m, dw, e in pts],
-        "note": "Extrapolated limits are diagnostic error estimates, NOT variational bounds.",
+        "points_all": [{"M": m, "discarded_weight": dw, "energy_eh": e} for m, dw, e in pts_all],
+        "points_2site_valid_dw": [{"M": m, "discarded_weight": dw, "energy_eh": e} for m, dw, e in pts_2site],
+        "note": "Extrapolated limits use genuine 2-site discarded weights (dw > 1e-12) only; diagnostic estimates, NOT variational bounds.",
     }
-    if len(pts) >= 2:
-        # Linear fit on last 2 and last 3 points (if available)
-        for label, sub in (("last_2", pts[-2:]), ("last_3", pts[-3:]), ("all_ge_1000", pts)):
+    if len(pts_2site) >= 2:
+        for label, sub in (("last_2", pts_2site[-2:]), ("last_3", pts_2site[-3:]), ("all_ge_1000", pts_2site)):
             if len(sub) < 2:
                 continue
             x = np.array([p[1] for p in sub], dtype=np.float64)
@@ -100,14 +110,14 @@ def fit_discarded_weight_bounds(ladder: list[dict]) -> dict:
                     "extrapolated_eh": float(intercept),
                     "slope_eh_per_dw": float(slope),
                     "max_fit_residual_eh": resid,
-                    "delta_from_top_M_eh": float(intercept - pts[-1][2]),
+                    "delta_from_top_M_eh": float(intercept - pts_all[-1][2]),
                 }
-        # Last step change
+    if len(pts_all) >= 2:
         out["last_step"] = {
-            "from_M": pts[-2][0],
-            "to_M": pts[-1][0],
-            "delta_eh": float(pts[-1][2] - pts[-2][2]),
-            "delta_ueh": float((pts[-1][2] - pts[-2][2]) * 1e6),
+            "from_M": pts_all[-2][0],
+            "to_M": pts_all[-1][0],
+            "delta_eh": float(pts_all[-1][2] - pts_all[-2][2]),
+            "delta_ueh": float((pts_all[-1][2] - pts_all[-2][2]) * 1e6),
         }
     return out
 
@@ -261,7 +271,10 @@ def run_continue(args) -> int:
         iprint=0,
     )
     ket = drv.load_mps(tag="KET")
-    log(f"loaded KET MPS: bond_dim={ket.info.bond_dim}, center={ket.center}")
+    log(f"loaded KET MPS: bond_dim={ket.info.bond_dim}, dot={ket.dot}, center={ket.center}")
+    if args.dmrg_dot == 2 and ket.dot != 2:
+        ket = drv.adjust_mps(ket, dot=2)[0]
+        log(f"converted KET MPS to 2-site (dot={ket.dot}) for genuine 2-site discarded-weight sweeps")
 
     done_M = {int(rec["M"]) for rec in P["ladder"] if not rec.get("inherited") or int(rec["M"]) >= 500}
     stages = [(int(m), int(ns)) for m, ns in (x.split(":") for x in args.ladder.split(","))]
@@ -451,6 +464,7 @@ def main() -> int:
     ap.add_argument("--threads", type=int, default=12)
     ap.add_argument("--stack-gib", type=float, default=60.0)
     ap.add_argument("--max-rss-gib", type=float, default=95.0)
+    ap.add_argument("--dmrg-dot", type=int, choices=[1, 2], default=1, help="1=1-site+ME (low RSS, fits M=6000-8000 in 1 NUMA), 2=2-site")
     args = ap.parse_args()
 
     if args.mode == "continue":
