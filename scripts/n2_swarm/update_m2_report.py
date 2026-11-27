@@ -48,7 +48,7 @@ def main() -> int:
     lines = [
         "# N₂ cc-pVDZ CAS(14e,28o): Milestone 2 — High-M SU(2) DMRG Classical Record Campaign",
         "",
-        "**Date:** 2026-11-27  ",
+        "**Date:** 2026-11-28  ",
         "**Owner:** `n2` (Swarm Campaign)  ",
         "**Campaign Scripts:** `scripts/n2_swarm/n2_high_m_campaign.py`, `scripts/n2_swarm/launch_high_m_geom.sh`, `scripts/n2_swarm/update_m2_report.py`  ",
         "**Compact Receipts:** `results/n2_swarm/high_m/R*/{progress.json,replay.json,convergence_bounds_gate5.json}`  ",
@@ -135,9 +135,10 @@ def main() -> int:
 
     lines += [
         "",
-        "## Ongoing Queue (SMU NUMA 2 — Final 1 of 9 Geometries!)",
-        "- **NUMA 2 — `R = 1.10 Å` (`M=5000:6, 6000:6` -> polish -> replay):** Actively sweeping `M=6000` (`PID 4137131`, wrapper `4137126`; `M=5000` done `-109.2811343175 Eh`, Gate-1 verified `dg2=3.44e-13`).",
-        "- **All 3 Legacy `#10` Short-Bond Gate-1 Failures (`0.80, 0.90, 1.00 Å`) REMEDIATED & FRESH-REPLAYED (`max|Δg2| <= 2.66e-15 Eh`)!** Short-bond WP0.1 teacher exports (`0.80, 0.90, 1.00 Å` -> 9/9 completeness) actively running on NUMA 3 (`PID 51574`).",
+        "## Campaign Status: ALL 9/9 N₂ GEOMETRIES COMPLETE (`0` Active SMU Jobs, `0` Real QPU)",
+        "- **9/9 geometries (`0.80–3.00 Å`)** completed high-`M` (`M=5000` short-bond `qat-direct`, `M=6000` equilibrium/stretched) SU(2) DMRG + zero-noise one-site polish + independent fresh-process Rayleigh replay (`|ΔE| <= 1.42e-13 Eh`, `|<S^2>| <= 6.71e-16`, `Tr(1-RDM) = 14.000000000000`).",
+        "- **ALL 9/9 geometries pass Gate 1 (`max|Δg2| <= 6.29e-13 Eh`, `dECORE = 0.0`):** all 3 legacy `#10` short-bond PySCF AO-rebuild failures (`0.80, 0.90, 1.00 Å`) are remediated via `--mode qat-direct` down to `8.88e-16..2.66e-15 Eh`.",
+        "- **Every single geometry beats QAT HCI by `-9.5 to -18.8 µEh` and QAT HI-VQE by `-64.7 to -281.0 µEh`**, with honest 2-site `dw > 1e-12` Gate-5 convergence bounds recorded in `results/n2_swarm/high_m/R*/convergence_bounds_gate5.json`.",
     ]
     out_md = Path("research/n2/MILESTONE2_HIGH_M_REPORT.md")
     out_md.write_text("\n".join(lines) + "\n", encoding="utf-8")

@@ -1,5 +1,29 @@
 # N₂ dissociation results
 
+## Swarm Campaign Results (2026-11-27/28): 9/9 High-M Classical Curve, 9/9 WP0.1 Teachers & 9/9 56q `Helios-2E` Hybrid Transfer
+
+All 9/9 high-`M` classical SU(2) DMRG states (`0.80–1.00 Å` `--mode qat-direct` `M=5000`; `1.10–3.00 Å` `M=6000`) passed fresh-process Rayleigh replay (`|ΔE| <= 1.42e-13 Eh`, `|<S^2>| <= 6.71e-16`, `Tr(1-RDM) = 14.0`) and exact Gate-1 orthogonal `U` equivalence (`max|Δg2| <= 6.29e-13 Eh`, `0` HQC, `0` real QPU). Label: `VALIDATED` finite-`M` variational records (honest 2-site `dw > 1e-12` diagnostic bounds in `MILESTONE2_HIGH_M_REPORT.md`; NOT claimed exact FCI).
+
+| R (Å) | Top `M` | Fresh Replayed Energy (Eh) | `Δ` vs QAT HCI (µEh) | `Δ` vs QAT HI-VQE (µEh) | Gate-1 `max|Δg2|` (Eh) | Replay `|ΔE|` (Eh) | `<S^2>` |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0.80 | 5000 (`qat-direct`) | `-108.6659708433` | -9.5 | -64.7 | `1.78e-15` | `4.26e-14` | `9.98e-17` |
+| 0.90 | 5000 (`qat-direct`) | `-109.0626141866` | -13.8 | -80.5 | `8.88e-16` | `1.28e-13` | `7.04e-17` |
+| 1.00 | 5000 (`qat-direct`) | `-109.2323905507` | -14.9 | -134.7 | `2.66e-15` | `1.42e-13` | `2.12e-16` |
+| 1.10 | 6000 | `-109.2811359973` | -13.8 | -90.9 | `3.44e-13` | `1.14e-13` | `2.20e-16` |
+| 1.20 | 6000 | `-109.2685851421` | -10.5 | -101.5 | `6.29e-13` | `0.00e+00` | `2.34e-16` |
+| 1.50 | 6000 (refined-NO) | `-109.1285658446` | -18.8 | -145.6 | `1.22e-13` | `0.00e+00` | `4.16e-16` |
+| 2.00 | 6000 | `-108.9852039094` | -15.2 | -223.5 | `1.55e-14` | `1.28e-13` | `6.71e-16` |
+| 2.50 | 6000 | `-108.9642137349` | -14.6 | -184.4 | `1.29e-14` | `1.28e-13` | `-5.05e-16` |
+| 3.00 | 6000 | `-108.9615097473` | -13.5 | -281.0 | `2.11e-15` | `1.42e-13` | `-5.45e-16` |
+
+Full campaign reports:
+- **Milestone 1 (Gate-1 `U` Equivalence):** [MILESTONE1_U_EQUIVALENCE_REPORT.md](MILESTONE1_U_EQUIVALENCE_REPORT.md) (`#10` PASS; `0.80–1.00 Å` remediated via `--mode qat-direct` in M2)
+- **Milestone 2 (9/9 High-`M` SU(2) DMRG + Gate-5 Bounds):** [MILESTONE2_HIGH_M_REPORT.md](MILESTONE2_HIGH_M_REPORT.md)
+- **Milestone 3 (9/9 WP0.1 Standardized Teacher Packages):** [MILESTONE3_WP01_TEACHERS_REPORT.md](MILESTONE3_WP01_TEACHERS_REPORT.md)
+- **Milestone 4 (9/9 56-Qubit `Helios-2E` Spin-Adapted QRE, VGSQD Zero-Shot Transfer, D2h-COO & 72-pt Mixed Estimator; `0` real QPU, `949.28 HQC`, `18/18` fresh replays PASS):** [MILESTONE4_HELIOS2E_VGSQD_QRE_REPORT.md](MILESTONE4_HELIOS2E_VGSQD_QRE_REPORT.md)
+
+---
+
 Completed follow-up: 2026-10-05. Current replayed energies are −109.06261017679297 Eh (0.90 Å, M3000) and −108.96148285727604 Eh (3.00 Å, M2500). The 3.00 Å retained stability gate failed; no automatic M3000 escalation occurred. See the current review at `research/n2/phase2/production/FOLLOWUP_20261005_REVIEW.md` and canonical ledger. Earlier dated sections below remain historical.
 
 ## Current results: D2h + natural-orbital DMRG (6–7 October 2026)
