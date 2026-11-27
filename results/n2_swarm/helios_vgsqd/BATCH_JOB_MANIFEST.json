@@ -427,8 +427,16 @@
         "qir_bitcode_sha256": "b1f87fc4e782621e9d807fcbb8bcdedf3e109633bc754057ab93cb3aa12375f2"
       },
       "submitted_utc": "2026-11-27T05:18:33.888119+00:00",
-      "job_status": "JobStatusEnum.RUNNING",
-      "job_cost_hqc": 91.63
+      "job_status": "JobStatusEnum.COMPLETED",
+      "job_cost_hqc": 97.82,
+      "shot_stats": {
+        "total_shots": 150,
+        "valid_shots": 150,
+        "retention_rate": 1.0,
+        "distinct_valid": 10
+      },
+      "samples_npz": "anchors/n2_qre_r0_1-50_samples.npz",
+      "samples_sha256": "111fd86d1fa7ad4244703370fdf9e1a0b2d053d8cf4afb6f04afc71b783919ab"
     },
     {
       "name": "n2_lucj_r0_1-50",
@@ -486,8 +494,16 @@
         "qir_bitcode_sha256": "dc3a392008b80482af2a5cab7c3e060fe1b8c0b94271b10e3ed0b5a36f935d01"
       },
       "submitted_utc": "2026-11-27T05:18:34.134743+00:00",
-      "job_status": "JobStatusEnum.RUNNING",
-      "job_cost_hqc": 63.6
+      "job_status": "JobStatusEnum.COMPLETED",
+      "job_cost_hqc": 72.62,
+      "shot_stats": {
+        "total_shots": 150,
+        "valid_shots": 150,
+        "retention_rate": 1.0,
+        "distinct_valid": 7
+      },
+      "samples_npz": "anchors/n2_lucj_r0_1-50_samples.npz",
+      "samples_sha256": "afc48e0ea71ea7f590b26ef460344ad17dbdb8b9b353b7adf6056b0286ced03b"
     },
     {
       "name": "n2_qre_r0_2-00",
@@ -680,7 +696,7 @@
       },
       "submitted_utc": "2026-11-27T05:18:34.931858+00:00",
       "job_status": "JobStatusEnum.RUNNING",
-      "job_cost_hqc": 29.75
+      "job_cost_hqc": 54.5
     },
     {
       "name": "n2_lucj_r0_3-00",
@@ -750,7 +766,7 @@
       "samples_sha256": "1a46ae220272300dbb1bc67068046bee635f017a4df0ee700d7e016b760a0753"
     }
   ],
-  "harvested_utc": "2026-11-27T08:05:24.550392+00:00",
-  "completed_count": 9,
-  "total_hqc_completed": 681.02
+  "harvested_utc": "2026-11-27T08:18:52.120385+00:00",
+  "completed_count": 11,
+  "total_hqc_completed": 851.46
 }
