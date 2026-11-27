@@ -265,6 +265,15 @@ def solve_product_singlet(
     return c, diag
 
 
+def pattern_half_strings(d: int, o: int, norb: int = 28) -> list[int]:
+    """Return ALL comb(2k, k) alpha/beta half-strings belonging to spatial pattern (d, o)."""
+    open_orbs = [p for p in range(norb) if (o >> p) & 1]
+    k = len(open_orbs) // 2
+    if k == 0:
+        return [d]
+    return [d | sum(1 << p for p in comb_o) for comb_o in itertools.combinations(open_orbs, k)]
+
+
 def expand_half_strings_en_pt2(
     S_cur: np.ndarray,
     C_cur: np.ndarray,
@@ -273,16 +282,38 @@ def expand_half_strings_en_pt2(
     target_K: int,
     *,
     norb: int = 28,
-    top_strings: int = 400,
+    top_refs: int = 256,
+    max_open: int = 6,
+    e_cur: float | None = None,
+    ecore: float = 0.0,
 ) -> np.ndarray:
-    """Epstein-Nesbet energy-denominated PT2 half-string selector (suppresses 1s core crowding)."""
-    existing = set(S_cur.tolist())
+    """Spin-complete spatial-pattern Epstein-Nesbet PT2 expansion for ProductSpaceN2.
+
+    Ranks external spatial patterns (d, o) by EN-PT2 score per determinant (matching
+    chemistry/spinsafe/expansion.py) and adds ALL comb(2k, k) half-strings of each top
+    pattern into S until |S| reaches target_K — guaranteeing 100% survival of every
+    selected pattern through spin_complete_core_mask(S) and high grid fill!
+    """
+    existing_S = set(S_cur.tolist())
+    # Record spatial patterns already complete inside S_cur x S_cur
+    mask_cur, _ = spin_complete_core_mask(S_cur)
+    nz_i, nz_j = np.where(mask_cur & (np.abs(C_cur) > 1e-12))
+    existing_pats: set[tuple[int, int]] = set()
+    # Also mark all patterns present in mask_cur
+    mi, mj = np.where(mask_cur)
+    for ii, jj in zip(mi.tolist(), mj.tolist()):
+        a, b = int(S_cur[ii]), int(S_cur[jj])
+        existing_pats.add((a & b, a ^ b))
+
+    # Select top reference determinants by |C[i, j]|
+    vals_nz = np.abs(C_cur[nz_i, nz_j])
+    ord_ref = np.argsort(-vals_nz)[: min(top_refs, len(vals_nz))]
+
+    # Current diagonal orbital occupations for effective Fock & EN denominators
+    occ_n = np.zeros(norb, dtype=np.float64)
     pa = np.einsum("ij,ij->i", C_cur, C_cur)
     pb = np.einsum("ij,ij->j", C_cur, C_cur)
     marg = 0.5 * (pa + pb)
-    top_idx = np.argsort(-marg)[: min(top_strings, len(S_cur))]
-
-    occ_n = np.zeros(norb, dtype=np.float64)
     for idx_s, s_val in enumerate(S_cur.tolist()):
         w = float(marg[idx_s])
         if w < 1e-12:
@@ -292,61 +323,126 @@ def expand_half_strings_en_pt2(
             lsb = x & -x
             occ_n[lsb.bit_length() - 1] += 2.0 * w
             x ^= lsb
-
     F = h1 + np.einsum("r,pqrr->pq", occ_n, g2) - 0.5 * np.einsum("r,prrq->pq", occ_n, g2)
     eps = np.diag(F)
-    occ_w = np.clip(occ_n * 0.5, 0.0, 1.0)
-    vir_w = np.clip(1.0 - occ_w, 0.0, 1.0)
-    dE_1 = np.maximum(eps[None, :] - eps[:, None], 0.15)
-    g2_sq = g2 * g2
-    opp_d = np.zeros((norb, norb), dtype=np.float64)
-    for p in range(norb):
-        for a in range(norb):
-            if a != p:
-                opp_d[p, a] = float(np.sum((occ_w[:, None] * vir_w[None, :]) * g2_sq[p, a, :, :] / (dE_1[p, a] + dE_1)))
-    k_pa = np.einsum("papa->pa", g2)
-    single_pt2 = (F.T * F.T) / dE_1 + (k_pa * k_pa) / (2.0 * dE_1) + 2.0 * opp_d
 
-    pair_top: dict[tuple[int, int], list[tuple[float, int, int]]] = {}
+    # Precompute heat-bath double tables per occupied pair (p, q)
+    eri_thr = 1e-4
+    top_opp: dict[tuple[int, int], list[tuple[float, int, int]]] = {}
+    top_same: dict[tuple[int, int], list[tuple[float, int, int]]] = {}
     for p in range(norb):
-        for q in range(p + 1, norb):
-            m_as = g2[p, :, q, :] - g2[p, :, q, :].T
-            de2 = np.maximum((eps[:, None] + eps[None, :]) - (eps[p] + eps[q]), 0.25)
-            mat = np.triu((m_as * m_as) / de2, k=1)
-            aa, bb = np.where(mat > 1e-8)
-            vals = mat[aa, bb]
-            ord_v = np.argsort(-vals)[:80]
-            pair_top[(p, q)] = [(float(vals[k]), int(aa[k]), int(bb[k])) for k in ord_v]
+        for q in range(p, norb):
+            m_opp = np.abs(g2[p, :, q, :])
+            aa, bb = np.where(m_opp > eri_thr)
+            lst = [(float(m_opp[a, b]), int(a), int(b)) for a, b in zip(aa.tolist(), bb.tolist()) if a != p and b != q]
+            lst.sort(reverse=True)
+            top_opp[(p, q)] = lst[:60]
+            if p < q:
+                m_as = np.triu(np.abs(g2[p, :, q, :] - g2[p, :, q, :].T), k=1)
+                aa2, bb2 = np.where(m_as > eri_thr)
+                lst2 = [(float(m_as[a, b]), int(a), int(b)) for a, b in zip(aa2.tolist(), bb2.tolist()) if a != p and a != q and b != p and b != q]
+                lst2.sort(reverse=True)
+                top_same[(p, q)] = lst2[:45]
 
-    scores: dict[int, float] = {}
-    for idx in top_idx.tolist():
-        w = float(marg[idx])
-        if w < 1e-10:
+    pat_scores: dict[tuple[int, int], float] = {}
+    pat_rep: dict[tuple[int, int], tuple[int, int]] = {}
+
+    for rk in ord_ref.tolist():
+        i_r, j_r = int(nz_i[rk]), int(nz_j[rk])
+        c = float(C_cur[i_r, j_r])
+        c2 = c * c
+        if c2 < 1e-9:
             continue
-        s = int(S_cur[idx])
-        occ = [p for p in range(norb) if (s >> p) & 1]
-        vir = [a for a in range(norb) if not ((s >> a) & 1)]
-        for p in occ:
-            for a in vir:
-                ns = (s ^ (1 << p)) | (1 << a)
-                if ns not in existing:
-                    sc = w * float(single_pt2[p, a])
-                    if sc > 1e-14:
-                        scores[ns] = scores.get(ns, 0.0) + sc
-        if w > 1e-7:
-            for ii, p in enumerate(occ):
-                for q in occ[ii + 1 :]:
-                    for val, a, b in pair_top.get((p, q), ()):
-                        if not (((s >> a) & 1) or ((s >> b) & 1)):
-                            ns = (s ^ (1 << p) ^ (1 << q)) | (1 << a) | (1 << b)
-                            if ns not in existing:
-                                sc = w * val
-                                if sc > 1e-14:
-                                    scores[ns] = scores.get(ns, 0.0) + sc
+        a_ref, b_ref = int(S_cur[i_r]), int(S_cur[j_r])
+        oa = [p for p in range(norb) if (a_ref >> p) & 1]
+        ob = [p for p in range(norb) if (b_ref >> p) & 1]
 
-    need = max(0, target_K - len(S_cur))
-    ranked = sorted(scores.items(), key=lambda kv: -kv[1])[:need]
-    return np.array(sorted(existing | {k for k, _ in ranked}), dtype=np.int64)
+        # 1. Opposite-spin doubles (p in oa, q in ob -> a not in oa, b not in ob)
+        for p in oa:
+            for q in ob:
+                key_pq = (p, q) if p <= q else (q, p)
+                for mag, u, v in top_opp.get(key_pq, ()):
+                    a_o, b_o = (u, v) if p <= q else (v, u)
+                    if ((a_ref >> a_o) & 1) or ((b_ref >> b_o) & 1):
+                        continue
+                    na = (a_ref ^ (1 << p)) | (1 << a_o)
+                    nb = (b_ref ^ (1 << q)) | (1 << b_o)
+                    pat = (na & nb, na ^ nb)
+                    if pat in existing_pats:
+                        continue
+                    de = max(eps[a_o] + eps[b_o] - eps[p] - eps[q], 0.15)
+                    sc = c2 * (mag * mag) / de
+                    if sc > 1e-13:
+                        pat_scores[pat] = pat_scores.get(pat, 0.0) + c2 * (mag * mag)
+                        if pat not in pat_rep:
+                            pat_rep[pat] = (na, nb)
+
+        # 2. Same-spin alpha doubles (p < q in oa -> a < b not in oa)
+        if c2 > 1e-7:
+            for ii_p, p in enumerate(oa):
+                for q in oa[ii_p + 1 :]:
+                    for mag, a_o, b_o in top_same.get((p, q), ()):
+                        if ((a_ref >> a_o) & 1) or ((a_ref >> b_o) & 1):
+                            continue
+                        na = (a_ref ^ (1 << p) ^ (1 << q)) | (1 << a_o) | (1 << b_o)
+                        pat = (na & b_ref, na ^ b_ref)
+                        if pat in existing_pats:
+                            continue
+                        de = max(eps[a_o] + eps[b_o] - eps[p] - eps[q], 0.15)
+                        sc = c2 * (mag * mag) / de
+                        if sc > 1e-13:
+                            pat_scores[pat] = pat_scores.get(pat, 0.0) + c2 * (mag * mag)
+                            if pat not in pat_rep:
+                                pat_rep[pat] = (na, b_ref)
+
+            # 3. Single excitations (p in oa -> a not in oa)
+            for p in oa:
+                for a_o in range(norb):
+                    if (a_ref >> a_o) & 1:
+                        continue
+                    f_ap = abs(float(F[a_o, p]))
+                    if f_ap < 1e-4:
+                        continue
+                    na = (a_ref ^ (1 << p)) | (1 << a_o)
+                    pat = (na & b_ref, na ^ b_ref)
+                    if pat in existing_pats:
+                        continue
+                    de = max(eps[a_o] - eps[p], 0.15)
+                    sc = c2 * (f_ap * f_ap) / de
+                    if sc > 1e-13:
+                        pat_scores[pat] = pat_scores.get(pat, 0.0) + c2 * (f_ap * f_ap)
+                        if pat not in pat_rep:
+                            pat_rep[pat] = (na, b_ref)
+
+    # Rank candidate patterns by exact EN-PT2 score per determinant (shortlist refined with exact det_energy!)
+    shortlist = sorted(pat_scores.items(), key=lambda kv: -kv[1])[: max((target_K - len(existing_S)) * 3, 2500)]
+    ranked_pats = []
+    for pat, raw_sc in shortlist:
+        d, o = pat
+        n_open = bin(o).count("1")
+        if n_open > max_open:
+            continue
+        p_size = comb(n_open, n_open // 2)
+        if e_cur is not None:
+            na, nb = pat_rep[pat]
+            de_ex = max(abs(det_energy(na, nb, h1, g2, ecore, norb) - e_cur), 0.05)
+            # Re-weight using exact EN denominator relative to approximate energy scale
+            sc_final = raw_sc / (p_size * max(de_ex, 0.15))
+        else:
+            sc_final = raw_sc / p_size
+        ranked_pats.append((sc_final, d, o))
+    ranked_pats.sort(key=lambda t: -t[0])
+
+    new_S = set(existing_S)
+    for _, d, o in ranked_pats:
+        if len(new_S) >= target_K:
+            break
+        hs = pattern_half_strings(d, o, norb)
+        # Only add pattern if it fits within target_K (or barely exceeds by <= 6)
+        new_add = [s for s in hs if s not in new_S]
+        if len(new_S) + len(new_add) <= target_K + 6:
+            new_S.update(new_add)
+    return np.array(sorted(new_S), dtype=np.int64)
 
 
 def run_d2h_coo(H: dict, U_start: np.ndarray, *, core_k: int = 40, cycles: int = 4) -> tuple[np.ndarray, dict]:
@@ -463,13 +559,13 @@ def eval_arm(
     }
 
     S = np.array(sorted(seed_strings | set(active_valence_strings())), dtype=np.int64)
-    C, _ = solve_product_singlet(S, h1, g2, ecore)
+    C, d_cur = solve_product_singlet(S, h1, g2, ecore)
     steps = []
     for K in k_ladder:
         t_s = time.time()
-        S_next = expand_half_strings_en_pt2(S, C, h1, g2, K)
+        S_next = expand_half_strings_en_pt2(S, C, h1, g2, K, e_cur=float(d_cur["energy_eh"]), ecore=ecore)
         C_next, diag = solve_product_singlet(S_next, h1, g2, ecore, prev_S=S, prev_C=C)
-        S, C = S_next, C_next
+        S, C, d_cur = S_next, C_next, diag
         rec = {
             "K": int(len(S)),
             "dimension": int(diag["dimension"]),
