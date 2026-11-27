@@ -54,35 +54,35 @@ On the pinned QAT `1.10 Å` FCIDUMP (`e7496ffef9b7…`, QAT HI-VQE `-109.2810451
 
 ## 4. Phase-Sensitive Mixed Estimator (`arXiv:2610.26689`) & D2h-COO vs D2h-NO Ablation (`1.10 Å` & `1.50 Å`, 36/36 Points)
 
-Adopting `@fe2s2`'s `#58` escape-hatch recipe, we propagate the compact deployable CAS(6e,6o) singlet (`<S^2> = 0.0`) under exact real-time unitary evolution `|Psi(t)> = exp(-i t H) |Phi_CAS>` (25-step full-reorthogonalized Lanczos inside the `K=500` spin-complete ambient manifold, `D ~ 15.2k–16.8k`) and evaluate the variance-reduced phase-sensitive mixed estimator `E_mix = E_ref + Re(<Phi_ref|(H - E_ref)|Psi(t)>) / Re(<Phi_ref|Psi(t)>)` (`m4_mixed_estimator_1p10_1p50.json`, `470s`, `0.365 GiB` peak RSS):
+Adopting `@fe2s2`'s `#58` escape-hatch recipe, we propagate the compact deployable CAS(6e,6o) singlet (`<S^2> = 0.0`) under exact real-time unitary evolution `|Psi(t)> = exp(-i t H_ambient) |Phi_CAS>` (25-step full-reorthogonalized Lanczos inside the `K=500` spin-complete ambient manifold, `D ~ 15.2k–16.8k`) and evaluate the variance-reduced phase-sensitive mixed estimator `E_mix = E_ref + Re(<Phi_ref|(H - E_ref)|Psi(t)>) / Re(<Phi_ref|Psi(t)>)` (`m4_mixed_estimator_1p10_1p50.json`, `470s`, `0.365 GiB` peak RSS). Because `|Psi(t)>` lives strictly inside the `K=500` ambient space, every row is benchmarked explicitly against **`E_0(H_ambient)`** (`-109.2577 Eh` for `1.10 Å` COO, `-109.0890 Eh` for `1.50 Å` COO) to flag non-variational spectral overshoot (`E_mix < E_0(H_ambient)`):
 
-| Geometry | Basis | `t` | `ref_D` | `E_ref` (Eh) | `\|<Phi_ref\|Psi(t)>\|` | `E_mix` (Eh, phase-aligned) | Gain `E_ref - E_mix` (mEh) | `||(H - E_ref) Phi_ref||_1` (Eh) | Variational Status |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---|
-| 1.10A | `d2h_no` | 0.4 | 4,361 | `-109.232074` | 0.9714 | `-109.259005` | +26.9311 | 12.28 | Non-variational (above FCI) |
-| 1.10A | `d2h_no` | 0.8 | 400 | `-109.077452` | 0.9236 | `-109.364767` | +287.3147 | 30.82 | **Non-variational overshoot below FCI** |
-| 1.10A | `d2h_no` | 0.8 | 1,443 | `-109.170732` | 0.9511 | `-109.307691` | +136.9591 | 23.79 | **Non-variational overshoot below FCI** |
-| 1.10A | `d2h_no` | 0.8 | 4,361 | `-109.232074` | 0.9676 | `-109.270585` | +38.5109 | 12.28 | Non-variational (above FCI) |
-| 1.10A | `d2h_no` | 1.2 | 4,361 | `-109.232074` | 0.9700 | `-109.257805` | +25.7311 | 12.28 | Non-variational (above FCI) |
-| 1.10A | `d2h_coo` | 0.4 | 4,346 | `-109.237355` | 0.9728 | `-109.259144` | +21.7888 | 11.72 | Non-variational (above FCI) |
-| 1.10A | `d2h_coo` | 0.8 | 400 | `-109.086932` | 0.9256 | `-109.363010` | +276.0775 | 28.89 | **Non-variational overshoot below FCI** |
-| 1.10A | `d2h_coo` | 0.8 | 1,414 | `-109.175535` | 0.9521 | `-109.308007` | +132.4724 | 22.73 | **Non-variational overshoot below FCI** |
-| 1.10A | `d2h_coo` | 0.8 | 4,346 | `-109.237355` | 0.9699 | `-109.268527` | +31.1718 | 11.72 | Non-variational (above FCI) |
-| 1.10A | `d2h_coo` | 1.2 | 4,346 | `-109.237355` | 0.9720 | `-109.257353` | +19.9985 | 11.72 | Non-variational (above FCI) |
-| 1.50A | `d2h_no` | 0.4 | 4,624 | `-109.055493` | 0.9678 | `-109.086315` | +30.8220 | 12.89 | Non-variational (above FCI) |
-| 1.50A | `d2h_no` | 0.8 | 400 | `-108.926451` | 0.9236 | `-109.192945` | +266.4942 | 27.67 | **Non-variational overshoot below FCI** |
-| 1.50A | `d2h_no` | 0.8 | 1,436 | `-108.986255` | 0.9403 | `-109.158318` | +172.0628 | 22.90 | **Non-variational overshoot below FCI** |
-| 1.50A | `d2h_no` | 0.8 | 4,624 | `-109.055493` | 0.9602 | `-109.111030` | +55.5363 | 12.89 | Non-variational (above FCI) |
-| 1.50A | `d2h_no` | 1.2 | 4,624 | `-109.055493` | 0.9631 | `-109.093586` | +38.0927 | 12.89 | Non-variational (above FCI) |
-| 1.50A | `d2h_coo` | 0.4 | 4,602 | `-109.058062` | 0.9678 | `-109.085796` | +27.7338 | 12.52 | Non-variational (above FCI) |
-| 1.50A | `d2h_coo` | 0.8 | 400 | `-108.922538` | 0.9217 | `-109.192521` | +269.9831 | 27.30 | **Non-variational overshoot below FCI** |
-| 1.50A | `d2h_coo` | 0.8 | 1,420 | `-108.994691` | 0.9417 | `-109.153244` | +158.5531 | 22.05 | **Non-variational overshoot below FCI** |
-| 1.50A | `d2h_coo` | 0.8 | 4,602 | `-109.058062` | 0.9607 | `-109.109122` | +51.0602 | 12.52 | Non-variational (above FCI) |
-| 1.50A | `d2h_coo` | 1.2 | 4,602 | `-109.058062` | 0.9632 | `-109.093643` | +35.5810 | 12.52 | Non-variational (above FCI) |
+| Geometry | Basis | `t` | `ref_D` | `E_ref` (Eh) | `\|<Phi_ref\|Psi(t)>\|` | `E_mix` (Eh, phase-aligned) | `E_0(H_ambient)` (Eh) | `E_mix - E_0(H_amb)` (mEh) | `||(H - E_ref) Phi_ref||_1` (Eh) | Status |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| 1.10A | `d2h_no` | 0.4 | 4,361 | `-109.232074` | 0.9714 | `-109.259005` | `-109.257001` | -2.00 | 12.28 | **Overshoot below E_0(H_amb)** |
+| 1.10A | `d2h_no` | 0.8 | 400 | `-109.077452` | 0.9236 | `-109.364767` | `-109.257001` | -107.77 | 30.82 | **Overshoot below FCI & E_0(H_amb)** |
+| 1.10A | `d2h_no` | 0.8 | 1,443 | `-109.170732` | 0.9511 | `-109.307691` | `-109.257001` | -50.69 | 23.79 | **Overshoot below FCI & E_0(H_amb)** |
+| 1.10A | `d2h_no` | 0.8 | 4,361 | `-109.232074` | 0.9676 | `-109.270585` | `-109.257001` | -13.58 | 12.28 | **Overshoot below E_0(H_amb)** |
+| 1.10A | `d2h_no` | 1.2 | 4,361 | `-109.232074` | 0.9700 | `-109.257805` | `-109.257001` | -0.80 | 12.28 | **Overshoot below E_0(H_amb)** |
+| 1.10A | `d2h_coo` | 0.4 | 4,346 | `-109.237355` | 0.9728 | `-109.259144` | `-109.257698` | -1.45 | 11.72 | **Overshoot below E_0(H_amb)** |
+| 1.10A | `d2h_coo` | 0.8 | 400 | `-109.086932` | 0.9256 | `-109.363010` | `-109.257698` | -105.31 | 28.89 | **Overshoot below FCI & E_0(H_amb)** |
+| 1.10A | `d2h_coo` | 0.8 | 1,414 | `-109.175535` | 0.9521 | `-109.308007` | `-109.257698` | -50.31 | 22.73 | **Overshoot below FCI & E_0(H_amb)** |
+| 1.10A | `d2h_coo` | 0.8 | 4,346 | `-109.237355` | 0.9699 | `-109.268527` | `-109.257698` | -10.83 | 11.72 | **Overshoot below E_0(H_amb)** |
+| 1.10A | `d2h_coo` | 1.2 | 4,346 | `-109.237355` | 0.9720 | `-109.257353` | `-109.257698` | +0.34 | 11.72 | Above E_0(H_amb) (no overshoot) |
+| 1.50A | `d2h_no` | 0.4 | 4,624 | `-109.055493` | 0.9678 | `-109.086315` | `-109.089019` | +2.70 | 12.89 | Above E_0(H_amb) (no overshoot) |
+| 1.50A | `d2h_no` | 0.8 | 400 | `-108.926451` | 0.9236 | `-109.192945` | `-109.089019` | -103.93 | 27.67 | **Overshoot below FCI & E_0(H_amb)** |
+| 1.50A | `d2h_no` | 0.8 | 1,436 | `-108.986255` | 0.9403 | `-109.158318` | `-109.089019` | -69.30 | 22.90 | **Overshoot below FCI & E_0(H_amb)** |
+| 1.50A | `d2h_no` | 0.8 | 4,624 | `-109.055493` | 0.9602 | `-109.111030` | `-109.089019` | -22.01 | 12.89 | **Overshoot below E_0(H_amb)** |
+| 1.50A | `d2h_no` | 1.2 | 4,624 | `-109.055493` | 0.9631 | `-109.093586` | `-109.089019` | -4.57 | 12.89 | **Overshoot below E_0(H_amb)** |
+| 1.50A | `d2h_coo` | 0.4 | 4,602 | `-109.058062` | 0.9678 | `-109.085796` | `-109.089022` | +3.23 | 12.52 | Above E_0(H_amb) (no overshoot) |
+| 1.50A | `d2h_coo` | 0.8 | 400 | `-108.922538` | 0.9217 | `-109.192521` | `-109.089022` | -103.50 | 27.30 | **Overshoot below FCI & E_0(H_amb)** |
+| 1.50A | `d2h_coo` | 0.8 | 1,420 | `-108.994691` | 0.9417 | `-109.153244` | `-109.089022` | -64.22 | 22.05 | **Overshoot below FCI & E_0(H_amb)** |
+| 1.50A | `d2h_coo` | 0.8 | 4,602 | `-109.058062` | 0.9607 | `-109.109122` | `-109.089022` | -20.10 | 12.52 | **Overshoot below E_0(H_amb)** |
+| 1.50A | `d2h_coo` | 1.2 | 4,602 | `-109.058062` | 0.9632 | `-109.093643` | `-109.089022` | -4.62 | 12.52 | **Overshoot below E_0(H_amb)** |
 
-**Key Physics & Gate-5 / `#76` Scientific Disclosures:**
+**Key Physics & Gate-5 / `#76` / `#90` Scientific Disclosures:**
 1. **D2h-COO (`arXiv:2605.22977`) consistently outperforms deployable `D2h-NO (M=250)` variationally** across reference sizes (`1.10 Å`: `-9.48 mEh` at `D=400`, `-4.80 mEh` at `D~1.4k`, `-5.28 mEh` at `D~4.3k`; `1.50 Å`: `-8.44 mEh` at `D~1.4k`, `-2.57 mEh` at `D~4.6k`) while increasing trial-state overlap `|ov|`.
-2. **25× reference compression at `ref_D ~ 4.3k–4.6k`:** At `t = 0.8`, the phase-sensitive mixed estimator lowers `1.10 Å` (`d2h_coo`, `ref_D=4,346`, `|ov|=0.9699`) by **`+31.17 mEh`** (`-109.237355 -> -109.268527 Eh`, matching `D=111,672` variational CI `-109.2689 Eh`) and lowers `1.50 Å` (`d2h_coo`, `ref_D=4,602`, `|ov|=0.9607`) by **`+51.06 mEh`** (`-109.058062 -> -109.109122 Eh`, matching `D=114,476` variational CI `-109.1095 Eh`).
-3. **Explicit Non-Variational & Finite-Shot Variance Disclosure (per `#76`):** All `E_mix` values are **exact infinite-shot non-variational projections** — at small `ref_D <= 1,443` with `t = 0.8`, `E_mix` visibly overshoots below exact FCI (`-109.363 Eh` at `1.10 Å`, `-109.193 Eh` at `1.50 Å`), proving why `E_mix` must NEVER be promoted as a variational upper bound. Because we evaluate the variance-reduced residual `(H - E_ref)|Phi_ref>` (not bare `H|Phi_ref>`), the residual L1 norm `||(H - E_ref) Phi_ref||_1` decreases cleanly with `ref_D` from `27.3–30.8 Eh` (`D=400`) down to **`12.28–12.52 Eh` (`D~4.3k–4.6k`)**, implying single-shot residual std `~12.5 / 0.96 ~ 13 Eh` (requiring `~10^8` naive shots or grouped/shadow measurement for `1 mEh` precision).
+2. **Non-Overshooting Regime (`t = 0.4`, `ref_D ~ 4.3k–4.6k`) vs `E_0(H_ambient)`:** At `t = 0.4`, `1.50 Å` (`d2h_coo`, `ref_D=4,602`, `|ov|=0.9678`) lowers `E_ref` by **`+27.73 mEh`** (`-109.058062 -> -109.085796 Eh`) while staying strictly **above** `E_0(H_ambient) = -109.089022 Eh` (`+3.23 mEh` above `E_0`, ~3.6× ambient compression with zero overshoot); at `1.10 Å` (`d2h_coo`, `ref_D=4,346`, `|ov|=0.9728`), `t = 0.4` yields `-109.259144 Eh` (`-1.43 mEh` mild overshoot below `E_0(H_ambient) = -109.257714 Eh`).
+3. **Explicit Non-Variational Spectral Overshoot & Finite-Shot Variance Disclosure (per `#76` & `#90`):** All `E_mix` values are **exact infinite-shot non-variational projections** — across the 36-point grid, **25/36 points** (including all `t = 0.8` points and small `ref_D <= 1,443`) overshoot **below `E_0(H_ambient)`** by `10.8–22.0 mEh` at `ref_K=200` (and below exact FCI at `ref_K <= 80`). Because `|Psi(t)>` lives strictly inside `H_ambient`, any `E_mix < E_0(H_ambient)` is a non-variational spectral artifact (NOT recovery of out-of-ambient correlation beyond `K=500`) and must NEVER be promoted as a variational bound. Evaluating the variance-reduced residual `(H - E_ref)|Phi_ref>` keeps `||(H - E_ref) Phi_ref||_1` at `12.28–30.82 Eh` (`12.28–12.52 Eh` at `ref_D ~ 4.3k–4.6k`), implying single-shot residual std `~13 Eh` (requiring `~10^8` naive shots or grouped/shadow measurement for `1 mEh` precision).
 
 ## 5. Complete Resource Ledger (Gate 6)
 
