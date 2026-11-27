@@ -132,12 +132,13 @@ def build_clean_deployable_d2h_no(
     H = load_fcidump(qat_fcidump)
     n = H["norb"]
     h1_c, g2_c = rotate(H, u_qat_to_pyscf)
-    ref7 = sum(1 << p for p in np.argsort(np.diag(h1_c))[:7].tolist())
+    ref7_set = set(np.argsort(np.diag(h1_c))[:7].tolist())
+    ref7 = sum(1 << p for p in ref7_set)
     e_diag_ref = det_energy(ref7, ref7, h1_c, g2_c, H["ecore"], n)
 
     best_e = float("inf")
     best_pdm = None
-    for attempt in range(3):
+    for attempt in range(4):
         tmp = tempfile.mkdtemp(prefix="n2_dep250_")
         try:
             block2.Random.rand_seed(seed + 17 * attempt)
@@ -151,7 +152,11 @@ def build_clean_deployable_d2h_no(
                 iprint=0,
             )
             m1, m2 = min(64, dmrg_M), min(128, dmrg_M)
-            ket = drv.get_random_mps(tag="DEP", bond_dim=m1, nroots=1)
+            if attempt in (0, 1):
+                occs_reord = [2.0 if p in ref7_set else 0.0 for p in idx]
+                ket = drv.get_random_mps(tag="DEP", bond_dim=m1, nroots=1, occs=occs_reord, bias=0.1 if attempt == 0 else 0.5)
+            else:
+                ket = drv.get_random_mps(tag="DEP", bond_dim=m1, nroots=1)
             bdims = [m1] * 4 + [m2] * 4 + [dmrg_M] * 6
             noises = [1e-3, 1e-3, 5e-4, 1e-4, 1e-4, 5e-5, 1e-5, 1e-5, 1e-5, 1e-6, 1e-6, 0.0, 0.0, 0.0]
             thrds = [1e-6] * 4 + [1e-7] * 4 + [1e-8] * 6
