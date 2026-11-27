@@ -1,0 +1,736 @@
+{
+  "schema": "fe2s2-helios2e-chi-ladder/1",
+  "timestamp_utc": "2026-11-27T06:40:21.382011+00:00",
+  "lane": "deployable",
+  "project": {
+    "name": "fe2s2-swarm-helios2e-calib",
+    "id": "884e6476-a776-4ea3-b3c1-025288e5ea3a"
+  },
+  "qir_ref_id": "dccf1fcc-a11a-4f48-85b5-95fe306f3f85",
+  "qir_stats": {
+    "n_qubits": 40,
+    "n_bits": 40,
+    "n_gates": 868,
+    "n_2qb_gates": 228,
+    "n_rzz": 228,
+    "n_cx": 0,
+    "depth": 69,
+    "depth_2qb": 30,
+    "qir_sha256": "2dace759af41bd6572529b098f3d1c9845ddea11f28dc1f9d6f2a7902c3a33ef",
+    "qir_bytes": 15392
+  },
+  "exact_reference_summary": {
+    "fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+    "basis_identity": {
+      "schema": "orbital-basis/1",
+      "source_fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+      "transformation_sha256": "2451be27c38f00bc6be90a4db46e378b07b5659136a18d4ddb6410d9f6a029c9",
+      "norb": 20,
+      "nelec": [
+        15,
+        15
+      ],
+      "encoding": "pyscf-alpha-first/lsb-orbital/1",
+      "id": "5819fd736f5b4ad8f5b2dea5a6f18bcc90cabd13cb51075ae6737182ad250b98"
+    },
+    "energy_eh": -115.26724020692214,
+    "s2": 2.2013379264346115e-31,
+    "p_hf": 0.28452211258248555,
+    "entropy_nats": 4.72633943898008,
+    "rank_probs": {
+      "0": 0.28452211258248555,
+      "1": 0.2419342864967371,
+      "2": 0.2905068003493445,
+      "3": 0.1387099813437432,
+      "4": 0.040536955183129976,
+      "5": 0.0036638017969467494,
+      "6": 0.00012606224761333787
+    },
+    "ideal_sqd_mean_eh": -116.0182596022072,
+    "ideal_sqd_std_eh": 0.017932360968921035
+  },
+  "helios2sc": {
+    "job_id": "79a0fa46-015f-4e8d-b928-9f258f1af8d3",
+    "status": "JobStatusEnum.COMPLETED",
+    "cost_10_shots": 12.0,
+    "wall_s": 7.68785548210144,
+    "config_dump": {
+      "type": "HeliosConfig",
+      "system_name": "Helios-2SC",
+      "emulator_config": null,
+      "max_cost": null,
+      "attempt_batching": false,
+      "batch_id": null,
+      "max_batch_cost": null,
+      "options": null
+    }
+  },
+  "runs": [
+    {
+      "label": "noiseless_chi8",
+      "mode": "noiseless",
+      "chi": 8,
+      "job": {
+        "job_id": "f78a9814-4744-4a13-a5eb-6d177a0dda52",
+        "status": "JobStatusEnum.COMPLETED",
+        "cost_hqc": 128.68,
+        "wall_s": 1.1790754795074463,
+        "n_shots_requested": 200,
+        "n_shots_received": 200,
+        "chi": 8,
+        "precision": 64,
+        "noisy": false,
+        "config_dump": {
+          "type": "HeliosConfig",
+          "system_name": "Helios-2E",
+          "emulator_config": {
+            "n_qubits": null,
+            "simulator": {
+              "type": "MatrixProductStateSimulator",
+              "seed": null,
+              "backend": "auto",
+              "precision": 64,
+              "chi": 8,
+              "truncation_fidelity": null,
+              "zero_threshold": null
+            },
+            "error_model": {
+              "type": "NoErrorModel",
+              "seed": null
+            },
+            "runtime": {
+              "type": "HeliosRuntime",
+              "seed": null
+            }
+          },
+          "max_cost": null,
+          "attempt_batching": false,
+          "batch_id": null,
+          "max_batch_cost": null,
+          "options": null
+        }
+      },
+      "eval_vs_exact_ffsim": {
+        "n_shots": 200,
+        "n_valid_sector": 199,
+        "valid_sector_rate": 0.995,
+        "total_n_conservation_rate": 1.0,
+        "raw_metrics": {
+          "count": 200,
+          "unique_dets": 79,
+          "p_hf_empirical": 0.31,
+          "marginal_max_abs_err": 0.07516318243545195,
+          "marginal_l2_err": 0.13185507170526586,
+          "marginal_active_rms_zscore": 1.1425751540406266,
+          "marginal_active_max_zscore": 2.2691859754569057,
+          "cov_max_abs_err": 0.031932087223901284,
+          "cov_frobenius_err": 0.17652784810021974,
+          "rank_tv_distance": 0.08487979912383091,
+          "rank_hist": {
+            "0": 0.31000000000000016,
+            "1": 0.30000000000000016,
+            "2": 0.28500000000000014,
+            "3": 0.09500000000000001,
+            "4": 0.005,
+            "5": 0.005
+          },
+          "in_exact_top5000_frac": 0.995,
+          "mean_exact_prob_of_samples": 0.09582358965743676
+        },
+        "postselected_metrics": {
+          "count": 199,
+          "unique_dets": 78,
+          "p_hf_empirical": 0.31155778894472363,
+          "marginal_max_abs_err": 0.0739069010284168,
+          "marginal_l2_err": 0.13574039259908413,
+          "marginal_active_rms_zscore": 1.206748769336801,
+          "marginal_active_max_zscore": 2.225673544160608,
+          "cov_max_abs_err": 0.0313055247633571,
+          "cov_frobenius_err": 0.17440480804894257,
+          "rank_tv_distance": 0.08797025138513744,
+          "rank_hist": {
+            "0": 0.3115577889447237,
+            "1": 0.30150753768844224,
+            "2": 0.28643216080402006,
+            "3": 0.09547738693467334,
+            "5": 0.005025125628140704
+          },
+          "in_exact_top5000_frac": 1.0,
+          "mean_exact_prob_of_samples": 0.0963051152336048
+        }
+      }
+    },
+    {
+      "label": "noiseless_chi16",
+      "mode": "noiseless",
+      "chi": 16,
+      "job": {
+        "job_id": "6285c5c3-4973-401c-85ca-6eb5d28e9071",
+        "status": "JobStatusEnum.COMPLETED",
+        "cost_hqc": 128.68,
+        "wall_s": 1.9301319122314453,
+        "n_shots_requested": 200,
+        "n_shots_received": 200,
+        "chi": 16,
+        "precision": 64,
+        "noisy": false,
+        "config_dump": {
+          "type": "HeliosConfig",
+          "system_name": "Helios-2E",
+          "emulator_config": {
+            "n_qubits": null,
+            "simulator": {
+              "type": "MatrixProductStateSimulator",
+              "seed": null,
+              "backend": "auto",
+              "precision": 64,
+              "chi": 16,
+              "truncation_fidelity": null,
+              "zero_threshold": null
+            },
+            "error_model": {
+              "type": "NoErrorModel",
+              "seed": null
+            },
+            "runtime": {
+              "type": "HeliosRuntime",
+              "seed": null
+            }
+          },
+          "max_cost": null,
+          "attempt_batching": false,
+          "batch_id": null,
+          "max_batch_cost": null,
+          "options": null
+        }
+      },
+      "eval_vs_exact_ffsim": {
+        "n_shots": 200,
+        "n_valid_sector": 199,
+        "valid_sector_rate": 0.995,
+        "total_n_conservation_rate": 0.995,
+        "raw_metrics": {
+          "count": 200,
+          "unique_dets": 83,
+          "p_hf_empirical": 0.32,
+          "marginal_max_abs_err": 0.04406648148549758,
+          "marginal_l2_err": 0.09623877387998904,
+          "marginal_active_rms_zscore": 0.8943295554276744,
+          "marginal_active_max_zscore": 1.7478352838835016,
+          "cov_max_abs_err": 0.030542772238597794,
+          "cov_frobenius_err": 0.16400665969856035,
+          "rank_tv_distance": 0.06487979912383088,
+          "rank_hist": {
+            "0": 0.3200000000000002,
+            "1": 0.2550000000000001,
+            "2": 0.27500000000000013,
+            "3": 0.11000000000000003,
+            "4": 0.02,
+            "5": 0.02
+          },
+          "in_exact_top5000_frac": 0.98,
+          "mean_exact_prob_of_samples": 0.0987380192579443
+        },
+        "postselected_metrics": {
+          "count": 199,
+          "unique_dets": 82,
+          "p_hf_empirical": 0.32160804020100503,
+          "marginal_max_abs_err": 0.04783532570660309,
+          "marginal_l2_err": 0.101450208960698,
+          "marginal_active_rms_zscore": 0.9149642274504668,
+          "marginal_active_max_zscore": 1.737960660413585,
+          "cov_max_abs_err": 0.03286777350119216,
+          "cov_frobenius_err": 0.16449849781928091,
+          "rank_tv_distance": 0.06284462324443386,
+          "rank_hist": {
+            "0": 0.32160804020100514,
+            "1": 0.2562814070351757,
+            "2": 0.2763819095477386,
+            "3": 0.11055276381909543,
+            "4": 0.020100502512562814,
+            "5": 0.01507537688442211
+          },
+          "in_exact_top5000_frac": 0.9849246231155779,
+          "mean_exact_prob_of_samples": 0.09923419020898926
+        }
+      }
+    },
+    {
+      "label": "noiseless_chi32",
+      "mode": "noiseless",
+      "chi": 32,
+      "job": {
+        "job_id": "abd2fd28-63a3-4954-b4dd-6d57a61593d3",
+        "status": "JobStatusEnum.COMPLETED",
+        "cost_hqc": 128.68,
+        "wall_s": 554.0052871704102,
+        "n_shots_requested": 200,
+        "n_shots_received": 200,
+        "chi": 32,
+        "precision": 64,
+        "noisy": false,
+        "config_dump": {
+          "type": "HeliosConfig",
+          "system_name": "Helios-2E",
+          "emulator_config": {
+            "n_qubits": null,
+            "simulator": {
+              "type": "MatrixProductStateSimulator",
+              "seed": null,
+              "backend": "auto",
+              "precision": 64,
+              "chi": 32,
+              "truncation_fidelity": null,
+              "zero_threshold": null
+            },
+            "error_model": {
+              "type": "NoErrorModel",
+              "seed": null
+            },
+            "runtime": {
+              "type": "HeliosRuntime",
+              "seed": null
+            }
+          },
+          "max_cost": null,
+          "attempt_batching": false,
+          "batch_id": null,
+          "max_batch_cost": null,
+          "options": null
+        }
+      },
+      "eval_vs_exact_ffsim": {
+        "n_shots": 200,
+        "n_valid_sector": 200,
+        "valid_sector_rate": 1.0,
+        "total_n_conservation_rate": 1.0,
+        "raw_metrics": {
+          "count": 200,
+          "unique_dets": 94,
+          "p_hf_empirical": 0.3,
+          "marginal_max_abs_err": 0.0470565639021823,
+          "marginal_l2_err": 0.09761097809115402,
+          "marginal_active_rms_zscore": 0.9929987359491329,
+          "marginal_active_max_zscore": 1.8684269065172168,
+          "cov_max_abs_err": 0.032854022627354075,
+          "cov_frobenius_err": 0.17961525223206792,
+          "rank_tv_distance": 0.02487979912383086,
+          "rank_hist": {
+            "0": 0.30000000000000016,
+            "1": 0.2500000000000001,
+            "2": 0.29000000000000015,
+            "3": 0.13500000000000004,
+            "4": 0.02,
+            "5": 0.005
+          },
+          "in_exact_top5000_frac": 1.0,
+          "mean_exact_prob_of_samples": 0.0923543815475009
+        },
+        "postselected_metrics": {
+          "count": 200,
+          "unique_dets": 94,
+          "p_hf_empirical": 0.3,
+          "marginal_max_abs_err": 0.0470565639021823,
+          "marginal_l2_err": 0.09761097809115402,
+          "marginal_active_rms_zscore": 0.9929987359491329,
+          "marginal_active_max_zscore": 1.8684269065172168,
+          "cov_max_abs_err": 0.032854022627354075,
+          "cov_frobenius_err": 0.17961525223206792,
+          "rank_tv_distance": 0.02487979912383086,
+          "rank_hist": {
+            "0": 0.30000000000000016,
+            "1": 0.2500000000000001,
+            "2": 0.29000000000000015,
+            "3": 0.13500000000000004,
+            "4": 0.02,
+            "5": 0.005
+          },
+          "in_exact_top5000_frac": 1.0,
+          "mean_exact_prob_of_samples": 0.0923543815475009
+        }
+      }
+    },
+    {
+      "label": "noiseless_chi64",
+      "mode": "noiseless",
+      "chi": 64,
+      "job": {
+        "job_id": "ffb32203-b4bc-4b5b-bf74-9990e2f13a88",
+        "status": "JobStatusEnum.COMPLETED",
+        "cost_hqc": 128.68,
+        "wall_s": 554.7517139911652,
+        "n_shots_requested": 200,
+        "n_shots_received": 200,
+        "chi": 64,
+        "precision": 64,
+        "noisy": false,
+        "config_dump": {
+          "type": "HeliosConfig",
+          "system_name": "Helios-2E",
+          "emulator_config": {
+            "n_qubits": null,
+            "simulator": {
+              "type": "MatrixProductStateSimulator",
+              "seed": null,
+              "backend": "auto",
+              "precision": 64,
+              "chi": 64,
+              "truncation_fidelity": null,
+              "zero_threshold": null
+            },
+            "error_model": {
+              "type": "NoErrorModel",
+              "seed": null
+            },
+            "runtime": {
+              "type": "HeliosRuntime",
+              "seed": null
+            }
+          },
+          "max_cost": null,
+          "attempt_batching": false,
+          "batch_id": null,
+          "max_batch_cost": null,
+          "options": null
+        }
+      },
+      "eval_vs_exact_ffsim": {
+        "n_shots": 200,
+        "n_valid_sector": 200,
+        "valid_sector_rate": 1.0,
+        "total_n_conservation_rate": 1.0,
+        "raw_metrics": {
+          "count": 200,
+          "unique_dets": 98,
+          "p_hf_empirical": 0.295,
+          "marginal_max_abs_err": 0.0679434360978177,
+          "marginal_l2_err": 0.10303547072968948,
+          "marginal_active_rms_zscore": 1.0304369831289852,
+          "marginal_active_max_zscore": 2.311834212106467,
+          "cov_max_abs_err": 0.035248850415548455,
+          "cov_frobenius_err": 0.19072158803883807,
+          "rank_tv_distance": 0.049940932234384616,
+          "rank_hist": {
+            "0": 0.29500000000000015,
+            "1": 0.22500000000000012,
+            "2": 0.2650000000000001,
+            "3": 0.13500000000000004,
+            "4": 0.08
+          },
+          "in_exact_top5000_frac": 0.97,
+          "mean_exact_prob_of_samples": 0.09084906355436292
+        },
+        "postselected_metrics": {
+          "count": 200,
+          "unique_dets": 98,
+          "p_hf_empirical": 0.295,
+          "marginal_max_abs_err": 0.0679434360978177,
+          "marginal_l2_err": 0.10303547072968948,
+          "marginal_active_rms_zscore": 1.0304369831289852,
+          "marginal_active_max_zscore": 2.311834212106467,
+          "cov_max_abs_err": 0.035248850415548455,
+          "cov_frobenius_err": 0.19072158803883807,
+          "rank_tv_distance": 0.049940932234384616,
+          "rank_hist": {
+            "0": 0.29500000000000015,
+            "1": 0.22500000000000012,
+            "2": 0.2650000000000001,
+            "3": 0.13500000000000004,
+            "4": 0.08
+          },
+          "in_exact_top5000_frac": 0.97,
+          "mean_exact_prob_of_samples": 0.09084906355436292
+        }
+      }
+    },
+    {
+      "label": "noiseless_chi128",
+      "mode": "noiseless",
+      "chi": 128,
+      "job": {
+        "job_id": "c024031a-806d-4c61-bff6-920826fa6f3b",
+        "status": "JobStatusEnum.COMPLETED",
+        "cost_hqc": 128.68,
+        "wall_s": 750.8046095371246,
+        "n_shots_requested": 200,
+        "n_shots_received": 200,
+        "chi": 128,
+        "precision": 64,
+        "noisy": false,
+        "config_dump": {
+          "type": "HeliosConfig",
+          "system_name": "Helios-2E",
+          "emulator_config": {
+            "n_qubits": null,
+            "simulator": {
+              "type": "MatrixProductStateSimulator",
+              "seed": null,
+              "backend": "auto",
+              "precision": 64,
+              "chi": 128,
+              "truncation_fidelity": null,
+              "zero_threshold": null
+            },
+            "error_model": {
+              "type": "NoErrorModel",
+              "seed": null
+            },
+            "runtime": {
+              "type": "HeliosRuntime",
+              "seed": null
+            }
+          },
+          "max_cost": null,
+          "attempt_batching": false,
+          "batch_id": null,
+          "max_batch_cost": null,
+          "options": null
+        }
+      },
+      "eval_vs_exact_ffsim": {
+        "n_shots": 200,
+        "n_valid_sector": 200,
+        "valid_sector_rate": 1.0,
+        "total_n_conservation_rate": 1.0,
+        "raw_metrics": {
+          "count": 200,
+          "unique_dets": 90,
+          "p_hf_empirical": 0.27,
+          "marginal_max_abs_err": 0.04093351851450233,
+          "marginal_l2_err": 0.08738417302682025,
+          "marginal_active_rms_zscore": 0.7794262934819666,
+          "marginal_active_max_zscore": 1.7478352838835016,
+          "cov_max_abs_err": 0.03172306525941457,
+          "cov_frobenius_err": 0.16435008024691267,
+          "rank_tv_distance": 0.018848931810175506,
+          "rank_hist": {
+            "0": 0.27000000000000013,
+            "1": 0.24500000000000013,
+            "2": 0.30500000000000016,
+            "3": 0.14000000000000004,
+            "4": 0.04
+          },
+          "in_exact_top5000_frac": 0.995,
+          "mean_exact_prob_of_samples": 0.08465476632366904
+        },
+        "postselected_metrics": {
+          "count": 200,
+          "unique_dets": 90,
+          "p_hf_empirical": 0.27,
+          "marginal_max_abs_err": 0.04093351851450233,
+          "marginal_l2_err": 0.08738417302682025,
+          "marginal_active_rms_zscore": 0.7794262934819666,
+          "marginal_active_max_zscore": 1.7478352838835016,
+          "cov_max_abs_err": 0.03172306525941457,
+          "cov_frobenius_err": 0.16435008024691267,
+          "rank_tv_distance": 0.018848931810175506,
+          "rank_hist": {
+            "0": 0.27000000000000013,
+            "1": 0.24500000000000013,
+            "2": 0.30500000000000016,
+            "3": 0.14000000000000004,
+            "4": 0.04
+          },
+          "in_exact_top5000_frac": 0.995,
+          "mean_exact_prob_of_samples": 0.08465476632366904
+        }
+      }
+    },
+    {
+      "label": "noiseless_chi256",
+      "mode": "noiseless",
+      "chi": 256,
+      "job": {
+        "job_id": "9c885fef-8ebd-42f1-a36a-4567f6731611",
+        "status": "JobStatusEnum.COMPLETED",
+        "cost_hqc": 128.68,
+        "wall_s": 3243.865335226059,
+        "n_shots_requested": 200,
+        "n_shots_received": 200,
+        "chi": 256,
+        "precision": 64,
+        "noisy": false,
+        "config_dump": {
+          "type": "HeliosConfig",
+          "system_name": "Helios-2E",
+          "emulator_config": {
+            "n_qubits": null,
+            "simulator": {
+              "type": "MatrixProductStateSimulator",
+              "seed": null,
+              "backend": "auto",
+              "precision": 64,
+              "chi": 256,
+              "truncation_fidelity": null,
+              "zero_threshold": null
+            },
+            "error_model": {
+              "type": "NoErrorModel",
+              "seed": null
+            },
+            "runtime": {
+              "type": "HeliosRuntime",
+              "seed": null
+            }
+          },
+          "max_cost": null,
+          "attempt_batching": false,
+          "batch_id": null,
+          "max_batch_cost": null,
+          "options": null
+        }
+      },
+      "eval_vs_exact_ffsim": {
+        "n_shots": 200,
+        "n_valid_sector": 200,
+        "valid_sector_rate": 1.0,
+        "total_n_conservation_rate": 1.0,
+        "raw_metrics": {
+          "count": 200,
+          "unique_dets": 79,
+          "p_hf_empirical": 0.3,
+          "marginal_max_abs_err": 0.03561178817458607,
+          "marginal_l2_err": 0.07342665102926713,
+          "marginal_active_rms_zscore": 0.7246074556141494,
+          "marginal_active_max_zscore": 1.8000173279255443,
+          "cov_max_abs_err": 0.04097902262735411,
+          "cov_frobenius_err": 0.18702532468125177,
+          "rank_tv_distance": 0.06934284394070091,
+          "rank_hist": {
+            "0": 0.30000000000000016,
+            "1": 0.28000000000000014,
+            "2": 0.23500000000000013,
+            "3": 0.12500000000000003,
+            "4": 0.05499999999999999,
+            "5": 0.005
+          },
+          "in_exact_top5000_frac": 0.995,
+          "mean_exact_prob_of_samples": 0.09360294186945688
+        },
+        "postselected_metrics": {
+          "count": 200,
+          "unique_dets": 79,
+          "p_hf_empirical": 0.3,
+          "marginal_max_abs_err": 0.03561178817458607,
+          "marginal_l2_err": 0.07342665102926713,
+          "marginal_active_rms_zscore": 0.7246074556141494,
+          "marginal_active_max_zscore": 1.8000173279255443,
+          "cov_max_abs_err": 0.04097902262735411,
+          "cov_frobenius_err": 0.18702532468125177,
+          "rank_tv_distance": 0.06934284394070091,
+          "rank_hist": {
+            "0": 0.30000000000000016,
+            "1": 0.28000000000000014,
+            "2": 0.23500000000000013,
+            "3": 0.12500000000000003,
+            "4": 0.05499999999999999,
+            "5": 0.005
+          },
+          "in_exact_top5000_frac": 0.995,
+          "mean_exact_prob_of_samples": 0.09360294186945688
+        }
+      }
+    },
+    {
+      "label": "qsystem_noisy_chi128",
+      "mode": "qsystem_noisy",
+      "chi": 128,
+      "job": {
+        "job_id": "86a76960-811d-4604-a9d7-31cb1c679a3c",
+        "status": "JobStatusEnum.COMPLETED",
+        "cost_hqc": 128.68,
+        "wall_s": 3983.2787594795227,
+        "n_shots_requested": 200,
+        "n_shots_received": 200,
+        "chi": 128,
+        "precision": 64,
+        "noisy": true,
+        "config_dump": {
+          "type": "HeliosConfig",
+          "system_name": "Helios-2E",
+          "emulator_config": {
+            "n_qubits": null,
+            "simulator": {
+              "type": "MatrixProductStateSimulator",
+              "seed": null,
+              "backend": "auto",
+              "precision": 64,
+              "chi": 128,
+              "truncation_fidelity": null,
+              "zero_threshold": null
+            },
+            "error_model": {
+              "type": "QSystemErrorModel",
+              "seed": null,
+              "name": "alpha"
+            },
+            "runtime": {
+              "type": "HeliosRuntime",
+              "seed": null
+            }
+          },
+          "max_cost": null,
+          "attempt_batching": false,
+          "batch_id": null,
+          "max_batch_cost": null,
+          "options": null
+        }
+      },
+      "eval_vs_exact_ffsim": {
+        "n_shots": 200,
+        "n_valid_sector": 174,
+        "valid_sector_rate": 0.87,
+        "total_n_conservation_rate": 0.87,
+        "raw_metrics": {
+          "count": 200,
+          "unique_dets": 107,
+          "p_hf_empirical": 0.24,
+          "marginal_max_abs_err": 0.049051665682097095,
+          "marginal_l2_err": 0.10082902752080158,
+          "marginal_active_rms_zscore": 1.1029540747961788,
+          "marginal_active_max_zscore": 3.154705584623183,
+          "cov_max_abs_err": 0.04164739845186572,
+          "cov_frobenius_err": 0.18661930914621394,
+          "rank_tv_distance": 0.038818776976389885,
+          "rank_hist": {
+            "0": 0.27000000000000013,
+            "1": 0.2650000000000001,
+            "2": 0.27000000000000013,
+            "3": 0.14000000000000004,
+            "4": 0.05499999999999999
+          },
+          "in_exact_top5000_frac": 0.87,
+          "mean_exact_prob_of_samples": 0.07511443382330944
+        },
+        "postselected_metrics": {
+          "count": 174,
+          "unique_dets": 81,
+          "p_hf_empirical": 0.27586206896551724,
+          "marginal_max_abs_err": 0.04840003595535247,
+          "marginal_l2_err": 0.10723757256888865,
+          "marginal_active_rms_zscore": 0.9667911489127684,
+          "marginal_active_max_zscore": 1.7703333088894613,
+          "cov_max_abs_err": 0.030324827072669217,
+          "cov_frobenius_err": 0.1911063494705672,
+          "rank_tv_distance": 0.02787358590634021,
+          "rank_hist": {
+            "0": 0.275862068965517,
+            "1": 0.2528735632183906,
+            "2": 0.275862068965517,
+            "3": 0.13793103448275854,
+            "4": 0.05747126436781609
+          },
+          "in_exact_top5000_frac": 1.0,
+          "mean_exact_prob_of_samples": 0.08633842968196487
+        }
+      }
+    }
+  ],
+  "shots_npz": "results\\fe2s2_swarm\\m2_helios2e_chi_ladder_shots.npz",
+  "resource_ledger": {
+    "real_qpu_submissions": 0,
+    "emulator_system": "Helios-2E",
+    "total_emulator_shots": 1400,
+    "total_emulator_hqc": 900.7600000000002
+  }
+}

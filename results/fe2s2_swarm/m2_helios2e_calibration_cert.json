@@ -1,0 +1,455 @@
+{
+  "schema": "fe2s2-m2-helios2e-calibration-cert/1",
+  "timestamp_utc": "2026-11-27T06:44:38.384234+00:00",
+  "lane": "deployable",
+  "device_verified": "Helios-2E (emulator) + Helios-2SC (syntax checker)",
+  "real_qpu_submissions": 0,
+  "recommended_production_config": {
+    "config_class": "qnexus.models.HeliosConfig",
+    "system_name": "Helios-2E",
+    "program_format": "QIR QIRProfile.BASE binary bitcode (native RZZ preserved; strip unused __quantum__qis__read_result__body)",
+    "simulator": "MatrixProductStateSimulator(backend='auto', precision=64, chi=128)",
+    "seeds_must_be_none": true,
+    "result_parser": "Chunk-aware QIRResult v2.1 TSV de-duplicator (strips 1 replay-duplicate chunk[0][0] header shot in chunks k>=1)",
+    "converged_chi_40q": 128,
+    "sector_conservation_threshold_chi": 64
+  },
+  "qir_stats": {
+    "n_qubits": 40,
+    "n_bits": 40,
+    "n_gates": 868,
+    "n_2qb_gates": 228,
+    "n_rzz": 228,
+    "n_cx": 0,
+    "depth": 69,
+    "depth_2qb": 30,
+    "qir_sha256": "2dace759af41bd6572529b098f3d1c9845ddea11f28dc1f9d6f2a7902c3a33ef",
+    "qir_bytes": 15392
+  },
+  "helios2sc": {
+    "job_id": "79a0fa46-015f-4e8d-b928-9f258f1af8d3",
+    "status": "JobStatusEnum.COMPLETED",
+    "cost_10_shots": 12.0,
+    "wall_s": 7.68785548210144,
+    "config_dump": {
+      "type": "HeliosConfig",
+      "system_name": "Helios-2SC",
+      "emulator_config": null,
+      "max_cost": null,
+      "attempt_batching": false,
+      "batch_id": null,
+      "max_batch_cost": null,
+      "options": null
+    }
+  },
+  "exact_ffsim_reference": {
+    "fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+    "basis_identity": {
+      "schema": "orbital-basis/1",
+      "source_fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+      "transformation_sha256": "2451be27c38f00bc6be90a4db46e378b07b5659136a18d4ddb6410d9f6a029c9",
+      "norb": 20,
+      "nelec": [
+        15,
+        15
+      ],
+      "encoding": "pyscf-alpha-first/lsb-orbital/1",
+      "id": "5819fd736f5b4ad8f5b2dea5a6f18bcc90cabd13cb51075ae6737182ad250b98"
+    },
+    "energy_eh": -115.26724020692214,
+    "s2": 2.2013379264346115e-31,
+    "p_hf": 0.28452211258248555,
+    "entropy_nats": 4.72633943898008,
+    "rank_probs": {
+      "0": 0.28452211258248555,
+      "1": 0.2419342864967371,
+      "2": 0.2905068003493445,
+      "3": 0.1387099813437432,
+      "4": 0.040536955183129976,
+      "5": 0.0036638017969467494,
+      "6": 0.00012606224761333787
+    },
+    "ideal_sqd_mean_eh": -116.0182596022072,
+    "ideal_sqd_std_eh": 0.017932360968921035
+  },
+  "rows": [
+    {
+      "label": "noiseless_chi8",
+      "mode": "noiseless",
+      "chi": 8,
+      "job_id": "f78a9814-4744-4a13-a5eb-6d177a0dda52",
+      "status": "JobStatusEnum.COMPLETED",
+      "cost_hqc": 128.68,
+      "wall_s": 1.1790754795074463,
+      "n_shots_received": 200,
+      "valid_sector_rate": 0.995,
+      "frozen_core_ed_survival": 0.995,
+      "in_exact_top5000_frac": 0.995,
+      "marginal_max_abs_err": 0.07516318243545195,
+      "marginal_active_rms_zscore": 1.1425751540406266,
+      "cov_frobenius_err": 0.17652784810021974,
+      "rank_tv_distance": 0.08487979912383091,
+      "p_hf_empirical": 0.31,
+      "sqd_dim": 233,
+      "sqd_energy_eh": -116.00393520340793,
+      "sqd_s2": 8.712391979765786e-16,
+      "sqd_residual_eh": 6.419579012942451e-09,
+      "sqd_gate_passed": true,
+      "sqd_sector_only_energy_eh": -116.00393520340793,
+      "config_dump": {
+        "type": "HeliosConfig",
+        "system_name": "Helios-2E",
+        "emulator_config": {
+          "n_qubits": null,
+          "simulator": {
+            "type": "MatrixProductStateSimulator",
+            "seed": null,
+            "backend": "auto",
+            "precision": 64,
+            "chi": 8,
+            "truncation_fidelity": null,
+            "zero_threshold": null
+          },
+          "error_model": {
+            "type": "NoErrorModel",
+            "seed": null
+          },
+          "runtime": {
+            "type": "HeliosRuntime",
+            "seed": null
+          }
+        },
+        "max_cost": null,
+        "attempt_batching": false,
+        "batch_id": null,
+        "max_batch_cost": null,
+        "options": null
+      }
+    },
+    {
+      "label": "noiseless_chi16",
+      "mode": "noiseless",
+      "chi": 16,
+      "job_id": "6285c5c3-4973-401c-85ca-6eb5d28e9071",
+      "status": "JobStatusEnum.COMPLETED",
+      "cost_hqc": 128.68,
+      "wall_s": 1.9301319122314453,
+      "n_shots_received": 200,
+      "valid_sector_rate": 0.995,
+      "frozen_core_ed_survival": 0.995,
+      "in_exact_top5000_frac": 0.98,
+      "marginal_max_abs_err": 0.04406648148549758,
+      "marginal_active_rms_zscore": 0.8943295554276744,
+      "cov_frobenius_err": 0.16400665969856035,
+      "rank_tv_distance": 0.06487979912383088,
+      "p_hf_empirical": 0.32,
+      "sqd_dim": 274,
+      "sqd_energy_eh": -115.94858819464974,
+      "sqd_s2": 1.5488658336765138e-16,
+      "sqd_residual_eh": 5.8243919590049344e-09,
+      "sqd_gate_passed": true,
+      "sqd_sector_only_energy_eh": -115.94858819464974,
+      "config_dump": {
+        "type": "HeliosConfig",
+        "system_name": "Helios-2E",
+        "emulator_config": {
+          "n_qubits": null,
+          "simulator": {
+            "type": "MatrixProductStateSimulator",
+            "seed": null,
+            "backend": "auto",
+            "precision": 64,
+            "chi": 16,
+            "truncation_fidelity": null,
+            "zero_threshold": null
+          },
+          "error_model": {
+            "type": "NoErrorModel",
+            "seed": null
+          },
+          "runtime": {
+            "type": "HeliosRuntime",
+            "seed": null
+          }
+        },
+        "max_cost": null,
+        "attempt_batching": false,
+        "batch_id": null,
+        "max_batch_cost": null,
+        "options": null
+      }
+    },
+    {
+      "label": "noiseless_chi32",
+      "mode": "noiseless",
+      "chi": 32,
+      "job_id": "abd2fd28-63a3-4954-b4dd-6d57a61593d3",
+      "status": "JobStatusEnum.COMPLETED",
+      "cost_hqc": 128.68,
+      "wall_s": 554.0052871704102,
+      "n_shots_received": 200,
+      "valid_sector_rate": 1.0,
+      "frozen_core_ed_survival": 1.0,
+      "in_exact_top5000_frac": 1.0,
+      "marginal_max_abs_err": 0.0470565639021823,
+      "marginal_active_rms_zscore": 0.9929987359491329,
+      "cov_frobenius_err": 0.17961525223206792,
+      "rank_tv_distance": 0.02487979912383086,
+      "p_hf_empirical": 0.3,
+      "sqd_dim": 411,
+      "sqd_energy_eh": -116.00419843049768,
+      "sqd_s2": 1.6556477177961567e-15,
+      "sqd_residual_eh": 5.083984122611658e-09,
+      "sqd_gate_passed": true,
+      "sqd_sector_only_energy_eh": -116.00419843049768,
+      "config_dump": {
+        "type": "HeliosConfig",
+        "system_name": "Helios-2E",
+        "emulator_config": {
+          "n_qubits": null,
+          "simulator": {
+            "type": "MatrixProductStateSimulator",
+            "seed": null,
+            "backend": "auto",
+            "precision": 64,
+            "chi": 32,
+            "truncation_fidelity": null,
+            "zero_threshold": null
+          },
+          "error_model": {
+            "type": "NoErrorModel",
+            "seed": null
+          },
+          "runtime": {
+            "type": "HeliosRuntime",
+            "seed": null
+          }
+        },
+        "max_cost": null,
+        "attempt_batching": false,
+        "batch_id": null,
+        "max_batch_cost": null,
+        "options": null
+      }
+    },
+    {
+      "label": "noiseless_chi64",
+      "mode": "noiseless",
+      "chi": 64,
+      "job_id": "ffb32203-b4bc-4b5b-bf74-9990e2f13a88",
+      "status": "JobStatusEnum.COMPLETED",
+      "cost_hqc": 128.68,
+      "wall_s": 554.7517139911652,
+      "n_shots_received": 200,
+      "valid_sector_rate": 1.0,
+      "frozen_core_ed_survival": 1.0,
+      "in_exact_top5000_frac": 0.97,
+      "marginal_max_abs_err": 0.0679434360978177,
+      "marginal_active_rms_zscore": 1.0304369831289852,
+      "cov_frobenius_err": 0.19072158803883807,
+      "rank_tv_distance": 0.049940932234384616,
+      "p_hf_empirical": 0.295,
+      "sqd_dim": 442,
+      "sqd_energy_eh": -116.00637581511968,
+      "sqd_s2": 1.3398219338399802e-15,
+      "sqd_residual_eh": 4.933911887363176e-09,
+      "sqd_gate_passed": true,
+      "sqd_sector_only_energy_eh": -116.00637581511968,
+      "config_dump": {
+        "type": "HeliosConfig",
+        "system_name": "Helios-2E",
+        "emulator_config": {
+          "n_qubits": null,
+          "simulator": {
+            "type": "MatrixProductStateSimulator",
+            "seed": null,
+            "backend": "auto",
+            "precision": 64,
+            "chi": 64,
+            "truncation_fidelity": null,
+            "zero_threshold": null
+          },
+          "error_model": {
+            "type": "NoErrorModel",
+            "seed": null
+          },
+          "runtime": {
+            "type": "HeliosRuntime",
+            "seed": null
+          }
+        },
+        "max_cost": null,
+        "attempt_batching": false,
+        "batch_id": null,
+        "max_batch_cost": null,
+        "options": null
+      }
+    },
+    {
+      "label": "noiseless_chi128",
+      "mode": "noiseless",
+      "chi": 128,
+      "job_id": "c024031a-806d-4c61-bff6-920826fa6f3b",
+      "status": "JobStatusEnum.COMPLETED",
+      "cost_hqc": 128.68,
+      "wall_s": 750.8046095371246,
+      "n_shots_received": 200,
+      "valid_sector_rate": 1.0,
+      "frozen_core_ed_survival": 1.0,
+      "in_exact_top5000_frac": 0.995,
+      "marginal_max_abs_err": 0.04093351851450233,
+      "marginal_active_rms_zscore": 0.7794262934819666,
+      "cov_frobenius_err": 0.16435008024691267,
+      "rank_tv_distance": 0.018848931810175506,
+      "p_hf_empirical": 0.27,
+      "sqd_dim": 325,
+      "sqd_energy_eh": -116.02076654292728,
+      "sqd_s2": 1.4529930272019202e-15,
+      "sqd_residual_eh": 6.850022283414968e-09,
+      "sqd_gate_passed": true,
+      "sqd_sector_only_energy_eh": -116.02076654292728,
+      "config_dump": {
+        "type": "HeliosConfig",
+        "system_name": "Helios-2E",
+        "emulator_config": {
+          "n_qubits": null,
+          "simulator": {
+            "type": "MatrixProductStateSimulator",
+            "seed": null,
+            "backend": "auto",
+            "precision": 64,
+            "chi": 128,
+            "truncation_fidelity": null,
+            "zero_threshold": null
+          },
+          "error_model": {
+            "type": "NoErrorModel",
+            "seed": null
+          },
+          "runtime": {
+            "type": "HeliosRuntime",
+            "seed": null
+          }
+        },
+        "max_cost": null,
+        "attempt_batching": false,
+        "batch_id": null,
+        "max_batch_cost": null,
+        "options": null
+      }
+    },
+    {
+      "label": "noiseless_chi256",
+      "mode": "noiseless",
+      "chi": 256,
+      "job_id": "9c885fef-8ebd-42f1-a36a-4567f6731611",
+      "status": "JobStatusEnum.COMPLETED",
+      "cost_hqc": 128.68,
+      "wall_s": 3243.865335226059,
+      "n_shots_received": 200,
+      "valid_sector_rate": 1.0,
+      "frozen_core_ed_survival": 1.0,
+      "in_exact_top5000_frac": 0.995,
+      "marginal_max_abs_err": 0.03561178817458607,
+      "marginal_active_rms_zscore": 0.7246074556141494,
+      "cov_frobenius_err": 0.18702532468125177,
+      "rank_tv_distance": 0.06934284394070091,
+      "p_hf_empirical": 0.3,
+      "sqd_dim": 273,
+      "sqd_energy_eh": -116.0039922511012,
+      "sqd_s2": 1.257612156619162e-15,
+      "sqd_residual_eh": 8.441366694146889e-09,
+      "sqd_gate_passed": true,
+      "sqd_sector_only_energy_eh": -116.0039922511012,
+      "config_dump": {
+        "type": "HeliosConfig",
+        "system_name": "Helios-2E",
+        "emulator_config": {
+          "n_qubits": null,
+          "simulator": {
+            "type": "MatrixProductStateSimulator",
+            "seed": null,
+            "backend": "auto",
+            "precision": 64,
+            "chi": 256,
+            "truncation_fidelity": null,
+            "zero_threshold": null
+          },
+          "error_model": {
+            "type": "NoErrorModel",
+            "seed": null
+          },
+          "runtime": {
+            "type": "HeliosRuntime",
+            "seed": null
+          }
+        },
+        "max_cost": null,
+        "attempt_batching": false,
+        "batch_id": null,
+        "max_batch_cost": null,
+        "options": null
+      }
+    },
+    {
+      "label": "qsystem_noisy_chi128",
+      "mode": "qsystem_noisy",
+      "chi": 128,
+      "job_id": "86a76960-811d-4604-a9d7-31cb1c679a3c",
+      "status": "JobStatusEnum.COMPLETED",
+      "cost_hqc": 128.68,
+      "wall_s": 3983.2787594795227,
+      "n_shots_received": 200,
+      "valid_sector_rate": 0.87,
+      "frozen_core_ed_survival": 0.87,
+      "in_exact_top5000_frac": 1.0,
+      "marginal_max_abs_err": 0.04840003595535247,
+      "marginal_active_rms_zscore": 0.9667911489127684,
+      "cov_frobenius_err": 0.1911063494705672,
+      "rank_tv_distance": 0.02787358590634021,
+      "p_hf_empirical": 0.27586206896551724,
+      "sqd_dim": 321,
+      "sqd_energy_eh": -116.00391287878237,
+      "sqd_s2": 1.3560700286820678e-15,
+      "sqd_residual_eh": 5.63966205996447e-09,
+      "sqd_gate_passed": true,
+      "sqd_sector_only_energy_eh": -116.00391287878237,
+      "config_dump": {
+        "type": "HeliosConfig",
+        "system_name": "Helios-2E",
+        "emulator_config": {
+          "n_qubits": null,
+          "simulator": {
+            "type": "MatrixProductStateSimulator",
+            "seed": null,
+            "backend": "auto",
+            "precision": 64,
+            "chi": 128,
+            "truncation_fidelity": null,
+            "zero_threshold": null
+          },
+          "error_model": {
+            "type": "QSystemErrorModel",
+            "seed": null,
+            "name": "alpha"
+          },
+          "runtime": {
+            "type": "HeliosRuntime",
+            "seed": null
+          }
+        },
+        "max_cost": null,
+        "attempt_batching": false,
+        "batch_id": null,
+        "max_batch_cost": null,
+        "options": null
+      }
+    }
+  ],
+  "resource_ledger": {
+    "real_qpu_submissions": 0,
+    "emulator_system": "Helios-2E",
+    "total_emulator_shots": 1400,
+    "total_emulator_hqc": 900.7600000000002
+  }
+}

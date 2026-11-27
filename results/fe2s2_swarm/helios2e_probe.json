@@ -1,0 +1,299 @@
+{
+  "schema": "helios2e-probe/1",
+  "timestamp_utc": "2026-11-27T04:25:44.746635+00:00",
+  "qnexus_version": "0.46.0",
+  "guppylang_version": "0.21.16",
+  "hugr_version": "0.16.0",
+  "pytket_version": "2.18.1",
+  "known_nexus_helios_emulators": null,
+  "devices": {
+    "Helios-2E": {
+      "backend_name": "Quantinuum",
+      "device_name": "Helios-2E",
+      "nexus_hosted": false,
+      "stored_backend_info": {
+        "name": "EmulatorEnabledQuantinuumBackend",
+        "device_name": "Helios-2E",
+        "version": "0.59.3",
+        "device": {
+          "nodes": [],
+          "edges": [],
+          "n_nodes": 98,
+          "fully_connected": true
+        },
+        "gate_set": [
+          "Measure",
+          "Reset",
+          "PhasedX",
+          "Barrier",
+          "ZZMax",
+          "ZZPhase",
+          "WASM",
+          "SetBits",
+          "CopyBits",
+          "RangePredicate",
+          "ExplicitPredicate",
+          "ExplicitModifier",
+          "MultiBit",
+          "Rz",
+          "TK2",
+          "ClExpr",
+          "RNGSeed",
+          "RNGBound",
+          "RNGIndex",
+          "RNGNum",
+          "JobShotNum"
+        ],
+        "n_cl_reg": 4000,
+        "supports_fast_feedforward": true,
+        "supports_reset": true,
+        "supports_midcircuit_measurement": true,
+        "misc": {
+          "batching": true,
+          "connectivity": "all-to-all",
+          "max_classical_register_width": 63,
+          "max_n_shots": 10000,
+          "n_gate_zones": "5",
+          "n_qubits_stb": 20,
+          "n_qubits_sv": 20,
+          "supported_languages": [
+            "OPENQASM 2.0",
+            "QIR 1.0",
+            "HUGR-LLVM 0.1",
+            "QIS 1.0"
+          ],
+          "system_type": "emulator",
+          "wasm": true
+        }
+      }
+    },
+    "Helios-2SC": {
+      "backend_name": "Quantinuum",
+      "device_name": "Helios-2SC",
+      "nexus_hosted": false,
+      "stored_backend_info": {
+        "name": "EmulatorEnabledQuantinuumBackend",
+        "device_name": "Helios-2SC",
+        "version": "0.59.3",
+        "device": {
+          "nodes": [],
+          "edges": [],
+          "n_nodes": 98,
+          "fully_connected": true
+        },
+        "gate_set": [
+          "Measure",
+          "Reset",
+          "PhasedX",
+          "Barrier",
+          "ZZMax",
+          "ZZPhase",
+          "WASM",
+          "SetBits",
+          "CopyBits",
+          "RangePredicate",
+          "ExplicitPredicate",
+          "ExplicitModifier",
+          "MultiBit",
+          "Rz",
+          "TK2",
+          "ClExpr",
+          "RNGSeed",
+          "RNGBound",
+          "RNGIndex",
+          "RNGNum",
+          "JobShotNum"
+        ],
+        "n_cl_reg": 4000,
+        "supports_fast_feedforward": true,
+        "supports_reset": true,
+        "supports_midcircuit_measurement": true,
+        "misc": {
+          "connectivity": "all-to-all",
+          "max_classical_register_width": 63,
+          "max_n_shots": 10000,
+          "supported_languages": [
+            "OPENQASM 2.0",
+            "QIR 1.0",
+            "HUGR-LLVM 0.1",
+            "QIS 1.0"
+          ],
+          "system_type": "emulator",
+          "wasm": true
+        }
+      }
+    }
+  },
+  "config_checks": {
+    "HeliosConfig_Helios2E_MPS_chi64_NoError": {
+      "ok": true,
+      "dump": {
+        "type": "HeliosConfig",
+        "system_name": "Helios-2E",
+        "emulator_config": {
+          "n_qubits": null,
+          "simulator": {
+            "type": "MatrixProductStateSimulator",
+            "seed": null,
+            "backend": "auto",
+            "precision": 64,
+            "chi": 64,
+            "truncation_fidelity": null,
+            "zero_threshold": null
+          },
+          "error_model": {
+            "type": "NoErrorModel",
+            "seed": null
+          },
+          "runtime": {
+            "type": "HeliosRuntime",
+            "seed": null
+          }
+        },
+        "max_cost": null,
+        "attempt_batching": false,
+        "batch_id": null,
+        "max_batch_cost": null,
+        "options": null
+      }
+    },
+    "HeliosConfig_Helios2E_MPS_chi256_QSystemError": {
+      "ok": true,
+      "dump": {
+        "type": "HeliosConfig",
+        "system_name": "Helios-2E",
+        "emulator_config": {
+          "n_qubits": null,
+          "simulator": {
+            "type": "MatrixProductStateSimulator",
+            "seed": null,
+            "backend": "auto",
+            "precision": 64,
+            "chi": 256,
+            "truncation_fidelity": null,
+            "zero_threshold": null
+          },
+          "error_model": {
+            "type": "QSystemErrorModel",
+            "seed": null,
+            "name": "alpha"
+          },
+          "runtime": {
+            "type": "HeliosRuntime",
+            "seed": null
+          }
+        },
+        "max_cost": null,
+        "attempt_batching": false,
+        "batch_id": null,
+        "max_batch_cost": null,
+        "options": null
+      }
+    },
+    "HeliosConfig_Helios2E_MPS_chi512_NoError": {
+      "ok": true,
+      "dump": {
+        "type": "HeliosConfig",
+        "system_name": "Helios-2E",
+        "emulator_config": {
+          "n_qubits": null,
+          "simulator": {
+            "type": "MatrixProductStateSimulator",
+            "seed": null,
+            "backend": "auto",
+            "precision": 64,
+            "chi": 512,
+            "truncation_fidelity": null,
+            "zero_threshold": null
+          },
+          "error_model": {
+            "type": "NoErrorModel",
+            "seed": null
+          },
+          "runtime": {
+            "type": "HeliosRuntime",
+            "seed": null
+          }
+        },
+        "max_cost": null,
+        "attempt_batching": false,
+        "batch_id": null,
+        "max_batch_cost": null,
+        "options": null
+      }
+    },
+    "HeliosConfig_Helios2SC": {
+      "ok": true,
+      "dump": {
+        "type": "HeliosConfig",
+        "system_name": "Helios-2SC",
+        "emulator_config": null,
+        "max_cost": null,
+        "attempt_batching": false,
+        "batch_id": null,
+        "max_batch_cost": null,
+        "options": null
+      }
+    },
+    "QuantinuumConfig_Helios2E_default": {
+      "ok": true,
+      "dump": {
+        "type": "QuantinuumConfig",
+        "device_name": "Helios-2E",
+        "simulator": "state-vector",
+        "machine_debug": false,
+        "attempt_batching": false,
+        "batch_id": null,
+        "allow_implicit_swaps": true,
+        "postprocess": false,
+        "noisy_simulation": true,
+        "target_2qb_gate": null,
+        "user_group": null,
+        "max_batch_cost": null,
+        "compiler_options": null,
+        "no_opt": true,
+        "allow_2q_gate_rebase": false,
+        "leakage_detection": false,
+        "simplify_initial": false,
+        "max_cost": null,
+        "error_params": null
+      }
+    }
+  },
+  "probes": {
+    "hugr_ref_id": "1cda84a1-ebed-4aca-9d8e-b048421cb46a",
+    "cost_Helios-2E": {
+      "ok": false,
+      "error": "ResourceCreateFailed: Failed to create resource with status code: 400, message: {\"message\":\"HUGR programs are only supported for Helios devices.                    Helios-2ESC is not a known Helios device.\"}"
+    },
+    "cost_Helios-2": {
+      "ok": false,
+      "error": "ResourceCreateFailed: Failed to create resource with status code: 400, message: {\"message\":\"Please use HeliosConfig to access Helios-2SC.\"}"
+    },
+    "cost_Helios-1": {
+      "ok": false,
+      "error": "ResourceCreateFailed: Failed to create resource with status code: 400, message: {\"message\":\"Please use HeliosConfig to access Helios-1SC.\"}"
+    },
+    "helios2sc": {
+      "ok": false,
+      "error": "JobError: Job errored with detail: Compile error: This HUGR version is not supported anymore. Use Guppy v1.0 and above to generate accepted HUGR files. For more information about upgrading from Guppy v0.21 to Guppy v1.0 visit https://docs.quantinuum.com/guppy/v1_migration.html. (code: CRL-1003)"
+    },
+    "helios2e_mps64_noiseless": {
+      "ok": false,
+      "error": "ResourceCreateFailed: Failed to create resource with status code: 400, message: {\"message\":\"Please specify a maximum cost when using device: Helios-2E\"}"
+    },
+    "helios2e_mps64_qsystem_noisy": {
+      "ok": false,
+      "error": "ResourceCreateFailed: Failed to create resource with status code: 400, message: {\"message\":\"Please specify a maximum cost when using device: Helios-2E\"}"
+    }
+  },
+  "resource_ledger": {
+    "real_qpu_submissions": 0,
+    "emulator_shots": 0,
+    "predicted_hqc": 0.0
+  },
+  "project": {
+    "name": "fe2s2-swarm-helios2e-calib",
+    "id": "884e6476-a776-4ea3-b3c1-025288e5ea3a"
+  }
+}
