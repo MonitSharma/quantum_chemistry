@@ -31,8 +31,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from chemistry.teacher.basis import basis_identity  # noqa: E402
 from chemistry.teacher.hamiltonian import load_fcidump, rotate  # noqa: E402
 from chemistry.teacher.package import sha256_file  # noqa: E402
-from n2_fast_qre_expand import build_heatbath_tables  # noqa: E402
-from n2_product_sci import ProductSpaceN2  # noqa: E402
 from n2_vgsqd_qre_engine import QAT_REFS, peak_rss_gib  # noqa: E402
 
 
@@ -55,73 +53,116 @@ def expand_half_strings_qre(
     target_K: int,
     *,
     norb: int = 28,
-    top_strings: int = 250,
+    top_strings: int = 350,
+    freeze_core_1s: bool = False,
 ) -> np.ndarray:
-    """Rank external alpha half-strings s' connected by singles/doubles to high-weight S_cur strings.
+    """Rank external alpha half-strings s' via Epstein-Nesbet energy-denominated PT2 scores.
 
-    Uses exact marginal weight w_s = sum_b |C[s, b]|^2 + sum_a |C[a, s]|^2 (alpha/beta symmetric)
-    and Hamiltonian integral coupling strength to select the top `target_K` half-strings.
+    Computes current diagonal orbital occupations n_q from the state C_cur and the exact
+    effective Fock operator F_{pq} = h1_{pq} + sum_r n_r (g2_{pqrr} - 0.5 g2_{prrq}) with
+    orbital energies eps_p = F_{pp}. Every single (p -> a) and double (p<q -> a<b) excitation
+    is weighted by its physical EN-PT2 denominator 1 / max(dE, 0.15), preventing high-energy
+    1s core excitations (dE ~ 20-40 Eh) from crowding out valence & dynamic correlation.
     Strictly deployable (uses ONLY current state C_cur and Hamiltonian h1, g2).
     """
     existing = set(S_cur.tolist())
-    # Symmetric marginal weight per half-string
     pa = np.einsum("ij,ij->i", C_cur, C_cur)
     pb = np.einsum("ij,ij->j", C_cur, C_cur)
     marg = 0.5 * (pa + pb)
     top_idx = np.argsort(-marg)[: min(top_strings, len(S_cur))]
 
-    # Precompute 1-body + effective Fock coupling and top same-spin/opposite-spin 2-body norms
-    h1_abs = np.abs(h1)
-    # Effective single coupling strength |h1[a,p]| + sum_r |g2[a,p,r,r]|
-    j_sum = np.einsum("aprr->ap", np.abs(g2))
-    single_score = h1_abs + 0.25 * j_sum
+    # Current state diagonal spin-summed orbital occupations n_q in [0, 2]
+    occ_n = np.zeros(norb, dtype=np.float64)
+    for idx_s, s_val in enumerate(S_cur.tolist()):
+        w = float(marg[idx_s])
+        if w < 1e-12:
+            continue
+        x = s_val
+        while x:
+            lsb = x & -x
+            p = lsb.bit_length() - 1
+            occ_n[p] += 2.0 * w
+            x ^= lsb
 
-    # For doubles p<q -> a<b, precompute top (a,b) by |g2[p,a,q,b]| + |g2[p,a,q,b]-g2[p,b,q,a]|
+    # Effective Fock matrix & orbital energies eps_p
+    F = h1 + np.einsum("r,pqrr->pq", occ_n, g2) - 0.5 * np.einsum("r,prrq->pq", occ_n, g2)
+    eps = np.diag(F)
+    core_mask = {0, 15} if freeze_core_1s else set()
+
+    # Exact opposite-spin double-excitation PT2 strength for single half-string move (p -> a):
+    # Adding s' = s_{p->a} enables opposite-spin doubles (p_a -> a_a, q_b -> b_b) for every occupied q and virtual b!
+    occ_w = np.clip(occ_n * 0.5, 0.0, 1.0)
+    vir_w = np.clip(1.0 - occ_w, 0.0, 1.0)
+    dE_1 = np.maximum(eps[None, :] - eps[:, None], 0.15)  # dE_1[p, a] = eps_a - eps_p
+    # Precompute opposite-spin double marginal PT2 weight per (p, a):
+    # sum_{q,b} occ_w[q] * vir_w[b] * g2[p,a,q,b]^2 / (dE_1[p,a] + dE_1[q,b])
+    g2_sq = g2 * g2
+    opp_double_pt2 = np.zeros((norb, norb), dtype=np.float64)
+    for p in range(norb):
+        for a in range(norb):
+            if a == p:
+                continue
+            denom = dE_1[p, a] + dE_1  # shape (norb, norb) for (q, b)
+            opp_double_pt2[p, a] = float(
+                np.sum((occ_w[:, None] * vir_w[None, :]) * g2_sq[p, a, :, :] / denom)
+            )
+    # Single-excitation PT2 weight per (p, a): F[a,p]^2 / dE_1[p,a] + pair-double K_{pa}^2 / (2 dE_1[p,a])
+    k_pa = np.einsum("papa->pa", g2)
+    single_pt2 = (F.T * F.T) / dE_1 + (k_pa * k_pa) / (2.0 * dE_1) + 2.0 * opp_double_pt2
+
+    # Same-spin double excitations p<q -> a<b weighted by EN denominator 1 / max(eps_a + eps_b - eps_p - eps_q, 0.25)
     pair_top: dict[tuple[int, int], list[tuple[float, int, int]]] = {}
     for p in range(norb):
+        if p in core_mask:
+            continue
         for q in range(p + 1, norb):
-            m1 = np.abs(g2[p, :, q, :] - g2[p, :, q, :].T)
-            m2 = np.abs(g2[p, :, q, :])
-            mat = np.triu(m1 + 0.5 * m2, k=1)
-            aa, bb = np.where(mat > 1e-4)
+            if q in core_mask:
+                continue
+            m_as = g2[p, :, q, :] - g2[p, :, q, :].T
+            de2 = np.maximum((eps[:, None] + eps[None, :]) - (eps[p] + eps[q]), 0.25)
+            mat = np.triu((m_as * m_as) / de2, k=1)
+            aa, bb = np.where(mat > 1e-8)
             vals = mat[aa, bb]
-            ord_v = np.argsort(-vals)[:60]
+            ord_v = np.argsort(-vals)[:80]
             pair_top[(p, q)] = [(float(vals[k]), int(aa[k]), int(bb[k])) for k in ord_v]
-
-    # Also precompute diagonal-pair excitation strength (p -> a) via (pa|pa) exchange for pair doubles!
-    k_ex = np.sqrt(np.maximum(np.einsum("papa->pa", g2), 0.0))
 
     scores: dict[int, float] = {}
     for idx in top_idx.tolist():
         w = float(marg[idx])
-        if w < 1e-9:
+        if w < 1e-10:
             continue
         s = int(S_cur[idx])
         occ = [p for p in range(norb) if (s >> p) & 1]
         vir = [a for a in range(norb) if not ((s >> a) & 1)]
 
-        # Singles p -> a (generates both single excitations AND opposite-spin double excitations in S x S!)
+        # Singles p -> a (generates singles + ALL opposite-spin doubles in S x S!)
         for p in occ:
+            if p in core_mask:
+                continue
             for a in vir:
                 ns = (s ^ (1 << p)) | (1 << a)
                 if ns in existing:
                     continue
-                sc = w * (single_score[a, p] ** 2 + 4.0 * (k_ex[p, a] ** 2))
-                if sc > 1e-12:
+                sc = w * float(single_pt2[p, a])
+                if sc > 1e-14:
                     scores[ns] = scores.get(ns, 0.0) + sc
 
-        # Doubles p<q -> a<b (generates same-spin doubles + triples/quadruples in S x S!)
-        if w > 1e-6:
+        # Same-spin doubles p<q -> a<b (generates same-spin doubles + triples/quadruples in S x S!)
+        if w > 1e-7:
             for ii, p in enumerate(occ):
+                if p in core_mask:
+                    continue
                 for q in occ[ii + 1 :]:
+                    if q in core_mask:
+                        continue
                     for val, a, b in pair_top.get((p, q), ()):
                         if ((s >> a) & 1) or ((s >> b) & 1):
                             continue
                         ns = (s ^ (1 << p) ^ (1 << q)) | (1 << a) | (1 << b)
                         if ns in existing:
                             continue
-                        sc = w * (val * val)
-                        if sc > 1e-12:
+                        sc = w * val
+                        if sc > 1e-14:
                             scores[ns] = scores.get(ns, 0.0) + sc
 
     need = max(0, target_K - len(S_cur))
@@ -210,6 +251,8 @@ def solve_product_singlet(
 ) -> tuple[np.ndarray, dict]:
     """Solve exact spin-complete singlet ground state inside S x S (Gate 4 & Gate 5 guaranteed)."""
     t0 = time.time()
+    from n2_product_sci import ProductSpaceN2
+
     mask, mstats = (spin_complete_core_mask(S) if enforce_spin_complete else (None, None))
     P = ProductSpaceN2(h1, g2, 28, (7, 7), S, S, ecore=ecore, mask=mask)
     C0 = None

@@ -21,7 +21,10 @@ import argparse
 import hashlib
 import json
 import os
-import resource
+try:
+    import resource
+except ImportError:
+    resource = None  # Windows
 import shutil
 import sys
 import time
@@ -177,11 +180,28 @@ def save_json(path: Path, data: dict) -> None:
     os.replace(tmp, path)
 
 
+def write_fcidump_pyscf(path: str, h1: np.ndarray, g2: np.ndarray, ecore: float, orbsym: list[int], nelec: int = 14) -> None:
+    from pyscf.tools import fcidump
+
+    fcidump.from_integrals(
+        path,
+        h1,
+        g2,
+        nmo=h1.shape[0],
+        nelec=nelec,
+        nuc=ecore,
+        ms=0,
+        orbsym=[int(x) + 1 for x in orbsym],
+        tol=1e-16,
+    )
+
+
 def run_continue(args) -> int:
     run_dir = Path(args.run_dir).resolve()
     src_dir = Path(args.source_run).resolve()
     run_dir.mkdir(parents=True, exist_ok=True)
     prog_path = run_dir / "progress.json"
+    qat_direct = args.mode == "qat-direct"
 
     R = float(args.geometry)
     tag = f"{R:.2f}".replace(".", "-")
@@ -195,11 +215,8 @@ def run_continue(args) -> int:
         P = json.loads(prog_path.read_text(encoding="utf-8"))
         log("resuming existing high-M run directory")
     else:
-        # Copy source scratch, natural-orbital FCIDUMP, and no_rotation.npz (never touch source!)
-        src_fcidump = Path(S["stages"]["natural"]["fcidump"])
-        dst_fcidump = run_dir / src_fcidump.name
-        shutil.copy2(src_fcidump, dst_fcidump)
         shutil.copy2(src_dir / "no_rotation.npz", run_dir / "no_rotation.npz")
+        nos_src = [int(x) for x in np.load(run_dir / "no_rotation.npz")["orbsym"]]
 
         # Copy U transform from QAT tracker into run_dir
         u_src = np.load(args.u_npz)
@@ -208,10 +225,28 @@ def run_continue(args) -> int:
         u_dst = run_dir / "u_from_qat.npz"
         np.savez(u_dst, U_qat_to_run=U_qat_to_run, source_u_key=u_key)
 
+        src_fcidump = Path(S["stages"]["natural"]["fcidump"])
+        if qat_direct:
+            # Rotate pinned QAT FCIDUMP directly by exact orthogonal U (eliminates PySCF 3-6e-12 ERI floor!)
+            n_q, h1_q, g2_q, ecore_q = read_fcidump_pyscf(args.qat_fcidump)
+            h1_rot = U_qat_to_run.T @ h1_q @ U_qat_to_run
+            t1 = np.tensordot(g2_q, U_qat_to_run, axes=([0], [0]))
+            t2 = np.tensordot(t1, U_qat_to_run, axes=([0], [0]))
+            t3 = np.tensordot(t2, U_qat_to_run, axes=([0], [0]))
+            g2_rot = np.tensordot(t3, U_qat_to_run, axes=([0], [0]))
+            dst_fcidump = run_dir / f"n2_{tag}_qat_direct_d2h_no.fcidump"
+            write_fcidump_pyscf(str(dst_fcidump), h1_rot, g2_rot, ecore_q, nos_src, nelec=14)
+        else:
+            dst_fcidump = run_dir / src_fcidump.name
+            shutil.copy2(src_fcidump, dst_fcidump)
+
         eq_check = verify_u_equivalence(args.qat_fcidump, str(dst_fcidump), U_qat_to_run)
         log(
-            f"U equivalence verified: dh1={eq_check['max_dh1_eh']:.2e} "
+            f"U equivalence verified ({args.mode}): dh1={eq_check['max_dh1_eh']:.2e} "
             f"dg2={eq_check['max_dg2_eh']:.2e} orth={eq_check['orthogonality_err']:.2e}"
+        )
+        assert eq_check["max_dh1_eh"] < 1e-12 and eq_check["max_dg2_eh"] < 1e-12, (
+            f"Gate 1 tensor equivalence failed: {eq_check}"
         )
 
         # Copy retained MPS scratch (read-only on source!)
@@ -223,7 +258,7 @@ def run_continue(args) -> int:
 
         P = {
             "schema_version": 2,
-            "mode": "continue",
+            "mode": args.mode,
             "geometry_angstrom": R,
             "tag": tag,
             "source_run": str(src_dir),
@@ -245,6 +280,7 @@ def run_continue(args) -> int:
                     "rotation": str(run_dir / "no_rotation.npz"),
                     "u_from_qat_npz": str(u_dst),
                     "u_from_qat_sha256": sha256_file(u_dst),
+                    "qat_direct_rotated": qat_direct,
                 },
             },
             # Inherit historical ladder points (tagged with inherited=True) for full M-extrapolation curve
@@ -453,10 +489,10 @@ def run_replay(args) -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--mode", choices=["continue", "replay"], required=True)
+    ap.add_argument("--mode", choices=["continue", "qat-direct", "replay"], required=True)
     ap.add_argument("--geometry", help="Bond length in Angstroms (e.g. 2.00)")
-    ap.add_argument("--source-run", help="Finished source run dir (for continue)")
-    ap.add_argument("--u-npz", help="Path to n2_<tag>_u_transforms.npz (for continue)")
+    ap.add_argument("--source-run", help="Finished source run dir (for continue/qat-direct)")
+    ap.add_argument("--u-npz", help="Path to n2_<tag>_u_transforms.npz (for continue/qat-direct)")
     ap.add_argument("--u-key", default="U_qat_to_d2h_no", help="Key in --u-npz")
     ap.add_argument("--qat-fcidump", help="Pinned QAT tracker FCIDUMP path")
     ap.add_argument("--run-dir", required=True, help="Target run directory")
@@ -467,7 +503,7 @@ def main() -> int:
     ap.add_argument("--dmrg-dot", type=int, choices=[1, 2], default=1, help="1=1-site+ME (low RSS, fits M=6000-8000 in 1 NUMA), 2=2-site")
     args = ap.parse_args()
 
-    if args.mode == "continue":
+    if args.mode in ("continue", "qat-direct"):
         return run_continue(args)
     return run_replay(args)
 

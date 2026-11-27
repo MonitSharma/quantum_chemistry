@@ -22,7 +22,10 @@ import argparse
 import hashlib
 import json
 import os
-import resource
+try:
+    import resource
+except ImportError:
+    resource = None  # Windows
 import shutil
 import sys
 import tempfile
@@ -38,7 +41,6 @@ if not (ROOT / "chemistry").exists():
     ROOT = Path(os.environ.get("QC_REPO_ROOT", "/home/hclau/quantum_chemistry_main"))
 sys.path.insert(0, str(ROOT))
 
-from chemistry.spinsafe.sparse import SparseHamiltonian, complete, solve_sparse  # noqa: E402
 from chemistry.teacher.basis import basis_identity  # noqa: E402
 from chemistry.teacher.hamiltonian import load_fcidump, rotate  # noqa: E402
 from chemistry.teacher.package import sha256_file  # noqa: E402
@@ -93,34 +95,61 @@ def build_deployable_d2h_no_basis(
     # Rotate pinned QAT FCIDUMP directly into PySCF D2h canonical basis (no PySCF integral rebuild!)
     h1_c, g2_c = rotate(H, u_qat_to_pyscf_d2h)
 
-    tmp = tempfile.mkdtemp(prefix="n2_dep_no_")
-    try:
-        block2.Random.rand_seed(seed)
-        drv = DMRGDriver(scratch=tmp, symm_type=SymmetryTypes.SU2, n_threads=threads, stack_mem=int(4 * 2**30))
-        idx = [int(i) for i in drv.orbital_reordering(h1_c, g2_c)]
-        drv.initialize_system(n_sites=n, n_elec=14, spin=0, orb_sym=[orbsym_pyscf[i] for i in idx])
-        mpo = drv.get_qc_mpo(
-            h1e=h1_c[np.ix_(idx, idx)],
-            g2e=g2_c[np.ix_(idx, idx, idx, idx)],
-            ecore=H["ecore"],
-            iprint=0,
-        )
-        ket = drv.get_random_mps(tag="DEP", bond_dim=dmrg_M, nroots=1)
-        e_dep = float(
-            drv.dmrg(
-                mpo,
-                ket,
-                n_sweeps=10,
-                bond_dims=[dmrg_M] * 10,
-                noises=[1e-4] * 4 + [1e-5] * 4 + [0.0, 0.0],
-                thrds=[1e-7] * 10,
+    # Quick HF reference energy in canonical D2h basis to verify DMRG never traps in an excited state
+    # Lowest 7 diagonal h1[p,p] orbitals give an upper bound on HF energy
+    e_diag_ref = float(det_energy(
+        sum(1 << p for p in np.argsort(np.diag(h1_c))[:7].tolist()),
+        sum(1 << p for p in np.argsort(np.diag(h1_c))[:7].tolist()),
+        h1_c, g2_c, H["ecore"], n,
+    ))
+
+    best_e = float("inf")
+    best_pdm = None
+    for attempt in range(3):
+        tmp = tempfile.mkdtemp(prefix="n2_dep_no_")
+        try:
+            block2.Random.rand_seed(seed + 17 * attempt)
+            drv = DMRGDriver(scratch=tmp, symm_type=SymmetryTypes.SU2, n_threads=threads, stack_mem=int(6 * 2**30))
+            idx = [int(i) for i in drv.orbital_reordering(h1_c, g2_c)]
+            drv.initialize_system(n_sites=n, n_elec=14, spin=0, orb_sym=[orbsym_pyscf[i] for i in idx])
+            mpo = drv.get_qc_mpo(
+                h1e=h1_c[np.ix_(idx, idx)],
+                g2e=g2_c[np.ix_(idx, idx, idx, idx)],
+                ecore=H["ecore"],
                 iprint=0,
             )
-        )
-        inv = np.argsort(idx)
-        pdm = np.asarray(drv.get_1pdm(ket))[np.ix_(inv, inv)]
-    finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+            m1 = min(64, dmrg_M)
+            m2 = min(128, dmrg_M)
+            ket = drv.get_random_mps(tag="DEP", bond_dim=m1, nroots=1)
+            # Robust 3-stage warm-up ladder with strong initial noise prevents excited-state trapping!
+            bdims = [m1] * 4 + [m2] * 4 + [dmrg_M] * 6
+            noises = [1e-3, 1e-3, 5e-4, 1e-4, 1e-4, 5e-5, 1e-5, 1e-5, 1e-5, 1e-6, 1e-6, 0.0, 0.0, 0.0]
+            thrds = [1e-6] * 4 + [1e-7] * 4 + [1e-8] * 6
+            e_try = float(
+                drv.dmrg(
+                    mpo,
+                    ket,
+                    n_sweeps=len(bdims),
+                    bond_dims=bdims,
+                    noises=noises,
+                    thrds=thrds,
+                    iprint=0,
+                )
+            )
+            inv = np.argsort(idx)
+            pdm_try = np.asarray(drv.get_1pdm(ket))[np.ix_(inv, inv)]
+            if e_try < best_e:
+                best_e = e_try
+                best_pdm = pdm_try
+            if e_try < e_diag_ref - 0.15:
+                break
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+    e_dep = best_e
+    pdm = best_pdm
+    assert pdm is not None and e_dep < e_diag_ref - 0.05, (
+        f"Deployable DMRG prep failed to beat reference determinant: e_dep={e_dep}, e_diag_ref={e_diag_ref}"
+    )
 
     # Diagonalize 1-RDM per D2h irrep, sorted by descending occupation -> universal D2h-NO ordering!
     osym = np.array(orbsym_pyscf)
@@ -401,6 +430,8 @@ def solve_and_record(
         supporting 1M-10M+ spin-complete determinants with exact `<S^2> < 1e-12` and physical residual `< 1e-7 Eh`.
     """
     t0 = time.time()
+    from chemistry.spinsafe.sparse import complete, solve_sparse
+
     pairs = complete(alpha, beta, 28, (7, 7), max_determinants=max_determinants)
     dim = len(pairs)
     if dim <= csr_threshold:
