@@ -144,7 +144,7 @@ def extract_fragment_seed(sample_npz: Path, h1: np.ndarray, g2: np.ndarray,
 def run_sqdmrg_from_seed(run_dir: Path, rot_fcidump: Path, loc_basis: Path, run_basis: Path,
                          seed_info: dict | None, order_override: list[int] | None,
                          ladder_str: str, threads: int, stack_gib: float,
-                         init_seed: int = 1) -> dict:
+                         init_seed: int = 1, cached_contraction: bool = True) -> dict:
     """Run variational SU(2) 4-Fe-fragment SqDMRG with pre/post-polish audit, fresh replay, & spin check."""
     run_dir.mkdir(parents=True, exist_ok=True)
     rot_copy = run_dir / rot_fcidump.name
@@ -171,10 +171,14 @@ def run_sqdmrg_from_seed(run_dir: Path, rot_fcidump: Path, loc_basis: Path, run_
     ladder_recs = []
     for k, (M, ns) in enumerate(stages):
         t0 = time.time()
-        noises = ([1e-3] * 2 + [1e-4] * 3 + [1e-5] * 2 + [0.0, 0.0])[-ns:] if k == 0 else schedule(ns, False)
+        if k == 0:
+            n_mid = max(1, ns - 6)
+            noises = ([1e-3] * 2 + [1e-4] * n_mid + [1e-5] * 2 + [0.0, 0.0])[-ns:]
+        else:
+            noises = schedule(ns, False)
         e = drv.dmrg(
             mpo, ket, n_sweeps=ns, bond_dims=[M] * ns, noises=noises,
-            thrds=[1e-8] * (ns - 1) + [1e-9], iprint=0,
+            thrds=[1e-8] * (ns - 1) + [1e-9], cached_contraction=cached_contraction, iprint=0,
         )
         rec = dict(M=M, sweeps=ns, energy=float(e), wall_s=round(time.time() - t0, 1),
                    peak_rss_gib=round(peak_rss_gib(), 2), **sweep_records(drv))
@@ -190,7 +194,7 @@ def run_sqdmrg_from_seed(run_dir: Path, rot_fcidump: Path, loc_basis: Path, run_
     t_p = time.time()
     e1 = drv.dmrg(
         mpo, ket, n_sweeps=4, bond_dims=[last_m] * 4, noises=[0.0] * 4,
-        thrds=[1e-9] * 4, twosite_to_onesite=1, tol=0.0, iprint=0,
+        thrds=[1e-9] * 4, twosite_to_onesite=1, tol=0.0, cached_contraction=cached_contraction, iprint=0,
     )
     e_1s = float(drv.expectation(ket, mpo, ket) / drv.expectation(ket, drv.get_identity_mpo(), ket))
 

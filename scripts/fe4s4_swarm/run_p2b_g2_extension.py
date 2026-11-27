@@ -43,11 +43,30 @@ def save_json(path: Path, obj: dict):
     os.replace(tmp, path)
 
 
-def prepare_copy(src_run: Path, run_dir: Path) -> dict:
+def prepare_copy(src_run: Path, run_dir: Path, resume_from_dir: Path | None = None) -> dict:
     prog_path = run_dir / "progress.json"
     if prog_path.exists():
         log("resuming existing extension dir:", run_dir)
         return json.loads(prog_path.read_text(encoding="utf-8"))
+    if resume_from_dir is not None:
+        log("seeding fresh resume dir from mid-sweep checkpoint:", resume_from_dir)
+        run_dir.mkdir(parents=True, exist_ok=True)
+        (run_dir / "scratch").mkdir(parents=True, exist_ok=True)
+        for pat in ("*mps_info.bin", "F.MPS.KET.*", "F.MPS.INFO.KET.*"):
+            for fp in sorted((resume_from_dir / "scratch").glob(pat)):
+                shutil.copy2(fp, run_dir / "scratch" / fp.name)
+        P = json.loads((resume_from_dir / "progress.json").read_text(encoding="utf-8"))
+        ham = dict(P["stages"]["hamiltonian"])
+        rot = run_dir / Path(ham["rotated_fcidump"]).name
+        shutil.copy2(ham["rotated_fcidump"], rot)
+        assert sha256(str(rot)) == ham["rotated_sha256"]
+        ham["rotated_fcidump"] = str(rot)
+        P["stages"]["hamiltonian"] = ham
+        P["resumed_from_dir"] = str(resume_from_dir)
+        P["resumed_utc"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+        P["status"] = "mid_sweep_resume_prepared"
+        save_json(prog_path, P)
+        return P
     S = json.loads((src_run / "progress.json").read_text(encoding="utf-8"))
     assert S.get("status") == "replayed", f"Source run not replayed: {S.get('status')}"
     run_dir.mkdir(parents=True, exist_ok=True)
@@ -157,19 +176,29 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--source-run", type=Path,
                     default=REPO / "results/fe4s4_ext_p2b_20261008T045424Z/p2b_split_no_12_34")
+    ap.add_argument("--resume-from-dir", type=Path, default=None,
+                    help="Optional interrupted extension dir to seed a fresh resume dir from intact F.MPS.KET.*")
     ap.add_argument("--run-dir", required=True, type=Path)
     ap.add_argument("--loc-basis", type=Path,
                     default=REPO / "research/4fe4s/prerun/results/localized_basis.npz")
     ap.add_argument("--run-basis", type=Path,
                     default=REPO / "results/fe4s4_p2_p3_20261007T025837Z/p2_split_no_basis.npz")
     ap.add_argument("--targets", default="2000:6", help="Comma-separated M:sweeps stages, e.g. 2000:6 or 2000:6,3000:6")
+    ap.add_argument("--noises-override", default="", help="Optional comma-separated noise schedule for the first pending stage")
+    ap.add_argument("--resume-direction", choices=["forward", "backward"], default="forward",
+                    help="Sweep direction when resuming a 2-site MPS from the middle of a sweep")
+    ap.add_argument("--midmem-noise", action="store_true", help="Enable block2 midmem_noise=True to reduce peak RSS")
+    ap.add_argument("--no-cached-contraction", action="store_true",
+                    help="Set block2 cached_contraction=False to cut operator heap Hmem (~139 GB -> ~50 GB)")
+    ap.add_argument("--iprint", type=int, default=1, help="block2 dmrg verbosity (1=per-sweep, 2=per-site)")
     ap.add_argument("--threads", type=int, default=28)
     ap.add_argument("--stack-gib", type=float, default=80.0)
     ap.add_argument("--max-rss-gib", type=float, default=220.0)
     args = ap.parse_args()
 
     run_dir = args.run_dir.resolve()
-    P = prepare_copy(args.source_run.resolve(), run_dir)
+    resume_src = args.resume_from_dir.resolve() if args.resume_from_dir is not None else None
+    P = prepare_copy(args.source_run.resolve(), run_dir, resume_from_dir=resume_src)
     prog_path = run_dir / "progress.json"
     ham = P["stages"]["hamiltonian"]
     rot = ham["rotated_fcidump"]
@@ -179,8 +208,9 @@ def main() -> int:
     inv = np.argsort(idx)
 
     stages = [(int(m), int(s)) for m, s in (x.split(":") for x in args.targets.split(","))]
+    noises_override = [float(x) for x in args.noises_override.split(",") if x.strip()] if args.noises_override else None
 
-    for M, ns in stages:
+    for stage_idx, (M, ns) in enumerate(stages):
         done_ms = {int(s["M"]) for s in P["ladder"]}
         if M in done_ms and str(M) in P.get("milestones", {}) and P["milestones"][str(M)].get("replayed"):
             log(f"M={M} already completed & replayed; skipping")
@@ -208,14 +238,25 @@ def main() -> int:
         if ket.dot == 1:
             ket, forward = drv.adjust_mps(ket, dot=2)
             log(f"adjusted 1-site MPS -> 2-site to start M={M}")
+        elif 0 < ket.center < ket.n_sites - 2:
+            # pyblock2 contract: do NOT call adjust_mps when restarting from the middle of a sweep
+            forward = (args.resume_direction == "forward")
+            log(f"mid-sweep resume (no adjust_mps): dot={ket.dot} center={ket.center} form={ket.canonical_form} bond_dim={ket.info.bond_dim} forward={forward}")
+        else:
+            ket, forward = drv.adjust_mps(ket, dot=2)
+            log(f"resumed 2-site MPS at boundary: center={ket.center} form={ket.canonical_form} bond_dim={ket.info.bond_dim} forward={forward}")
 
         if M not in done_ms:
+            stage_noises = noises_override if (noises_override is not None and stage_idx == 0) else schedule(ns, first=False)
+            assert len(stage_noises) == ns, f"noises len {len(stage_noises)} != ns {ns}"
             t0 = time.time()
             e2 = drv.dmrg(
                 mpo, ket, n_sweeps=ns, bond_dims=[M] * ns,
-                noises=schedule(ns, first=False),
+                noises=stage_noises,
                 thrds=[1e-8] * (ns - 1) + [1e-9],
-                iprint=1, forward=forward,
+                midmem_noise=args.midmem_noise,
+                cached_contraction=not args.no_cached_contraction,
+                iprint=args.iprint, forward=forward,
             )
             rec = dict(
                 M=M, sweeps=ns, energy=float(e2), wall_s=time.time() - t0,
@@ -236,7 +277,8 @@ def main() -> int:
         t_p = time.time()
         e1 = drv.dmrg(
             mpo, ket, n_sweeps=4, bond_dims=[M] * 4, noises=[0.0] * 4,
-            thrds=[1e-9] * 4, twosite_to_onesite=1, tol=0.0, iprint=0,
+            thrds=[1e-9] * 4, twosite_to_onesite=1, tol=0.0,
+            cached_contraction=not args.no_cached_contraction, iprint=0,
         )
         ket_1s = drv.copy_mps(ket, tag=f"KET_1SITE_M{M}")
         e_1s_ray = float(drv.expectation(ket_1s, mpo, ket_1s) / drv.expectation(ket_1s, drv.get_identity_mpo(), ket_1s))

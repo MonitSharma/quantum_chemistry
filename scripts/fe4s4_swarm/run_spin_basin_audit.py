@@ -72,7 +72,8 @@ def analyze_root_rdm(drv, ket, h1, g2, ecore, inv, labels, run_basis_u=None, loc
 
 
 def run_multiroot_sa(out_dir: Path, fcidump_path: Path, loc_basis: Path,
-                     threads: int, stack_gib: float, m_max: int, nroots: int = 3):
+                     threads: int, stack_gib: float, m_max: int, nroots: int = 3,
+                     postprocess_only: bool = False):
     from pyscf import ao2mo
     from pyscf.tools import fcidump
 
@@ -95,34 +96,52 @@ def run_multiroot_sa(out_dir: Path, fcidump_path: Path, loc_basis: Path,
     mpo = drv.get_qc_mpo(h1e=h1[np.ix_(idx, idx)], g2e=g2[np.ix_(idx, idx, idx, idx)], ecore=ecore, iprint=0)
     id_mpo = drv.get_identity_mpo()
 
-    drv.bw.b.Random.rand_seed(7)
-    ket = drv.get_random_mps(tag="SA_KET", bond_dim=250, nroots=nroots)
-
-    ladder = [(250, 10), (500, 6)]
-    if m_max >= 1000:
-        ladder.append((1000, 6))
-    if m_max >= 1500:
-        ladder.append((1500, 6))
-
     history = []
-    for k, (M, ns) in enumerate(ladder):
-        t0 = time.time()
-        noises = ([1e-3] * 2 + [1e-4] * 4 + [1e-5] * 2 + [0.0, 0.0]) if k == 0 else schedule(ns, False)
-        es = drv.dmrg(
-            mpo, ket, n_sweeps=ns, bond_dims=[M] * ns, noises=noises,
-            thrds=[1e-7] * (ns - 1) + [1e-8], iprint=0,
-        )
-        es_list = [float(x) for x in np.asarray(es).ravel()]
-        rec = dict(M=M, sweeps=ns, energies=es_list, wall_s=round(time.time() - t0, 1), peak_rss_gib=round(peak_rss_gib(), 2))
-        history.append(rec)
-        log(f"SA-{nroots} M={M}: E={[round(x, 6) for x in es_list]} gaps_mEh={[round(1e3*(x-es_list[0]), 2) for x in es_list]} wall={rec['wall_s']}s rss={rec['peak_rss_gib']}GiB")
+    if postprocess_only:
+        log("postprocess-only: loading retained MultiMPS SA_KET from", out_dir / "scratch")
+        ket = drv.load_mps(tag="SA_KET", nroots=nroots)
+        # Reconstruct logged SA-DMRG ladder history from run.log if present
+        log_path = out_dir / "run.log"
+        if log_path.exists():
+            import re
+            for line in log_path.read_text(encoding="utf-8", errors="ignore").splitlines():
+                m = re.search(r"SA-(\d+) M=(\d+): E=\[([^\]]+)\].*wall=([0-9.]+)s rss=([0-9.]+)GiB", line)
+                if m:
+                    history.append(dict(
+                        M=int(m.group(2)),
+                        energies=[float(x) for x in m.group(3).split(",")],
+                        wall_s=float(m.group(4)),
+                        peak_rss_gib=float(m.group(5)),
+                    ))
+    else:
+        drv.bw.b.Random.rand_seed(7)
+        ket = drv.get_random_mps(tag="SA_KET", bond_dim=250, nroots=nroots)
+
+        ladder = [(250, 10), (500, 6)]
+        if m_max >= 1000:
+            ladder.append((1000, 6))
+        if m_max >= 1500:
+            ladder.append((1500, 6))
+
+        for k, (M, ns) in enumerate(ladder):
+            t0 = time.time()
+            noises = ([1e-3] * 2 + [1e-4] * 4 + [1e-5] * 2 + [0.0, 0.0]) if k == 0 else schedule(ns, False)
+            es = drv.dmrg(
+                mpo, ket, n_sweeps=ns, bond_dims=[M] * ns, noises=noises,
+                thrds=[1e-7] * (ns - 1) + [1e-8], iprint=0,
+            )
+            es_list = [float(x) for x in np.asarray(es).ravel()]
+            rec = dict(M=M, sweeps=ns, energies=es_list, wall_s=round(time.time() - t0, 1), peak_rss_gib=round(peak_rss_gib(), 2))
+            history.append(rec)
+            log(f"SA-{nroots} M={M}: E={[round(x, 6) for x in es_list]} gaps_mEh={[round(1e3*(x-es_list[0]), 2) for x in es_list]} wall={rec['wall_s']}s rss={rec['peak_rss_gib']}GiB")
 
     # Split state-averaged MPS into individual root MPSs and compute overlaps, Rayleigh energies, and 2-RDM spin basins
     roots_info = []
     root_kets = []
     for r in range(nroots):
-        rk = drv.split_mps(ket, ir=r, tag=f"ROOT_{r}")
+        rk = drv.split_mps(ket, iroot=r, tag=f"ROOT_{r}")
         root_kets.append(rk)
+        log(f"Split ROOT_{r} ok (dot={rk.dot}, center={rk.center}, bond_dim={rk.info.bond_dim})")
 
     overlaps = np.zeros((nroots, nroots), dtype=float)
     for i in range(nroots):
@@ -169,9 +188,14 @@ def main() -> int:
     ap.add_argument("--stack-gib", type=float, default=55.0)
     ap.add_argument("--m-max", type=int, default=1000)
     ap.add_argument("--nroots", type=int, default=3)
+    ap.add_argument("--postprocess-only", action="store_true",
+                    help="Skip SA-DMRG sweeps and post-process retained SA_KET MultiMPS on disk")
     args = ap.parse_args()
 
-    run_multiroot_sa(args.out_dir, args.fcidump, args.loc_basis, args.threads, args.stack_gib, args.m_max, args.nroots)
+    run_multiroot_sa(
+        args.out_dir, args.fcidump, args.loc_basis, args.threads, args.stack_gib,
+        args.m_max, args.nroots, postprocess_only=args.postprocess_only,
+    )
     return 0
 
 
