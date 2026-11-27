@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-11-27T11:31:40.600997+00:00",
+  "milestone": "N2 Milestone 4 Part A (56q Helios-2E 12/12 Suite + chi Calibration + 1.10A 4-Way VGSQD/D2h-COO + 1.10/1.50A Mixed Estimator)",
+  "system": "N2 cc-pVDZ CAS(14e,28o) [56 qubits]",
+  "lane": "deployable",
+  "scope": "helios-calibration-and-part-a-attribution",
+  "quantum_involved": true,
+  "system_name": "Helios-2E",
+  "syntax_checker": "Helios-2SC",
+  "real_qpu_submissions": 0,
+  "safety_verified": true,
+  "artifacts": {
+    "batch_manifest": {
+      "path": "results/n2_swarm/helios_vgsqd/BATCH_JOB_MANIFEST.json",
+      "sha256": "5125e40e75d1abb9bde8a745378062a0a075442f6abbc848c40a92245712adec"
+    },
+    "complete_12job_summary": {
+      "path": "results/n2_swarm/helios_vgsqd/HELIOS2E_COMPLETE_12JOB_SUMMARY.json",
+      "sha256": "bbd0af80c5598eb7f872eb14ae1b2bd142118138e9e2b040534a2b5ba3ab74bc"
+    },
+    "chi_convergence_summary": {
+      "path": "results/n2_swarm/helios_vgsqd/chi_convergence_summary.json",
+      "sha256": "5429820a175ce7de6bf1e5ec2d265288868a9cc16ad203e62536de614c215034"
+    },
+    "compact_pools": {
+      "path": "results/n2_swarm/helios_vgsqd/HELIOS2E_POOLS_COMPACT.json",
+      "sha256": "ae6f812e00042256c2ddbed37f4e213434348dc6a7347c4c2b38dae57c5caf32"
+    },
+    "vgsqd_1p10_part_a": {
+      "path": "results/n2_swarm/helios_vgsqd/m4_vgsqd_1p10_part_a.json",
+      "sha256": "52759e3c644695b509a8cc7bcadb9eb2a9919610d1a41cdaf8bd2337581d1e00"
+    },
+    "mixed_estimator_1p10_1p50": {
+      "path": "results/n2_swarm/helios_vgsqd/m4_mixed_estimator_1p10_1p50.json",
+      "sha256": "d3557f84a4a28a71bf67377ca4f5e388a0d50ec763086d20d28df65d9289102d"
+    },
+    "syntax_receipt_count": 8,
+    "sample_npz_count": 12
+  },
+  "helios2e_headline": {
+    "n_jobs_completed": 12,
+    "total_shots_requested": 1600,
+    "total_valid_shots": 1584,
+    "noiseless_valid_shots": 1500,
+    "noiseless_requested_shots": 1500,
+    "noisy_qsystem_valid_shots": 84,
+    "noisy_qsystem_requested_shots": 100,
+    "total_hqc": 949.28,
+    "vgsqd_pool_stats": {
+      "anchor_geometries": [
+        "1.10A",
+        "1.50A",
+        "2.00A",
+        "3.00A"
+      ],
+      "qre_per_geom_half_strings": {
+        "1.10A": 6,
+        "1.50A": 11,
+        "2.00A": 14,
+        "3.00A": 10
+      },
+      "qre_pooled_union_half_strings": 26,
+      "qre_pooled_union_grid_dim": 676,
+      "lucj_per_geom_half_strings": {
+        "1.10A": 3,
+        "1.50A": 5,
+        "2.00A": 11,
+        "3.00A": 6
+      },
+      "lucj_pooled_union_half_strings": 17,
+      "qre_vs_lucj_overlap": 17
+    }
+  },
+  "part_b_holds": [
+    "1.50A, 2.00A, 3.00A full 4-way VGSQD+D2h-COO K=500..2500 + COO-vs-NO ablation + QSystemErrorModel noisy vs ideal evaluation (running live on SMU PID 3561853)",
+    "Zero-shot VGSQD transfer onto 5 held-out geometries (0.80, 0.90, 1.00, 1.20, 2.50 A) and independent fresh-process SMU replay of all persisted K=2500 .npz states",
+    "Mixed estimator (2610.26689) extension to 2.00A & 3.00A once their deployable M=250 NO/COO bases cache"
+  ],
+  "resource_ledger": {
+    "real_qpu_submissions": 0,
+    "helios2sc_syntax_checks": 8,
+    "helios2sc_hqc": 0.0,
+    "helios2e_jobs": 12,
+    "helios2e_total_shots": 1600,
+    "helios2e_total_hqc": 949.28,
+    "classical_prep": {
+      "1.10A": {
+        "no_prep_wall_s": 156.796,
+        "coo_wall_s": 16.03,
+        "coo_gain_meh": 11.1014
+      }
+    },
+    "vgsqd_1p10_solver_wall_s": 1957.746,
+    "vgsqd_1p10_peak_rss_gib": 2.941,
+    "mixed_estimator_wall_s": 469.995,
+    "mixed_estimator_peak_rss_gib": 0.365
+  }
+}
