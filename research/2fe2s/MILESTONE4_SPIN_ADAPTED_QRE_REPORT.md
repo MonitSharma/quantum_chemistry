@@ -4,7 +4,8 @@
 
 - **Strict Quantum Backend Safety:** `real_qpu_submissions = 0` (`Helios-2E` emulator + `Helios-2SC` syntax checker ONLY).
 - **Lane:** 100% `deployable` (pinned canonical FCIDUMP `bd6ef317...`; Hamiltonian-only `dmrg_no_M500` and `coo_from_dmrg_no` bases; zero oracle leakage).
-- **Deployable Hybrid Singlet (Interim Live Checkpoint (`dim=6M -> 10M` + fresh replay running), `coo_from_dmrg_no` + real `Helios-2E` `QSystemErrorModel` shots):** **`-116.6051156075 Eh`** at `D = 1,966,080` spin-complete determinants (`+0.4935 mEh` from exact FCI `-116.6056091204 Eh`, `<S²> = 1.95e-17`, physical residual `8.55e-09 Eh`), within `0.2561 mEh` of prior deployable Arm A (`-116.6053717 Eh`, `7.85M` dets) at `4x` fewer determinants, beating published HI-VQE (`-116.604779 Eh`, `63.9M` dets) by `+0.3366 mEh` and BS-SQD (`-116.603964 Eh`, `210M` dets) by `+1.1516 mEh`!
+- **Deployable Hybrid Singlet (Persisted Final, `coo_from_dmrg_no` + real `Helios-2E` `QSystemErrorModel` shots):** **`-116.6055823783 Eh`** at `D = 10,000,000` spin-complete determinants (`+0.0267 mEh` from exact FCI `-116.6056091204 Eh`, `<S²> = 2.39e-17`, physical residual `9.82e-09 Eh`), beating prior deployable Arm A (`-116.6053717 Eh`, `7.85M` dets) by `+0.2107 mEh`, beating published HI-VQE (`-116.604779 Eh`, `63.9M` dets) by `+0.8034 mEh` and BS-SQD (`-116.603964 Eh`, `210M` dets) by `+1.6184 mEh`!
+- **Independent Fresh-Process PySCF Replay (`scripts/phase0/replay_masked_vector.py`):** **`PASS`** (`stage1_pass = True`, `pyscf_energy_eh = -116.60558237831442`, `delta_eh = -7.11e-14 Eh`, `pyscf_s2 = 2.39e-17`, `physical_residual_eh = 9.82e-09 Eh`, `support_spin_closed = True`, `vector_sha256 = 80883adcccedc1ac9a33592c5e3010b32d668f74c2c7305c09d86e9a16f2c66c`, `replay_wall_s = 217.5s`).
 - **Honest 4-Arm Sampling-Only Attribution (`X_Q = E_A - E_C`):** Across two structured 5-seed iterations (Iter 1 in `dmrg_no_M500`: `X_Q(1s) = -0.293 ± 0.015 mEh` at `D=25k`; Iter 2 residual-screened in `coo_from_dmrg_no`: `X_Q(1s) = -0.523 ± 0.070 mEh` at `D=25k`), sampling-only active-space circuits beat random controls (`+7.39 mEh`) and 2-step Arm A (`+0.29–0.40 mEh` in DMRG-NO), **but yield `X_Q <= 0` against matched 1-step orbital-optimized classical Arm A** because 10-orbital Fe-3d circuits cannot propose the 20-orbital ligand-to-Fe3d charge-transfer excitations scored directly by full-space Hamiltonian EN-PT2.
 - **Phase-Sensitive Mixed Estimator Escape Hatch (`arXiv:2610.26689` + `2611.18071` + `2605.22977`):** Pivoting the exact same 40-qubit spin-free circuits to phase-sensitive projection `E_mix = <Phi_ref | H | Psi_Q> / <Phi_ref | Psi_Q>` beats variational references by **`+4.892 mEh`** (`sqdrift_t0p8`, `ref=10k`, DMRG-NO) and **`+5.839 mEh`** (`sqdrift_t0p8`, `ref=252`, COO-from-DMRG-NO, where COO boosts `sqdrift_t0p8` overlap by **4.5x**: `0.0485 -> 0.2175`!). Verified live on `Helios-2E` via a **40-qubit zero-ancilla phase-interference circuit** (`228 RZZ + 3 CX`).
 
@@ -16,6 +17,9 @@
 | 192,000 | `-116.5969893003` | 8.6198 | 3.5661 | +8.3824 | +7.7897 | +6.9747 | `3.92e-17` | `9.05e-09` | `detlist` | 155 |
 | 614,400 | `-116.6031558027` | 2.4533 | 0.8832 | +2.2159 | +1.6232 | +0.8082 | `4.64e-17` | `9.19e-09` | `detlist` | 262 |
 | 1,966,080 | `-116.6051156075` | 0.4935 | 0.1567 | +0.2561 | -0.3366 | -1.1516 | `1.95e-17` | `8.55e-09` | `detlist` | 485 |
+| 6,000,000 | `-116.6055286896` | 0.0804 | 0.0236 | -0.1570 | -0.7497 | -1.5647 | `2.02e-17` | `8.97e-09` | `full` | 10551 |
+| 6,000,000 (grow→10M) | `-116.6055286896` | 0.0804 | 0.0236 | -0.1570 | -0.7497 | -1.5647 | `2.02e-17` | `8.97e-09` | `full` | 1058 |
+| 10,000,000 | `-116.6055823783` | 0.0267 | 0.0074 | -0.2107 | -0.8034 | -1.6184 | `2.39e-17` | `9.82e-09` | `full` | 13936 |
 
 ## 2. Full 5-Circuit Real Quantinuum `Helios-2E` Suite (`chi = 128`, Noiseless & `QSystemErrorModel`)
 
@@ -83,4 +87,5 @@
 - **M4 `Helios-2E` 8-job 4-arm suite (`chi=128`):** `800` shots, `435.68 HQC` (plus M2 `ucj_L2` `chi=128` noiseless+noisy reused at `0` extra HQC).
 - **M4 `Helios-2E` zero-ancilla phase-interference (`chi=128`):** `300` shots, `197.74 HQC`.
 - **Classical basis prep (`COO from DMRG M=500 NOs`):** `1,254.8 s` (4t NUMA 3, `0.69 GiB` RSS).
-- **Production singlet solver (`PID 3372672`, 12t NUMA 3):** `1139.2 s`, peak RSS `21.30 GiB`.
+- **Production singlet solver (`PID 3372672`, 12t NUMA 3):** `26696.5 s`, peak RSS `21.30 GiB`.
+- **Independent fresh-process PySCF replay (`replay_masked_vector.py`, 12t NUMA 3):** `217.5 s`, `stage1_pass = True`.

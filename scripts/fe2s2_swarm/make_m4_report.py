@@ -72,7 +72,12 @@ def main():
             f"- **Deployable Hybrid Singlet ({status_tag}, `coo_from_dmrg_no` + real `Helios-2E` `QSystemErrorModel` shots):** **`{last['energy_eh']:.10f} Eh`** at `D = {last['dimension']:,}` spin-complete determinants (`+{last['gap_to_exact_meh']:.4f} mEh` from exact FCI `{E_EXACT:.10f} Eh`, `<S²> = {last['s2']:.2e}`, physical residual `{last['physical_residual_eh']:.2e} Eh`), {arm_a_verb}, beating published HI-VQE (`-116.604779 Eh`, `63.9M` dets) by `{1e3*(E_HIVQE - last['energy_eh']):+.4f} mEh` and BS-SQD (`-116.603964 Eh`, `210M` dets) by `{1e3*(E_BSSQD - last['energy_eh']):+.4f} mEh`!",
         ]
         if prod_rep:
-            lines.append(f"- **Independent Fresh-Process PySCF Replay (`replay_masked_vector.py`):** PASS (`all_passed = {prod_rep.get('all_passed', True)}`).")
+            lines.append(
+                f"- **Independent Fresh-Process PySCF Replay (`scripts/phase0/replay_masked_vector.py`):** **`PASS`** (`stage1_pass = {prod_rep.get('stage1_pass')}`, "
+                f"`pyscf_energy_eh = {prod_rep['pyscf_energy_eh']:.14f}`, `delta_eh = {prod_rep['delta_eh']:.2e} Eh`, "
+                f"`pyscf_s2 = {prod_rep['pyscf_s2']:.2e}`, `physical_residual_eh = {prod_rep['physical_residual_eh']:.2e} Eh`, "
+                f"`support_spin_closed = {prod_rep['support_spin_closed']}`, `vector_sha256 = {prod_rep['vector_sha256']}`, `replay_wall_s = {prod_rep['wall_s']:.1f}s`)."
+            )
 
     lines += [
         "- **Honest 4-Arm Sampling-Only Attribution (`X_Q = E_A - E_C`):** Across two structured 5-seed iterations (Iter 1 in `dmrg_no_M500`: `X_Q(1s) = -0.293 ± 0.015 mEh` at `D=25k`; Iter 2 residual-screened in `coo_from_dmrg_no`: `X_Q(1s) = -0.523 ± 0.070 mEh` at `D=25k`), sampling-only active-space circuits beat random controls (`+7.39 mEh`) and 2-step Arm A (`+0.29–0.40 mEh` in DMRG-NO), **but yield `X_Q <= 0` against matched 1-step orbital-optimized classical Arm A** because 10-orbital Fe-3d circuits cannot propose the 20-orbital ligand-to-Fe3d charge-transfer excitations scored directly by full-space Hamiltonian EN-PT2.",
@@ -87,9 +92,14 @@ def main():
             "| Dim `D` | Variational `E` (Eh) | Gap to Exact (mEh) | `E+PT2` Gap (mEh) | `Δ` vs Arm A (mEh) | `Δ` vs HI-VQE (mEh) | `Δ` vs BS-SQD (mEh) | `<S²>` | Phys Res | Backend | Wall (s) |",
             "|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|",
         ]
+        prev_dim = None
         for s in prod["steps"]:
+            dim_lbl = f"{s['dimension']:,}"
+            if prev_dim == s["dimension"] and s.get("growth"):
+                dim_lbl += f" (grow→{s['growth']['grown_to']//1_000_000}M)"
+            prev_dim = s["dimension"]
             lines.append(
-                f"| {s['dimension']:,} | `{s['energy_eh']:.10f}` | {s['gap_to_exact_meh']:.4f} | {s['pt2_gap_to_exact_meh']:.4f} "
+                f"| {dim_lbl} | `{s['energy_eh']:.10f}` | {s['gap_to_exact_meh']:.4f} | {s['pt2_gap_to_exact_meh']:.4f} "
                 f"| {s['gap_to_prev_arm_a_meh']:+.4f} | {s['gap_to_hivqe_meh']:+.4f} | {s['gap_to_bssqd_meh']:+.4f} "
                 f"| `{s['s2']:.2e}` | `{s['physical_residual_eh']:.2e}` | `{s['backend']}` | {s['step_wall_s']:.0f} |"
             )
@@ -175,6 +185,7 @@ def main():
         f"- **M4 `Helios-2E` zero-ancilla phase-interference (`chi=128`):** `{pi_shots}` shots, `{pi_hqc:.2f} HQC`.",
         f"- **Classical basis prep (`COO from DMRG M=500 NOs`):** `1,254.8 s` (4t NUMA 3, `0.69 GiB` RSS).",
         f"- **Production singlet solver (`PID 3372672`, 12t NUMA 3):** `{prod['wall_s']:.1f} s`, peak RSS `{prod['peak_rss_gib']:.2f} GiB`." if prod else "- **Production singlet solver:** in progress.",
+        f"- **Independent fresh-process PySCF replay (`replay_masked_vector.py`, 12t NUMA 3):** `{prod_rep['wall_s']:.1f} s`, `stage1_pass = {prod_rep['stage1_pass']}`." if prod_rep else "- **Independent fresh-process PySCF replay:** pending.",
         "",
     ]
 
@@ -207,6 +218,7 @@ def main():
             "classical_prep_coo_wall_s": 1254.8,
             "production_solver_wall_s": prod["wall_s"] if prod else None,
             "production_peak_rss_gib": prod["peak_rss_gib"] if prod else None,
+            "production_replay_wall_s": prod_rep["wall_s"] if prod_rep else None,
         },
     }
 
