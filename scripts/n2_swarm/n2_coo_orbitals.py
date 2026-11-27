@@ -135,7 +135,7 @@ def compute_spin_summed_rdm12_from_product_ci(
     # Attach `_strs` tuple expected by PySCF `selected_ci`
     ci_obj = selected_ci._as_SCIvector(ci_sub, (strs_a, strs_b))
     nelec = (int(bin(int(strs_a[0])).count("1")), int(bin(int(strs_b[0])).count("1")))
-    rdm1, rdm2 = selected_ci.make_rdm12(ci_obj, norb, nelec)
+    rdm1, rdm2 = selected_ci.SelectedCI().make_rdm12(ci_obj, norb, nelec)
     return np.asarray(rdm1, dtype=np.float64), np.asarray(rdm2, dtype=np.float64)
 
 

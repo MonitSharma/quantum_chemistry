@@ -29,8 +29,8 @@
 | Stage | Sweeps | Energy (Eh) | Step ΔE (µEh) | Final Sweep `dw` | Wall (s) | Peak RSS (GiB) | Notes |
 |---|---:|---:|---:|---:|---:|---:|---|
 | `M=1000` (inherited 2-site) | 6 | `-108.9846338643` | — | `1.01e-05` | 90 | 4.3 | Genuine 2-site `dw` |
-| `M=2000` (inherited 2-site) | 6 | `-108.9851036234` | `-469.8` | `2.02e-06` | 290 | 14.3 | Genuine 2-site `dw` |
-| `M=3000` (inherited 2-site) | 6 | `-108.9851724781` | `-68.9` | `7.44e-07` | 737 | 28.6 | Genuine 2-site `dw` |
+| `M=2000` (inherited 2-site) | 6 | `-108.9851036234` | `-469.8` | `2.02e-06` | 316 | 14.5 | Genuine 2-site `dw` |
+| `M=3000` (inherited 2-site) | 6 | `-108.9851724781` | `-68.9` | `7.44e-07` | 714 | 31.1 | Genuine 2-site `dw` |
 | `M=4000` (inherited 2-site) | 8 | `-108.9851934358` | `-21.0` | `3.39e-07` | 1,727 | 54.2 | Genuine 2-site `dw`; Oct-6 polished replay `-108.9851893105` |
 | `M=5000` (1-site + ME) | 6 | `-108.9851985572` | `-9.25` (vs replayed M4000) | `1.75e-16`\* | 4,006 | 37.3 | Zero-noise final 2 sweeps |
 | `M=6000` (1-site + ME) | 8 | `-108.9852033627` | `-4.81` | `1.14e-16`\* | 8,001 | 47.9 | Zero-noise final 2 sweeps |

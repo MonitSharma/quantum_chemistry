@@ -389,7 +389,9 @@ def run_d2h_coo(H: dict, U_start: np.ndarray, *, core_k: int = 40, cycles: int =
         ci_sub[inv_a, inv_b] = C_core[nz_i, nz_j]
         ci_sub /= np.linalg.norm(ci_sub)
         ci_obj = selected_ci._as_SCIvector(ci_sub, (S_core[ua].astype(np.int64), S_core[ub].astype(np.int64)))
-        rdm1, rdm2 = selected_ci.make_rdm12(ci_obj, n, (7, 7))
+        rdm1, rdm2 = selected_ci.SelectedCI().make_rdm12(ci_obj, n, (7, 7))
+        e_rdm = float(ecore + np.sum(h1 * rdm1) + 0.5 * np.sum(g2 * rdm2))
+        assert abs(e_rdm - float(d_core["energy_eh"])) < 1e-8, f"RDM energy mismatch: {e_rdm} vs {d_core['energy_eh']}"
 
         def fg(th):
             U_t = expm(unpack(th))
@@ -654,6 +656,7 @@ def main() -> int:
         else:
             U_coo, coo_info = run_d2h_coo(H, U_no, core_k=40, cycles=args.coo_cycles)
             prov_coo = basis_provenance("su2-dmrg-core", H["sha256"], seed=2026)
+            prov_coo["parent_basis_sha256"] = sha256_file(no_npz)
             bid_coo = basis_identity(H["sha256"], U_coo, 28, (7, 7))
             np.savez(
                 coo_npz, U=U_coo, orbsym=np.array(UNIVERSAL_ORBSYM, dtype=np.int64),
@@ -668,6 +671,8 @@ def main() -> int:
         use_coo = coo_info["core_gain_meh"] > 0.0
         U_use = U_coo if use_coo else U_no
         prov_use = basis_provenance("su2-dmrg-core" if use_coo else "su2-dmrg-natural-orbitals", H["sha256"], seed=2026)
+        if use_coo:
+            prov_use["parent_basis_sha256"] = sha256_file(no_npz)
         bid_use = basis_identity(H["sha256"], U_use, 28, (7, 7))
         assert verified_lane(prov_use, H["sha256"]) == "deployable"
         h1, g2 = rotate(H, U_use)
