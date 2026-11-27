@@ -13,6 +13,7 @@
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
 | 1.20 | 6000 | **`-109.2685851421`** | **-10.5** | **-101.5** | -4.8 | `0.00e+00` | `2.34e-16` | `6.29e-13` | 51.04 | **VALIDATED (replayed)** |
 | 2.00 | 6000 | **`-108.9852039094`** | **-15.2** | **-223.5** | -14.6 | `1.28e-13` | `6.71e-16` | `1.55e-14` | 47.85 | **VALIDATED (replayed)** |
+| 2.50 | 6000 | **`-108.9642137349`** | **-14.6** | **-184.4** | -6.4 | `1.28e-13` | `-5.05e-16` | `1.29e-14` | 48.80 | **VALIDATED (replayed)** |
 
 ## 2. Detailed Verification: `R = 1.20 Å` (`M = 6000`)
 
@@ -80,6 +81,39 @@
 - Linear 2-site `M=2000..4000` (`dw -> 0`, max residual `0.43 µEh`): `-108.9852118783 Eh` (`-7.97 µEh` vs replayed `M=6000`)
 - **Label:** `VALIDATED` finite-`M` variational record (NOT claimed exact FCI).
 
+## 4. Detailed Verification: `R = 2.50 Å` (`M = 6000`)
+
+| Quantity | Value | Gate / Reference |
+|---|---:|---|
+| **Fresh-Process Replayed Energy (`M=6000`)** | **`-108.9642137349 Eh`** | Exact Rayleigh `<H>/<1>` |
+| Source Polish Energy (`M=6000`) | `-108.9642137349 Eh` | `delta_eh = -1.28e-13 Eh` (**PASS `< 1e-8`**) |
+| **Margin vs QAT HCI (`-108.9641991 Eh`)** | **`-14.6 µEh`** | Was `-8.3 µEh` at Oct-6 `M=4000` |
+| **Margin vs QAT HI-VQE (`-108.9640293 Eh`)** | **`-184.4 µEh`** | Deep variational benchmark |
+| Exact Singlet `<S^2>` / Norm / `Tr(1-RDM)` | `-5.05e-16` / `0.999999999999999` / `14.000000000000` | **PASS** (Gate 4) |
+| Gate-1 Fresh `U` Check (`orth`, `dh1`, `dg2`, `dECORE`) | `1.33e-15`, `5.33e-14`, `1.29e-14`, `0.0` | **PASS `< 1e-12`** (Gate 1) |
+| Pinned QAT FCIDUMP SHA-256 | `9efba9861849b58319f2001a43daaeae54533aa811faad5570b44c50745b7fea` | Verified in fresh replay |
+| Rotated D2h-NO FCIDUMP SHA-256 | `cb1b5127679831a6803bc8cbabd0380257401c04b49fd371077804a5d55212c3` | Verified in fresh replay |
+| Resource Ledger (SMU NUMA 2, 10t, `stack=48 GiB`) | Wall `8960s` (`2.49h`), Peak RSS `48.80 GiB` (replay `6.52 GiB`, `213s`) | `0 HQC`, `0` real QPU (Gate 6) |
+
+### M-Ladder & Gate-5 Convergence Bounds (`R = 2.50 Å`)
+
+| Stage | Sweeps | Energy (Eh) | Final Sweep `dw` | Wall (s) | Peak RSS (GiB) | Notes |
+|---|---:|---:|---:|---:|---:|---|
+| `M=1000` | 6 | `-108.9638426023` | `6.75e-06` | 96 | 4.1 | Inherited 2-site `dw` |
+| `M=2000` | 6 | `-108.9641542753` | `1.09e-06` | 319 | 14.0 | Inherited 2-site `dw` |
+| `M=3000` | 6 | `-108.9641977598` | `3.89e-07` | 686 | 30.7 | Inherited 2-site `dw` |
+| `M=4000` | 8 | `-108.9642091203` | `1.67e-07` | 1,658 | 54.3 | Inherited 2-site `dw` |
+| `M=5000` | 6 | `-108.9642112318` | `9.49e-17`\* | 2,482 | 36.4 | 1-site + ME (zero-noise tail) |
+| `M=6000` | 6 | `-108.9642133638` | `1.18e-16`\* | 4,261 | 48.8 | 1-site + ME (zero-noise tail) |
+| `M=6000` polish | 5 | `-108.9642137349` | `1.32e-16`\* | 2,004 | 48.8 | Tail spread `1.92e-07 Eh` |
+| Fresh Replay | — | **`-108.9642137349`** | — | 213 | 6.5 | `Δ = -1.28e-13 Eh`, **ALL GATES PASS** |
+
+\* **Gate-5 Honesty (`convergence_bounds_gate5.json`):** 1-site zero-noise sweeps (`dw ~ 1e-16`) are excluded from discarded-weight extrapolation; using genuine 2-site `M=1000..4000` (`dw > 1e-12`):
+- `M=5000 -> M=6000` step change: **`-2.13 µEh`**
+- Linear 2-site `M=3000..4000` (`dw -> 0`): `-108.9642176432 Eh` (`-3.91 µEh` vs replayed `M=6000`)
+- Linear 2-site `M=2000..4000` (`dw -> 0`, max residual `1.14 µEh`): `-108.9642200198 Eh` (`-6.28 µEh` vs replayed `M=6000`)
+- **Label:** `VALIDATED` finite-`M` variational record (NOT claimed exact FCI).
+
 ## Ongoing Queue (SMU NUMA 2)
-- **`R = 2.50 Å` (`M=5000:6, 6000:6`):** Actively running on SMU NUMA 2 (`/home/hclau/swarm_runs/n2/m2_high_m/R2-50/`, PID `3718637`, 10t, `stack=48 GiB`, currently `-8.3 µEh` vs QAT HCI at Oct-6 `M=4000`).
-- **Next queued:** `3.00 Å` (`-8.9 µEh`), `1.50 Å` (`M=6000` from refined `M=5000`), and `0.80–1.00 Å` (`--mode qat-direct` direct QAT FCIDUMP rotation).
+- **`R = 3.00 Å` (`M=5000:6, 6000:6`):** Actively running on SMU NUMA 2 (`/home/hclau/swarm_runs/n2/m2_high_m/R3-00/`, PID `3915143`, 10t, `stack=48 GiB`, currently `-8.9 µEh` vs QAT HCI at Oct-6 `M=4000`).
+- **Next queued:** `1.50 Å` (`M=6000` from refined `M=5000`), `1.10 Å` (`M=5000:6, 6000:6`), and `0.80–1.00 Å` (`--mode qat-direct` direct QAT FCIDUMP rotation).

@@ -130,8 +130,8 @@ def main() -> int:
     lines += [
         "",
         "## Ongoing Queue (SMU NUMA 2)",
-        "- **`R = 2.50 Å` (`M=5000:6, 6000:6`):** Actively running on SMU NUMA 2 (`/home/hclau/swarm_runs/n2/m2_high_m/R2-50/`, PID `3718637`, 10t, `stack=48 GiB`, currently `-8.3 µEh` vs QAT HCI at Oct-6 `M=4000`).",
-        "- **Next queued:** `3.00 Å` (`-8.9 µEh`), `1.50 Å` (`M=6000` from refined `M=5000`), and `0.80–1.00 Å` (`--mode qat-direct` direct QAT FCIDUMP rotation).",
+        "- **`R = 3.00 Å` (`M=5000:6, 6000:6`):** Actively running on SMU NUMA 2 (`/home/hclau/swarm_runs/n2/m2_high_m/R3-00/`, PID `3915143`, 10t, `stack=48 GiB`, currently `-8.9 µEh` vs QAT HCI at Oct-6 `M=4000`).",
+        "- **Next queued:** `1.50 Å` (`M=6000` from refined `M=5000`), `1.10 Å` (`M=5000:6, 6000:6`), and `0.80–1.00 Å` (`--mode qat-direct` direct QAT FCIDUMP rotation).",
     ]
     out_md = Path("research/n2/MILESTONE2_HIGH_M_REPORT.md")
     out_md.write_text("\n".join(lines) + "\n", encoding="utf-8")
