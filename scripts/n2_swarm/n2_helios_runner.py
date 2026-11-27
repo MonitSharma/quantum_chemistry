@@ -70,8 +70,13 @@ def circuit_to_helios_qir_bitcode(circ: Circuit) -> tuple[bytes, Circuit, str]:
 def parse_helios_qir_tsv(raw_results, n_qubits: int) -> np.ndarray:
     """Parse Quantinuum Helios QIRResult v2.1 TSV output into (n_shots, n_qubits) int64 array.
 
-    Handles concatenated tokens where Helios omits newlines before `END\\t0` or `START`
-    (e.g. `OUTPUT\\tINT\\t1\\tc[45]END\\t0START`).
+    Handles both verified Quantinuum server quirks (cf. board #13 & #18):
+      1. Chunks `k >= 1` for `N > 10` omit `END`/`START` separators and concatenate tokens.
+      2. Each chunk `k >= 1` prepends 1 exact replay duplicate of `chunk[0][0]` (`11` shots/chunk
+         vs `10` in chunk 0). Splitting on `HEADER\\tschema_id\\tlabeled`, extracting
+         `OUTPUT\\tINT\\t([01])\\t[A-Za-z0-9_]+\\[(\\d+)\\]` in exact `n_qubits` strides, and
+         stripping `arr_k[0]` when `len(arr_k) == len(arr_0) + 1` and `arr_k[0] == arr_0[0]`
+         recovers exact `N/N` aligned shots.
     """
     if hasattr(raw_results, "results"):
         text = raw_results.results
@@ -82,52 +87,36 @@ def parse_helios_qir_tsv(raw_results, n_qubits: int) -> np.ndarray:
     if not isinstance(text, str):
         text = "\n".join(str(x) for x in text)
 
-    # Normalize missing newlines around END/START/OUTPUT/METADATA/HEADER delimiters
-    text = re.sub(r"(END\t\d+)", r"\n\1\n", text)
-    text = re.sub(r"(START)", r"\n\1\n", text)
-    text = re.sub(r"(OUTPUT\t)", r"\n\1", text)
-    text = re.sub(r"(METADATA\t)", r"\n\1", text)
-
-    shots: list[np.ndarray] = []
-    cur = np.zeros(n_qubits, dtype=np.int64)
-    seen = np.zeros(n_qubits, dtype=np.bool_)
-
-    def flush():
-        nonlocal cur, seen
-        if seen.any():
-            shots.append(cur)
-            cur = np.zeros(n_qubits, dtype=np.int64)
-            seen = np.zeros(n_qubits, dtype=np.bool_)
-
-    pat_idx = re.compile(r"\[(\d+)\]|^r(\d+)$|^c(\d+)$|(\d+)$")
-    for raw_ln in text.splitlines():
-        ln = raw_ln.strip()
-        if not ln:
+    pat_out = re.compile(r"OUTPUT\tINT\t([01])\t[A-Za-z0-9_]+\[(\d+)\]")
+    chunks = text.split("HEADER\tschema_id\tlabeled")
+    chunk_arrays: list[np.ndarray] = []
+    for ch in chunks:
+        matches = pat_out.findall(ch)
+        if not matches:
             continue
-        if ln.startswith("START") or ln.startswith("HEADER") or ln.startswith("END") or ln.startswith("METADATA"):
-            flush()
-            continue
-        parts = ln.split("\t")
-        if len(parts) >= 4 and parts[0] == "OUTPUT":
-            val_str = parts[2].strip()
-            lbl = parts[3].strip()
-            m = pat_idx.search(lbl)
-            if m is None:
-                continue
-            q_idx = int(next(g for g in m.groups() if g is not None))
-            if 0 <= q_idx < n_qubits:
-                if seen[q_idx]:
-                    flush()
-                cur[q_idx] = 1 if val_str in ("1", "true", "True") else 0
-                seen[q_idx] = True
-        elif len(parts) == 3 and parts[0] == "OUTPUT":
-            val_str = parts[2].strip()
-            if len(val_str) == n_qubits and set(val_str) <= {"0", "1"}:
-                shots.append(np.array([int(ch) for ch in val_str], dtype=np.int64))
-    flush()
-    if not shots:
+        if len(matches) % n_qubits != 0:
+            raise ValueError(
+                f"Helios QIR TSV chunk has {len(matches)} OUTPUT entries, not divisible by n_qubits={n_qubits}"
+            )
+        n_sh = len(matches) // n_qubits
+        arr = np.zeros((n_sh, n_qubits), dtype=np.int64)
+        for s_i in range(n_sh):
+            block = matches[s_i * n_qubits : (s_i + 1) * n_qubits]
+            for val_s, q_s in block:
+                arr[s_i, int(q_s)] = int(val_s)
+        chunk_arrays.append(arr)
+
+    if not chunk_arrays:
         return np.empty((0, n_qubits), dtype=np.int64)
-    return np.vstack(shots)
+
+    arr0 = chunk_arrays[0]
+    cleaned = [arr0]
+    for arr_k in chunk_arrays[1:]:
+        if len(arr_k) == len(arr0) + 1 and np.array_equal(arr_k[0], arr0[0]):
+            cleaned.append(arr_k[1:])
+        else:
+            cleaned.append(arr_k)
+    return np.vstack(cleaned)
 
 
 def decode_n2_bitstrings(
