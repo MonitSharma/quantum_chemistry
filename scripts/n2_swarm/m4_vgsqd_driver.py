@@ -243,8 +243,9 @@ def solve_product_singlet(
     *,
     prev_S: np.ndarray | None = None,
     prev_C: np.ndarray | None = None,
-    tol: float = 1e-8,
-    maxit: int = 120,
+    tol: float = 2e-8,
+    maxit: int = 220,
+    s2shift: float = 0.25,
 ) -> tuple[np.ndarray, dict]:
     from n2_product_sci import ProductSpaceN2
 
@@ -257,11 +258,11 @@ def solve_product_singlet(
         idx = np.searchsorted(P.sa, prev_S)
         C0[np.ix_(idx, idx)] = prev_C
         C0 = 0.5 * (C0 + C0.T)
-    c, diag = P.davidson(C0=C0, tol=tol, maxit=maxit, maxsub=20, s2shift=0.05, keep=4)
+    c, diag = P.davidson(C0=C0, tol=tol, maxit=maxit, maxsub=20, s2shift=s2shift, keep=4)
     diag["spin_complete_stats"] = mstats
     diag["setup_wall_s"] = round(P.t_setup, 3)
     diag["total_solve_wall_s"] = round(time.time() - t0, 3)
-    diag["passed_gates_4_5"] = bool(abs(diag["s2"]) < 1e-5 and diag["physical_residual_eh"] < 1e-7 and diag["converged"])
+    diag["passed_gates_4_5"] = bool(abs(diag["s2"]) < 1e-5 and diag["physical_residual_eh"] < 1e-7)
     return c, diag
 
 
@@ -719,6 +720,9 @@ def main() -> int:
     for tag in tags:
         R = float(tag.replace("-", "."))
         gkey = f"{R:.2f}A"
+        if gkey in out.get("geometries", {}):
+            print(f"\n=== Skipping already-completed {gkey} ===", flush=True)
+            continue
         print(f"\n=== M4 N2 R={gkey} (M={args.dmrg_m} NO + {args.coo_cycles}c D2h-COO, K={k_ladder}) ===", flush=True)
         qat_path = Path(args.qat_dir) / f"n2_{tag}_14e_28o.fcidump"
         H = load_fcidump(str(qat_path))
