@@ -1,0 +1,92 @@
+{
+ "ucj_L2": {
+  "qasm_path": "/home/hclau/swarm_runs/fe2s2/m4_qre_dmrg_no/circuit_suite/ucj_L2.qasm",
+  "qasm_sha256": "d39e2f77854d702bb4bd485b52e07ef634428e63ff377b53183c45c8ffb74ffb",
+  "ops": {
+   "rx": 254,
+   "rzz": 228,
+   "rz": 192,
+   "ry": 92,
+   "h": 46,
+   "measure": 40,
+   "x": 20
+  },
+  "n_2qb": 228,
+  "depth": 70,
+  "entropy_nats": 4.726339438980078,
+  "support_gt_1e4": 642,
+  "support_gt_1e5": 2752
+ },
+ "ucj_L3": {
+  "qasm_path": "/home/hclau/swarm_runs/fe2s2/m4_qre_dmrg_no/circuit_suite/ucj_L3.qasm",
+  "qasm_sha256": "f9522198fd1bf95ca8db423993bf24d5e234b4c41da69630fa79af3bcb434adb",
+  "ops": {
+   "rx": 352,
+   "rzz": 318,
+   "rz": 238,
+   "ry": 142,
+   "h": 62,
+   "measure": 40,
+   "x": 20
+  },
+  "n_2qb": 318,
+  "depth": 91,
+  "entropy_nats": 4.94353199619306,
+  "support_gt_1e4": 607,
+  "support_gt_1e5": 2154
+ },
+ "sqdrift_t0p8": {
+  "qasm_path": "/home/hclau/swarm_runs/fe2s2/m4_qre_dmrg_no/circuit_suite/sqdrift_t0p8.qasm",
+  "qasm_sha256": "063a6592213a1937be2e0b2c3d4631089c8ad509282a148be900196b85d2eace",
+  "ops": {
+   "rzz": 152,
+   "rz": 148,
+   "rx": 146,
+   "ry": 66,
+   "h": 44,
+   "measure": 40,
+   "x": 24
+  },
+  "n_2qb": 152,
+  "depth": 86,
+  "entropy_nats": 3.1846492891037053,
+  "support_gt_1e4": 127,
+  "support_gt_1e5": 256
+ },
+ "sqdrift_t1p6": {
+  "qasm_path": "/home/hclau/swarm_runs/fe2s2/m4_qre_dmrg_no/circuit_suite/sqdrift_t1p6.qasm",
+  "qasm_sha256": "33030075e339145ea643a9be3684cae71472255213600b92adbc8a093de7683d",
+  "ops": {
+   "rx": 158,
+   "rzz": 149,
+   "rz": 126,
+   "ry": 64,
+   "measure": 40,
+   "h": 38,
+   "x": 24
+  },
+  "n_2qb": 149,
+  "depth": 83,
+  "entropy_nats": 2.1676319663540857,
+  "support_gt_1e4": 56,
+  "support_gt_1e5": 129
+ },
+ "control_lucj_L1": {
+  "qasm_path": "/home/hclau/swarm_runs/fe2s2/m4_qre_dmrg_no/circuit_suite/control_lucj_L1.qasm",
+  "qasm_sha256": "b9e64b621eda3d89a2486601cb31807c58435f4c15ad2dbd1da863baff02e388",
+  "ops": {
+   "rx": 142,
+   "rzz": 114,
+   "rz": 82,
+   "ry": 72,
+   "measure": 40,
+   "x": 20,
+   "h": 18
+  },
+  "n_2qb": 114,
+  "depth": 35,
+  "entropy_nats": 2.990903211593745,
+  "support_gt_1e4": 196,
+  "support_gt_1e5": 196
+ }
+}
