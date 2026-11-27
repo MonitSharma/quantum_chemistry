@@ -173,10 +173,12 @@ def validate_sparse_teacher_fresh(manifest_path: Path, out_json: Path | None = N
     diag = op.diagnostics(T.coefficients)
 
     r = T.recorded
+    with np.load(T.manifest["source"]) as Z_raw:
+        raw_norm = float(np.linalg.norm(np.asarray(Z_raw["x"], dtype=np.float64)))
     checks = {
         "hash_and_schema": True,
         "orthogonality": bool(float(np.abs(T.U.T @ T.U - np.eye(T.norb)).max()) < 1e-12),
-        "unit_norm": bool(abs(T.recorded.get("source_norm", 1.0) - 1.0) < 1e-8),
+        "unit_norm": bool(abs(raw_norm - 1.0) < 1e-8 and abs(float(np.linalg.norm(T.coefficients)) - 1.0) < 1e-8),
         "energy_match": bool(abs(diag["energy_eh"] - r["energy_eh"]) < E_TOL),
         "singlet_s2": bool(abs(diag["s2"]) < S2_TOL),
         "physical_residual": bool(diag["physical_residual_eh"] < RES_TOL),
