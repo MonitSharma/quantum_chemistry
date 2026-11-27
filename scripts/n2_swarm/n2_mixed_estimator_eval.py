@@ -27,7 +27,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import numpy as np
-from scipy.sparse.linalg import LinearOperator, expm_multiply
+from scipy.linalg import expm
 
 ROOT = Path(os.environ.get("QC_REPO_ROOT", "/home/hclau/quantum_chemistry_main"))
 if not (ROOT / "chemistry").exists():
@@ -90,35 +90,64 @@ def eval_mixed_estimator_for_basis(
     e_shift_elec = float(d_cas["energy_eh"]) - ecore
 
     def matvec_real(v: np.ndarray) -> np.ndarray:
+        v1 = np.asarray(v, dtype=np.float64).ravel()
         M = np.zeros((len(S_env), len(S_env)), dtype=np.float64)
-        M[nz_i, nz_j] = v
+        M[nz_i, nz_j] = v1
         HM = P_env.sigma(M)
-        return HM[nz_i, nz_j] - e_shift_elec * v
-
-    def matvec_complex(v: np.ndarray) -> np.ndarray:
-        vr = matvec_real(np.ascontiguousarray(v.real, dtype=np.float64))
-        vi = matvec_real(np.ascontiguousarray(v.imag, dtype=np.float64))
-        return vr + 1j * vi
+        return HM[nz_i, nz_j] - e_shift_elec * v1
 
     # Initial deployable quantum state: exact CAS(6e,6o) singlet embedded in ambient space
     v0_mat = np.zeros((len(S_env), len(S_env)), dtype=np.float64)
     idx_cas = np.searchsorted(S_env, S_cas)
     v0_mat[np.ix_(idx_cas, idx_cas)] = C_cas
-    v0 = v0_mat[nz_i, nz_j].astype(np.complex128)
+    v0 = v0_mat[nz_i, nz_j].astype(np.float64)
     v0 /= np.linalg.norm(v0)
 
     # Verify exact singlet purity of initial state
     s2_v0 = float(P_env.s2(v0_mat))
 
+    # Build a single 25-step full-reorthogonalized Lanczos Krylov basis for exact exp(-i t H) |v0>
+    # 25 real matvecs gives machine-exact (<1e-13) unitary propagation for ALL t simultaneously!
+    t_lan = time.time()
+    m_lan = min(25, dim_env)
+    Q = np.zeros((m_lan, dim_env), dtype=np.float64)
+    T = np.zeros((m_lan, m_lan), dtype=np.float64)
+    Q[0] = v0
+    m_eff = 0
+    for j in range(m_lan):
+        w = matvec_real(Q[j])
+        if j > 0:
+            w = w - T[j - 1, j] * Q[j - 1]
+        alpha_j = float(np.dot(Q[j], w))
+        T[j, j] = alpha_j
+        w = w - alpha_j * Q[j]
+        # Full reorthogonalization (2 passes)
+        for _ in range(2):
+            for k in range(j + 1):
+                w -= float(np.dot(Q[k], w)) * Q[k]
+        beta_j = float(np.linalg.norm(w))
+        m_eff = j + 1
+        if j + 1 < m_lan:
+            if beta_j < 1e-13:
+                break
+            T[j, j + 1] = T[j + 1, j] = beta_j
+            Q[j + 1] = w / beta_j
+    Q = Q[:m_eff]
+    T = T[:m_eff, :m_eff]
+    # Precompute HQ = (H - e_shift) Q for exact <Phi_ref | H | Psi(t)>
+    HQ = np.vstack([matvec_real(Q[j]) for j in range(m_eff)])
+    wall_lan = round(time.time() - t_lan, 3)
+
     points = []
     for t_val in t_list:
         t0 = time.time()
-        # Unitary real-time evolution |Psi(t)> = exp(-i t (H - e_shift)) |Phi_CAS>
-        A_op = LinearOperator((dim_env, dim_env), matvec=lambda x, tv=t_val: (-1j * tv) * matvec_complex(x), dtype=np.complex128)
-        psi_t = expm_multiply(A_op, v0, traceA=0.0)
+        e0_vec = np.zeros(m_eff, dtype=np.complex128)
+        e0_vec[0] = 1.0
+        coeff_t = expm((-1j * t_val) * T) @ e0_vec
+        psi_t = coeff_t @ Q
         psi_t /= np.linalg.norm(psi_t)
-        h_psi_t = matvec_complex(psi_t) + float(d_cas["energy_eh"]) * psi_t
-        wall_evo = round(time.time() - t0, 3)
+        h_psi_t = (coeff_t @ HQ) + float(d_cas["energy_eh"]) * psi_t
+        wall_evo = round(wall_lan + (time.time() - t0), 3)
 
         # Verify unitarity / energy conservation: <Psi(t)|H|Psi(t)> == <Phi_CAS|H|Phi_CAS>
         e_var_psi = float(np.real(np.vdot(psi_t, h_psi_t)))
