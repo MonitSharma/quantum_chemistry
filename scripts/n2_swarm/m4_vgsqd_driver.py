@@ -152,9 +152,12 @@ def build_clean_deployable_d2h_no(
                 iprint=0,
             )
             m1, m2 = min(64, dmrg_M), min(128, dmrg_M)
-            if attempt in (0, 1):
+            if attempt == 0:
                 occs_reord = [2.0 if p in ref7_set else 0.0 for p in idx]
-                ket = drv.get_random_mps(tag="DEP", bond_dim=m1, nroots=1, occs=occs_reord, bias=0.1 if attempt == 0 else 0.5)
+                ket = drv.get_random_mps(tag="DEP", bond_dim=m1, nroots=1, occs=occs_reord)
+            elif attempt == 1:
+                occs_reord = [1.85 if p in ref7_set else 0.05 for p in idx]
+                ket = drv.get_random_mps(tag="DEP", bond_dim=m1, nroots=1, occs=occs_reord)
             else:
                 ket = drv.get_random_mps(tag="DEP", bond_dim=m1, nroots=1)
             bdims = [m1] * 4 + [m2] * 4 + [dmrg_M] * 6
