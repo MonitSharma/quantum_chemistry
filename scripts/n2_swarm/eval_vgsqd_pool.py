@@ -90,12 +90,20 @@ def persist_and_replay_state(
         lane=str(lane),
         basis_identity_json=json.dumps(bid, sort_keys=True),
     )
-    # Reload from disk and verify independently
+    # Reload from disk and verify independently (use matrix-free masked ProductSpaceN2 for large D)
     with np.load(state_path) as Z:
         p_re = np.column_stack((Z["alpha"], Z["beta"]))
         x_re = np.asarray(Z["x"], dtype=np.float64)
-    op_re = SparseHamiltonian(h1_rot, g2_rot, 28, (7, 7), p_re, H["ecore"], max_bytes=12 * 2**30)
-    diag = op_re.diagnostics(x_re)
+    if len(p_re) <= 20_000:
+        op_re = SparseHamiltonian(h1_rot, g2_rot, 28, (7, 7), p_re, H["ecore"], max_bytes=12 * 2**30)
+        diag = op_re.diagnostics(x_re)
+    else:
+        from n2_product_sci import ProductSpaceN2
+
+        P_re = ProductSpaceN2.from_pairs(h1_rot, g2_rot, 28, (7, 7), p_re, ecore=H["ecore"])
+        c_re = np.zeros((len(P_re.sa), len(P_re.sb)), dtype=np.float64)
+        c_re[np.searchsorted(P_re.sa, p_re[:, 0]), np.searchsorted(P_re.sb, p_re[:, 1])] = x_re
+        diag = P_re.diagnostics(c_re)
     delta = float(diag["energy_eh"] - sol["energy_eh"])
     return {
         "state_npz": str(state_path.resolve()),

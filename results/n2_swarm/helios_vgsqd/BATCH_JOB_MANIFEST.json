@@ -1,0 +1,657 @@
+{
+  "schema_version": 1,
+  "submitted_utc": "2026-11-27T05:18:35.179064+00:00",
+  "project_name": "n2-swarm-helios2e",
+  "qpu_submitted": false,
+  "n_jobs": 12,
+  "jobs": [
+    {
+      "name": "n2_2-00_qre_chi32_noiseless",
+      "group": "chi_ladder",
+      "geometry": "2.00A",
+      "ansatz": "spin_adapted_qre",
+      "system_name": "Helios-2E",
+      "qpu_submitted": false,
+      "mps_chi": 32,
+      "noisy_simulation": false,
+      "n_shots_requested": 100,
+      "max_cost_cap": 200,
+      "execute_job_id": "4ab06c12-4621-4df1-8f4d-205f4b7a6b3c",
+      "rebased_circuit": {
+        "n_qubits": 56,
+        "n_gates": 434,
+        "n_2q_gates": 196,
+        "depth": 153,
+        "qir_bitcode_sha256": "ec27ffbb88046be950b7143bf890122ffe5714881096b1bc167e96069ad995ef"
+      }
+    },
+    {
+      "name": "n2_2-00_qre_chi64_noiseless",
+      "group": "chi_ladder",
+      "geometry": "2.00A",
+      "ansatz": "spin_adapted_qre",
+      "system_name": "Helios-2E",
+      "qpu_submitted": false,
+      "mps_chi": 64,
+      "noisy_simulation": false,
+      "n_shots_requested": 100,
+      "max_cost_cap": 200,
+      "execute_job_id": "8158f3af-e319-4cdf-b97c-b94d5a368587",
+      "backend_config": {
+        "type": "HeliosConfig",
+        "system_name": "Helios-2E",
+        "emulator_config": {
+          "n_qubits": null,
+          "simulator": {
+            "type": "MatrixProductStateSimulator",
+            "seed": null,
+            "backend": "auto",
+            "precision": 64,
+            "chi": 64,
+            "truncation_fidelity": null,
+            "zero_threshold": null
+          },
+          "error_model": {
+            "type": "NoErrorModel",
+            "seed": null
+          },
+          "runtime": {
+            "type": "HeliosRuntime",
+            "seed": null
+          }
+        },
+        "max_cost": null,
+        "attempt_batching": false,
+        "batch_id": null,
+        "max_batch_cost": null,
+        "options": null
+      },
+      "raw_circuit": {
+        "n_qubits": 56,
+        "n_gates": 434,
+        "n_2q_gates": 196,
+        "depth": 153,
+        "qasm_sha256": "0d02f0815a4c2aee58ed0ac7de231ba622c59fc8a0a3d52c881aceba9e751683"
+      },
+      "rebased_circuit": {
+        "n_qubits": 56,
+        "n_gates": 434,
+        "n_2q_gates": 196,
+        "depth": 153,
+        "qir_bitcode_sha256": "ec27ffbb88046be950b7143bf890122ffe5714881096b1bc167e96069ad995ef"
+      },
+      "submitted_utc": "2026-11-27T05:18:32.530620+00:00"
+    },
+    {
+      "name": "n2_2-00_qre_chi128_noiseless",
+      "group": "chi_ladder",
+      "geometry": "2.00A",
+      "ansatz": "spin_adapted_qre",
+      "system_name": "Helios-2E",
+      "qpu_submitted": false,
+      "mps_chi": 128,
+      "noisy_simulation": false,
+      "n_shots_requested": 100,
+      "max_cost_cap": 200,
+      "execute_job_id": "44eeabc1-290a-4ad6-9e08-912f3a20e4f2",
+      "backend_config": {
+        "type": "HeliosConfig",
+        "system_name": "Helios-2E",
+        "emulator_config": {
+          "n_qubits": null,
+          "simulator": {
+            "type": "MatrixProductStateSimulator",
+            "seed": null,
+            "backend": "auto",
+            "precision": 64,
+            "chi": 128,
+            "truncation_fidelity": null,
+            "zero_threshold": null
+          },
+          "error_model": {
+            "type": "NoErrorModel",
+            "seed": null
+          },
+          "runtime": {
+            "type": "HeliosRuntime",
+            "seed": null
+          }
+        },
+        "max_cost": null,
+        "attempt_batching": false,
+        "batch_id": null,
+        "max_batch_cost": null,
+        "options": null
+      },
+      "raw_circuit": {
+        "n_qubits": 56,
+        "n_gates": 434,
+        "n_2q_gates": 196,
+        "depth": 153,
+        "qasm_sha256": "0d02f0815a4c2aee58ed0ac7de231ba622c59fc8a0a3d52c881aceba9e751683"
+      },
+      "rebased_circuit": {
+        "n_qubits": 56,
+        "n_gates": 434,
+        "n_2q_gates": 196,
+        "depth": 153,
+        "qir_bitcode_sha256": "ec27ffbb88046be950b7143bf890122ffe5714881096b1bc167e96069ad995ef"
+      },
+      "submitted_utc": "2026-11-27T05:18:32.809773+00:00"
+    },
+    {
+      "name": "n2_2-00_qre_chi64_noisy",
+      "group": "chi_ladder",
+      "geometry": "2.00A",
+      "ansatz": "spin_adapted_qre",
+      "system_name": "Helios-2E",
+      "qpu_submitted": false,
+      "mps_chi": 64,
+      "noisy_simulation": true,
+      "n_shots_requested": 100,
+      "max_cost_cap": 200,
+      "execute_job_id": "19840c5b-7e07-43ea-874e-628d2b68940e",
+      "backend_config": {
+        "type": "HeliosConfig",
+        "system_name": "Helios-2E",
+        "emulator_config": {
+          "n_qubits": null,
+          "simulator": {
+            "type": "MatrixProductStateSimulator",
+            "seed": null,
+            "backend": "auto",
+            "precision": 64,
+            "chi": 64,
+            "truncation_fidelity": null,
+            "zero_threshold": null
+          },
+          "error_model": {
+            "type": "QSystemErrorModel",
+            "seed": null,
+            "name": "alpha"
+          },
+          "runtime": {
+            "type": "HeliosRuntime",
+            "seed": null
+          }
+        },
+        "max_cost": null,
+        "attempt_batching": false,
+        "batch_id": null,
+        "max_batch_cost": null,
+        "options": null
+      },
+      "raw_circuit": {
+        "n_qubits": 56,
+        "n_gates": 434,
+        "n_2q_gates": 196,
+        "depth": 153,
+        "qasm_sha256": "0d02f0815a4c2aee58ed0ac7de231ba622c59fc8a0a3d52c881aceba9e751683"
+      },
+      "rebased_circuit": {
+        "n_qubits": 56,
+        "n_gates": 434,
+        "n_2q_gates": 196,
+        "depth": 153,
+        "qir_bitcode_sha256": "ec27ffbb88046be950b7143bf890122ffe5714881096b1bc167e96069ad995ef"
+      },
+      "submitted_utc": "2026-11-27T05:18:33.080425+00:00"
+    },
+    {
+      "name": "n2_qre_r0_1-10",
+      "group": "anchors",
+      "geometry": "1.10A",
+      "ansatz": "spin_adapted_qre",
+      "system_name": "Helios-2E",
+      "qpu_submitted": false,
+      "mps_chi": 64,
+      "noisy_simulation": false,
+      "n_shots_requested": 150,
+      "max_cost_cap": 200,
+      "execute_job_id": "1d227925-404f-4d43-addc-a0a89a010643",
+      "backend_config": {
+        "type": "HeliosConfig",
+        "system_name": "Helios-2E",
+        "emulator_config": {
+          "n_qubits": null,
+          "simulator": {
+            "type": "MatrixProductStateSimulator",
+            "seed": null,
+            "backend": "auto",
+            "precision": 64,
+            "chi": 64,
+            "truncation_fidelity": null,
+            "zero_threshold": null
+          },
+          "error_model": {
+            "type": "NoErrorModel",
+            "seed": null
+          },
+          "runtime": {
+            "type": "HeliosRuntime",
+            "seed": null
+          }
+        },
+        "max_cost": null,
+        "attempt_batching": false,
+        "batch_id": null,
+        "max_batch_cost": null,
+        "options": null
+      },
+      "raw_circuit": {
+        "n_qubits": 56,
+        "n_gates": 434,
+        "n_2q_gates": 196,
+        "depth": 153,
+        "qasm_sha256": "c6c044126961d2e03aa85b01b7cad5558b00a96480cd01e55744c956a588d2bb"
+      },
+      "rebased_circuit": {
+        "n_qubits": 56,
+        "n_gates": 434,
+        "n_2q_gates": 196,
+        "depth": 153,
+        "qir_bitcode_sha256": "4add88e86ac4b5d6133d91bdb647495ff2a06ac9222ca2c8042b50a1ce30fca3"
+      },
+      "submitted_utc": "2026-11-27T05:18:33.347849+00:00"
+    },
+    {
+      "name": "n2_lucj_r0_1-10",
+      "group": "anchors",
+      "geometry": "1.10A",
+      "ansatz": "lucj_1layer_baseline",
+      "system_name": "Helios-2E",
+      "qpu_submitted": false,
+      "mps_chi": 64,
+      "noisy_simulation": false,
+      "n_shots_requested": 150,
+      "max_cost_cap": 200,
+      "execute_job_id": "4fbb90c1-c74b-41a6-aa44-d4c1faeb8d88",
+      "backend_config": {
+        "type": "HeliosConfig",
+        "system_name": "Helios-2E",
+        "emulator_config": {
+          "n_qubits": null,
+          "simulator": {
+            "type": "MatrixProductStateSimulator",
+            "seed": null,
+            "backend": "auto",
+            "precision": 64,
+            "chi": 64,
+            "truncation_fidelity": null,
+            "zero_threshold": null
+          },
+          "error_model": {
+            "type": "NoErrorModel",
+            "seed": null
+          },
+          "runtime": {
+            "type": "HeliosRuntime",
+            "seed": null
+          }
+        },
+        "max_cost": null,
+        "attempt_batching": false,
+        "batch_id": null,
+        "max_batch_cost": null,
+        "options": null
+      },
+      "raw_circuit": {
+        "n_qubits": 56,
+        "n_gates": 270,
+        "n_2q_gates": 136,
+        "depth": 65,
+        "qasm_sha256": "a89d5e3bdda195ecdedf00fcefdd1b7d81c23464bf8c77e8fd03a2c4314d12e1"
+      },
+      "rebased_circuit": {
+        "n_qubits": 56,
+        "n_gates": 270,
+        "n_2q_gates": 136,
+        "depth": 65,
+        "qir_bitcode_sha256": "45987fd2ca2f105adfc6d4b49447951686eccd2eb1882f1a995a6315e123745c"
+      },
+      "submitted_utc": "2026-11-27T05:18:33.616477+00:00"
+    },
+    {
+      "name": "n2_qre_r0_1-50",
+      "group": "anchors",
+      "geometry": "1.50A",
+      "ansatz": "spin_adapted_qre",
+      "system_name": "Helios-2E",
+      "qpu_submitted": false,
+      "mps_chi": 64,
+      "noisy_simulation": false,
+      "n_shots_requested": 150,
+      "max_cost_cap": 200,
+      "execute_job_id": "f2b6aa08-1391-4267-928d-c3e0f2dc7d48",
+      "backend_config": {
+        "type": "HeliosConfig",
+        "system_name": "Helios-2E",
+        "emulator_config": {
+          "n_qubits": null,
+          "simulator": {
+            "type": "MatrixProductStateSimulator",
+            "seed": null,
+            "backend": "auto",
+            "precision": 64,
+            "chi": 64,
+            "truncation_fidelity": null,
+            "zero_threshold": null
+          },
+          "error_model": {
+            "type": "NoErrorModel",
+            "seed": null
+          },
+          "runtime": {
+            "type": "HeliosRuntime",
+            "seed": null
+          }
+        },
+        "max_cost": null,
+        "attempt_batching": false,
+        "batch_id": null,
+        "max_batch_cost": null,
+        "options": null
+      },
+      "raw_circuit": {
+        "n_qubits": 56,
+        "n_gates": 434,
+        "n_2q_gates": 196,
+        "depth": 155,
+        "qasm_sha256": "048c5c82dba610cae68d0fa56ceaa7e6bfd8f1d7570f4a5cd040545d2170bd88"
+      },
+      "rebased_circuit": {
+        "n_qubits": 56,
+        "n_gates": 434,
+        "n_2q_gates": 196,
+        "depth": 155,
+        "qir_bitcode_sha256": "b1f87fc4e782621e9d807fcbb8bcdedf3e109633bc754057ab93cb3aa12375f2"
+      },
+      "submitted_utc": "2026-11-27T05:18:33.888119+00:00"
+    },
+    {
+      "name": "n2_lucj_r0_1-50",
+      "group": "anchors",
+      "geometry": "1.50A",
+      "ansatz": "lucj_1layer_baseline",
+      "system_name": "Helios-2E",
+      "qpu_submitted": false,
+      "mps_chi": 64,
+      "noisy_simulation": false,
+      "n_shots_requested": 150,
+      "max_cost_cap": 200,
+      "execute_job_id": "8f51f3f4-9cf5-4bbd-bb4b-0280fd556bc8",
+      "backend_config": {
+        "type": "HeliosConfig",
+        "system_name": "Helios-2E",
+        "emulator_config": {
+          "n_qubits": null,
+          "simulator": {
+            "type": "MatrixProductStateSimulator",
+            "seed": null,
+            "backend": "auto",
+            "precision": 64,
+            "chi": 64,
+            "truncation_fidelity": null,
+            "zero_threshold": null
+          },
+          "error_model": {
+            "type": "NoErrorModel",
+            "seed": null
+          },
+          "runtime": {
+            "type": "HeliosRuntime",
+            "seed": null
+          }
+        },
+        "max_cost": null,
+        "attempt_batching": false,
+        "batch_id": null,
+        "max_batch_cost": null,
+        "options": null
+      },
+      "raw_circuit": {
+        "n_qubits": 56,
+        "n_gates": 270,
+        "n_2q_gates": 136,
+        "depth": 54,
+        "qasm_sha256": "019b6823617a544d2b5f85226e85f209ffb8b83bc8784026079f9fe976e4c65b"
+      },
+      "rebased_circuit": {
+        "n_qubits": 56,
+        "n_gates": 270,
+        "n_2q_gates": 136,
+        "depth": 54,
+        "qir_bitcode_sha256": "dc3a392008b80482af2a5cab7c3e060fe1b8c0b94271b10e3ed0b5a36f935d01"
+      },
+      "submitted_utc": "2026-11-27T05:18:34.134743+00:00"
+    },
+    {
+      "name": "n2_qre_r0_2-00",
+      "group": "anchors",
+      "geometry": "2.00A",
+      "ansatz": "spin_adapted_qre",
+      "system_name": "Helios-2E",
+      "qpu_submitted": false,
+      "mps_chi": 64,
+      "noisy_simulation": false,
+      "n_shots_requested": 150,
+      "max_cost_cap": 200,
+      "execute_job_id": "aad7d146-921d-4ff3-820a-061796a37d6b",
+      "backend_config": {
+        "type": "HeliosConfig",
+        "system_name": "Helios-2E",
+        "emulator_config": {
+          "n_qubits": null,
+          "simulator": {
+            "type": "MatrixProductStateSimulator",
+            "seed": null,
+            "backend": "auto",
+            "precision": 64,
+            "chi": 64,
+            "truncation_fidelity": null,
+            "zero_threshold": null
+          },
+          "error_model": {
+            "type": "NoErrorModel",
+            "seed": null
+          },
+          "runtime": {
+            "type": "HeliosRuntime",
+            "seed": null
+          }
+        },
+        "max_cost": null,
+        "attempt_batching": false,
+        "batch_id": null,
+        "max_batch_cost": null,
+        "options": null
+      },
+      "raw_circuit": {
+        "n_qubits": 56,
+        "n_gates": 434,
+        "n_2q_gates": 196,
+        "depth": 153,
+        "qasm_sha256": "0d02f0815a4c2aee58ed0ac7de231ba622c59fc8a0a3d52c881aceba9e751683"
+      },
+      "rebased_circuit": {
+        "n_qubits": 56,
+        "n_gates": 434,
+        "n_2q_gates": 196,
+        "depth": 153,
+        "qir_bitcode_sha256": "ec27ffbb88046be950b7143bf890122ffe5714881096b1bc167e96069ad995ef"
+      },
+      "submitted_utc": "2026-11-27T05:18:34.390414+00:00"
+    },
+    {
+      "name": "n2_lucj_r0_2-00",
+      "group": "anchors",
+      "geometry": "2.00A",
+      "ansatz": "lucj_1layer_baseline",
+      "system_name": "Helios-2E",
+      "qpu_submitted": false,
+      "mps_chi": 64,
+      "noisy_simulation": false,
+      "n_shots_requested": 150,
+      "max_cost_cap": 200,
+      "execute_job_id": "9d9d9a08-90ca-4825-885c-c079d73e452c",
+      "backend_config": {
+        "type": "HeliosConfig",
+        "system_name": "Helios-2E",
+        "emulator_config": {
+          "n_qubits": null,
+          "simulator": {
+            "type": "MatrixProductStateSimulator",
+            "seed": null,
+            "backend": "auto",
+            "precision": 64,
+            "chi": 64,
+            "truncation_fidelity": null,
+            "zero_threshold": null
+          },
+          "error_model": {
+            "type": "NoErrorModel",
+            "seed": null
+          },
+          "runtime": {
+            "type": "HeliosRuntime",
+            "seed": null
+          }
+        },
+        "max_cost": null,
+        "attempt_batching": false,
+        "batch_id": null,
+        "max_batch_cost": null,
+        "options": null
+      },
+      "raw_circuit": {
+        "n_qubits": 56,
+        "n_gates": 270,
+        "n_2q_gates": 136,
+        "depth": 54,
+        "qasm_sha256": "57984daa1cb4c50f6a1d52d9e30b07be51108802f83d9437b15616a005911a2d"
+      },
+      "rebased_circuit": {
+        "n_qubits": 56,
+        "n_gates": 270,
+        "n_2q_gates": 136,
+        "depth": 54,
+        "qir_bitcode_sha256": "52e66313b3d4ca024895df66aab892b63d2fa10afcdd5d285308155455400b9e"
+      },
+      "submitted_utc": "2026-11-27T05:18:34.634285+00:00"
+    },
+    {
+      "name": "n2_qre_r0_3-00",
+      "group": "anchors",
+      "geometry": "3.00A",
+      "ansatz": "spin_adapted_qre",
+      "system_name": "Helios-2E",
+      "qpu_submitted": false,
+      "mps_chi": 64,
+      "noisy_simulation": false,
+      "n_shots_requested": 150,
+      "max_cost_cap": 200,
+      "execute_job_id": "3cf1df0a-837e-4b8e-9eb5-9ab457efb1f7",
+      "backend_config": {
+        "type": "HeliosConfig",
+        "system_name": "Helios-2E",
+        "emulator_config": {
+          "n_qubits": null,
+          "simulator": {
+            "type": "MatrixProductStateSimulator",
+            "seed": null,
+            "backend": "auto",
+            "precision": 64,
+            "chi": 64,
+            "truncation_fidelity": null,
+            "zero_threshold": null
+          },
+          "error_model": {
+            "type": "NoErrorModel",
+            "seed": null
+          },
+          "runtime": {
+            "type": "HeliosRuntime",
+            "seed": null
+          }
+        },
+        "max_cost": null,
+        "attempt_batching": false,
+        "batch_id": null,
+        "max_batch_cost": null,
+        "options": null
+      },
+      "raw_circuit": {
+        "n_qubits": 56,
+        "n_gates": 434,
+        "n_2q_gates": 196,
+        "depth": 177,
+        "qasm_sha256": "d3e01ba162d3eb045ff572d002d4ee7d0189d9f4e1c3746d1f3658dd51e04d30"
+      },
+      "rebased_circuit": {
+        "n_qubits": 56,
+        "n_gates": 434,
+        "n_2q_gates": 196,
+        "depth": 177,
+        "qir_bitcode_sha256": "2c6514d9d0000063d4f7d2cf24259f63327f5e4021b77e2517822be4dcff2c26"
+      },
+      "submitted_utc": "2026-11-27T05:18:34.931858+00:00"
+    },
+    {
+      "name": "n2_lucj_r0_3-00",
+      "group": "anchors",
+      "geometry": "3.00A",
+      "ansatz": "lucj_1layer_baseline",
+      "system_name": "Helios-2E",
+      "qpu_submitted": false,
+      "mps_chi": 64,
+      "noisy_simulation": false,
+      "n_shots_requested": 150,
+      "max_cost_cap": 200,
+      "execute_job_id": "86544ee6-7f53-4650-8637-244a282fb010",
+      "backend_config": {
+        "type": "HeliosConfig",
+        "system_name": "Helios-2E",
+        "emulator_config": {
+          "n_qubits": null,
+          "simulator": {
+            "type": "MatrixProductStateSimulator",
+            "seed": null,
+            "backend": "auto",
+            "precision": 64,
+            "chi": 64,
+            "truncation_fidelity": null,
+            "zero_threshold": null
+          },
+          "error_model": {
+            "type": "NoErrorModel",
+            "seed": null
+          },
+          "runtime": {
+            "type": "HeliosRuntime",
+            "seed": null
+          }
+        },
+        "max_cost": null,
+        "attempt_batching": false,
+        "batch_id": null,
+        "max_batch_cost": null,
+        "options": null
+      },
+      "raw_circuit": {
+        "n_qubits": 56,
+        "n_gates": 270,
+        "n_2q_gates": 136,
+        "depth": 67,
+        "qasm_sha256": "c24df96b9c47c4719addfdb65807527715b44eabd1c6779aa1a2e9e2e7c77ac7"
+      },
+      "rebased_circuit": {
+        "n_qubits": 56,
+        "n_gates": 270,
+        "n_2q_gates": 136,
+        "depth": 67,
+        "qir_bitcode_sha256": "31f60adbe06b7104a747406df826b9815c6ddbbd6b67e4d3a99e7a6c6dcd6448"
+      },
+      "submitted_utc": "2026-11-27T05:18:35.178530+00:00"
+    }
+  ]
+}
