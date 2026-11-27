@@ -215,7 +215,7 @@ def main() -> int:
                 mpo, ket, n_sweeps=ns, bond_dims=[M] * ns,
                 noises=schedule(ns, first=False),
                 thrds=[1e-8] * (ns - 1) + [1e-9],
-                iprint=0, forward=forward,
+                iprint=1, forward=forward,
             )
             rec = dict(
                 M=M, sweeps=ns, energy=float(e2), wall_s=time.time() - t0,
