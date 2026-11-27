@@ -80,6 +80,7 @@ def main() -> int:
         pol = prog["stages"]["polish"]
         new_wall = sum(float(r["wall_s"]) for r in prog["ladder"] if not r.get("inherited")) + float(pol["wall_s"]) + float(rep["wall_s"])
         numa_label = "NUMA 3" if (prog.get("mode") == "qat-direct" or prog.get("max_rss_gib", 95) <= 90) else "NUMA 2"
+        oct6_label = "Oct-6 refined `M=5000`" if tag == "1-50" else "Oct-6 `M=4000`"
         lines += [
             "",
             f"## {idx_g + 1}. Detailed Verification: `R = {R:.2f} Å` (`M = {rep['bond_dim']}`, mode=`{prog.get('mode', 'continue')}`)",
@@ -88,7 +89,7 @@ def main() -> int:
             "|---|---:|---|",
             f"| **Fresh-Process Replayed Energy (`M={rep['bond_dim']}`)** | **`{e_rep:.10f} Eh`** | Exact Rayleigh `<H>/<1>` |",
             f"| Source Polish Energy (`M={rep['bond_dim']}`) | `{rep['source_energy_eh']:.10f} Eh` | `delta_eh = {rep['delta_eh']:.2e} Eh` (**PASS `< 1e-8`**) |",
-            f"| **Margin vs QAT HCI (`{refs['hci']:.7f} Eh`)** | **`{(e_rep - refs['hci'])*1e6:+.1f} µEh`** | Was `{(refs['oct6_m4000'] - refs['hci'])*1e6:+.1f} µEh` at Oct-6 `M=4000` |",
+            f"| **Margin vs QAT HCI (`{refs['hci']:.7f} Eh`)** | **`{(e_rep - refs['hci'])*1e6:+.1f} µEh`** | Was `{(refs['oct6_m4000'] - refs['hci'])*1e6:+.1f} µEh` at {oct6_label} |",
             f"| **Margin vs QAT HI-VQE (`{refs['hivqe']:.7f} Eh`)** | **`{(e_rep - refs['hivqe'])*1e6:+.1f} µEh`** | Deep variational benchmark |",
             f"| Exact Singlet `<S^2>` / Norm / `Tr(1-RDM)` | `{rep['s2']:.2e}` / `{rep['norm']:.15f}` / `{rep['n_elec_rdm1_trace']:.12f}` | **PASS** (Gate 4) |",
             f"| Gate-1 Fresh `U` Check (`orth`, `dh1`, `dg2`, `dECORE`) | `{u_chk['orthogonality_err']:.2e}`, `{u_chk['max_dh1_eh']:.2e}`, `{u_chk['max_dg2_eh']:.2e}`, `{u_chk['d_ecore_eh']:.1f}` | **PASS `< 1e-12`** (Gate 1) |",
@@ -119,20 +120,24 @@ def main() -> int:
         l2 = cb["linear_last_2"]
         l3 = cb["linear_last_3"]
         ls = cb["last_step"]
+        p2s = cb["points_2site_valid_dw"]
+        m_min_2s, m_max_2s = p2s[0]["M"], p2s[-1]["M"]
+        m_l2_lo, m_l2_hi = p2s[-2]["M"], p2s[-1]["M"]
+        m_l3_lo, m_l3_hi = p2s[-3]["M"], p2s[-1]["M"]
         lines += [
             "",
-            f"\\* **Gate-5 Honesty (`convergence_bounds_gate5.json`):** 1-site zero-noise sweeps (`dw ~ 1e-16`) are excluded from discarded-weight extrapolation; using genuine 2-site `M=1000..4000` (`dw > 1e-12`):",
+            f"\\* **Gate-5 Honesty (`convergence_bounds_gate5.json`):** 1-site zero-noise sweeps (`dw ~ 1e-16`) are excluded from discarded-weight extrapolation; using genuine 2-site `M={m_min_2s}..{m_max_2s}` (`dw > 1e-12`):",
             f"- `M={ls['from_M']} -> M={ls['to_M']}` step change: **`{ls['delta_ueh']:+.2f} µEh`**",
-            f"- Linear 2-site `M=3000..4000` (`dw -> 0`): `{l2['extrapolated_eh']:.10f} Eh` (`{(l2['extrapolated_eh'] - e_rep)*1e6:+.2f} µEh` vs replayed `M={rep['bond_dim']}`)",
-            f"- Linear 2-site `M=2000..4000` (`dw -> 0`, max residual `{l3['max_fit_residual_eh']*1e6:.2f} µEh`): `{l3['extrapolated_eh']:.10f} Eh` (`{(l3['extrapolated_eh'] - e_rep)*1e6:+.2f} µEh` vs replayed `M={rep['bond_dim']}`)",
+            f"- Linear 2-site `M={m_l2_lo}..{m_l2_hi}` (`dw -> 0`): `{l2['extrapolated_eh']:.10f} Eh` (`{(l2['extrapolated_eh'] - e_rep)*1e6:+.2f} µEh` vs replayed `M={rep['bond_dim']}`)",
+            f"- Linear 2-site `M={m_l3_lo}..{m_l3_hi}` (`dw -> 0`, max residual `{l3['max_fit_residual_eh']*1e6:.2f} µEh`): `{l3['extrapolated_eh']:.10f} Eh` (`{(l3['extrapolated_eh'] - e_rep)*1e6:+.2f} µEh` vs replayed `M={rep['bond_dim']}`)",
             "- **Label:** `VALIDATED` finite-`M` variational record (NOT claimed exact FCI).",
         ]
 
     lines += [
         "",
-        "## Ongoing Queue (SMU NUMA 2 + NUMA 3)",
-        "- **NUMA 2 — `R = 1.50 Å` (`M=6000:6` refined-NO -> polish -> replay):** Actively running (`PID 4043306`, wrapper `4043301`, Gate-1 verified `dg2=1.22e-13`).",
-        "- **NUMA 3 — `R = 0.90 Å -> 1.00 Å` (`--mode qat-direct`, `M=5000:6`) -> `1.10 Å` (`M=5000:6,6000:6`):** `R = 0.90 Å` Gate-1 verified (`dh1=dg2=orth=8.88e-16`, `PID 4015262`, wrapper `3952152`; auto-skips `1.50 Å` if already replayed on NUMA 2).",
+        "## Ongoing Queue (SMU NUMA 2 + NUMA 3 — Final 3 Geometries to 9/9!)",
+        "- **NUMA 2 — `R = 1.10 Å` (`M=5000:6, 6000:6` -> polish -> replay):** Actively running (`PID 4137131`, wrapper `4137126`, Gate-1 verified `dg2=3.44e-13`).",
+        "- **NUMA 3 — `R = 0.90 Å` (in `M=5000` polish -> replay; `M=5000` done `-109.0626140986 Eh`, Gate-1 `8.88e-16`) -> `R = 1.00 Å` (`--mode qat-direct`, `M=5000:6`):** Active (`PID 4015262`, wrapper `3952152`; auto-skips completed `1.50 Å`).",
     ]
     out_md = Path("research/n2/MILESTONE2_HIGH_M_REPORT.md")
     out_md.write_text("\n".join(lines) + "\n", encoding="utf-8")
