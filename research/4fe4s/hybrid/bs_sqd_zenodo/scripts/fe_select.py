@@ -79,7 +79,7 @@ def pt2_select(solver, psi, e0, spin, cand, add, nother=64):
         V = solver.V
         P = psi
         Hoth = s["HB"]
-        IQ, JQ, RQ = None, s["JB"], s["RB"]
+        JQ = s["JB"]
         Lfull = solver._LB
         IQrows = solver._IB
     else:

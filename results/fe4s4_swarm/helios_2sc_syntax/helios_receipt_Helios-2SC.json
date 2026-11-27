@@ -1,0 +1,233 @@
+{
+  "timestamp_utc": "2026-11-27T04:58:15.210012+00:00",
+  "device_name": "Helios-2SC",
+  "is_real_qpu": false,
+  "zero_real_qpu_guard": "ENFORCED_ALLOWLIST_HELIOS_2SC_2E_ONLY",
+  "backend_config": {
+    "type": "HeliosConfig",
+    "system_name": "Helios-2SC",
+    "emulator_config": null,
+    "max_cost": null,
+    "attempt_batching": false,
+    "batch_id": null,
+    "max_batch_cost": null,
+    "options": null
+  },
+  "shots": 100,
+  "chi": null,
+  "noisy": false,
+  "max_cost_cap": 500.0,
+  "scale": 0.35,
+  "max_2q": 180,
+  "params_npz": "results\\fe4s4_swarm\\p2b_circuit_params.npz",
+  "params_sha256": "113007e155401814ace8a9ac5757a1ea68fd8aec1a6a56638b113f7991720a52",
+  "circuits": {
+    "baseline_lucj_1layer": {
+      "raw_n_qubits": 72,
+      "raw_n_2q_gates": 90,
+      "raw_depth_2q": 16,
+      "raw_circuit_sha256": "1dae48b552c9066f9ff4c33cf513388d7a4844499333c3cf985088b5e99e2332",
+      "qir_ref_id": "f505797b-e013-4c5e-91c6-dd69793749de",
+      "compile_wall_s": 2.12,
+      "fragments": [
+        [
+          4,
+          8,
+          9,
+          15,
+          21,
+          23,
+          24,
+          25,
+          29
+        ],
+        [
+          3,
+          5,
+          7,
+          10,
+          16,
+          17,
+          22,
+          27,
+          30
+        ],
+        [
+          0,
+          2,
+          11,
+          13,
+          18,
+          19,
+          26,
+          31,
+          33
+        ],
+        [
+          1,
+          6,
+          12,
+          14,
+          20,
+          28,
+          32,
+          34,
+          35
+        ]
+      ],
+      "compiled_n_qubits": 72,
+      "compiled_n_2q_gates": 108,
+      "compiled_depth": 42,
+      "compiled_depth_2q": 20,
+      "compiled_circuit_sha256": "d340c45b237561c8c63c33133886f84ef20776bd807a5ff483145431b7d74f1f",
+      "qir_bitcode_sha256": "947ed445571cd0db63645a5cb43f887c7dbdf03a02dd028d45eea2282aad394f",
+      "qir_bitcode_bytes": 11028,
+      "nexus_cost_hqc": 49.0,
+      "execute_job_id": "e099c55a-bae0-42f8-b9e7-ee97d4ace24d",
+      "execute_wall_s": 7.45,
+      "job_status": "JobStatusEnum.COMPLETED",
+      "samples_file": null,
+      "sample_diagnostics": {
+        "note": "syntax-check backend returns no shot samples"
+      }
+    },
+    "spin_adapted_qre_72q": {
+      "raw_n_qubits": 72,
+      "raw_n_2q_gates": 180,
+      "raw_depth_2q": 30,
+      "raw_circuit_sha256": "53e396454a454311df0da2059ead44d68dee8302c815f5791f1fb70efc2e8f37",
+      "qir_ref_id": "582141e2-0d46-4d49-8923-1868f82e3e40",
+      "compile_wall_s": 4.65,
+      "fragments": [
+        [
+          4,
+          8,
+          9,
+          15,
+          21,
+          23,
+          24,
+          25,
+          29
+        ],
+        [
+          3,
+          5,
+          7,
+          10,
+          16,
+          17,
+          22,
+          27,
+          30
+        ],
+        [
+          0,
+          2,
+          11,
+          13,
+          18,
+          19,
+          26,
+          31,
+          33
+        ],
+        [
+          1,
+          6,
+          12,
+          14,
+          20,
+          28,
+          32,
+          34,
+          35
+        ]
+      ],
+      "compiled_n_qubits": 72,
+      "compiled_n_2q_gates": 216,
+      "compiled_depth": 98,
+      "compiled_depth_2q": 38,
+      "compiled_circuit_sha256": "ded52c1330b5f6129362773d46168b48569eebcc0a818dbe70fe575fad8727a4",
+      "qir_bitcode_sha256": "d6594e88199a550ed467eed998eacc2b79138048ea859d87def99440dd9a9927",
+      "qir_bitcode_bytes": 17428,
+      "nexus_cost_hqc": 78.0,
+      "execute_job_id": "c56fa6cd-ac0f-4836-84f9-4f2c9c774d78",
+      "execute_wall_s": 7.29,
+      "job_status": "JobStatusEnum.COMPLETED",
+      "samples_file": null,
+      "sample_diagnostics": {
+        "note": "syntax-check backend returns no shot samples"
+      }
+    },
+    "frag4_sqdmrg_seed_72q": {
+      "raw_n_qubits": 72,
+      "raw_n_2q_gates": 154,
+      "raw_depth_2q": 21,
+      "raw_circuit_sha256": "70ec346f2aee657be12bdfdc7fb108380884bcabff1aed8a949bbdc83ff0be5a",
+      "qir_ref_id": "8683d75d-f260-48e6-a8fb-777b8ec033ef",
+      "compile_wall_s": 4.52,
+      "fragments": [
+        [
+          4,
+          8,
+          9,
+          15,
+          21,
+          23,
+          24,
+          25,
+          29
+        ],
+        [
+          3,
+          5,
+          7,
+          10,
+          16,
+          17,
+          22,
+          27,
+          30
+        ],
+        [
+          0,
+          2,
+          11,
+          13,
+          18,
+          19,
+          26,
+          31,
+          33
+        ],
+        [
+          1,
+          6,
+          12,
+          14,
+          20,
+          28,
+          32,
+          34,
+          35
+        ]
+      ],
+      "compiled_n_qubits": 72,
+      "compiled_n_2q_gates": 188,
+      "compiled_depth": 61,
+      "compiled_depth_2q": 24,
+      "compiled_circuit_sha256": "d20c8eb679a1b660e7ed72a694bf0b713f7a4b85d5f8578609605492a5a1c6ff",
+      "qir_bitcode_sha256": "16e33ebbb5fbd46e19b94cd96e7739b3344f58b243d438425a9170826265f147",
+      "qir_bitcode_bytes": 16616,
+      "nexus_cost_hqc": 71.0,
+      "execute_job_id": "0905377f-f61c-40be-b10b-2f9d5d76a083",
+      "execute_wall_s": 4.08,
+      "job_status": "JobStatusEnum.COMPLETED",
+      "samples_file": null,
+      "sample_diagnostics": {
+        "note": "syntax-check backend returns no shot samples"
+      }
+    }
+  }
+}
