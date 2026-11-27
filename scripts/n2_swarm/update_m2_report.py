@@ -131,8 +131,8 @@ def main() -> int:
     lines += [
         "",
         "## Ongoing Queue (SMU NUMA 2 + NUMA 3)",
-        "- **NUMA 2 — `R = 3.00 Å` (`M=6000` polish -> replay):** `M=6000` done (`-108.9615095139 Eh`, `-13.3 µEh` vs QAT HCI); finishing zero-noise 1-site polish + fresh replay (`PID 3915151`).",
-        "- **NUMA 3 — `R = 0.90 Å -> 1.00 Å` (`--mode qat-direct`, `M=5000:6`) -> `1.50 Å` (`M=6000:6`) -> `1.10 Å` (`M=5000:6,6000:6`):** `R = 0.90 Å` Gate-1 verified (`dh1=dg2=orth=8.88e-16`, `PID 4015262`, wrapper `3952152`).",
+        "- **NUMA 2 — `R = 1.50 Å` (`M=6000:6` refined-NO -> polish -> replay):** Actively running (`PID 4043306`, wrapper `4043301`, Gate-1 verified `dg2=1.22e-13`).",
+        "- **NUMA 3 — `R = 0.90 Å -> 1.00 Å` (`--mode qat-direct`, `M=5000:6`) -> `1.10 Å` (`M=5000:6,6000:6`):** `R = 0.90 Å` Gate-1 verified (`dh1=dg2=orth=8.88e-16`, `PID 4015262`, wrapper `3952152`; auto-skips `1.50 Å` if already replayed on NUMA 2).",
     ]
     out_md = Path("research/n2/MILESTONE2_HIGH_M_REPORT.md")
     out_md.write_text("\n".join(lines) + "\n", encoding="utf-8")
