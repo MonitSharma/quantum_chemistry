@@ -79,9 +79,10 @@ def main() -> int:
         u_chk = rep["u_equivalence_fresh_check"]
         pol = prog["stages"]["polish"]
         new_wall = sum(float(r["wall_s"]) for r in prog["ladder"] if not r.get("inherited")) + float(pol["wall_s"]) + float(rep["wall_s"])
+        numa_label = "NUMA 3" if (prog.get("mode") == "qat-direct" or prog.get("max_rss_gib", 95) <= 90) else "NUMA 2"
         lines += [
             "",
-            f"## {idx_g + 1}. Detailed Verification: `R = {R:.2f} Å` (`M = {rep['bond_dim']}`)",
+            f"## {idx_g + 1}. Detailed Verification: `R = {R:.2f} Å` (`M = {rep['bond_dim']}`, mode=`{prog.get('mode', 'continue')}`)",
             "",
             "| Quantity | Value | Gate / Reference |",
             "|---|---:|---|",
@@ -93,7 +94,7 @@ def main() -> int:
             f"| Gate-1 Fresh `U` Check (`orth`, `dh1`, `dg2`, `dECORE`) | `{u_chk['orthogonality_err']:.2e}`, `{u_chk['max_dh1_eh']:.2e}`, `{u_chk['max_dg2_eh']:.2e}`, `{u_chk['d_ecore_eh']:.1f}` | **PASS `< 1e-12`** (Gate 1) |",
             f"| Pinned QAT FCIDUMP SHA-256 | `{u_chk['qat_fcidump_sha256']}` | Verified in fresh replay |",
             f"| Rotated D2h-NO FCIDUMP SHA-256 | `{rep['fcidump_sha256']}` | Verified in fresh replay |",
-            f"| Resource Ledger (SMU NUMA 2, {prog['threads']}t, `stack={prog['stack_gib']:.0f} GiB`) | Wall `{new_wall:.0f}s` (`{new_wall/3600:.2f}h`), Peak RSS `{prog['peak_rss_gib']:.2f} GiB` (replay `{rep['peak_rss_gib']:.2f} GiB`, `{rep['wall_s']:.0f}s`) | `0 HQC`, `0` real QPU (Gate 6) |",
+            f"| Resource Ledger (SMU {numa_label}, {prog['threads']}t, `stack={prog['stack_gib']:.0f} GiB`) | Wall `{new_wall:.0f}s` (`{new_wall/3600:.2f}h`), Peak RSS `{prog['peak_rss_gib']:.2f} GiB` (replay `{rep['peak_rss_gib']:.2f} GiB`, `{rep['wall_s']:.0f}s`) | `0 HQC`, `0` real QPU (Gate 6) |",
             "",
             f"### M-Ladder & Gate-5 Convergence Bounds (`R = {R:.2f} Å`)",
             "",
@@ -121,17 +122,17 @@ def main() -> int:
         lines += [
             "",
             f"\\* **Gate-5 Honesty (`convergence_bounds_gate5.json`):** 1-site zero-noise sweeps (`dw ~ 1e-16`) are excluded from discarded-weight extrapolation; using genuine 2-site `M=1000..4000` (`dw > 1e-12`):",
-            f"- `M=5000 -> M=6000` step change: **`{ls['delta_ueh']:+.2f} µEh`**",
-            f"- Linear 2-site `M=3000..4000` (`dw -> 0`): `{l2['extrapolated_eh']:.10f} Eh` (`{(l2['extrapolated_eh'] - e_rep)*1e6:+.2f} µEh` vs replayed `M=6000`)",
-            f"- Linear 2-site `M=2000..4000` (`dw -> 0`, max residual `{l3['max_fit_residual_eh']*1e6:.2f} µEh`): `{l3['extrapolated_eh']:.10f} Eh` (`{(l3['extrapolated_eh'] - e_rep)*1e6:+.2f} µEh` vs replayed `M=6000`)",
+            f"- `M={ls['from_M']} -> M={ls['to_M']}` step change: **`{ls['delta_ueh']:+.2f} µEh`**",
+            f"- Linear 2-site `M=3000..4000` (`dw -> 0`): `{l2['extrapolated_eh']:.10f} Eh` (`{(l2['extrapolated_eh'] - e_rep)*1e6:+.2f} µEh` vs replayed `M={rep['bond_dim']}`)",
+            f"- Linear 2-site `M=2000..4000` (`dw -> 0`, max residual `{l3['max_fit_residual_eh']*1e6:.2f} µEh`): `{l3['extrapolated_eh']:.10f} Eh` (`{(l3['extrapolated_eh'] - e_rep)*1e6:+.2f} µEh` vs replayed `M={rep['bond_dim']}`)",
             "- **Label:** `VALIDATED` finite-`M` variational record (NOT claimed exact FCI).",
         ]
 
     lines += [
         "",
-        "## Ongoing Queue (SMU NUMA 2)",
-        "- **`R = 3.00 Å` (`M=5000:6, 6000:6`):** Actively running on SMU NUMA 2 (`/home/hclau/swarm_runs/n2/m2_high_m/R3-00/`, PID `3915143`, 10t, `stack=48 GiB`, currently `-8.9 µEh` vs QAT HCI at Oct-6 `M=4000`).",
-        "- **Next queued:** `1.50 Å` (`M=6000` from refined `M=5000`), `1.10 Å` (`M=5000:6, 6000:6`), and `0.80–1.00 Å` (`--mode qat-direct` direct QAT FCIDUMP rotation).",
+        "## Ongoing Queue (SMU NUMA 2 + NUMA 3)",
+        "- **NUMA 2 — `R = 3.00 Å` (`M=6000` polish -> replay):** `M=6000` done (`-108.9615095139 Eh`, `-13.3 µEh` vs QAT HCI); finishing zero-noise 1-site polish + fresh replay (`PID 3915151`).",
+        "- **NUMA 3 — `R = 0.90 Å -> 1.00 Å` (`--mode qat-direct`, `M=5000:6`) -> `1.50 Å` (`M=6000:6`) -> `1.10 Å` (`M=5000:6,6000:6`):** `R = 0.90 Å` Gate-1 verified (`dh1=dg2=orth=8.88e-16`, `PID 4015262`, wrapper `3952152`).",
     ]
     out_md = Path("research/n2/MILESTONE2_HIGH_M_REPORT.md")
     out_md.write_text("\n".join(lines) + "\n", encoding="utf-8")

@@ -11,11 +11,44 @@
 
 | R (Å) | Top `M` | Fresh Replayed Energy (Eh) | `Δ` vs QAT HCI (µEh) | `Δ` vs QAT HI-VQE (µEh) | `Δ` vs Oct-6 `M=4000` (µEh) | Replay `|ΔE|` (Eh) | `<S^2>` | Gate-1 `max|Δg2|` (Eh) | Peak RSS (GiB) | Status |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| 0.80 | 5000 | **`-108.6659708433`** | **-9.5** | **-64.7** | -0.6 | `4.26e-14` | `9.98e-17` | `1.78e-15` | 38.63 | **VALIDATED (replayed)** |
 | 1.20 | 6000 | **`-109.2685851421`** | **-10.5** | **-101.5** | -4.8 | `0.00e+00` | `2.34e-16` | `6.29e-13` | 51.04 | **VALIDATED (replayed)** |
 | 2.00 | 6000 | **`-108.9852039094`** | **-15.2** | **-223.5** | -14.6 | `1.28e-13` | `6.71e-16` | `1.55e-14` | 47.85 | **VALIDATED (replayed)** |
 | 2.50 | 6000 | **`-108.9642137349`** | **-14.6** | **-184.4** | -6.4 | `1.28e-13` | `-5.05e-16` | `1.29e-14` | 48.80 | **VALIDATED (replayed)** |
 
-## 2. Detailed Verification: `R = 1.20 Å` (`M = 6000`)
+## 2. Detailed Verification: `R = 0.80 Å` (`M = 5000`, mode=`qat-direct`)
+
+| Quantity | Value | Gate / Reference |
+|---|---:|---|
+| **Fresh-Process Replayed Energy (`M=5000`)** | **`-108.6659708433 Eh`** | Exact Rayleigh `<H>/<1>` |
+| Source Polish Energy (`M=5000`) | `-108.6659708433 Eh` | `delta_eh = -4.26e-14 Eh` (**PASS `< 1e-8`**) |
+| **Margin vs QAT HCI (`-108.6659613 Eh`)** | **`-9.5 µEh`** | Was `-9.0 µEh` at Oct-6 `M=4000` |
+| **Margin vs QAT HI-VQE (`-108.6659061 Eh`)** | **`-64.7 µEh`** | Deep variational benchmark |
+| Exact Singlet `<S^2>` / Norm / `Tr(1-RDM)` | `9.98e-17` / `0.999999999999999` / `14.000000000000` | **PASS** (Gate 4) |
+| Gate-1 Fresh `U` Check (`orth`, `dh1`, `dg2`, `dECORE`) | `1.11e-15`, `3.55e-15`, `1.78e-15`, `0.0` | **PASS `< 1e-12`** (Gate 1) |
+| Pinned QAT FCIDUMP SHA-256 | `c2ab2fe9fd662d6d1c1991e941ca7ff5a3c83748aab79c3a590ef51a489a98c3` | Verified in fresh replay |
+| Rotated D2h-NO FCIDUMP SHA-256 | `2c79b5afa08a26be54af0258910b76e357f959a0ef6ed92e111fbd3a0255c4bf` | Verified in fresh replay |
+| Resource Ledger (SMU NUMA 3, 10t, `stack=48 GiB`) | Wall `3664s` (`1.02h`), Peak RSS `38.63 GiB` (replay `4.43 GiB`, `172s`) | `0 HQC`, `0` real QPU (Gate 6) |
+
+### M-Ladder & Gate-5 Convergence Bounds (`R = 0.80 Å`)
+
+| Stage | Sweeps | Energy (Eh) | Final Sweep `dw` | Wall (s) | Peak RSS (GiB) | Notes |
+|---|---:|---:|---:|---:|---:|---|
+| `M=1000` | 6 | `-108.6659181088` | `3.41e-07` | 92 | 4.2 | Inherited 2-site `dw` |
+| `M=2000` | 6 | `-108.6659627308` | `6.71e-08` | 335 | 13.7 | Inherited 2-site `dw` |
+| `M=3000` | 6 | `-108.6659686907` | `1.84e-08` | 719 | 30.3 | Inherited 2-site `dw` |
+| `M=4000` | 8 | `-108.6659703426` | `6.51e-09` | 1,717 | 52.9 | Inherited 2-site `dw` |
+| `M=5000` | 6 | `-108.6659707837` | `2.96e-17`\* | 2,049 | 38.6 | 1-site + ME (zero-noise tail) |
+| `M=5000` polish | 5 | `-108.6659708433` | `3.67e-17`\* | 1,444 | 38.6 | Tail spread `3.16e-08 Eh` |
+| Fresh Replay | — | **`-108.6659708433`** | — | 172 | 4.4 | `Δ = -4.26e-14 Eh`, **ALL GATES PASS** |
+
+\* **Gate-5 Honesty (`convergence_bounds_gate5.json`):** 1-site zero-noise sweeps (`dw ~ 1e-16`) are excluded from discarded-weight extrapolation; using genuine 2-site `M=1000..4000` (`dw > 1e-12`):
+- `M=4000 -> M=5000` step change: **`-0.44 µEh`**
+- Linear 2-site `M=3000..4000` (`dw -> 0`): `-108.6659712448 Eh` (`-0.40 µEh` vs replayed `M=5000`)
+- Linear 2-site `M=2000..4000` (`dw -> 0`, max residual `0.09 µEh`): `-108.6659710807 Eh` (`-0.24 µEh` vs replayed `M=5000`)
+- **Label:** `VALIDATED` finite-`M` variational record (NOT claimed exact FCI).
+
+## 3. Detailed Verification: `R = 1.20 Å` (`M = 6000`, mode=`continue`)
 
 | Quantity | Value | Gate / Reference |
 |---|---:|---|
@@ -48,7 +81,7 @@
 - Linear 2-site `M=2000..4000` (`dw -> 0`, max residual `0.47 µEh`): `-109.2685892979 Eh` (`-4.16 µEh` vs replayed `M=6000`)
 - **Label:** `VALIDATED` finite-`M` variational record (NOT claimed exact FCI).
 
-## 3. Detailed Verification: `R = 2.00 Å` (`M = 6000`)
+## 4. Detailed Verification: `R = 2.00 Å` (`M = 6000`, mode=`continue`)
 
 | Quantity | Value | Gate / Reference |
 |---|---:|---|
@@ -81,7 +114,7 @@
 - Linear 2-site `M=2000..4000` (`dw -> 0`, max residual `0.43 µEh`): `-108.9852118783 Eh` (`-7.97 µEh` vs replayed `M=6000`)
 - **Label:** `VALIDATED` finite-`M` variational record (NOT claimed exact FCI).
 
-## 4. Detailed Verification: `R = 2.50 Å` (`M = 6000`)
+## 5. Detailed Verification: `R = 2.50 Å` (`M = 6000`, mode=`continue`)
 
 | Quantity | Value | Gate / Reference |
 |---|---:|---|
@@ -114,6 +147,6 @@
 - Linear 2-site `M=2000..4000` (`dw -> 0`, max residual `1.14 µEh`): `-108.9642200198 Eh` (`-6.28 µEh` vs replayed `M=6000`)
 - **Label:** `VALIDATED` finite-`M` variational record (NOT claimed exact FCI).
 
-## Ongoing Queue (SMU NUMA 2)
-- **`R = 3.00 Å` (`M=5000:6, 6000:6`):** Actively running on SMU NUMA 2 (`/home/hclau/swarm_runs/n2/m2_high_m/R3-00/`, PID `3915143`, 10t, `stack=48 GiB`, currently `-8.9 µEh` vs QAT HCI at Oct-6 `M=4000`).
-- **Next queued:** `1.50 Å` (`M=6000` from refined `M=5000`), `1.10 Å` (`M=5000:6, 6000:6`), and `0.80–1.00 Å` (`--mode qat-direct` direct QAT FCIDUMP rotation).
+## Ongoing Queue (SMU NUMA 2 + NUMA 3)
+- **NUMA 2 — `R = 3.00 Å` (`M=6000` polish -> replay):** `M=6000` done (`-108.9615095139 Eh`, `-13.3 µEh` vs QAT HCI); finishing zero-noise 1-site polish + fresh replay (`PID 3915151`).
+- **NUMA 3 — `R = 0.90 Å -> 1.00 Å` (`--mode qat-direct`, `M=5000:6`) -> `1.50 Å` (`M=6000:6`) -> `1.10 Å` (`M=5000:6,6000:6`):** `R = 0.90 Å` Gate-1 verified (`dh1=dg2=orth=8.88e-16`, `PID 4015262`, wrapper `3952152`).
