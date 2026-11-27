@@ -385,9 +385,11 @@ class ProductSpaceN2:
             d[np.abs(d) < 1e-4] = 1e-4
             t = self._apply_mask(-r / d)
             if len(X) >= maxsub:
-                k = min(keep, len(X))
-                X = [c] + [sum(v[i, j] * X[i] for i in range(len(X))) for j in range(1, k)]
-                HX = [hc] + [sum(v[i, j] * HX[i] for i in range(len(X))) for j in range(1, k)]
+                m_old = len(X)
+                k = min(keep, m_old)
+                X_new = [c] + [sum(v[i, j] * X[i] for i in range(m_old)) for j in range(1, k)]
+                HX_new = [hc] + [sum(v[i, j] * HX[i] for i in range(m_old)) for j in range(1, k)]
+                X, HX = X_new, HX_new
                 A = np.diag(w[:k])
             for _ in range(2):
                 for xx in X:

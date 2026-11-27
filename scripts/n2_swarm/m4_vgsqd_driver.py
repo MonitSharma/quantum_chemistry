@@ -299,9 +299,11 @@ def _davidson_singlet_sym(
         d = np.where(np.abs(d) < 1e-3, np.where(d >= 0.0, 1e-3, -1e-3), d)
         t = sym_mask(-r / d)
         if len(X) >= maxsub:
-            k = min(keep, len(X))
-            X = [c] + [sum(v[i, j] * X[i] for i in range(len(X))) for j in range(1, k)]
-            HX = [hc] + [sum(v[i, j] * HX[i] for i in range(len(X))) for j in range(1, k)]
+            m_old = len(X)
+            k = min(keep, m_old)
+            X_new = [c] + [sum(v[i, j] * X[i] for i in range(m_old)) for j in range(1, k)]
+            HX_new = [hc] + [sum(v[i, j] * HX[i] for i in range(m_old)) for j in range(1, k)]
+            X, HX = X_new, HX_new
             A = np.diag(w[:k])
         for _ in range(2):
             for xx in X:
@@ -356,8 +358,8 @@ def solve_product_singlet(
         idx = np.searchsorted(P.sa, prev_S)
         C0[np.ix_(idx, idx)] = prev_C
         C0 = 0.5 * (C0 + C0.T)
-    maxsub = 28 if len(S) >= 2000 else 36
-    keep = 6 if len(S) >= 2000 else 8
+    maxsub = 32 if len(S) >= 2000 else 36
+    keep = 8
     c, diag = _davidson_singlet_sym(P, C0=C0, tol=tol, maxit=maxit, maxsub=maxsub, keep=keep, s2shift=s2shift)
     diag["spin_complete_stats"] = mstats
     diag["setup_wall_s"] = round(P.t_setup, 3)
