@@ -1,0 +1,23 @@
+{
+  "schema": "helios2e-pytket-probe/1",
+  "timestamp_utc": "2026-11-27T04:27:27.577991+00:00",
+  "circuit_ref_id": "4c2a8551-b3e9-4154-aecb-29692e6106ec",
+  "tests": {
+    "compile_HeliosConfig_Helios2SC": {
+      "ok": false,
+      "error": "ResourceCreateFailed: Failed to create resource with status code: 400, message: {\"message\":\"Compilation jobs are not supported for this backend.\"}"
+    },
+    "compile_HeliosConfig_Helios2E_MPS64_NoErr": {
+      "ok": false,
+      "error": "ResourceCreateFailed: Failed to create resource with status code: 400, message: {\"message\":\"Compilation jobs are not supported for this backend.\"}"
+    },
+    "compile_QuantinuumConfig_Helios2E": {
+      "ok": false,
+      "error": "ResourceCreateFailed: Failed to create resource with status code: 400, message: {\"message\":\"Compilation jobs are not supported for this backend.\"}"
+    }
+  },
+  "resource_ledger": {
+    "real_qpu_submissions": 0,
+    "emulator_shots": 0
+  }
+}

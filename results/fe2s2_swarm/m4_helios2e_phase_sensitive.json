@@ -1,0 +1,141 @@
+{
+  "schema": "fe2s2-helios2e-phase-sensitive-interference/1",
+  "timestamp_utc": "2026-11-27T09:14:06.871260+00:00",
+  "lane": "deployable",
+  "unitary_identity_self_check_err": 5.551115123125783e-17,
+  "pair": {
+    "i_alpha_orb": 14,
+    "j_beta_orb": 14,
+    "a_alpha_orb": 15,
+    "b_beta_orb": 15,
+    "qubits": [
+      14,
+      34,
+      15,
+      35
+    ]
+  },
+  "qir_stats": {
+    "n_qubits": 40,
+    "n_bits": 40,
+    "n_gates": 872,
+    "n_2qb_gates": 231,
+    "n_rzz": 228,
+    "n_cx": 3,
+    "depth": 72,
+    "depth_2qb": 33,
+    "qir_sha256": "c5b8d0a51e203c25521566a533c0ce1cb7f1352ae4ab92534fefefa2585546b5",
+    "qir_bytes": 15500
+  },
+  "helios2sc": {
+    "job_id": "9e59f6e7-3097-4b58-b22b-36de3ddc5a1c",
+    "status": "JobStatusEnum.COMPLETED",
+    "cost_10_shots": 12.0,
+    "wall_s": 7.758321523666382,
+    "config_dump": {
+      "type": "HeliosConfig",
+      "system_name": "Helios-2SC",
+      "emulator_config": null,
+      "max_cost": null,
+      "attempt_batching": false,
+      "batch_id": null,
+      "max_batch_cost": null,
+      "options": null
+    }
+  },
+  "helios2e_runs": {
+    "noiseless": {
+      "job_id": "2cfeddd4-4c08-46fe-aaae-dc47caf106b6",
+      "status": "JobStatusEnum.COMPLETED",
+      "cost_hqc": 98.87,
+      "wall_s": 4107.080015897751,
+      "config_dump": {
+        "type": "HeliosConfig",
+        "system_name": "Helios-2E",
+        "emulator_config": {
+          "n_qubits": null,
+          "simulator": {
+            "type": "MatrixProductStateSimulator",
+            "seed": null,
+            "backend": "auto",
+            "precision": 64,
+            "chi": 128,
+            "truncation_fidelity": null,
+            "zero_threshold": null
+          },
+          "error_model": {
+            "type": "NoErrorModel",
+            "seed": null
+          },
+          "runtime": {
+            "type": "HeliosRuntime",
+            "seed": null
+          }
+        },
+        "max_cost": null,
+        "attempt_batching": false,
+        "batch_id": null,
+        "max_batch_cost": null,
+        "options": null
+      },
+      "interference": {
+        "n_shots": 150,
+        "n_plus": 28,
+        "n_minus": 27,
+        "p_plus": 0.18666666666666668,
+        "p_minus": 0.18,
+        "two_re_cross_est": 0.006666666666666682,
+        "two_re_cross_se": 0.04943832671266442
+      }
+    },
+    "qsystem_noisy": {
+      "job_id": "3ca5cb00-fa49-40d5-97ef-b2214c6e29b9",
+      "status": "JobStatusEnum.COMPLETED",
+      "cost_hqc": 98.87,
+      "wall_s": 3396.2386050224304,
+      "config_dump": {
+        "type": "HeliosConfig",
+        "system_name": "Helios-2E",
+        "emulator_config": {
+          "n_qubits": null,
+          "simulator": {
+            "type": "MatrixProductStateSimulator",
+            "seed": null,
+            "backend": "auto",
+            "precision": 64,
+            "chi": 128,
+            "truncation_fidelity": null,
+            "zero_threshold": null
+          },
+          "error_model": {
+            "type": "QSystemErrorModel",
+            "seed": null,
+            "name": "alpha"
+          },
+          "runtime": {
+            "type": "HeliosRuntime",
+            "seed": null
+          }
+        },
+        "max_cost": null,
+        "attempt_batching": false,
+        "batch_id": null,
+        "max_batch_cost": null,
+        "options": null
+      },
+      "interference": {
+        "n_shots": 150,
+        "n_plus": 11,
+        "n_minus": 14,
+        "p_plus": 0.07333333333333333,
+        "p_minus": 0.09333333333333334,
+        "two_re_cross_est": -0.020000000000000004,
+        "two_re_cross_se": 0.03329330930449006
+      }
+    }
+  },
+  "resource_ledger": {
+    "real_qpu_submissions": 0,
+    "emulator_system": "Helios-2E"
+  }
+}

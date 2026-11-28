@@ -1,0 +1,51 @@
+{
+  "schema": "fe2s2-helios2e-phase-sensitive-interference/1",
+  "timestamp_utc": "2026-11-27T08:36:34.544050+00:00",
+  "lane": "deployable",
+  "unitary_identity_self_check_err": 5.551115123125783e-17,
+  "pair": {
+    "i_alpha_orb": 14,
+    "j_beta_orb": 14,
+    "a_alpha_orb": 15,
+    "b_beta_orb": 15,
+    "qubits": [
+      14,
+      34,
+      15,
+      35
+    ]
+  },
+  "qir_stats": {
+    "n_qubits": 40,
+    "n_bits": 40,
+    "n_gates": 872,
+    "n_2qb_gates": 231,
+    "n_rzz": 228,
+    "n_cx": 3,
+    "depth": 72,
+    "depth_2qb": 33,
+    "qir_sha256": "c5b8d0a51e203c25521566a533c0ce1cb7f1352ae4ab92534fefefa2585546b5",
+    "qir_bytes": 15500
+  },
+  "helios2sc": {
+    "job_id": "35237a07-7f15-4349-acc4-523be59031ce",
+    "status": "JobStatusEnum.COMPLETED",
+    "cost_10_shots": 12.0,
+    "wall_s": 7.080898761749268,
+    "config_dump": {
+      "type": "HeliosConfig",
+      "system_name": "Helios-2SC",
+      "emulator_config": null,
+      "max_cost": null,
+      "attempt_batching": false,
+      "batch_id": null,
+      "max_batch_cost": null,
+      "options": null
+    }
+  },
+  "helios2e_runs": {},
+  "resource_ledger": {
+    "real_qpu_submissions": 0,
+    "emulator_system": "Helios-2E"
+  }
+}

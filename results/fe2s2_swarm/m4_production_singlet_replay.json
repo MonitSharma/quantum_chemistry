@@ -1,0 +1,26 @@
+{
+ "vector": "/home/hclau/swarm_runs/fe2s2/m4_prod_coo_hybrid_singlet/fe2s2_hybrid_singlet.final.npz",
+ "vector_sha256": "80883adcccedc1ac9a33592c5e3010b32d668f74c2c7305c09d86e9a16f2c66c",
+ "dimension": 10000000,
+ "recorded_energy_eh": -116.60558237831435,
+ "pyscf_energy_eh": -116.60558237831442,
+ "delta_eh": -7.105427357601002e-14,
+ "pyscf_s2": 2.3864628409551234e-17,
+ "physical_residual_eh": 9.819213336144694e-09,
+ "masked_energy_eh": -116.60558237831435,
+ "support_spin_closed": true,
+ "checks": {
+  "replay": true,
+  "physical_residual": true,
+  "singlet": true,
+  "masked_vs_pyscf": true,
+  "spin_closed": true
+ },
+ "stage1_pass": true,
+ "tolerances": {
+  "replay_eh": 1e-08,
+  "residual_eh": 1e-07,
+  "s2": 1e-05
+ },
+ "wall_s": 217.451655626297
+}

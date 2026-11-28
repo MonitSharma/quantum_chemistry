@@ -1,0 +1,70 @@
+{
+ "schema": "dmrg-transition-audit-replay/1",
+ "timestamp_utc": "2026-11-27T04:49:23.182243+00:00",
+ "source_record": "/home/hclau/swarm_runs/fe2s2/m1_dmrg_transition/M500_seed7/transition_audit.json",
+ "source_record_sha256": "1728d202ca4d3324ba35c59dff090c12bbd473fbf80bdd91e33127788e2f3d59",
+ "fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+ "basis_identity": {
+  "schema": "orbital-basis/1",
+  "source_fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+  "transformation_sha256": "2451be27c38f00bc6be90a4db46e378b07b5659136a18d4ddb6410d9f6a029c9",
+  "norb": 20,
+  "nelec": [
+   15,
+   15
+  ],
+  "encoding": "pyscf-alpha-first/lsb-orbital/1",
+  "id": "5819fd736f5b4ad8f5b2dea5a6f18bcc90cabd13cb51075ae6737182ad250b98"
+ },
+ "bond_dim": 500,
+ "seed": 7,
+ "stages": {
+  "pre_1site": {
+   "tag": "PRE_1SITE",
+   "energy_eh": -116.60364827039908,
+   "recorded_energy_eh": -116.60364827039908,
+   "delta_eh": 0.0,
+   "norm": 1.0,
+   "s2": 1.19550921535306e-15,
+   "max_bond_dim": null,
+   "wall_s": 8.102945804595947,
+   "passed": true
+  },
+  "post_1site_4sw": {
+   "tag": "POST_1SITE_4SW",
+   "energy_eh": -116.60367955816302,
+   "recorded_energy_eh": -116.60367955816302,
+   "delta_eh": 0.0,
+   "norm": 0.9999999999999993,
+   "s2": 1.0054482251218302e-15,
+   "max_bond_dim": null,
+   "wall_s": 7.111415386199951,
+   "passed": true
+  },
+  "post_1site_conv": {
+   "tag": "POST_1SITE_CONV",
+   "energy_eh": -116.60370861178538,
+   "recorded_energy_eh": -116.6037086117854,
+   "delta_eh": 1.4210854715202004e-14,
+   "norm": 0.9999999999999988,
+   "s2": -5.06301026982925e-16,
+   "max_bond_dim": null,
+   "wall_s": 6.66895055770874,
+   "passed": true
+  },
+  "direct_1site_conv": {
+   "tag": "DIRECT_1SITE_CONV",
+   "energy_eh": -116.60370775897509,
+   "recorded_energy_eh": -116.60370775897509,
+   "delta_eh": 0.0,
+   "norm": 1.0000000000000007,
+   "s2": 2.0854376820126148e-15,
+   "max_bond_dim": null,
+   "wall_s": 6.574183940887451,
+   "passed": true
+  }
+ },
+ "all_passed": true,
+ "total_wall_s": 29.55516028404236,
+ "peak_rss_gib": 0.6647262573242188
+}
