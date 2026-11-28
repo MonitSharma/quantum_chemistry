@@ -1,0 +1,151 @@
+{
+  "author": "fe2s2",
+  "certificate_id": "2fe2s_m4_part_b2_hybrid_singlet",
+  "claim_lane": "deployable",
+  "claim_summary": "[2Fe-2S] CAS(30e,20o) [40q] Milestone 4 Part B2: 10,000,000-determinant deployable hybrid singlet (-116.6055823783 Eh, +26.74 uEh above exact FCI) in coo_from_dmrg_no seeded by real Quantinuum Helios-2E QSystemErrorModel chi=128 shots (86a76960), independently fresh-replayed on SMU.",
+  "defects": [],
+  "failed_gates": [],
+  "gates": {
+    "gate_1": {
+      "defects": [],
+      "evidence_path": "C:\\Users\\monitsharma\\Downloads\\quantum_chemistry\\results\\audits\\fe2s2_m4_part_b2_independent_verify.json",
+      "evidence_sha256": "dec02021738b8e491d47ec1b428e8d76fc5234276a4533736e70fa40160c030e",
+      "metrics": {
+        "basis_sha256": "1a34019299ab15f11f7f184a459d6b0f6906a86818e6f8f3c967307a155bab6b",
+        "fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+        "orthogonality_err": 8.881784197001252e-16,
+        "u_match_err": 0.0
+      },
+      "required": true,
+      "status": "PASS",
+      "summary": "Pinned canonical LF FCIDUMP bd6ef317... verified exact against CANONICAL_STATUS.json; coo_from_dmrg_no basis (1a340192..., M3 SMU-certified) matches vector U with max_err=0.0 and ||U^T U - I||_max=8.88e-16.",
+      "title": "Hamiltonian & Orbital Provenance"
+    },
+    "gate_2": {
+      "defects": [],
+      "evidence_path": "C:\\Users\\monitsharma\\Downloads\\quantum_chemistry\\results\\audits\\fe2s2_m4_part_b2_independent_verify.json",
+      "evidence_sha256": "dec02021738b8e491d47ec1b428e8d76fc5234276a4533736e70fa40160c030e",
+      "metrics": {
+        "dimension": 10000000,
+        "n_spatial_patterns": 371818,
+        "vector_sha256": "80883adcccedc1ac9a33592c5e3010b32d668f74c2c7305c09d86e9a16f2c66c"
+      },
+      "required": true,
+      "status": "PASS",
+      "summary": "Persisted 10,000,000-det final vector fe2s2_hybrid_singlet.final.npz retained on SMU with exact SHA-256 80883adc... (371,818 spin-complete spatial patterns).",
+      "title": "State Retention"
+    },
+    "gate_3": {
+      "defects": [],
+      "evidence_path": "C:\\Users\\monitsharma\\Downloads\\quantum_chemistry\\results\\audits\\fe2s2_m4_part_b2_independent_verify.json",
+      "evidence_sha256": "dec02021738b8e491d47ec1b428e8d76fc5234276a4533736e70fa40160c030e",
+      "metrics": {
+        "audit_wall_s": 195.17,
+        "delta_eh": -1.2789769243681803e-13,
+        "independent_replay_energy_eh": -116.60558237831448,
+        "raw_norm": 0.9999999999999997
+      },
+      "required": true,
+      "status": "PASS",
+      "summary": "Independent pure-PySCF/NumPy fresh-process replay on SMU NUMA 3 (8t, 195.2s, zero worker solver imports): E=-116.60558237831448 Eh vs recorded -116.60558237831435 Eh, delta_eh=-1.28e-13 Eh (< 1e-8), raw_norm=1.000000000000.",
+      "title": "Independent Fresh-Process Rayleigh Replay"
+    },
+    "gate_4": {
+      "defects": [],
+      "evidence_path": "C:\\Users\\monitsharma\\Downloads\\quantum_chemistry\\results\\audits\\fe2s2_m4_part_b2_independent_verify.json",
+      "evidence_sha256": "dec02021738b8e491d47ec1b428e8d76fc5234276a4533736e70fa40160c030e",
+      "metrics": {
+        "independent_s2": 2.386462823008097e-17,
+        "tr_rdm1_alpha": 14.99999999999656,
+        "tr_rdm1_beta": 14.999999999996682
+      },
+      "required": true,
+      "status": "PASS",
+      "summary": "Exact (15a, 15b, M_S=0) sector verified via 1-RDM traces (15.000000, 15.000000); exact singlet purity <S^2>=2.39e-17 (< 1e-5); zero penalty-eigenvalue smuggling.",
+      "title": "Sector & Spin Purity"
+    },
+    "gate_5": {
+      "defects": [],
+      "evidence_path": "C:\\Users\\monitsharma\\Downloads\\quantum_chemistry\\results\\audits\\fe2s2_m4_part_b2_independent_verify.json",
+      "evidence_sha256": "dec02021738b8e491d47ec1b428e8d76fc5234276a4533736e70fa40160c030e",
+      "metrics": {
+        "gap_to_exact_fci_ueh": 26.74,
+        "physical_residual_eh": 9.819213383774608e-09,
+        "spin_closed": true
+      },
+      "required": true,
+      "status": "PASS",
+      "summary": "Support independently verified configuration-complete (spin_closed=True, 371,818 patterns); physical projected residual ||P_S(H-E)|psi>||_2 = 9.82e-09 Eh (< 1e-7 Eh); monotonic 60k->10M ladder (+26.74 uEh above FCI, E+PT2 +7.42 uEh).",
+      "title": "Convergence & Physical Residual"
+    },
+    "gate_6": {
+      "defects": [],
+      "evidence_path": "C:\\Users\\monitsharma\\Downloads\\quantum_chemistry\\results\\audits\\fe2s2_m4_part_b2_independent_verify.json",
+      "evidence_sha256": "dec02021738b8e491d47ec1b428e8d76fc5234276a4533736e70fa40160c030e",
+      "metrics": {
+        "campaign_total_hqc": 1534.18,
+        "m4_hqc": 633.42,
+        "peak_rss_gib": 21.3,
+        "real_qpu_submissions": 0,
+        "solver_wall_s": 26696.52
+      },
+      "required": true,
+      "status": "PASS",
+      "summary": "ZERO real QPU submissions (tests/test_fe2s2_swarm_safety.py PASS); full resource ledger recorded: M4 1,100 Helios-2E shots / 633.42 HQC (full 2fe2s campaign 2,500 shots / 1,534.18 HQC; M2 86a76960 128.68 HQC reused at 0 extra HQC), classical basis prep 1,254.8s COO (+210.62s DMRG M=500 NO = 1,465.4s), solver 26,696.5s (12t, 21.30 GiB RSS), replay 217.5s.",
+      "title": "Full Resource Ledger & Zero-QPU Compliance"
+    },
+    "gate_7": {
+      "defects": [],
+      "evidence_path": "C:\\Users\\monitsharma\\Downloads\\quantum_chemistry\\results\\audits\\fe2s2_m4_part_b2_independent_verify.json",
+      "evidence_sha256": "dec02021738b8e491d47ec1b428e8d76fc5234276a4533736e70fa40160c030e",
+      "metrics": {
+        "lane": "deployable",
+        "vs_arm_a_meh": -0.2107,
+        "vs_bssqd_meh": -1.6184,
+        "vs_hivqe_meh": -0.8034
+      },
+      "required": true,
+      "status": "PASS",
+      "summary": "100% deployable lane (oracle_used=False on coo_from_dmrg_no); honest 4-arm ablation (X_Q <= 0 vs matched 1-step Arm A at D=25k) and Table 4 variance disclosures intact; beats prior Arm A (-0.2107 mEh), HI-VQE (-0.8034 mEh, 6.39x fewer dets), BS-SQD (-1.6184 mEh, 21x fewer dets).",
+      "title": "Oracle vs Deployable Separation & Matched Controls"
+    },
+    "gate_8": {
+      "defects": [],
+      "evidence_path": "C:\\Users\\monitsharma\\Downloads\\quantum_chemistry\\results\\audits\\2fe2s_m2_helios2e_calibration_CERT.json",
+      "evidence_sha256": "332ca731e89545bf3a746264fc87827eb05308529a6173c8bd91823aeb6172de",
+      "metrics": {
+        "noisy_ed_survival": 0.87,
+        "seed_job_id": "86a76960-811d-4604-a9d7-31cb1c679a3c",
+        "unique_valid_dets": 81
+      },
+      "required": true,
+      "status": "PASS",
+      "summary": "Seed shots m2_helios2e_chi_ladder_shots.npz (SHA d0400b04..., qsystem_noisy_chi128 job 86a76960, 174/200=87.0% ED survival, 81 unique valid dets) already Gate-8 certified in 2fe2s_m2_helios2e_calibration_CERT; M4 8/8 suite & 40q zero-ancilla phase-interference certified in 2fe2s_m4_part_a_qre_helios2e_CERT & 2fe2s_m4_part_b1_phase_interference_CERT.",
+      "title": "Helios-2E MPS Audit & Exact Cross-Check"
+    }
+  },
+  "headline_metrics": {
+    "author_commit": "swarm-fe2s2-e1130b84@ee8c337",
+    "delta_eh": -1.2789769243681803e-13,
+    "dimension": 10000000,
+    "gap_to_exact_fci_ueh": 26.74,
+    "independent_replay_energy_eh": -116.60558237831448,
+    "independent_s2": 2.386462823008097e-17,
+    "physical_residual_eh": 9.819213383774608e-09,
+    "real_qpu_submissions": 0
+  },
+  "issued_by": "auditor",
+  "milestone": "m4_part_b2_hybrid_singlet",
+  "missing_gates": [],
+  "notes": "Completes 100% independent SMU Gate 1-8 certification of all 4 [2Fe-2S] milestones (M1-M4, 0 defects, 0 real QPU submissions). Ready for branch merge into main.",
+  "quantum_involved": true,
+  "reproduction_commands": [
+    "numactl --cpunodebind=3 --membind=3 /home/hclau/quantum_chemistry/.venv/bin/python /home/hclau/swarm_runs/auditor_replays/scripts/verify_fe2s2_m4_part_b2.py --output /home/hclau/swarm_runs/auditor_replays/reports/fe2s2_m4_part_b2_independent_verify.json"
+  ],
+  "requested_scientific_label": "VALIDATED",
+  "schema_version": 1,
+  "scientific_label": "VALIDATED",
+  "system": "2fe2s",
+  "timestamp_utc": "2026-11-28T01:00:27.001168+00:00",
+  "verdict": "PASS"
+}

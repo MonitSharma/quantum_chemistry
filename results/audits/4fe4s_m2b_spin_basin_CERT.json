@@ -1,0 +1,151 @@
+{
+  "author": "fe4s4",
+  "certificate_id": "4fe4s_m2b_spin_basin",
+  "claim_lane": "classical-calibration",
+  "claim_summary": "[4Fe-4S] CAS(54e,36o) [72q] Milestone 2b Unbiased 3-Root State-Averaged SU(2) DMRG (SA-3, M=250->500->1000) Spin-Basin Audit: Independent SMU read-only verification of 3x3 overlap orthonormality, fresh Rayleigh energies, full 2-RDM energy consistency, exact <S^2>, and pairwise Fe-Fe <S_A.S_B> establishing all 3 lowest singlets (0 to +15.15 mEh) in the Fe1-Fe2|Fe3-Fe4 double-exchange basin.",
+  "defects": [],
+  "failed_gates": [],
+  "gates": {
+    "gate_1": {
+      "defects": [],
+      "evidence_path": "c:\\Users\\monitsharma\\Downloads\\quantum_chemistry\\results\\audits\\fe4s4_m2b_sa3_independent_verify.json",
+      "evidence_sha256": "09667cf58e943ddf7325089f035c72bf639f38b3c3fbf7b0adc631786e30a80f",
+      "metrics": {
+        "fcidump_sha256": "4ef1d5750ddd9896bb418c5cec7ce89df4fe6da92c8ff772d4c5e19d06cd0e53",
+        "fcidump_sha256_match": true,
+        "orthogonality_err": 3.885780586188048e-15
+      },
+      "required": true,
+      "status": "PASS",
+      "summary": "Pinned LF FCIDUMP SHA-256 (4ef1d5750ddd9896bb418c5cec7ce89df4fe6da92c8ff772d4c5e19d06cd0e53) exact match verified on SMU; unbiased Fiedler-ordered ER-localized basis (localized_basis.npz) independently verified orthonormal: max|U^T U - I|=3.89e-15 (<< 1e-12), zero pairing bias.",
+      "title": "Hamiltonian & Orbital Provenance"
+    },
+    "gate_2": {
+      "defects": [],
+      "evidence_path": "c:\\Users\\monitsharma\\Downloads\\quantum_chemistry\\results\\audits\\fe4s4_m2b_sa3_independent_verify.json",
+      "evidence_sha256": "09667cf58e943ddf7325089f035c72bf639f38b3c3fbf7b0adc631786e30a80f",
+      "metrics": {
+        "m_max": 1000,
+        "n_roots_retained": 3
+      },
+      "required": true,
+      "status": "PASS",
+      "summary": "SA-3 MultiMPS (SA_KET) and all 3 split single-root SU(2) MPSs (ROOT_0, ROOT_1, ROOT_2) retained on SMU (/home/hclau/swarm_runs/fe4s4/spin_basin_audit_v1/scratch/) and independently audited via read-only copies.",
+      "title": "State Retention"
+    },
+    "gate_3": {
+      "defects": [],
+      "evidence_path": "c:\\Users\\monitsharma\\Downloads\\quantum_chemistry\\results\\audits\\fe4s4_m2b_sa3_independent_verify.json",
+      "evidence_sha256": "09667cf58e943ddf7325089f035c72bf639f38b3c3fbf7b0adc631786e30a80f",
+      "metrics": {
+        "audit_wall_s": 4215.8,
+        "max_abs_delta_eh": 0.0,
+        "max_norm_err": 1.7763568394002505e-15,
+        "max_offdiag_overlap": 6.661338147750939e-16,
+        "max_rdm_minus_rayleigh_eh": 1.9895196601282805e-12
+      },
+      "required": true,
+      "status": "PASS",
+      "summary": "All 3 split roots independently reloaded in fresh read-only process on SMU NUMA 3 (8t, 4215.8s): max|Delta E vs recorded|=0.00e+00 Eh (exact 0.0 on all 3 roots), max|E_rdm - E_rayleigh|=1.99e-12 Eh (<< 1e-8), 3x3 overlap orthonormality max|norm-1|=1.78e-15, max|<i|j>|=6.66e-16.",
+      "title": "Independent Fresh-Process Rayleigh Replay"
+    },
+    "gate_4": {
+      "defects": [],
+      "evidence_path": "c:\\Users\\monitsharma\\Downloads\\quantum_chemistry\\results\\audits\\fe4s4_m2b_sa3_independent_verify.json",
+      "evidence_sha256": "09667cf58e943ddf7325089f035c72bf639f38b3c3fbf7b0adc631786e30a80f",
+      "metrics": {
+        "all_3_roots_12_34": true,
+        "max_abs_rdm_trace_err": 2.7000623958883807e-13,
+        "max_abs_s2": 1.8282597658014765e-13
+      },
+      "required": true,
+      "status": "PASS",
+      "summary": "Exact (27a, 27b) SU(2) singlet purity independently verified from full 2-RDMs on all 3 roots: max|<S^2>|=1.83e-13 (<< 1e-5), max|Tr(1-RDM) - 54.0|=2.70e-13. All 3 roots unambiguously in Fe1-Fe2|Fe3-Fe4 ferromagnetic-dimer basin (Fe1-Fe2=+3.8015/+3.7980/+3.7879, Fe3-Fe4=+3.8009/+3.8107/+3.7956, inter-dimer -4.65..-4.71).",
+      "title": "Sector & Spin Purity"
+    },
+    "gate_5": {
+      "defects": [],
+      "evidence_path": "c:\\Users\\monitsharma\\Downloads\\quantum_chemistry\\results\\audits\\fe4s4_m2b_sa3_independent_verify.json",
+      "evidence_sha256": "09667cf58e943ddf7325089f035c72bf639f38b3c3fbf7b0adc631786e30a80f",
+      "metrics": {
+        "gap_1_0_mEh": 14.4,
+        "gap_2_0_mEh": 15.1514,
+        "ladder_m_values": [
+          250,
+          500,
+          1000
+        ]
+      },
+      "required": true,
+      "status": "PASS",
+      "summary": "SA-3 ladder (M=250 -> 500 -> 1000) shows rock-steady excitation gaps within 0.41 mEh (+14.01 -> +14.33 -> +14.42 mEh and +14.89 -> +15.12 -> +15.17 mEh); finite-M shared-basis absolute energy shift and 2-site->1-site split-MPS shift (+0.33-0.35 mEh, preserving gaps to 0.02 mEh: +14.400 / +15.151 mEh) honestly disclosed.",
+      "title": "Convergence & Physical Residual"
+    },
+    "gate_6": {
+      "defects": [],
+      "evidence_path": "c:\\Users\\monitsharma\\Downloads\\quantum_chemistry\\results\\audits\\fe4s4_m2b_sa3_independent_verify.json",
+      "evidence_sha256": "09667cf58e943ddf7325089f035c72bf639f38b3c3fbf7b0adc631786e30a80f",
+      "metrics": {
+        "audit_wall_s": 4215.8,
+        "helios_hqc": 0.0,
+        "real_qpu_submissions": 0,
+        "worker_peak_rss_gib": 47.84,
+        "worker_total_wall_s": 40047.4
+      },
+      "required": true,
+      "status": "PASS",
+      "summary": "ZERO real QPU submissions, 0.00 HQC, 0 shots (100% classical SU(2) SA-DMRG). Complete classical ledger recorded in MILESTONE2B_SPIN_BASIN_AUDIT_REPORT.md and sa_basin_audit.json (worker: 40,047.4s total, 47.84 GiB peak RSS; independent SMU audit: 4215.8s on NUMA 3, 8t).",
+      "title": "Full Resource Ledger & Zero-QPU Compliance"
+    },
+    "gate_7": {
+      "defects": [],
+      "evidence_path": "c:\\Users\\monitsharma\\Downloads\\quantum_chemistry\\results\\audits\\fe4s4_m2b_sa3_independent_verify.json",
+      "evidence_sha256": "09667cf58e943ddf7325089f035c72bf639f38b3c3fbf7b0adc631786e30a80f",
+      "metrics": {
+        "lane": "classical-calibration",
+        "pairing_order_bias": "none (unbiased Fiedler ER)"
+      },
+      "required": true,
+      "status": "PASS",
+      "summary": "Pure classical unbiased multi-root reference audit (classical-calibration lane, zero pairing-order bias, zero oracle leakage); independently corroborates the Fe1-Fe2|Fe3-Fe4 ground spin-coupling topology.",
+      "title": "Oracle vs Deployable Separation & Matched Controls"
+    },
+    "gate_8": {
+      "defects": [],
+      "required": false,
+      "status": "N/A",
+      "summary": "Not applicable (non-quantum milestone)",
+      "title": "Helios-2E MPS Audit & Exact Cross-Check"
+    }
+  },
+  "headline_metrics": {
+    "all_3_roots_spin_basin": "Fe1-Fe2 | Fe3-Fe4 (ferro intra-dimer +3.79..+3.81, AF inter-dimer -4.65..-4.71)",
+    "audit_wall_s": 4215.8,
+    "gap_1_0_mEh": "14.4000",
+    "gap_2_0_mEh": "15.1514",
+    "max_abs_delta_vs_recorded_eh": "0.00e+00",
+    "max_abs_s2": "1.83e-13",
+    "max_norm_err": "1.78e-15",
+    "max_offdiag_overlap": "6.66e-16",
+    "max_rdm_minus_rayleigh_eh": "1.99e-12",
+    "real_qpu_submissions": 0,
+    "root_0_rayleigh_eh": "-327.2240273434",
+    "root_1_rayleigh_eh": "-327.2096273432",
+    "root_2_rayleigh_eh": "-327.2088759625",
+    "source_branch_commit": "swarm-fe4s4-13e1220d@397897f"
+  },
+  "issued_by": "auditor",
+  "milestone": "m2b_spin_basin",
+  "missing_gates": [],
+  "notes": "Completes SMU Batch A (15/15 independent replays PASS, 0 defects, 0 active auditor jobs on SMU). Audit cert #17 overall; 4Fe-4S now has M1, M2b, M2c, and M3a 100% independently SMU-certified.",
+  "quantum_involved": false,
+  "reproduction_commands": [
+    "numactl --cpunodebind=3 --membind=3 nice -n 10 /home/hclau/quantum_chemistry/.venv/bin/python /home/hclau/swarm_runs/auditor_replays/scripts/verify_fe4s4_m2b_sa3.py --threads 8 --stack-gib 24 --output /home/hclau/swarm_runs/auditor_replays/reports/fe4s4_m2b_sa3_independent_verify.json"
+  ],
+  "requested_scientific_label": "VALIDATED",
+  "schema_version": 1,
+  "scientific_label": "VALIDATED",
+  "system": "4fe4s",
+  "timestamp_utc": "2026-11-28T04:03:25.527383+00:00",
+  "verdict": "PASS"
+}

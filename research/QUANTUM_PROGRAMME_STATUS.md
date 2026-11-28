@@ -1,6 +1,25 @@
 # Quantum programme: where we are and what comes next
 
-Last updated **24 November 2026 (Singapore time)**.
+Last updated **28 November 2026 (Singapore time)**.
+
+## 28 November 2026: Multi-Agent Swarm Campaign — 17 Formal SMU-Certified `PASS` Certificates (`0` Real QPU)
+
+All planned 40q, 56q, and 72q **Quantinuum `Helios-2E` emulator** suites (`4,620` shots / `2,837.91 HQC`, **`0` real hardware QPU submissions**) and classical/hybrid campaigns across all three QAT benchmarks have been independently verified by the read-only `auditor` (`results/audits/`, `17` formal `PASS` certificates, `0` defects). Live campaign ledger: [SWARM_CAMPAIGN_STATUS.md](SWARM_CAMPAIGN_STATUS.md).
+
+- **[2Fe–2S] CAS(30e,20o) [40q] — 4/4 Milestones SMU-Certified & Merged:**
+  - Deployable **Core-Optimized Orbitals (COO from DMRG M=500 NOs) + noisy `Helios-2E` `QSystemErrorModel` shots + Arm A** singlet at `D = 10,000,000` (4.16% of FCI): **`-116.60558238 Eh`** (**`+26.74 µEh`** above exact FCI `-116.60560912 Eh`, `<S²> = 2.39e-17`, physical residual `9.82e-9 Eh`; beats prior Arm A by `0.211 mEh`, QAT HCI by `0.157 mEh`, HI-VQE by `0.803 mEh`, and BS-SQD by `1.618 mEh`). Cert: [`2fe2s_m4_part_b2_hybrid_singlet_CERT.md`](../results/audits/2fe2s_m4_part_b2_hybrid_singlet_CERT.md).
+  - Closed the ordinary-DMRG 2-site→1-site transition audit ([`MILESTONE1_DMRG_TRANSITION_AUDIT.md`](2fe2s/MILESTONE1_DMRG_TRANSITION_AUDIT.md)), certified 40q `Helios-2E` MPS `χ=128` convergence vs exact `ffsim` ([`MILESTONE2_HELIOS2E_MPS_CALIBRATION.md`](2fe2s/MILESTONE2_HELIOS2E_MPS_CALIBRATION.md)), proved `>2×` COO determinant compression ([`MILESTONE3_COO_VS_DMRG_NO.md`](2fe2s/MILESTONE3_COO_VS_DMRG_NO.md)), and validated both honest 4-arm `X_Q ≤ 0` and live zero-ancilla phase-sensitive mixed estimation on `Helios-2E` ([`MILESTONE4_SPIN_ADAPTED_QRE_REPORT.md`](2fe2s/MILESTONE4_SPIN_ADAPTED_QRE_REPORT.md)).
+- **N₂ cc-pVDZ CAS(14e,28o) [56q, ALL 9/9 Geometries] — 4/4 Milestones SMU-Certified & Merged:**
+  - **9/9 Gate-1 exact orthogonal `U` tensor proofs** (`≤ 6.29e-13 Eh`; all 3 legacy short-bond `0.80–1.00 Å` floors remediated via `--mode qat-direct` to `≤ 2.66e-15 Eh`).
+  - **9/9 High-`M` SU(2) DMRG (`M=5000–6000`)** beating QAT HCI by **`-9.5` to `-18.8 µEh`** and QAT HI-VQE by **`-64.7` to `-281.0 µEh`** everywhere (`max|ΔE| = 2.84e-14 Eh`, `max|<S²>| = 6.71e-16`; cert: [`n2_m2_full_9geoms_CERT.md`](../results/audits/n2_m2_full_9geoms_CERT.md)).
+  - **9/9 WP0.1 oracle teachers** (`D ≈ 35k`, `7/7 PASS`) and **9/9 `Helios-2E` 56q VGSQD + D2h-COO + mixed estimators** (`18/18` persisted states independently replayed `PASS`; cert: [`n2_m4_part_b2_final_9geoms_CERT.md`](../results/audits/n2_m4_part_b2_final_9geoms_CERT.md)).
+- **[4Fe–4S] CAS(54e,36o) [72q] — 4 Milestones SMU-Certified & Merged (Flagship `M=2000→3000` Running Unattended on SMU):**
+  - **M1 Publishable BS-SQD Attribution & No-Go Manuscript:** Full-pool `K=512..2048` (`d=4.19M`, `21/21` states replayed): `REC` (`52.11 mEh`) ≈ bit-shuffled `REC_SHUF` (`52.17 ± 1.75 mEh`) vs zero-sample PT2 `H` (`128.23 mEh`, `-327.209148 Eh`); [`BS_SQD_ATTRIBUTION_AND_NO_GO_MANUSCRIPT.md`](4fe4s/hybrid/BS_SQD_ATTRIBUTION_AND_NO_GO_MANUSCRIPT.md), cert: [`4fe4s_m1_bs_sqd_attribution_CERT.md`](../results/audits/4fe4s_m1_bs_sqd_attribution_CERT.md).
+  - **M2b Unbiased 3-Root SA-DMRG Spin-Basin Audit:** Formally resolves the provisional spin-basin ordering — all 3 lowest singlets (`0 / +14.40 / +15.15 mEh`, `max|<i|j>| = 6.66e-16`, `max|<S²>| = 1.83e-13`) lie unambiguously in **`Fe1–Fe2 | Fe3–Fe4`** ([`MILESTONE2B_SPIN_BASIN_AUDIT_REPORT.md`](4fe4s/MILESTONE2B_SPIN_BASIN_AUDIT_REPORT.md), cert: [`4fe4s_m2b_spin_basin_CERT.md`](../results/audits/4fe4s_m2b_spin_basin_CERT.md)).
+  - **M2c COO+PT2 (`d=10.24M`) & M3a 72q `Helios-2E`:** `10×–16×` COO compression over P2b (`4fe4s_m2c_coo_pt2_CERT.md`), and 72q `Helios-2E` under `QSystemErrorModel` achieves **`74.0%` `(27,27)` sector survival (`7,872×` higher than `ibm_kingston`)**, recovers exact `Fe1–Fe2|Fe3–Fe4`, and crushes bit-shuffled noise by `+853.6 mEh` at `K=512` (`4fe4s_m3a_helios2e_72q_CERT.md`, `4fe4s_m3a_sci_replay_CERT.md`).
+  - **Unattended SMU continuation:** Balanced-fragment `12_34` SU(2) DMRG (`M=1000` replayed `-327.233568 Eh`, `-1.89 mEh` below polished P2b `M=1000` and `-3.09 mEh` below Lane A `M=1000`) is running `M=2000 → M=3000` (`PID 393929`, already `-327.238060 Eh` on Sweep 3) alongside `M2a` (`P2b M=2000` replay + 2-RDM) and `M3b` controls.
+
+---
 
 **24 November: new external result checked, 0 HQC.** IBM + RIKEN's broken-symmetry SQD
 (arXiv:2611.04496) raised the best quantum-assisted 4Fe–4S energy to −327.235076 Eh, 4.5 mEh above our

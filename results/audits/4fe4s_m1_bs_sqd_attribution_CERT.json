@@ -1,0 +1,163 @@
+{
+  "author": "fe4s4",
+  "certificate_id": "4fe4s_m1_bs_sqd_attribution",
+  "claim_lane": "classical-calibration",
+  "claim_summary": "Full-pool BS-SQD attribution benchmark (REC vs REC_SHUF vs zero-sample PT2 H through K=2048, d=4,194,304) on [4Fe-4S] (ibm_kingston 1.766M rows) and [2Fe-2S] (ibm_fez 131k rows), plus Givens/Jastrow no-go and exact-FCI extrapolation bias audit.",
+  "defects": [],
+  "failed_gates": [],
+  "gates": {
+    "gate_1": {
+      "defects": [],
+      "evidence_path": "results\\audits\\fe4s4_m1_independent_verify.json",
+      "evidence_sha256": null,
+      "metrics": {
+        "fe2s2": {
+          "fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+          "mo_sha256": "ce8d594d878ce6684866c493634a71c996ed9ca68107db620209e3da717ad4b0",
+          "n": 20,
+          "ne": 15,
+          "orth_a": 1.438634621528292e-14,
+          "orth_b": 2.7483138755349652e-14
+        },
+        "fe4s4": {
+          "fcidump_sha256": "0b840102a4894fee4648944f2bf3bb5d85828deb4b7e71b964136bbc4c9e01ce",
+          "mo_sha256": "d741aa3959ed235264b567c3558814f64825f29810cbc2a127a599d369abe0b9",
+          "n": 36,
+          "ne": 27,
+          "orth_a": 1.896003548259737e-13,
+          "orth_b": 3.030995457969681e-14
+        }
+      },
+      "required": true,
+      "status": "PASS",
+      "summary": "2Fe-2S uses pinned canonical tracker FCIDUMP (bd6ef317... LF); 4Fe-4S uses pinned Zenodo BS-SQD deposit FCIDUMP (0b840102..., orthogonal equivalence to canonical QAT 4ef1d575... documented to 2.3e-14 Eh h1 / 3.9e-12 Eh ERI / 0.0 ECORE in PROVENANCE.md and transparently disclosed in Sec. 1). BS-UHF MOs orthonormal: 2Fe-2S max 2.75e-14, 4Fe-4S max 1.90e-13 (< 1e-12).",
+      "title": "Hamiltonian & Orbital Provenance"
+    },
+    "gate_2": {
+      "defects": [],
+      "evidence_path": "results\\audits\\fe4s4_m1_independent_verify.json",
+      "evidence_sha256": null,
+      "metrics": {},
+      "required": true,
+      "status": "PASS",
+      "summary": "All 21 endpoint wavefunctions (K=512, 1024, 2048; 9 for 4Fe-4S, 12 for 2Fe-2S) persisted on SMU (/home/hclau/swarm_runs/fe4s4/bs_sqd_attribution_v1/states/, SHA-256 recorded); records.jsonl matches bit-for-bit between worktree and SMU (d025f7ae...).",
+      "title": "State Retention"
+    },
+    "gate_3": {
+      "defects": [],
+      "evidence_path": "results\\audits\\fe4s4_m1_independent_verify.json",
+      "evidence_sha256": null,
+      "metrics": {
+        "max_abs_delta_eh": 3.751665644813329e-12,
+        "max_abs_norm_minus_1": 1.6764367671839864e-14,
+        "n_states_checked": 21,
+        "small_uhf_crosscheck": {
+          "fe2s2": {
+            "delta_small_vs_recorded_eh": -2.842170943040401e-14,
+            "passed": true,
+            "recorded_energy_eh": -116.59875677053904,
+            "small_uhf_energy_eh": -116.59875677053907,
+            "small_uhf_residual_eh": 3.865728184057904e-08,
+            "state_file": "fe2s2_H_K512_s0.npz"
+          },
+          "fe4s4": {
+            "delta_small_vs_recorded_eh": -2.8421709430404007e-13,
+            "passed": true,
+            "recorded_energy_eh": -327.18036197562765,
+            "small_uhf_energy_eh": -327.18036197562793,
+            "small_uhf_residual_eh": 4.54660218112764e-08,
+            "state_file": "fe4s4_H_K512_s0.npz"
+          }
+        }
+      },
+      "required": true,
+      "status": "PASS",
+      "summary": "Independent fresh-process verification on SMU NUMA 3 (4 threads, 135.7s): (1) test_fe4s4_swarm_fast_uhf.py PASS (FastUHF == PySCF direct_uhf FCI & spin_square & SmallUHF < 1e-10); (2) independent SmallUHF matvec cross-check on retained K=512 states PASS (2Fe-2S dE=-2.84e-14, 4Fe-4S dE=-2.84e-13); (3) 21/21 states replayed PASS: max|Delta E_replay|=3.75e-12 Eh (< 1e-8), max|norm-1|=1.68e-14 (< 1e-8). Manuscript Sec. 4.1 & 4.2 tables verified digit-for-digit against records.jsonl.",
+      "title": "Independent Fresh-Process Rayleigh Replay"
+    },
+    "gate_4": {
+      "defects": [],
+      "evidence_path": "results\\audits\\fe4s4_m1_independent_verify.json",
+      "evidence_sha256": null,
+      "metrics": {
+        "max_abs_delta_s2": 3.090860900556436e-13
+      },
+      "required": true,
+      "status": "PASS",
+      "summary": "All 21 states strictly satisfy exact (N_alpha, N_beta, M_S=0) bit-count, bit-bounds, and uniqueness; exact UHF <S^2> verified (max|Delta S^2|=3.09e-13); zero spin penalty. Broken-symmetry spin contamination (4Fe-4S <S^2>=7.39-8.69; 2Fe-2S <S^2>=3.67-4.67) is accurately reported and explicitly highlighted as a deficiency of BS-UHF product spaces (NOT claimed as singlets).",
+      "title": "Sector & Spin Purity"
+    },
+    "gate_5": {
+      "defects": [],
+      "evidence_path": "results\\audits\\fe4s4_m1_independent_verify.json",
+      "evidence_sha256": null,
+      "metrics": {
+        "max_physical_residual_eh": 4.9650884405844774e-08
+      },
+      "required": true,
+      "status": "PASS",
+      "summary": "All 21 persisted selected-CI states pass physical projected residual gate (max ||Hc-Ec|| = 4.97e-08 Eh < 1e-7 Eh). Honestly reported as finite-K broken-symmetry selected-CI benchmarks (not full-space singlet ground states).",
+      "title": "Convergence & Physical Residual"
+    },
+    "gate_6": {
+      "defects": [],
+      "evidence_path": null,
+      "evidence_sha256": null,
+      "metrics": {
+        "auditor_wall_s": 135.733,
+        "hqc": 0,
+        "peak_rss_gib": 3.322,
+        "real_qpu_submissions": 0,
+        "smu_wall_s": 8967.25
+      },
+      "required": true,
+      "status": "PASS",
+      "summary": "0 HQC / 0 QPU / 0 emulator submissions (offline re-analysis of open Zenodo pools 10.5281/zenodo.23064186). Complete SMU resource ledger in records.jsonl: 8,967.25s wall clock (NUMA 0, 12 threads), 3.322 GiB peak RSS; author replay 76.5s; independent auditor replay 132s.",
+      "title": "Full Resource Ledger & Zero-QPU Compliance"
+    },
+    "gate_7": {
+      "defects": [],
+      "evidence_path": null,
+      "evidence_sha256": null,
+      "metrics": {},
+      "required": true,
+      "status": "PASS",
+      "summary": "Exemplary matched-control design: identical recovery code, equal product-space dimensions d=K^2 (K=64..2048), multi-seed bit-shuffled noise control (REC_SHUF) preserving per-shot (n_a, n_b), and zero-sample classical PT2 control (H), with zero oracle leakage.",
+      "title": "Oracle vs Deployable Separation & Matched Controls"
+    },
+    "gate_8": {
+      "defects": [],
+      "required": false,
+      "status": "N/A",
+      "summary": "Not applicable (non-quantum milestone)",
+      "title": "Helios-2E MPS Audit & Exact Cross-Check"
+    }
+  },
+  "headline_metrics": {
+    "2fe2s_K2048_err_vs_FCI_mEh": "REC=7.799, SHUF=9.516+/-0.765, H=3.279 (S2=3.68)",
+    "4fe4s_K2048_REC_vs_SHUF_vs_H_mEh": "52.107 vs 52.171+/-1.748 vs 128.231 (E_H=-327.209148 Eh)",
+    "4fe4s_K2048_S2_broken_symmetry": "REC=8.086, H=8.469 (explicitly non-singlet)",
+    "author_commit": "swarm-fe4s4-13e1220d@22fd369",
+    "hqc_spent": 0,
+    "max_abs_replay_delta_eh": "3.75e-12",
+    "max_abs_s2_delta": "3.09e-13",
+    "max_physical_residual_eh": "4.97e-08",
+    "real_qpu_submissions": 0,
+    "states_replayed_pass": "21/21 (K=512, 1024, 2048 across 4Fe-4S & 2Fe-2S)"
+  },
+  "issued_by": "auditor",
+  "milestone": "m1_bs_sqd_attribution",
+  "missing_gates": [],
+  "notes": "Scope note: All BS-UHF energies in this benchmark are intentionally broken-symmetry (M_S=0, <S^2> ~ 3.7-8.7) diagnostics of the published BS-SQD protocol, NOT singlet ground-state records (singlet benchmark on 4Fe-4S remains SU(2) DMRG -327.239575 Eh, <S^2>=1.5e-13). Publication-ready manuscript and figures verified.",
+  "quantum_involved": false,
+  "reproduction_commands": [
+    "QCHEM_REPO_ROOT=/home/hclau/quantum_chemistry_main OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 NUMBA_NUM_THREADS=4 nice -n 10 numactl --cpunodebind=3 --membind=3 /home/hclau/quantum_chemistry/.venv/bin/python /home/hclau/swarm_runs/auditor/scripts/test_fe4s4_swarm_fast_uhf.py",
+    "OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 NUMBA_NUM_THREADS=4 nice -n 10 numactl --cpunodebind=3 --membind=3 /home/hclau/quantum_chemistry/.venv/bin/python /home/hclau/swarm_runs/auditor/scripts/verify_fe4s4_m1_attribution.py --repo-root /home/hclau/quantum_chemistry_main --fe4s4-scripts /home/hclau/swarm_runs/auditor/scripts --states-dir /home/hclau/swarm_runs/fe4s4/bs_sqd_attribution_v1/states --receipt-json /home/hclau/swarm_runs/fe4s4/bs_sqd_attribution_v1/replay_receipt.json --output /home/hclau/swarm_runs/auditor/reports/fe4s4_m1_independent_verify.json"
+  ],
+  "requested_scientific_label": "VALIDATED",
+  "schema_version": 1,
+  "scientific_label": "VALIDATED",
+  "system": "4fe4s",
+  "timestamp_utc": "2026-11-27T07:19:39.348862+00:00",
+  "verdict": "PASS"
+}

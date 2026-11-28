@@ -1,0 +1,106 @@
+{
+  "schema": "auditor-fe4s4-m2b-sa3-verify/1",
+  "fcidump_sha256": "4ef1d5750ddd9896bb418c5cec7ce89df4fe6da92c8ff772d4c5e19d06cd0e53",
+  "orthogonality_err": 3.885780586188048e-15,
+  "overlap_matrix": [
+    [
+      1.0000000000000018,
+      1.0408340855860843e-16,
+      6.661338147750939e-16
+    ],
+    [
+      -1.1102230246251565e-16,
+      1.0000000000000013,
+      5.134781488891349e-16
+    ],
+    [
+      6.38378239159465e-16,
+      5.551115123125783e-16,
+      1.0000000000000018
+    ]
+  ],
+  "max_norm_err": 1.7763568394002505e-15,
+  "max_offdiag": 6.661338147750939e-16,
+  "max_abs_delta_eh": 0.0,
+  "max_abs_s2": 1.8282597658014765e-13,
+  "roots": [
+    {
+      "root": 0,
+      "recorded_rayleigh_energy": -327.2240273433856,
+      "independent_rayleigh_energy": -327.2240273433856,
+      "delta_eh": 0.0,
+      "rdm_energy": -327.2240273433868,
+      "rdm_minus_rayleigh_eh": -1.1937117960769683e-12,
+      "rdm_trace": 54.00000000000021,
+      "total_S2": 1.7341683644644945e-13,
+      "fe_fe_SS": {
+        "Fe1-Fe2": 3.8015,
+        "Fe1-Fe3": -4.6673,
+        "Fe1-Fe4": -4.6766,
+        "Fe2-Fe3": -4.7055,
+        "Fe2-Fe4": -4.6729,
+        "Fe3-Fe4": 3.8009
+      },
+      "ferromagnetic_pairs": [
+        "Fe1-Fe2",
+        "Fe3-Fe4"
+      ]
+    },
+    {
+      "root": 1,
+      "recorded_rayleigh_energy": -327.20962734321205,
+      "independent_rayleigh_energy": -327.20962734321205,
+      "delta_eh": 0.0,
+      "rdm_energy": -327.20962734321404,
+      "rdm_minus_rayleigh_eh": -1.9895196601282805e-12,
+      "rdm_trace": 54.00000000000027,
+      "total_S2": 1.8282597658014765e-13,
+      "fe_fe_SS": {
+        "Fe1-Fe2": 3.798,
+        "Fe1-Fe3": -4.6486,
+        "Fe1-Fe4": -4.6929,
+        "Fe2-Fe3": -4.693,
+        "Fe2-Fe4": -4.6991,
+        "Fe3-Fe4": 3.8107
+      },
+      "ferromagnetic_pairs": [
+        "Fe1-Fe2",
+        "Fe3-Fe4"
+      ]
+    },
+    {
+      "root": 2,
+      "recorded_rayleigh_energy": -327.2088759624863,
+      "independent_rayleigh_energy": -327.2088759624863,
+      "delta_eh": 0.0,
+      "rdm_energy": -327.20887596248707,
+      "rdm_minus_rayleigh_eh": -7.958078640513122e-13,
+      "rdm_trace": 54.00000000000012,
+      "total_S2": 1.324773624133968e-13,
+      "fe_fe_SS": {
+        "Fe1-Fe2": 3.7879,
+        "Fe1-Fe3": -4.6513,
+        "Fe1-Fe4": -4.6722,
+        "Fe2-Fe3": -4.6853,
+        "Fe2-Fe4": -4.6735,
+        "Fe3-Fe4": 3.7956
+      },
+      "ferromagnetic_pairs": [
+        "Fe1-Fe2",
+        "Fe3-Fe4"
+      ]
+    }
+  ],
+  "checks": {
+    "fcidump_sha256_match": true,
+    "u_orthogonal": true,
+    "overlaps_orthonormal": true,
+    "rayleigh_energy_match": true,
+    "rdm_consistency": true,
+    "rdm_trace_54": true,
+    "singlet_s2_pass": true,
+    "all_3_roots_12_34": true
+  },
+  "all_passed": true,
+  "wall_s": 4215.8
+}

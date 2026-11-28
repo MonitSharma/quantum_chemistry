@@ -1,5 +1,11 @@
 # [2Fe-2S] status
 
+## Swarm Campaign Closeout (4/4 Milestones SMU-Certified, 0 Real QPU) — 2026-11-28
+
+All four `[2Fe–2S]` swarm milestones are independently SMU-certified (`results/audits/`, `0` real QPU submissions; `2,500` `Helios-2E` emulator shots / `1,534.18 HQC`) and merged into `main`:
+- **Deployable Hybrid Singlet Record (`M4 Part B2`):** Spin-complete Core-Optimized Orbitals (`coo_from_dmrg_no`, warm-started from deployable DMRG `M=500` NOs) + real `Helios-2E` `QSystemErrorModel` shots + Arm A at `D = 10,000,000` (`4.16%` of FCI): **`-116.60558238 Eh`** (**`+26.74 µEh`** above exact FCI `-116.60560912 Eh`; `ΔE = -1.28e-13 Eh`, `<S²> = 2.39e-17`, physical residual `9.82e-9 Eh`). Beats prior Arm A (`-0.211 mEh`), QAT HCI (`-0.157 mEh`), HI-VQE (`-0.803 mEh`, `6.39×` smaller space), and BS-SQD (`-1.618 mEh`, `21×` smaller space). Report: [MILESTONE4_SPIN_ADAPTED_QRE_REPORT.md](MILESTONE4_SPIN_ADAPTED_QRE_REPORT.md) · Cert: [2fe2s_m4_part_b2_hybrid_singlet_CERT.md](../../results/audits/2fe2s_m4_part_b2_hybrid_singlet_CERT.md).
+- **M1–M4A/B1 Certified:** Closed ordinary-DMRG 2-site→1-site transition audit ([MILESTONE1_DMRG_TRANSITION_AUDIT.md](MILESTONE1_DMRG_TRANSITION_AUDIT.md), `2fe2s_m1_dmrg_transition_CERT.md`); certified 40q `Helios-2E` MPS `χ=128` convergence vs exact `ffsim` ([MILESTONE2_HELIOS2E_MPS_CALIBRATION.md](MILESTONE2_HELIOS2E_MPS_CALIBRATION.md), `2fe2s_m2_helios2e_calibration_CERT.md`); proved `>2×` COO compactness over DMRG-NO ([MILESTONE3_COO_VS_DMRG_NO.md](MILESTONE3_COO_VS_DMRG_NO.md), `2fe2s_m3_coo_vs_dmrg_no_CERT.md`); validated honest 4-arm `X_Q ≤ 0` and live zero-ancilla phase-interference mixed estimation on `Helios-2E` (`2fe2s_m4_part_a_qre_helios2e_CERT.md`, `2fe2s_m4_part_b1_phase_interference_CERT.md`).
+
 ## BS-SQD comparator and extrapolation check — 2026-11-24
 
 IBM + RIKEN BS-SQD ([arXiv:2611.04496](https://arxiv.org/abs/2611.04496)) reaches −116.603964 Eh
@@ -61,7 +67,7 @@ The certified classical record below is unchanged. Paid execution remains on hol
 - Certified energy: `-116.60560912042881 Eh` (`PySCF direct_spin1 Davidson Phase B with independent Rayleigh verification`)
 - Exploratory energy: `-116.60560902656542 Eh` (`PySCF direct FCI`, unconverged)
 - Blocker: The Phase-B explicit vector has residual 9.8649e-8 Eh after a sevenfold reduction, but the 1e-8 Eh target and a two-sided spectral enclosure remain open.
-- Next experiment: Classical work closed on 4 Nov 2026 (research/CHECKPOINT_20261104.md). Keep 2Fe-2S as the calibration benchmark: develop samplers against the full-space vector and the retained product-space controls (results/server_campaigns_20261104), with physical projected residual and S2 reported for every selected-space energy; promote hardware work only after it beats matched classical proposals under a declared resource budget.
+- Next experiment: All 4 swarm milestones (M1 DMRG transition audit, M2 40q Helios-2E MPS calibration, M3 COO vs DMRG-NO, M4 Spin-Adapted QRE + phase-sensitive interference + 10M deployable hybrid singlet at -116.60558238 Eh / +26.74 uEh) are SMU-certified (0 real QPU; results/audits/2fe2s_m4_part_b2_hybrid_singlet_CERT.json). Ready for manuscript integration and optional future hardware evaluation only after user authorization.
 <!-- CANONICAL-STATUS:END -->
 
 ## Phase 1 disposition

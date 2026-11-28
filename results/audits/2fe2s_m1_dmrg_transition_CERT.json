@@ -1,0 +1,127 @@
+{
+  "author": "fe2s2",
+  "certificate_id": "2fe2s_m1_dmrg_transition",
+  "claim_lane": "classical-calibration",
+  "claim_summary": "Closed the open ordinary-DMRG 2-site -> 1-site 0.10-0.42 mEh transition audit (M=500 & M=1000, seeds 7 & 19; 4 retained MPS checkpoints per case = 16 independent replays): confirmed physical 2-site->1-site SVD truncation (+0.445-0.455 mEh at M500, +0.107-0.108 mEh at M1000) followed by strictly variational 1-site lowering (-0.050-0.060 mEh at M500, -0.009-0.010 mEh at M1000), zero software defect.",
+  "defects": [],
+  "failed_gates": [],
+  "gates": {
+    "gate_1": {
+      "defects": [],
+      "evidence_path": "results\\audits\\fe2s2_m1_m3_independent_verify.json",
+      "evidence_sha256": null,
+      "metrics": {},
+      "required": true,
+      "status": "PASS",
+      "summary": "Pinned canonical 2Fe-2S FCIDUMP (bd6ef317... LF) verified against CANONICAL_STATUS.json; dmrg_no_M500.npz U orthogonal (2.55e-15 < 1e-12), basis_identity 5819fd73... exact match across all 4 cases.",
+      "title": "Hamiltonian & Orbital Provenance"
+    },
+    "gate_2": {
+      "defects": [],
+      "evidence_path": "results\\audits\\fe2s2_m1_m3_independent_verify.json",
+      "evidence_sha256": null,
+      "metrics": {},
+      "required": true,
+      "status": "PASS",
+      "summary": "All 16 MPS checkpoints (4 stages x 4 cases: PRE_1SITE, POST_1SITE_4SW, POST_1SITE_CONV, DIRECT_1SITE_CONV) persisted on SMU (/home/hclau/swarm_runs/fe2s2/m1_dmrg_transition/); replayed strictly from read-only temp copies.",
+      "title": "State Retention"
+    },
+    "gate_3": {
+      "defects": [],
+      "evidence_path": "results\\audits\\fe2s2_m1_m3_independent_verify.json",
+      "evidence_sha256": null,
+      "metrics": {
+        "audit_wall_s": 384.29,
+        "max_abs_delta_eh": 2.842170943040401e-14,
+        "max_abs_norm_minus_1": 2.7755575615628914e-15,
+        "n_checkpoints_replayed": 16
+      },
+      "required": true,
+      "status": "PASS",
+      "summary": "Independent fresh-process pyblock2 SU(2) MPO replay of all 16/16 retained MPS checkpoints on SMU NUMA 3 (4 threads, 384.3s): max|Delta E_replay|=2.84e-14 Eh (< 1e-8 Eh), max|norm-1|=2.78e-15 (< 1e-8).",
+      "title": "Independent Fresh-Process Rayleigh Replay"
+    },
+    "gate_4": {
+      "defects": [],
+      "evidence_path": "results\\audits\\fe2s2_m1_m3_independent_verify.json",
+      "evidence_sha256": null,
+      "metrics": {
+        "max_abs_s2": 2.9289840561424447e-15
+      },
+      "required": true,
+      "status": "PASS",
+      "summary": "Exact SU(2) singlet sector (N_a=15, N_b=15, M_S=0) on all 16 MPSs; independent <S^2> MPO check max|<S^2>|=2.93e-15 (< 1e-5).",
+      "title": "Sector & Spin Purity"
+    },
+    "gate_5": {
+      "defects": [],
+      "evidence_path": "results\\audits\\fe2s2_m1_m3_independent_verify.json",
+      "evidence_sha256": null,
+      "metrics": {},
+      "required": true,
+      "status": "PASS",
+      "summary": "Full dual-checkpoint 2-site vs 1-site transition audit passes Gate 5: discarded weights (~3.6e-4 M500, ~7.9e-5 M1000 -> ~2e-16 1-site), sweep stability, and strict variational monotonicity E(POST_1SITE_CONV) <= E(POST_1SITE_4SW) <= E(PRE_1SITE) verified across 4/4 cases. Finite-M energies honestly NOT claimed as ground-state limits.",
+      "title": "Convergence & Physical Residual"
+    },
+    "gate_6": {
+      "defects": [],
+      "evidence_path": null,
+      "evidence_sha256": null,
+      "metrics": {
+        "auditor_wall_s": 384.29,
+        "hqc": 0,
+        "opt_wall_s": 12671.8,
+        "peak_rss_gib": 16.68,
+        "real_qpu_submissions": 0
+      },
+      "required": true,
+      "status": "PASS",
+      "summary": "0 HQC / 0 QPU / 0 emulator submissions. Full SMU ledger recorded (12,671.8s opt, 282.7s author replay, 16.68 GiB peak RSS, 12t NUMA 3; orbital prep dmrg_no_M500 210.6s).",
+      "title": "Full Resource Ledger & Zero-QPU Compliance"
+    },
+    "gate_7": {
+      "defects": [],
+      "evidence_path": null,
+      "evidence_sha256": null,
+      "metrics": {},
+      "required": true,
+      "status": "PASS",
+      "summary": "Pure Hamiltonian-only deployable DMRG calibration (dmrg_no_M500.json, zero oracle leakage).",
+      "title": "Oracle vs Deployable Separation & Matched Controls"
+    },
+    "gate_8": {
+      "defects": [],
+      "required": false,
+      "status": "N/A",
+      "summary": "Not applicable (non-quantum milestone)",
+      "title": "Helios-2E MPS Audit & Exact Cross-Check"
+    }
+  },
+  "headline_metrics": {
+    "M1000_1site_conv_gain_meh": "-0.0096 (s7), -0.0093 (s19)",
+    "M1000_truncation_gap_meh": "+0.1066 (s7), +0.1081 (s19)",
+    "M500_1site_conv_gain_meh": "-0.0603 (s7), -0.0503 (s19)",
+    "M500_truncation_gap_meh": "+0.4546 (s7), +0.4445 (s19)",
+    "author_commit": "swarm-fe2s2-e1130b84@4c6f81f",
+    "checkpoints_replayed_pass": "16/16 (4 cases x 4 stages)",
+    "max_abs_replay_delta_eh": "2.84e-14",
+    "max_abs_s2": "2.93e-15",
+    "real_qpu_submissions": 0,
+    "variational_monotonicity_1site": "4/4 TRUE",
+    "verdict": "AUDIT_CLOSED_PHYSICAL_TRUNCATION_CONFIRMED"
+  },
+  "issued_by": "auditor",
+  "milestone": "m1_dmrg_transition",
+  "missing_gates": [],
+  "notes": "Closes the open 2-site -> 1-site 0.10-0.42 mEh transition audit from research/HYBRID_CAMPAIGN_20261106.md. Confirms zero software bug; the jump is physical 2-site -> 1-site SVD truncation to bond dimension M.",
+  "quantum_involved": false,
+  "reproduction_commands": [
+    "OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 NUMBA_NUM_THREADS=4 nice -n 15 numactl --cpunodebind=3 --membind=3 /home/hclau/quantum_chemistry/.venv/bin/python /home/hclau/swarm_runs/auditor/scripts/verify_fe2s2_m1_m3.py --repo-root /home/hclau/quantum_chemistry_main --m1-dir /home/hclau/swarm_runs/fe2s2/m1_dmrg_transition --m3-dir /home/hclau/swarm_runs/fe2s2/m3_coo_vs_dmrg_no --m3-json /home/hclau/swarm_runs/auditor/scripts/m3_coo_vs_dmrg_no.json --threads 4 --stack-gib 12 --output /home/hclau/swarm_runs/auditor/reports/fe2s2_m1_m3_independent_verify.json"
+  ],
+  "requested_scientific_label": "CERTIFIED",
+  "schema_version": 1,
+  "scientific_label": "CERTIFIED",
+  "system": "2fe2s",
+  "timestamp_utc": "2026-11-27T08:23:50.525863+00:00",
+  "verdict": "PASS"
+}

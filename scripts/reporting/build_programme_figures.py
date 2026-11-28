@@ -97,8 +97,18 @@ def n2_figures(state: dict) -> None:
         run = (CAMP / "n2_refined_no_20261006T104146Z" / f"R{tag}") if tag == "1-50" else \
               (CAMP / "n2_d2h_no_campaign_20261006T034945Z" / f"R{tag}")
         lad = [s for s in load(run / "progress.json")["ladder"] if s.get("discarded_weights")]
-        ladders[R] = dict(M=[s["M"] for s in lad], E=[s["energy"] for s in lad],
-                          dw=[s["discarded_weights"][-1] for s in lad], hci=hci)
+        m_list = [s["M"] for s in lad]
+        e_list = [s["energy"] for s in lad]
+        dw_list = [s["discarded_weights"][-1] for s in lad]
+        swarm_prog = ROOT / "results/n2_swarm/high_m" / f"R{tag}" / "progress.json"
+        if swarm_prog.exists():
+            sp = load(swarm_prog)
+            for s in sp.get("ladder", []):
+                if s.get("discarded_weights") and s["M"] > max(m_list):
+                    m_list.append(s["M"])
+                    e_list.append(s["energy"])
+                    dw_list.append(s["discarded_weights"][-1])
+        ladders[R] = dict(M=m_list, E=e_list, dw=dw_list, hci=hci)
         if tag == "1-50":
             first = [s for s in load(CAMP / "n2_d2h_no_campaign_20261006T034945Z/R1-50/progress.json")["ladder"]
                      if s.get("discarded_weights")]
@@ -107,7 +117,7 @@ def n2_figures(state: dict) -> None:
     R = np.array([r["R_angstrom"] for r in rows])
     fig, (a, b) = plt.subplots(1, 2, figsize=(10.2, 3.9), gridspec_kw={"width_ratios": [1, 1.25]})
     a.plot(R, [r["hci_eh"] for r in rows], "-", color=GREY, lw=1.2, label="QAT HCI", zorder=1)
-    a.plot(R, [r["project_eh"] for r in rows], "o", color=BLUE, ms=5, label="This work, DMRG (replayed)", zorder=2)
+    a.plot(R, [r["project_eh"] for r in rows], "o", color=BLUE, ms=5, label="This work, DMRG (SMU-certified)", zorder=2)
     a.set_xlabel("N–N bond length (Å)")
     a.set_ylabel("Energy (Eh)")
     a.set_title("N$_2$ cc-pVDZ, CAS(14e,28o)", loc="left")
@@ -118,7 +128,7 @@ def n2_figures(state: dict) -> None:
     prev = [(r["R_angstrom"], r["previous_minus_hci_ueh"]) for r in rows if r["previous_minus_hci_ueh"] is not None]
     b.plot(*zip(*prev), "o", mfc="white", mec=GREY, ms=5, label="Project before 6 Oct (canonical orbitals)")
     b.plot(R, [r["project_minus_hci_ueh"] for r in rows], "o-", color=BLUE, ms=5.5, lw=1.4,
-           label="This work: D2h natural orbitals, M = 4000–5000")
+           label="This work: D2h natural orbitals, M = 5000–6000 (SMU-certified)")
     b.set_yscale("symlog", linthresh=20, linscale=1.2)
     b.set_yticks([-20, -10, 0, 10, 20, 50, 100, 200])
     b.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:+.0f}" if v else "0"))
@@ -156,7 +166,7 @@ def n2_figures(state: dict) -> None:
            label="1.50 Å first attempt")
     a.axhline(0, color=BLACK, lw=0.8)
     a.set_xscale("log")
-    a.set_xticks([500, 1000, 2000, 3000, 4000, 5000])
+    a.set_xticks([500, 1000, 2000, 3000, 4000, 5000, 6000])
     a.get_xaxis().set_major_formatter(FuncFormatter(lambda v, _: f"{int(v)}"))
     a.get_xaxis().set_minor_formatter(NullFormatter())
     a.set_yscale("symlog", linthresh=10, linscale=1.0)
@@ -214,28 +224,40 @@ def fe2s2_figure(state: dict) -> None:
     for lbl, d, e, c, m in ext:
         ax.plot(d, err(e), m, color=c, ms=9 if m == "*" else 7, mec="black", mew=0.5, label=lbl, zorder=6)
     ax.axhline(hci, color=BLACK, lw=0.8, ls=":")
-    ax.text(1.2e3, hci * 1.15, f"QAT HCI (+{hci:.3f} mEh)", fontsize=7.5)
+    ax.text(1.8e0, hci * 1.18, f"QAT HCI (+{hci:.3f} mEh)", fontsize=7.5)
     ax.axvline(15504 ** 2, color=GREY, lw=0.8, ls="-.")
     ax.text(15504 ** 2 * 0.92, 60, "full space\n2.4×10⁸", fontsize=7.5, color=GREY, ha="right")
     last = arm[-1]
-    ax.annotate(f"{last['energy_eh']:.7f} Eh, +{err(last['energy_eh']):.2f} mEh\nsinglet, replayed, {last['dimension'] / 1e6:.2f} M det.",
-                (last["dimension"], err(last["energy_eh"])), xytext=(1.3e5, 0.07), fontsize=7.8, color=BLUE,
+    ax.annotate(f"{last['energy_eh']:.7f} Eh, +{err(last['energy_eh']):.2f} mEh\nArm A singlet, {last['dimension'] / 1e6:.2f} M det.",
+                (last["dimension"], err(last["energy_eh"])), xytext=(1.5e2, 0.55), fontsize=7.5, color=BLUE,
                 arrowprops=dict(arrowstyle="->", color=BLUE, lw=0.8))
+    hyb_path = ROOT / "results/fe2s2_swarm/m4_production_singlet_replay.json"
+    hyb_rows = []
+    if hyb_path.exists():
+        hyb = load(hyb_path)
+        hd, he = hyb["dimension"], hyb["pyscf_energy_eh"]
+        ax.plot(hd, err(he), "P", color="#005AB5", ms=10, mec="black", mew=0.7, zorder=8,
+                label="This work (2026-11-28): COO + Helios-2E noisy singlet (SMU-certified)")
+        ax.annotate(f"{he:.8f} Eh, +{err(he):.4f} mEh\nCOO+Helios-2E singlet, 10.0 M det., ⟨S²⟩=2e-17",
+                    (hd, err(he)), xytext=(2.5e1, 0.025), fontsize=7.6, color="#005AB5", fontweight="bold",
+                    arrowprops=dict(arrowstyle="->", color="#005AB5", lw=1.0))
+        hyb_rows.append({"series": "coo_helios2e_deployable_singlet_20261128", "determinants": hd,
+                         "energy_eh": he, "minus_fci_meh": err(he)})
     ax.set_xscale("log")
     ax.set_yscale("log")
     ax.set_xlim(0.8 * min(s["dimension"] for s in arm_can), 4e8)
-    ax.set_ylim(0.05, 600)
+    ax.set_ylim(0.015, 600)
     ax.set_xlabel("Determinants in the variational space")
     ax.set_ylabel("E − E$_{\\mathrm{FCI}}$ (mEh, log)")
     ax.set_title("2Fe-2S CAS(30e,20o): error against space size, every route on one axis", loc="left")
-    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.13), ncol=2, fontsize=7.2)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.13), ncol=2, fontsize=7.1)
     fig.text(0.01, -0.005, "FCI = −116.60560912 Eh (project full-space vector). Oracle series use the exact "
              "answer to choose strings and are ceilings, not methods.", fontsize=7, color=GREY)
     fig.tight_layout()
     rows = [{"series": lbl, "determinants": s["dimension"], "energy_eh": s["energy_eh"], "minus_fci_meh": err(s["energy_eh"])}
             for lbl, ser in (("arm_a_dmrg_no_m500", arm), ("arm_a_canonical", arm_can), ("stage_B_blind", blind),
                              ("stage_A_natural_oracle", nat), ("stage_A_canonical_oracle", can)) for s in ser] + \
-           [{"series": lbl, "determinants": d, "energy_eh": e, "minus_fci_meh": err(e)} for lbl, d, e, _, _ in ext]
+           [{"series": lbl, "determinants": d, "energy_eh": e, "minus_fci_meh": err(e)} for lbl, d, e, _, _ in ext] + hyb_rows
     export(fig, "2fe2s", "fe2s2_truth_curve", rows)
 
 
@@ -323,9 +345,11 @@ def fe4s4_figures(state: dict) -> None:
     entries = [("QAT SQD, IBM + RIKEN 2025 (hybrid)", QAT_SQD, "qnt"),
                ("Project TrimCI, K = 10,000 (before)", -327.0427023211641, "old"),
                ("Broken-symmetry UHF, 1 determinant", bs, "pre"),
-               (f"No samples, PT2 selection, d = {h_arm['d']:,} (this work)", h_arm["E"], "pre"),
+               ("COO+PT2, d = 10.24M (SMU-certified)", -327.1252390889, "pre"),
+               (f"No samples, PT2 selection, d = {h_arm['d']:,} (VM)", h_arm["E"], "pre"),
                ("QAT TrimCI, ~6.2×10⁷ det.", QAT_TRIMCI, "ref"),
                ("HI-VQE, Qunova + RIKEN (hybrid)", HIVQE_4FE, "qnt"),
+               ("No samples, BS-UHF PT2, d = 4.19M (SMU-certified)", -327.20914828, "pre"),
                ("Laptop DMRG, localized, M = 400", e3[-1]["energy"], "pre"),
                ("Server P1 lane B, M = 1,000 (replayed)", lanes["B"]["replay"], "pre"),
                ("P2b split-localized NOs, M = 1,000 (replayed)", lanes["P2b"]["replay"], "pre"),
@@ -408,8 +432,8 @@ def fe4s4_spin_basins() -> None:
         panel(ax, "bcd"[k])
     cb = fig.colorbar(im, ax=fig.axes[1:], fraction=0.025, pad=0.06)
     cb.set_label("⟨S$_A$·S$_B$⟩ (diagonal: ⟨S$_A^2$⟩)", fontsize=8.5)
-    fig.suptitle("4Fe-4S spin basins at M = 1000: Fe1–Fe2 | Fe3–Fe4 lowest of one run each "
-                 "(provisional; run-to-run spread 7.4 mEh)", x=0.06, ha="left", y=1.03, fontsize=11)
+    fig.suptitle("4Fe-4S spin basins at M = 1000: Fe1–Fe2 | Fe3–Fe4 confirmed by unbiased 3-root SA-DMRG "
+                 "(all 3 lowest singlets, SMU-certified)", x=0.06, ha="left", y=1.03, fontsize=10.5)
     rows = [{"pairing": d["label"], "energy_eh": d["energy"], "minus_lowest_meh": 1e3 * (d["energy"] - e0),
              **{f"SS_Fe{i + 1}Fe{j + 1}": round(float(d["ss"][i, j]), 4) for i in range(4) for j in range(i, 4)},
              **{f"charge_Fe{i + 1}": d["charges"][i] for i in range(4)}} for d in data]

@@ -1,0 +1,146 @@
+{
+  "author": "fe2s2",
+  "certificate_id": "2fe2s_m4_part_a_qre_helios2e",
+  "claim_lane": "deployable",
+  "claim_summary": "[2Fe-2S] Milestone 4 Part A: 8/8 Helios-2E chi=128 40q suite (435.68 HQC, 0 QPU), honest 2-iteration 4-arm sampling attribution (X_Q <= 0 vs 1-step Arm A), and 18/18 exact phase-sensitive mixed-estimator escape-hatch study.",
+  "defects": [],
+  "failed_gates": [],
+  "gates": {
+    "gate_1": {
+      "defects": [],
+      "evidence_path": "c:\\Users\\monitsharma\\Downloads\\quantum_chemistry\\results\\audits\\fe2s2_m4_part_a_independent_verify.json",
+      "evidence_sha256": "3a21b5bd59affab429f067e12fdfd32e9b72ea8d77505d536ca48c5f8819e63d",
+      "metrics": {
+        "pinned_fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7"
+      },
+      "required": false,
+      "status": "PASS",
+      "summary": "Pinned canonical [2Fe-2S] FCIDUMP bd6ef317... verified across all M4 Part A JSONs; dmrg_no_M500 and coo_from_dmrg_no bases already independently Gate-1 certified in 2fe2s_m1_dmrg_transition_CERT and 2fe2s_m3_coo_vs_dmrg_no_CERT.",
+      "title": "Hamiltonian & Orbital Provenance"
+    },
+    "gate_2": {
+      "defects": [],
+      "evidence_path": "c:\\Users\\monitsharma\\Downloads\\quantum_chemistry\\results\\audits\\fe2s2_m4_part_a_independent_verify.json",
+      "evidence_sha256": "3a21b5bd59affab429f067e12fdfd32e9b72ea8d77505d536ca48c5f8819e63d",
+      "metrics": {
+        "m4_shots_sha256": "6b9dacc6ed93854d3198932b34bc2c9c77f04cb9192b45b7f71c892be0a49e0a"
+      },
+      "required": false,
+      "status": "N/A",
+      "summary": "Scope=helios-calibration (Part A): raw 8/8 Helios-2E shot arrays persisted & SHA-256 verified in m4_helios2e_shots.npz (6b9dacc6...). Production deployable singlet (interim 1.97M -> 6M -> 10M) vector/replay are null in Part A and explicitly deferred to Part B full-claim audit.",
+      "title": "State Retention"
+    },
+    "gate_3": {
+      "defects": [],
+      "evidence_path": "c:\\Users\\monitsharma\\Downloads\\quantum_chemistry\\results\\audits\\fe2s2_m4_part_a_independent_verify.json",
+      "evidence_sha256": "3a21b5bd59affab429f067e12fdfd32e9b72ea8d77505d536ca48c5f8819e63d",
+      "metrics": {
+        "bitstring_sets_independently_verified": 8
+      },
+      "required": false,
+      "status": "N/A",
+      "summary": "Raw bitstring (15a,15b)+core ED survival & unique-det counts independently recomputed locally across all 8/8 M4 Helios-2E datasets (100% match). Independent SMU fresh-process Rayleigh replay of Part B production 10M singlet vector deferred to Part B.",
+      "title": "Independent Fresh-Process Rayleigh Replay"
+    },
+    "gate_4": {
+      "defects": [],
+      "evidence_path": "c:\\Users\\monitsharma\\Downloads\\quantum_chemistry\\results\\audits\\fe2s2_m4_part_a_independent_verify.json",
+      "evidence_sha256": "3a21b5bd59affab429f067e12fdfd32e9b72ea8d77505d536ca48c5f8819e63d",
+      "metrics": {
+        "reported_max_abs_s2": 2.0094837238769376e-15
+      },
+      "required": false,
+      "status": "N/A",
+      "summary": "All M4 Part A full5/4-arm CI diagnostics report exact singlet |<S^2>| <= 2.01e-15 (< 1e-5).",
+      "title": "Sector & Spin Purity"
+    },
+    "gate_5": {
+      "defects": [],
+      "evidence_path": "c:\\Users\\monitsharma\\Downloads\\quantum_chemistry\\results\\audits\\fe2s2_m4_part_a_independent_verify.json",
+      "evidence_sha256": "3a21b5bd59affab429f067e12fdfd32e9b72ea8d77505d536ca48c5f8819e63d",
+      "metrics": {
+        "reported_max_physical_residual_eh": 9.448257475812144e-09
+      },
+      "required": false,
+      "status": "N/A",
+      "summary": "All M4 Part A full5/4-arm CI diagnostics report physical projected residual <= 9.45e-09 Eh (< 1e-7 Eh).",
+      "title": "Convergence & Physical Residual"
+    },
+    "gate_6": {
+      "defects": [],
+      "evidence_path": "c:\\Users\\monitsharma\\Downloads\\quantum_chemistry\\results\\audits\\fe2s2_m4_part_a_independent_verify.json",
+      "evidence_sha256": "3a21b5bd59affab429f067e12fdfd32e9b72ea8d77505d536ca48c5f8819e63d",
+      "metrics": {
+        "classical_prep_coo_wall_s": 1254.8,
+        "m4_emulator_hqc": 435.68,
+        "m4_emulator_shots": 800,
+        "n_nexus_configs_audited": 13,
+        "real_qpu_submissions": 0
+      },
+      "required": true,
+      "status": "PASS",
+      "summary": "ZERO real QPU submissions across all 13 audited Nexus config dumps (4 Helios-2SC + 8 Helios-2E + 1 phase-interference Helios-2SC); exact M4 emulator ledger 800 shots, 435.68 HQC (M2 ucj_L2 reused at 0 extra HQC); classical COO prep 1,254.8s + solver ledger recorded.",
+      "title": "Full Resource Ledger & Zero-QPU Compliance"
+    },
+    "gate_7": {
+      "defects": [],
+      "evidence_path": "c:\\Users\\monitsharma\\Downloads\\quantum_chemistry\\results\\audits\\fe2s2_m4_part_a_independent_verify.json",
+      "evidence_sha256": "3a21b5bd59affab429f067e12fdfd32e9b72ea8d77505d536ca48c5f8819e63d",
+      "metrics": {
+        "iter1_D25k_XQ_1s_meh": -0.293,
+        "iter2_D25k_XQ_1s_meh": -0.523,
+        "lane": "deployable",
+        "mixed_estimator_peak_coo_meh": 5.839,
+        "mixed_estimator_peak_dmrg_no_meh": 4.892
+      },
+      "required": true,
+      "status": "PASS",
+      "summary": "Pure deployable lane (zero oracle leakage); honest 2-iteration 5-seed 4-arm attribution (X_Q <= 0 vs 1-step Arm A: -0.293 +/- 0.015 mEh Iter1, -0.523 +/- 0.070 mEh Iter2 at D=25k); all 18/18 mixed-estimator & 6/6 4-arm & 12/12 full5 report rows verified digit-for-digit.",
+      "title": "Oracle vs Deployable Separation & Matched Controls"
+    },
+    "gate_8": {
+      "defects": [],
+      "evidence_path": "c:\\Users\\monitsharma\\Downloads\\quantum_chemistry\\results\\audits\\fe2s2_m4_part_a_independent_verify.json",
+      "evidence_sha256": "3a21b5bd59affab429f067e12fdfd32e9b72ea8d77505d536ca48c5f8819e63d",
+      "metrics": {
+        "chi": 128,
+        "noiseless_survival": "100% (4/4 circuits)",
+        "noisy_survival_range": "81% - 96%",
+        "phase_interference_unitary_err": 5.551115123125783e-17,
+        "precision": 64,
+        "shots_recovered": "800 / 800"
+      },
+      "required": true,
+      "status": "PASS",
+      "summary": "All 8/8 M4 Helios-2E jobs verified: HeliosConfig + MatrixProductStateSimulator(backend=auto, precision=64, chi=128, seed=None) + exact NoErrorModel / QSystemErrorModel(name=alpha), 100/100 shot recovery per job (800/800), 100% noiseless sector survival & 81%-96% noisy ED survival independently verified on m4_helios2e_shots.npz; zero-ancilla phase-interference unitary err=5.55e-17 + Helios-2SC PASS.",
+      "title": "Helios-2E MPS Audit & Exact Cross-Check"
+    }
+  },
+  "headline_metrics": {
+    "iter1_D25k_XQ_vs_A1s_meh": "-0.293 +/- 0.015",
+    "iter2_coo_D25k_XQ_vs_A1s_meh": "-0.523 +/- 0.070",
+    "m4_helios2e_hqc": 435.68,
+    "m4_helios2e_shots_recovered": "800 / 800",
+    "m4_shots_npz_sha256_match": true,
+    "mixed_estimator_exact_peak_coo_meh": "+5.839 (sqdrift_t0p8, ref=252, 4.5x overlap)",
+    "mixed_estimator_exact_peak_dmrg_no_meh": "+4.892 (sqdrift_t0p8, ref=10k)",
+    "nexus_configs_audited": 13,
+    "phase_interference_helios2sc": "PASS (unitary err 5.55e-17)",
+    "pooled_QRE_FULL4_noisy_survival": "88.6% (443/500)",
+    "real_qpu_submissions": 0
+  },
+  "issued_by": "auditor",
+  "milestone": "m4_part_a_qre_helios2e",
+  "missing_gates": [],
+  "notes": "Scope is helios-calibration (Part A: 8/8 Helios-2E chi=128 suite, raw shot bitstring/ED audit, 2-iteration 5-seed 4-arm attribution, and 18/18 exact mixed-estimator + Helios-2SC phase-interference audit). Explicitly deferred to Part B (NOT certified in Part A): (1) Interim production deployable hybrid singlet (D=1,966,080 -> 6M -> 10M) has vector=null and replay=null in Part A and awaits persisted .final.npz + fresh-process SMU replay; (2) Zero-ancilla phase-interference Helios-2E shot runs (task-923 noiseless + qsystem_noisy) are not yet committed in m4_helios2e_phase_sensitive_sc.json (helios2e_runs={}; line 9 of MILESTONE4_SPIN_ADAPTED_QRE_REPORT.md should be read as Helios-2SC + Part B pending Helios-2E receipts). Publication honesty note on Table 4 mixed estimator: reported +4.892 mEh / +5.839 mEh gains are exact infinite-shot statevector projections (non-variational); finite-shot measurement at top_k >= 1000 exhibits large naive Monte Carlo variance (||H Phi_ref||_1 ~ 935-4014 Eh, std ~ 0.6-24 Eh at 1k-20k shots in m4_mixed_estimator_*.json) and should be disclosed alongside the exact projection.",
+  "quantum_involved": true,
+  "reproduction_commands": [
+    "python results/audits/verify_fe2s2_m4_part_a.py --worktree <swarm-fe2s2-worktree> --output results/audits/fe2s2_m4_part_a_independent_verify.json"
+  ],
+  "requested_scientific_label": "VALIDATED",
+  "schema_version": 1,
+  "scientific_label": "VALIDATED",
+  "system": "2fe2s",
+  "timestamp_utc": "2026-11-27T10:57:56.669617+00:00",
+  "verdict": "PASS"
+}

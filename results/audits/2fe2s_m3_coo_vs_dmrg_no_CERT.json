@@ -1,0 +1,145 @@
+{
+  "author": "fe2s2",
+  "certificate_id": "2fe2s_m3_coo_vs_dmrg_no",
+  "claim_lane": "deployable",
+  "claim_summary": "Deployable Core-Optimized Orbitals (COO) vs DMRG M=500 NO basis provenance & compactness-selection study on [2Fe-2S] CAS(30e,20o) (4 stamped deployable COO bases verified; winner coo_from_dmrg_no selected for Milestone 4).",
+  "defects": [],
+  "failed_gates": [],
+  "gates": {
+    "gate_1": {
+      "defects": [],
+      "evidence_path": "c:\\Users\\monitsharma\\Downloads\\quantum_chemistry\\results\\audits\\fe2s2_m1_m3_independent_verify.json",
+      "evidence_sha256": "3794258c417869f049b6e5771a28aa99aa84bfb0bd2593a5b97f19d6864bc665",
+      "metrics": {
+        "bases_verified": 4,
+        "max_orthogonality_err": 2.55351295663786e-15,
+        "pinned_fcidump_sha256": "bd6ef31773f7b082171f73faa6c98924948e2c250b6fbec74504d64361c8c6c7",
+        "winner_basis_id": "4d27a0d1cbe88f53e6a9238debeb8583f0717122e58660912b76bb0efcfc07fc",
+        "winner_basis_sha256": "1a34019299ab15f11f7f184a459d6b0f6906a86818e6f8f3c967307a155bab6b"
+      },
+      "required": true,
+      "status": "PASS",
+      "summary": "All 4 persisted COO orbital-basis .npz files independently verified on SMU against pinned FCIDUMP bd6ef317... (exact SHA-256, basis_identity, max ||U^T U - I|| <= 2.55e-15, classical-provenance/1 deployable).",
+      "title": "Hamiltonian & Orbital Provenance"
+    },
+    "gate_2": {
+      "defects": [],
+      "evidence_path": "c:\\Users\\monitsharma\\Downloads\\quantum_chemistry\\results\\audits\\fe2s2_m1_m3_independent_verify.json",
+      "evidence_sha256": "3794258c417869f049b6e5771a28aa99aa84bfb0bd2593a5b97f19d6864bc665",
+      "metrics": {
+        "retained_basis_npz_count": 4,
+        "retained_ci_state_npz_count": 0
+      },
+      "required": false,
+      "status": "N/A",
+      "summary": "Orbital-basis selection study (scope=gate1-provenance): all 4 stamped COO orbital-basis .npz files retained and verified on SMU; intermediate D=2k..60k compactness CI vectors were not persisted as .npz (non-record basis-selection benchmark; M4 production states will undergo full-claim Gate 2-5 certification).",
+      "title": "State Retention"
+    },
+    "gate_3": {
+      "defects": [],
+      "evidence_path": null,
+      "evidence_sha256": null,
+      "metrics": {},
+      "required": false,
+      "status": "N/A",
+      "summary": "Deferred to Milestone 4 full-claim audit for persisted ground-state vectors in coo_from_dmrg_no; independent SMU 876-det CISD replay on coo_from_dmrg_no and dmrg_no_M500 confirmed physical <S^2> ~ 1e-18 and residual < 1e-9 Eh on rotated Hamiltonians.",
+      "title": "Independent Fresh-Process Rayleigh Replay"
+    },
+    "gate_4": {
+      "defects": [],
+      "evidence_path": "C:\\Users\\monitsharma\\.gemini\\antigravity\\worktrees\\cc153dac-38e8-4e1d-a557-fb29e1bf24a2\\swarm-fe2s2-e1130b84\\results\\fe2s2_swarm\\m3_coo_vs_dmrg_no.json",
+      "evidence_sha256": "eee7be7cea286431434394b647b32965f8ce2ac5614804d4e56749c9600308b1",
+      "metrics": {
+        "reported_max_abs_s2": 2.6084959004186363e-16
+      },
+      "required": false,
+      "status": "N/A",
+      "summary": "Diagnostic compactness ladder reports exact singlet <S^2> <= 2.61e-16 across all 6 bases and D=2k..60k in m3_coo_vs_dmrg_no.json.",
+      "title": "Sector & Spin Purity"
+    },
+    "gate_5": {
+      "defects": [],
+      "evidence_path": "C:\\Users\\monitsharma\\.gemini\\antigravity\\worktrees\\cc153dac-38e8-4e1d-a557-fb29e1bf24a2\\swarm-fe2s2-e1130b84\\results\\fe2s2_swarm\\m3_coo_vs_dmrg_no.json",
+      "evidence_sha256": "eee7be7cea286431434394b647b32965f8ce2ac5614804d4e56749c9600308b1",
+      "metrics": {
+        "reported_max_physical_residual_eh": 9.752824856100461e-09
+      },
+      "required": false,
+      "status": "N/A",
+      "summary": "Diagnostic compactness ladder reports physical projected residual <= 9.75e-09 Eh (< 1e-7 Eh) and COO FD gradient checks 2.87e-7 to 4.89e-7 across all 6 bases.",
+      "title": "Convergence & Physical Residual"
+    },
+    "gate_6": {
+      "defects": [],
+      "evidence_path": "C:\\Users\\monitsharma\\.gemini\\antigravity\\worktrees\\cc153dac-38e8-4e1d-a557-fb29e1bf24a2\\swarm-fe2s2-e1130b84\\results\\fe2s2_swarm\\m3_coo_vs_dmrg_no.json",
+      "evidence_sha256": "eee7be7cea286431434394b647b32965f8ce2ac5614804d4e56749c9600308b1",
+      "metrics": {
+        "emulator_hqc": 0,
+        "peak_rss_gib": 0.6873,
+        "physical_hqc": 0,
+        "provider_calls": 0,
+        "real_qpu_submissions": 0,
+        "stage1_coo_canon_wall_s": 1156.3,
+        "stage2_coo_dmrg_wall_s": 1254.8,
+        "stage3_benchmark_wall_s": 1211.74,
+        "threads": 4,
+        "upstream_dmrg_m500_no_wall_s": 210.62
+      },
+      "required": true,
+      "status": "PASS",
+      "summary": "Complete classical resource ledger recorded (Stage 1: 1156.3s, Stage 2: 1254.8s, Stage 3: 1211.7s, 4t NUMA 3, 0.69 GiB peak RSS; upstream DMRG M=500 NO prep: 210.62s); ZERO real QPU submissions, 0 provider calls, 0 HQC.",
+      "title": "Full Resource Ledger & Zero-QPU Compliance"
+    },
+    "gate_7": {
+      "defects": [],
+      "evidence_path": "c:\\Users\\monitsharma\\Downloads\\quantum_chemistry\\results\\audits\\fe2s2_m1_m3_independent_verify.json",
+      "evidence_sha256": "3794258c417869f049b6e5771a28aa99aa84bfb0bd2593a5b97f19d6864bc665",
+      "metrics": {
+        "lane": "deployable",
+        "matched_dimensions": [
+          2000,
+          10000,
+          30000,
+          60000
+        ],
+        "oracle_used": false
+      },
+      "required": false,
+      "status": "PASS",
+      "summary": "Pure deployable lane (oracle_used=false on all 4 stamped COO bases; upstream DMRG M=500 NO is Hamiltonian-only); matched spin-complete dimensions (D=2k, 10k, 30k, 60k) across all 6 bases; MILESTONE3_COO_VS_DMRG_NO.md verified digit-for-digit against m3_coo_vs_dmrg_no.json.",
+      "title": "Oracle vs Deployable Separation & Matched Controls"
+    },
+    "gate_8": {
+      "defects": [],
+      "required": false,
+      "status": "N/A",
+      "summary": "Not applicable (non-quantum milestone)",
+      "title": "Helios-2E MPS Audit & Exact Cross-Check"
+    }
+  },
+  "headline_metrics": {
+    "bases_verified_on_smu": "4 / 4",
+    "emulator_hqc": 0,
+    "max_orthogonality_err": "2.55e-15",
+    "real_qpu_submissions": 0,
+    "reported_D60k_coo_from_dmrg_no_eh": -116.57790281,
+    "reported_D60k_dmrg_no_M500_eh": -116.5683282,
+    "reported_D60k_gain_vs_dmrg_no_meh": 9.575,
+    "winner_basis": "coo_from_dmrg_no",
+    "winner_basis_sha256": "1a34019299ab15f11f7f184a459d6b0f6906a86818e6f8f3c967307a155bab6b"
+  },
+  "issued_by": "auditor",
+  "milestone": "m3_coo_vs_dmrg_no",
+  "missing_gates": [],
+  "notes": "Scope is gate1-provenance (deployable orbital-basis certification & compactness selection for M4, not a standalone ground-state energy record claim). All 4 COO basis .npz artifacts independently verified PASS on SMU (SHA-256, basis_identity, orthogonality <= 2.55e-15, classical-provenance/1 deployable). Non-blocking provenance note: coo_from_dmrg_no and coo_from_dmrg_no_nat set parent_basis_sha256=null inside provenance_json while m3_coo_vs_dmrg_no.json pins dmrg_no_sha256=6d7e8694... at top level; recommend stamping parent_basis_sha256 inside provenance_json on future derived bases. Intermediate D=2k..60k CI states were not persisted as .npz; Milestone 4 ground-state claims in coo_from_dmrg_no will undergo full-claim Gate 1-8 certification.",
+  "quantum_involved": false,
+  "reproduction_commands": [
+    "python results/audits/verify_fe2s2_m1_m3.py --m1-dir /home/hclau/swarm_runs/fe2s2/m1_dmrg_transition --m3-dir /home/hclau/swarm_runs/fe2s2/m3_coo_vs_dmrg_no --m3-json /home/hclau/swarm_runs/fe2s2/m3_coo_vs_dmrg_no/m3_coo_vs_dmrg_no.json"
+  ],
+  "requested_scientific_label": "VALIDATED",
+  "schema_version": 1,
+  "scientific_label": "VALIDATED",
+  "system": "2fe2s",
+  "timestamp_utc": "2026-11-27T08:55:57.700416+00:00",
+  "verdict": "PASS"
+}

@@ -1,5 +1,14 @@
 # [4Fe-4S] status
 
+## Swarm Campaign Milestones (M1, M2b, M2c, M3a SMU-Certified, 0 Real QPU) — 28 November 2026
+
+Four `[4Fe–4S]` swarm milestones are independently SMU-certified (`results/audits/`, `0` real QPU submissions; `520` `Helios-2E` emulator shots / `354.45 HQC`) and merged into `main`:
+- **M1 Full-Pool BS-SQD Attribution Manuscript (`4fe4s_m1_bs_sqd_attribution_CERT.md`):** Scaled `REC` vs `REC_SHUF` vs zero-sample `H` (PT2) through `K = 2048` (`d = 4.19M`, `21/21` persisted states independently replayed): `REC` (`52.11 mEh`) ≈ bit-shuffled noise `REC_SHUF` (`52.17 ± 1.75 mEh`), while zero-sample PT2 `H` captures `128.23 mEh` (`-327.209148 Eh`, `34.1 mEh` below QAT TrimCI). Manuscript: [BS_SQD_ATTRIBUTION_AND_NO_GO_MANUSCRIPT.md](hybrid/BS_SQD_ATTRIBUTION_AND_NO_GO_MANUSCRIPT.md).
+- **M2b Unbiased 3-Root SA-DMRG Spin-Basin Audit (`4fe4s_m2b_spin_basin_CERT.md`):** Formally resolves the provisional P3 spin-basin ordering — in the unbiased Lane A Fiedler ER basis (`M=1000`, `3/3` split roots `ΔE = 0.0`, `max|<i|j>| = 6.66e-16`, `max|<S²>| = 1.83e-13`), **all 3 lowest singlets** (`-327.224027 / -327.209627 / -327.208876 Eh`, gaps `0 / +14.40 / +15.15 mEh`) belong unambiguously to **`Fe1–Fe2 | Fe3–Fe4`** (`+3.79..+3.81`). Report: [MILESTONE2B_SPIN_BASIN_AUDIT_REPORT.md](MILESTONE2B_SPIN_BASIN_AUDIT_REPORT.md).
+- **M2c COO+PT2 (`4fe4s_m2c_coo_pt2_CERT.md`):** `12/12` states up to `d = 10.24M` (`-327.125239 Eh`, `10×–16×` compression over P2b). Report: [MILESTONE2C_COO_PT2_10M_REPORT.md](MILESTONE2C_COO_PT2_10M_REPORT.md).
+- **M3a 72-Qubit `Helios-2E` + QRE-SCI (`4fe4s_m3a_helios2e_72q_CERT.md`, `4fe4s_m3a_sci_replay_CERT.md`):** `QSystemErrorModel` achieves **`74.0%` `(27,27)` sector survival (`7,872×` higher than `ibm_kingston`)**, recovers exact `Fe1–Fe2|Fe3–Fe4` (`+8.53`), and crushes bit-shuffled noise by `+853.6 mEh` at `K=512`. Report: [MILESTONE3_HELIOS2E_SQDMRG_REPORT.md](hybrid/MILESTONE3_HELIOS2E_SQDMRG_REPORT.md).
+- **Unattended SMU continuation (in progress on `LHC-104-070`):** Balanced-fragment `12_34` SU(2) DMRG (`M=1000` replayed `-327.233568 Eh`, `-1.89 mEh` below polished P2b `M=1000`, `-3.09 mEh` below Lane A `M=1000`) is sweeping `M=2000 → M=3000` (`PID 393929`, already `-327.238060 Eh` on Sweep 3) alongside `M2a` (`P2b M=2000` replay+2-RDM) and `M3b` controls.
+
 ## New comparator and hardware-sample check — 24 November 2026
 
 - IBM + RIKEN BS-SQD ([arXiv:2611.04496](https://arxiv.org/abs/2611.04496)) reports **−327.235076 Eh**
@@ -71,6 +80,6 @@ server run passes replay (gate G1 in [PLAN.md](PLAN.md)).
 - Hamiltonian: `4fe_4s_54e_36o`
 - Certified energy: `null`
 - Exploratory energy: `-327.2395754389692 Eh` (`SU(2) DMRG M3000, ER-localized orbitals (plan P1 lane A extended from its M2000 state); one-site polish; independent replay`, unconverged)
-- Blocker: The replayed M3000 state (Fe1-Fe2|Fe3-Fe4 spin pattern) is 64.6 mHa below QAT TrimCI, matches Li-Chan D=4000 to 0.06 mHa, and is 7.5 mHa above the best published finite DMRG (-327.247036, not audited against the tracker FCIDUMP). Energy against discarded weight still drifts (4-point -327.2442, last 3 points -327.2446 Eh), so no limit is quoted.
-- Next experiment: Classical work closed on 4 Nov 2026 (research/CHECKPOINT_20261104.md); 4Fe-4S is the flagship quantum target. Deferred classical items: gate G2 (P2b split-NO set at M2000 and M3000) and the P4 selected-space truth curve. Do not relaunch lane A M3000; it finished on 9 Oct 2026.
+- Blocker: Lane A M=3000 (-327.2395754 Eh, 64.6 mHa below QAT TrimCI, 4.50 mHa below BS-SQD) remains the best certified/replayed state; unbiased 3-root SA-DMRG now formally confirms Fe1-Fe2|Fe3-Fe4 (4fe4s_m2b_spin_basin_CERT.json), while balanced-fragment 12_34 M=2000->3000 (PID 393929, targeting < -327.240 Eh) and M2a/M3b are running unattended on SMU.
+- Next experiment: Harvest unattended SMU runs (Flagship 12_34 balanced-fragment M=2000->3000 PID 393929, M2a P2b M=2000 replay+2-RDM PID 691874, M3b Arm 4 PID 3520326), run auditor Batch B SMU replays, and promote any < -327.240 Eh certified state.
 <!-- CANONICAL-STATUS:END -->

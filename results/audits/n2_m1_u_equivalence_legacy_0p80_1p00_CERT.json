@@ -1,0 +1,114 @@
+{
+  "author": "n2",
+  "certificate_id": "n2_m1_u_equivalence_legacy_0p80_1p00",
+  "claim_lane": "classical-calibration",
+  "claim_summary": "Gate 1 tensor equivalence audit of legacy Oct 6 PySCF-rebuilt D2h-NO FCIDUMPs for short-bond N2 geometries 0.80A, 0.90A, and 1.00A against pinned QAT FCIDUMPs.",
+  "defects": [
+    "gate_1: 0.80A qat->d2h_no: max |Delta ERI| = 3.874e-12 Eh >= 1e-12 Eh (basis-independent ERI supermatrix eigenvalue floor = 1.192e-12 Eh)",
+    "gate_1: 0.90A qat->d2h_no: max |Delta ERI| = 3.289e-12 Eh >= 1e-12 Eh (basis-independent ERI supermatrix eigenvalue floor = 9.594e-13 Eh)",
+    "gate_1: 1.00A qat->d2h_no: max |Delta ERI| = 6.271e-12 Eh >= 1e-12 Eh (basis-independent ERI supermatrix eigenvalue floor = 1.333e-12 Eh)"
+  ],
+  "failed_gates": [
+    "gate_1"
+  ],
+  "gates": {
+    "gate_1": {
+      "defects": [
+        "0.80A qat->d2h_no: max |Delta ERI| = 3.874e-12 Eh >= 1e-12 Eh (basis-independent ERI supermatrix eigenvalue floor = 1.192e-12 Eh)",
+        "0.90A qat->d2h_no: max |Delta ERI| = 3.289e-12 Eh >= 1e-12 Eh (basis-independent ERI supermatrix eigenvalue floor = 9.594e-13 Eh)",
+        "1.00A qat->d2h_no: max |Delta ERI| = 6.271e-12 Eh >= 1e-12 Eh (basis-independent ERI supermatrix eigenvalue floor = 1.333e-12 Eh)"
+      ],
+      "evidence_path": "results\\audits\\n2_m1_independent_verify.json",
+      "evidence_sha256": null,
+      "metrics": {
+        "0.80A_eri_super_eig_diff_eh": 1.1922737103153835e-12,
+        "0.80A_max_deri_eh": 3.87440080018564e-12,
+        "0.90A_eri_super_eig_diff_eh": 9.593671343455235e-13,
+        "0.90A_max_deri_eh": 3.2889246881495637e-12,
+        "1.00A_eri_super_eig_diff_eh": 1.3326696517157455e-12,
+        "1.00A_max_deri_eh": 6.271372310351353e-12
+      },
+      "required": true,
+      "status": "FAIL",
+      "summary": "h1 (<=3.22e-13 Eh), ECORE (0.0), and U orthogonality (<=1.11e-15) pass, but max|Delta ERI| exceeds strict 1e-12 Eh gate on all 3 legacy Oct 6 files: 0.80A=3.874e-12 Eh (eig floor 1.19e-12), 0.90A=3.289e-12 Eh (eig floor 9.59e-13), 1.00A=6.271e-12 Eh (eig floor 1.33e-12).",
+      "title": "Hamiltonian & Orbital Provenance"
+    },
+    "gate_2": {
+      "defects": [],
+      "required": false,
+      "status": "N/A",
+      "summary": "Not applicable (non-quantum milestone)",
+      "title": "State Retention"
+    },
+    "gate_3": {
+      "defects": [],
+      "required": false,
+      "status": "N/A",
+      "summary": "Not applicable (non-quantum milestone)",
+      "title": "Independent Fresh-Process Rayleigh Replay"
+    },
+    "gate_4": {
+      "defects": [],
+      "required": false,
+      "status": "N/A",
+      "summary": "Not applicable (non-quantum milestone)",
+      "title": "Sector & Spin Purity"
+    },
+    "gate_5": {
+      "defects": [],
+      "required": false,
+      "status": "N/A",
+      "summary": "Not applicable (non-quantum milestone)",
+      "title": "Convergence & Physical Residual"
+    },
+    "gate_6": {
+      "defects": [],
+      "evidence_path": null,
+      "evidence_sha256": null,
+      "metrics": {
+        "auditor_wall_s": 18.169,
+        "hqc": 0,
+        "real_qpu_submissions": 0
+      },
+      "required": true,
+      "status": "PASS",
+      "summary": "Pure classical verification; 0 QPU submissions, 0 HQC.",
+      "title": "Full Resource Ledger & Zero-QPU Compliance"
+    },
+    "gate_7": {
+      "defects": [],
+      "required": false,
+      "status": "N/A",
+      "summary": "Not applicable (non-quantum milestone)",
+      "title": "Oracle vs Deployable Separation & Matched Controls"
+    },
+    "gate_8": {
+      "defects": [],
+      "required": false,
+      "status": "N/A",
+      "summary": "Not applicable (non-quantum milestone)",
+      "title": "Helios-2E MPS Audit & Exact Cross-Check"
+    }
+  },
+  "headline_metrics": {
+    "0.80A_max_delta_eri_eh": "3.874e-12 (FAIL)",
+    "0.90A_max_delta_eri_eh": "3.289e-12 (FAIL)",
+    "1.00A_max_delta_eri_eh": "6.271e-12 (FAIL)",
+    "required_remediation": "Rotate pinned QAT FCIDUMP directly by orthogonal U for Milestone 2 runs on 0.80A-1.00A (do not use PySCF-rebuilt integrals)",
+    "root_cause": "Basis-independent PySCF-vs-QAT ERI integral generation floor (~1.0-1.3e-12 Eh)"
+  },
+  "issued_by": "auditor",
+  "milestone": "m1_u_equivalence_legacy_0p80_1p00",
+  "missing_gates": [],
+  "notes": "Author (@n2) accurately reported all_passed=false and correctly diagnosed the basis-independent PySCF-vs-QAT integral floor. This FAIL certificate is retained immutably to enforce that future Gate-1-certified runs on 0.80A, 0.90A, and 1.00A rotate the pinned QAT FCIDUMP directly rather than using the legacy Oct 6 PySCF-rebuilt integrals.",
+  "quantum_involved": false,
+  "reproduction_commands": [
+    "OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 nice -n 10 numactl --cpunodebind=3 --membind=3 /home/hclau/quantum_chemistry/.venv/bin/python /home/hclau/swarm_runs/auditor/scripts/verify_n2_m1_u_equivalence.py --canonical-status /home/hclau/quantum_chemistry_main/results/project_state/CANONICAL_STATUS.json --qat-dir /home/hclau/quantum_chemistry_main/benchmarks/hamiltonians/qat_n2_ccpvdz --live-dir /home/hclau/quantum_chem/weekend_budget_sqd/inputs/hamiltonians/n2_ccpvdz --d2h-campaign-dir /home/hclau/quantum_chemistry_main/results/n2_d2h_no_campaign_20261006T034945Z --refined-150-dir /home/hclau/quantum_chemistry_main/results/n2_refined_no_20261006T104146Z/R1-50 --u-dir /home/hclau/swarm_runs/n2/m1_u_proof/cert/u_matrices --output /home/hclau/swarm_runs/auditor/reports/n2_m1_independent_verify.json"
+  ],
+  "requested_scientific_label": "CERTIFIED",
+  "schema_version": 1,
+  "scientific_label": "INVALID",
+  "system": "n2",
+  "timestamp_utc": "2026-11-27T04:40:39.878354+00:00",
+  "verdict": "FAIL"
+}

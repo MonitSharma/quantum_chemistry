@@ -1,10 +1,14 @@
 # N₂ dissociation · cc-pVDZ CAS(14e,28o)
 
-**All nine geometries from 0.80 to 3.00 Å now sit 0.6–15.9 µEh below the Quantum Advantage
-Tracker (QAT) HCI reference**, each a spin-adapted DMRG state stored on the server, polished and
-replayed in a fresh process to within 4×10⁻¹³ Eh. They are finite-bond-dimension variational
-upper bounds, not converged limits: the last bond-dimension step still lowered the energy by
-1.7–21 µEh.
+**All nine geometries from 0.80 to 3.00 Å are now SMU-certified at 9.5–18.8 µEh below the Quantum Advantage
+Tracker (QAT) HCI reference and 64.7–281.0 µEh below QAT HI-VQE** (28 November 2026), each a spin-adapted
+DMRG state (`M = 5000` short-bond `qat-direct`, `M = 6000` equilibrium/stretched) with exact orthogonal
+tensor-level `U` equivalence (`≤ 6.29×10⁻¹³ Eh`, short bonds `≤ 2.66×10⁻¹⁵ Eh`), polished and independently
+replayed on SMU to within `1.6×10⁻¹³ Eh` (`|<S²>| ≤ 6.7×10⁻¹⁶`). All 9/9 WP0.1 oracle teachers and all
+9/9 56-qubit `Helios-2E` VGSQD + D2h-COO + mixed-estimator benchmarks (`0` real QPU) are also SMU-certified:
+[M1 U Equivalence](MILESTONE1_U_EQUIVALENCE_REPORT.md) · [M2 High-M Curve](MILESTONE2_HIGH_M_REPORT.md) ·
+[M3 WP0.1 Teachers](MILESTONE3_WP01_TEACHERS_REPORT.md) · [M4 Helios-2E VGSQD](MILESTONE4_HELIOS2E_VGSQD_QRE_REPORT.md) ·
+[Audit Certificate](../../results/audits/n2_m2_full_9geoms_CERT.md).
 
 ![N2 energies against the QAT HCI and HI-VQE references](figures/current/n2_curve_vs_tracker.png)
 
@@ -37,19 +41,19 @@ evidence, not a proof of equivalence: the single orbital transformation mapping 
 the tracker's was not retained, so tensor-level equivalence remains open (see the
 [classical closeout](../CHECKPOINT_20261104.md)).
 
-## C. Current answer
+## C. Current answer (SMU-Certified, 28 November 2026)
 
-| R (Å) | Project energy (Eh) | M | QAT HCI (Eh) | QAT HI-VQE (Eh) | Project − HCI (µEh) | Replay Δ (Eh) |
+| R (Å) | Project energy (Eh) | M | QAT HCI (Eh) | QAT HI-VQE (Eh) | Project − HCI (µEh) | Gate-1 `max\|Δg2\|` (Eh) |
 |---:|---:|---:|---:|---:|---:|---:|
-| 0.80 | −108.6659702759 | 4000 | −108.6659613 | −108.6659061 | −9.0 | −3×10⁻¹³ |
-| 0.90 | −109.0626133982 | 4000 | −109.0626004 | −109.0625337 | −13.0 | +1×10⁻¹³ |
-| 1.00 | −109.2323891319 | 4000 | −109.2323757 | −109.2322559 | −13.4 | −4×10⁻¹⁴ |
-| 1.10 | −109.2811318364 | 4000 | −109.2811222 | −109.2810451 | −9.6 | +4×10⁻¹⁴ |
-| 1.20 | −109.2685803068 | 4000 | −109.2685746 | −109.2684836 | −5.7 | +2×10⁻¹³ |
-| 1.50 | −109.1285628783 | 5000 | −109.1285470 | −109.1284202 | −15.9 | −4×10⁻¹³ |
-| 2.00 | −108.9851893105 | 4000 | −108.9851887 | −108.9849804 | −0.6 | +1×10⁻¹³ |
-| 2.50 | −108.9642073810 | 4000 | −108.9641991 | −108.9640293 | −8.3 | −1×10⁻¹³ |
-| 3.00 | −108.9615051153 | 4000 | −108.9614962 | −108.9612287 | −8.9 | −7×10⁻¹⁴ |
+| 0.80 | −108.6659708433 | 5000 | −108.6659613 | −108.6659061 | −9.5 | 1.78×10⁻¹⁵ |
+| 0.90 | −109.0626141866 | 5000 | −109.0626004 | −109.0625337 | −13.8 | 8.88×10⁻¹⁶ |
+| 1.00 | −109.2323905507 | 5000 | −109.2323757 | −109.2322559 | −14.9 | 2.66×10⁻¹⁵ |
+| 1.10 | −109.2811359973 | 6000 | −109.2811222 | −109.2810451 | −13.8 | 3.44×10⁻¹³ |
+| 1.20 | −109.2685851421 | 6000 | −109.2685746 | −109.2684836 | −10.5 | 6.29×10⁻¹³ |
+| 1.50 | −109.1285658446 | 6000 | −109.1285470 | −109.1284202 | −18.8 | 1.22×10⁻¹³ |
+| 2.00 | −108.9852039094 | 6000 | −108.9851887 | −108.9849804 | −15.2 | 1.55×10⁻¹⁴ |
+| 2.50 | −108.9642137349 | 6000 | −108.9641991 | −108.9640293 | −14.6 | 1.29×10⁻¹⁴ |
+| 3.00 | −108.9615097473 | 6000 | −108.9614962 | −108.9612287 | −13.5 | 2.11×10⁻¹⁵ |
 
 Energies are after a zero-noise one-site polish, so each belongs to the stored MPS; the replay
 rebuilds the Hamiltonian from the written FCIDUMP and evaluates ⟨ψ|H|ψ⟩/⟨ψ|ψ⟩. The ledger

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "generated_by": "scripts/certification/validate_project_state.py",
-  "last_reviewed": "2026-11-04",
+  "last_reviewed": "2026-11-28",
   "policy": {
     "energy_units": "Eh",
     "lower_energy_is_better": true,
@@ -82,7 +82,12 @@
         },
         "hamiltonian_match": "Paper CASCI -116.605609 equals our full-space vector to 6 decimals",
         "other": [
-          {"method": "SQD (IBM, RIKEN)", "error_vs_exact_mha": 151.9, "determinants": 56000000, "source": "as quoted in arXiv:2601.06935v2 Sec. 3.1"}
+          {
+            "method": "SQD (IBM, RIKEN)",
+            "error_vs_exact_mha": 151.9,
+            "determinants": 56000000,
+            "source": "as quoted in arXiv:2601.06935v2 Sec. 3.1"
+          }
         ],
         "data": "benchmarks/reference_results/FES_HIVQE_PAPER_2601_06935V2.json"
       },
@@ -124,7 +129,7 @@
       },
       "numerical_convergence": "OPEN_NONPRIORITY",
       "current_blocker": "The Phase-B explicit vector has residual 9.8649e-8 Eh after a sevenfold reduction, but the 1e-8 Eh target and a two-sided spectral enclosure remain open.",
-      "next_experiment": "Classical work closed on 4 Nov 2026 (research/CHECKPOINT_20261104.md). Keep 2Fe-2S as the calibration benchmark: develop samplers against the full-space vector and the retained product-space controls (results/server_campaigns_20261104), with physical projected residual and S2 reported for every selected-space energy; promote hardware work only after it beats matched classical proposals under a declared resource budget.",
+      "next_experiment": "All 4 swarm milestones (M1 DMRG transition audit, M2 40q Helios-2E MPS calibration, M3 COO vs DMRG-NO, M4 Spin-Adapted QRE + phase-sensitive interference + 10M deployable hybrid singlet at -116.60558238 Eh / +26.74 uEh) are SMU-certified (0 real QPU; results/audits/2fe2s_m4_part_b2_hybrid_singlet_CERT.json). Ready for manuscript integration and optional future hardware evaluation only after user authorization.",
       "resources": {
         "hpc": {
           "used": true,
@@ -134,6 +139,24 @@
           "used": false,
           "hqc": 0
         }
+      },
+      "our_best_deployable_hybrid": {
+        "energy_eh": -116.60558237831442,
+        "method": "Deployable spin-complete COO (from DMRG M=500 NOs) + Helios-2E QSystemErrorModel shots + Arm A expansion (D = 10,000,000)",
+        "scientific_label": "VALIDATED",
+        "lane": "deployable",
+        "variational": true,
+        "determinants": 10000000,
+        "total_S2": 2.3864628409551234e-17,
+        "physical_residual_eh": 9.819213336144694e-09,
+        "replay_delta_eh": -7.105427357601002e-14,
+        "gap_to_fci_ueh": 26.74,
+        "real_qpu_submissions": 0,
+        "helios_2e_emulator_shots": 2500,
+        "helios_2e_emulator_hqc": 1534.18,
+        "wavefunction_or_vector": true,
+        "audit_certificate": "results/audits/2fe2s_m4_part_b2_hybrid_singlet_CERT.json",
+        "evidence": "research/2fe2s/MILESTONE4_SPIN_ADAPTED_QRE_REPORT.md"
       }
     },
     "n2": {
@@ -160,31 +183,36 @@
             "source": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/123"
           },
           "our_best_variational": {
-            "energy_eh": -108.66597027591806,
-            "method": "DMRG SU(2) D2h, natural orbitals from canonical M500; one-site polish; independent replay",
-            "bond_dimension": 4000,
+            "energy_eh": -108.66597084333948,
+            "method": "DMRG SU(2) D2h, direct QAT-rotated D2h natural orbitals, M=5000; one-site polish; independent SMU auditor replay",
+            "bond_dimension": 5000,
             "discarded_weight": 6.507577776859099e-09,
-            "last_step_energy_change_eh": -1.6518828545031283e-06,
-            "last_step": "M3000->M4000",
+            "last_step_energy_change_eh": -4.411076588439755e-07,
+            "last_step": "M4000->M5000",
             "optimization_converged": false,
             "representation_converged": false,
             "certified": false,
             "scientific_label": "VALIDATED",
-            "result_path": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R0-80/progress.json",
+            "result_path": "results/n2_swarm/high_m/R0-80/progress.json",
             "mps_available": true,
-            "mps_location": "server:LHC-104-070 /home/hclau/quantum_chemistry_main/results/n2_d2h_no_campaign_20261006T034945Z/R0-80/scratch",
-            "resource_record": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R0-80/progress.json",
-            "peak_rss_gib": 52.90412521362305,
-            "independent_replay_energy_eh": -108.66597027591806,
+            "mps_location": "server:LHC-104-070 /home/hclau/swarm_runs/n2/m2_high_m/R0-80/scratch",
+            "resource_record": "results/n2_swarm/high_m/R0-80/progress.json",
+            "peak_rss_gib": 38.63,
+            "independent_replay_energy_eh": -108.66597084333948,
             "replay_energy_match": true,
-            "replay_delta_eh": -2.7000623958883807e-13,
-            "replay_report": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R0-80/replay.json",
+            "replay_delta_eh": -5.684341886080802e-14,
+            "total_S2": 9.977135313408518e-17,
+            "replay_report": "results/n2_swarm/high_m/R0-80/replay.json",
+            "audit_certificate": "results/audits/n2_m2_full_9geoms_CERT.json",
             "hamiltonian_equivalence": {
               "tracker_fcidump_sha256": "c2ab2fe9fd662d6d1c1991e941ca7ff5a3c83748aab79c3a590ef51a489a98c3",
-              "live_fcidump_sha256": "b746f4343e5ebd670ea05f7346448bde00e0bc88229e8a280c3dcfe61fb75d54",
-              "max_eigenvalue_deviation_eh": 1.9198635704025595e-12
+              "run_fcidump_sha256": "2c79b5afa08a26be54af0258910b76e357f959a0ef6ed92e111fbd3a0255c4bf",
+              "orthogonality_err": 1.1102230246251565e-15,
+              "max_dh1_eh": 3.552713678800501e-15,
+              "max_dg2_eh": 1.7763568394002505e-15,
+              "d_ecore_eh": 0.0
             },
-            "note": "VALIDATED describes retained-state evaluation with a matching fresh-process replay. Energies still fell between the last two bond dimensions; not a converged limit."
+            "note": "VALIDATED finite-M retained state independently replayed on SMU NUMA 3 (results/audits/n2_m2_full_9geoms_CERT.json); exact tensor-level U equivalence verified < 1e-12 Eh."
           },
           "historical_project_results": [
             {
@@ -207,6 +235,35 @@
               "mps_availability_note": "Original tensors not located in the current server project trees; archived numerical replay evidence remains historical.",
               "superseded_by": "results/server_campaigns_20261006",
               "superseded_on": "2026-10-07"
+            },
+            {
+              "energy_eh": -108.66597027591806,
+              "method": "DMRG SU(2) D2h, natural orbitals from canonical M500; one-site polish; independent replay",
+              "bond_dimension": 4000,
+              "discarded_weight": 6.507577776859099e-09,
+              "last_step_energy_change_eh": -1.6518828545031283e-06,
+              "last_step": "M3000->M4000",
+              "optimization_converged": false,
+              "representation_converged": false,
+              "certified": false,
+              "scientific_label": "VALIDATED",
+              "result_path": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R0-80/progress.json",
+              "mps_available": true,
+              "mps_location": "server:LHC-104-070 /home/hclau/quantum_chemistry_main/results/n2_d2h_no_campaign_20261006T034945Z/R0-80/scratch",
+              "resource_record": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R0-80/progress.json",
+              "peak_rss_gib": 52.90412521362305,
+              "independent_replay_energy_eh": -108.66597027591806,
+              "replay_energy_match": true,
+              "replay_delta_eh": -2.7000623958883807e-13,
+              "replay_report": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R0-80/replay.json",
+              "hamiltonian_equivalence": {
+                "tracker_fcidump_sha256": "c2ab2fe9fd662d6d1c1991e941ca7ff5a3c83748aab79c3a590ef51a489a98c3",
+                "live_fcidump_sha256": "b746f4343e5ebd670ea05f7346448bde00e0bc88229e8a280c3dcfe61fb75d54",
+                "max_eigenvalue_deviation_eh": 1.9198635704025595e-12
+              },
+              "note": "VALIDATED describes retained-state evaluation with a matching fresh-process replay. Energies still fell between the last two bond dimensions; not a converged limit.",
+              "superseded_by": "results/n2_swarm/high_m",
+              "superseded_on": "2026-11-28"
             }
           ]
         },
@@ -232,31 +289,36 @@
             "source": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/122"
           },
           "our_best_variational": {
-            "energy_eh": -109.06261339824962,
-            "method": "DMRG SU(2) D2h, natural orbitals from canonical M500; one-site polish; independent replay",
-            "bond_dimension": 4000,
+            "energy_eh": -109.06261418663217,
+            "method": "DMRG SU(2) D2h, direct QAT-rotated D2h natural orbitals, M=5000; one-site polish; independent SMU auditor replay",
+            "bond_dimension": 5000,
             "discarded_weight": 1.7506546889289042e-08,
-            "last_step_energy_change_eh": -2.19651860788872e-06,
-            "last_step": "M3000->M4000",
+            "last_step_energy_change_eh": -5.057072911540672e-07,
+            "last_step": "M4000->M5000",
             "optimization_converged": false,
             "representation_converged": false,
             "certified": false,
             "scientific_label": "VALIDATED",
-            "result_path": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R0-90/progress.json",
+            "result_path": "results/n2_swarm/high_m/R0-90/progress.json",
             "mps_available": true,
-            "mps_location": "server:LHC-104-070 /home/hclau/quantum_chemistry_main/results/n2_d2h_no_campaign_20261006T034945Z/R0-90/scratch",
-            "resource_record": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R0-90/progress.json",
-            "peak_rss_gib": 89.680908203125,
-            "independent_replay_energy_eh": -109.06261339824962,
+            "mps_location": "server:LHC-104-070 /home/hclau/swarm_runs/n2/m2_high_m/R0-90/scratch",
+            "resource_record": "results/n2_swarm/high_m/R0-90/progress.json",
+            "peak_rss_gib": 72.61,
+            "independent_replay_energy_eh": -109.06261418663217,
             "replay_energy_match": true,
-            "replay_delta_eh": 1.1368683772161603e-13,
-            "replay_report": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R0-90/replay.json",
+            "replay_delta_eh": 1.2789769243681803e-13,
+            "total_S2": 7.03660065851257e-17,
+            "replay_report": "results/n2_swarm/high_m/R0-90/replay.json",
+            "audit_certificate": "results/audits/n2_m2_full_9geoms_CERT.json",
             "hamiltonian_equivalence": {
               "tracker_fcidump_sha256": "ddb16b7935ca424452b25a69389e10380b4336a44b4c87c7425b352842b0cc14",
-              "live_fcidump_sha256": "3c45f4fcfad72abc12c9bc450c880f23287dc714030a01f185c7581d302e61a4",
-              "max_eigenvalue_deviation_eh": 1.3095843853783151e-12
+              "run_fcidump_sha256": "5398970082a43f0e8da33b82e31ccf4fe433561e763d124efe9347d68ef679cf",
+              "orthogonality_err": 8.881784197001252e-16,
+              "max_dh1_eh": 8.881784197001252e-16,
+              "max_dg2_eh": 8.881784197001252e-16,
+              "d_ecore_eh": 0.0
             },
-            "note": "VALIDATED describes retained-state evaluation with a matching fresh-process replay. Energies still fell between the last two bond dimensions; not a converged limit."
+            "note": "VALIDATED finite-M retained state independently replayed on SMU NUMA 3 (results/audits/n2_m2_full_9geoms_CERT.json); exact tensor-level U equivalence verified < 1e-12 Eh."
           },
           "historical_project_results": [
             {
@@ -281,6 +343,35 @@
               "retained_stability_gate_pass": true,
               "superseded_by": "results/server_campaigns_20261006",
               "superseded_on": "2026-10-07"
+            },
+            {
+              "energy_eh": -109.06261339824962,
+              "method": "DMRG SU(2) D2h, natural orbitals from canonical M500; one-site polish; independent replay",
+              "bond_dimension": 4000,
+              "discarded_weight": 1.7506546889289042e-08,
+              "last_step_energy_change_eh": -2.19651860788872e-06,
+              "last_step": "M3000->M4000",
+              "optimization_converged": false,
+              "representation_converged": false,
+              "certified": false,
+              "scientific_label": "VALIDATED",
+              "result_path": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R0-90/progress.json",
+              "mps_available": true,
+              "mps_location": "server:LHC-104-070 /home/hclau/quantum_chemistry_main/results/n2_d2h_no_campaign_20261006T034945Z/R0-90/scratch",
+              "resource_record": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R0-90/progress.json",
+              "peak_rss_gib": 89.680908203125,
+              "independent_replay_energy_eh": -109.06261339824962,
+              "replay_energy_match": true,
+              "replay_delta_eh": 1.1368683772161603e-13,
+              "replay_report": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R0-90/replay.json",
+              "hamiltonian_equivalence": {
+                "tracker_fcidump_sha256": "ddb16b7935ca424452b25a69389e10380b4336a44b4c87c7425b352842b0cc14",
+                "live_fcidump_sha256": "3c45f4fcfad72abc12c9bc450c880f23287dc714030a01f185c7581d302e61a4",
+                "max_eigenvalue_deviation_eh": 1.3095843853783151e-12
+              },
+              "note": "VALIDATED describes retained-state evaluation with a matching fresh-process replay. Energies still fell between the last two bond dimensions; not a converged limit.",
+              "superseded_by": "results/n2_swarm/high_m",
+              "superseded_on": "2026-11-28"
             }
           ]
         },
@@ -306,31 +397,36 @@
             "source": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/121"
           },
           "our_best_variational": {
-            "energy_eh": -109.23238913192596,
-            "method": "DMRG SU(2) D2h, natural orbitals from canonical M500; one-site polish; independent replay",
-            "bond_dimension": 4000,
+            "energy_eh": -109.23239055071048,
+            "method": "DMRG SU(2) D2h, direct QAT-rotated D2h natural orbitals, M=5000; one-site polish; independent SMU auditor replay",
+            "bond_dimension": 5000,
             "discarded_weight": 2.4740545923315464e-08,
-            "last_step_energy_change_eh": -3.878943886093111e-06,
-            "last_step": "M3000->M4000",
+            "last_step_energy_change_eh": -1.0265457603964023e-06,
+            "last_step": "M4000->M5000",
             "optimization_converged": false,
             "representation_converged": false,
             "certified": false,
             "scientific_label": "VALIDATED",
-            "result_path": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R1-00/progress.json",
+            "result_path": "results/n2_swarm/high_m/R1-00/progress.json",
             "mps_available": true,
-            "mps_location": "server:LHC-104-070 /home/hclau/quantum_chemistry_main/results/n2_d2h_no_campaign_20261006T034945Z/R1-00/scratch",
-            "resource_record": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R1-00/progress.json",
-            "peak_rss_gib": 56.002525329589844,
-            "independent_replay_energy_eh": -109.23238913192596,
+            "mps_location": "server:LHC-104-070 /home/hclau/swarm_runs/n2/m2_high_m/R1-00/scratch",
+            "resource_record": "results/n2_swarm/high_m/R1-00/progress.json",
+            "peak_rss_gib": 53.74,
+            "independent_replay_energy_eh": -109.23239055071048,
             "replay_energy_match": true,
-            "replay_delta_eh": -4.263256414560601e-14,
-            "replay_report": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R1-00/replay.json",
+            "replay_delta_eh": 1.4210854715202004e-13,
+            "total_S2": 2.1155906205693894e-16,
+            "replay_report": "results/n2_swarm/high_m/R1-00/replay.json",
+            "audit_certificate": "results/audits/n2_m2_full_9geoms_CERT.json",
             "hamiltonian_equivalence": {
               "tracker_fcidump_sha256": "6f3ad188a19bed2ef1096df80fa2bd6897f295cc00cc3bb28ec07283d2ff7e03",
-              "live_fcidump_sha256": "1a5dcc82bb07fce1e4bcd2be8f52dfb6f15ae7e202e6a3b5ca0121012d882525",
-              "max_eigenvalue_deviation_eh": 1.5723125926236925e-12
+              "run_fcidump_sha256": "ae3ede9129797dd506d6e74588d9700fda1a0f18a7aca75cd05c5ca82d6dee3e",
+              "orthogonality_err": 7.397504942949521e-16,
+              "max_dh1_eh": 1.7763568394002505e-15,
+              "max_dg2_eh": 2.6645352591003757e-15,
+              "d_ecore_eh": 0.0
             },
-            "note": "VALIDATED describes retained-state evaluation with a matching fresh-process replay. Energies still fell between the last two bond dimensions; not a converged limit."
+            "note": "VALIDATED finite-M retained state independently replayed on SMU NUMA 3 (results/audits/n2_m2_full_9geoms_CERT.json); exact tensor-level U equivalence verified < 1e-12 Eh."
           },
           "historical_project_results": [
             {
@@ -353,6 +449,35 @@
               "mps_availability_note": "Original tensors not located in the current server project trees; archived numerical replay evidence remains historical.",
               "superseded_by": "results/server_campaigns_20261006",
               "superseded_on": "2026-10-07"
+            },
+            {
+              "energy_eh": -109.23238913192596,
+              "method": "DMRG SU(2) D2h, natural orbitals from canonical M500; one-site polish; independent replay",
+              "bond_dimension": 4000,
+              "discarded_weight": 2.4740545923315464e-08,
+              "last_step_energy_change_eh": -3.878943886093111e-06,
+              "last_step": "M3000->M4000",
+              "optimization_converged": false,
+              "representation_converged": false,
+              "certified": false,
+              "scientific_label": "VALIDATED",
+              "result_path": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R1-00/progress.json",
+              "mps_available": true,
+              "mps_location": "server:LHC-104-070 /home/hclau/quantum_chemistry_main/results/n2_d2h_no_campaign_20261006T034945Z/R1-00/scratch",
+              "resource_record": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R1-00/progress.json",
+              "peak_rss_gib": 56.002525329589844,
+              "independent_replay_energy_eh": -109.23238913192596,
+              "replay_energy_match": true,
+              "replay_delta_eh": -4.263256414560601e-14,
+              "replay_report": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R1-00/replay.json",
+              "hamiltonian_equivalence": {
+                "tracker_fcidump_sha256": "6f3ad188a19bed2ef1096df80fa2bd6897f295cc00cc3bb28ec07283d2ff7e03",
+                "live_fcidump_sha256": "1a5dcc82bb07fce1e4bcd2be8f52dfb6f15ae7e202e6a3b5ca0121012d882525",
+                "max_eigenvalue_deviation_eh": 1.5723125926236925e-12
+              },
+              "note": "VALIDATED describes retained-state evaluation with a matching fresh-process replay. Energies still fell between the last two bond dimensions; not a converged limit.",
+              "superseded_by": "results/n2_swarm/high_m",
+              "superseded_on": "2026-11-28"
             }
           ]
         },
@@ -378,31 +503,36 @@
             "source": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/120"
           },
           "our_best_variational": {
-            "energy_eh": -109.28113183640608,
-            "method": "DMRG SU(2) D2h, natural orbitals from canonical M500; one-site polish; independent replay",
-            "bond_dimension": 4000,
+            "energy_eh": -109.28113599728509,
+            "method": "DMRG SU(2) D2h, D2h natural orbitals, M=6000; one-site polish; independent SMU auditor replay",
+            "bond_dimension": 6000,
             "discarded_weight": 3.8977579810387094e-08,
-            "last_step_energy_change_eh": -7.228414460769272e-06,
-            "last_step": "M3000->M4000",
+            "last_step_energy_change_eh": -1.4718340537456243e-06,
+            "last_step": "M5000->M6000",
             "optimization_converged": false,
             "representation_converged": false,
             "certified": false,
             "scientific_label": "VALIDATED",
-            "result_path": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R1-10/progress.json",
+            "result_path": "results/n2_swarm/high_m/R1-10/progress.json",
             "mps_available": true,
-            "mps_location": "server:LHC-104-070 /home/hclau/quantum_chemistry_main/results/n2_d2h_no_campaign_20261006T034945Z/R1-10/scratch",
-            "resource_record": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R1-10/progress.json",
-            "peak_rss_gib": 53.41331100463867,
-            "independent_replay_energy_eh": -109.28113183640608,
+            "mps_location": "server:LHC-104-070 /home/hclau/swarm_runs/n2/m2_high_m/R1-10/scratch",
+            "resource_record": "results/n2_swarm/high_m/R1-10/progress.json",
+            "peak_rss_gib": 50.87,
+            "independent_replay_energy_eh": -109.28113599728509,
             "replay_energy_match": true,
-            "replay_delta_eh": 4.263256414560601e-14,
-            "replay_report": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R1-10/replay.json",
+            "replay_delta_eh": -1.1368683772161603e-13,
+            "total_S2": 2.2040984175676182e-16,
+            "replay_report": "results/n2_swarm/high_m/R1-10/replay.json",
+            "audit_certificate": "results/audits/n2_m2_full_9geoms_CERT.json",
             "hamiltonian_equivalence": {
               "tracker_fcidump_sha256": "e7496ffef9b7d890cd1b496ff339125f8c0a9ef4743621ca1b63189cc1f0caf1",
-              "live_fcidump_sha256": "af0a4908868e1f69bcb552a42065282b014ba51cf28a3a404c94cc06bd8280c0",
-              "max_eigenvalue_deviation_eh": 2.2026824808563106e-13
+              "run_fcidump_sha256": "659226000e0a0aa904dd83876f1441f2b0d5aa319dbeffbc9eec3d21bfd3ac79",
+              "orthogonality_err": 6.661338147750939e-16,
+              "max_dh1_eh": 2.3092638912203256e-13,
+              "max_dg2_eh": 3.4372504842394846e-13,
+              "d_ecore_eh": 0.0
             },
-            "note": "VALIDATED describes retained-state evaluation with a matching fresh-process replay. Energies still fell between the last two bond dimensions; not a converged limit."
+            "note": "VALIDATED finite-M retained state independently replayed on SMU NUMA 3 (results/audits/n2_m2_full_9geoms_CERT.json); exact tensor-level U equivalence verified < 1e-12 Eh."
           },
           "historical_project_results": [
             {
@@ -425,6 +555,35 @@
               "mps_availability_note": "Original tensors not located in the current server project trees; archived numerical replay evidence remains historical.",
               "superseded_by": "results/server_campaigns_20261006",
               "superseded_on": "2026-10-07"
+            },
+            {
+              "energy_eh": -109.28113183640608,
+              "method": "DMRG SU(2) D2h, natural orbitals from canonical M500; one-site polish; independent replay",
+              "bond_dimension": 4000,
+              "discarded_weight": 3.8977579810387094e-08,
+              "last_step_energy_change_eh": -7.228414460769272e-06,
+              "last_step": "M3000->M4000",
+              "optimization_converged": false,
+              "representation_converged": false,
+              "certified": false,
+              "scientific_label": "VALIDATED",
+              "result_path": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R1-10/progress.json",
+              "mps_available": true,
+              "mps_location": "server:LHC-104-070 /home/hclau/quantum_chemistry_main/results/n2_d2h_no_campaign_20261006T034945Z/R1-10/scratch",
+              "resource_record": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R1-10/progress.json",
+              "peak_rss_gib": 53.41331100463867,
+              "independent_replay_energy_eh": -109.28113183640608,
+              "replay_energy_match": true,
+              "replay_delta_eh": 4.263256414560601e-14,
+              "replay_report": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R1-10/replay.json",
+              "hamiltonian_equivalence": {
+                "tracker_fcidump_sha256": "e7496ffef9b7d890cd1b496ff339125f8c0a9ef4743621ca1b63189cc1f0caf1",
+                "live_fcidump_sha256": "af0a4908868e1f69bcb552a42065282b014ba51cf28a3a404c94cc06bd8280c0",
+                "max_eigenvalue_deviation_eh": 2.2026824808563106e-13
+              },
+              "note": "VALIDATED describes retained-state evaluation with a matching fresh-process replay. Energies still fell between the last two bond dimensions; not a converged limit.",
+              "superseded_by": "results/n2_swarm/high_m",
+              "superseded_on": "2026-11-28"
             }
           ]
         },
@@ -450,31 +609,36 @@
             "source": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/119"
           },
           "our_best_variational": {
-            "energy_eh": -109.26858030684602,
-            "method": "DMRG SU(2) D2h, natural orbitals from canonical M500; one-site polish; independent replay",
-            "bond_dimension": 4000,
+            "energy_eh": -109.26858514208338,
+            "method": "DMRG SU(2) D2h, D2h natural orbitals, M=6000; one-site polish; independent SMU auditor replay",
+            "bond_dimension": 6000,
             "discarded_weight": 5.420099019791025e-08,
-            "last_step_energy_change_eh": -8.754912983022223e-06,
-            "last_step": "M3000->M4000",
+            "last_step_energy_change_eh": -1.6828368245569436e-06,
+            "last_step": "M5000->M6000",
             "optimization_converged": false,
             "representation_converged": false,
             "certified": false,
             "scientific_label": "VALIDATED",
-            "result_path": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R1-20/progress.json",
+            "result_path": "results/n2_swarm/high_m/R1-20/progress.json",
             "mps_available": true,
-            "mps_location": "server:LHC-104-070 /home/hclau/quantum_chemistry_main/results/n2_d2h_no_campaign_20261006T034945Z/R1-20/scratch",
-            "resource_record": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R1-20/progress.json",
-            "peak_rss_gib": 54.51639175415039,
-            "independent_replay_energy_eh": -109.26858030684602,
+            "mps_location": "server:LHC-104-070 /home/hclau/swarm_runs/n2/m2_high_m/R1-20/scratch",
+            "resource_record": "results/n2_swarm/high_m/R1-20/progress.json",
+            "peak_rss_gib": 51.04,
+            "independent_replay_energy_eh": -109.26858514208338,
             "replay_energy_match": true,
-            "replay_delta_eh": 2.1316282072803006e-13,
-            "replay_report": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R1-20/replay.json",
+            "replay_delta_eh": 0.0,
+            "total_S2": 2.338372110713339e-16,
+            "replay_report": "results/n2_swarm/high_m/R1-20/replay.json",
+            "audit_certificate": "results/audits/n2_m2_full_9geoms_CERT.json",
             "hamiltonian_equivalence": {
               "tracker_fcidump_sha256": "81dabcc34ae8be1492975d98e1adc18fef0f7122e1b8fb54db67cdfe0dff05b3",
-              "live_fcidump_sha256": "56d5e824208aca5a665b3e2c2a174653b5fe85237a4ba23863d80f508a61023f",
-              "max_eigenvalue_deviation_eh": 1.1141066368069996e-13
+              "run_fcidump_sha256": "4f81cac335794bd70b2fe215b27322852c236ec48775d23f7082a511196dcd16",
+              "orthogonality_err": 7.771561172376096e-16,
+              "max_dh1_eh": 1.0036416142611415e-13,
+              "max_dg2_eh": 6.285527653915324e-13,
+              "d_ecore_eh": 0.0
             },
-            "note": "VALIDATED describes retained-state evaluation with a matching fresh-process replay. Energies still fell between the last two bond dimensions; not a converged limit."
+            "note": "VALIDATED finite-M retained state independently replayed on SMU NUMA 3 (results/audits/n2_m2_full_9geoms_CERT.json); exact tensor-level U equivalence verified < 1e-12 Eh."
           },
           "historical_project_results": [
             {
@@ -497,6 +661,35 @@
               "mps_availability_note": "Original tensors not located in the current server project trees; archived numerical replay evidence remains historical.",
               "superseded_by": "results/server_campaigns_20261006",
               "superseded_on": "2026-10-07"
+            },
+            {
+              "energy_eh": -109.26858030684602,
+              "method": "DMRG SU(2) D2h, natural orbitals from canonical M500; one-site polish; independent replay",
+              "bond_dimension": 4000,
+              "discarded_weight": 5.420099019791025e-08,
+              "last_step_energy_change_eh": -8.754912983022223e-06,
+              "last_step": "M3000->M4000",
+              "optimization_converged": false,
+              "representation_converged": false,
+              "certified": false,
+              "scientific_label": "VALIDATED",
+              "result_path": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R1-20/progress.json",
+              "mps_available": true,
+              "mps_location": "server:LHC-104-070 /home/hclau/quantum_chemistry_main/results/n2_d2h_no_campaign_20261006T034945Z/R1-20/scratch",
+              "resource_record": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R1-20/progress.json",
+              "peak_rss_gib": 54.51639175415039,
+              "independent_replay_energy_eh": -109.26858030684602,
+              "replay_energy_match": true,
+              "replay_delta_eh": 2.1316282072803006e-13,
+              "replay_report": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R1-20/replay.json",
+              "hamiltonian_equivalence": {
+                "tracker_fcidump_sha256": "81dabcc34ae8be1492975d98e1adc18fef0f7122e1b8fb54db67cdfe0dff05b3",
+                "live_fcidump_sha256": "56d5e824208aca5a665b3e2c2a174653b5fe85237a4ba23863d80f508a61023f",
+                "max_eigenvalue_deviation_eh": 1.1141066368069996e-13
+              },
+              "note": "VALIDATED describes retained-state evaluation with a matching fresh-process replay. Energies still fell between the last two bond dimensions; not a converged limit.",
+              "superseded_by": "results/n2_swarm/high_m",
+              "superseded_on": "2026-11-28"
             }
           ]
         },
@@ -522,31 +715,36 @@
             "source": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/118"
           },
           "our_best_variational": {
-            "energy_eh": -109.1285628782754,
-            "method": "DMRG SU(2) D2h, natural orbitals refined from a finished M4000 state; one-site polish; independent replay",
-            "bond_dimension": 5000,
+            "energy_eh": -109.12856584462861,
+            "method": "DMRG SU(2) D2h, refined D2h natural orbitals, M=6000; one-site polish; independent SMU auditor replay",
+            "bond_dimension": 6000,
             "discarded_weight": 1.2882041934549079e-07,
-            "last_step_energy_change_eh": -5.601553752399013e-06,
-            "last_step": "M4000->M5000",
+            "last_step_energy_change_eh": -1.122685830523551e-06,
+            "last_step": "M5000->M6000",
             "optimization_converged": false,
             "representation_converged": false,
             "certified": false,
             "scientific_label": "VALIDATED",
-            "result_path": "results/server_campaigns_20261006/n2_refined_no_20261006T104146Z/R1-50/progress.json",
+            "result_path": "results/n2_swarm/high_m/R1-50/progress.json",
             "mps_available": true,
-            "mps_location": "server:LHC-104-070 /home/hclau/quantum_chemistry_main/results/n2_refined_no_20261006T104146Z/R1-50/scratch",
-            "resource_record": "results/server_campaigns_20261006/n2_refined_no_20261006T104146Z/R1-50/progress.json",
-            "peak_rss_gib": 87.13302993774414,
-            "independent_replay_energy_eh": -109.1285628782754,
+            "mps_location": "server:LHC-104-070 /home/hclau/swarm_runs/n2/m2_high_m/R1-50/scratch",
+            "resource_record": "results/n2_swarm/high_m/R1-50/progress.json",
+            "peak_rss_gib": 52.75,
+            "independent_replay_energy_eh": -109.12856584462861,
             "replay_energy_match": true,
-            "replay_delta_eh": -4.405364961712621e-13,
-            "replay_report": "results/server_campaigns_20261006/n2_refined_no_20261006T104146Z/R1-50/replay.json",
+            "replay_delta_eh": 1.4210854715202004e-14,
+            "total_S2": 4.15835743018852e-16,
+            "replay_report": "results/n2_swarm/high_m/R1-50/replay.json",
+            "audit_certificate": "results/audits/n2_m2_full_9geoms_CERT.json",
             "hamiltonian_equivalence": {
               "tracker_fcidump_sha256": "947a5413ab8b223e680bfbe5fe139411b5a1d83324921cd1939fe188beec3516",
-              "live_fcidump_sha256": "1a9e570dc5b4ceefaac10eca089b4112d225d942052c4722a84481676c17d724",
-              "max_eigenvalue_deviation_eh": 2.842170943040401e-14
+              "run_fcidump_sha256": "1ed7918a92eb59b6920ba60fe0e4b58b4e3c26b64160af06b6aa9665803ed113",
+              "orthogonality_err": 1.1102230246251565e-15,
+              "max_dh1_eh": 3.197442310920451e-14,
+              "max_dg2_eh": 1.2168044349891716e-13,
+              "d_ecore_eh": 0.0
             },
-            "note": "VALIDATED describes retained-state evaluation with a matching fresh-process replay. Energies still fell between the last two bond dimensions; not a converged limit."
+            "note": "VALIDATED finite-M retained state independently replayed on SMU NUMA 3 (results/audits/n2_m2_full_9geoms_CERT.json); exact tensor-level U equivalence verified < 1e-12 Eh."
           },
           "historical_project_results": [
             {
@@ -597,6 +795,35 @@
               },
               "note": "First D2h + NO attempt; ended 132.7 microHa above HCI. Superseded by the refined-NO rerun.",
               "superseded_by": "results/server_campaigns_20261006/n2_refined_no_20261006T104146Z/R1-50/progress.json"
+            },
+            {
+              "energy_eh": -109.1285628782754,
+              "method": "DMRG SU(2) D2h, natural orbitals refined from a finished M4000 state; one-site polish; independent replay",
+              "bond_dimension": 5000,
+              "discarded_weight": 1.2882041934549079e-07,
+              "last_step_energy_change_eh": -5.601553752399013e-06,
+              "last_step": "M4000->M5000",
+              "optimization_converged": false,
+              "representation_converged": false,
+              "certified": false,
+              "scientific_label": "VALIDATED",
+              "result_path": "results/server_campaigns_20261006/n2_refined_no_20261006T104146Z/R1-50/progress.json",
+              "mps_available": true,
+              "mps_location": "server:LHC-104-070 /home/hclau/quantum_chemistry_main/results/n2_refined_no_20261006T104146Z/R1-50/scratch",
+              "resource_record": "results/server_campaigns_20261006/n2_refined_no_20261006T104146Z/R1-50/progress.json",
+              "peak_rss_gib": 87.13302993774414,
+              "independent_replay_energy_eh": -109.1285628782754,
+              "replay_energy_match": true,
+              "replay_delta_eh": -4.405364961712621e-13,
+              "replay_report": "results/server_campaigns_20261006/n2_refined_no_20261006T104146Z/R1-50/replay.json",
+              "hamiltonian_equivalence": {
+                "tracker_fcidump_sha256": "947a5413ab8b223e680bfbe5fe139411b5a1d83324921cd1939fe188beec3516",
+                "live_fcidump_sha256": "1a9e570dc5b4ceefaac10eca089b4112d225d942052c4722a84481676c17d724",
+                "max_eigenvalue_deviation_eh": 2.842170943040401e-14
+              },
+              "note": "VALIDATED describes retained-state evaluation with a matching fresh-process replay. Energies still fell between the last two bond dimensions; not a converged limit.",
+              "superseded_by": "results/n2_swarm/high_m",
+              "superseded_on": "2026-11-28"
             }
           ]
         },
@@ -622,31 +849,36 @@
             "source": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/117"
           },
           "our_best_variational": {
-            "energy_eh": -108.98518931052013,
-            "method": "DMRG SU(2) D2h, natural orbitals from canonical M500; one-site polish; independent replay",
-            "bond_dimension": 4000,
+            "energy_eh": -108.98520390938528,
+            "method": "DMRG SU(2) D2h, D2h natural orbitals, M=6000; one-site polish; independent SMU auditor replay",
+            "bond_dimension": 6000,
             "discarded_weight": 3.385254102157257e-07,
-            "last_step_energy_change_eh": -2.0957666677645648e-05,
-            "last_step": "M3000->M4000",
+            "last_step_energy_change_eh": -4.805519466799524e-06,
+            "last_step": "M5000->M6000",
             "optimization_converged": false,
             "representation_converged": false,
             "certified": false,
             "scientific_label": "VALIDATED",
-            "result_path": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R2-00/progress.json",
+            "result_path": "results/n2_swarm/high_m/R2-00/progress.json",
             "mps_available": true,
-            "mps_location": "server:LHC-104-070 /home/hclau/quantum_chemistry_main/results/n2_d2h_no_campaign_20261006T034945Z/R2-00/scratch",
-            "resource_record": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R2-00/progress.json",
-            "peak_rss_gib": 54.175289154052734,
-            "independent_replay_energy_eh": -108.98518931052013,
+            "mps_location": "server:LHC-104-070 /home/hclau/swarm_runs/n2/m2_high_m/R2-00/scratch",
+            "resource_record": "results/n2_swarm/high_m/R2-00/progress.json",
+            "peak_rss_gib": 47.85,
+            "independent_replay_energy_eh": -108.98520390938528,
             "replay_energy_match": true,
-            "replay_delta_eh": 1.4210854715202004e-13,
-            "replay_report": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R2-00/replay.json",
+            "replay_delta_eh": -1.2789769243681803e-13,
+            "total_S2": 6.714391869537224e-16,
+            "replay_report": "results/n2_swarm/high_m/R2-00/replay.json",
+            "audit_certificate": "results/audits/n2_m2_full_9geoms_CERT.json",
             "hamiltonian_equivalence": {
               "tracker_fcidump_sha256": "946fa3c8aff867deb008cd3498c940fb23f582f9478c7101ba523a327114a00a",
-              "live_fcidump_sha256": "f36afb43835798d38da75cd5fe58b873be3f359861c626a2f3fa20a06d273f2a",
-              "max_eigenvalue_deviation_eh": 5.684341886080802e-14
+              "run_fcidump_sha256": "f0cb4932dfeb3fbab21004bb064f77a7d43b517eef056d54de631fc6ad9f1bf5",
+              "orthogonality_err": 8.881784197001252e-16,
+              "max_dh1_eh": 6.750155989720952e-14,
+              "max_dg2_eh": 1.554312234475219e-14,
+              "d_ecore_eh": 0.0
             },
-            "note": "VALIDATED describes retained-state evaluation with a matching fresh-process replay. Energies still fell between the last two bond dimensions; not a converged limit."
+            "note": "VALIDATED finite-M retained state independently replayed on SMU NUMA 3 (results/audits/n2_m2_full_9geoms_CERT.json); exact tensor-level U equivalence verified < 1e-12 Eh."
           },
           "historical_project_results": [
             {
@@ -669,6 +901,35 @@
               "mps_availability_note": "Original tensors not located in the current server project trees; archived numerical replay evidence remains historical.",
               "superseded_by": "results/server_campaigns_20261006",
               "superseded_on": "2026-10-07"
+            },
+            {
+              "energy_eh": -108.98518931052013,
+              "method": "DMRG SU(2) D2h, natural orbitals from canonical M500; one-site polish; independent replay",
+              "bond_dimension": 4000,
+              "discarded_weight": 3.385254102157257e-07,
+              "last_step_energy_change_eh": -2.0957666677645648e-05,
+              "last_step": "M3000->M4000",
+              "optimization_converged": false,
+              "representation_converged": false,
+              "certified": false,
+              "scientific_label": "VALIDATED",
+              "result_path": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R2-00/progress.json",
+              "mps_available": true,
+              "mps_location": "server:LHC-104-070 /home/hclau/quantum_chemistry_main/results/n2_d2h_no_campaign_20261006T034945Z/R2-00/scratch",
+              "resource_record": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R2-00/progress.json",
+              "peak_rss_gib": 54.175289154052734,
+              "independent_replay_energy_eh": -108.98518931052013,
+              "replay_energy_match": true,
+              "replay_delta_eh": 1.4210854715202004e-13,
+              "replay_report": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R2-00/replay.json",
+              "hamiltonian_equivalence": {
+                "tracker_fcidump_sha256": "946fa3c8aff867deb008cd3498c940fb23f582f9478c7101ba523a327114a00a",
+                "live_fcidump_sha256": "f36afb43835798d38da75cd5fe58b873be3f359861c626a2f3fa20a06d273f2a",
+                "max_eigenvalue_deviation_eh": 5.684341886080802e-14
+              },
+              "note": "VALIDATED describes retained-state evaluation with a matching fresh-process replay. Energies still fell between the last two bond dimensions; not a converged limit.",
+              "superseded_by": "results/n2_swarm/high_m",
+              "superseded_on": "2026-11-28"
             }
           ]
         },
@@ -694,31 +955,36 @@
             "source": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/116"
           },
           "our_best_variational": {
-            "energy_eh": -108.96420738101538,
-            "method": "DMRG SU(2) D2h, natural orbitals from canonical M500; one-site polish; independent replay",
-            "bond_dimension": 4000,
+            "energy_eh": -108.96421373491081,
+            "method": "DMRG SU(2) D2h, D2h natural orbitals, M=6000; one-site polish; independent SMU auditor replay",
+            "bond_dimension": 6000,
             "discarded_weight": 1.6675543461655933e-07,
-            "last_step_energy_change_eh": -1.1360528418435933e-05,
-            "last_step": "M3000->M4000",
+            "last_step_energy_change_eh": -2.1319886229775875e-06,
+            "last_step": "M5000->M6000",
             "optimization_converged": false,
             "representation_converged": false,
             "certified": false,
             "scientific_label": "VALIDATED",
-            "result_path": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R2-50/progress.json",
+            "result_path": "results/n2_swarm/high_m/R2-50/progress.json",
             "mps_available": true,
-            "mps_location": "server:LHC-104-070 /home/hclau/quantum_chemistry_main/results/n2_d2h_no_campaign_20261006T034945Z/R2-50/scratch",
-            "resource_record": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R2-50/progress.json",
-            "peak_rss_gib": 54.30490493774414,
-            "independent_replay_energy_eh": -108.96420738101538,
+            "mps_location": "server:LHC-104-070 /home/hclau/swarm_runs/n2/m2_high_m/R2-50/scratch",
+            "resource_record": "results/n2_swarm/high_m/R2-50/progress.json",
+            "peak_rss_gib": 48.8,
+            "independent_replay_energy_eh": -108.96421373491081,
             "replay_energy_match": true,
-            "replay_delta_eh": -1.1368683772161603e-13,
-            "replay_report": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R2-50/replay.json",
+            "replay_delta_eh": -1.5631940186722204e-13,
+            "total_S2": -5.051162144048211e-16,
+            "replay_report": "results/n2_swarm/high_m/R2-50/replay.json",
+            "audit_certificate": "results/audits/n2_m2_full_9geoms_CERT.json",
             "hamiltonian_equivalence": {
               "tracker_fcidump_sha256": "9efba9861849b58319f2001a43daaeae54533aa811faad5570b44c50745b7fea",
-              "live_fcidump_sha256": "373ed359a9f5d5fc040a6ae9ea1fe6b163ac7e26f50d9b1e9ff383ea6a69a88e",
-              "max_eigenvalue_deviation_eh": 6.750155989720952e-14
+              "run_fcidump_sha256": "cb1b5127679831a6803bc8cbabd0380257401c04b49fd371077804a5d55212c3",
+              "orthogonality_err": 1.3322676295501878e-15,
+              "max_dh1_eh": 5.3290705182007514e-14,
+              "max_dg2_eh": 1.2878587085651816e-14,
+              "d_ecore_eh": 0.0
             },
-            "note": "VALIDATED describes retained-state evaluation with a matching fresh-process replay. Energies still fell between the last two bond dimensions; not a converged limit."
+            "note": "VALIDATED finite-M retained state independently replayed on SMU NUMA 3 (results/audits/n2_m2_full_9geoms_CERT.json); exact tensor-level U equivalence verified < 1e-12 Eh."
           },
           "historical_project_results": [
             {
@@ -741,6 +1007,35 @@
               "mps_availability_note": "Original tensors not located in the current server project trees; archived numerical replay evidence remains historical.",
               "superseded_by": "results/server_campaigns_20261006",
               "superseded_on": "2026-10-07"
+            },
+            {
+              "energy_eh": -108.96420738101538,
+              "method": "DMRG SU(2) D2h, natural orbitals from canonical M500; one-site polish; independent replay",
+              "bond_dimension": 4000,
+              "discarded_weight": 1.6675543461655933e-07,
+              "last_step_energy_change_eh": -1.1360528418435933e-05,
+              "last_step": "M3000->M4000",
+              "optimization_converged": false,
+              "representation_converged": false,
+              "certified": false,
+              "scientific_label": "VALIDATED",
+              "result_path": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R2-50/progress.json",
+              "mps_available": true,
+              "mps_location": "server:LHC-104-070 /home/hclau/quantum_chemistry_main/results/n2_d2h_no_campaign_20261006T034945Z/R2-50/scratch",
+              "resource_record": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R2-50/progress.json",
+              "peak_rss_gib": 54.30490493774414,
+              "independent_replay_energy_eh": -108.96420738101538,
+              "replay_energy_match": true,
+              "replay_delta_eh": -1.1368683772161603e-13,
+              "replay_report": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R2-50/replay.json",
+              "hamiltonian_equivalence": {
+                "tracker_fcidump_sha256": "9efba9861849b58319f2001a43daaeae54533aa811faad5570b44c50745b7fea",
+                "live_fcidump_sha256": "373ed359a9f5d5fc040a6ae9ea1fe6b163ac7e26f50d9b1e9ff383ea6a69a88e",
+                "max_eigenvalue_deviation_eh": 6.750155989720952e-14
+              },
+              "note": "VALIDATED describes retained-state evaluation with a matching fresh-process replay. Energies still fell between the last two bond dimensions; not a converged limit.",
+              "superseded_by": "results/n2_swarm/high_m",
+              "superseded_on": "2026-11-28"
             }
           ]
         },
@@ -766,31 +1061,36 @@
             "source": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/115"
           },
           "our_best_variational": {
-            "energy_eh": -108.96150511525835,
-            "method": "DMRG SU(2) D2h, natural orbitals from canonical M500; one-site polish; independent replay",
-            "bond_dimension": 4000,
+            "energy_eh": -108.96150974729332,
+            "method": "DMRG SU(2) D2h, D2h natural orbitals, M=6000; one-site polish; independent SMU auditor replay",
+            "bond_dimension": 6000,
             "discarded_weight": 1.4846654762424698e-07,
-            "last_step_energy_change_eh": -7.5184914294368355e-06,
-            "last_step": "M3000->M4000",
+            "last_step_energy_change_eh": -1.5456367350452638e-06,
+            "last_step": "M5000->M6000",
             "optimization_converged": false,
             "representation_converged": false,
             "certified": false,
             "scientific_label": "VALIDATED",
-            "result_path": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R3-00/progress.json",
+            "result_path": "results/n2_swarm/high_m/R3-00/progress.json",
             "mps_available": true,
-            "mps_location": "server:LHC-104-070 /home/hclau/quantum_chemistry_main/results/n2_d2h_no_campaign_20261006T034945Z/R3-00/scratch",
-            "resource_record": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R3-00/progress.json",
-            "peak_rss_gib": 60.25978469848633,
-            "independent_replay_energy_eh": -108.96150511525835,
+            "mps_location": "server:LHC-104-070 /home/hclau/swarm_runs/n2/m2_high_m/R3-00/scratch",
+            "resource_record": "results/n2_swarm/high_m/R3-00/progress.json",
+            "peak_rss_gib": 57.71,
+            "independent_replay_energy_eh": -108.96150974729332,
             "replay_energy_match": true,
-            "replay_delta_eh": -7.105427357601002e-14,
-            "replay_report": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R3-00/replay.json",
+            "replay_delta_eh": -1.4210854715202004e-13,
+            "total_S2": -5.447142498985603e-16,
+            "replay_report": "results/n2_swarm/high_m/R3-00/replay.json",
+            "audit_certificate": "results/audits/n2_m2_full_9geoms_CERT.json",
             "hamiltonian_equivalence": {
               "tracker_fcidump_sha256": "5c80d819ebedf73bfdc3c2a9c9507378aad82a15dd9b27096812194fee47e4fb",
-              "live_fcidump_sha256": "ec6ce6eff33f73f521004a919fcbd8e2d38601fa0df44892529ce306a3862d0e",
-              "max_eigenvalue_deviation_eh": 2.4868995751603507e-14
+              "run_fcidump_sha256": "d6a55d6e8548b148dfff7a7adcee35e6f9545cd490707fe648dd5c7ee782fa93",
+              "orthogonality_err": 1.3322676295501878e-15,
+              "max_dh1_eh": 1.865174681370263e-14,
+              "max_dg2_eh": 2.1094237467877974e-15,
+              "d_ecore_eh": 0.0
             },
-            "note": "VALIDATED describes retained-state evaluation with a matching fresh-process replay. Energies still fell between the last two bond dimensions; not a converged limit."
+            "note": "VALIDATED finite-M retained state independently replayed on SMU NUMA 3 (results/audits/n2_m2_full_9geoms_CERT.json); exact tensor-level U equivalence verified < 1e-12 Eh."
           },
           "historical_project_results": [
             {
@@ -836,11 +1136,40 @@
               "retained_stability_gate_pass": false,
               "superseded_by": "results/server_campaigns_20261006",
               "superseded_on": "2026-10-07"
+            },
+            {
+              "energy_eh": -108.96150511525835,
+              "method": "DMRG SU(2) D2h, natural orbitals from canonical M500; one-site polish; independent replay",
+              "bond_dimension": 4000,
+              "discarded_weight": 1.4846654762424698e-07,
+              "last_step_energy_change_eh": -7.5184914294368355e-06,
+              "last_step": "M3000->M4000",
+              "optimization_converged": false,
+              "representation_converged": false,
+              "certified": false,
+              "scientific_label": "VALIDATED",
+              "result_path": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R3-00/progress.json",
+              "mps_available": true,
+              "mps_location": "server:LHC-104-070 /home/hclau/quantum_chemistry_main/results/n2_d2h_no_campaign_20261006T034945Z/R3-00/scratch",
+              "resource_record": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R3-00/progress.json",
+              "peak_rss_gib": 60.25978469848633,
+              "independent_replay_energy_eh": -108.96150511525835,
+              "replay_energy_match": true,
+              "replay_delta_eh": -7.105427357601002e-14,
+              "replay_report": "results/server_campaigns_20261006/n2_d2h_no_campaign_20261006T034945Z/R3-00/replay.json",
+              "hamiltonian_equivalence": {
+                "tracker_fcidump_sha256": "5c80d819ebedf73bfdc3c2a9c9507378aad82a15dd9b27096812194fee47e4fb",
+                "live_fcidump_sha256": "ec6ce6eff33f73f521004a919fcbd8e2d38601fa0df44892529ce306a3862d0e",
+                "max_eigenvalue_deviation_eh": 2.4868995751603507e-14
+              },
+              "note": "VALIDATED describes retained-state evaluation with a matching fresh-process replay. Energies still fell between the last two bond dimensions; not a converged limit.",
+              "superseded_by": "results/n2_swarm/high_m",
+              "superseded_on": "2026-11-28"
             }
           ]
         }
       },
-      "display_name": "N₂ dissociation programme",
+      "display_name": "N\u2082 dissociation programme",
       "hamiltonian_id": "n2_ccpvdz_geometry_family",
       "fcidump": {
         "canonical_path": null,
@@ -902,26 +1231,30 @@
         "evidence": null
       },
       "our_best_exploratory": {
-        "energy_eh": -108.96150511525835,
-        "method": "DMRG M4000 at 3.00A, D2h natural orbitals; one-site polish; independent replay",
+        "energy_eh": -108.96150974729332,
+        "method": "DMRG M6000 at 3.00A, D2h natural orbitals; one-site polish; independent SMU auditor replay",
         "scientific_label": "VALIDATED",
         "variational": true,
         "converged": false,
         "residual": null,
         "wavefunction_or_vector": true,
-        "evidence": "results/server_campaigns_20261006/README.md"
+        "audit_certificate": "results/audits/n2_m2_full_9geoms_CERT.json",
+        "evidence": "research/n2/MILESTONE2_HIGH_M_REPORT.md"
       },
-      "current_state": "d2h_no_curve_replayed_all_nine_below_hci",
-      "current_blocker": "All nine geometries are 0.6-15.9 microHa below QAT HCI as replayed finite-M states, but energies still fell 5-21 microHa from M3000 to M4000, so no geometry is a converged limit.",
-      "next_experiment": "Classical work closed on 4 Nov 2026 (research/CHECKPOINT_20261104.md); N2 is the geometry-transfer benchmark for quantum methods. Deferred classical items: a per-geometry convergence error bar, and tensor-level Hamiltonian equivalence (the common orbital transformation between the tracker and rebuilt PySCF integrals was not retained; only invariants were matched). Submission to the tracker is a team decision.",
+      "current_state": "d2h_no_high_m_9geoms_smu_certified",
+      "current_blocker": "All nine geometries (0.80-3.00 A) are SMU-certified 9.5-18.8 microHa below QAT HCI and 64.7-281.0 microHa below QAT HI-VQE with exact tensor-level U equivalence (<= 6.29e-13 Eh), 9/9 WP0.1 teachers, and 9/9 Helios-2E hybrid VGSQD/mixed benchmarks; finite-M DMRG remains an upper bound rather than an exact FCI limit.",
+      "next_experiment": "All 4 N2 swarm milestones (M1 9/9 exact U, M2 9/9 M=5000-6000 curve, M3 9/9 WP0.1 teachers, M4 9/9 Helios-2E 56q VGSQD+mixed; 0 real QPU) are SMU-certified (results/audits/n2_m2_full_9geoms_CERT.json, n2_m4_part_b2_final_9geoms_CERT.json). Ready for QAT submission decision and publication.",
       "resources": {
         "hpc": {
           "used": true,
-          "summary": "6 Oct 2026 D2h+NO campaign: two lanes, 18 threads each, about 1 h per geometry to M4000, peak RSS 90 GiB; 1.50A rerun to M5000 peak 87 GiB."
+          "summary": "2026-11-27/28 N2 swarm campaign: all 9 geometries M=5000 (0.80-1.00A qat-direct) and M=6000 (1.10-3.00A) + independent SMU NUMA 3 replays (total worker wall 20,604 s, max RSS 72.6 GiB; audit wall 5,694 s, max RSS 9.05 GiB)."
         },
         "qpu": {
           "used": false,
-          "hqc": 0
+          "hqc": 0,
+          "emulator_backend": "Helios-2E",
+          "emulator_shots": 1600,
+          "emulator_hqc": 949.28
         }
       }
     },
@@ -984,9 +1317,24 @@
           "scientific_label": "EXTERNAL_PAPER"
         },
         "non_variational": [
-          {"method": "HI-VQE var + PT2", "energy_eh": -327.192762, "source": "arXiv:2601.06935v2 Table 6"},
-          {"method": "HI-VQE extrapolated", "energy_eh": -327.2482, "uncertainty_eh": 0.0007, "source": "https://thequantuminsider.com/2026/11/12/qunovas-hybrid-computing-method-matches-classical-benchmark-for-iron-sulfur-cluster/", "note": "press release; not in the arXiv paper; unaudited"},
-          {"method": "SQD 1e10 determinants, extrapolated", "energy_eh": -327.118, "uncertainty_eh": 0.02, "source": "https://arxiv.org/abs/2511.00224"}
+          {
+            "method": "HI-VQE var + PT2",
+            "energy_eh": -327.192762,
+            "source": "arXiv:2601.06935v2 Table 6"
+          },
+          {
+            "method": "HI-VQE extrapolated",
+            "energy_eh": -327.2482,
+            "uncertainty_eh": 0.0007,
+            "source": "https://thequantuminsider.com/2026/11/12/qunovas-hybrid-computing-method-matches-classical-benchmark-for-iron-sulfur-cluster/",
+            "note": "press release; not in the arXiv paper; unaudited"
+          },
+          {
+            "method": "SQD 1e10 determinants, extrapolated",
+            "energy_eh": -327.118,
+            "uncertainty_eh": 0.02,
+            "source": "https://arxiv.org/abs/2511.00224"
+          }
         ],
         "data": "benchmarks/reference_results/FES_HIVQE_PAPER_2601_06935V2.json"
       },
@@ -1015,8 +1363,8 @@
         "evidence": "results/server_campaigns_20261008/fe4s4_ext_p2b_20261008T045424Z/laneA_to_M3000/replay.json"
       },
       "current_state": "p2_lane_a_m3000_replayed",
-      "current_blocker": "The replayed M3000 state (Fe1-Fe2|Fe3-Fe4 spin pattern) is 64.6 mHa below QAT TrimCI, matches Li-Chan D=4000 to 0.06 mHa, and is 7.5 mHa above the best published finite DMRG (-327.247036, not audited against the tracker FCIDUMP). Energy against discarded weight still drifts (4-point -327.2442, last 3 points -327.2446 Eh), so no limit is quoted.",
-      "next_experiment": "Classical work closed on 4 Nov 2026 (research/CHECKPOINT_20261104.md); 4Fe-4S is the flagship quantum target. Deferred classical items: gate G2 (P2b split-NO set at M2000 and M3000) and the P4 selected-space truth curve. Do not relaunch lane A M3000; it finished on 9 Oct 2026.",
+      "current_blocker": "Lane A M=3000 (-327.2395754 Eh, 64.6 mHa below QAT TrimCI, 4.50 mHa below BS-SQD) remains the best certified/replayed state; unbiased 3-root SA-DMRG now formally confirms Fe1-Fe2|Fe3-Fe4 (4fe4s_m2b_spin_basin_CERT.json), while balanced-fragment 12_34 M=2000->3000 (PID 393929, targeting < -327.240 Eh) and M2a/M3b are running unattended on SMU.",
+      "next_experiment": "Harvest unattended SMU runs (Flagship 12_34 balanced-fragment M=2000->3000 PID 393929, M2a P2b M=2000 replay+2-RDM PID 691874, M3b Arm 4 PID 3520326), run auditor Batch B SMU replays, and promote any < -327.240 Eh certified state.",
       "resources": {
         "hpc": {
           "used": true,
@@ -1024,7 +1372,10 @@
         },
         "qpu": {
           "used": false,
-          "hqc": 0
+          "hqc": 0,
+          "emulator_backend": "Helios-2E",
+          "emulator_shots": 520,
+          "emulator_hqc": 354.45
         }
       },
       "historical_exploratory": [
@@ -1097,7 +1448,26 @@
           }
         ],
         "note": "Provisional ordering. Finite-M gaps from one run per pairing; lane A, with the same Fe1-Fe2|Fe3-Fe4 pattern, reached -327.2304815 Eh at M1000, 7.4 mHa below this map's lowest run, so run-to-run spread exceeds the 2.4 and 5.1 mHa gaps. They are not excitation energies; settling the order needs comparable convergence, overlaps and root tracking.",
-        "summary": "results/server_campaigns_20261007/README.md"
+        "summary": "results/server_campaigns_20261007/README.md",
+        "unbiased_sa3_audit_20261128": {
+          "method": "Simultaneous 3-root State-Averaged SU(2) DMRG (M=250->500->1000) in unbiased Lane A Fiedler ER basis + split roots + exact 3x3 overlaps + 3x 2-RDM",
+          "ground_basin": "Fe1-Fe2|Fe3-Fe4",
+          "all_three_lowest_singlets_basin": "Fe1-Fe2|Fe3-Fe4",
+          "split_root_energies_eh": [
+            -327.2240273434,
+            -327.2096273432,
+            -327.2088759625
+          ],
+          "gaps_meh": [
+            0.0,
+            14.4,
+            15.1514
+          ],
+          "max_abs_overlap_offdiag": 6.66e-16,
+          "max_abs_s2": 1.83e-13,
+          "audit_certificate": "results/audits/4fe4s_m2b_spin_basin_CERT.json",
+          "evidence": "research/4fe4s/MILESTONE2B_SPIN_BASIN_AUDIT_REPORT.md"
+        }
       },
       "second_orbital_set": {
         "method": "SU(2) DMRG M1000, split-localized natural orbitals, ground-basin ordering (P2b); replayed; spin-checked",
@@ -1105,6 +1475,13 @@
         "basin": "Fe1-Fe2|Fe3-Fe4",
         "discarded_weight": 3.4e-05,
         "evidence": "results/server_campaigns_20261008/README.md"
+      },
+      "swarm_certified_milestones_20261128": {
+        "M1_bs_sqd_fullpool_attribution": "results/audits/4fe4s_m1_bs_sqd_attribution_CERT.json",
+        "M2b_unbiased_sa3_spin_basin": "results/audits/4fe4s_m2b_spin_basin_CERT.json",
+        "M2c_coo_pt2_10M": "results/audits/4fe4s_m2c_coo_pt2_CERT.json",
+        "M3a_helios2e_72q_suite": "results/audits/4fe4s_m3a_helios2e_72q_CERT.json",
+        "M3a_qre_sci_replay": "results/audits/4fe4s_m3a_sci_replay_CERT.json"
       }
     }
   }

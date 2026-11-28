@@ -1,0 +1,30 @@
+{
+  "all_passed": true,
+  "n_configs_audited": 3,
+  "noiseless_vs_noisy_z_sigma": 0.4474,
+  "real_qpu_submissions": 0,
+  "runs": {
+    "noiseless": {
+      "cost_hqc": 98.87,
+      "est": 0.006667,
+      "job_id": "2cfeddd4-4c08-46fe-aaae-dc47caf106b6",
+      "n_shots": 150,
+      "se": 0.049438,
+      "status": "PASS"
+    },
+    "qsystem_noisy": {
+      "cost_hqc": 98.87,
+      "est": -0.02,
+      "job_id": "3ca5cb00-fa49-40d5-97ef-b2214c6e29b9",
+      "n_shots": 150,
+      "se": 0.033293,
+      "status": "PASS"
+    }
+  },
+  "safety_tests": "ALL_SAFETY_TESTS_PASS",
+  "schema_version": 1,
+  "source_receipt": "C:\\Users\\monitsharma\\.gemini\\antigravity\\worktrees\\cc153dac-38e8-4e1d-a557-fb29e1bf24a2\\swarm-fe2s2-e1130b84\\results\\fe2s2_swarm\\m4_helios2e_phase_sensitive.json",
+  "total_hqc": 197.74,
+  "total_shots": 300,
+  "unitary_identity_self_check_err": 5.551115123125783e-17
+}

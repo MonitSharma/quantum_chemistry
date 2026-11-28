@@ -1,0 +1,441 @@
+{
+  "artifact_sha256_checks": {
+    "batch_manifest": {
+      "match": true,
+      "sha256": "5125e40e75d1abb9bde8a745378062a0a075442f6abbc848c40a92245712adec"
+    },
+    "chi_convergence_summary": {
+      "match": true,
+      "sha256": "5429820a175ce7de6bf1e5ec2d265288868a9cc16ad203e62536de614c215034"
+    },
+    "compact_pools": {
+      "match": true,
+      "sha256": "ae6f812e00042256c2ddbed37f4e213434348dc6a7347c4c2b38dae57c5caf32"
+    },
+    "complete_12job_summary": {
+      "match": true,
+      "sha256": "bbd0af80c5598eb7f872eb14ae1b2bd142118138e9e2b040534a2b5ba3ab74bc"
+    },
+    "mixed_estimator_1p10_1p50": {
+      "match": true,
+      "sha256": "d3557f84a4a28a71bf67377ca4f5e388a0d50ec763086d20d28df65d9289102d"
+    },
+    "vgsqd_1p10_part_a": {
+      "match": true,
+      "sha256": "52759e3c644695b509a8cc7bcadb9eb2a9919610d1a41cdaf8bd2337581d1e00"
+    }
+  },
+  "gate_6_and_8_nexus": {
+    "all_configs_passed": true,
+    "config_checks": [
+      {
+        "defects": [],
+        "job_id": "40d1f274-dd79-473f-b7ca-e2b4bedbe44a",
+        "kind": "Helios-2SC",
+        "label": "n2_lucj_r0_1-10_sc",
+        "status": "PASS"
+      },
+      {
+        "defects": [],
+        "job_id": "2edd20fe-8f0b-4fe3-a994-03b7251f368c",
+        "kind": "Helios-2SC",
+        "label": "n2_lucj_r0_1-50_sc",
+        "status": "PASS"
+      },
+      {
+        "defects": [],
+        "job_id": "248b6320-75e0-4e6c-b461-709f8f080e1c",
+        "kind": "Helios-2SC",
+        "label": "n2_lucj_r0_2-00_sc",
+        "status": "PASS"
+      },
+      {
+        "defects": [],
+        "job_id": "9da9914e-ae7d-443d-afab-0e3677fbfe4c",
+        "kind": "Helios-2SC",
+        "label": "n2_lucj_r0_3-00_sc",
+        "status": "PASS"
+      },
+      {
+        "defects": [],
+        "job_id": "b934c643-c98c-4633-8bb6-98e4227025e7",
+        "kind": "Helios-2SC",
+        "label": "n2_qre_r0_1-10_sc",
+        "status": "PASS"
+      },
+      {
+        "defects": [],
+        "job_id": "7ef5b945-bb65-45ca-9e01-c7c81a80860a",
+        "kind": "Helios-2SC",
+        "label": "n2_qre_r0_1-50_sc",
+        "status": "PASS"
+      },
+      {
+        "defects": [],
+        "job_id": "714e4601-566a-40cf-8481-956590077231",
+        "kind": "Helios-2SC",
+        "label": "n2_qre_r0_2-00_sc",
+        "status": "PASS"
+      },
+      {
+        "defects": [],
+        "job_id": "3c1472da-59d9-4ca0-a0da-802cc044a717",
+        "kind": "Helios-2SC",
+        "label": "n2_qre_r0_3-00_sc",
+        "status": "PASS"
+      },
+      {
+        "chi": 32,
+        "cost_hqc": 66.88,
+        "defects": [],
+        "has_backend_config_dump": false,
+        "kind": "Helios-2E",
+        "label": "n2_2-00_qre_chi32_noiseless",
+        "noisy": false,
+        "shots_req": 100,
+        "shots_valid": 100,
+        "status": "PASS"
+      },
+      {
+        "chi": 64,
+        "cost_hqc": 66.88,
+        "defects": [],
+        "has_backend_config_dump": true,
+        "kind": "Helios-2E",
+        "label": "n2_2-00_qre_chi64_noiseless",
+        "noisy": false,
+        "shots_req": 100,
+        "shots_valid": 100,
+        "status": "PASS"
+      },
+      {
+        "chi": 128,
+        "cost_hqc": 66.88,
+        "defects": [],
+        "has_backend_config_dump": true,
+        "kind": "Helios-2E",
+        "label": "n2_2-00_qre_chi128_noiseless",
+        "noisy": false,
+        "shots_req": 100,
+        "shots_valid": 100,
+        "status": "PASS"
+      },
+      {
+        "chi": 64,
+        "cost_hqc": 66.88,
+        "defects": [],
+        "has_backend_config_dump": true,
+        "kind": "Helios-2E",
+        "label": "n2_2-00_qre_chi64_noisy",
+        "noisy": true,
+        "shots_req": 100,
+        "shots_valid": 84,
+        "status": "PASS"
+      },
+      {
+        "chi": 64,
+        "cost_hqc": 97.82,
+        "defects": [],
+        "has_backend_config_dump": true,
+        "kind": "Helios-2E",
+        "label": "n2_qre_r0_1-10",
+        "noisy": false,
+        "shots_req": 150,
+        "shots_valid": 150,
+        "status": "PASS"
+      },
+      {
+        "chi": 64,
+        "cost_hqc": 72.62,
+        "defects": [],
+        "has_backend_config_dump": true,
+        "kind": "Helios-2E",
+        "label": "n2_lucj_r0_1-10",
+        "noisy": false,
+        "shots_req": 150,
+        "shots_valid": 150,
+        "status": "PASS"
+      },
+      {
+        "chi": 64,
+        "cost_hqc": 97.82,
+        "defects": [],
+        "has_backend_config_dump": true,
+        "kind": "Helios-2E",
+        "label": "n2_qre_r0_1-50",
+        "noisy": false,
+        "shots_req": 150,
+        "shots_valid": 150,
+        "status": "PASS"
+      },
+      {
+        "chi": 64,
+        "cost_hqc": 72.62,
+        "defects": [],
+        "has_backend_config_dump": true,
+        "kind": "Helios-2E",
+        "label": "n2_lucj_r0_1-50",
+        "noisy": false,
+        "shots_req": 150,
+        "shots_valid": 150,
+        "status": "PASS"
+      },
+      {
+        "chi": 64,
+        "cost_hqc": 97.82,
+        "defects": [],
+        "has_backend_config_dump": true,
+        "kind": "Helios-2E",
+        "label": "n2_qre_r0_2-00",
+        "noisy": false,
+        "shots_req": 150,
+        "shots_valid": 150,
+        "status": "PASS"
+      },
+      {
+        "chi": 64,
+        "cost_hqc": 72.62,
+        "defects": [],
+        "has_backend_config_dump": true,
+        "kind": "Helios-2E",
+        "label": "n2_lucj_r0_2-00",
+        "noisy": false,
+        "shots_req": 150,
+        "shots_valid": 150,
+        "status": "PASS"
+      },
+      {
+        "chi": 64,
+        "cost_hqc": 97.82,
+        "defects": [],
+        "has_backend_config_dump": true,
+        "kind": "Helios-2E",
+        "label": "n2_qre_r0_3-00",
+        "noisy": false,
+        "shots_req": 150,
+        "shots_valid": 150,
+        "status": "PASS"
+      },
+      {
+        "chi": 64,
+        "cost_hqc": 72.62,
+        "defects": [],
+        "has_backend_config_dump": true,
+        "kind": "Helios-2E",
+        "label": "n2_lucj_r0_3-00",
+        "noisy": false,
+        "shots_req": 150,
+        "shots_valid": 150,
+        "status": "PASS"
+      }
+    ],
+    "hqc_match": true,
+    "missing_backend_config_keys": [
+      "n2_2-00_qre_chi32_noiseless"
+    ],
+    "n_helios2e_receipts": 12,
+    "n_syntax_receipts": 8,
+    "real_qpu_submissions": 0,
+    "shots_match": true,
+    "total_hqc": 949.28,
+    "total_shots_requested": 1600,
+    "total_shots_valid": 1584
+  },
+  "mixed_estimator_audit": {
+    "ambient_overshoot_at_refK200_t0p8": [
+      {
+        "ambient_gs_eh": -109.257001,
+        "basis": "d2h_no",
+        "e_mix_eh": -109.270585,
+        "geom": "1.10A",
+        "overshoot_below_ambient_gs_meh": 13.58,
+        "ref_dim": 4361
+      },
+      {
+        "ambient_gs_eh": -109.257698,
+        "basis": "d2h_coo",
+        "e_mix_eh": -109.268527,
+        "geom": "1.10A",
+        "overshoot_below_ambient_gs_meh": 10.83,
+        "ref_dim": 4346
+      },
+      {
+        "ambient_gs_eh": -109.089019,
+        "basis": "d2h_no",
+        "e_mix_eh": -109.11103,
+        "geom": "1.50A",
+        "overshoot_below_ambient_gs_meh": 22.01,
+        "ref_dim": 4624
+      },
+      {
+        "ambient_gs_eh": -109.089022,
+        "basis": "d2h_coo",
+        "e_mix_eh": -109.109122,
+        "geom": "1.50A",
+        "overshoot_below_ambient_gs_meh": 20.1,
+        "ref_dim": 4602
+      }
+    ],
+    "n_overshoot_below_ambient_gs": 25,
+    "n_overshoot_below_fci": 8,
+    "n_points_checked": 36
+  },
+  "part_a_all_passed": true,
+  "raw_56q_shot_recomputation": {
+    "all_chi_passed": true,
+    "all_npz_passed": true,
+    "chi_checks": {
+      "n2_2-00_qre_chi128_noiseless": {
+        "marg_max_recomputed": 0.0,
+        "marg_max_recorded": 0.0,
+        "mass_in_ref_recomputed": 1.0,
+        "mass_in_ref_recorded": 1.0,
+        "status": "PASS",
+        "tvd_recomputed": 0.0,
+        "tvd_recorded": 0.0
+      },
+      "n2_2-00_qre_chi32_noiseless": {
+        "marg_max_recomputed": 0.16,
+        "marg_max_recorded": 0.16,
+        "mass_in_ref_recomputed": 0.98,
+        "mass_in_ref_recorded": 0.98,
+        "status": "PASS",
+        "tvd_recomputed": 0.15,
+        "tvd_recorded": 0.15
+      },
+      "n2_2-00_qre_chi64_noiseless": {
+        "marg_max_recomputed": 0.14,
+        "marg_max_recorded": 0.14,
+        "mass_in_ref_recomputed": 0.97,
+        "mass_in_ref_recorded": 0.97,
+        "status": "PASS",
+        "tvd_recomputed": 0.2,
+        "tvd_recorded": 0.2
+      },
+      "n2_2-00_qre_chi64_noisy": {
+        "marg_max_recomputed": 0.14524,
+        "marg_max_recorded": 0.14524,
+        "mass_in_ref_recomputed": 0.9881,
+        "mass_in_ref_recorded": 0.9881,
+        "status": "PASS",
+        "tvd_recomputed": 0.2181,
+        "tvd_recorded": 0.2181
+      }
+    },
+    "lucj_union_size": 17,
+    "n_npz_verified": 12,
+    "npz_stats": {
+      "n2_2-00_qre_chi128_noiseless": {
+        "distinct_dets": 13,
+        "distinct_half_strings": 14,
+        "n_valid": 100,
+        "sector_ok": true,
+        "sha256_match": true,
+        "status": "PASS"
+      },
+      "n2_2-00_qre_chi32_noiseless": {
+        "distinct_dets": 12,
+        "distinct_half_strings": 12,
+        "n_valid": 100,
+        "sector_ok": true,
+        "sha256_match": true,
+        "status": "PASS"
+      },
+      "n2_2-00_qre_chi64_noiseless": {
+        "distinct_dets": 14,
+        "distinct_half_strings": 14,
+        "n_valid": 100,
+        "sector_ok": true,
+        "sha256_match": true,
+        "status": "PASS"
+      },
+      "n2_2-00_qre_chi64_noisy": {
+        "distinct_dets": 12,
+        "distinct_half_strings": 12,
+        "n_valid": 84,
+        "sector_ok": true,
+        "sha256_match": true,
+        "status": "PASS"
+      },
+      "n2_lucj_r0_1-10": {
+        "distinct_dets": 5,
+        "distinct_half_strings": 3,
+        "n_valid": 150,
+        "sector_ok": true,
+        "sha256_match": true,
+        "status": "PASS"
+      },
+      "n2_lucj_r0_1-50": {
+        "distinct_dets": 7,
+        "distinct_half_strings": 5,
+        "n_valid": 150,
+        "sector_ok": true,
+        "sha256_match": true,
+        "status": "PASS"
+      },
+      "n2_lucj_r0_2-00": {
+        "distinct_dets": 23,
+        "distinct_half_strings": 11,
+        "n_valid": 150,
+        "sector_ok": true,
+        "sha256_match": true,
+        "status": "PASS"
+      },
+      "n2_lucj_r0_3-00": {
+        "distinct_dets": 9,
+        "distinct_half_strings": 6,
+        "n_valid": 150,
+        "sector_ok": true,
+        "sha256_match": true,
+        "status": "PASS"
+      },
+      "n2_qre_r0_1-10": {
+        "distinct_dets": 6,
+        "distinct_half_strings": 6,
+        "n_valid": 150,
+        "sector_ok": true,
+        "sha256_match": true,
+        "status": "PASS"
+      },
+      "n2_qre_r0_1-50": {
+        "distinct_dets": 10,
+        "distinct_half_strings": 11,
+        "n_valid": 150,
+        "sector_ok": true,
+        "sha256_match": true,
+        "status": "PASS"
+      },
+      "n2_qre_r0_2-00": {
+        "distinct_dets": 14,
+        "distinct_half_strings": 14,
+        "n_valid": 150,
+        "sector_ok": true,
+        "sha256_match": true,
+        "status": "PASS"
+      },
+      "n2_qre_r0_3-00": {
+        "distinct_dets": 10,
+        "distinct_half_strings": 10,
+        "n_valid": 150,
+        "sector_ok": true,
+        "sha256_match": true,
+        "status": "PASS"
+      }
+    },
+    "qre_lucj_overlap": 17,
+    "qre_union_size": 26,
+    "vgsqd_pool_passed": true
+  },
+  "schema_version": 1,
+  "timestamp_utc": "2026-11-27T11:34:44.373074+00:00",
+  "tool": "results/audits/verify_n2_m4_part_a.py",
+  "vgsqd_1p10_audit": {
+    "all_gates_4_5_passed": true,
+    "lane": "deployable",
+    "max_abs_s2": 1.5987211554602254e-14,
+    "max_physical_residual_eh": 9.849418166296894e-09,
+    "verified_lane": "deployable",
+    "xq_k2500_ueh": 0.0
+  },
+  "worktree": "C:\\Users\\monitsharma\\.gemini\\antigravity\\worktrees\\cc153dac-38e8-4e1d-a557-fb29e1bf24a2\\swarm-n2-03280baf"
+}

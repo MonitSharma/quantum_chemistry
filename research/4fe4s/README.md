@@ -15,6 +15,16 @@ results, including the zero-HQC no-sample selection at d = 65,536; purple: publi
 (the BS-SQD paper's integrals equal the tracker Hamiltonian; the others are not audited). Data:
 [`figures/current/fe4s4_energy_landscape.csv`](figures/current/fe4s4_energy_landscape.csv).*
 
+### Swarm Campaign Results (SMU-Certified M1, M2b, M2c, M3a — 28 November 2026, 0 Real QPU)
+
+![Full-pool BS-SQD attribution benchmark](figures/current/bs_sqd_fullpool_attribution.png)
+
+*Full-pool BS-SQD attribution up to K = 2048 (d = 4.19M, 21/21 states SMU-replayed): hardware recovery (`REC`, 52.11 mEh) matches bit-shuffled noise (`REC_SHUF`, 52.17 ± 1.75 mEh), whereas zero-sample PT2 (`H`) reaches 128.23 mEh (−327.209148 Eh, 34.1 mEh below QAT TrimCI). Manuscript: [hybrid/BS_SQD_ATTRIBUTION_AND_NO_GO_MANUSCRIPT.md](hybrid/BS_SQD_ATTRIBUTION_AND_NO_GO_MANUSCRIPT.md) · [Certificate](../../results/audits/4fe4s_m1_bs_sqd_attribution_CERT.md).*
+
+![4Fe-4S COO compression and 72-qubit Helios-2E benchmark](figures/current/fe4s4_coo_and_helios2e_72q.png)
+
+*Core-Optimized Orbitals (`COO+PT2` to d = 10.24M, 10×–16× compression over P2b) and 72-qubit `Helios-2E` (`QSystemErrorModel` achieves **74.0% `(27,27)` sector survival = 7,872× `ibm_kingston`**, unambiguously recovers `Fe1–Fe2 | Fe3–Fe4`, and beats bit-shuffled noise by +853.6 mEh at K = 512). Reports: [M2b Unbiased 3-Root SA-DMRG Spin-Basin Audit](MILESTONE2B_SPIN_BASIN_AUDIT_REPORT.md) · [M2c COO+PT2](MILESTONE2C_COO_PT2_10M_REPORT.md) · [M3a 72q Helios-2E](hybrid/MILESTONE3_HELIOS2E_SQDMRG_REPORT.md).*
+
 ### Public BS-SQD samples and extrapolation (24 November 2026)
 
 ![BS-SQD sample check](figures/current/bs_sqd_sample_check.png)

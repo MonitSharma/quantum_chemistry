@@ -1,0 +1,138 @@
+{
+  "author": "fe4s4",
+  "certificate_id": "4fe4s_m3a_sci_replay",
+  "claim_lane": "oracle",
+  "claim_summary": "[4Fe-4S] CAS(54e,36o) [72q] Milestone 3a QRE-SCI Attribution: Independent SMU fresh-process replay of all 6/6 K=512 (d=262,144) P2b QRE-SCI checkpoints seeded from 72q Helios-2E shots + bit-shuffled control, with independent SmallUHF matvec cross-check (paired with 4fe4s_m3a_helios2e_72q_CERT).",
+  "defects": [],
+  "failed_gates": [],
+  "gates": {
+    "gate_1": {
+      "defects": [],
+      "evidence_path": "C:\\Users\\monitsharma\\Downloads\\quantum_chemistry\\results\\audits\\fe4s4_m3a_sci_independent_verify.json",
+      "evidence_sha256": "b2ed714f8a54fa0d659033ddcb9fb0a413db2fadeeb879502744ae40d597f322",
+      "metrics": {
+        "basis_sha256": "a4b685da0c4f6b3738d8c5d359906ae25bfda3c03f26b7bcb8179df5b1d5aaa3",
+        "fcidump_sha256": "4ef1d5750ddd9896bb418c5cec7ce89df4fe6da92c8ff772d4c5e19d06cd0e53",
+        "orth_maxdev": 4.218847493575595e-15
+      },
+      "required": true,
+      "status": "PASS",
+      "summary": "Pinned LF 4Fe-4S FCIDUMP 4ef1d575... verified exact; p2_split_no_basis.npz orthogonality maxdev=4.22e-15 (< 1e-12).",
+      "title": "Hamiltonian & Orbital Provenance"
+    },
+    "gate_2": {
+      "defects": [],
+      "evidence_path": "C:\\Users\\monitsharma\\Downloads\\quantum_chemistry\\results\\audits\\fe4s4_m3a_sci_independent_verify.json",
+      "evidence_sha256": "b2ed714f8a54fa0d659033ddcb9fb0a413db2fadeeb879502744ae40d597f322",
+      "metrics": {
+        "n_states_retained": 6
+      },
+      "required": true,
+      "status": "PASS",
+      "summary": "All 6/6 K=512 QRE-SCI .npz checkpoints retained on SMU (/home/hclau/swarm_runs/fe4s4/m3_qre_sci_p2b/) with SHA-256 recorded.",
+      "title": "State Retention"
+    },
+    "gate_3": {
+      "defects": [],
+      "evidence_path": "C:\\Users\\monitsharma\\Downloads\\quantum_chemistry\\results\\audits\\fe4s4_m3a_sci_independent_verify.json",
+      "evidence_sha256": "b2ed714f8a54fa0d659033ddcb9fb0a413db2fadeeb879502744ae40d597f322",
+      "metrics": {
+        "max_abs_delta_eh": 1.7053025658242404e-13,
+        "n_states_replayed": 6,
+        "small_uhf_delta_eh": 2.8421709430404007e-13
+      },
+      "required": true,
+      "status": "PASS",
+      "summary": "All 6/6 states independently fresh-replayed on SMU NUMA 3 (8t, 17.03s): max|Delta E|=1.71e-13 Eh (< 1e-8), all norms=1.0; independent SmallUHF matvec cross-check on frag4_chi64_noisy_K512 passes with delta_vs_fast_uhf=2.84e-13 Eh.",
+      "title": "Independent Fresh-Process Rayleigh Replay"
+    },
+    "gate_4": {
+      "defects": [],
+      "evidence_path": "C:\\Users\\monitsharma\\Downloads\\quantum_chemistry\\results\\audits\\fe4s4_m3a_sci_independent_verify.json",
+      "evidence_sha256": "b2ed714f8a54fa0d659033ddcb9fb0a413db2fadeeb879502744ae40d597f322",
+      "metrics": {
+        "frag4_noisy_s2": 8.79332314973217,
+        "spin_disclosed_honestly": true
+      },
+      "required": true,
+      "status": "PASS",
+      "summary": "All 6/6 states verified strictly in (27a, 27b, M_S=0) with zero duplicate determinants; BS-UHF spin contamination (<S^2>=6.5308..8.9288) independently verified exact (delta_S2=0.0) and honestly disclosed.",
+      "title": "Sector & Spin Purity"
+    },
+    "gate_5": {
+      "defects": [],
+      "evidence_path": "C:\\Users\\monitsharma\\Downloads\\quantum_chemistry\\results\\audits\\fe4s4_m3a_sci_independent_verify.json",
+      "evidence_sha256": "b2ed714f8a54fa0d659033ddcb9fb0a413db2fadeeb879502744ae40d597f322",
+      "metrics": {
+        "frag4_noisy_energy_eh": -327.08495065494316,
+        "max_physical_residual_eh": 4.873930849104129e-08
+      },
+      "required": true,
+      "status": "PASS",
+      "summary": "All 6/6 states pass projected residual gate (max=4.87e-08 Eh < 1e-7 Eh); frag4_chi64_noisy reaches -327.0849506549 Eh (-853.55 mEh vs bit-shuffled control).",
+      "title": "Convergence & Physical Residual"
+    },
+    "gate_6": {
+      "defects": [],
+      "evidence_path": "C:\\Users\\monitsharma\\Downloads\\quantum_chemistry\\results\\audits\\4fe4s_m3a_helios2e_72q_CERT.json",
+      "evidence_sha256": "51a742c97147528ef5a6eb8c5a1184f441873554842b7be3994d7bb3b7ba62e5",
+      "metrics": {
+        "helios2e_hqc": 354.45,
+        "helios2e_shots": 520,
+        "real_qpu_submissions": 0
+      },
+      "required": true,
+      "status": "PASS",
+      "summary": "ZERO real QPU submissions; 6/6 Helios-2E 72q jobs (520 deduplicated shots, 354.45 HQC) already certified in 4fe4s_m3a_helios2e_72q_CERT.",
+      "title": "Full Resource Ledger & Zero-QPU Compliance"
+    },
+    "gate_7": {
+      "defects": [],
+      "evidence_path": "C:\\Users\\monitsharma\\Downloads\\quantum_chemistry\\results\\audits\\fe4s4_m3a_sci_independent_verify.json",
+      "evidence_sha256": "b2ed714f8a54fa0d659033ddcb9fb0a413db2fadeeb879502744ae40d597f322",
+      "metrics": {
+        "lane": "oracle",
+        "vs_shuffled_control_meh": -853.55
+      },
+      "required": true,
+      "status": "PASS",
+      "summary": "Oracle lane explicitly disclosed (p2_split_no basis derived from DMRG); matched K=512 (d=262,144) across all 5 Helios-2E arms + bit-shuffled control + honest zero-sample P2b PT2 comparison (-327.0930 Eh).",
+      "title": "Oracle vs Deployable Separation & Matched Controls"
+    },
+    "gate_8": {
+      "defects": [],
+      "evidence_path": "C:\\Users\\monitsharma\\Downloads\\quantum_chemistry\\results\\audits\\4fe4s_m3a_helios2e_72q_CERT.json",
+      "evidence_sha256": "51a742c97147528ef5a6eb8c5a1184f441873554842b7be3994d7bb3b7ba62e5",
+      "metrics": {
+        "chi64_vs_128_occ_mae": 0.0417,
+        "noisy_survival": 0.74
+      },
+      "required": true,
+      "status": "PASS",
+      "summary": "All 6/6 72q Helios-2E Nexus receipts, chi=32->64->128 convergence, QSystemErrorModel 74.0% survival (7,872x ibm_kingston), and raw 72-bit .npz shots already certified PASS in 4fe4s_m3a_helios2e_72q_CERT.",
+      "title": "Helios-2E MPS Audit & Exact Cross-Check"
+    }
+  },
+  "headline_metrics": {
+    "frag4_noisy_energy_eh": -327.08495065494316,
+    "max_abs_delta_eh": "1.71e-13",
+    "max_residual_eh": "4.87e-08",
+    "real_qpu_submissions": 0,
+    "small_uhf_crosscheck_de": "2.84e-13",
+    "states_replayed_on_smu": "6 / 6 (K=512, d=262,144)"
+  },
+  "issued_by": "auditor",
+  "milestone": "m3a_sci_replay",
+  "missing_gates": [],
+  "notes": "Closes the held SMU QRE-SCI fresh-process replay item from 4fe4s_m3a_helios2e_72q_CERT (#82); 4Fe-4S M3a is now 100% full-claim SMU-certified.",
+  "quantum_involved": true,
+  "reproduction_commands": [
+    "numactl --cpunodebind=3 --membind=3 /home/hclau/quantum_chemistry/.venv/bin/python /home/hclau/swarm_runs/auditor_replays/scripts/verify_fe4s4_m3a_sci.py --repo-root /home/hclau/quantum_chemistry_main --sci-dir /home/hclau/swarm_runs/fe4s4/m3_qre_sci_p2b --output /home/hclau/swarm_runs/auditor_replays/reports/fe4s4_m3a_sci_independent_verify.json"
+  ],
+  "requested_scientific_label": "VALIDATED",
+  "schema_version": 1,
+  "scientific_label": "VALIDATED",
+  "system": "4fe4s",
+  "timestamp_utc": "2026-11-28T01:00:27.009580+00:00",
+  "verdict": "PASS"
+}

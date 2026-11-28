@@ -1,0 +1,337 @@
+{
+  "gate_6_and_8_nexus": {
+    "all_configs_passed": true,
+    "config_checks": [
+      {
+        "defects": [],
+        "label": "helios_2sc_syntax_3circuits",
+        "status": "PASS"
+      },
+      {
+        "chi": 32,
+        "cost_hqc": 18.03,
+        "defects": [],
+        "has_backend_config_dump": false,
+        "job_id": "f86c8101-c4fa-4f3d-a25f-57c8f072316a",
+        "label": "frag4_chi32_ideal",
+        "noisy": false,
+        "shots_parsed": 20,
+        "shots_req": 20,
+        "status": "PASS"
+      },
+      {
+        "chi": 64,
+        "cost_hqc": 70.18,
+        "defects": [],
+        "has_backend_config_dump": true,
+        "job_id": "cfaec3de-73a3-4e66-a3fc-96d8addffc19",
+        "label": "frag4_chi64_ideal",
+        "noisy": false,
+        "shots_parsed": 100,
+        "shots_req": 100,
+        "status": "PASS"
+      },
+      {
+        "chi": 128,
+        "cost_hqc": 70.18,
+        "defects": [],
+        "has_backend_config_dump": true,
+        "job_id": "a097b66e-b5a9-46e1-a7b7-e65511852326",
+        "label": "frag4_chi128_ideal",
+        "noisy": false,
+        "shots_parsed": 100,
+        "shots_req": 100,
+        "status": "PASS"
+      },
+      {
+        "chi": 64,
+        "cost_hqc": 70.18,
+        "defects": [],
+        "has_backend_config_dump": true,
+        "job_id": "7fa84623-ce97-49a1-a0fb-6675fdd4263c",
+        "label": "frag4_chi64_noisy",
+        "noisy": true,
+        "shots_parsed": 100,
+        "shots_req": 100,
+        "status": "PASS"
+      },
+      {
+        "chi": 64,
+        "cost_hqc": 77.68,
+        "defects": [],
+        "has_backend_config_dump": true,
+        "job_id": "49cde01c-9f2b-4051-b9ec-227ba8abb13c",
+        "label": "qre_chi64_ideal",
+        "noisy": false,
+        "shots_parsed": 100,
+        "shots_req": 100,
+        "status": "PASS"
+      },
+      {
+        "chi": 64,
+        "cost_hqc": 48.2,
+        "defects": [],
+        "has_backend_config_dump": true,
+        "job_id": "c604d2d6-a036-4beb-aada-aea1e0fb7b64",
+        "label": "lucj_chi64_ideal",
+        "noisy": false,
+        "shots_parsed": 100,
+        "shots_req": 100,
+        "status": "PASS"
+      }
+    ],
+    "extra_helios2e_receipt_files": [],
+    "hqc_ledger_match": true,
+    "missing_backend_config_dump_keys": [
+      "frag4_chi32_ideal"
+    ],
+    "real_qpu_submissions": 0,
+    "shots_match": true,
+    "total_hqc": 354.45,
+    "total_shots_parsed": 520,
+    "total_shots_requested": 520
+  },
+  "part_3a_local_all_passed": true,
+  "qre_sci_attribution_consistency": {
+    "arms": {
+      "control_bit_shuffled": {
+        "E_final_eh": -326.231398,
+        "E_seed_raw_eh": -325.759041,
+        "K_seed_raw": 200,
+        "S2_final": 6.531,
+        "inferred_pairing": "14_23",
+        "resid_eh": 2.8998383336827653e-08,
+        "vs_shuffled_meh": 0.0
+      },
+      "frag4_chi128_ideal": {
+        "E_final_eh": -327.079209,
+        "E_seed_raw_eh": -326.901674,
+        "K_seed_raw": 143,
+        "S2_final": 8.815,
+        "inferred_pairing": "12_34",
+        "resid_eh": 4.1861805942168454e-08,
+        "vs_shuffled_meh": -847.81
+      },
+      "frag4_chi64_ideal": {
+        "E_final_eh": -327.079531,
+        "E_seed_raw_eh": -326.8858,
+        "K_seed_raw": 143,
+        "S2_final": 8.809,
+        "inferred_pairing": "12_34",
+        "resid_eh": 3.2735277868468314e-08,
+        "vs_shuffled_meh": -848.13
+      },
+      "frag4_chi64_noisy": {
+        "E_final_eh": -327.084951,
+        "E_seed_raw_eh": -326.891517,
+        "K_seed_raw": 98,
+        "S2_final": 8.793,
+        "inferred_pairing": "12_34",
+        "resid_eh": 2.6499047887015668e-08,
+        "vs_shuffled_meh": -853.55
+      },
+      "lucj_chi64_ideal": {
+        "E_final_eh": -327.077079,
+        "E_seed_raw_eh": -326.848746,
+        "K_seed_raw": 177,
+        "S2_final": 8.796,
+        "inferred_pairing": "12_34",
+        "resid_eh": 4.8739306438805745e-08,
+        "vs_shuffled_meh": -845.68
+      },
+      "qre_chi64_ideal": {
+        "E_final_eh": -326.751611,
+        "E_seed_raw_eh": -326.564765,
+        "K_seed_raw": 151,
+        "S2_final": 8.929,
+        "inferred_pairing": "12_34",
+        "resid_eh": 3.041463560234408e-08,
+        "vs_shuffled_meh": -520.21
+      }
+    },
+    "worker_replay_all_passed": true,
+    "worker_replay_max_dE": 1.7053025658242404e-13,
+    "worker_replay_max_dS2": 0.0,
+    "worker_replay_max_resid": 4.873930849104129e-08
+  },
+  "raw_72q_shot_recomputation": {
+    "all_npz_passed": true,
+    "chi_mae_checks": {
+      "frag4_chi128_ideal": {
+        "occ_mae_recorded": 0.0,
+        "occ_tot_mae_recomputed": 0.0,
+        "status": "PASS",
+        "sz_mae_all_recomputed": 0.0,
+        "sz_mae_recorded": 0.0
+      },
+      "frag4_chi32_ideal": {
+        "occ_mae_recorded": 0.0844,
+        "occ_tot_mae_recomputed": 0.0844,
+        "status": "PASS",
+        "sz_mae_all_recomputed": 0.2644,
+        "sz_mae_recorded": 0.2644
+      },
+      "frag4_chi64_ideal": {
+        "occ_mae_recorded": 0.0417,
+        "occ_tot_mae_recomputed": 0.0417,
+        "status": "PASS",
+        "sz_mae_all_recomputed": 0.0447,
+        "sz_mae_recorded": 0.0447
+      },
+      "frag4_chi64_noisy": {
+        "occ_mae_recorded": 0.0489,
+        "occ_tot_mae_recomputed": 0.0489,
+        "status": "PASS",
+        "sz_mae_all_recomputed": 0.1728,
+        "sz_mae_recorded": 0.1728
+      },
+      "lucj_chi64_ideal": {
+        "occ_mae_recorded": 0.195,
+        "occ_tot_mae_recomputed": 0.195,
+        "status": "PASS",
+        "sz_mae_all_recomputed": 1.36,
+        "sz_mae_recorded": 1.36
+      },
+      "qre_chi64_ideal": {
+        "occ_mae_recorded": 0.2005,
+        "occ_tot_mae_recomputed": 0.2005,
+        "status": "PASS",
+        "sz_mae_all_recomputed": 2.7369,
+        "sz_mae_recorded": 2.7369
+      }
+    },
+    "local_npz_files_verified": 6,
+    "npz_checks": {
+      "frag4_chi128_ideal": {
+        "frag_mean_elec": [
+          13.93,
+          13.06,
+          13.11,
+          13.9
+        ],
+        "inferred_pairing": "12_34",
+        "joint_in_sector": 100,
+        "n_shots": 100,
+        "pair_scores": {
+          "12_34": 8.185,
+          "13_24": -8.2625,
+          "14_23": -8.57
+        },
+        "path": "C:\\Users\\monitsharma\\.gemini\\antigravity\\worktrees\\cc153dac-38e8-4e1d-a557-fb29e1bf24a2\\swarm-fe4s4-13e1220d\\results\\fe4s4_swarm\\helios_2e_m3\\samples_frag4_chi128_ideal_Helios-2E.npz",
+        "sha256": "106053c30c36f2cf14056d407157882d3f8e9f6c31528a6dcd5e776367aab37d",
+        "status": "PASS",
+        "unique_alpha": 75,
+        "unique_beta": 68
+      },
+      "frag4_chi32_ideal": {
+        "frag_mean_elec": [
+          13.8,
+          13.0,
+          13.15,
+          14.05
+        ],
+        "inferred_pairing": "12_34",
+        "joint_in_sector": 20,
+        "n_shots": 20,
+        "pair_scores": {
+          "12_34": 7.7,
+          "13_24": -7.7875,
+          "14_23": -7.9875
+        },
+        "path": "C:\\Users\\monitsharma\\.gemini\\antigravity\\worktrees\\cc153dac-38e8-4e1d-a557-fb29e1bf24a2\\swarm-fe4s4-13e1220d\\results\\fe4s4_swarm\\helios_2e_m3\\samples_frag4_chi32_ideal_Helios-2E.npz",
+        "sha256": "bff56f032ecbd3d4df6bfb214a627d167af4a30e74f4547791ea11cc79c8800a",
+        "status": "PASS",
+        "unique_alpha": 19,
+        "unique_beta": 17
+      },
+      "frag4_chi64_ideal": {
+        "frag_mean_elec": [
+          14.01,
+          13.16,
+          13.0,
+          13.83
+        ],
+        "inferred_pairing": "12_34",
+        "joint_in_sector": 100,
+        "n_shots": 100,
+        "pair_scores": {
+          "12_34": 8.2225,
+          "13_24": -8.3075,
+          "14_23": -8.57
+        },
+        "path": "C:\\Users\\monitsharma\\.gemini\\antigravity\\worktrees\\cc153dac-38e8-4e1d-a557-fb29e1bf24a2\\swarm-fe4s4-13e1220d\\results\\fe4s4_swarm\\helios_2e_m3\\samples_frag4_chi64_ideal_Helios-2E.npz",
+        "sha256": "817441004f0ca06a79a6f6e8df9275b727c180d0f04dd3b3fc30c30d9de789e0",
+        "status": "PASS",
+        "unique_alpha": 66,
+        "unique_beta": 77
+      },
+      "frag4_chi64_noisy": {
+        "frag_mean_elec": [
+          13.9865,
+          13.2162,
+          12.9459,
+          13.8514
+        ],
+        "inferred_pairing": "12_34",
+        "joint_in_sector": 74,
+        "n_shots": 100,
+        "pair_scores": {
+          "12_34": 8.5338,
+          "13_24": -8.6014,
+          "14_23": -8.9223
+        },
+        "path": "C:\\Users\\monitsharma\\.gemini\\antigravity\\worktrees\\cc153dac-38e8-4e1d-a557-fb29e1bf24a2\\swarm-fe4s4-13e1220d\\results\\fe4s4_swarm\\helios_2e_m3\\samples_frag4_chi64_noisy_Helios-2E.npz",
+        "sha256": "ce53d4132bf2690dcfed042ca81ec84d82944b5e2e4378c016c104468c2daa38",
+        "status": "PASS",
+        "unique_alpha": 46,
+        "unique_beta": 52
+      },
+      "lucj_chi64_ideal": {
+        "frag_mean_elec": [
+          13.39,
+          13.56,
+          13.58,
+          13.47
+        ],
+        "inferred_pairing": "12_34",
+        "joint_in_sector": 100,
+        "n_shots": 100,
+        "pair_scores": {
+          "12_34": 5.3975,
+          "13_24": -5.6125,
+          "14_23": -5.78
+        },
+        "path": "C:\\Users\\monitsharma\\.gemini\\antigravity\\worktrees\\cc153dac-38e8-4e1d-a557-fb29e1bf24a2\\swarm-fe4s4-13e1220d\\results\\fe4s4_swarm\\helios_2e_m3\\samples_lucj_chi64_ideal_Helios-2E.npz",
+        "sha256": "8fd72f76fc43dd8cf3ad664288a80d568d97c5cd56675e0c52901bc2adef44ff",
+        "status": "PASS",
+        "unique_alpha": 90,
+        "unique_beta": 87
+      },
+      "qre_chi64_ideal": {
+        "frag_mean_elec": [
+          13.4737,
+          13.6447,
+          13.6711,
+          13.2105
+        ],
+        "inferred_pairing": "12_34",
+        "joint_in_sector": 76,
+        "n_shots": 100,
+        "pair_scores": {
+          "12_34": 2.5099,
+          "13_24": -2.6612,
+          "14_23": -3.2237
+        },
+        "path": "C:\\Users\\monitsharma\\.gemini\\antigravity\\worktrees\\cc153dac-38e8-4e1d-a557-fb29e1bf24a2\\swarm-fe4s4-13e1220d\\results\\fe4s4_swarm\\helios_2e_m3\\samples_qre_chi64_ideal_Helios-2E.npz",
+        "sha256": "a0f00fb0c916fd5d71ad78194d3079c319fe189ddfb5ed7a80dd1cc4960348a1",
+        "status": "PASS",
+        "unique_alpha": 76,
+        "unique_beta": 75
+      }
+    }
+  },
+  "schema_version": 1,
+  "timestamp_utc": "2026-11-27T11:10:14.960357+00:00",
+  "tool": "results/audits/verify_fe4s4_m3a_helios2e.py",
+  "worktree": "C:\\Users\\monitsharma\\.gemini\\antigravity\\worktrees\\cc153dac-38e8-4e1d-a557-fb29e1bf24a2\\swarm-fe4s4-13e1220d"
+}
