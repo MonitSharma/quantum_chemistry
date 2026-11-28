@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "timestamp_utc": "2026-11-27T05:36:22.342540+00:00",
+  "manifest": "/home/hclau/swarm_runs/n2/m3_teachers/manifests/n2_1-50_d2h_no_dmrg_M5000_teacher.json",
+  "manifest_sha256": "e18c2b1c42f0cc230c9730c0d2ea43540c1a9ce7e189b4216345026096b77edb",
+  "name": "n2_1-50_d2h_no_dmrg_M5000_teacher",
+  "lane": "oracle",
+  "norb": 28,
+  "nelec": [
+    7,
+    7
+  ],
+  "fcidump_sha256": "947a5413ab8b223e680bfbe5fe139411b5a1d83324921cd1939fe188beec3516",
+  "support_dimension": 34994,
+  "support_spin_closed": true,
+  "replay_energy_eh": -109.11645033271851,
+  "recorded_energy_eh": -109.11645033271851,
+  "delta_energy_eh": 0.0,
+  "replay_s2": 4.879240554734108e-18,
+  "replay_physical_residual_eh": 8.14186487230025e-09,
+  "checks": {
+    "hash_and_schema": true,
+    "orthogonality": true,
+    "unit_norm": true,
+    "energy_match": true,
+    "singlet_s2": true,
+    "physical_residual": true,
+    "spin_closed": true
+  },
+  "passed": true,
+  "tolerances": {
+    "energy_eh": 1e-08,
+    "s2": 1e-05,
+    "residual_eh": 1e-07
+  },
+  "wall_s": 151.367
+}

@@ -1,0 +1,60 @@
+{
+  "schema": "teacher-package/1",
+  "name": "n2_1-50_d2h_no_dmrg_M5000_teacher",
+  "lane": "oracle",
+  "source_format": "sparse_npz",
+  "source": "/home/hclau/swarm_runs/n2/m3_teachers/states/n2_1-50_d2h_no_dmrg_M5000_teacher.npz",
+  "source_sha256": "3d636ce3510b05dd69465da537903e08e316d0a3129f6fe69d1477f437581525",
+  "basis": null,
+  "basis_sha256": null,
+  "basis_identity": {
+    "schema": "orbital-basis/1",
+    "source_fcidump_sha256": "947a5413ab8b223e680bfbe5fe139411b5a1d83324921cd1939fe188beec3516",
+    "transformation_sha256": "171105fbcf318dcf38031932efd80691208b0544b0dfdd67e4804b0104154030",
+    "norb": 28,
+    "nelec": [
+      7,
+      7
+    ],
+    "encoding": "pyscf-alpha-first/lsb-orbital/1",
+    "id": "807b054e37358dc9250c89e68b3cf1c0b38216e4b3e06f4f58956206b341cf80"
+  },
+  "fcidump": "/home/hclau/quantum_chemistry_main/benchmarks/hamiltonians/qat_n2_ccpvdz/n2_1-50_14e_28o.fcidump",
+  "fcidump_sha256": "947a5413ab8b223e680bfbe5fe139411b5a1d83324921cd1939fe188beec3516",
+  "norb": 28,
+  "nelec": [
+    7,
+    7
+  ],
+  "encoding": {
+    "string_bit": "bit p set = spatial orbital p occupied",
+    "qubit_order": "alpha p -> qubit p; beta p -> qubit norb+p",
+    "grid": "sparse paired occupations (alpha[k], beta[k]) with signed amplitude x[k]",
+    "sign_convention": "PySCF: alpha creators left of beta, ascending orbital order",
+    "orbitals": "fcidump rotated by U: h' = U^T h U"
+  },
+  "recorded": {
+    "energy_eh": -109.11645033271851,
+    "s2": 4.879240554734108e-18,
+    "physical_residual_eh": 8.14186487230025e-09,
+    "dimension": 34994,
+    "spin_closed": true,
+    "nnz": 5142164,
+    "geometry_angstrom": 1.5,
+    "dmrg_source_run": "/home/hclau/quantum_chemistry_main/results/n2_refined_no_20261006T104146Z/R1-50",
+    "dmrg_bond_dim": 5000,
+    "dmrg_replayed_energy_eh": -109.12856287827496,
+    "csf_cutoff": 0.0001,
+    "n_csf_extracted": 38671,
+    "csf_extracted_weight": 0.9995959031633627,
+    "n_patterns_found": 21090,
+    "n_patterns_kept": 2724,
+    "kept_csf_weight": 0.9979302524971124,
+    "delta_from_dmrg_eh": 0.01211254555644814,
+    "export_wall_s": 647.655,
+    "csf_extract_wall_s": 460.097,
+    "peak_rss_gib": 0.59
+  },
+  "notes": "N2 R=1.50A WP0.1 oracle teacher extracted from replayed SU(2) DMRG M=5000 MPS via CSF spatial patterns, spin-completed to 34994 determinants, and solved exactly on the pinned QAT FCIDUMP rotated by certified orthogonal U (U_qat_to_refined_no).",
+  "generated_utc": "2026-11-27T05:33:39.988240+00:00"
+}

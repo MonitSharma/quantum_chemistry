@@ -1,0 +1,60 @@
+{
+  "schema_version": 2,
+  "timestamp_utc": "2026-11-27T05:04:43.691674+00:00",
+  "name": "n2_lucj_r0_1-50_sc",
+  "project_name": "n2-swarm-helios2e",
+  "system_name": "Helios-2SC",
+  "qpu_submitted": false,
+  "backend_config": {
+    "type": "HeliosConfig",
+    "system_name": "Helios-2SC",
+    "emulator_config": {
+      "n_qubits": null,
+      "simulator": {
+        "type": "MatrixProductStateSimulator",
+        "seed": null,
+        "backend": "auto",
+        "precision": 64,
+        "chi": 64,
+        "truncation_fidelity": null,
+        "zero_threshold": null
+      },
+      "error_model": {
+        "type": "NoErrorModel",
+        "seed": null
+      },
+      "runtime": {
+        "type": "HeliosRuntime",
+        "seed": null
+      }
+    },
+    "max_cost": null,
+    "attempt_batching": false,
+    "batch_id": null,
+    "max_batch_cost": null,
+    "options": null
+  },
+  "mps_chi": 64,
+  "noisy_simulation": false,
+  "n_shots_requested": 200,
+  "max_cost_cap": 500,
+  "job_cost_hqc": 96.0,
+  "execute_job_id": "2edd20fe-8f0b-4fe3-a994-03b7251f368c",
+  "job_status": "JobStatusEnum.COMPLETED",
+  "raw_circuit": {
+    "n_qubits": 56,
+    "n_gates": 270,
+    "n_2q_gates": 136,
+    "depth": 54,
+    "qasm_sha256": "019b6823617a544d2b5f85226e85f209ffb8b83bc8784026079f9fe976e4c65b"
+  },
+  "rebased_circuit": {
+    "n_qubits": 56,
+    "n_gates": 270,
+    "n_2q_gates": 136,
+    "depth": 54,
+    "qir_bitcode_sha256": "dc3a392008b80482af2a5cab7c3e060fe1b8c0b94271b10e3ed0b5a36f935d01"
+  },
+  "status": "SYNTAX_CHECK_PASSED",
+  "wall_s": 4.177
+}
