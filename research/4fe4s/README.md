@@ -23,7 +23,7 @@ results, including the zero-HQC no-sample selection at d = 65,536; purple: publi
 
 ![4Fe-4S COO compression and 72-qubit Helios-2E benchmark](figures/current/fe4s4_coo_and_helios2e_72q.png)
 
-*Core-Optimized Orbitals (`COO+PT2` to d = 10.24M, 10×–16× compression over P2b) and 72-qubit `Helios-2E` (`QSystemErrorModel` achieves **74.0% `(27,27)` sector survival = 7,872× `ibm_kingston`**, unambiguously recovers `Fe1–Fe2 | Fe3–Fe4`, and beats bit-shuffled noise by +853.6 mEh at K = 512). Reports: [M2b Unbiased 3-Root SA-DMRG Spin-Basin Audit](MILESTONE2B_SPIN_BASIN_AUDIT_REPORT.md) · [M2c COO+PT2](MILESTONE2C_COO_PT2_10M_REPORT.md) · [M3a 72q Helios-2E](hybrid/MILESTONE3_HELIOS2E_SQDMRG_REPORT.md).*
+*Core-Optimized Orbitals (`COO+PT2` to d = 10.24M, 10×–16× compression over P2b) and 72-qubit `Helios-2E` (`QSystemErrorModel` achieves **74.0% `(27,27)` sector survival = 7,872× `ibm_kingston`**, unambiguously recovers `Fe1–Fe2 | Fe3–Fe4`, and beats bit-shuffled noise by +853.6 mEh at K = 512). Extending the unseeded balanced-fragment `12_34` ordering to `M = 2000` reached **`−327.23826068 Eh`** (`<S²> = 1.51×10⁻¹³`, −1.26 mEh below Lane A `M = 2000`, −3.19 mEh below BS-SQD; zero-noise `M = 3000` continuation live on SMU). Reports: [M2b Unbiased 3-Root SA-DMRG Spin-Basin Audit](MILESTONE2B_SPIN_BASIN_AUDIT_REPORT.md) · [M2c COO+PT2](MILESTONE2C_COO_PT2_10M_REPORT.md) · [M3a 72q Helios-2E](hybrid/MILESTONE3_HELIOS2E_SQDMRG_REPORT.md) · [M3b SqDMRG & Balanced-Fragment M=2000](MILESTONE3B_SQDMRG_AND_M2000_REPORT.md).*
 
 ### Public BS-SQD samples and extrapolation (24 November 2026)
 

@@ -1,18 +1,16 @@
 # Swarm Campaign Status Dashboard
 
-**Last updated:** 2026-11-28 16:12 SGT *(Swarm agent polling PAUSED for quota break; all SMU `nohup` jobs running uninterrupted)*  
-**Coordinator:** Parked (waiting for user resume; Claude quota resets `17:12 SGT` today)  
-**Repository HEAD:** Merged `swarm-fe2s2-e1130b84@ee8c337` + `swarm-n2-03280baf@cc65c4f` cleanly into `main` (`validate_project_state.py` PASS)  
+**Last updated:** 2026-11-29 13:08 SGT *(M3b complete & harvested; Flagship `12_34` `M=2000` `-327.238261 Eh` replayed/2-RDM verified & harvested; zero-noise `M=3000` resume `PID 1573396` live on SMU)*  
+**Coordinator:** Active (direct quota-light orchestration; Claude `0%` until Dec 5, Gemini `11%` until Dec 3)  
+**Repository HEAD:** `cf3762f` pushed to `origin/main` (all 3 worker branches merged, 17 SMU-certified `PASS` certificates) + harvesting M3b & Flagship `M=2000`  
 **Quantum Backend Policy:** Quantinuum `Helios-2E` emulator & `Helios-2SC` syntax checker ONLY (`0` real hardware HQC permitted without explicit user authorization after all gates pass).
 
 ## Live Infrastructure & SMU Resource Schedule
 
-| Resource | Live State (2026-11-28 16:12 SGT) | Assigned Owner | Constraints |
+| Resource | Live State (2026-11-29 13:08 SGT) | Assigned Owner | Constraints |
 |---|---|---|---|
-| **SMU `LHC-104-070` RAM** | 503 GiB total, `~243 GiB` available | **Exclusive Heavy Lock: `fe4s4`** | Flagship `PID 393929` (`12_34` `M=2000→3000`, `101 GiB` RSS, already `-327.238060 Eh` on Sweep 3!) |
-| **SMU `LHC-104-070` CPU** | 72 phys / 144 log cores; healthy | **`fe4s4` sole active SMU worker (`nohup`)** | Running unattended during break: `PID 393929` (Flagship `M=2000→3000`), `PID 691874` (`M2a` replay+2-RDM), `PID 3520326` (`M3b` Arm 4) |
-| **NUMA 0–2 (CPUs 0–53)** | Active (`fe4s4` `nohup`) | `fe4s4` (`PID 393929`, `24t`, `--no-cached-contraction`) | Auto-chains `M=2000` polish + replay + 2-RDM → **`M=3000` (`< -327.240 Eh` target)** |
-| **NUMA 3 (CPUs 54–71)** | Active (`fe4s4` `PID 691874`, `8t`) | `fe4s4` (`M2a` `KET_2SITE_M2000` replay + 2-RDM) | Exits cleanly ~16:10–16:20 SGT; ready for `auditor` Batch B upon resume |
+| **SMU `LHC-104-070` RAM** | 503 GiB total, `~334 GiB` available | **Exclusive Heavy Lock: Flagship `12_34` `M=3000` (`PID 1573396`)** | Zero-noise `0.0,0.0,0.0,0.0` resume from intact `Site 18` (`-327.239569 Eh` / `DW=1.79e-5`), `--no-cached-contraction --stack-gib 28 --threads 20 --interleave=all` |
+| **SMU `LHC-104-070` CPU** | 72 phys / 144 log cores | **Sole active SMU job (`PID 1573396`)** | Auto-chains 4 zero-noise `M=3000` sweeps → pre-polish Rayleigh → 4-sweep 1-site polish → fresh replay → exact 2-RDM `<S²>` (targeting `< -327.240 Eh`) |
 | **Quantinuum Nexus (`Helios-2E`)** | All planned 40q, 56q, and 72q `Helios-2E` suites **COMPLETE & CERTIFIED** | `fe2s2` (`2,500` shots / `1,534.18 HQC`), `n2` (`1,600` shots / `949.28 HQC`), `fe4s4` (`520` shots / `354.45 HQC`) | **`0` real QPU submissions** across entire swarm; `4,620` total emulator shots (`2,837.91 HQC`) |
 
 ## Benchmark Scoreboard (vs QAT & Late-2026 Literature)

@@ -299,6 +299,18 @@ def fe4s4_figures(state: dict) -> None:
            label="Server lane A, ER-localized, to M = 3000")
     a.plot(lanes["P2b"]["M"], 1e3 * (np.array(lanes["P2b"]["E"]) - QAT_TRIMCI), "D-", color=GREEN, ms=4.5,
            label="P2b, split-localized natural orbitals")
+    bf_prog = ROOT / "results/fe4s4_swarm/flagship_12_34_m2000/progress.json"
+    bf_rep_p = ROOT / "results/fe4s4_swarm/flagship_12_34_m2000/replay_M2000.json"
+    if bf_prog.exists() and bf_rep_p.exists():
+        bf_lad = [s for s in load(bf_prog)["ladder"] if s.get("discarded_weights")]
+        bf_M = [s["M"] for s in bf_lad]
+        bf_E = [s["energy"] for s in bf_lad]
+        bf_dw = [s["discarded_weights"][-1] for s in bf_lad]
+        bf_rep = load(bf_rep_p)["replay_energy"]
+        a.plot(bf_M, 1e3 * (np.array(bf_E) - QAT_TRIMCI), "P-", color="#005AB5", ms=6, lw=1.8,
+               label="Balanced-fragment 12_34 (P2b NOs, to M = 2000)")
+        lanes["BF12_34"] = dict(M=bf_M, E=bf_E, dw=bf_dw, replay=bf_rep, replay_M=2000,
+                                rss=[s.get("peak_rss_gib") for s in bf_lad], wall=[s.get("wall_s") for s in bf_lad])
     a.plot(lanes["B"]["M"], 1e3 * (np.array(lanes["B"]["E"]) - QAT_TRIMCI), "s-", color=VERMILION, ms=4.5,
            label="Server P1 lane B, occupation-biased start")
     a.annotate(f"{lanes['A']['replay']:.5f} Eh\n(M = {lanes['A']['replay_M']}, replayed)",
@@ -355,6 +367,7 @@ def fe4s4_figures(state: dict) -> None:
                ("P2b split-localized NOs, M = 1,000 (replayed)", lanes["P2b"]["replay"], "pre"),
                ("BS-SQD, IBM + RIKEN 2026, d = 3×10¹⁰ (hybrid)", BS_SQD_4FE, "qnt"),
                ("Server lane A, M = 2,000 (replayed)", m2000, "pre"),
+               ("Balanced-fragment 12_34, M = 2,000 (replayed)", -327.2382606764, "pre"),
                ("BS-SQD paper's DMRG, D = 4,000", BS_SQD_DMRG, "lit"),
                ("Server lane A, M = 3,000 (replayed)", lanes["A"]["replay"], "best")] + \
               [(n, ev, "lit") for n, ev in LIT_FINITE[1:]] + [(LIT_FINITE[0][0], LIT_FINITE[0][1], "lit")]
