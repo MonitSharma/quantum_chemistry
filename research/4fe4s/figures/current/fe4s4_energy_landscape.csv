@@ -14,8 +14,9 @@ entry,energy_eh,minus_qat_trimci_meh,kind
 "Server lane A, M = 2,000 (replayed)",-327.2369973765813,-61.99737658130289,pre
 "Balanced-fragment 12_34, M = 2,000 (replayed)",-327.2382606764,-63.260676399977456,pre
 "BS-SQD paper's DMRG, D = 4,000",-327.2393952,-64.39519999997856,lit
-"Server lane A, M = 3,000 (replayed)",-327.2395754389691,-64.57543896908646,best
+"Server lane A, M = 3,000 (replayed)",-327.2395754389691,-64.57543896908646,pre
 "Li–Chan DMRG, D = 4,000",-327.2396369,-64.63689999998223,lit
+"Balanced-fragment 12_34, M = 3,000 (certified)",-327.24004449465826,-65.04449465825246,best
 "TrimCI+COO, 5.1×10⁹ det. (BS1)",-327.242156,-67.15600000001132,lit
 "GPU SU(2)-DMRG, D = 12,288",-327.24466,-69.65999999999894,lit
 "EMO-DMRG, D = 20,000 (BS3)",-327.247036,-72.03599999996868,lit

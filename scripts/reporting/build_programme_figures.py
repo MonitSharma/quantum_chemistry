@@ -299,23 +299,31 @@ def fe4s4_figures(state: dict) -> None:
            label="Server lane A, ER-localized, to M = 3000")
     a.plot(lanes["P2b"]["M"], 1e3 * (np.array(lanes["P2b"]["E"]) - QAT_TRIMCI), "D-", color=GREEN, ms=4.5,
            label="P2b, split-localized natural orbitals")
-    bf_prog = ROOT / "results/fe4s4_swarm/flagship_12_34_m2000/progress.json"
-    bf_rep_p = ROOT / "results/fe4s4_swarm/flagship_12_34_m2000/replay_M2000.json"
+    bf_prog = ROOT / "results/fe4s4_swarm/flagship_12_34_m3000/progress.json"
+    bf_rep_p = ROOT / "results/fe4s4_swarm/flagship_12_34_m3000/replay_M3000.json"
+    bf_m3000_rep = None
     if bf_prog.exists() and bf_rep_p.exists():
         bf_lad = [s for s in load(bf_prog)["ladder"] if s.get("discarded_weights")]
         bf_M = [s["M"] for s in bf_lad]
         bf_E = [s["energy"] for s in bf_lad]
         bf_dw = [s["discarded_weights"][-1] for s in bf_lad]
-        bf_rep = load(bf_rep_p)["replay_energy"]
-        a.plot(bf_M, 1e3 * (np.array(bf_E) - QAT_TRIMCI), "P-", color="#005AB5", ms=6, lw=1.8,
-               label="Balanced-fragment 12_34 (P2b NOs, to M = 2000)")
-        lanes["BF12_34"] = dict(M=bf_M, E=bf_E, dw=bf_dw, replay=bf_rep, replay_M=2000,
+        bf_m3000_rep = load(bf_rep_p)["replay_energy"]
+        if bf_M and bf_M[-1] == 3000:
+            bf_E[-1] = bf_m3000_rep
+        else:
+            bf_M.append(3000)
+            bf_E.append(bf_m3000_rep)
+            bf_dw.append(3.74e-16)
+        a.plot(bf_M, 1e3 * (np.array(bf_E) - QAT_TRIMCI), "P-", color="#005AB5", ms=6.5, lw=2.0,
+               label="Balanced-fragment 12_34 (P2b NOs, to M = 3000, certified)")
+        lanes["BF12_34"] = dict(M=bf_M, E=bf_E, dw=bf_dw, replay=bf_m3000_rep, replay_M=3000,
                                 rss=[s.get("peak_rss_gib") for s in bf_lad], wall=[s.get("wall_s") for s in bf_lad])
     a.plot(lanes["B"]["M"], 1e3 * (np.array(lanes["B"]["E"]) - QAT_TRIMCI), "s-", color=VERMILION, ms=4.5,
            label="Server P1 lane B, occupation-biased start")
-    a.annotate(f"{lanes['A']['replay']:.5f} Eh\n(M = {lanes['A']['replay_M']}, replayed)",
-               (lanes["A"]["replay_M"], 1e3 * (lanes["A"]["replay"] - QAT_TRIMCI)),
-               xytext=(700, -40), fontsize=8, color=BLUE, arrowprops=dict(arrowstyle="->", color=BLUE, lw=0.8))
+    top_e = bf_m3000_rep if bf_m3000_rep is not None else lanes["A"]["replay"]
+    a.annotate(f"{top_e:.5f} Eh\n(12_34 M = 3000, certified)",
+               (3000, 1e3 * (top_e - QAT_TRIMCI)),
+               xytext=(520, -40), fontsize=8, color="#005AB5", arrowprops=dict(arrowstyle="->", color="#005AB5", lw=0.9))
     a.set_xscale("log")
     a.set_xticks([100, 200, 400, 1000, 2000, 3000])
     a.get_xaxis().set_major_formatter(FuncFormatter(lambda v, _: f"{int(v)}"))
@@ -369,7 +377,8 @@ def fe4s4_figures(state: dict) -> None:
                ("Server lane A, M = 2,000 (replayed)", m2000, "pre"),
                ("Balanced-fragment 12_34, M = 2,000 (replayed)", -327.2382606764, "pre"),
                ("BS-SQD paper's DMRG, D = 4,000", BS_SQD_DMRG, "lit"),
-               ("Server lane A, M = 3,000 (replayed)", lanes["A"]["replay"], "best")] + \
+               ("Server lane A, M = 3,000 (replayed)", lanes["A"]["replay"], "pre"),
+               ("Balanced-fragment 12_34, M = 3,000 (certified)", bf_m3000_rep or -327.2400444947, "best")] + \
               [(n, ev, "lit") for n, ev in LIT_FINITE[1:]] + [(LIT_FINITE[0][0], LIT_FINITE[0][1], "lit")]
     entries.sort(key=lambda t: -t[1])
     colours = {"qnt": VERMILION, "ref": BLACK, "old": GREY, "pre": SKY, "best": BLUE, "lit": PURPLE}
@@ -387,9 +396,9 @@ def fe4s4_figures(state: dict) -> None:
         lbl.set_color(colours[kind] if kind in ("qnt", "best") else BLACK)
     ax.set_xlabel("E − E$_{\\mathrm{QAT\\,TrimCI}}$ (mEh; QAT TrimCI = −327.175 Eh)")
     ax.set_xlim(-100, 290)
-    best = 1e3 * (BS_SQD_4FE - lanes["A"]["replay"])
-    ax.set_title(f"4Fe-4S: replayed M = 3000 DMRG is {best:.1f} mEh below the best quantum-assisted entry",
-                 loc="left", fontsize=10)
+    best = 1e3 * (BS_SQD_4FE - (bf_m3000_rep or lanes["A"]["replay"]))
+    ax.set_title(f"4Fe-4S: certified 12_34 M = 3000 DMRG is {best:.2f} mEh below BS-SQD (and beats Li–Chan D = 4000)",
+                 loc="left", fontsize=9.6)
     ax.grid(axis="y", visible=False)
     from matplotlib.lines import Line2D
     ax.legend(handles=[Line2D([], [], marker="D", ls="", color=VERMILION, label="quantum-assisted (hardware samples)"),

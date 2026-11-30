@@ -1,0 +1,62 @@
+{
+  "certificate_id": "4fe4s_m3c_flagship_12_34_m3000",
+  "system": "[4Fe-4S] CAS(54e,36o) [72q]",
+  "status": "PASS",
+  "certified_utc": "2026-11-30T02:32:11Z",
+  "server_host": "LHC-104-070",
+  "source_run": "/home/hclau/swarm_runs/fe4s4/helios_frag4_12_34_m3000_polish_v2",
+  "fcidump_sha256_lf": "4ef1d5750ddd9896bb418c5cec7ce89df4fe6da92c8ff772d4c5e19d06cd0e53",
+  "rotated_fcidump_sha256": "ba2838015618fd2fc097f40c84046a7b309e49cd501ee4943334ca75e3e39d6f",
+  "method": "SU(2) DMRG M=3000 in P2b split-localized NOs with balanced-fragment 12_34 Fiedler ordering (unseeded occs=None, 1 two-site zero-noise completion sweep + 4 low-RAM one-site polish sweeps)",
+  "bond_dimension": 3000,
+  "source_energy_eh": -327.2400444946589,
+  "replay_energy_eh": -327.24004449465826,
+  "replay_delta_eh": 6.252776074688882e-13,
+  "replay_norm": 1.0000000000000018,
+  "rdm_energy_eh": -327.24004449465923,
+  "rdm_energy_delta_eh": -3.410605131648481e-13,
+  "rdm_trace": 54.000000000000284,
+  "total_S2": 2.955968803064479e-14,
+  "recanonicalized": false,
+  "basin": "Fe1-Fe2|Fe3-Fe4",
+  "ferromagnetic_pairs": [
+    "Fe1-Fe2",
+    "Fe3-Fe4"
+  ],
+  "fe_fe_SS": {
+    "Fe1-Fe2": 3.5947,
+    "Fe1-Fe3": -4.4116,
+    "Fe1-Fe4": -4.5234,
+    "Fe2-Fe3": -4.5598,
+    "Fe2-Fe4": -4.4109,
+    "Fe3-Fe4": 3.596
+  },
+  "site_charge": [
+    6.0694,
+    6.0573,
+    6.0571,
+    6.0682,
+    29.748
+  ],
+  "local_spin": [
+    1.9321,
+    1.94,
+    1.9403,
+    1.9324
+  ],
+  "margins_meh": {
+    "vs_li_chan_D4000": -0.4076,
+    "vs_lane_a_M3000": -0.4691,
+    "vs_12_34_M2000": -1.7838,
+    "vs_bs_sqd_3e10": -4.9685,
+    "vs_hivqe_variational": -64.3119,
+    "vs_qat_trimci": -65.0445,
+    "vs_emo_dmrg_D20000": 6.9915
+  },
+  "real_qpu_hqc": 0,
+  "evidence": [
+    "results/fe4s4_swarm/flagship_12_34_m3000/progress.json",
+    "results/fe4s4_swarm/flagship_12_34_m3000/replay_M3000.json",
+    "results/fe4s4_swarm/flagship_12_34_m3000/spin_M3000.json"
+  ]
+}
