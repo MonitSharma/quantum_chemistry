@@ -142,13 +142,28 @@ Why does published GPU **EMO-DMRG `D = 20,000`** (`-327.247036 Eh`) still sit `6
 
 ---
 
-## 5. Where Quantum Hardware *Is* Worth Running Next (Option 3 Criteria)
+## 5. Phase-2 Quantum Computing Frontier — Tracks A, B, and C
 
-Our results and the 2025–2026 literature converge on a clear boundary: **do not spend paid real-QPU credits on bitstring-sampling ground-state energy optimization** for `[2Fe–2S]`, `N₂`, or `[4Fe–4S]`—classical SU(2) DMRG and compact-orbital SCI already dominate that regime.
+Our results and the 2025–2026 literature converge on a clear boundary: **do not spend paid real-QPU credits on bitstring-sampling ground-state energy optimization** for `[2Fe–2S]`, `N₂`, or `[4Fe–4S]`—classical SU(2) DMRG and compact-orbital SCI already dominate that regime. Instead, we structured our quantum-computing programme into three concrete, scientifically defensible tracks (`research/QUANTUM_TRACKS_ROADMAP.md`):
 
-If we execute **one surgical real-`Helios` hardware experiment (`~250–400 HQC`)**, only two scientifically defensible lanes merit real QPU time:
-1. **72-Qubit `[4Fe–4S]` Spin-Structure Hardware Verification (`~350 HQC`):** Directly verify on real trapped-ion hardware that all-to-all connectivity preserves `~70%` `(27,27)` particle number and reads out the `Fe1–Fe2 | Fe3–Fe4` antiferromagnetic dimer structure (`~7,000×` cleaner than `ibm_kingston`)—framed honestly as a **hardware fidelity & qualitative spin-physics milestone**.
-2. **Coherent Phase-Sensitive Estimators / Real-Time Spin Dynamics:** Execute our certified 40-qubit **zero-ancilla phase-interference mixed estimator** (`228 RZZ + 3 CX`) on real `Helios` to measure coherent overlaps `Re⟨ψ_Q|H|ψ_C⟩`, or open a Phase-2 track on **real-time spin quench dynamics** (`⟨S_z^{(A)}(t) S_z^{(B)}(0)⟩` in `[4Fe–4S]`), where linear entanglement growth in time $t$ creates an exponentially harder barrier for classical DMRG.
+### 5.1 Track A — Surgical Real Quantinuum `Helios-1` Hardware Benchmarks *(Submitted & Queued)*
+Both circuits passed `Helios-1SC` (`target_region="us"`, Nexus project `qchem-track-a-helios1`) and are queued on real 98-qubit $^{137}\text{Ba}^+$ `Helios-1` hardware (`scripts/hardware/harvest_track_a_helios1.py`):
+- **Track A1 (`5f665668-d0e7-480c-a24c-b08e01b357c8`, `331.0 HQC` quote, `500` shots):** 72-qubit `[4Fe–4S]` `frag4_sqdmrg_seed_72q` (`188` 2Q gates) directly measuring `(27,27)` particle-number survival and `Fe1–Fe2 | Fe3–Fe4` dimer spin correlations on real trapped-ion hardware vs. `ibm_kingston`'s `0.0094%`.
+- **Track A2 (`81865ee4-9afe-4f03-8151-628749019d2a`, `318.0 HQC` quote, `500` shots):** 40-qubit `[2Fe–2S]` zero-ancilla phase-interference measurement (`228 RZZ + 3 CX`, upgraded to `S+H` Y-quadrature on `(14,14,15,15)` targeting `2 Im(c_HF^* c_Dk) = +0.1628`, expected `6.81σ` contrast, unitary self-test `5.55 × 10⁻¹⁷`).
+
+### 5.2 Track B — 20-Qubit Ab-Initio `[4Fe–4S]` Real-Time Spin-Quench Dynamics *(4/4 `Helios-2E` Completed)*
+While static ground states obey an area-like entanglement law (making DMRG dominant), **real-time quench dynamics** $e^{-iHt}|\psi(0)\rangle$ drives exponential MPS bond-dimension growth. Extracting the 20-qubit Fe-$3d$ Heisenberg exchange model directly from our pinned QAT `[4Fe–4S]` `p2b_circuit_params.npz` (`S_z = 0` exact sector dim `184,756`), we measured:
+- **Exact classical entanglement wall:** Bipartite entropy across `Fe1–Fe2 | Fe3–Fe4` explodes from **`S_cut = 0.00 → 4.337 nats`** by `t = 6.0` (surpassing the static ground state's `4.057 nats`), pushing minimum MPS bond dimension **`M_req(ε = 10⁻⁴)` from `1 → 744`** (saturating the 10-qubit half-system `2¹⁰ = 1,024` ceiling).
+- **All-to-all noisy `Helios-2E` execution (`QSystemErrorModel`, `chi = 256`, `200` shots/pt, `418.40` emulator HQC, `0` real QPU):** Using exact 3-`ZZPhase` Heisenberg blocks (`err = 5.58 × 10⁻¹⁶`, **zero CNOTs, zero SWAPs**), noisy `Helios-2E` cleanly resolves the complete real-time `Fe1` spin inversion (`+0.50 → +0.334 → -0.005 → -0.388 → -0.388`) out to **`288` native `RZZ` gates** (`t = 4.0`, where `M_req = 541`) while maintaining **`96.0% → 94.5% → 93.5% → 88.6%`** exact $S_z = 0$ symmetry survival and **`MAE = 0.018–0.059`**.
+
+![Track B: 20q 4Fe-4S Real-Time Spin-Quench Dynamics](figures/track_b_fe4s4_spin_quench_dynamics.png)
+
+### 5.3 Track C — Early-FTQC `[[4,2,2]]` Logical vs. Physical Chemistry on Stretched `N₂` *(Stage 1 Completed, `0 HQC`)*
+Using the pinned QAT stretched `N₂` (`R = 2.00 Å`, `SHA-256: 946fa3c8aff8`) 4-orbital triple-bond frontier (`-252.79 mEh` static correlation, `|⟨HF|FCI⟩|² = 0.4444`), we verified exact `[[4,2,2]] × 2` logical encoding ($V_8^\dagger H_{L8} V_8 = H_4$ to **`5.68 × 10⁻¹⁴ Eh`**) and ran exact Kraus-channel Quantum Krylov (`QKSD`, `K = 5`, `dt = 0.75`) sweeps across physical 2Q error rates $p_2$:
+- **Beyond break-even on `Helios-1`:** The logical-vs-physical break-even threshold lies at **`p₂* ≈ 6 × 10⁻³`**. At `Helios-1`'s real spec (`p₂ = 7.9 × 10⁻⁴`, ~7.5× below break-even), symmetry-paired `[5,7|6,8]` `[[4,2,2]]` error detection cuts QKSD error **`3.47×`** (`58.34 → 16.80 mEh`, `53.2%` survival), climbing to **`6.63×`** (`28.98 → 4.37 mEh`, `85.0%` survival) at next-gen `p₂ = 2 × 10⁻⁴`.
+- **Honest chemical-accuracy gap:** Even with `3.47×` beyond-break-even error detection on `Helios-1`, deep Krylov circuits still sit `~10×` above chemical accuracy (`16.8` vs `1.6 mEh`), quantitatively establishing the need for shallower encodings or `~2 × 10⁻⁴` / full QEC gates to cross chemical accuracy logically.
+
+![Track C: Stretched N2 [[4,2,2]] Logical vs Physical QKSD Crossover](figures/track_c_n2_logical_422_crossover.png)
 
 ---
 

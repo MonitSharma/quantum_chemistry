@@ -1,0 +1,235 @@
+{
+  "schema": "track-a-helios1-benchmark/1",
+  "timestamp_utc": "2026-11-30T04:05:21.281748+00:00",
+  "domain": "nexus.quantinuum.sg",
+  "target_region": "us",
+  "project": "qchem-track-a-helios1",
+  "execute_helios1": true,
+  "unitary_identity_errs": {
+    "re": 5.551115123125783e-17,
+    "im": 5.551115123125783e-17
+  },
+  "experiments": {
+    "track_a1_fe4s4_72q": {
+      "params_sha256": "113007e155401814ace8a9ac5757a1ea68fd8aec1a6a56638b113f7991720a52",
+      "qir_meta": {
+        "compiled_n_qubits": 72,
+        "compiled_n_2q_gates": 188,
+        "compiled_depth": 61,
+        "compiled_depth_2q": 24,
+        "compiled_circuit_sha256": "d20c8eb679a1b660e7ed72a694bf0b713f7a4b85d5f8578609605492a5a1c6ff",
+        "qir_bitcode_sha256": "16e33ebbb5fbd46e19b94cd96e7739b3344f58b243d438425a9170826265f147",
+        "qir_bitcode_bytes": 16616
+      },
+      "fragments": [
+        [
+          4,
+          8,
+          9,
+          15,
+          21,
+          23,
+          24,
+          25,
+          29
+        ],
+        [
+          3,
+          5,
+          7,
+          10,
+          16,
+          17,
+          22,
+          27,
+          30
+        ],
+        [
+          0,
+          2,
+          11,
+          13,
+          18,
+          19,
+          26,
+          31,
+          33
+        ],
+        [
+          1,
+          6,
+          12,
+          14,
+          20,
+          28,
+          32,
+          34,
+          35
+        ]
+      ],
+      "occ_a_ref": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        21,
+        22,
+        23,
+        24,
+        25,
+        27,
+        29,
+        30,
+        34
+      ],
+      "occ_b_ref": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        18,
+        19,
+        20,
+        24,
+        26,
+        28,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "syntax_check": {
+        "system_name": "Helios-1SC",
+        "target_region": "us",
+        "targets_hardware_device": false,
+        "job_id": "708af1bc-0607-4dbd-abba-db385a53c44a",
+        "name": "track_a1_sc_20261130T040521Z",
+        "status": "JobStatusEnum.COMPLETED",
+        "error_detail": null,
+        "n_qubits": 72,
+        "n_shots": 500,
+        "max_cost": 500.0,
+        "cost_hqc": 331.0,
+        "wall_s": 14.31,
+        "config_dump": {
+          "type": "HeliosConfig",
+          "system_name": "Helios-1SC",
+          "emulator_config": null,
+          "max_cost": null,
+          "attempt_batching": false,
+          "batch_id": null,
+          "max_batch_cost": null,
+          "options": null
+        }
+      },
+      "submitted_hw_job_id": "5f665668-d0e7-480c-a24c-b08e01b357c8",
+      "helios1_hw": {
+        "system_name": "Helios-1",
+        "target_region": "us",
+        "job_id": "5f665668-d0e7-480c-a24c-b08e01b357c8",
+        "status": "JobStatusEnum.QUEUED",
+        "queue_position": null,
+        "error_detail": null,
+        "cost_hqc": 5.0,
+        "checked_utc": "2026-11-30T07:55:19.687644+00:00"
+      }
+    },
+    "track_a2_fe2s2_40q_im": {
+      "base_qasm_sha256": "93617de9a2ad0ba387b5d90413225c7ed7e362ca9958541dd302a4285e9c54cb",
+      "pair_meta": {
+        "quadrature": "im",
+        "i_alpha_orb": 14,
+        "j_beta_orb": 14,
+        "a_alpha_orb": 15,
+        "b_beta_orb": 15,
+        "qubits": [
+          14,
+          34,
+          15,
+          35
+        ]
+      },
+      "exact_ideal_prediction": {
+        "two_im_cross": 0.16278,
+        "p_plus_ideal": 0.23756,
+        "p_minus_ideal": 0.07478,
+        "expected_snr_500sh": 6.81
+      },
+      "qir_stats": {
+        "n_qubits": 40,
+        "n_bits": 40,
+        "n_gates": 873,
+        "n_2qb_gates": 231,
+        "n_rzz": 228,
+        "n_cx": 3,
+        "depth": 73,
+        "depth_2qb": 33,
+        "qir_sha256": "f7c74394cf9b6e31a87a2fdf805a450980d16ef72c54fedf1b603759b4f0dc1e",
+        "qir_bytes": 15508
+      },
+      "syntax_check": {
+        "system_name": "Helios-1SC",
+        "target_region": "us",
+        "targets_hardware_device": false,
+        "job_id": "6aab935e-ad8f-4a7d-9a34-d7cafb96987a",
+        "name": "track_a2_sc_20261130T040521Z",
+        "status": "JobStatusEnum.COMPLETED",
+        "error_detail": null,
+        "n_qubits": 40,
+        "n_shots": 500,
+        "max_cost": 500.0,
+        "cost_hqc": 318.0,
+        "wall_s": 10.18,
+        "config_dump": {
+          "type": "HeliosConfig",
+          "system_name": "Helios-1SC",
+          "emulator_config": null,
+          "max_cost": null,
+          "attempt_batching": false,
+          "batch_id": null,
+          "max_batch_cost": null,
+          "options": null
+        }
+      },
+      "submitted_hw_job_id": "81865ee4-9afe-4f03-8151-628749019d2a",
+      "helios1_hw": {
+        "system_name": "Helios-1",
+        "target_region": "us",
+        "job_id": "81865ee4-9afe-4f03-8151-628749019d2a",
+        "status": "JobStatusEnum.QUEUED",
+        "queue_position": null,
+        "error_detail": null,
+        "cost_hqc": 5.0,
+        "checked_utc": "2026-11-30T07:55:19.880744+00:00"
+      }
+    }
+  },
+  "last_harvest_check_utc": "2026-11-30T07:55:19.880744+00:00"
+}
