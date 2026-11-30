@@ -11,9 +11,10 @@ directories stay at their original paths.
 | [2Fe–2S] | CAS(30e,20o) | 2.4×10⁸ | −116.60560912042881 Eh exact FCI; deployable COO+Helios-2E singlet −116.60558238 Eh (+26.74 µEh) | [2fe2s/README.md](2fe2s/README.md) |
 | [4Fe–4S] | CAS(54e,36o) | 8.9×10¹⁵ | −327.24004449 Eh, 12_34 DMRG M = 3000, certified (beats Li–Chan D=4000 by −0.41 mEh, BS-SQD by −4.97 mEh) | [4fe4s/README.md](4fe4s/README.md) |
 
-Start with the [4 November 2026 classical closeout](CHECKPOINT_20261104.md): what each classical
-reference is, how far to trust it, the open audit items, and what the quantum programme inherits.
-The [8 October checkpoint](CHECKPOINT_20261008.md) is the reading guide to the campaigns.
+Start with the [**Complete 2026 Research Report (plots, benchmarks & causal audits)**](RESEARCH_REPORT_2026.md)
+and the [Literature & Falsification Ledger](QUANTUM_COMPETITION.md). Historical context lives in
+the [4 November 2026 classical closeout](CHECKPOINT_20261104.md) and the
+[8 October checkpoint](CHECKPOINT_20261008.md).
 
 Every programme folder has the same documents:
 
