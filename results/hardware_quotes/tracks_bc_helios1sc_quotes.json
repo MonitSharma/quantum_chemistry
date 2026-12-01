@@ -1,0 +1,272 @@
+{
+  "schema": "tracks-bc-helios1sc-quotes/1",
+  "timestamp_utc": "2026-12-01T03:06:52.630532+00:00",
+  "real_qpu_submissions": 0,
+  "track_b_quotes": [
+    {
+      "t": 0.8,
+      "n_steps": 1,
+      "qir_stats": {
+        "n_qubits": 20,
+        "n_bits": 20,
+        "n_gates": 371,
+        "n_2qb_gates": 72,
+        "n_rzz": 72,
+        "n_cx": 0,
+        "depth": 55,
+        "depth_2qb": 18,
+        "qir_sha256": "092eea7131047b4ba1d17fe13b977b73d6138e5dd985cf20eaf1f0be4b83acce",
+        "qir_bytes": 7316
+      },
+      "quote_200sh": {
+        "system_name": "Helios-1SC",
+        "target_region": "us",
+        "job_id": "254fd5ad-2308-474b-a20f-a50544cfc0bf",
+        "status": "JobStatusEnum.COMPLETED",
+        "n_qubits": 20,
+        "n_shots": 200,
+        "quoted_helios1_hqc": 50.0,
+        "wall_s": 10.08
+      },
+      "quote_300sh": {
+        "system_name": "Helios-1SC",
+        "target_region": "us",
+        "job_id": "9494f838-9370-4113-ae83-e92671033e0b",
+        "status": "JobStatusEnum.COMPLETED",
+        "n_qubits": 20,
+        "n_shots": 300,
+        "quoted_helios1_hqc": 73.0,
+        "wall_s": 10.73
+      }
+    },
+    {
+      "t": 1.6,
+      "n_steps": 2,
+      "qir_stats": {
+        "n_qubits": 20,
+        "n_bits": 20,
+        "n_gates": 731,
+        "n_2qb_gates": 144,
+        "n_rzz": 144,
+        "n_cx": 0,
+        "depth": 109,
+        "depth_2qb": 36,
+        "qir_sha256": "6f9c571d4a1b64d8484dea40e3b2a80515cde56b76c4a73cd813ebc5986721d6",
+        "qir_bytes": 11200
+      },
+      "quote_200sh": {
+        "system_name": "Helios-1SC",
+        "target_region": "us",
+        "job_id": "93d85da2-ceb4-46f5-83be-9bb7563360a4",
+        "status": "JobStatusEnum.COMPLETED",
+        "n_qubits": 20,
+        "n_shots": 200,
+        "quoted_helios1_hqc": 87.0,
+        "wall_s": 9.69
+      },
+      "quote_300sh": {
+        "system_name": "Helios-1SC",
+        "target_region": "us",
+        "job_id": "29536fdf-e9b2-46d8-947c-899265d25c7f",
+        "status": "JobStatusEnum.COMPLETED",
+        "n_qubits": 20,
+        "n_shots": 300,
+        "quoted_helios1_hqc": 128.0,
+        "wall_s": 11.5
+      }
+    },
+    {
+      "t": 2.5,
+      "n_steps": 3,
+      "qir_stats": {
+        "n_qubits": 20,
+        "n_bits": 20,
+        "n_gates": 1091,
+        "n_2qb_gates": 216,
+        "n_rzz": 216,
+        "n_cx": 0,
+        "depth": 163,
+        "depth_2qb": 54,
+        "qir_sha256": "95ac522cf4847fe69380b285479f728defe232a420a8fba8ebf8b7bd7d0bb8c1",
+        "qir_bytes": 15084
+      },
+      "quote_200sh": {
+        "system_name": "Helios-1SC",
+        "target_region": "us",
+        "job_id": "cb4fb497-68f4-408b-a56e-cb026f90188b",
+        "status": "JobStatusEnum.COMPLETED",
+        "n_qubits": 20,
+        "n_shots": 200,
+        "quoted_helios1_hqc": 123.0,
+        "wall_s": 10.19
+      },
+      "quote_300sh": {
+        "system_name": "Helios-1SC",
+        "target_region": "us",
+        "job_id": "6b79364c-6282-4123-8e76-0d9edb601066",
+        "status": "JobStatusEnum.COMPLETED",
+        "n_qubits": 20,
+        "n_shots": 300,
+        "quoted_helios1_hqc": 182.0,
+        "wall_s": 11.58
+      }
+    },
+    {
+      "t": 4.0,
+      "n_steps": 4,
+      "qir_stats": {
+        "n_qubits": 20,
+        "n_bits": 20,
+        "n_gates": 1451,
+        "n_2qb_gates": 288,
+        "n_rzz": 288,
+        "n_cx": 0,
+        "depth": 217,
+        "depth_2qb": 72,
+        "qir_sha256": "d75cc00ebf5b95dbe6e1802731e1c831fa1cd86bd68b3c397eaff2c29c1e3345",
+        "qir_bytes": 18968
+      },
+      "quote_200sh": {
+        "system_name": "Helios-1SC",
+        "target_region": "us",
+        "job_id": "95c7ad9c-a720-40c5-93d1-63309dec65dd",
+        "status": "JobStatusEnum.COMPLETED",
+        "n_qubits": 20,
+        "n_shots": 200,
+        "quoted_helios1_hqc": 160.0,
+        "wall_s": 9.61
+      },
+      "quote_300sh": {
+        "system_name": "Helios-1SC",
+        "target_region": "us",
+        "job_id": "55217c3d-32ff-4c4c-bfd4-1a9619286976",
+        "status": "JobStatusEnum.COMPLETED",
+        "n_qubits": 20,
+        "n_shots": 300,
+        "quoted_helios1_hqc": 237.0,
+        "wall_s": 10.18
+      }
+    }
+  ],
+  "track_c_quotes": [
+    {
+      "m_steps": 0,
+      "meta": {
+        "n_trotter_steps": 0,
+        "dt": 0.35,
+        "basis": "Z",
+        "logical_physical_state_fidelity": 1.0,
+        "ideal_energy_eh": -108.582809,
+        "ideal_err_vs_fci_meh": 0.5641
+      },
+      "phys_4q_stats": {
+        "n_qubits": 4,
+        "n_bits": 4,
+        "n_gates": 26,
+        "n_2qb_gates": 4,
+        "n_rzz": 4,
+        "n_cx": 0,
+        "depth": 10,
+        "depth_2qb": 2,
+        "qir_sha256": "72666acf801de2bcd3db8f54c4c42f4bdad700a3b2facf36be745d285aa2d5bd",
+        "qir_bytes": 2672
+      },
+      "log_8q_stats": {
+        "n_qubits": 8,
+        "n_bits": 8,
+        "n_gates": 71,
+        "n_2qb_gates": 30,
+        "n_rzz": 0,
+        "n_cx": 30,
+        "depth": 35,
+        "depth_2qb": 23,
+        "qir_sha256": "79cd78a2f2e9e23d3ebe1bbbc27f253992c3052963d70c5ae3aab6756164ec22",
+        "qir_bytes": 3292
+      },
+      "phys_4q_500sh_per_basis": {
+        "system_name": "Helios-1SC",
+        "target_region": "us",
+        "job_id": "14cfad8a-2e7f-459b-9e94-641c99e1b621",
+        "status": "JobStatusEnum.COMPLETED",
+        "n_qubits": 4,
+        "n_shots": 500,
+        "quoted_helios1_hqc": 15.0,
+        "wall_s": 9.17
+      },
+      "log_8q_500sh_per_basis": {
+        "system_name": "Helios-1SC",
+        "target_region": "us",
+        "job_id": "589353b0-c740-4934-b3d2-f6a27f171b68",
+        "status": "JobStatusEnum.COMPLETED",
+        "n_qubits": 8,
+        "n_shots": 500,
+        "quoted_helios1_hqc": 52.0,
+        "wall_s": 11.47
+      },
+      "subtotal_3bases_500sh_hqc": 201.0
+    },
+    {
+      "m_steps": 3,
+      "meta": {
+        "n_trotter_steps": 3,
+        "dt": 0.35,
+        "basis": "Z",
+        "logical_physical_state_fidelity": 1.0,
+        "ideal_energy_eh": -108.581309,
+        "ideal_err_vs_fci_meh": 2.0636
+      },
+      "phys_4q_stats": {
+        "n_qubits": 4,
+        "n_bits": 4,
+        "n_gates": 128,
+        "n_2qb_gates": 31,
+        "n_rzz": 31,
+        "n_cx": 0,
+        "depth": 68,
+        "depth_2qb": 27,
+        "qir_sha256": "dc3cd48cb4fa08785bb5ad6959a4a5bb839bec99951a984d6dec5ae3b18173ad",
+        "qir_bytes": 3868
+      },
+      "log_8q_stats": {
+        "n_qubits": 8,
+        "n_bits": 8,
+        "n_gates": 242,
+        "n_2qb_gates": 119,
+        "n_rzz": 29,
+        "n_cx": 90,
+        "depth": 157,
+        "depth_2qb": 97,
+        "qir_sha256": "d78a2a1dbe86b6e302e9c2043f50d7861a1a3822dc7806e5e0932b9ffc320175",
+        "qir_bytes": 5216
+      },
+      "phys_4q_500sh_per_basis": {
+        "system_name": "Helios-1SC",
+        "target_region": "us",
+        "job_id": "01b7f376-5be1-4fbf-a2f1-0d54b9ea4ee0",
+        "status": "JobStatusEnum.COMPLETED",
+        "n_qubits": 4,
+        "n_shots": 500,
+        "quoted_helios1_hqc": 47.0,
+        "wall_s": 8.6
+      },
+      "log_8q_500sh_per_basis": {
+        "system_name": "Helios-1SC",
+        "target_region": "us",
+        "job_id": "be79692b-fddc-4d03-ae92-6a43b5ba2e97",
+        "status": "JobStatusEnum.COMPLETED",
+        "n_qubits": 8,
+        "n_shots": 500,
+        "quoted_helios1_hqc": 158.0,
+        "wall_s": 11.52
+      },
+      "subtotal_3bases_500sh_hqc": 615.0
+    }
+  ],
+  "track_b_total_200sh_hqc": 420.0,
+  "track_b_total_300sh_hqc": 620.0,
+  "track_c_totals": {
+    "m0_3bases_500sh": 201.0,
+    "m3_3bases_500sh": 615.0
+  },
+  "track_c_both_depths_12jobs_500sh_hqc": 816.0
+}
