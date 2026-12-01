@@ -24,20 +24,22 @@ Verbatim QIRResult v2.1 downloads for both `500`-shot real `Helios-1` jobs split
 
 ---
 
-## Track B — Real-Time Spin Dynamics & Dynamical Correlation Functions *(Stage 1 & 2 Completed — 4/4 `Helios-2E`, 0 Real QPU)*
+## Track B — Real-Time Spin Dynamics & Dynamical Correlation Functions *(COMPLETED — Real `Helios-1` 4/4 `PASS`, `418.40 HQC`)*
 
 - **Exact 20q ab-initio `[4Fe–4S]` quench (`scripts/track_b/exact_20q_fe4s4_spin_quench.py`):** Bipartite entropy across `Fe1–Fe2 | Fe3–Fe4` explodes `S_cut: 0.00 → 4.337 nats` (`> 4.057` static ground state), driving `M_req(ε=10⁻⁴)` from `1 → 744`.
-- **4/4 Noisy `Helios-2E` (`QSystemErrorModel`, `chi=256`, `200` shots/pt, `418.40` emulator HQC, `0` real QPU):** Exact 3-`ZZPhase` Heisenberg compilation (`0 CX, 0 SWAP`, unitary err `5.58 × 10⁻¹⁶`):
-  - `t = 0.8` (`72 RZZ`): `96.0%` `S_z=0` survival, `MAE = 0.0181` (`49.88 HQC`)
-  - `t = 1.6` (`144 RZZ`): `94.5%` `S_z=0` survival, `MAE = 0.0592` (`86.36 HQC`)
-  - `t = 2.5` (`216 RZZ`): `93.5%` `S_z=0` survival, `MAE = 0.0382` (`122.84 HQC`)
-  - `t = 4.0` (`288 RZZ`): `88.6%` `S_z=0` survival, `MAE = 0.0481` (`159.32 HQC`)
-- **Artifacts:** `results/track_b_spin_dynamics/track_b_helios2e_harvested_summary.json`, `research/figures/track_b_fe4s4_spin_quench_dynamics.png`.
+- **Real Quantinuum `Helios-1` (`4/4` completed, `200` exact deduplicated shots/pt, `418.40` real HQC; [`bundle_a_tracks_bc_real_helios1_CERT.md`](../results/audits/bundle_a_tracks_bc_real_helios1_CERT.md)):** Exact 3-`ZZPhase` Heisenberg compilation (`0 CX, 0 SWAP`, unitary err `5.58 × 10⁻¹⁶`):
+  - `t = 0.8` (`72 RZZ`): **`97.5%`** `S_z=0` survival, `MAE = 0.0297` (`49.88 HQC`)
+  - `t = 1.6` (`144 RZZ`): **`89.5%`** `S_z=0` survival, **`MAE = 0.0271`** (`86.36 HQC`)
+  - `t = 2.5` (`216 RZZ`): **`92.0%`** `S_z=0` survival, `MAE = 0.0437` (`122.84 HQC`)
+  - `t = 4.0` (`288 RZZ`): **`88.5%`** `S_z=0` survival, `MAE = 0.0502` (`159.32 HQC`)
+- **Artifacts:** `results/hardware_bundle_a_helios1/bundle_a_helios1_HARVESTED_FINAL.json`, `research/figures/track_b_real_helios1_spin_quench.png`.
 
 ---
 
-## Track C — Early-FTQC Logical vs. Physical Qubit Chemistry on `Helios-1` *(Stage 1 Completed — Exact Kraus, 0 HQC)*
+## Track C — Early-FTQC Logical vs. Physical Qubit Chemistry on `Helios-1` *(COMPLETED — Stage 1 Kraus + Stage 2 Real `Helios-1` 12/12 `PASS`, `817.40 HQC`)*
 
-- **Pinned QAT stretched `N₂` (`R = 2.00 Å`, `946fa3c8aff8`):** 4-orbital strongly correlated core `[5,7|6,8]` (`-252.79 mEh` static correlation, `|⟨HF|FCI⟩|² = 0.4444`); exact `[[4,2,2]] × 2` logical Hamiltonian verified to `5.68 × 10⁻¹⁴ Eh`.
-- **Exact Kraus QKSD (`K=5, dt=0.75`) crossover:** Break-even at `p₂* ≈ 6 × 10⁻³`; at `Helios-1`'s `p₂ = 7.9 × 10⁻⁴`, `[[4,2,2]]` error detection achieves **`3.47×`** error reduction (`58.34 → 16.80 mEh`, `53.2%` survival), growing to **`6.63×`** (`28.98 → 4.37 mEh`, `85.0%` survival) at `p₂ = 2 × 10⁻⁴`.
-- **Artifacts:** `results/track_c_logical_n2/track_c_n2_422_stage1_summary.json`, `research/figures/track_c_n2_logical_422_crossover.png`.
+- **Stage 1 Exact Kraus QKSD (`0 HQC`, `K=5, dt=0.75`):** Pinned QAT stretched `N₂` (`R = 2.00 Å`, `946fa3c8aff8`) `[5,7|6,8]` frontier (`-252.79 mEh` static correlation) shows break-even at `p₂* ≈ 6 × 10⁻³` and `3.47×` idealized mid-circuit QKSD suppression at `p₂ = 7.9 × 10⁻⁴`.
+- **Stage 2 Real Quantinuum `Helios-1` Head-to-Head (`12/12` completed, `500` exact shots/basis, `817.40` real HQC; [`bundle_a_tracks_bc_real_helios1_CERT.md`](../results/audits/bundle_a_tracks_bc_real_helios1_CERT.md)):**
+  - `m = 0` Physical `4q` (`4` 2Q gates): **`+0.78 ± 6.69 mEh`** above exact FCI (**inside `< 1.6 mEh` chemical accuracy!** `99.6%` `N=2` survival).
+  - `m = 3` Logical `[[4,2,2]] × 2` (`119–120` 2Q gates): Free terminal `ZZZZ`/`XXXX`/`YYYY` stabilizer post-selection (`92.8% / 88.0% / 87.4%` survival) removes **`+58.90 mEh`** (`+92.39 → +33.49 mEh`, **`2.76×` error cut**) and gives **`3.09×` lower error per 2Q gate** (`0.262` vs `0.810 mEh/2Q`), while empirically showing that unflagged `3.53×` gate overhead ties physical `4q` (`+29.60 mEh`) until mid-circuit flag checks are added.
+- **Artifacts:** `results/hardware_bundle_a_helios1/bundle_a_physics_audit.json`, `research/figures/track_c_real_helios1_422_n2.png`.

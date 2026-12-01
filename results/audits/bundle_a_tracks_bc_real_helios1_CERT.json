@@ -1,0 +1,45 @@
+{
+  "certificate_id": "bundle_a_tracks_bc_real_helios1_CERT",
+  "verdict": "PASS",
+  "date_utc": "2026-12-01",
+  "backend": "Quantinuum Helios-1 (98q Ba-137)",
+  "nexus_domain": "nexus.quantinuum.sg",
+  "target_region": "us",
+  "nexus_project": "qchem-bundle-a-helios1",
+  "jobs_completed": 16,
+  "jobs_total": 16,
+  "total_real_helios1_hqc": 1235.8,
+  "track_b_hqc": 418.4,
+  "track_c_hqc": 817.4,
+  "chunk_boundary_replays_dropped": 15,
+  "track_b_headline": {
+    "n_qubits": 20,
+    "shots_per_point": 200,
+    "rzz_range": [72, 288],
+    "sz0_survival_pct": [97.5, 89.5, 92.0, 88.5],
+    "mae_ps": [0.0297, 0.0271, 0.0437, 0.0502]
+  },
+  "track_c_headline": {
+    "bond_length_ang": 2.0,
+    "e_fci_eh": -108.583373,
+    "shots_per_basis": 500,
+    "m0_phys_err_meh": 0.781,
+    "m0_log_raw_err_meh": 22.864,
+    "m0_log_ps_err_meh": 16.106,
+    "m3_phys_err_meh": 29.596,
+    "m3_log_raw_err_meh": 92.39,
+    "m3_log_ps_err_meh": 33.49,
+    "m3_postselect_removed_meh": 58.9,
+    "m3_postselect_reduction_x": 2.76,
+    "m3_per_2q_gate_suppression_x": 3.09,
+    "m3_stabilizer_survival": {"Z": 0.928, "X": 0.88, "Y": 0.874}
+  },
+  "source_artifacts": [
+    "results/hardware_bundle_a_helios1/bundle_a_helios1_HARVESTED_FINAL.json",
+    "results/hardware_bundle_a_helios1/bundle_a_physics_audit.json"
+  ],
+  "figures": [
+    "research/figures/track_b_real_helios1_spin_quench.png",
+    "research/figures/track_c_real_helios1_422_n2.png"
+  ]
+}
