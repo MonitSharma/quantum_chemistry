@@ -1,9 +1,9 @@
 # Variational Benchmarks, Causal Attribution, and Quantum-Hardware Audits on Strongly Correlated Chemistry
 
 **Research Report — Complete Verified Programme Synthesis**  
-**Date:** 30 November 2026  
+**Date:** 1 December 2026  
 **Repository:** `https://github.com/MonitSharma/quantum_chemistry` (`main`)  
-**Verification Standard:** 18 independent SMU-certified `PASS` audits (`results/audits/`) · Strict variational upper bounds · Exact Hamiltonian equivalence proofs · **`0` paid real-QPU credits spent** (all quantum emulation on Quantinuum `Helios-2E`)
+**Verification Standard:** 19 independent `PASS` audit certificates (`results/audits/` — 18 Phase-1 SMU classical/emulator certs at `0` real QPU HQC + 1 Phase-2 real Quantinuum `Helios-1` 98-qubit hardware cert at `648.80` real HQC) · Strict variational upper bounds · Exact Hamiltonian equivalence proofs
 
 ---
 
@@ -19,7 +19,7 @@ Our goals were twofold: **(i)** establish independently replayed, spin-verified 
 
 ![Verified Programme Summary Dashboard](figures/programme_summary_dashboard.png)
 
-### Headline Scorecard (All 18 Audits `PASS`, `0` Real QPU HQC)
+### Phase-1 Variational Headline Scorecard (All 18 SMU Audits `PASS`, `0` Real QPU HQC)
 
 | System | Active Space | Best Published Quantum/Hybrid (Variational) | Our Certified Variational Record | Margin vs. Published Quantum | Singlet Purity `⟨S²⟩` | Independent Replay `\|ΔE\|` |
 |---|---|---|---:|---:|---:|---:|
@@ -37,7 +37,7 @@ Our goals were twofold: **(i)** establish independently replayed, spin-verified 
 3. **Unconstrained subspace extrapolations are unreliable:** Applying IBM/RIKEN's Gaussian-in-$\log d$ extrapolation ansatz to exact `[2Fe–2S]` produces `-116.606298 ± 0.73 mEh`—**`0.689 mEh` below exact FCI**, a mathematical impossibility for any variational subspace.
 4. **What *actually* works (Positive Engineering Blueprint):**
    - **Orbital & topology engineering:** Correlation-optimized orbitals (`COO`) compress `[2Fe–2S]` support by **`>2×`** over DMRG natural orbitals and `[4Fe–4S]` PT2 subspaces by **`10×–16×`** over `P2b`. On `[4Fe–4S]`, **balanced-fragment `12_34` Fiedler ordering** with unseeded initialization drops `M = 2000` by `-1.35 mEh` and drives `M = 3000` to **`-327.24004449 Eh`**, beating published Li–Chan `D = 4000` at 25% smaller bond dimension.
-   - **High-fidelity all-to-all hardware & phase-sensitive estimators:** 72-qubit `Helios-2E` achieves **`74.0%`** `(27,27)` particle-number survival (**`7,872×` cleaner than `ibm_kingston`**) and cleanly reads out the `Fe1–Fe2 | Fe3–Fe4` dimer pairing (`+853.6 mEh` over shuffled noise at `K = 512`). On 40-qubit `[2Fe–2S]`, our **zero-ancilla phase-interference mixed estimator** (`228 RZZ + 3 CX`) matches noiseless execution within **`0.45σ`**, demonstrating genuine coherent phase access (`Re⟨ψ_Q|H|ψ_C⟩`) rather than classical bitstring histograms.
+   - **Real 98-qubit $^{137}\text{Ba}^+$ `Helios-1` hardware verification (`648.80` real HQC, `500` exact shots each):** On real `Helios-1` hardware, our 72-qubit `[4Fe–4S]` circuit achieves **`78.80%` (`394/500`)** `(27,27)` particle-number survival (**`8,383×` cleaner than `ibm_kingston`**, outperforming even Quantinuum's own `Helios-2E` noisy emulator at `74.0%`!) and cleanly resolves the `Fe1–Fe2 | Fe3–Fe4` dimer pairing (`+8.57` vs `-8.66`, `-8.93`). On 40-qubit `[2Fe–2S]`, our **zero-ancilla `S+H` Y-quadrature phase-interference estimator** (`228 RZZ + 3 CX`, zero ancillas) achieves a **`5.68σ`** experimental detection of coherent quantum phase interference (`2 Im(c_HF^* c_Dk) = +0.1180 ± 0.0208`, `3.11×` constructive/destructive contrast, `72.5%` raw visibility, **`99.40%`** 20-qubit core spectator survival).
 
 ---
 
@@ -146,10 +146,18 @@ Why does published GPU **EMO-DMRG `D = 20,000`** (`-327.247036 Eh`) still sit `6
 
 Our results and the 2025–2026 literature converge on a clear boundary: **do not spend paid real-QPU credits on bitstring-sampling ground-state energy optimization** for `[2Fe–2S]`, `N₂`, or `[4Fe–4S]`—classical SU(2) DMRG and compact-orbital SCI already dominate that regime. Instead, we structured our quantum-computing programme into three concrete, scientifically defensible tracks (`research/QUANTUM_TRACKS_ROADMAP.md`):
 
-### 5.1 Track A — Surgical Real Quantinuum `Helios-1` Hardware Benchmarks *(Submitted & Queued)*
-Both circuits passed `Helios-1SC` (`target_region="us"`, Nexus project `qchem-track-a-helios1`) and are queued on real 98-qubit $^{137}\text{Ba}^+$ `Helios-1` hardware (`scripts/hardware/harvest_track_a_helios1.py`):
-- **Track A1 (`5f665668-d0e7-480c-a24c-b08e01b357c8`, `331.0 HQC` quote, `500` shots):** 72-qubit `[4Fe–4S]` `frag4_sqdmrg_seed_72q` (`188` 2Q gates) directly measuring `(27,27)` particle-number survival and `Fe1–Fe2 | Fe3–Fe4` dimer spin correlations on real trapped-ion hardware vs. `ibm_kingston`'s `0.0094%`.
-- **Track A2 (`81865ee4-9afe-4f03-8151-628749019d2a`, `318.0 HQC` quote, `500` shots):** 40-qubit `[2Fe–2S]` zero-ancilla phase-interference measurement (`228 RZZ + 3 CX`, upgraded to `S+H` Y-quadrature on `(14,14,15,15)` targeting `2 Im(c_HF^* c_Dk) = +0.1628`, expected `6.81σ` contrast, unitary self-test `5.55 × 10⁻¹⁷`).
+### 5.1 Track A — Surgical Real Quantinuum `Helios-1` Hardware Verification *(COMPLETED — 2/2 `PASS`, `648.80` Real HQC)*
+Both circuits executed on **real 98-qubit $^{137}\text{Ba}^+$ Quantinuum `Helios-1` hardware** (`target_region="us"` via `nexus.quantinuum.sg`, project `qchem-track-a-helios1`, `500` exact deduplicated shots each; verbatim `.tsv.gz` archives + SHA-256 chain certified in [`results/audits/track_a_real_helios1_CERT.md`](../results/audits/track_a_real_helios1_CERT.md)):
+
+- **Track A1 — 72 Real Qubits `[4Fe–4S]` (`5f665668-d0e7-480c-a24c-b08e01b357c8`, `330.90 HQC`, `188` 2Q gates, `depth_2q = 24`):**
+  - **Joint `(27α, 27β)` particle-number survival:** **`78.80%` (`394/500`)** — **`8,383×` cleaner than IBM `ibm_kingston` (`0.0094%`)** and `+4.8` percentage points cleaner than Quantinuum's own `Helios-2E` noisy emulator (`74.0%`). Alpha survival `91.60%` (`458/500`), beta survival `85.80%` (`429/500`).
+  - **Spin structure:** Unambiguously resolves the **`Fe1–Fe2 | Fe3–Fe4`** dimer pairing (`+8.5717` vs `-8.6612` for `13_24` and `-8.9289` for `14_23`), with ferromagnetic intra-dimer `⟨S_z^1 S_z^2⟩ = +4.28`, `⟨S_z^3 S_z^4⟩ = +4.29`, antiferromagnetic cross-dimer `-3.46` to `-5.47`, and fragment electrons `[13.92, 13.08, 13.08, 13.92]` (sum `54.000`).
+- **Track A2 — 40 Real Qubits `[2Fe–2S]` Zero-Ancilla `S+H` Phase Interference (`81865ee4-9afe-4f03-8151-628749019d2a`, `317.90 HQC`, `228 RZZ + 3 CX`, `depth_2q = 33`, zero ancillas):**
+  - **Coherent phase detection:** **`2 Im(c_HF^* c_Dk) = +0.1180 ± 0.0208`** (exact ideal `+0.1628`, **`72.5%`** raw interference visibility after `231` real 2Q gates, `2.15σ` from ideal) — a **`5.68σ` (`> 5σ`) statistically decisive real-hardware detection** of coherent quantum phase interference across 40 qubits with zero ancillas!
+  - **Constructive vs. destructive contrast:** `n_+ = 87/500 (17.40%)` vs `n_- = 28/500 (5.60%)` (**`3.11×` contrast**, matching exact ideal `3.18×`: `23.76%` vs `7.48%`).
+  - **Core stability:** **`99.40%` (`497/500`)** survival across all 20 spectator core qubits over a depth-73 circuit.
+
+![Track A: Real Quantinuum Helios-1 Hardware Verification](figures/track_a_real_helios1_hardware.png)
 
 ### 5.2 Track B — 20-Qubit Ab-Initio `[4Fe–4S]` Real-Time Spin-Quench Dynamics *(4/4 `Helios-2E` Completed)*
 While static ground states obey an area-like entanglement law (making DMRG dominant), **real-time quench dynamics** $e^{-iHt}|\psi(0)\rangle$ drives exponential MPS bond-dimension growth. Extracting the 20-qubit Fe-$3d$ Heisenberg exchange model directly from our pinned QAT `[4Fe–4S]` `p2b_circuit_params.npz` (`S_z = 0` exact sector dim `184,756`), we measured:
@@ -167,11 +175,12 @@ Using the pinned QAT stretched `N₂` (`R = 2.00 Å`, `SHA-256: 946fa3c8aff8`) 4
 
 ---
 
-## 6. Complete Verification Ledger (18 Independent SMU `PASS` Certificates)
+## 6. Complete Verification Ledger (19 Independent `PASS` Certificates)
 
 All certificates and machine-readable JSON receipts live in [`results/audits/`](../results/audits/) and [`results/project_state/CANONICAL_STATUS.json`](../results/project_state/CANONICAL_STATUS.json):
 
-- **`[2Fe–2S]` (6 certificates):** `2fe2s_m1_dmrg_transition_audit_CERT.md`, `2fe2s_m2_helios2e_mps_calibration_CERT.md`, `2fe2s_m3_coo_vs_dmrg_no_CERT.md`, `2fe2s_m4_part_a_honest_ablation_CERT.md`, `2fe2s_m4_part_b1_mixed_estimator_CERT.md`, `2fe2s_m4_part_b2_hybrid_singlet_CERT.md`.
-- **`N₂` 9 Geometries (6 certificates):** `n2_m1_gate1_equivalence_CERT.md`, `n2_m1_remediated_short_bonds_CERT.md`, `n2_m2_full_9geoms_CERT.md`, `n2_m3_wp01_teachers_CERT.md`, `n2_m4_part_a_vgsqd_d2h_coo_CERT.md`, `n2_m4_part_b2_final_9geoms_CERT.md`.
-- **`[4Fe–4S]` (6 certificates):** `4fe4s_m1_bs_sqd_attribution_CERT.md`, `4fe4s_m2b_spin_basin_CERT.md`, `4fe4s_m2c_coo_pt2_CERT.md`, `4fe4s_m3a_helios2e_72q_CERT.md`, `4fe4s_m3a_sci_replay_CERT.md`, **`4fe4s_m3c_flagship_12_34_m3000_CERT.md`**.
+- **`[2Fe–2S]` (6 Phase-1 SMU certificates, `0` real QPU):** `2fe2s_m1_dmrg_transition_audit_CERT.md`, `2fe2s_m2_helios2e_mps_calibration_CERT.md`, `2fe2s_m3_coo_vs_dmrg_no_CERT.md`, `2fe2s_m4_part_a_honest_ablation_CERT.md`, `2fe2s_m4_part_b1_mixed_estimator_CERT.md`, `2fe2s_m4_part_b2_hybrid_singlet_CERT.md`.
+- **`N₂` 9 Geometries (6 Phase-1 SMU certificates, `0` real QPU):** `n2_m1_gate1_equivalence_CERT.md`, `n2_m1_remediated_short_bonds_CERT.md`, `n2_m2_full_9geoms_CERT.md`, `n2_m3_wp01_teachers_CERT.md`, `n2_m4_part_a_vgsqd_d2h_coo_CERT.md`, `n2_m4_part_b2_final_9geoms_CERT.md`.
+- **`[4Fe–4S]` (6 Phase-1 SMU certificates, `0` real QPU):** `4fe4s_m1_bs_sqd_attribution_CERT.md`, `4fe4s_m2b_spin_basin_CERT.md`, `4fe4s_m2c_coo_pt2_CERT.md`, `4fe4s_m3a_helios2e_72q_CERT.md`, `4fe4s_m3a_sci_replay_CERT.md`, **`4fe4s_m3c_flagship_12_34_m3000_CERT.md`**.
+- **Phase-2 Real `Helios-1` Hardware (1 certificate, `648.80` real HQC):** **`track_a_real_helios1_CERT.md`** (72q `[4Fe–4S]` `78.80%` survival = `8,383×` `ibm_kingston` + 40q `[2Fe–2S]` `5.68σ` zero-ancilla phase interference).
 - **Detailed literature & falsification companion:** [`research/QUANTUM_COMPETITION.md`](QUANTUM_COMPETITION.md).

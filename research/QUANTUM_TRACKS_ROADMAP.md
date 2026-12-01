@@ -6,29 +6,21 @@
 
 ---
 
-## Track A — Immediate Surgical `Helios-1` Hardware Validation *(Submitted & Queued — 30 Nov 2026)*
+## Track A — Surgical Real Quantinuum `Helios-1` Hardware Verification *(COMPLETED — 1 Dec 2026, 2/2 `PASS`, `648.80 HQC`)*
 
-Two hardware experiments submitted via `nexus.quantinuum.sg` (`target_region="us"`, Nexus project `qchem-track-a-helios1`), both verified `COMPLETED` on `Helios-1SC` prior to queuing on real **`Helios-1`** (`98` $^{137}\text{Ba}^+$ qubits):
+Both circuits passed `Helios-1SC` and completed on **real 98-qubit $^{137}\text{Ba}^+$ `Helios-1` hardware** (`nexus.quantinuum.sg`, `target_region="us"`, Nexus project `qchem-track-a-helios1`, **`500` exact deduplicated shots each**; verified audit certificate: [`results/audits/track_a_real_helios1_CERT.md`](../results/audits/track_a_real_helios1_CERT.md)):
 
-- **Saved Job Ledger:** `results/hardware_track_a_helios1/latest_submitted_jobs.json`
-- **Harvester Command:** `.venv\Scripts\python.exe scripts/hardware/harvest_track_a_helios1.py`
+- **Saved Harvest & Verbatim Raw Archives:** `results/hardware_track_a_helios1/track_a_helios1_HARVESTED_FINAL.json` (`.tsv.gz` + deduplicated 500-shot `.npz` with SHA-256 hashes)
+- **Offline Deterministic Re-Verifier:** `.venv\Scripts\python.exe scripts/hardware/harvest_track_a_helios1.py --from-archive`
+- **Publication Figure:** `research/figures/track_a_real_helios1_hardware.{png,svg}`
 
-| Track | Circuit / Qubits | `Helios-1SC` Job ID & Quote | Real **`Helios-1`** Job ID (`max_cost`) | Status |
+| Track | Circuit / Qubits | Real **`Helios-1`** Job ID (Actual Cost) | Key Real-Hardware Result (`500` Exact Shots) | Status |
 |---|---|---|---|---|
-| **A1** | 72q `[4Fe–4S]` `frag4_sqdmrg_seed_72q` (`188` 2Q, `qir_sha=16e33ebbb5fb`) | `708af1bc-0607-4dbd-abba-db385a53c44a` (**`331.0 HQC`**, `500` sh) | **`5f665668-d0e7-480c-a24c-b08e01b357c8`** (`420 HQC`) | `QUEUED` |
-| **A2** | 40q `[2Fe–2S]` Zero-Ancilla `S+H` Y-quadrature (`228 RZZ + 3 CX`, `qir_sha=f7c74394cf9b`) | `6aab935e-ad8f-4a7d-9a34-d7cafb96987a` (**`318.0 HQC`**, `500` sh) | **`81865ee4-9afe-4f03-8151-628749019d2a`** (`400 HQC`) | `QUEUED` |
+| **A1** | 72q `[4Fe–4S]` `frag4_sqdmrg_seed_72q` (`188` 2Q, `depth2q=24`) | **`5f665668-d0e7-480c-a24c-b08e01b357c8`** (**`330.90 HQC`**) | **`78.80%` (`394/500`)** `(27,27)` survival = **`8,383×` `ibm_kingston`** (beating even `Helios-2E`'s `74.0%`!); exact **`Fe1–Fe2 \| Fe3–Fe4`** pairing (`+8.57` vs `-8.66`, `-8.93`) | **`COMPLETED & PASS`** |
+| **A2** | 40q `[2Fe–2S]` Zero-Ancilla `S+H` Y-quadrature (`228 RZZ + 3 CX`, `0` ancillas) | **`81865ee4-9afe-4f03-8151-628749019d2a`** (**`317.90 HQC`**) | **`2 Im(c_HF^* c_Dk) = +0.1180 ± 0.0208` (`5.68σ` detection vs zero!)**, `3.11×` contrast (`87/500` vs `28/500`, `72.5%` visibility), **`99.40%`** 20q core survival | **`COMPLETED & PASS`** |
 
-### Track A1: 72-Qubit `[4Fe–4S]` Spin-Structure Hardware Benchmark (`frag4_sqdmrg_seed_72q`)
-- **System:** `[4Fe–4S]` `CAS(54e,36o)` (72 qubits, P2b split-localized NOs, 4 balanced 18-qubit Fe+S fragments).
-- **Emulator baseline (`4fe4s_m3a_helios2e_72q_CERT.md`):** `74.0%` `(27,27)` particle-number survival (`7,872×` cleaner than `ibm_kingston`'s `0.0094%`), clean `Fe1–Fe2 | Fe3–Fe4` recovery (`+8.534`), `-853.6 mEh` below bit-shuffled noise at `K=512`.
-- **Measured HQC rate:** `70.18 HQC` per `100` shots (~`210 HQC` for `300` shots; ~`350 HQC` for `500` shots).
-- **Scientific deliverable:** Direct trapped-ion vs. superconducting 72-qubit hardware fidelity & antiferromagnetic spin-basin readout on the canonical `[4Fe–4S]` cubane.
-
-### Track A2: 40-Qubit `[2Fe–2S]` Zero-Ancilla Phase-Interference Estimator (`m4_part_b1`)
-- **System:** `[2Fe–2S]` `CAS(30e,20o)` (40 qubits, `228 RZZ + 3 CX + 1 H`, **zero ancillas**, exact unitary identity error `5.55 × 10⁻¹⁷`).
-- **Pre-hardware upgrade:** Select the dominant double excitation $D_k$ in `ucj_L2_gentle` with **maximum `|2 Re(c_HF^* c_Dk)|`** (verified classically + on `Helios-2E` first) so `300–500` real `Helios-1` shots resolve a **`> 5σ` statistically significant quantum phase sign** (rather than a near-zero cross term).
-- **Measured HQC rate:** `98.87 HQC` per `150` shots (~`198 HQC` for `300` shots; ~`330 HQC` for `500` shots).
-- **Scientific deliverable:** First 40-qubit zero-ancilla coherent phase-interference cross-term measurement on `Helios-1`, demonstrating genuine amplitude/phase access beyond `|c_i|²` bitstring histograms.
+### Forensic Parsing Note (Nexus Multi-Chunk Replay Audit)
+Verbatim QIRResult v2.1 downloads for both `500`-shot real `Helios-1` jobs split across `2` `HEADER\tschema_id\tlabeled` chunks (`337 + 164` and `263 + 238`), with `chunk_2[0]` bitwise identical to `chunk_1[0]` (`501` raw shots). Our deterministic parser verifies bitwise equality and drops that single chunk-boundary replay duplicate to recover the exact `500` independent hardware shots.
 
 ---
 

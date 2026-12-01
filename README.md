@@ -17,10 +17,21 @@ hartree (Eh); lower is better.
 recomputed from the written integrals; every replay above agrees with the source to better than
 10⁻¹² Eh. None of these finite-M or finite-space energies is a converged ground-state limit.
 
-**Start here:** [**Complete 2026 Research Report (with all plots & causal audits)**](research/RESEARCH_REPORT_2026.md) ·
+**Start here:** [**Complete 2026 Research Report (with all plots, real `Helios-1` hardware & causal audits)**](research/RESEARCH_REPORT_2026.md) ·
+[Phase-2 Quantum Tracks Roadmap](research/QUANTUM_TRACKS_ROADMAP.md) ·
 [Literature & Falsification Ledger](research/QUANTUM_COMPETITION.md) ·
 [Audit Certificates (`results/audits/`)](results/audits/) ·
 [Swarm Campaign Dashboard](research/SWARM_CAMPAIGN_STATUS.md).
+
+## Phase-2 Real Quantinuum `Helios-1` Hardware & Frontier Tracks
+
+![Track A real Quantinuum Helios-1 hardware verification](research/figures/track_a_real_helios1_hardware.png)
+
+- **Track A — Real 98-Qubit $^{137}\text{Ba}^+$ `Helios-1` Hardware (`648.80 HQC`, `500` exact shots each; [`track_a_real_helios1_CERT.md`](results/audits/track_a_real_helios1_CERT.md)):**
+  - **72q `[4Fe–4S]` (`330.90 HQC`):** **`78.80%` (`394/500`)** joint `(27,27)` survival — **`8,383×` cleaner than `ibm_kingston` (`0.0094%`)** and cleaner than `Helios-2E` (`74.0%`), directly recovering the `Fe1–Fe2 | Fe3–Fe4` dimer pairing (`+8.57` vs `-8.66`, `-8.93`).
+  - **40q `[2Fe–2S]` (`317.90 HQC`, `228 RZZ + 3 CX`, zero ancillas):** **`5.68σ` (`> 5σ`) experimental detection** of coherent quantum phase interference (`2 Im(c_HF^* c_Dk) = +0.1180 ± 0.0208`, `3.11×` contrast, `72.5%` visibility, **`99.40%`** 20q core spectator survival).
+- **Track B — 20q Ab-Initio `[4Fe–4S]` Real-Time Spin-Quench Dynamics (4/4 `Helios-2E`):** Exact bipartite entropy explodes `S_cut: 0.00 → 4.337 nats` (`M_req: 1 → 744`), while all-to-all `Helios-2E` tracks full Fe1 spin inversion out to `288` native `RZZ` gates with `88.6%–96.0%` `S_z=0` survival (`MAE = 0.018–0.059`).
+- **Track C — Early-FTQC `[[4,2,2]]` Logical vs. Physical QKSD on Stretched `N₂` (`R = 2.00 Å`):** Exact Kraus analysis establishes break-even at `p₂* ≈ 6 × 10⁻³` and **`3.47×` beyond-break-even error suppression** at `Helios-1`'s `p₂ = 7.9 × 10⁻⁴` (`6.63×` at `p₂ = 2 × 10⁻⁴`).
 
 ## N₂ dissociation
 

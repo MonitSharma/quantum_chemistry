@@ -154,11 +154,155 @@
         "system_name": "Helios-1",
         "target_region": "us",
         "job_id": "5f665668-d0e7-480c-a24c-b08e01b357c8",
-        "status": "JobStatusEnum.QUEUED",
+        "status": "JobStatusEnum.COMPLETED",
         "queue_position": null,
         "error_detail": null,
-        "cost_hqc": 5.0,
-        "checked_utc": "2026-11-30T07:55:19.687644+00:00"
+        "cost_hqc": 330.90000000160876,
+        "completed_time_utc": "2026-12-01 01:40:15.539502+00:00",
+        "checked_utc": "2026-12-01T02:46:02.478137+00:00"
+      },
+      "parse_meta": {
+        "raw_chunks": 2,
+        "raw_shots_per_chunk": [
+          337,
+          164
+        ],
+        "raw_shots_before_dedup": 501,
+        "chunk_boundary_replay_duplicates_dropped": 1,
+        "total_shots_parsed": 500,
+        "raw_entries_dedup": 36000,
+        "unique_bitstrings": 476
+      },
+      "raw_tsv_gz": "results/hardware_track_a_helios1/track_a1_fe4s4_72q_helios1_raw_20261201T024601Z.tsv.gz",
+      "raw_tsv_gz_sha256": "1f9726205910f15da759d19c925e946d63548e15479b9feb4f8bb570fc12471c",
+      "raw_shots_npz": "results/hardware_track_a_helios1/track_a1_fe4s4_72q_helios1_500shots_dedup.npz",
+      "raw_shots_sha256": "2f4f5e8fe2997855745d018e149b01cf310b5e5f56d8bfa9312093d0a344a097",
+      "physics": {
+        "total_shots": 500,
+        "unique_bitstrings": 476,
+        "shots_alpha_in_sector": 458,
+        "shots_beta_in_sector": 429,
+        "shots_joint_in_sector": 394,
+        "joint_in_sector_frac": 0.788,
+        "unique_alpha_in_sector": 188,
+        "unique_beta_in_sector": 186,
+        "mean_rank_a_in_sector": 1.763959390862944,
+        "mean_rank_b_in_sector": 1.8172588832487309,
+        "occ_a_avg": [
+          0.71574,
+          0.69797,
+          0.81218,
+          1.0,
+          1.0,
+          0.99492,
+          0.85025,
+          0.99239,
+          1.0,
+          1.0,
+          0.92386,
+          0.89086,
+          0.79949,
+          0.90609,
+          0.90609,
+          0.82487,
+          1.0,
+          1.0,
+          0.31726,
+          0.05076,
+          0.08122,
+          1.0,
+          0.98985,
+          0.98477,
+          0.97716,
+          1.0,
+          0.25888,
+          0.98477,
+          0.25635,
+          1.0,
+          1.0,
+          0.09391,
+          0.31726,
+          0.18782,
+          0.98477,
+          0.20051
+        ],
+        "occ_b_avg": [
+          1.0,
+          1.0,
+          1.0,
+          0.67259,
+          0.71574,
+          0.84264,
+          0.86802,
+          0.86294,
+          0.91624,
+          0.75635,
+          0.86041,
+          0.88579,
+          0.98731,
+          0.98985,
+          1.0,
+          0.87817,
+          0.36548,
+          0.18274,
+          1.0,
+          1.0,
+          1.0,
+          0.06853,
+          0.25127,
+          0.22335,
+          1.0,
+          0.32995,
+          0.98731,
+          0.08122,
+          0.9797,
+          0.24365,
+          0.07107,
+          0.98731,
+          1.0,
+          1.0,
+          0.99239,
+          1.0
+        ],
+        "frag_mean_elec": [
+          13.9188,
+          13.0761,
+          13.0838,
+          13.9213
+        ],
+        "frag_sz_sz_corr": [
+          [
+            3.4239,
+            4.2792,
+            -4.2437,
+            -3.4594
+          ],
+          [
+            4.2792,
+            5.6079,
+            -5.4695,
+            -4.4175
+          ],
+          [
+            -4.2437,
+            -5.4695,
+            5.4207,
+            4.2925
+          ],
+          [
+            -3.4594,
+            -4.4175,
+            4.2925,
+            3.5844
+          ]
+        ],
+        "pair_scores": {
+          "12_34": 8.5717,
+          "13_24": -8.6612,
+          "14_23": -8.9289
+        },
+        "inferred_pairing": "12_34",
+        "vs_ibm_kingston_survival_ratio": 8383.0
       }
     },
     "track_a2_fe2s2_40q_im": {
@@ -223,13 +367,44 @@
         "system_name": "Helios-1",
         "target_region": "us",
         "job_id": "81865ee4-9afe-4f03-8151-628749019d2a",
-        "status": "JobStatusEnum.QUEUED",
+        "status": "JobStatusEnum.COMPLETED",
         "queue_position": null,
         "error_detail": null,
-        "cost_hqc": 5.0,
-        "checked_utc": "2026-11-30T07:55:19.880744+00:00"
+        "cost_hqc": 317.9000000009142,
+        "completed_time_utc": "2026-12-01 01:51:59.609727+00:00",
+        "checked_utc": "2026-12-01T02:46:03.399857+00:00"
+      },
+      "parse_meta": {
+        "raw_chunks": 2,
+        "raw_shots_per_chunk": [
+          263,
+          238
+        ],
+        "raw_shots_before_dedup": 501,
+        "chunk_boundary_replay_duplicates_dropped": 1,
+        "total_shots_parsed": 500,
+        "raw_entries_dedup": 20000
+      },
+      "raw_tsv_gz": "results/hardware_track_a_helios1/track_a2_fe2s2_40q_im_helios1_raw_20261201T024601Z.tsv.gz",
+      "raw_tsv_gz_sha256": "901ea69741cd98fdeb87585ccc15ab0081251b7293a8ce87d8f224a1d1b80bcf",
+      "raw_shots_npz": "results/hardware_track_a_helios1/track_a2_fe2s2_40q_im_helios1_500shots_dedup.npz",
+      "raw_shots_sha256": "1d46a8225047ad7184caafc6a61cb8c6b9e5550fbb47951aa7cc2eb1d037ba89",
+      "physics": {
+        "n_shots": 500,
+        "n_plus": 87,
+        "n_minus": 28,
+        "p_plus": 0.174,
+        "p_minus": 0.056,
+        "cross_est": 0.118,
+        "cross_se": 0.020788265920946847,
+        "z_vs_zero_sigma": 5.676279130194301,
+        "ratio_plus_over_minus": 3.107142857142857,
+        "core_spectator_survival_frac": 0.994,
+        "ideal_prediction": 0.16278,
+        "z_vs_ideal_sigma": 2.154
       }
     }
   },
-  "last_harvest_check_utc": "2026-11-30T07:55:19.880744+00:00"
+  "last_harvest_check_utc": "2026-12-01T02:50:17.303277+00:00",
+  "total_real_helios1_hqc": 648.8
 }

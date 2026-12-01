@@ -1,0 +1,61 @@
+{
+  "certificate_id": "track_a_real_helios1_CERT",
+  "verdict": "PASS",
+  "date_utc": "2026-12-01",
+  "backend": "Quantinuum Helios-1 (98q Ba-137)",
+  "nexus_domain": "nexus.quantinuum.sg",
+  "target_region": "us",
+  "nexus_project": "qchem-track-a-helios1",
+  "total_real_helios1_hqc": 648.8,
+  "forensic_dedup_note": "Both 500-shot raw QIR v2.1 TSV downloads contained 2 chunks with chunk_2[0] bitwise identical to chunk_1[0] (501 raw -> 500 exact independent shots after verified deduplication).",
+  "experiments": {
+    "track_a1_fe4s4_72q": {
+      "job_id": "5f665668-d0e7-480c-a24c-b08e01b357c8",
+      "syntax_check_job_id": "708af1bc-0607-4dbd-abba-db385a53c44a",
+      "completed_time_utc": "2026-12-01 01:40:15.539502+00:00",
+      "cost_hqc": 330.9,
+      "n_qubits": 72,
+      "n_2q_gates": 188,
+      "depth_2q": 24,
+      "n_shots_exact": 500,
+      "qir_bitcode_sha256": "16e33ebbb5fbd46e19b94cd96e7739b3344f58b243d438425a9170826265f147",
+      "raw_tsv_gz_sha256": "1f9726205910f15da759d19c925e946d63548e15479b9feb4f8bb570fc12471c",
+      "joint_in_sector_shots": 394,
+      "joint_in_sector_frac": 0.788,
+      "vs_ibm_kingston_ratio": 8383.0,
+      "inferred_pairing": "12_34",
+      "pair_scores": {
+        "12_34": 8.5717,
+        "13_24": -8.6612,
+        "14_23": -8.9289
+      }
+    },
+    "track_a2_fe2s2_40q_im": {
+      "job_id": "81865ee4-9afe-4f03-8151-628749019d2a",
+      "syntax_check_job_id": "6aab935e-ad8f-4a7d-9a34-d7cafb96987a",
+      "completed_time_utc": "2026-12-01 01:51:59.609727+00:00",
+      "cost_hqc": 317.9,
+      "n_qubits": 40,
+      "n_2q_gates": 231,
+      "n_rzz": 228,
+      "n_cx": 3,
+      "depth_2q": 33,
+      "n_ancillas": 0,
+      "n_shots_exact": 500,
+      "qir_sha256": "f7c74394cf9b6e31a87a2fdf805a450980d16ef72c54fedf1b603759b4f0dc1e",
+      "raw_tsv_gz_sha256": "901ea69741cd98fdeb87585ccc15ab0081251b7293a8ce87d8f224a1d1b80bcf",
+      "two_im_cross_est": 0.118,
+      "two_im_cross_se": 0.020753794833716557,
+      "two_im_cross_ideal": 0.16278,
+      "visibility_frac": 0.7249,
+      "z_vs_zero_sigma": 5.6857,
+      "z_vs_ideal_sigma": 2.158,
+      "n_plus": 87,
+      "n_minus": 28,
+      "contrast_ratio": 3.1071,
+      "core_spectator_survival_frac": 0.994
+    }
+  },
+  "source_artifact": "results/hardware_track_a_helios1/track_a_helios1_HARVESTED_FINAL.json",
+  "figure": "research/figures/track_a_real_helios1_hardware.png"
+}
