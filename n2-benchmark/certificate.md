@@ -5,13 +5,13 @@
 - **Author:** `@n2`
 - **Claim Lane:** `classical-calibration` | **Quantum Involved:** `False`
 - **Issued (UTC):** `2026-11-28T02:49:07.334480+00:00` by `auditor`
-- **Claim Summary:** N2 cc-pVDZ CAS(14e,28o) [56q] Milestone 2 Full 9-Geometry High-M SU(2) DMRG Classical Record Campaign: Independent SMU read-only fresh-process verification of all 9/9 geometries (M=5000 qat-direct at 0.80/0.90/1.00 A, remediating legacy Oct-6 PySCF AO-rebuild failure n2_m1_u_equivalence_legacy_0p80_1p00_CERT; M=6000 at 1.10-3.00 A).
+- **Claim Summary:** N2 cc-pVDZ CAS(14e,28o) [56q] Milestone 2 Full 9-Geometry High-M SU(2) DMRG Classical Record Campaign: The project used a separate read-only process on the SMU server to check all 9/9 geometries (M=5000 qat-direct at 0.80/0.90/1.00 A, remediating legacy Oct-6 PySCF AO-rebuild failure n2_m1_u_equivalence_legacy_0p80_1p00_CERT; M=6000 at 1.10-3.00 A).
 
 ## Verified Headline Metrics
 
 | Metric | Value |
 |---|---|
-| `geometries_certified_on_smu` | `9 / 9 (0.80-3.00 A; completes 100% N2 M1-M4 SMU certification)` |
+| `geometries_checked_by_project` | `9 / 9 (0.80-3.00 A; completes the project checks for N2 M1-M4)` |
 | `source_branch_commit` | `swarm-n2-03280baf@cc65c4f` |
 | `0.80A_M5000_eh` | `-108.6659708433` |
 | `0.90A_M5000_eh` | `-109.0626141866` |
@@ -53,4 +53,4 @@ numactl --cpunodebind=3 --membind=3 nice -n 10 /home/hclau/quantum_chemistry/.ve
 
 ## Auditor Notes
 
-Completes 100% independent SMU full-claim certification of ALL 4 N2 milestones (M1, M2 9/9, M3 9/9, M4 9/9) with 0 defects and 0 real QPU submissions. Branch swarm-n2-03280baf@cc65c4f is cleared for merge into main. Historical legacy FAIL certificate n2_m1_u_equivalence_legacy_0p80_1p00_CERT is preserved unchanged as provenance; all 3 legacy short-bond geometries (0.80, 0.90, 1.00 A) are now independently verified PASS under qat-direct (max|dg2| <= 2.66e-15 Eh).
+Completes the project checks for all 4 N2 milestones (M1, M2 9/9, M3 9/9, M4 9/9) with 0 defects and 0 real QPU submissions. Branch swarm-n2-03280baf@cc65c4f is cleared for merge into main. Historical legacy FAIL certificate n2_m1_u_equivalence_legacy_0p80_1p00_CERT is preserved unchanged as provenance; all 3 legacy short-bond geometries (0.80, 0.90, 1.00 A) are now independently verified PASS under qat-direct (max|dg2| <= 2.66e-15 Eh).
