@@ -91,6 +91,14 @@ the status pages with `python scripts/reporting/build_system_pages.py` and
 `python scripts/certification/generate_readme.py`. Server work follows the
 [access guide](docs/server/SMU_SERVER_ACCESS.md) and [agent instructions](AGENTS.md).
 
+## Cite this repository
+
+Please cite Monit Sharma and Hoong Chuin Lau when using the software, methods, or benchmark results for N₂, [2Fe–2S], or [4Fe–4S]. Include the commit you used so readers can recover the same version.
+
+> Sharma, M., & Lau, H. C. (2026). *Quantum chemistry benchmark programmes* [Research software and benchmark results]. GitHub. [Repository](https://github.com/MonitSharma/quantum_chemistry)
+
+The [project citation file](CITATION.cff) provides machine-readable metadata. For the nine-geometry N₂ dataset, use the [version-specific benchmark citation](https://github.com/MonitSharma/quantum_chemistry/blob/n2/README.md#cite-the-benchmark).
+
 ## Navigation
 
 [Canonical status](results/project_state/CANONICAL_STATUS.json) · [Programme index](research/README.md) · [Reproducibility](REPRODUCIBILITY.md) · [Results index](docs/RESULTS_INDEX.md) · [Shared methods](methods/README.md) · [Scripts](scripts/README.md)
