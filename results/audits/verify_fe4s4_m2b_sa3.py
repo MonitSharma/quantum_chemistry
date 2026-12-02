@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent SMU read-only fresh-process verifier for [4Fe-4S] Milestone 2b (3-Root SA-DMRG Spin-Basin Audit).
+"""Read-only fresh-process project verifier for [4Fe-4S] Milestone 2b (3-Root SA-DMRG Spin-Basin Audit).
 
 Copies retained ROOT_0/1/2 MPS files into a temporary read-only scratch directory (never mutating source
 checkpoints), independently rebuilds the rotated Hamiltonian from the pinned LF FCIDUMP + localized_basis.npz,

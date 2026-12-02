@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent SMU fresh-process verifier for [2Fe-2S] Milestone 4 Part B2 (10M deployable hybrid singlet).
+"""Fresh-process project verifier for [2Fe-2S] Milestone 4 Part B2 (10M deployable hybrid singlet).
 
 Uses only PySCF (pyscf.tools.fcidump, pyscf.fci.direct_spin1, pyscf.fci.spin_op, pyscf.fci.cistring)
 and NumPy — zero imports from worker solver code — to independently verify Gates 1-5 on:

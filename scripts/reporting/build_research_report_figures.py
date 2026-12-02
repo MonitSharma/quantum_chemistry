@@ -1,7 +1,7 @@
 """Generate two publication-grade programme synthesis figures for research/RESEARCH_REPORT_2026.md.
 
-Reads verified values directly from results/project_state/CANONICAL_STATUS.json and harvested
-SMU-certified receipts in results/. Exports high-DPI PNG + SVG into research/figures/.
+Reads verified values directly from results/project_state/CANONICAL_STATUS.json and project
+audit records in results/. Exports high-DPI PNG + SVG into research/figures/.
 """
 from __future__ import annotations
 
@@ -144,7 +144,7 @@ def build_programme_dashboard() -> None:
     ax.grid(axis="y", visible=False)
 
     fig.suptitle(
-        "Verified Programme Summary across All Three QAT Benchmarks (18 SMU-Certified PASS Audits, 0 Paid Real-QPU HQC)",
+        "Verified Programme Summary across All Three QAT Benchmarks (18 project audits passed, 0 Paid Real-QPU HQC)",
         fontsize=11.4, fontweight="bold", y=0.99, color=BLACK,
     )
     fig.tight_layout(rect=[0, 0.02, 1, 0.94])

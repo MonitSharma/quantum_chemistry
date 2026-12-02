@@ -19,7 +19,7 @@ Our goals were twofold: **(i)** establish independently replayed, spin-verified 
 
 ![Verified Programme Summary Dashboard](figures/programme_summary_dashboard.png)
 
-### Phase-1 Variational Headline Scorecard (All 18 SMU Audits `PASS`, `0` Real QPU HQC)
+### Phase-1 Variational Headline Scorecard (All 18 Project Audits `PASS`, `0` Real QPU HQC)
 
 | System | Active Space | Best Published Quantum/Hybrid (Variational) | Our Certified Variational Record | Margin vs. Published Quantum | Singlet Purity `⟨S²⟩` | Independent Replay `\|ΔE\|` |
 |---|---|---|---:|---:|---:|---:|
@@ -47,7 +47,7 @@ Because `[2Fe–2S]` has `240.3M` fixed-$M_s$ determinants, we solved it to **ex
 
 ![2Fe-2S Truth Curve](2fe2s/figures/current/fe2s2_truth_curve.png)
 
-### Key Milestones Completed (4/4 SMU-Certified)
+### Key Milestones Completed (4/4 Project-Verified)
 
 1. **M1 — DMRG 2-Site → 1-Site Transition Audit (`2fe2s_m1_dmrg_transition_audit_CERT.md`):** Closed the historical DMRG transition discrepancy and verified exact singlet convergence against the full-space vector.
 2. **M2 — 40-Qubit `Helios-2E` MPS Calibration (`2fe2s_m2_helios2e_mps_calibration_CERT.md`):** Calibrated Quantinuum's 40-qubit `Helios-2E` `χ = 128` emulator against exact `ffsim` statevector amplitudes, verifying shot distributions and noise fidelity before spending any emulator budget.
@@ -69,7 +69,7 @@ Stretched dinitrogen (`R = 0.80` to `3.00 Å`) tests triple-bond breaking from w
 
 ![N2 Bond Dimension Convergence](n2/figures/current/n2_bond_dimension_convergence.png)
 
-### Key Milestones Completed (4/4 SMU-Certified across All 9/9 Geometries)
+### Key Milestones Completed (4/4 Project-Verified across All 9/9 Geometries)
 
 1. **9/9 Exact Tensor-Level Orthogonal `U` Equivalence (`Gate-1`):** Proved exact algebraic equivalence between our D₂h natural-orbital Hamiltonians and the live QAT FCIDUMPs across all 9 bond lengths (`≤ 6.29 × 10⁻¹³ Eh`; short bonds `0.80–1.00 Å` remediated via `--mode qat-direct` to **`8.88 × 10⁻¹⁶ – 2.66 × 10⁻¹⁵ Eh`**).
 2. **9/9 High-`M` SU(2) DMRG Records (`n2_m2_full_9geoms_CERT.md`):** Ran SU(2) D₂h DMRG to `M = 5000` (`0.80–1.00 Å`) and `M = 6000` (`1.10–3.00 Å`), polished, independently replayed (`max|ΔE| = 2.84 × 10⁻¹⁴ Eh`), and spin-checked (`max|⟨S²⟩| = 6.71 × 10⁻¹⁶`):
@@ -184,9 +184,9 @@ Using the pinned QAT stretched `N₂` (`R = 2.00 Å`, `SHA-256: 946fa3c8aff8`) s
 
 All certificates and machine-readable JSON receipts live in [`results/audits/`](../results/audits/) and [`results/project_state/CANONICAL_STATUS.json`](../results/project_state/CANONICAL_STATUS.json):
 
-- **`[2Fe–2S]` (6 Phase-1 SMU certificates, `0` real QPU):** `2fe2s_m1_dmrg_transition_audit_CERT.md`, `2fe2s_m2_helios2e_mps_calibration_CERT.md`, `2fe2s_m3_coo_vs_dmrg_no_CERT.md`, `2fe2s_m4_part_a_honest_ablation_CERT.md`, `2fe2s_m4_part_b1_mixed_estimator_CERT.md`, `2fe2s_m4_part_b2_hybrid_singlet_CERT.md`.
-- **`N₂` 9 Geometries (6 Phase-1 SMU certificates, `0` real QPU):** `n2_m1_gate1_equivalence_CERT.md`, `n2_m1_remediated_short_bonds_CERT.md`, `n2_m2_full_9geoms_CERT.md`, `n2_m3_wp01_teachers_CERT.md`, `n2_m4_part_a_vgsqd_d2h_coo_CERT.md`, `n2_m4_part_b2_final_9geoms_CERT.md`.
-- **`[4Fe–4S]` (6 Phase-1 SMU certificates, `0` real QPU):** `4fe4s_m1_bs_sqd_attribution_CERT.md`, `4fe4s_m2b_spin_basin_CERT.md`, `4fe4s_m2c_coo_pt2_CERT.md`, `4fe4s_m3a_helios2e_72q_CERT.md`, `4fe4s_m3a_sci_replay_CERT.md`, **`4fe4s_m3c_flagship_12_34_m3000_CERT.md`**.
+- **`[2Fe–2S]` (6 Phase-1 project audit reports, `0` real QPU):** `2fe2s_m1_dmrg_transition_audit_CERT.md`, `2fe2s_m2_helios2e_mps_calibration_CERT.md`, `2fe2s_m3_coo_vs_dmrg_no_CERT.md`, `2fe2s_m4_part_a_honest_ablation_CERT.md`, `2fe2s_m4_part_b1_mixed_estimator_CERT.md`, `2fe2s_m4_part_b2_hybrid_singlet_CERT.md`.
+- **`N₂` 9 Geometries (6 Phase-1 project audit reports, `0` real QPU):** `n2_m1_gate1_equivalence_CERT.md`, `n2_m1_remediated_short_bonds_CERT.md`, `n2_m2_full_9geoms_CERT.md`, `n2_m3_wp01_teachers_CERT.md`, `n2_m4_part_a_vgsqd_d2h_coo_CERT.md`, `n2_m4_part_b2_final_9geoms_CERT.md`.
+- **`[4Fe–4S]` (6 Phase-1 project audit reports, `0` real QPU):** `4fe4s_m1_bs_sqd_attribution_CERT.md`, `4fe4s_m2b_spin_basin_CERT.md`, `4fe4s_m2c_coo_pt2_CERT.md`, `4fe4s_m3a_helios2e_72q_CERT.md`, `4fe4s_m3a_sci_replay_CERT.md`, **`4fe4s_m3c_flagship_12_34_m3000_CERT.md`**.
 - **Phase-2 Real `Helios-1` Hardware (2 certificates, `18` real QPU jobs = `1,884.60` total real HQC):**
   - **`track_a_real_helios1_CERT.md`** (`648.80 HQC`): 72q `[4Fe–4S]` `78.80%` survival (`8,383×` `ibm_kingston`) + 40q `[2Fe–2S]` `5.68σ` zero-ancilla phase interference.
   - **`bundle_a_tracks_bc_real_helios1_CERT.md`** (`1,235.80 HQC`): Track B 20q `[4Fe–4S]` spin quench (`88.5%–97.5%` `S_z=0` survival to `288 RZZ`, `MAE = 0.027–0.050`) + Track C stretched `N₂` (`+0.78 mEh` chemical accuracy at `m=0`; `2.76×` terminal stabilizer reduction & `3.09×` per-2Q-gate suppression at `m=3`).

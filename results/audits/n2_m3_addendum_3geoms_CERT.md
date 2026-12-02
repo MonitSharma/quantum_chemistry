@@ -5,7 +5,7 @@
 - **Author:** `@n2`
 - **Claim Lane:** `oracle` | **Quantum Involved:** `False`
 - **Issued (UTC):** `2026-11-28T01:12:36.781120+00:00` by `auditor`
-- **Claim Summary:** N2 cc-pVDZ CAS(14e,28o) [56q] Milestone 3 Addendum: Independent SMU fresh-process verification of 3 short-bond (0.80, 0.90, 1.00 A) WP0.1 teacher-package/1 oracle states sourced from qat-direct M=5000 DMRG (completing 9/9 SMU-certified N2 WP0.1 teachers alongside n2_m3_wp01_teachers_6geoms_CERT).
+- **Claim Summary:** N2 cc-pVDZ CAS(14e,28o) [56q] Milestone 3 Addendum: Fresh-process project check on the SMU server of 3 short-bond (0.80, 0.90, 1.00 A) WP0.1 teacher-package/1 oracle states sourced from qat-direct M=5000 DMRG (completing 9/9 project-verified N2 WP0.1 teachers alongside n2_m3_wp01_teachers_6geoms_CERT).
 
 ## Verified Headline Metrics
 
@@ -41,4 +41,4 @@ numactl --cpunodebind=3 --membind=3 /home/hclau/quantum_chemistry/.venv/bin/pyth
 
 ## Auditor Notes
 
-Together with n2_m3_wp01_teachers_6geoms_CERT (1.10-3.00 A), all 9/9 N2 WP0.1 oracle teachers are now 100% independently SMU-certified.
+Together with n2_m3_wp01_teachers_6geoms_CERT (1.10-3.00 A), all 9/9 N2 WP0.1 oracle teachers are now verified by the project.

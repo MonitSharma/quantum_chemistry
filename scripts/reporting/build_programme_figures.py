@@ -117,7 +117,7 @@ def n2_figures(state: dict) -> None:
     R = np.array([r["R_angstrom"] for r in rows])
     fig, (a, b) = plt.subplots(1, 2, figsize=(10.2, 3.9), gridspec_kw={"width_ratios": [1, 1.25]})
     a.plot(R, [r["hci_eh"] for r in rows], "-", color=GREY, lw=1.2, label="QAT HCI", zorder=1)
-    a.plot(R, [r["project_eh"] for r in rows], "o", color=BLUE, ms=5, label="This work, DMRG (SMU-certified)", zorder=2)
+    a.plot(R, [r["project_eh"] for r in rows], "o", color=BLUE, ms=5, label="This work, DMRG (energy replayed)", zorder=2)
     a.set_xlabel("N–N bond length (Å)")
     a.set_ylabel("Energy (Eh)")
     a.set_title("N$_2$ cc-pVDZ, CAS(14e,28o)", loc="left")
@@ -128,7 +128,7 @@ def n2_figures(state: dict) -> None:
     prev = [(r["R_angstrom"], r["previous_minus_hci_ueh"]) for r in rows if r["previous_minus_hci_ueh"] is not None]
     b.plot(*zip(*prev), "o", mfc="white", mec=GREY, ms=5, label="Project before 6 Oct (canonical orbitals)")
     b.plot(R, [r["project_minus_hci_ueh"] for r in rows], "o-", color=BLUE, ms=5.5, lw=1.4,
-           label="This work: D2h natural orbitals, M = 5000–6000 (SMU-certified)")
+           label="This work: D2h natural orbitals, M = 5000–6000 (energy replayed)")
     b.set_yscale("symlog", linthresh=20, linscale=1.2)
     b.set_yticks([-20, -10, 0, 10, 20, 50, 100, 200])
     b.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:+.0f}" if v else "0"))
@@ -237,7 +237,7 @@ def fe2s2_figure(state: dict) -> None:
         hyb = load(hyb_path)
         hd, he = hyb["dimension"], hyb["pyscf_energy_eh"]
         ax.plot(hd, err(he), "P", color="#005AB5", ms=10, mec="black", mew=0.7, zorder=8,
-                label="This work (2026-11-28): COO + Helios-2E noisy singlet (SMU-certified)")
+                label="This work (2026-11-28): COO + Helios-2E noisy singlet (project audit)")
         ax.annotate(f"{he:.8f} Eh, +{err(he):.4f} mEh\nCOO+Helios-2E singlet, 10.0 M det., ⟨S²⟩=2e-17",
                     (hd, err(he)), xytext=(2.5e1, 0.025), fontsize=7.6, color="#005AB5", fontweight="bold",
                     arrowprops=dict(arrowstyle="->", color="#005AB5", lw=1.0))
@@ -365,11 +365,11 @@ def fe4s4_figures(state: dict) -> None:
     entries = [("QAT SQD, IBM + RIKEN 2025 (hybrid)", QAT_SQD, "qnt"),
                ("Project TrimCI, K = 10,000 (before)", -327.0427023211641, "old"),
                ("Broken-symmetry UHF, 1 determinant", bs, "pre"),
-               ("COO+PT2, d = 10.24M (SMU-certified)", -327.1252390889, "pre"),
+               ("COO+PT2, d = 10.24M (project audit)", -327.1252390889, "pre"),
                (f"No samples, PT2 selection, d = {h_arm['d']:,} (VM)", h_arm["E"], "pre"),
                ("QAT TrimCI, ~6.2×10⁷ det.", QAT_TRIMCI, "ref"),
                ("HI-VQE, Qunova + RIKEN (hybrid)", HIVQE_4FE, "qnt"),
-               ("No samples, BS-UHF PT2, d = 4.19M (SMU-certified)", -327.20914828, "pre"),
+               ("No samples, BS-UHF PT2, d = 4.19M (project audit)", -327.20914828, "pre"),
                ("Laptop DMRG, localized, M = 400", e3[-1]["energy"], "pre"),
                ("Server P1 lane B, M = 1,000 (replayed)", lanes["B"]["replay"], "pre"),
                ("P2b split-localized NOs, M = 1,000 (replayed)", lanes["P2b"]["replay"], "pre"),
@@ -455,7 +455,7 @@ def fe4s4_spin_basins() -> None:
     cb = fig.colorbar(im, ax=fig.axes[1:], fraction=0.025, pad=0.06)
     cb.set_label("⟨S$_A$·S$_B$⟩ (diagonal: ⟨S$_A^2$⟩)", fontsize=8.5)
     fig.suptitle("4Fe-4S spin basins at M = 1000: Fe1–Fe2 | Fe3–Fe4 confirmed by unbiased 3-root SA-DMRG "
-                 "(all 3 lowest singlets, SMU-certified)", x=0.06, ha="left", y=1.03, fontsize=10.5)
+                 "(all 3 lowest singlets, project audit)", x=0.06, ha="left", y=1.03, fontsize=10.5)
     rows = [{"pairing": d["label"], "energy_eh": d["energy"], "minus_lowest_meh": 1e3 * (d["energy"] - e0),
              **{f"SS_Fe{i + 1}Fe{j + 1}": round(float(d["ss"][i, j]), 4) for i in range(4) for j in range(i, 4)},
              **{f"charge_Fe{i + 1}": d["charges"][i] for i in range(4)}} for d in data]

@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-11-29 13:08 SGT *(M3b complete & harvested; Flagship `12_34` `M=2000` `-327.238261 Eh` replayed/2-RDM verified & harvested; zero-noise `M=3000` resume `PID 1573396` live on SMU)*  
 **Coordinator:** Active (direct quota-light orchestration; Claude `0%` until Dec 5, Gemini `11%` until Dec 3)  
-**Repository HEAD:** `cf3762f` pushed to `origin/main` (all 3 worker branches merged, 17 SMU-certified `PASS` certificates) + harvesting M3b & Flagship `M=2000`  
+**Repository HEAD:** `cf3762f` pushed to `origin/main` (all 3 worker branches merged, 17 project audits passed) + harvesting M3b & Flagship `M=2000`<br>
 **Quantum Backend Policy:** Quantinuum `Helios-2E` emulator & `Helios-2SC` syntax checker ONLY (`0` real hardware HQC permitted without explicit user authorization after all gates pass).
 
 ## Live Infrastructure & SMU Resource Schedule

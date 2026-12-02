@@ -1,11 +1,11 @@
 # N₂ dissociation · cc-pVDZ CAS(14e,28o)
 
-**All nine geometries from 0.80 to 3.00 Å are now SMU-certified at 9.5–18.8 µEh below the Quantum Advantage
+**Across all nine geometries from 0.80 to 3.00 Å, the replayed DMRG energies are 9.5–18.8 µEh below the Quantum Advantage
 Tracker (QAT) HCI reference and 64.7–281.0 µEh below QAT HI-VQE** (28 November 2026), each a spin-adapted
 DMRG state (`M = 5000` short-bond `qat-direct`, `M = 6000` equilibrium/stretched) with exact orthogonal
 tensor-level `U` equivalence (`≤ 6.29×10⁻¹³ Eh`, short bonds `≤ 2.66×10⁻¹⁵ Eh`), polished and independently
 replayed on SMU to within `1.6×10⁻¹³ Eh` (`|<S²>| ≤ 6.7×10⁻¹⁶`). All 9/9 WP0.1 oracle teachers and all
-9/9 56-qubit `Helios-2E` VGSQD + D2h-COO + mixed-estimator benchmarks (`0` real QPU) are also SMU-certified:
+9/9 56-qubit `Helios-2E` VGSQD + D2h-COO + mixed-estimator benchmarks (`0` real QPU) also passed the project checks:
 [M1 U Equivalence](MILESTONE1_U_EQUIVALENCE_REPORT.md) · [M2 High-M Curve](MILESTONE2_HIGH_M_REPORT.md) ·
 [M3 WP0.1 Teachers](MILESTONE3_WP01_TEACHERS_REPORT.md) · [M4 Helios-2E VGSQD](MILESTONE4_HELIOS2E_VGSQD_QRE_REPORT.md) ·
 [Audit Certificate](../../results/audits/n2_m2_full_9geoms_CERT.md).
@@ -41,7 +41,7 @@ evidence, not a proof of equivalence: the single orbital transformation mapping 
 the tracker's was not retained, so tensor-level equivalence remains open (see the
 [classical closeout](../CHECKPOINT_20261104.md)).
 
-## C. Current answer (SMU-Certified, 28 November 2026)
+## C. Current answer (Project-Verified, 28 November 2026)
 
 | R (Å) | Project energy (Eh) | M | QAT HCI (Eh) | QAT HI-VQE (Eh) | Project − HCI (µEh) | Gate-1 `max\|Δg2\|` (Eh) |
 |---:|---:|---:|---:|---:|---:|---:|

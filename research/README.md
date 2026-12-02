@@ -7,7 +7,7 @@ directories stay at their original paths.
 
 | Programme | Active space | Fixed-MS determinants | Best project result | Page |
 |---|---|---:|---|---|
-| N₂ dissociation, cc-pVDZ | CAS(14e,28o), nine bond lengths | 1.4×10¹² | All nine geometries 9.5–18.8 µEh below QAT HCI (DMRG M=5000–6000, SMU-certified) | [n2/README.md](n2/README.md) |
+| N₂ dissociation, cc-pVDZ | CAS(14e,28o), nine bond lengths | 1.4×10¹² | All nine geometries 9.5–18.8 µEh below QAT HCI (DMRG M=5000–6000, project-verified) | [n2/README.md](n2/README.md) |
 | [2Fe–2S] | CAS(30e,20o) | 2.4×10⁸ | −116.60560912042881 Eh exact FCI; deployable COO+Helios-2E singlet −116.60558238 Eh (+26.74 µEh) | [2fe2s/README.md](2fe2s/README.md) |
 | [4Fe–4S] | CAS(54e,36o) | 8.9×10¹⁵ | −327.24004449 Eh, 12_34 DMRG M = 3000, certified (beats Li–Chan D=4000 by −0.41 mEh, BS-SQD by −4.97 mEh) | [4fe4s/README.md](4fe4s/README.md) |
 

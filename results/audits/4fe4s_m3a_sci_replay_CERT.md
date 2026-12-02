@@ -39,4 +39,4 @@ numactl --cpunodebind=3 --membind=3 /home/hclau/quantum_chemistry/.venv/bin/pyth
 
 ## Auditor Notes
 
-Closes the held SMU QRE-SCI fresh-process replay item from 4fe4s_m3a_helios2e_72q_CERT (#82); 4Fe-4S M3a is now 100% full-claim SMU-certified.
+Closes the held SMU QRE-SCI fresh-process replay item from 4fe4s_m3a_helios2e_72q_CERT (#82); 4Fe-4S M3a is now verified by the project for the full claim.

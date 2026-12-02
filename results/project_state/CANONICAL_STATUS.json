@@ -129,7 +129,7 @@
       },
       "numerical_convergence": "OPEN_NONPRIORITY",
       "current_blocker": "The Phase-B explicit vector has residual 9.8649e-8 Eh after a sevenfold reduction, but the 1e-8 Eh target and a two-sided spectral enclosure remain open.",
-      "next_experiment": "All 4 swarm milestones (M1 DMRG transition audit, M2 40q Helios-2E MPS calibration, M3 COO vs DMRG-NO, M4 Spin-Adapted QRE + phase-sensitive interference + 10M deployable hybrid singlet at -116.60558238 Eh / +26.74 uEh) are SMU-certified (0 real QPU; results/audits/2fe2s_m4_part_b2_hybrid_singlet_CERT.json). Ready for manuscript integration and optional future hardware evaluation only after user authorization.",
+      "next_experiment": "All 4 swarm milestones (M1 DMRG transition audit, M2 40q Helios-2E MPS calibration, M3 COO vs DMRG-NO, M4 Spin-Adapted QRE + phase-sensitive interference + 10M deployable hybrid singlet at -116.60558238 Eh / +26.74 uEh) passed the project checks (0 real QPU; results/audits/2fe2s_m4_part_b2_hybrid_singlet_CERT.json). Ready for manuscript integration and optional future hardware evaluation only after user authorization.",
       "resources": {
         "hpc": {
           "used": true,
@@ -184,7 +184,7 @@
           },
           "our_best_variational": {
             "energy_eh": -108.66597084333948,
-            "method": "DMRG SU(2) D2h, direct QAT-rotated D2h natural orbitals, M=5000; one-site polish; independent SMU auditor replay",
+            "method": "DMRG SU(2) D2h, direct QAT-rotated D2h natural orbitals, M=5000; one-site polish; fresh-process energy replay by the project",
             "bond_dimension": 5000,
             "discarded_weight": 6.507577776859099e-09,
             "last_step_energy_change_eh": -4.411076588439755e-07,
@@ -290,7 +290,7 @@
           },
           "our_best_variational": {
             "energy_eh": -109.06261418663217,
-            "method": "DMRG SU(2) D2h, direct QAT-rotated D2h natural orbitals, M=5000; one-site polish; independent SMU auditor replay",
+            "method": "DMRG SU(2) D2h, direct QAT-rotated D2h natural orbitals, M=5000; one-site polish; fresh-process energy replay by the project",
             "bond_dimension": 5000,
             "discarded_weight": 1.7506546889289042e-08,
             "last_step_energy_change_eh": -5.057072911540672e-07,
@@ -398,7 +398,7 @@
           },
           "our_best_variational": {
             "energy_eh": -109.23239055071048,
-            "method": "DMRG SU(2) D2h, direct QAT-rotated D2h natural orbitals, M=5000; one-site polish; independent SMU auditor replay",
+            "method": "DMRG SU(2) D2h, direct QAT-rotated D2h natural orbitals, M=5000; one-site polish; fresh-process energy replay by the project",
             "bond_dimension": 5000,
             "discarded_weight": 2.4740545923315464e-08,
             "last_step_energy_change_eh": -1.0265457603964023e-06,
@@ -504,7 +504,7 @@
           },
           "our_best_variational": {
             "energy_eh": -109.28113599728509,
-            "method": "DMRG SU(2) D2h, D2h natural orbitals, M=6000; one-site polish; independent SMU auditor replay",
+            "method": "DMRG SU(2) D2h, D2h natural orbitals, M=6000; one-site polish; fresh-process energy replay by the project",
             "bond_dimension": 6000,
             "discarded_weight": 3.8977579810387094e-08,
             "last_step_energy_change_eh": -1.4718340537456243e-06,
@@ -610,7 +610,7 @@
           },
           "our_best_variational": {
             "energy_eh": -109.26858514208338,
-            "method": "DMRG SU(2) D2h, D2h natural orbitals, M=6000; one-site polish; independent SMU auditor replay",
+            "method": "DMRG SU(2) D2h, D2h natural orbitals, M=6000; one-site polish; fresh-process energy replay by the project",
             "bond_dimension": 6000,
             "discarded_weight": 5.420099019791025e-08,
             "last_step_energy_change_eh": -1.6828368245569436e-06,
@@ -716,7 +716,7 @@
           },
           "our_best_variational": {
             "energy_eh": -109.12856584462861,
-            "method": "DMRG SU(2) D2h, refined D2h natural orbitals, M=6000; one-site polish; independent SMU auditor replay",
+            "method": "DMRG SU(2) D2h, refined D2h natural orbitals, M=6000; one-site polish; fresh-process energy replay by the project",
             "bond_dimension": 6000,
             "discarded_weight": 1.2882041934549079e-07,
             "last_step_energy_change_eh": -1.122685830523551e-06,
@@ -850,7 +850,7 @@
           },
           "our_best_variational": {
             "energy_eh": -108.98520390938528,
-            "method": "DMRG SU(2) D2h, D2h natural orbitals, M=6000; one-site polish; independent SMU auditor replay",
+            "method": "DMRG SU(2) D2h, D2h natural orbitals, M=6000; one-site polish; fresh-process energy replay by the project",
             "bond_dimension": 6000,
             "discarded_weight": 3.385254102157257e-07,
             "last_step_energy_change_eh": -4.805519466799524e-06,
@@ -956,7 +956,7 @@
           },
           "our_best_variational": {
             "energy_eh": -108.96421373491081,
-            "method": "DMRG SU(2) D2h, D2h natural orbitals, M=6000; one-site polish; independent SMU auditor replay",
+            "method": "DMRG SU(2) D2h, D2h natural orbitals, M=6000; one-site polish; fresh-process energy replay by the project",
             "bond_dimension": 6000,
             "discarded_weight": 1.6675543461655933e-07,
             "last_step_energy_change_eh": -2.1319886229775875e-06,
@@ -1062,7 +1062,7 @@
           },
           "our_best_variational": {
             "energy_eh": -108.96150974729332,
-            "method": "DMRG SU(2) D2h, D2h natural orbitals, M=6000; one-site polish; independent SMU auditor replay",
+            "method": "DMRG SU(2) D2h, D2h natural orbitals, M=6000; one-site polish; fresh-process energy replay by the project",
             "bond_dimension": 6000,
             "discarded_weight": 1.4846654762424698e-07,
             "last_step_energy_change_eh": -1.5456367350452638e-06,
@@ -1232,7 +1232,7 @@
       },
       "our_best_exploratory": {
         "energy_eh": -108.96150974729332,
-        "method": "DMRG M6000 at 3.00A, D2h natural orbitals; one-site polish; independent SMU auditor replay",
+        "method": "DMRG M6000 at 3.00A, D2h natural orbitals; one-site polish; fresh-process energy replay by the project",
         "scientific_label": "VALIDATED",
         "variational": true,
         "converged": false,
@@ -1241,9 +1241,9 @@
         "audit_certificate": "results/audits/n2_m2_full_9geoms_CERT.json",
         "evidence": "research/n2/MILESTONE2_HIGH_M_REPORT.md"
       },
-      "current_state": "d2h_no_high_m_9geoms_smu_certified",
-      "current_blocker": "All nine geometries (0.80-3.00 A) are SMU-certified 9.5-18.8 microHa below QAT HCI and 64.7-281.0 microHa below QAT HI-VQE with exact tensor-level U equivalence (<= 6.29e-13 Eh), 9/9 WP0.1 teachers, and 9/9 Helios-2E hybrid VGSQD/mixed benchmarks; finite-M DMRG remains an upper bound rather than an exact FCI limit.",
-      "next_experiment": "All 4 N2 swarm milestones (M1 9/9 exact U, M2 9/9 M=5000-6000 curve, M3 9/9 WP0.1 teachers, M4 9/9 Helios-2E 56q VGSQD+mixed; 0 real QPU) are SMU-certified (results/audits/n2_m2_full_9geoms_CERT.json, n2_m4_part_b2_final_9geoms_CERT.json). Ready for QAT submission decision and publication.",
+      "current_state": "d2h_no_high_m_9geoms_replayed",
+      "current_blocker": "All nine geometries (0.80-3.00 A) have replayed energies 9.5-18.8 microHa below QAT HCI and 64.7-281.0 microHa below QAT HI-VQE with exact tensor-level U equivalence (<= 6.29e-13 Eh), 9/9 WP0.1 teachers, and 9/9 Helios-2E hybrid VGSQD/mixed benchmarks; finite-M DMRG remains an upper bound rather than an exact FCI limit.",
+      "next_experiment": "All 4 N2 swarm milestones (M1 9/9 exact U, M2 9/9 M=5000-6000 curve, M3 9/9 WP0.1 teachers, M4 9/9 Helios-2E 56q VGSQD+mixed; 0 real QPU) passed the project checks (results/audits/n2_m2_full_9geoms_CERT.json, n2_m4_part_b2_final_9geoms_CERT.json). Ready for QAT submission decision and publication.",
       "resources": {
         "hpc": {
           "used": true,

@@ -7,11 +7,13 @@ asks what a classical method can certify on the tracker's own Hamiltonian, so th
 hybrid result is judged against a matched, replayable classical baseline. Energies are in
 hartree (Eh); lower is better.
 
-| Programme | Active space | Best project result | Against the tracker | State (30 November 2026 — 18 SMU-certified `PASS` certs, `0` real QPU) |
+| Programme | Active space | Best project result | Against the tracker | State (30 November 2026 — 18 project audits passed, `0` real QPU) |
 |---|---|---|---|---|
-| [N₂, cc-pVDZ, nine bond lengths](research/n2/README.md) | CAS(14e,28o) | SU(2) DMRG, D2h natural orbitals, M = 5000–6000, SMU-certified | All nine geometries **9.5–18.8 µEh below QAT HCI** & **64.7–281.0 µEh below HI-VQE** | **4/4 milestones SMU-certified:** 9/9 exact `U` (`≤6.3e-13`), 9/9 High-M curve, 9/9 WP0.1 teachers, 9/9 `Helios-2E` 56q VGSQD+mixed |
-| [2Fe–2S](research/2fe2s/README.md) | CAS(30e,20o) | Full-space Davidson **−116.60560912 Eh**; deployable COO+`Helios-2E` singlet **−116.60558238 Eh** (`10.0M` dets, `+26.74 µEh`) | Deployable hybrid **0.157 mEh below HCI**, **0.803 mEh below HI-VQE**, **1.618 mEh below BS-SQD** | **4/4 milestones SMU-certified:** DMRG transition closed, 40q `Helios-2E` `χ=128` calibrated, COO `>2×` compression, `10M` singlet + phase-interference |
-| [4Fe–4S](research/4fe4s/README.md) | CAS(54e,36o) | Balanced-fragment `12_34` SU(2) DMRG, M = 3000, **−327.24004449 Eh**, certified (`⟨S²⟩ = 2.96×10⁻¹⁴`) | **65.0 mEh below QAT TrimCI**, **4.97 mEh below BS-SQD**, **0.41 mEh below Li–Chan D = 4000** | **6 SMU-certified audits:** BS-SQD attribution (`REC ≈ REC_SHUF`), unbiased 3-root SA-DMRG confirms `Fe1–Fe2\|Fe3–Fe4`, 72q `Helios-2E` `74%` survival (`7,872×` `ibm_kingston`), M3b `SqDMRG` falsification, **M3c certified `12_34 M=3000` record** |
+| [N₂, cc-pVDZ, nine bond lengths](research/n2/README.md) | CAS(14e,28o) | SU(2) DMRG, D2h natural orbitals, M = 5000–6000, project-verified | All nine geometries **9.5–18.8 µEh below QAT HCI** & **64.7–281.0 µEh below HI-VQE** | **4/4 milestones project-verified:** 9/9 exact `U` (`≤6.3e-13`), 9/9 High-M curve, 9/9 WP0.1 teachers, 9/9 `Helios-2E` 56q VGSQD+mixed |
+| [2Fe–2S](research/2fe2s/README.md) | CAS(30e,20o) | Full-space Davidson **−116.60560912 Eh**; deployable COO+`Helios-2E` singlet **−116.60558238 Eh** (`10.0M` dets, `+26.74 µEh`) | Deployable hybrid **0.157 mEh below HCI**, **0.803 mEh below HI-VQE**, **1.618 mEh below BS-SQD** | **4/4 milestones project-verified:** DMRG transition closed, 40q `Helios-2E` `χ=128` calibrated, COO `>2×` compression, `10M` singlet + phase-interference |
+| [4Fe–4S](research/4fe4s/README.md) | CAS(54e,36o) | Balanced-fragment `12_34` SU(2) DMRG, M = 3000, **−327.24004449 Eh**, certified (`⟨S²⟩ = 2.96×10⁻¹⁴`) | **65.0 mEh below QAT TrimCI**, **4.97 mEh below BS-SQD**, **0.41 mEh below Li–Chan D = 4000** | **6 project audits passed:** BS-SQD attribution (`REC ≈ REC_SHUF`), unbiased 3-root SA-DMRG confirms `Fe1–Fe2\|Fe3–Fe4`, 72q `Helios-2E` `74%` survival (`7,872×` `ibm_kingston`), M3b `SqDMRG` falsification, **M3c certified `12_34 M=3000` record** |
+
+The research team ran the checks reported in this table on the SMU server. Each project audit records which checks passed.
 
 "Replayed" means the stored wavefunction was reloaded in a fresh process and its energy
 recomputed from the written integrals; every replay above agrees with the source to better than
@@ -39,24 +41,24 @@ recomputed from the written integrals; every replay above agrees with the source
 
 Switching from canonical to D2h natural orbitals and pushing to M = 5000–6000 (with direct QAT-rotated
 integrals on 0.80–1.00 Å achieving `≤ 2.66e-15 Eh` tensor equivalence) moved all nine geometries to
-**9.5–18.8 µEh below QAT HCI** and **64.7–281.0 µEh below QAT HI-VQE**, independently SMU-certified
+**9.5–18.8 µEh below QAT HCI** and **64.7–281.0 µEh below QAT HI-VQE**, verified by the project
 ([`n2_m2_full_9geoms_CERT.md`](results/audits/n2_m2_full_9geoms_CERT.md)). All 9/9 WP0.1 oracle teachers
 and all 9/9 56-qubit `Helios-2E` hybrid VGSQD + D2h-COO + mixed-estimator benchmarks (`0` real QPU) are
-also SMU-certified. [Programme page](research/n2/README.md) ·
+also verified by the project. [Programme page](research/n2/README.md) ·
 [High-M report](research/n2/MILESTONE2_HIGH_M_REPORT.md) · [Helios-2E VGSQD](research/n2/MILESTONE4_HELIOS2E_VGSQD_QRE_REPORT.md)
 
 ## 2Fe–2S
 
 ![2Fe-2S error against determinant count](research/2fe2s/figures/current/fe2s2_truth_curve.png)
 
-Our SMU-certified deployable hybrid record combines Core-Optimized Orbitals (`coo_from_dmrg_no`, warm-started
+Our project-verified deployable hybrid record combines Core-Optimized Orbitals (`coo_from_dmrg_no`, warm-started
 from deployable DMRG M = 500 NOs) with real 40-qubit `Helios-2E` `QSystemErrorModel` shots and spin-complete
 Arm A expansion to reach **`−116.60558238 Eh`** at **`10.0 M` determinants** (`+26.74 µEh` above exact FCI,
 `<S²> = 2.39×10⁻¹⁷`, residual `9.82×10⁻⁹ Eh`; [`2fe2s_m4_part_b2_hybrid_singlet_CERT.md`](results/audits/2fe2s_m4_part_b2_hybrid_singlet_CERT.md)) —
 beating our earlier Arm A singlet (`−116.6053717 Eh`, 7.85 M dets) by 0.211 mEh, QAT HCI by 0.157 mEh,
 HI-VQE (`−116.604779 Eh`, 63.9 M dets) by 0.803 mEh, and IBM/RIKEN BS-SQD (`−116.603964 Eh`, 210 M dets) by
 1.618 mEh. All four milestones (`M1–M4`, including live zero-ancilla phase-interference on `Helios-2E`, `0` real QPU)
-are SMU-certified. [Programme page](research/2fe2s/README.md) · [Milestone 4 report](research/2fe2s/MILESTONE4_SPIN_ADAPTED_QRE_REPORT.md)
+passed the project checks. [Programme page](research/2fe2s/README.md) · [Milestone 4 report](research/2fe2s/MILESTONE4_SPIN_ADAPTED_QRE_REPORT.md)
 
 ## 4Fe–4S
 
@@ -65,7 +67,7 @@ are SMU-certified. [Programme page](research/2fe2s/README.md) · [Milestone 4 re
 Localized orbitals were the missing ingredient: the same DMRG in the tracker's canonical
 orbitals stays trapped 390–1,000 mEh higher. The replayed M = 3000 state is 64.6 mEh below the
 QAT TrimCI entry, matches Li–Chan DMRG at D = 4,000, and is 4.50 mEh below IBM/RIKEN broken-symmetry SQD
-(−327.235076 Eh). Four new milestones are now SMU-certified: (1) full-pool BS-SQD attribution up to
+(−327.235076 Eh). Four new milestones have passed the project checks: (1) full-pool BS-SQD attribution up to
 `K = 2048` (`d = 4.19M`, `REC` 52.11 mEh ≈ bit-shuffled `REC_SHUF` 52.17 ± 1.75 mEh vs zero-sample PT2
 128.23 mEh; [manuscript](research/4fe4s/hybrid/BS_SQD_ATTRIBUTION_AND_NO_GO_MANUSCRIPT.md)),
 (2) unbiased 3-root SA-DMRG formally confirming `Fe1–Fe2 | Fe3–Fe4` for all three lowest singlets

@@ -2,7 +2,7 @@
   "author": "n2",
   "certificate_id": "n2_m3_addendum_3geoms",
   "claim_lane": "oracle",
-  "claim_summary": "N2 cc-pVDZ CAS(14e,28o) [56q] Milestone 3 Addendum: Independent SMU fresh-process verification of 3 short-bond (0.80, 0.90, 1.00 A) WP0.1 teacher-package/1 oracle states sourced from qat-direct M=5000 DMRG (completing 9/9 SMU-certified N2 WP0.1 teachers alongside n2_m3_wp01_teachers_6geoms_CERT).",
+  "claim_summary": "N2 cc-pVDZ CAS(14e,28o) [56q] Milestone 3 Addendum: Fresh-process project check on the SMU server of 3 short-bond (0.80, 0.90, 1.00 A) WP0.1 teacher-package/1 oracle states sourced from qat-direct M=5000 DMRG (completing 9/9 project-verified N2 WP0.1 teachers alongside n2_m3_wp01_teachers_6geoms_CERT).",
   "defects": [],
   "failed_gates": [],
   "gates": {
@@ -123,7 +123,7 @@
   "issued_by": "auditor",
   "milestone": "m3_addendum_3geoms",
   "missing_gates": [],
-  "notes": "Together with n2_m3_wp01_teachers_6geoms_CERT (1.10-3.00 A), all 9/9 N2 WP0.1 oracle teachers are now 100% independently SMU-certified.",
+  "notes": "Together with n2_m3_wp01_teachers_6geoms_CERT (1.10-3.00 A), all 9/9 N2 WP0.1 oracle teachers are now verified by the project.",
   "quantum_involved": false,
   "reproduction_commands": [
     "numactl --cpunodebind=3 --membind=3 /home/hclau/quantum_chemistry/.venv/bin/python /home/hclau/swarm_runs/auditor_replays/scripts/verify_n2_m3_addendum.py --repo-root /home/hclau/quantum_chemistry_main --manifest-dir /home/hclau/swarm_runs/n2/m3_teachers/manifests --state-dir /home/hclau/swarm_runs/n2/m3_teachers/states --m2-dir /home/hclau/swarm_runs/n2/m2_high_m --output /home/hclau/swarm_runs/auditor_replays/reports/n2_m3_addendum_independent_verify.json"

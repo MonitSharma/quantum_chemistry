@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent SMU fresh-process verifier for N2 Milestone 4 Part B1 (8 persisted K=2500 states).
+"""Fresh-process project verifier for N2 Milestone 4 Part B1 (8 persisted K=2500 states).
 
 Verifies Gates 1-5 on /home/hclau/swarm_runs/n2/m4_vgsqd_final/states/n2_{1-10,1-50,2-00,3-00}_{ctrl,vgsqd}_K2500.npz:
   - Pinned QAT tracker FCIDUMP SHA-256 match against CANONICAL_STATUS.json

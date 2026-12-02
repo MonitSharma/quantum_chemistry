@@ -2,7 +2,7 @@
 
 Checked **13 November 2026**; updated **24 November 2026** with IBM + RIKEN broken-symmetry SQD
 ([arXiv:2611.04496](https://arxiv.org/abs/2611.04496); Zenodo `10.5281/zenodo.23064186`), and
-**30 November 2026** with our full 17-certificate SMU verification campaign, causal falsifications
+**30 November 2026** with our full verification campaign covering 17 project audits, causal falsifications
 (`2Fe–2S`, `N₂`, `4Fe–4S`), and 2025–2026 literature synthesis for manuscript drafting.
 
 This document is the master reference for:
@@ -62,7 +62,7 @@ Exact (CASCI / FCI) reference: **`-116.60560912042881 Eh`** (matches `2601.06935
 | Result | Energy (`Eh`) | `− exact` (`mEh`) | Subspace | Source | Kind / Spin |
 |---|---:|---:|---:|---|---|
 | **Exact FCI (this project)** | **`-116.60560912`** | **`0.000`** | `240.3 M` | This project (`residual 9.9×10⁻⁸`) | Exact singlet |
-| **Our Deployable Hybrid Singlet (`COO + noisy Helios-2E + Arm A`)** | **`-116.60558238`** | **`+0.027`** | **`10.0 M` (`4.16%`)** | **This project, SMU-certified `M4B2`** | **Variational, `⟨S²⟩ = 2.4×10⁻¹⁷`, replayed** |
+| **Our Deployable Hybrid Singlet (`COO + noisy Helios-2E + Arm A`)** | **`-116.60558238`** | **`+0.027`** | **`10.0 M` (`4.16%`)** | **This project, project-verified `M4B2`** | **Variational, `⟨S²⟩ = 2.4×10⁻¹⁷`, replayed** |
 | QAT HCI (classical reference) | `-116.605425` | `+0.184` | — (40 nodes, 12 h) | QAT tracker | Variational |
 | Our Arm A singlet (classical, DMRG-NO) | `-116.6053717` | `+0.237` | `7.85 M` | This project, 5 Nov | Variational, `⟨S²⟩ ≈ 10⁻¹⁷`, replayed |
 | HI-VQE case 1.3 (EPA-L-R2, 50k shots) | `-116.604779` | `+0.830` | `63.9 M` | Qunova + RIKEN (`2601.06935v2` Table 3) | Variational, `⟨S²⟩` not reported |
@@ -80,7 +80,7 @@ Exact (CASCI / FCI) reference: **`-116.60560912042881 Eh`** (matches `2601.06935
 ### 3.2 `N₂` cc-pVDZ, CAS(14e,28o), 56 qubits, 9 geometries (`0.80–3.00 Å`)
 
 - **Hamiltonian equivalence:** All **9/9 geometries** have exact orthogonal $U$ proofs (`≤ 6.29×10⁻¹³ Eh`; short bonds `0.80–1.00 Å` remediated to `8.88×10⁻¹⁶..2.66×10⁻¹⁵ Eh`).
-- **Classical SU(2) DMRG (`M=5000` for `0.80–1.00 Å`, `M=6000` for `1.10–3.00 Å`, SMU-certified `n2_m2_full_9geoms_CERT.md`):**
+- **Classical SU(2) DMRG (`M=5000` for `0.80–1.00 Å`, `M=6000` for `1.10–3.00 Å`, project audit `n2_m2_full_9geoms_CERT.md`):**
   - Beats **QAT HCI** by **`-9.5` to `-18.8 µEh`** across all 9/9 geometries.
   - Beats **Qunova HI-VQE (`ibm_fez`, EPA-L-R2, 4,000 shots)** by **`-64.7` to `-281.0 µEh`** across all 9/9 geometries.
   - Exact singlet purity (`max|⟨S²⟩| = 6.71×10⁻¹⁶`) and fresh-process replay (`max|ΔE| = 2.84×10⁻¹⁴`).

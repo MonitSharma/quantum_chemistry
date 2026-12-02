@@ -24,7 +24,7 @@
 
 | Gate | Requirement | Required | Status | Summary |
 |---|---|---|---|---|
-| `gate_1` | Hamiltonian & Orbital Provenance | Yes | **PASS** | Pinned canonical LF FCIDUMP bd6ef317... verified exact against CANONICAL_STATUS.json; coo_from_dmrg_no basis (1a340192..., M3 SMU-certified) matches vector U with max_err=0.0 and ||U^T U - I||_max=8.88e-16. |
+| `gate_1` | Hamiltonian & Orbital Provenance | Yes | **PASS** | Pinned canonical LF FCIDUMP bd6ef317... verified exact against CANONICAL_STATUS.json; coo_from_dmrg_no basis (1a340192..., M3 project-verified) matches vector U with max_err=0.0 and ||U^T U - I||_max=8.88e-16. |
 | `gate_2` | State Retention | Yes | **PASS** | Persisted 10,000,000-det final vector fe2s2_hybrid_singlet.final.npz retained on SMU with exact SHA-256 80883adc... (371,818 spin-complete spatial patterns). |
 | `gate_3` | Independent Fresh-Process Rayleigh Replay | Yes | **PASS** | Independent pure-PySCF/NumPy fresh-process replay on SMU NUMA 3 (8t, 195.2s, zero worker solver imports): E=-116.60558237831448 Eh vs recorded -116.60558237831435 Eh, delta_eh=-1.28e-13 Eh (< 1e-8), raw_norm=1.000000000000. |
 | `gate_4` | Sector & Spin Purity | Yes | **PASS** | Exact (15a, 15b, M_S=0) sector verified via 1-RDM traces (15.000000, 15.000000); exact singlet purity <S^2>=2.39e-17 (< 1e-5); zero penalty-eigenvalue smuggling. |

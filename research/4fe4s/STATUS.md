@@ -1,8 +1,8 @@
 # [4Fe-4S] status
 
-## Swarm Campaign Milestones (M1, M2b, M2c, M3a SMU-Certified, 0 Real QPU) — 28 November 2026
+## Swarm Campaign Milestones (M1, M2b, M2c, M3a Project-Verified, 0 Real QPU) — 28 November 2026
 
-Four `[4Fe–4S]` swarm milestones are independently SMU-certified (`results/audits/`, `0` real QPU submissions; `520` `Helios-2E` emulator shots / `354.45 HQC`) and merged into `main`:
+Four `[4Fe–4S]` swarm milestones are verified by the project (`results/audits/`, `0` real QPU submissions; `520` `Helios-2E` emulator shots / `354.45 HQC`) and merged into `main`:
 - **M1 Full-Pool BS-SQD Attribution Manuscript (`4fe4s_m1_bs_sqd_attribution_CERT.md`):** Scaled `REC` vs `REC_SHUF` vs zero-sample `H` (PT2) through `K = 2048` (`d = 4.19M`, `21/21` persisted states independently replayed): `REC` (`52.11 mEh`) ≈ bit-shuffled noise `REC_SHUF` (`52.17 ± 1.75 mEh`), while zero-sample PT2 `H` captures `128.23 mEh` (`-327.209148 Eh`, `34.1 mEh` below QAT TrimCI). Manuscript: [BS_SQD_ATTRIBUTION_AND_NO_GO_MANUSCRIPT.md](hybrid/BS_SQD_ATTRIBUTION_AND_NO_GO_MANUSCRIPT.md).
 - **M2b Unbiased 3-Root SA-DMRG Spin-Basin Audit (`4fe4s_m2b_spin_basin_CERT.md`):** Formally resolves the provisional P3 spin-basin ordering — in the unbiased Lane A Fiedler ER basis (`M=1000`, `3/3` split roots `ΔE = 0.0`, `max|<i|j>| = 6.66e-16`, `max|<S²>| = 1.83e-13`), **all 3 lowest singlets** (`-327.224027 / -327.209627 / -327.208876 Eh`, gaps `0 / +14.40 / +15.15 mEh`) belong unambiguously to **`Fe1–Fe2 | Fe3–Fe4`** (`+3.79..+3.81`). Report: [MILESTONE2B_SPIN_BASIN_AUDIT_REPORT.md](MILESTONE2B_SPIN_BASIN_AUDIT_REPORT.md).
 - **M2c COO+PT2 (`4fe4s_m2c_coo_pt2_CERT.md`):** `12/12` states up to `d = 10.24M` (`-327.125239 Eh`, `10×–16×` compression over P2b). Report: [MILESTONE2C_COO_PT2_10M_REPORT.md](MILESTONE2C_COO_PT2_10M_REPORT.md).

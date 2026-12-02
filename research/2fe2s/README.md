@@ -15,14 +15,14 @@ Hamiltonian is about 152 mEh above exact. Our deployable classical Arm A singlet
 7.85 M determinants) is 0.593 mEh below the best HI-VQE value. The full list is in
 [QUANTUM_COMPETITION.md](../QUANTUM_COMPETITION.md). The tables below still measure against the QAT entry.
 
-**28 November 2026 SMU-Certified Hybrid Singlet Record (0 Real QPU).** Combining Core-Optimized Orbitals (`coo_from_dmrg_no`, warm-started from deployable DMRG `M=500` NOs) with real 40-qubit `Helios-2E` `QSystemErrorModel` shots and spin-complete Arm A expansion reaches **`−116.60558238 Eh`** at **`10.0 M` determinants** (`4.16%` of FCI) — **`+26.74 µEh` above exact FCI**, `<S²> = 2.39×10⁻¹⁷`, physical residual `9.82×10⁻⁹ Eh`, independently replayed on SMU (`ΔE = −1.28×10⁻¹³ Eh`). It beats QAT HCI by `0.157 mEh`, HI-VQE (`−116.604779 Eh`) by `0.803 mEh` (`6.39×` smaller space), and BS-SQD (`−116.603964 Eh`) by `1.618 mEh` (`21×` smaller space). Reports: [M1 Transition Audit](MILESTONE1_DMRG_TRANSITION_AUDIT.md) · [M2 Helios-2E Calibration](MILESTONE2_HELIOS2E_MPS_CALIBRATION.md) · [M3 COO vs DMRG-NO](MILESTONE3_COO_VS_DMRG_NO.md) · [M4 Spin-Adapted QRE & Mixed Estimator](MILESTONE4_SPIN_ADAPTED_QRE_REPORT.md) · [Certificate](../../results/audits/2fe2s_m4_part_b2_hybrid_singlet_CERT.md).
+**28 November 2026 Project-Verified Hybrid Singlet Record (0 Real QPU).** Combining Core-Optimized Orbitals (`coo_from_dmrg_no`, warm-started from deployable DMRG `M=500` NOs) with real 40-qubit `Helios-2E` `QSystemErrorModel` shots and spin-complete Arm A expansion reaches **`−116.60558238 Eh`** at **`10.0 M` determinants** (`4.16%` of FCI) — **`+26.74 µEh` above exact FCI**, `<S²> = 2.39×10⁻¹⁷`, physical residual `9.82×10⁻⁹ Eh`, independently replayed on SMU (`ΔE = −1.28×10⁻¹³ Eh`). It beats QAT HCI by `0.157 mEh`, HI-VQE (`−116.604779 Eh`) by `0.803 mEh` (`6.39×` smaller space), and BS-SQD (`−116.603964 Eh`) by `1.618 mEh` (`21×` smaller space). Reports: [M1 Transition Audit](MILESTONE1_DMRG_TRANSITION_AUDIT.md) · [M2 Helios-2E Calibration](MILESTONE2_HELIOS2E_MPS_CALIBRATION.md) · [M3 COO vs DMRG-NO](MILESTONE3_COO_VS_DMRG_NO.md) · [M4 Spin-Adapted QRE & Mixed Estimator](MILESTONE4_SPIN_ADAPTED_QRE_REPORT.md) · [Certificate](../../results/audits/2fe2s_m4_part_b2_hybrid_singlet_CERT.md).
 
 ## Error against space size, every route on one axis (figure updated 28 November 2026)
 
 ![2Fe-2S error against determinant count](figures/current/fe2s2_truth_curve.png)
 
 *Energy above the full-space answer (−116.60560912 Eh) against determinants in the variational
-space. Bold blue plus (2026-11-28): SMU-certified deployable COO + noisy `Helios-2E` singlet at
+space. Bold blue plus (2026-11-28): project-verified deployable COO + noisy `Helios-2E` singlet at
 −116.60558238 Eh (+0.0267 mEh, 10.0 M determinants, ⟨S²⟩ = 2.4×10⁻¹⁷). Dark blue circles: Phase 0
 Arm A in DMRG M = 500 natural orbitals, ending at −116.6053717 Eh (+0.24 mEh, 7.85 M determinants).
 Grey dashed: Arm A from canonical orbitals. Green: Stage B blind product-space ladder. Open symbols:

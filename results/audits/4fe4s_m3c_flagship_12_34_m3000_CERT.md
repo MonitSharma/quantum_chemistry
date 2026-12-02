@@ -1,4 +1,4 @@
-# Independent SMU Verification Certificate — `[4Fe–4S]` Flagship Balanced-Fragment `12_34` `M=3000` (`4fe4s_m3c_flagship_12_34_m3000`)
+# Project Verification Report — `[4Fe–4S]` Flagship Balanced-Fragment `12_34` `M=3000` (`4fe4s_m3c_flagship_12_34_m3000`)
 
 - **Verdict:** **`PASS`** (Variational SU(2) Singlet Upper Bound, Independent Fresh-Process Replay + Exact 2-RDM Spin Check)
 - **Date Certified:** `2026-11-30` (`LHC-104-070`)

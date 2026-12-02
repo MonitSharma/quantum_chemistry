@@ -2,7 +2,7 @@
   "author": "fe4s4",
   "certificate_id": "4fe4s_m2b_spin_basin",
   "claim_lane": "classical-calibration",
-  "claim_summary": "[4Fe-4S] CAS(54e,36o) [72q] Milestone 2b Unbiased 3-Root State-Averaged SU(2) DMRG (SA-3, M=250->500->1000) Spin-Basin Audit: Independent SMU read-only verification of 3x3 overlap orthonormality, fresh Rayleigh energies, full 2-RDM energy consistency, exact <S^2>, and pairwise Fe-Fe <S_A.S_B> establishing all 3 lowest singlets (0 to +15.15 mEh) in the Fe1-Fe2|Fe3-Fe4 double-exchange basin.",
+  "claim_summary": "[4Fe-4S] CAS(54e,36o) [72q] Milestone 2b Unbiased 3-Root State-Averaged SU(2) DMRG (SA-3, M=250->500->1000) Spin-Basin Audit: Read-only project check on the SMU server of 3x3 overlap orthonormality, fresh Rayleigh energies, full 2-RDM energy consistency, exact <S^2>, and pairwise Fe-Fe <S_A.S_B> establishing all 3 lowest singlets (0 to +15.15 mEh) in the Fe1-Fe2|Fe3-Fe4 double-exchange basin.",
   "defects": [],
   "failed_gates": [],
   "gates": {
@@ -94,7 +94,7 @@
       },
       "required": true,
       "status": "PASS",
-      "summary": "ZERO real QPU submissions, 0.00 HQC, 0 shots (100% classical SU(2) SA-DMRG). Complete classical ledger recorded in MILESTONE2B_SPIN_BASIN_AUDIT_REPORT.md and sa_basin_audit.json (worker: 40,047.4s total, 47.84 GiB peak RSS; independent SMU audit: 4215.8s on NUMA 3, 8t).",
+      "summary": "ZERO real QPU submissions, 0.00 HQC, 0 shots (100% classical SU(2) SA-DMRG). Complete classical ledger recorded in MILESTONE2B_SPIN_BASIN_AUDIT_REPORT.md and sa_basin_audit.json (worker: 40,047.4s total, 47.84 GiB peak RSS; project audit on the SMU server: 4215.8s on NUMA 3, 8t).",
       "title": "Full Resource Ledger & Zero-QPU Compliance"
     },
     "gate_7": {
@@ -137,7 +137,7 @@
   "issued_by": "auditor",
   "milestone": "m2b_spin_basin",
   "missing_gates": [],
-  "notes": "Completes SMU Batch A (15/15 independent replays PASS, 0 defects, 0 active auditor jobs on SMU). Audit cert #17 overall; 4Fe-4S now has M1, M2b, M2c, and M3a 100% independently SMU-certified.",
+  "notes": "Completes SMU Batch A (15/15 independent replays PASS, 0 defects, 0 active auditor jobs on SMU). Audit cert #17 overall; 4Fe-4S now has M1, M2b, M2c, and M3a verified by the project.",
   "quantum_involved": false,
   "reproduction_commands": [
     "numactl --cpunodebind=3 --membind=3 nice -n 10 /home/hclau/quantum_chemistry/.venv/bin/python /home/hclau/swarm_runs/auditor_replays/scripts/verify_fe4s4_m2b_sa3.py --threads 8 --stack-gib 24 --output /home/hclau/swarm_runs/auditor_replays/reports/fe4s4_m2b_sa3_independent_verify.json"
