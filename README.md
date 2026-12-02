@@ -24,6 +24,12 @@ QAT groups the N₂ curve under one representative entry, `n2_3-00_14e_28o`. In 
 
 The orbital transformation preserves the Hamiltonian. In separate processes, the project auditor reloaded each matrix product state (MPS), evaluated its normalized energy, checked the singlet spin and traced the one-particle density matrix to 14 electrons. The largest difference between the auditor and worker replay was 2.84 × 10⁻¹⁴ Eh. This measures reproducibility of the saved states. The remaining error relative to the exact ground state is unknown. [Audit certificate](n2-benchmark/certificate.md) · [Per-geometry convergence and resource records](n2-benchmark/runs)
 
+## Cite the benchmark
+
+If you use the nine-point energy curve, figures, or verification code, please cite the archived benchmark version below. The [citation file](CITATION.cff) provides both authors’ names and the full commit identifier.
+
+> Sharma, M., & Lau, H. C. (2026). *N₂ dissociation in cc-pVDZ: nine-geometry CAS(14e,28o) variational benchmark* (version `04edb40`) [Dataset and verification code]. GitHub. [Benchmark snapshot](https://github.com/MonitSharma/quantum_chemistry/tree/04edb40b461cfbc74e091c91bb49a9267e73225e/n2-benchmark)
+
 ## Verify the curve
 
 From the directory containing this README, run the following with Python 3 and NumPy. The check works offline, including from an extracted reviewer archive.

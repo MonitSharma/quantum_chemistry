@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use the N₂ benchmark data, figures, or verification code, please cite this benchmark and identify the version you used. Credit the original QAT submissions when using their comparison energies."
+type: dataset
+title: "N₂ dissociation in cc-pVDZ: nine-geometry CAS(14e,28o) variational benchmark"
+authors:
+  - family-names: Sharma
+    given-names: Monit
+  - family-names: Lau
+    given-names: Hoong Chuin
+version: "04edb40"
+commit: "04edb40b461cfbc74e091c91bb49a9267e73225e"
+repository-code: "https://github.com/MonitSharma/quantum_chemistry"
+url: "https://github.com/MonitSharma/quantum_chemistry/tree/04edb40b461cfbc74e091c91bb49a9267e73225e/n2-benchmark"
