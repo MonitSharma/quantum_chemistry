@@ -1,0 +1,51 @@
+# Minimum publishable experiment
+
+**Status.** Proposed design only. The present authorization covers archived analysis and lightweight tests. No new DMRG or hardware job has started. The initial paper should address failure mechanisms and paired outcomes on N₂. A transferable controller requires a larger independent study.
+
+## Endpoint and optimization
+
+Freeze the integral hash, orthogonal transformation, orbital permutation, electron number, spin sector, symmetry convention, representation, target root and seed before each run. Let E* be the lowest independently replayed accepted reference for the same Hamiltonian and sector under a prespecified reference search. At time t the controller sees only the history Hₜ available after completed operations. The selected state is scored by D = 10⁶ |E_replay − E*| in µEh. Also report signed differences. If an arm improves the reference beyond the audit threshold, reopen that reference, retain the frozen comparison and rescore **all** arms against the revised reference.
+
+Minimize expected summed CPU seconds including preparation, failed attempts, diagnostic contractions, checkpoint writes, polish, model use, restarts and independent replays, subject to P(D > τ or validation fails) ≤ α, memory and disk caps, and a maximum wall budget. Report summed job and elapsed critical-path wall times separately. As design choices use **τ = 5 µEh and α = 0.05** for the primary comparison. The five other tolerances are secondary. The pilot only estimates risk. It cannot certify that constraint.
+
+For acceptance require matching FCIDUMP and transform manifest, tensor differences ≤10⁻¹² Eh, normalized replay within 10⁻⁸ Eh of the saved-state evaluation, norm and particle trace within 10⁻⁸ of 1 and 14, and |⟨S²⟩| < 10⁻⁵ for the singlet. Log a variance or residual when available. Preserve earlier failed gates. A passed identity check never supplies the missing bound on D.
+
+## Order of work
+
+1. **Audit retained endpoints before optimizing.** Verify scratch availability read-only. Copy October checkpoints to distinct working directories. Re-evaluate energy, norm, trace and spin at 1.10, original and refined 1.50, 2.00 and 2.50 Å. For short bonds compare old and direct-QAT integrals on a frozen state with explicit representation provenance. Regenerate consistently under direct-QAT inputs where the original gate fails. Never reclassify a failed historical receipt.
+2. **Separate mechanisms.** Prioritize 2.00 Å with 1.10 and 2.50 Å as controls. Fork identical verified M=4000 copies into four additional one-site sweeps at fixed M, a two-site restart at fixed M with a matched noise-free tail, and a cap increase under the observed schedule. At 1.50 Å compare original and refined representations at a common M=4000 and again at 5000. Cross at least two seeds with Fiedler and GAOPT at the same caps. Record pre-truncation Ritz, post-truncation expectation, retained norm, independent replay and direction at common checkpoints. A higher-cost control must have a cost-matched comparison too.
+3. **Instrument a conventional baseline.** Verify a true local DBSS implementation on a small exactly solvable problem. At each cut retain enough multiplets to meet a fixed truncation budget, with explicit minimum and maximum M. Test the handling of multiplet weights, degeneracies, cap saturation and warm-up. Compare fixed caps, a global DW rule and a genuine local rule. Use a noise-free two-site reverse sequence for DW extrapolation and selected variance measurements. Record the cost of any extra sweep. If DBSS is unavailable, label the experiment preliminary.
+4. **Prospective paired test.** After development, freeze six previously unobserved distances, proposed 0.85, 1.05, 1.35, 1.75, 2.15 and 2.75 Å. Check that these remain unseen before preregistration. Use two fixed seeds per distance, randomized arm order within matched machine blocks and a fixed representation recipe. Run the same state preparation independently or charge the identical shared prefix in each arm. Six distances remain six groups. The second seed estimates within-distance variation.
+5. **Independent reference challenge.** Give the reference search its own budget. Continue the strongest states with at least one higher cap and an alternate initialization or ordering, then independently evaluate. Report instability under search extension, reference spread and reverse-fit sensitivity. Mark an unresolved target as inconclusive and report its frequency. Never drop such cases to improve success rates.
+
+## Policies and instrumentation
+
+The minimum prospective arms are a frozen B0 schedule, tuned B3, the strongest simple eligible deterministic rule selected on development data, and a locked conservative challenger. If the challenger has no defensible calibration, run it in shadow mode, or replace it with a deterministic rule and limit the paper to classical diagnostics. B1/B2/B4/B5/B6 may share a path only until their first different action. B7 remains retrospective. A post-hoc trajectory truncation cannot establish that extra sweeps, lower M or another basis would work.
+
+| Decision condition, evaluated in order | Allowed action |
+|---|---|
+| Hash, sector or state inconsistency | Quarantine the result and request a diagnostic on an isolated copy |
+| Noise still active or too few zero-noise observations | Continue the current stage |
+| Substantial fixed-M improvement | Request another bounded pair of sweeps |
+| DW budget exceeded or cap saturated with stable optimizer | Raise M within the measured resource envelope |
+| Stable optimizer but unstable replay, contradictory fits or unfamiliar representation | Request a variance, second order or alternate orbital diagnostic. Revert to the conventional schedule if inconclusive |
+| Eligible upper prediction clears τ with budget for validation | Polish, save separately, reload in a fresh process, verify and recompute the rule |
+| Checks pass after polish | Stop and retain the evidence. Otherwise resume the fallback or report failure at the cap |
+
+Use monotonic timers, process-tree user and system CPU counters, peak RSS, NUMA placement, BLAS and block2 threads, allocated and logical scratch bytes, phase-specific I/O, software versions and hardware load. Persist one event per action with timestamp, realized bond dimensions by cut, noise, symmetry weights, direction, energy definition, ordering hash, parent state hash, variance convention, entropy definition and cost. Record optional 1-RDM and mutual information only when acquired and charge their full cost. Never substitute final occupations for early data.
+
+## Statistics and stopping criteria for the study
+
+* Keep all descendants of one geometry together. Use nested development splits by provenance and geometry. For transfer hold out complete molecules and representation families. Lock thresholds before accessing test outcomes. Avoid using final M, path names, audit status, future timing, replay outputs or final fitted intercepts as early features.
+* Estimate paired differences in CPU and wall hours, peak memory, disk, failure frequency, accepted fraction, violations per trajectory and per early stop, worst deviation, curve non-parallelity (range of signed deviations), calibration by risk and prediction cost. Present every pair. Report medians, ratio of total costs and geometry-cluster bootstrap intervals as descriptive with six groups. Include leave-one-group-out influence and exact paired sign or randomization tests where the design permits.
+* Ablate DW, energy history, representation diagnostics, replay shift, variance and cost prediction in turn. Compare with a no-feature model. Treat unseen actions as missing potential outcomes, resource stops as censoring and no accepted state as a failure. Separate the training data generation cost from deployed inference and give an amortization analysis.
+* For a future risk claim, even zero violations on 9 independent, exchangeable trials gives a one-sided 95% binomial upper limit of 1−0.05^(1/9) ≈ 28.3%. At least 59 independent zero-miss trials would be needed for that simple limit to fall below 5%. Shared geometries, adaptive selection and multiple testing undermine this calculation. Conditional early-stop risk needs its own accepted sample. Use separate calibration and test populations, calibrate the full policy trajectory and abstain under shift.
+* Do not claim savings unless paired prospective costs favor the contender with uncertainty reported at the declared reliability requirement. Report a negative result if the fixed or DBSS baseline dominates, if an improvement relies on weaker validation or if diagnostics consume the avoided work.
+
+## Resource estimate before any launch
+
+The archive averages 34.30/9 ≈ 3.81 summed job hours and 47.75 configured thread-hours per complete path, including audit. The slowest observed path was about 5.33 h. Five fresh endpoint checks at the observed mean audit cost of 633 s suggest **0.88 job hours** plus copying, setup and any corrections. The 48 prospective arm paths (6 × 2 × 4) at the historical average suggest **183 job hours and 2,292 thread-hours**. Twelve additional reference paths at that same rate would bring the planning total to **229 job hours and 2,865 thread-hours**. These are linear planning proxies. New higher-M references, diagnostic forks, proof reconstruction, failures and calibration are additional and unpriced. Re-estimate after the small pilot.
+
+Historical high-M scratch occupies roughly 15–23 GiB per final directory at capture. Sixty simultaneous retained copies at 23 GiB would already require about 1.35 TiB before temporary workspaces. Measure true peak scratch and rotate expendable working copies only under an approved retention policy. The production path peaked at 89.7 GiB RSS and earlier follow-up work reached about 157 GiB. Measure current headroom and NUMA locality before selecting a cap. No extrapolation here authorizes an M increase.
+
+For approved future runs verify SMU hostname, `main` checkout, status, active jobs, scheduler, CPU, NUMA, RAM, swap and storage again. Use fresh directories, resource-aware thread settings, guarded resumable workers, `nohup`, a dedicated log and a recorded, verified live PID under the project runbook. Do not modify historical checkpoints.
