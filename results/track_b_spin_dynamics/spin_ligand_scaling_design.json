@@ -1,0 +1,195 @@
+{
+  "mode": "design-only",
+  "params_sha256": "113007e155401814ace8a9ac5757a1ea68fd8aec1a6a56638b113f7991720a52",
+  "models": {
+    "20q": {
+      "n_qubits": 20,
+      "n_sulfur": 0,
+      "chosen_sulfur_orbs": [],
+      "hilbert_dim_sz0": 184756,
+      "n_edges_total": 24,
+      "n_fe_edges": 24,
+      "n_fe_s_edges": 0,
+      "J_fe_s_max_norm": 0.0,
+      "J_fe_s_mean_norm": 0.0,
+      "helios_t2p5_3step": {
+        "t": 2.5,
+        "n_steps": 3,
+        "n_qubits": 20,
+        "n_zzphase": 216,
+        "n_cx": 0,
+        "depth_2q": 54,
+        "projected_helios1_sz0_survival": 0.9113
+      },
+      "helios_t4p0_4step": {
+        "t": 4.0,
+        "n_steps": 4,
+        "n_qubits": 20,
+        "n_zzphase": 288,
+        "n_cx": 0,
+        "depth_2q": 72,
+        "projected_helios1_sz0_survival": 0.8835
+      }
+    },
+    "24q": {
+      "n_qubits": 24,
+      "n_sulfur": 4,
+      "chosen_sulfur_orbs": [
+        5,
+        2,
+        9,
+        12
+      ],
+      "hilbert_dim_sz0": 2704156,
+      "n_edges_total": 40,
+      "n_fe_edges": 24,
+      "n_fe_s_edges": 16,
+      "J_fe_s_max_norm": 1.1689,
+      "J_fe_s_mean_norm": 0.3511,
+      "helios_t2p5_3step": {
+        "t": 2.5,
+        "n_steps": 3,
+        "n_qubits": 24,
+        "n_zzphase": 360,
+        "n_cx": 0,
+        "depth_2q": 75,
+        "projected_helios1_sz0_survival": 0.8566
+      },
+      "helios_t4p0_4step": {
+        "t": 4.0,
+        "n_steps": 4,
+        "n_qubits": 24,
+        "n_zzphase": 480,
+        "n_cx": 0,
+        "depth_2q": 99,
+        "projected_helios1_sz0_survival": 0.8135
+      }
+    },
+    "28q": {
+      "n_qubits": 28,
+      "n_sulfur": 8,
+      "chosen_sulfur_orbs": [
+        5,
+        2,
+        9,
+        12,
+        7,
+        1,
+        13,
+        11
+      ],
+      "hilbert_dim_sz0": 40116600,
+      "n_edges_total": 56,
+      "n_fe_edges": 24,
+      "n_fe_s_edges": 32,
+      "J_fe_s_max_norm": 1.1689,
+      "J_fe_s_mean_norm": 0.2875,
+      "helios_t2p5_3step": {
+        "t": 2.5,
+        "n_steps": 3,
+        "n_qubits": 28,
+        "n_zzphase": 504,
+        "n_cx": 0,
+        "depth_2q": 108,
+        "projected_helios1_sz0_survival": 0.8052
+      },
+      "helios_t4p0_4step": {
+        "t": 4.0,
+        "n_steps": 4,
+        "n_qubits": 28,
+        "n_zzphase": 672,
+        "n_cx": 0,
+        "depth_2q": 141,
+        "projected_helios1_sz0_survival": 0.749
+      }
+    },
+    "32q": {
+      "n_qubits": 32,
+      "n_sulfur": 12,
+      "chosen_sulfur_orbs": [
+        5,
+        2,
+        9,
+        12,
+        7,
+        1,
+        13,
+        11,
+        4,
+        10,
+        8,
+        15
+      ],
+      "hilbert_dim_sz0": 601080390,
+      "n_edges_total": 72,
+      "n_fe_edges": 24,
+      "n_fe_s_edges": 48,
+      "J_fe_s_max_norm": 1.1689,
+      "J_fe_s_mean_norm": 0.2659,
+      "helios_t2p5_3step": {
+        "t": 2.5,
+        "n_steps": 3,
+        "n_qubits": 32,
+        "n_zzphase": 648,
+        "n_cx": 0,
+        "depth_2q": 132,
+        "projected_helios1_sz0_survival": 0.7568
+      },
+      "helios_t4p0_4step": {
+        "t": 4.0,
+        "n_steps": 4,
+        "n_qubits": 32,
+        "n_zzphase": 864,
+        "n_cx": 0,
+        "depth_2q": 174,
+        "projected_helios1_sz0_survival": 0.6897
+      }
+    },
+    "36q": {
+      "n_qubits": 36,
+      "n_sulfur": 16,
+      "chosen_sulfur_orbs": [
+        5,
+        2,
+        9,
+        12,
+        7,
+        1,
+        13,
+        11,
+        4,
+        10,
+        8,
+        15,
+        14,
+        6,
+        0,
+        3
+      ],
+      "hilbert_dim_sz0": 9075135300,
+      "n_edges_total": 88,
+      "n_fe_edges": 24,
+      "n_fe_s_edges": 64,
+      "J_fe_s_max_norm": 1.1689,
+      "J_fe_s_mean_norm": 0.253,
+      "helios_t2p5_3step": {
+        "t": 2.5,
+        "n_steps": 3,
+        "n_qubits": 36,
+        "n_zzphase": 792,
+        "n_cx": 0,
+        "depth_2q": 198,
+        "projected_helios1_sz0_survival": 0.7114
+      },
+      "helios_t4p0_4step": {
+        "t": 4.0,
+        "n_steps": 4,
+        "n_qubits": 36,
+        "n_zzphase": 1056,
+        "n_cx": 0,
+        "depth_2q": 264,
+        "projected_helios1_sz0_survival": 0.635
+      }
+    }
+  }
+}

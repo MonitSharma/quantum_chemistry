@@ -1,6 +1,17 @@
 # Quantum programme: where we are and what comes next
 
-Last updated **28 November 2026 (Singapore time)**.
+Last updated **23 December 2026 (Singapore time)**.
+
+## December hardware & zero-HQC follow-up results
+
+Through 2 December, 29 Helios-1 jobs used 4,736.24 hardware HQC. The cubane measurements resolved the effect of changing four spin connections (`0.381 ± 0.082` vs. `0.390` exact). For N₂, the fitted four-orbital energy at 2.00 Å was 0.78 mEh above exact. The full cubane ground-state comparison is complete: starting from the same classical state, the strongest gain from either half of the Helios shots was 0.340 nanohartrees, below the preset 10-nanohartree threshold.
+
+Three subsequent zero-HQC studies (5–6 December) completed the immediate follow-up items:
+1. **N₂ equal-HQC error detection:** On the archived `m = 3` shots at equal `638.04 HQC`, adding free logical `N_L = 2` post-selection to `[[4,2,2]] × 2` lowers error to **`+6.56 ± 3.21 mEh`** (`RMSE 7.69 mEh`), beating both raw physical `4q` (`21.82 mEh`, `B* = 50.9 HQC`) and `N = 2`-post-selected physical `4q` (`10.46 mEh`, `B* = 196.4 HQC`, `75.4%` win rate).
+2. **N₂ high-`D` deployable hybrid singlets:** Scaling archived 56q `Helios-2E` VGSQD seeds to `D = 2.5M` exact `D₂h-A_g` singlets (`18.4 GiB` RAM, `⟨S²⟩ ≤ 1.44×10⁻¹⁶`) reaches `+181.2 / +325.8 / +679.7 / +571.7 µEh` above QAT HI-VQE across `1.10 / 1.50 / 2.00 / 3.00 Å` (`33×–49×` gap reduction vs. M4; `X_Q = -0.26 to +12.44 µEh` vs. matched classical EN-PT2 at `2.5M`).
+3. **`[4Fe–4S]` `20q → 36q` spin+ligand GSE-TDVP entanglement wall:** Verified to `≤ 1.3×10⁻⁴` on `20q`, scaling to `32q–36q` (`601M–9.08B` dim) drives classical `M = 128 → 256` TDVP drift to `0.135–0.251` (`S_max ≈ 4.96`) while 0-SWAP `Helios-1` `RZZ` circuits retain `~71%–76%` projected `S_z=0` survival at `t = 2.5`.
+
+[Zero-HQC results and scaling tables](QUANTUM_TRACKS_ROADMAP.md#zero-hqc-follow-up-analyses-and-beyond-workstation-scaling-56-december-2026) · [Dec 2 hardware results](QUANTUM_TRACKS_ROADMAP.md#helios-1-follow-up-on-2-december-2026) · [Proposed experiments](QUANTUM_TRACKS_ROADMAP.md#where-to-use-helios-1-next)
 
 ## 28 November 2026: Multi-Agent Swarm Campaign — 17 Project Audits Passed (`0` Real QPU)
 

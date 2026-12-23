@@ -1,0 +1,871 @@
+{
+  "schema": "n2-high-d-hybrid/1",
+  "lane": "deployable",
+  "real_qpu_submissions": 0,
+  "new_hqc": 0,
+  "d_ladder": [
+    50000,
+    250000,
+    1000000,
+    2500000
+  ],
+  "geometries": {
+    "1.10A": {
+      "tag": "1-10",
+      "geometry": "1.10A",
+      "qat_fcidump_sha256": "e7496ffef9b7d890cd1b496ff339125f8c0a9ef4743621ca1b63189cc1f0caf1",
+      "basis_file": "/home/hclau/swarm_runs/n2/m4_vgsqd_final/bases/n2_1-10_dep_no_M250.npz",
+      "basis_sha256": "f11039bd299e9f325142172ad4f7e813d99a0b60e197b5e297de1c85f07b2f68",
+      "orth_err": 6.661338147750939e-16,
+      "qat_refs": {
+        "geom": "1.10A",
+        "hci": -109.2811222,
+        "hivqe": -109.2810451
+      },
+      "arms": {
+        "vgsqd_pooled_qre": {
+          "arm": "vgsqd_pooled_qre",
+          "steps": [
+            {
+              "target_dim": 50000,
+              "dimension": 50000,
+              "nnz_H": 9510638,
+              "energy_eh": -109.27269873262914,
+              "vs_hivqe_ueh": 8346.37,
+              "vs_hci_ueh": 8423.47,
+              "beats_hivqe": false,
+              "beats_hci": false,
+              "s2": 7.616876764639724e-19,
+              "physical_residual_eh": 1.0103485249233374e-08,
+              "passed_gates_4_5": true,
+              "build_wall_s": 137.108,
+              "total_wall_s": 137.422,
+              "peak_rss_gib": 0.381,
+              "expansion": {
+                "candidate_patterns": 32011,
+                "patterns_added": 6333,
+                "dets_added": 49828,
+                "new_dim": 50000,
+                "expand_wall_s": 1.651
+              }
+            },
+            {
+              "target_dim": 250000,
+              "dimension": 250000,
+              "nnz_H": 71490640,
+              "energy_eh": -109.27941763542135,
+              "vs_hivqe_ueh": 1627.46,
+              "vs_hci_ueh": 1704.56,
+              "beats_hivqe": false,
+              "beats_hci": false,
+              "s2": 1.7164861045656014e-18,
+              "physical_residual_eh": 1.616817816424577e-08,
+              "passed_gates_4_5": true,
+              "build_wall_s": 691.163,
+              "total_wall_s": 692.927,
+              "peak_rss_gib": 1.249,
+              "expansion": {
+                "candidate_patterns": 390835,
+                "patterns_added": 18984,
+                "dets_added": 200000,
+                "new_dim": 250000,
+                "expand_wall_s": 26.67
+              }
+            },
+            {
+              "target_dim": 1000000,
+              "dimension": 1000000,
+              "nnz_H": 384448404,
+              "energy_eh": -109.28058647120237,
+              "vs_hivqe_ueh": 458.63,
+              "vs_hci_ueh": 535.73,
+              "beats_hivqe": false,
+              "beats_hci": false,
+              "s2": 1.8580796848026827e-18,
+              "physical_residual_eh": 1.6092409999658935e-08,
+              "passed_gates_4_5": true,
+              "build_wall_s": 2915.675,
+              "total_wall_s": 2922.917,
+              "peak_rss_gib": 5.662,
+              "expansion": {
+                "candidate_patterns": 450810,
+                "patterns_added": 54490,
+                "dets_added": 750000,
+                "new_dim": 1000000,
+                "expand_wall_s": 25.221
+              }
+            },
+            {
+              "target_dim": 2500000,
+              "dimension": 2500000,
+              "nnz_H": 1145721520,
+              "energy_eh": -109.28086392216638,
+              "vs_hivqe_ueh": 181.18,
+              "vs_hci_ueh": 258.28,
+              "beats_hivqe": false,
+              "beats_hci": false,
+              "s2": 2.2324793827719425e-18,
+              "physical_residual_eh": 1.4655645384150344e-08,
+              "passed_gates_4_5": true,
+              "build_wall_s": 7337.494,
+              "total_wall_s": 7354.783,
+              "peak_rss_gib": 18.343,
+              "expansion": {
+                "candidate_patterns": 395835,
+                "patterns_added": 87874,
+                "dets_added": 1500000,
+                "new_dim": 2500000,
+                "expand_wall_s": 22.329
+              }
+            }
+          ],
+          "final_state": "/home/hclau/swarm_runs/n2/high_d_hybrid_v1/state_1-10_vgsqd_pooled_qre_D2500000.npz",
+          "final_state_sha256": "c6fccd11c309b5472b3ef90e48a2d539a3e79f2b34bcc7147d28bafdfc5ffbb2"
+        },
+        "classical_control": {
+          "arm": "classical_control",
+          "steps": [
+            {
+              "target_dim": 50000,
+              "dimension": 3564,
+              "nnz_H": 584986,
+              "energy_eh": -109.24468453104767,
+              "vs_hivqe_ueh": 36360.57,
+              "vs_hci_ueh": 36437.67,
+              "beats_hivqe": false,
+              "beats_hci": false,
+              "s2": 1.7762940891977137e-18,
+              "physical_residual_eh": 1.0022968727497247e-08,
+              "passed_gates_4_5": true,
+              "build_wall_s": 10.353,
+              "total_wall_s": 10.375,
+              "peak_rss_gib": 18.343,
+              "expansion": {
+                "candidate_patterns": 814,
+                "patterns_added": 814,
+                "dets_added": 3563,
+                "new_dim": 3564,
+                "expand_wall_s": 0.077
+              }
+            },
+            {
+              "target_dim": 250000,
+              "dimension": 250000,
+              "nnz_H": 72029660,
+              "energy_eh": -109.27809854644669,
+              "vs_hivqe_ueh": 2946.55,
+              "vs_hci_ueh": 3023.65,
+              "beats_hivqe": false,
+              "beats_hci": false,
+              "s2": 3.2454767299911244e-19,
+              "physical_residual_eh": 1.2285005475188341e-08,
+              "passed_gates_4_5": true,
+              "build_wall_s": 685.934,
+              "total_wall_s": 687.579,
+              "peak_rss_gib": 18.343,
+              "expansion": {
+                "candidate_patterns": 97436,
+                "patterns_added": 23207,
+                "dets_added": 246436,
+                "new_dim": 250000,
+                "expand_wall_s": 3.653
+              }
+            },
+            {
+              "target_dim": 1000000,
+              "dimension": 1000000,
+              "nnz_H": 385309630,
+              "energy_eh": -109.28056649818937,
+              "vs_hivqe_ueh": 478.6,
+              "vs_hci_ueh": 555.7,
+              "beats_hivqe": false,
+              "beats_hci": false,
+              "s2": 2.2175055459145446e-18,
+              "physical_residual_eh": 1.4423640118665602e-08,
+              "passed_gates_4_5": true,
+              "build_wall_s": 2854.433,
+              "total_wall_s": 2861.34,
+              "peak_rss_gib": 18.343,
+              "expansion": {
+                "candidate_patterns": 448542,
+                "patterns_added": 55569,
+                "dets_added": 750000,
+                "new_dim": 1000000,
+                "expand_wall_s": 24.537
+              }
+            },
+            {
+              "target_dim": 2500000,
+              "dimension": 2500000,
+              "nnz_H": 1145795412,
+              "energy_eh": -109.28086418715485,
+              "vs_hivqe_ueh": 180.91,
+              "vs_hci_ueh": 258.01,
+              "beats_hivqe": false,
+              "beats_hci": false,
+              "s2": 4.2018030103382e-18,
+              "physical_residual_eh": 1.6609649610288908e-08,
+              "passed_gates_4_5": true,
+              "build_wall_s": 7100.965,
+              "total_wall_s": 7118.203,
+              "peak_rss_gib": 18.381,
+              "expansion": {
+                "candidate_patterns": 396210,
+                "patterns_added": 88124,
+                "dets_added": 1500000,
+                "new_dim": 2500000,
+                "expand_wall_s": 21.81
+              }
+            }
+          ],
+          "final_state": "/home/hclau/swarm_runs/n2/high_d_hybrid_v1/state_1-10_classical_control_D2500000.npz",
+          "final_state_sha256": "cefe5b546a4a5e595a0ed1e8b3ad6cf8250ac35e8ceab9176b0bf7995d01e92a"
+        }
+      },
+      "X_Q_ueh": -0.26
+    },
+    "1.50A": {
+      "tag": "1-50",
+      "geometry": "1.50A",
+      "qat_fcidump_sha256": "947a5413ab8b223e680bfbe5fe139411b5a1d83324921cd1939fe188beec3516",
+      "basis_file": "/home/hclau/swarm_runs/n2/m4_vgsqd_final/bases/n2_1-50_dep_no_M250.npz",
+      "basis_sha256": "3498642b462635b6d60ceed0bbb3131c5d3448017b1b007ec22cd348d4167d48",
+      "orth_err": 1.2212453270876722e-15,
+      "qat_refs": {
+        "geom": "1.50A",
+        "hci": -109.128547,
+        "hivqe": -109.1284202
+      },
+      "arms": {
+        "vgsqd_pooled_qre": {
+          "arm": "vgsqd_pooled_qre",
+          "steps": [
+            {
+              "target_dim": 50000,
+              "dimension": 50000,
+              "nnz_H": 9353128,
+              "energy_eh": -109.1186038406677,
+              "vs_hivqe_ueh": 9816.36,
+              "vs_hci_ueh": 9943.16,
+              "beats_hivqe": false,
+              "beats_hci": false,
+              "s2": 4.313462297940727e-17,
+              "physical_residual_eh": 1.713280729599429e-08,
+              "passed_gates_4_5": true,
+              "build_wall_s": 139.662,
+              "total_wall_s": 139.961,
+              "peak_rss_gib": 18.381,
+              "expansion": {
+                "candidate_patterns": 32940,
+                "patterns_added": 6460,
+                "dets_added": 49828,
+                "new_dim": 50000,
+                "expand_wall_s": 1.201
+              }
+            },
+            {
+              "target_dim": 250000,
+              "dimension": 250000,
+              "nnz_H": 68397862,
+              "energy_eh": -109.12564483357349,
+              "vs_hivqe_ueh": 2775.37,
+              "vs_hci_ueh": 2902.17,
+              "beats_hivqe": false,
+              "beats_hci": false,
+              "s2": -6.069718395064627e-19,
+              "physical_residual_eh": 1.1240292151151981e-08,
+              "passed_gates_4_5": true,
+              "build_wall_s": 688.205,
+              "total_wall_s": 690.086,
+              "peak_rss_gib": 18.381,
+              "expansion": {
+                "candidate_patterns": 390239,
+                "patterns_added": 18626,
+                "dets_added": 200000,
+                "new_dim": 250000,
+                "expand_wall_s": 26.146
+              }
+            },
+            {
+              "target_dim": 1000000,
+              "dimension": 1000000,
+              "nnz_H": 374604374,
+              "energy_eh": -109.12762977691752,
+              "vs_hivqe_ueh": 790.42,
+              "vs_hci_ueh": 917.22,
+              "beats_hivqe": false,
+              "beats_hci": false,
+              "s2": 5.545007342980366e-18,
+              "physical_residual_eh": 1.1629116198947815e-08,
+              "passed_gates_4_5": true,
+              "build_wall_s": 2765.305,
+              "total_wall_s": 2773.231,
+              "peak_rss_gib": 18.381,
+              "expansion": {
+                "candidate_patterns": 444702,
+                "patterns_added": 54464,
+                "dets_added": 750000,
+                "new_dim": 1000000,
+                "expand_wall_s": 24.549
+              }
+            },
+            {
+              "target_dim": 2500000,
+              "dimension": 2500000,
+              "nnz_H": 1118109060,
+              "energy_eh": -109.12809441608624,
+              "vs_hivqe_ueh": 325.78,
+              "vs_hci_ueh": 452.58,
+              "beats_hivqe": false,
+              "beats_hci": false,
+              "s2": 3.3305988611971307e-18,
+              "physical_residual_eh": 1.0004057129146706e-08,
+              "passed_gates_4_5": true,
+              "build_wall_s": 7128.635,
+              "total_wall_s": 7149.678,
+              "peak_rss_gib": 18.381,
+              "expansion": {
+                "candidate_patterns": 389156,
+                "patterns_added": 85769,
+                "dets_added": 1500000,
+                "new_dim": 2500000,
+                "expand_wall_s": 22.258
+              }
+            }
+          ],
+          "final_state": "/home/hclau/swarm_runs/n2/high_d_hybrid_v1/state_1-50_vgsqd_pooled_qre_D2500000.npz",
+          "final_state_sha256": "a57d861c4863d32234084fa5599cf12b9e6d679fde1e92d129b60d0be30395f6"
+        },
+        "classical_control": {
+          "arm": "classical_control",
+          "steps": [
+            {
+              "target_dim": 50000,
+              "dimension": 3672,
+              "nnz_H": 629136,
+              "energy_eh": -109.03984353400764,
+              "vs_hivqe_ueh": 88576.67,
+              "vs_hci_ueh": 88703.47,
+              "beats_hivqe": false,
+              "beats_hci": false,
+              "s2": 6.710945556603426e-18,
+              "physical_residual_eh": 6.889154628709711e-09,
+              "passed_gates_4_5": true,
+              "build_wall_s": 10.215,
+              "total_wall_s": 10.236,
+              "peak_rss_gib": 18.381,
+              "expansion": {
+                "candidate_patterns": 833,
+                "patterns_added": 833,
+                "dets_added": 3671,
+                "new_dim": 3672,
+                "expand_wall_s": 0.069
+              }
+            },
+            {
+              "target_dim": 250000,
+              "dimension": 250000,
+              "nnz_H": 70742424,
+              "energy_eh": -109.11610419695502,
+              "vs_hivqe_ueh": 12316.0,
+              "vs_hci_ueh": 12442.8,
+              "beats_hivqe": false,
+              "beats_hci": false,
+              "s2": 8.130648147578163e-18,
+              "physical_residual_eh": 1.0212143429475297e-08,
+              "passed_gates_4_5": true,
+              "build_wall_s": 683.385,
+              "total_wall_s": 685.257,
+              "peak_rss_gib": 18.381,
+              "expansion": {
+                "candidate_patterns": 94506,
+                "patterns_added": 22223,
+                "dets_added": 246328,
+                "new_dim": 250000,
+                "expand_wall_s": 3.676
+              }
+            },
+            {
+              "target_dim": 1000000,
+              "dimension": 1000000,
+              "nnz_H": 376956338,
+              "energy_eh": -109.12731099374723,
+              "vs_hivqe_ueh": 1109.21,
+              "vs_hci_ueh": 1236.01,
+              "beats_hivqe": false,
+              "beats_hci": false,
+              "s2": 4.127998156194514e-18,
+              "physical_residual_eh": 1.0663652551638557e-08,
+              "passed_gates_4_5": true,
+              "build_wall_s": 2787.351,
+              "total_wall_s": 2796.394,
+              "peak_rss_gib": 18.381,
+              "expansion": {
+                "candidate_patterns": 429463,
+                "patterns_added": 55459,
+                "dets_added": 750000,
+                "new_dim": 1000000,
+                "expand_wall_s": 24.849
+              }
+            },
+            {
+              "target_dim": 2500000,
+              "dimension": 2500000,
+              "nnz_H": 1118747250,
+              "energy_eh": -109.12809099185483,
+              "vs_hivqe_ueh": 329.21,
+              "vs_hci_ueh": 456.01,
+              "beats_hivqe": false,
+              "beats_hci": false,
+              "s2": 5.683771861516727e-18,
+              "physical_residual_eh": 1.1854039099268933e-08,
+              "passed_gates_4_5": true,
+              "build_wall_s": 6946.324,
+              "total_wall_s": 6968.186,
+              "peak_rss_gib": 18.381,
+              "expansion": {
+                "candidate_patterns": 388469,
+                "patterns_added": 86861,
+                "dets_added": 1500000,
+                "new_dim": 2500000,
+                "expand_wall_s": 22.072
+              }
+            }
+          ],
+          "final_state": "/home/hclau/swarm_runs/n2/high_d_hybrid_v1/state_1-50_classical_control_D2500000.npz",
+          "final_state_sha256": "6dc2c1bc905f17b36b4a418552bc722570843d47f8db1a046b6a12c4d436edd4"
+        }
+      },
+      "X_Q_ueh": 3.42
+    },
+    "2.00A": {
+      "tag": "2-00",
+      "geometry": "2.00A",
+      "qat_fcidump_sha256": "946fa3c8aff867deb008cd3498c940fb23f582f9478c7101ba523a327114a00a",
+      "basis_file": "/home/hclau/swarm_runs/n2/m4_vgsqd_final/bases/n2_2-00_dep_no_M250.npz",
+      "basis_sha256": "0effdc29ad6399460f40199188490838530c76c16bc03d47368f36a215e6debb",
+      "orth_err": 1.1102230246251565e-15,
+      "qat_refs": {
+        "geom": "2.00A",
+        "hci": -108.9851887,
+        "hivqe": -108.9849804
+      },
+      "arms": {
+        "vgsqd_pooled_qre": {
+          "arm": "vgsqd_pooled_qre",
+          "steps": [
+            {
+              "target_dim": 50000,
+              "dimension": 50000,
+              "nnz_H": 9199424,
+              "energy_eh": -108.97248566477452,
+              "vs_hivqe_ueh": 12494.74,
+              "vs_hci_ueh": 12703.04,
+              "beats_hivqe": false,
+              "beats_hci": false,
+              "s2": 8.404006299726091e-17,
+              "physical_residual_eh": 1.1348062570149186e-08,
+              "passed_gates_4_5": true,
+              "build_wall_s": 135.656,
+              "total_wall_s": 136.025,
+              "peak_rss_gib": 18.381,
+              "expansion": {
+                "candidate_patterns": 33416,
+                "patterns_added": 5674,
+                "dets_added": 49828,
+                "new_dim": 50000,
+                "expand_wall_s": 1.218
+              }
+            },
+            {
+              "target_dim": 250000,
+              "dimension": 250000,
+              "nnz_H": 65504730,
+              "energy_eh": -108.9798626547913,
+              "vs_hivqe_ueh": 5117.75,
+              "vs_hci_ueh": 5326.05,
+              "beats_hivqe": false,
+              "beats_hci": false,
+              "s2": 3.499976772708507e-17,
+              "physical_residual_eh": 1.1758500705694804e-08,
+              "passed_gates_4_5": true,
+              "build_wall_s": 683.893,
+              "total_wall_s": 686.136,
+              "peak_rss_gib": 18.381,
+              "expansion": {
+                "candidate_patterns": 389119,
+                "patterns_added": 17449,
+                "dets_added": 200000,
+                "new_dim": 250000,
+                "expand_wall_s": 26.965
+              }
+            },
+            {
+              "target_dim": 1000000,
+              "dimension": 1000000,
+              "nnz_H": 365054830,
+              "energy_eh": -108.9833880445701,
+              "vs_hivqe_ueh": 1592.36,
+              "vs_hci_ueh": 1800.66,
+              "beats_hivqe": false,
+              "beats_hci": false,
+              "s2": 2.7221578079078916e-17,
+              "physical_residual_eh": 1.3578990319083777e-08,
+              "passed_gates_4_5": true,
+              "build_wall_s": 2786.491,
+              "total_wall_s": 2796.86,
+              "peak_rss_gib": 18.381,
+              "expansion": {
+                "candidate_patterns": 459026,
+                "patterns_added": 49292,
+                "dets_added": 750000,
+                "new_dim": 1000000,
+                "expand_wall_s": 25.527
+              }
+            },
+            {
+              "target_dim": 2500000,
+              "dimension": 2500000,
+              "nnz_H": 1084091108,
+              "energy_eh": -108.9843006666892,
+              "vs_hivqe_ueh": 679.73,
+              "vs_hci_ueh": 888.03,
+              "beats_hivqe": false,
+              "beats_hci": false,
+              "s2": 1.4415676404086362e-16,
+              "physical_residual_eh": 1.8255037439984917e-08,
+              "passed_gates_4_5": true,
+              "build_wall_s": 7218.655,
+              "total_wall_s": 7246.987,
+              "peak_rss_gib": 18.381,
+              "expansion": {
+                "candidate_patterns": 408437,
+                "patterns_added": 81668,
+                "dets_added": 1500000,
+                "new_dim": 2500000,
+                "expand_wall_s": 24.384
+              }
+            }
+          ],
+          "final_state": "/home/hclau/swarm_runs/n2/high_d_hybrid_v1/state_2-00_vgsqd_pooled_qre_D2500000.npz",
+          "final_state_sha256": "5a20ed413e60cec33950831037a8110f35e39d680fd0046bdef278b909bc144f"
+        },
+        "classical_control": {
+          "arm": "classical_control",
+          "steps": [
+            {
+              "target_dim": 50000,
+              "dimension": 3779,
+              "nnz_H": 669263,
+              "energy_eh": -108.77333186885244,
+              "vs_hivqe_ueh": 211648.53,
+              "vs_hci_ueh": 211856.83,
+              "beats_hivqe": false,
+              "beats_hci": false,
+              "s2": 2.1429026404359394e-17,
+              "physical_residual_eh": 1.969132663980831e-08,
+              "passed_gates_4_5": true,
+              "build_wall_s": 10.21,
+              "total_wall_s": 10.23,
+              "peak_rss_gib": 18.381,
+              "expansion": {
+                "candidate_patterns": 855,
+                "patterns_added": 855,
+                "dets_added": 3778,
+                "new_dim": 3779,
+                "expand_wall_s": 0.071
+              }
+            },
+            {
+              "target_dim": 250000,
+              "dimension": 250000,
+              "nnz_H": 69852330,
+              "energy_eh": -108.94172001375065,
+              "vs_hivqe_ueh": 43260.39,
+              "vs_hci_ueh": 43468.69,
+              "beats_hivqe": false,
+              "beats_hci": false,
+              "s2": 1.414345183925038e-16,
+              "physical_residual_eh": 1.5290432013571207e-08,
+              "passed_gates_4_5": true,
+              "build_wall_s": 680.226,
+              "total_wall_s": 682.709,
+              "peak_rss_gib": 18.381,
+              "expansion": {
+                "candidate_patterns": 97629,
+                "patterns_added": 21431,
+                "dets_added": 246221,
+                "new_dim": 250000,
+                "expand_wall_s": 3.758
+              }
+            },
+            {
+              "target_dim": 1000000,
+              "dimension": 1000000,
+              "nnz_H": 367629376,
+              "energy_eh": -108.98166726003745,
+              "vs_hivqe_ueh": 3313.14,
+              "vs_hci_ueh": 3521.44,
+              "beats_hivqe": false,
+              "beats_hci": false,
+              "s2": 1.4285768208599095e-17,
+              "physical_residual_eh": 1.1132693163705614e-08,
+              "passed_gates_4_5": true,
+              "build_wall_s": 2762.622,
+              "total_wall_s": 2774.717,
+              "peak_rss_gib": 18.381,
+              "expansion": {
+                "candidate_patterns": 410963,
+                "patterns_added": 48465,
+                "dets_added": 750000,
+                "new_dim": 1000000,
+                "expand_wall_s": 26.754
+              }
+            },
+            {
+              "target_dim": 2500000,
+              "dimension": 2500000,
+              "nnz_H": 1085471136,
+              "energy_eh": -108.98428836246117,
+              "vs_hivqe_ueh": 692.04,
+              "vs_hci_ueh": 900.34,
+              "beats_hivqe": false,
+              "beats_hci": false,
+              "s2": 3.466290253374937e-17,
+              "physical_residual_eh": 1.8199754726250855e-08,
+              "passed_gates_4_5": true,
+              "build_wall_s": 7088.24,
+              "total_wall_s": 7118.134,
+              "peak_rss_gib": 18.381,
+              "expansion": {
+                "candidate_patterns": 403608,
+                "patterns_added": 82592,
+                "dets_added": 1500000,
+                "new_dim": 2500000,
+                "expand_wall_s": 24.293
+              }
+            }
+          ],
+          "final_state": "/home/hclau/swarm_runs/n2/high_d_hybrid_v1/state_2-00_classical_control_D2500000.npz",
+          "final_state_sha256": "256b05edf7163ab42ce7671f79bb4714b7f11e83d45e1eea5221adb1c5125e60"
+        }
+      },
+      "X_Q_ueh": 12.3
+    },
+    "3.00A": {
+      "tag": "3-00",
+      "geometry": "3.00A",
+      "qat_fcidump_sha256": "5c80d819ebedf73bfdc3c2a9c9507378aad82a15dd9b27096812194fee47e4fb",
+      "basis_file": "/home/hclau/swarm_runs/n2/m4_vgsqd_final/bases/n2_3-00_dep_no_M250.npz",
+      "basis_sha256": "f1604ba6d769eb09dee7ef570885fbe839ce498b3abc634506d255af71247ccf",
+      "orth_err": 6.661338147750939e-16,
+      "qat_refs": {
+        "geom": "3.00A",
+        "hci": -108.9614962,
+        "hivqe": -108.9612287
+      },
+      "arms": {
+        "vgsqd_pooled_qre": {
+          "arm": "vgsqd_pooled_qre",
+          "steps": [
+            {
+              "target_dim": 50000,
+              "dimension": 50000,
+              "nnz_H": 8520658,
+              "energy_eh": -108.95146569157282,
+              "vs_hivqe_ueh": 9763.01,
+              "vs_hci_ueh": 10030.51,
+              "beats_hivqe": false,
+              "beats_hci": false,
+              "s2": 9.041243031820063e-17,
+              "physical_residual_eh": 1.597619084778256e-08,
+              "passed_gates_4_5": true,
+              "build_wall_s": 144.357,
+              "total_wall_s": 144.709,
+              "peak_rss_gib": 18.381,
+              "expansion": {
+                "candidate_patterns": 25460,
+                "patterns_added": 5247,
+                "dets_added": 49828,
+                "new_dim": 50000,
+                "expand_wall_s": 1.099
+              }
+            },
+            {
+              "target_dim": 250000,
+              "dimension": 250000,
+              "nnz_H": 57464210,
+              "energy_eh": -108.9562001981544,
+              "vs_hivqe_ueh": 5028.5,
+              "vs_hci_ueh": 5296.0,
+              "beats_hivqe": false,
+              "beats_hci": false,
+              "s2": 1.0624048779417988e-16,
+              "physical_residual_eh": 1.6491999569004553e-08,
+              "passed_gates_4_5": true,
+              "build_wall_s": 713.192,
+              "total_wall_s": 715.42,
+              "peak_rss_gib": 18.381,
+              "expansion": {
+                "candidate_patterns": 381957,
+                "patterns_added": 14148,
+                "dets_added": 200000,
+                "new_dim": 250000,
+                "expand_wall_s": 27.456
+              }
+            },
+            {
+              "target_dim": 1000000,
+              "dimension": 1000000,
+              "nnz_H": 318998104,
+              "energy_eh": -108.95992329406053,
+              "vs_hivqe_ueh": 1305.41,
+              "vs_hci_ueh": 1572.91,
+              "beats_hivqe": false,
+              "beats_hci": false,
+              "s2": 6.40215501235028e-18,
+              "physical_residual_eh": 1.4656358897606393e-08,
+              "passed_gates_4_5": true,
+              "build_wall_s": 2769.569,
+              "total_wall_s": 2779.844,
+              "peak_rss_gib": 18.381,
+              "expansion": {
+                "candidate_patterns": 418050,
+                "patterns_added": 43787,
+                "dets_added": 750000,
+                "new_dim": 1000000,
+                "expand_wall_s": 26.467
+              }
+            },
+            {
+              "target_dim": 2500000,
+              "dimension": 2500000,
+              "nnz_H": 966318790,
+              "energy_eh": -108.96065701618438,
+              "vs_hivqe_ueh": 571.68,
+              "vs_hci_ueh": 839.18,
+              "beats_hivqe": false,
+              "beats_hci": false,
+              "s2": 1.6883941195874153e-17,
+              "physical_residual_eh": 1.6242487277645972e-08,
+              "passed_gates_4_5": true,
+              "build_wall_s": 7112.404,
+              "total_wall_s": 7136.934,
+              "peak_rss_gib": 18.381,
+              "expansion": {
+                "candidate_patterns": 374550,
+                "patterns_added": 71636,
+                "dets_added": 1500000,
+                "new_dim": 2500000,
+                "expand_wall_s": 24.412
+              }
+            }
+          ],
+          "final_state": "/home/hclau/swarm_runs/n2/high_d_hybrid_v1/state_3-00_vgsqd_pooled_qre_D2500000.npz",
+          "final_state_sha256": "eb1e55d2ff3ade290d47067d2bef857ef4032311d38f6c0e99735d95bda198fa"
+        },
+        "classical_control": {
+          "arm": "classical_control",
+          "steps": [
+            {
+              "target_dim": 50000,
+              "dimension": 3638,
+              "nnz_H": 616066,
+              "energy_eh": -108.54093965211193,
+              "vs_hivqe_ueh": 420289.05,
+              "vs_hci_ueh": 420556.55,
+              "beats_hivqe": false,
+              "beats_hci": false,
+              "s2": 4.781839176002782e-17,
+              "physical_residual_eh": 1.3498660005237648e-08,
+              "passed_gates_4_5": true,
+              "build_wall_s": 9.837,
+              "total_wall_s": 9.866,
+              "peak_rss_gib": 18.381,
+              "expansion": {
+                "candidate_patterns": 825,
+                "patterns_added": 825,
+                "dets_added": 3637,
+                "new_dim": 3638,
+                "expand_wall_s": 0.081
+              }
+            },
+            {
+              "target_dim": 250000,
+              "dimension": 250000,
+              "nnz_H": 66084006,
+              "energy_eh": -108.87519682985565,
+              "vs_hivqe_ueh": 86031.87,
+              "vs_hci_ueh": 86299.37,
+              "beats_hivqe": false,
+              "beats_hci": false,
+              "s2": 2.894309685563067e-17,
+              "physical_residual_eh": 1.3390619695746206e-08,
+              "passed_gates_4_5": true,
+              "build_wall_s": 702.872,
+              "total_wall_s": 705.472,
+              "peak_rss_gib": 18.381,
+              "expansion": {
+                "candidate_patterns": 91998,
+                "patterns_added": 20834,
+                "dets_added": 246362,
+                "new_dim": 250000,
+                "expand_wall_s": 3.61
+              }
+            },
+            {
+              "target_dim": 1000000,
+              "dimension": 1000000,
+              "nnz_H": 325236710,
+              "energy_eh": -108.9558589358186,
+              "vs_hivqe_ueh": 5369.76,
+              "vs_hci_ueh": 5637.26,
+              "beats_hivqe": false,
+              "beats_hci": false,
+              "s2": 5.505980335553798e-17,
+              "physical_residual_eh": 1.2897453837298373e-08,
+              "passed_gates_4_5": true,
+              "build_wall_s": 2769.302,
+              "total_wall_s": 2781.642,
+              "peak_rss_gib": 18.381,
+              "expansion": {
+                "candidate_patterns": 380505,
+                "patterns_added": 43058,
+                "dets_added": 750000,
+                "new_dim": 1000000,
+                "expand_wall_s": 24.712
+              }
+            },
+            {
+              "target_dim": 2500000,
+              "dimension": 2500000,
+              "nnz_H": 969671794,
+              "energy_eh": -108.9606445799382,
+              "vs_hivqe_ueh": 584.12,
+              "vs_hci_ueh": 851.62,
+              "beats_hivqe": false,
+              "beats_hci": false,
+              "s2": 7.84293937684754e-17,
+              "physical_residual_eh": 1.8555779666723985e-08,
+              "passed_gates_4_5": true,
+              "build_wall_s": 7051.767,
+              "total_wall_s": 7082.147,
+              "peak_rss_gib": 18.381,
+              "expansion": {
+                "candidate_patterns": 373311,
+                "patterns_added": 72374,
+                "dets_added": 1500000,
+                "new_dim": 2500000,
+                "expand_wall_s": 25.05
+              }
+            }
+          ],
+          "final_state": "/home/hclau/swarm_runs/n2/high_d_hybrid_v1/state_3-00_classical_control_D2500000.npz",
+          "final_state_sha256": "34412f159f0c5216b4704ea368f41a9d16c879027bba13d0707c94ad1a9b37b5"
+        }
+      },
+      "X_Q_ueh": 12.44
+    }
+  },
+  "updated_utc": "2026-12-05T22:15:56.807041+00:00"
+}
