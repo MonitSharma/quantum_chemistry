@@ -1,0 +1,197 @@
+{
+  "fcidump_sha256": "946fa3c8aff867deb008cd3498c940fb23f582f9478c7101ba523a327114a00a",
+  "model": "four frontier orbitals, seniority zero, two pairs",
+  "e_exact": -108.58337258937686,
+  "pauli_terms": {
+    "IIII": -107.48565037689258,
+    "IIIZ": 0.1962576259881198,
+    "IIXX": 0.08377251355530516,
+    "IIYY": 0.08377251355530516,
+    "IIZI": 0.2709035756242706,
+    "IIZZ": 0.3605877399476256,
+    "IXIX": 0.008970535373037615,
+    "IXXI": 0.02652359330335531,
+    "IYIY": 0.008970535373037615,
+    "IYYI": 0.02652359330335531,
+    "IZII": 0.19625762598812058,
+    "IZIZ": 0.4150487678138777,
+    "IZZI": 0.3973370898784445,
+    "XIIX": 0.02652359330335537,
+    "XIXI": 0.00821890102162014,
+    "XXII": 0.0837725135553053,
+    "YIIY": 0.02652359330335537,
+    "YIYI": 0.00821890102162014,
+    "YYII": 0.0837725135553053,
+    "ZIII": 0.2709035756242708,
+    "ZIIZ": 0.39733708987844507,
+    "ZIZI": 0.40516041434337324,
+    "ZZII": 0.3605877399476262
+  },
+  "m3_contrast_se_forecast_meh": 6.017527904657637,
+  "shallow_direct_se_forecast_meh": 2.2256185937846586,
+  "matched_estimator": "archived X/Y cross-term symmetry estimator; physical direct-Y also reported",
+  "jobs": {
+    "n2_physical_Z": {
+      "shots": 2400,
+      "stats": {
+        "n_qubits": 4,
+        "n_bits": 4,
+        "n_gates": 128,
+        "n_2qb_gates": 31,
+        "n_rzz": 31,
+        "n_cx": 0,
+        "depth": 68,
+        "depth_2qb": 27,
+        "qir_sha256": "f727ca0bfb7d44d58800d25cc08dc694e71672418c6a9ba39bd1429558d11365",
+        "qir_bytes": 3876
+      },
+      "ideal_energy_eh": -108.581309,
+      "basis": "Z",
+      "arm": "physical"
+    },
+    "n2_encoded_Z": {
+      "shots": 2400,
+      "stats": {
+        "n_qubits": 8,
+        "n_bits": 8,
+        "n_gates": 203,
+        "n_2qb_gates": 85,
+        "n_rzz": 35,
+        "n_cx": 50,
+        "depth": 115,
+        "depth_2qb": 65,
+        "qir_sha256": "a7d06e07d4ab4afbf80549d226b22c712b365aa8fb38498de6a9a01484605300",
+        "qir_bytes": 4828
+      },
+      "ideal_energy_eh": -108.581309,
+      "basis": "Z",
+      "arm": "encoded"
+    },
+    "n2_shallow_Z": {
+      "shots": 4000,
+      "stats": {
+        "n_qubits": 4,
+        "n_bits": 4,
+        "n_gates": 26,
+        "n_2qb_gates": 4,
+        "n_rzz": 4,
+        "n_cx": 0,
+        "depth": 10,
+        "depth_2qb": 2,
+        "qir_sha256": "5e0cfe10c0e68e505a3cbd7816616e2728a9c198db2a1e7946a0fb19f0cd5fe7",
+        "qir_bytes": 2680
+      },
+      "ideal_energy_eh": -108.582809,
+      "basis": "Z",
+      "arm": "shallow"
+    },
+    "n2_physical_X": {
+      "shots": 2400,
+      "stats": {
+        "n_qubits": 4,
+        "n_bits": 4,
+        "n_gates": 137,
+        "n_2qb_gates": 34,
+        "n_rzz": 34,
+        "n_cx": 0,
+        "depth": 73,
+        "depth_2qb": 30,
+        "qir_sha256": "b95fc3d4c50d80fd28905fd9543f89b2fd0dd83f03f083aeebcb921211ca8843",
+        "qir_bytes": 3968
+      },
+      "ideal_energy_eh": -108.581309,
+      "basis": "X",
+      "arm": "physical"
+    },
+    "n2_encoded_X": {
+      "shots": 2400,
+      "stats": {
+        "n_qubits": 8,
+        "n_bits": 8,
+        "n_gates": 212,
+        "n_2qb_gates": 85,
+        "n_rzz": 35,
+        "n_cx": 50,
+        "depth": 116,
+        "depth_2qb": 65,
+        "qir_sha256": "17006142a1d2a763c490d8477fd5bf690c4a9e8936c6be525200aed5d351a9a6",
+        "qir_bytes": 4912
+      },
+      "ideal_energy_eh": -108.581309,
+      "basis": "X",
+      "arm": "encoded"
+    },
+    "n2_shallow_X": {
+      "shots": 4000,
+      "stats": {
+        "n_qubits": 4,
+        "n_bits": 4,
+        "n_gates": 28,
+        "n_2qb_gates": 4,
+        "n_rzz": 4,
+        "n_cx": 0,
+        "depth": 12,
+        "depth_2qb": 2,
+        "qir_sha256": "426430ef4060da88f03d8afb3607246350b9766f9d063dc3b9393b265d8c081d",
+        "qir_bytes": 2700
+      },
+      "ideal_energy_eh": -108.582809,
+      "basis": "X",
+      "arm": "shallow"
+    },
+    "n2_physical_Y": {
+      "shots": 2400,
+      "stats": {
+        "n_qubits": 4,
+        "n_bits": 4,
+        "n_gates": 141,
+        "n_2qb_gates": 34,
+        "n_rzz": 34,
+        "n_cx": 0,
+        "depth": 74,
+        "depth_2qb": 30,
+        "qir_sha256": "25f5deb42bf8170bdc2216abd04536b99c9ec37cb0774dae0fc4bc82deb63b3f",
+        "qir_bytes": 4008
+      },
+      "ideal_energy_eh": -108.581309,
+      "basis": "Y",
+      "arm": "physical"
+    },
+    "n2_encoded_Y": {
+      "shots": 2400,
+      "stats": {
+        "n_qubits": 8,
+        "n_bits": 8,
+        "n_gates": 216,
+        "n_2qb_gates": 85,
+        "n_rzz": 35,
+        "n_cx": 50,
+        "depth": 117,
+        "depth_2qb": 65,
+        "qir_sha256": "6c1228f07eb3c8c8c1e86615f9f3834e4bbdf0c36b144af9a021ee6975393f78",
+        "qir_bytes": 4956
+      },
+      "ideal_energy_eh": -108.581309,
+      "basis": "Y",
+      "arm": "encoded"
+    },
+    "n2_shallow_Y": {
+      "shots": 4000,
+      "stats": {
+        "n_qubits": 4,
+        "n_bits": 4,
+        "n_gates": 28,
+        "n_2qb_gates": 4,
+        "n_rzz": 4,
+        "n_cx": 0,
+        "depth": 12,
+        "depth_2qb": 2,
+        "qir_sha256": "b39e6651bfebfc39715acc2186b879d9d71914f73d6c16d84a43c1f2a1bb0806",
+        "qir_bytes": 2700
+      },
+      "ideal_energy_eh": -108.582809,
+      "basis": "Y",
+      "arm": "shallow"
+    }
+  }
+}

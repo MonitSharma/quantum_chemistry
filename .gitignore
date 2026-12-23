@@ -46,6 +46,9 @@ analysis_fe2s2/*
 !benchmarks/external/zenodo_23064186/*.npz
 !research/4fe4s/hybrid/bs_sqd_zenodo/data/*.npz
 !research/4fe4s/hybrid/bs_sqd_zenodo/data/*.npy
+# Canonical [4Fe-4S] ab-initio P2b couplings and Dec 2 Helios-1 follow-up Ritz arrays
+!results/fe4s4_swarm/p2b_circuit_params.npz
+!results/helios1_pathways_n2_followup/*.npz
 
 # Security and secrets
 .env

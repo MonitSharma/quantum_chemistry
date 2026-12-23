@@ -1,0 +1,139 @@
+{
+  "backend": "Helios-1SC",
+  "priced_backend": "Helios-1",
+  "circuit_count": 16,
+  "total_shots": 12100.0,
+  "total_quoted_hardware_hqc": 4828.0,
+  "checker_hardware_hqc_spent": 0,
+  "scope": "One execution per listed circuit. Optional diiron calibration included. Sulfur-inclusive expansion, emulator runs and extra repeats excluded.",
+  "circuits": [
+    {
+      "circuit": "fe_path_t25",
+      "receipt": "cubane_sc.json",
+      "job_id": "fab82386-a52f-4315-8898-a5e59cffaec2",
+      "shots": 550,
+      "quoted_hardware_hqc": 380.0,
+      "qir_sha256": "8c59770e485a6110b814700b0db4a2e16401578394247c9c52447a9f11a6fb3b"
+    },
+    {
+      "circuit": "fe_control_t25",
+      "receipt": "cubane_sc.json",
+      "job_id": "250c600d-b0f7-4d58-9e06-1b9dd533176d",
+      "shots": 550,
+      "quoted_hardware_hqc": 380.0,
+      "qir_sha256": "cee180493d750478f7baa0be0ce425eb63604aca2b4d0ef3b162e321feff4a7a"
+    },
+    {
+      "circuit": "n2_pair_1p10_2_pos",
+      "receipt": "n2_equilibrium_sc.json",
+      "job_id": "cbecbd9c-9b92-420f-a0e6-f6bd479435ac",
+      "shots": 1000,
+      "quoted_hardware_hqc": 182.0,
+      "qir_sha256": "830b8dc1d0a03985ce74cd39848f3bdab472c409fbae75bf6bb3e0b62c442654"
+    },
+    {
+      "circuit": "n2_pair_1p10_2_neg",
+      "receipt": "n2_equilibrium_sc.json",
+      "job_id": "d9729cfc-fef5-43aa-b1b9-18f46cc9a411",
+      "shots": 1000,
+      "quoted_hardware_hqc": 182.0,
+      "qir_sha256": "6f60ec4bc8aade0f85ccca8c78a10e5907aeb41618971492f719942464c1d776"
+    },
+    {
+      "circuit": "n2_pair_1p10_4_pos",
+      "receipt": "n2_equilibrium_sc.json",
+      "job_id": "ea09fc3f-21a8-495e-bb88-42eb1219721d",
+      "shots": 1000,
+      "quoted_hardware_hqc": 358.0,
+      "qir_sha256": "797ae3d76ce29cd0318914fb86c4ce9dbf7a79872951821019bf0eb402004c13"
+    },
+    {
+      "circuit": "n2_pair_1p10_4_neg",
+      "receipt": "n2_equilibrium_sc.json",
+      "job_id": "76b8e6c6-7ed4-4fd8-8d8f-81738d909644",
+      "shots": 1000,
+      "quoted_hardware_hqc": 358.0,
+      "qir_sha256": "91a0f2db878455fe75007d686aed75999f93e824b86261ab0d0b733451ba434b"
+    },
+    {
+      "circuit": "n2_2p00_2_pos",
+      "receipt": "n2_sc.json",
+      "job_id": "ad5c0f4a-9128-42c3-ae93-fb8b83cbbe4d",
+      "shots": 1000,
+      "quoted_hardware_hqc": 182.0,
+      "qir_sha256": "55d0f5ffa491028b69b1cca3bfae79288c4be5e802b0d462e0bcd57530d7b79e"
+    },
+    {
+      "circuit": "n2_2p00_2_neg",
+      "receipt": "n2_sc.json",
+      "job_id": "93c28552-c48b-4ba9-8868-43e868d454f0",
+      "shots": 1000,
+      "quoted_hardware_hqc": 182.0,
+      "qir_sha256": "ed535ffbc3cd8a383146d98bda182ba2d03b31e34cff3dba89fa5d21ba618c1b"
+    },
+    {
+      "circuit": "n2_2p00_4_pos",
+      "receipt": "n2_sc.json",
+      "job_id": "b89efac4-4afa-444d-bfc7-56fc6e4f1e73",
+      "shots": 1000,
+      "quoted_hardware_hqc": 358.0,
+      "qir_sha256": "83e31ce66a63b24bda2d4179eb5a3c72f93a79148ebbaeb0c374b98b86a404ce"
+    },
+    {
+      "circuit": "n2_2p00_4_neg",
+      "receipt": "n2_sc.json",
+      "job_id": "3a199745-919d-4750-8c13-9aa67115f596",
+      "shots": 1000,
+      "quoted_hardware_hqc": 358.0,
+      "qir_sha256": "31762af7f370993e7ec7eb7cb933663a71d44e2f51024d6cb88deabf31c717d2"
+    },
+    {
+      "circuit": "fe2_14_15_re",
+      "receipt": "diiron_sc.json",
+      "job_id": "22d6ae9e-7dbe-404f-b00d-e0cf3d1209f6",
+      "shots": 500,
+      "quoted_hardware_hqc": 318.0,
+      "qir_sha256": "e4ef4e88ad6dfc8eee56d5304565dc7b512b3cbef58454ad4f50630177103a5f"
+    },
+    {
+      "circuit": "fe2_14_15_im",
+      "receipt": "diiron_sc.json",
+      "job_id": "0b235e02-c99d-4ce0-9c7d-31e4030b23cf",
+      "shots": 500,
+      "quoted_hardware_hqc": 318.0,
+      "qir_sha256": "4eb1aea3bf8e33180855081f8eb07a2a316eb12425c335d571fcf7d875616de6"
+    },
+    {
+      "circuit": "fe2_12_15_re",
+      "receipt": "diiron_sc.json",
+      "job_id": "1ba50969-4e6b-4147-a509-9403aad518d5",
+      "shots": 500,
+      "quoted_hardware_hqc": 318.0,
+      "qir_sha256": "24278526f4d9320965efa48f5f9515dea4c58242b0814b4278c8467dc1d5807f"
+    },
+    {
+      "circuit": "fe2_12_15_im",
+      "receipt": "diiron_sc.json",
+      "job_id": "e7797e10-cbf9-44f9-a30f-6c5934aa94a4",
+      "shots": 500,
+      "quoted_hardware_hqc": 318.0,
+      "qir_sha256": "02d14bdabee77816af34a70b4387958c623a901f52bffb19e634d6d20c2abc95"
+    },
+    {
+      "circuit": "fe2_10_19_re",
+      "receipt": "diiron_sc.json",
+      "job_id": "e2624822-ea9b-41c3-8102-02600fda512b",
+      "shots": 500,
+      "quoted_hardware_hqc": 318.0,
+      "qir_sha256": "cf5d1bc6671e4282509f51b96575480f4de9c1d0bb837e464a1871ff472f153c"
+    },
+    {
+      "circuit": "fe2_10_19_im",
+      "receipt": "diiron_sc.json",
+      "job_id": "727597b9-6586-4e73-8b70-3295ae9e016b",
+      "shots": 500,
+      "quoted_hardware_hqc": 318.0,
+      "qir_sha256": "b48e86a8043317b158f45a387bbac4b107d64506a7cce181a7325a91dbdf70b1"
+    }
+  ]
+}

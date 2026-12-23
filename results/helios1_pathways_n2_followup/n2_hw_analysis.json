@@ -1,0 +1,66 @@
+{
+  "physical": {
+    "energy_eh": -108.561973,
+    "energy_se_eh": 0.003803,
+    "e_z": -108.24849,
+    "e_x_plus_ycross": -0.169744,
+    "e_y_intra": -0.14374,
+    "survival": {
+      "Z": 1.0,
+      "X": 1.0,
+      "Y": 1.0
+    },
+    "kept_shots": {
+      "Z": 2400,
+      "X": 2400,
+      "Y": 2400
+    },
+    "energy_direct_y_eh": -108.562481,
+    "energy_direct_y_se_eh": 0.003666,
+    "phys_z_n2_survival": 0.98208,
+    "error_meh": 21.3995893768697,
+    "direct_error_meh": 20.891589376859088
+  },
+  "encoded": {
+    "energy_eh": -108.571717,
+    "energy_se_eh": 0.003596,
+    "e_z": -108.257157,
+    "e_x_plus_ycross": -0.166886,
+    "e_y_intra": -0.147674,
+    "survival": {
+      "Z": 0.95625,
+      "X": 0.94167,
+      "Y": 0.9275
+    },
+    "kept_shots": {
+      "Z": 2295,
+      "X": 2260,
+      "Y": 2226
+    },
+    "error_meh": 11.655589376857733
+  },
+  "shallow": {
+    "energy_eh": -108.578849,
+    "energy_se_eh": 0.002573,
+    "e_z": -108.263798,
+    "e_x_plus_ycross": -0.168993,
+    "e_y_intra": -0.146057,
+    "survival": {
+      "Z": 1.0,
+      "X": 1.0,
+      "Y": 1.0
+    },
+    "kept_shots": {
+      "Z": 4000,
+      "X": 4000,
+      "Y": 4000
+    },
+    "energy_direct_y_eh": -108.578825,
+    "energy_direct_y_se_eh": 0.00246,
+    "phys_z_n2_survival": 0.9965,
+    "error_meh": 4.5235893768591495,
+    "direct_error_meh": 4.54758937686961
+  },
+  "encoded_minus_physical_meh": -9.744000000011965,
+  "contrast_se_meh": 5.233930167665594
+}

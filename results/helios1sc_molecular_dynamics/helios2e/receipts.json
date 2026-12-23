@@ -1,0 +1,608 @@
+{
+  "fe_path_t25": {
+    "job_id": "7e3f8b13-a00c-48b4-a2a1-947d184a1ca0",
+    "qir_id": "1af0a30f-842b-4004-94d5-467ced4c8326",
+    "sha256": "8c59770e485a6110b814700b0db4a2e16401578394247c9c52447a9f11a6fb3b",
+    "shots": 550,
+    "width": 20,
+    "config": {
+      "type": "HeliosConfig",
+      "system_name": "Helios-2E",
+      "emulator_config": {
+        "n_qubits": null,
+        "simulator": {
+          "type": "StatevectorSimulator",
+          "seed": null
+        },
+        "error_model": {
+          "type": "QSystemErrorModel",
+          "seed": null,
+          "name": "alpha"
+        },
+        "runtime": {
+          "type": "HeliosRuntime",
+          "seed": null
+        }
+      },
+      "max_cost": null,
+      "attempt_batching": false,
+      "batch_id": null,
+      "max_batch_cost": null,
+      "options": null
+    },
+    "max_emu_hqc": 411,
+    "status": "COMPLETED",
+    "raw_sha256": "dd1dc6aead50d7bf2a516ac862f40005807a00cd97fb14030e56137a1321fed0",
+    "emulator_hqc": 379.22
+  },
+  "fe_control_t25": {
+    "job_id": "4ff7e338-dfaf-4f96-845e-563bbc27faca",
+    "qir_id": "3d36aeed-52e9-462b-b1bb-72017c63ffe4",
+    "sha256": "cee180493d750478f7baa0be0ce425eb63604aca2b4d0ef3b162e321feff4a7a",
+    "shots": 550,
+    "width": 20,
+    "config": {
+      "type": "HeliosConfig",
+      "system_name": "Helios-2E",
+      "emulator_config": {
+        "n_qubits": null,
+        "simulator": {
+          "type": "StatevectorSimulator",
+          "seed": null
+        },
+        "error_model": {
+          "type": "QSystemErrorModel",
+          "seed": null,
+          "name": "alpha"
+        },
+        "runtime": {
+          "type": "HeliosRuntime",
+          "seed": null
+        }
+      },
+      "max_cost": null,
+      "attempt_batching": false,
+      "batch_id": null,
+      "max_batch_cost": null,
+      "options": null
+    },
+    "max_emu_hqc": 411,
+    "status": "COMPLETED",
+    "raw_sha256": "dadfaa6d86897bf06144b341b16c0fa1656cb3faa3f3188bb71140b95890ee90",
+    "emulator_hqc": 379.22
+  },
+  "n2_pair_1p10_2_pos": {
+    "job_id": "7cb7ef36-f0bc-4e5d-a823-91722e52789a",
+    "qir_id": "ae8860e0-05ec-4190-9dfa-5a4aaf9fb55b",
+    "sha256": "830b8dc1d0a03985ce74cd39848f3bdab472c409fbae75bf6bb3e0b62c442654",
+    "shots": 1000,
+    "width": 4,
+    "config": {
+      "type": "HeliosConfig",
+      "system_name": "Helios-2E",
+      "emulator_config": {
+        "n_qubits": null,
+        "simulator": {
+          "type": "StatevectorSimulator",
+          "seed": null
+        },
+        "error_model": {
+          "type": "QSystemErrorModel",
+          "seed": null,
+          "name": "alpha"
+        },
+        "runtime": {
+          "type": "HeliosRuntime",
+          "seed": null
+        }
+      },
+      "max_cost": null,
+      "attempt_batching": false,
+      "batch_id": null,
+      "max_batch_cost": null,
+      "options": null
+    },
+    "max_emu_hqc": 197,
+    "status": "COMPLETED",
+    "raw_sha256": "665500f665d94c76b8ebe2b1ad68035cc90681ec6c163ac7e680bee1302938cc",
+    "emulator_hqc": 181.8
+  },
+  "n2_pair_1p10_2_neg": {
+    "job_id": "0254488f-59e3-46d0-999c-7f71669b3cb7",
+    "qir_id": "f9da0c29-0757-4f2c-a213-e3287fed6c30",
+    "sha256": "6f60ec4bc8aade0f85ccca8c78a10e5907aeb41618971492f719942464c1d776",
+    "shots": 1000,
+    "width": 4,
+    "config": {
+      "type": "HeliosConfig",
+      "system_name": "Helios-2E",
+      "emulator_config": {
+        "n_qubits": null,
+        "simulator": {
+          "type": "StatevectorSimulator",
+          "seed": null
+        },
+        "error_model": {
+          "type": "QSystemErrorModel",
+          "seed": null,
+          "name": "alpha"
+        },
+        "runtime": {
+          "type": "HeliosRuntime",
+          "seed": null
+        }
+      },
+      "max_cost": null,
+      "attempt_batching": false,
+      "batch_id": null,
+      "max_batch_cost": null,
+      "options": null
+    },
+    "max_emu_hqc": 197,
+    "status": "COMPLETED",
+    "raw_sha256": "c5f691ea681d738edb826ff73ffc997eece280db40ab5b7f3e3db214ad7dba40",
+    "emulator_hqc": 181.8
+  },
+  "n2_pair_1p10_4_pos": {
+    "job_id": "ba413fb8-6cf5-43ef-a1ec-20abe953f6d2",
+    "qir_id": "539a330e-5a96-4761-bbea-2eed7f930c0e",
+    "sha256": "797ae3d76ce29cd0318914fb86c4ce9dbf7a79872951821019bf0eb402004c13",
+    "shots": 1000,
+    "width": 4,
+    "config": {
+      "type": "HeliosConfig",
+      "system_name": "Helios-2E",
+      "emulator_config": {
+        "n_qubits": null,
+        "simulator": {
+          "type": "StatevectorSimulator",
+          "seed": null
+        },
+        "error_model": {
+          "type": "QSystemErrorModel",
+          "seed": null,
+          "name": "alpha"
+        },
+        "runtime": {
+          "type": "HeliosRuntime",
+          "seed": null
+        }
+      },
+      "max_cost": null,
+      "attempt_batching": false,
+      "batch_id": null,
+      "max_batch_cost": null,
+      "options": null
+    },
+    "max_emu_hqc": 387,
+    "status": "COMPLETED",
+    "raw_sha256": "bd58b0375374afa806c04471b034cc3a802a5d498d1eeac3e1d4341cf20f90e9",
+    "emulator_hqc": 357.0
+  },
+  "n2_pair_1p10_4_neg": {
+    "job_id": "4458c150-c03a-4e77-a394-e4ee0cc0d5de",
+    "qir_id": "bcedd829-5994-477e-beb6-87fa627485eb",
+    "sha256": "91a0f2db878455fe75007d686aed75999f93e824b86261ab0d0b733451ba434b",
+    "shots": 1000,
+    "width": 4,
+    "config": {
+      "type": "HeliosConfig",
+      "system_name": "Helios-2E",
+      "emulator_config": {
+        "n_qubits": null,
+        "simulator": {
+          "type": "StatevectorSimulator",
+          "seed": null
+        },
+        "error_model": {
+          "type": "QSystemErrorModel",
+          "seed": null,
+          "name": "alpha"
+        },
+        "runtime": {
+          "type": "HeliosRuntime",
+          "seed": null
+        }
+      },
+      "max_cost": null,
+      "attempt_batching": false,
+      "batch_id": null,
+      "max_batch_cost": null,
+      "options": null
+    },
+    "max_emu_hqc": 387,
+    "status": "COMPLETED",
+    "raw_sha256": "597f4f6c89c811d11f0c9f2dd2189ccb0ffa9f33e39bd7e94b764c6b4179369f",
+    "emulator_hqc": 357.0
+  },
+  "n2_2p00_2_pos": {
+    "job_id": "286d3abc-7763-4eb0-95ef-89530193709e",
+    "qir_id": "7edd4ea3-e9da-4219-a9a6-63a636a4d5e3",
+    "sha256": "55d0f5ffa491028b69b1cca3bfae79288c4be5e802b0d462e0bcd57530d7b79e",
+    "shots": 1000,
+    "width": 4,
+    "config": {
+      "type": "HeliosConfig",
+      "system_name": "Helios-2E",
+      "emulator_config": {
+        "n_qubits": null,
+        "simulator": {
+          "type": "StatevectorSimulator",
+          "seed": null
+        },
+        "error_model": {
+          "type": "QSystemErrorModel",
+          "seed": null,
+          "name": "alpha"
+        },
+        "runtime": {
+          "type": "HeliosRuntime",
+          "seed": null
+        }
+      },
+      "max_cost": null,
+      "attempt_batching": false,
+      "batch_id": null,
+      "max_batch_cost": null,
+      "options": null
+    },
+    "max_emu_hqc": 197,
+    "status": "COMPLETED",
+    "raw_sha256": "b83db539a9f327b58f8913cad8addcbfcb0163c5576436375437e7e5ac9e5090",
+    "emulator_hqc": 181.8
+  },
+  "n2_2p00_2_neg": {
+    "job_id": "565d600b-7b77-479c-ba75-f366349cd5d0",
+    "qir_id": "6b2d420c-cc2a-41c4-a62a-c47a9c6e394d",
+    "sha256": "ed535ffbc3cd8a383146d98bda182ba2d03b31e34cff3dba89fa5d21ba618c1b",
+    "shots": 1000,
+    "width": 4,
+    "config": {
+      "type": "HeliosConfig",
+      "system_name": "Helios-2E",
+      "emulator_config": {
+        "n_qubits": null,
+        "simulator": {
+          "type": "StatevectorSimulator",
+          "seed": null
+        },
+        "error_model": {
+          "type": "QSystemErrorModel",
+          "seed": null,
+          "name": "alpha"
+        },
+        "runtime": {
+          "type": "HeliosRuntime",
+          "seed": null
+        }
+      },
+      "max_cost": null,
+      "attempt_batching": false,
+      "batch_id": null,
+      "max_batch_cost": null,
+      "options": null
+    },
+    "max_emu_hqc": 197,
+    "status": "COMPLETED",
+    "raw_sha256": "814328a8721046a0748662429eef658af739f6b5838d57892be06cf81b50524d",
+    "emulator_hqc": 181.8
+  },
+  "n2_2p00_4_pos": {
+    "job_id": "77ae662c-8b6f-4950-9cf9-8fae49a1cb73",
+    "qir_id": "97a97dd7-4442-48fb-bfb6-e6ae91d29ee3",
+    "sha256": "83e31ce66a63b24bda2d4179eb5a3c72f93a79148ebbaeb0c374b98b86a404ce",
+    "shots": 1000,
+    "width": 4,
+    "config": {
+      "type": "HeliosConfig",
+      "system_name": "Helios-2E",
+      "emulator_config": {
+        "n_qubits": null,
+        "simulator": {
+          "type": "StatevectorSimulator",
+          "seed": null
+        },
+        "error_model": {
+          "type": "QSystemErrorModel",
+          "seed": null,
+          "name": "alpha"
+        },
+        "runtime": {
+          "type": "HeliosRuntime",
+          "seed": null
+        }
+      },
+      "max_cost": null,
+      "attempt_batching": false,
+      "batch_id": null,
+      "max_batch_cost": null,
+      "options": null
+    },
+    "max_emu_hqc": 387,
+    "status": "COMPLETED",
+    "raw_sha256": "735627cf6e105a5b850c1ffa2ae4556c5c3252ba048465ad75bda67eacd2c924",
+    "emulator_hqc": 357.0
+  },
+  "n2_2p00_4_neg": {
+    "job_id": "c2375aaf-c9d4-4d04-9fd2-9f885aafd92d",
+    "qir_id": "4cf8b6c5-81a4-4700-a237-4165cb473cdb",
+    "sha256": "31762af7f370993e7ec7eb7cb933663a71d44e2f51024d6cb88deabf31c717d2",
+    "shots": 1000,
+    "width": 4,
+    "config": {
+      "type": "HeliosConfig",
+      "system_name": "Helios-2E",
+      "emulator_config": {
+        "n_qubits": null,
+        "simulator": {
+          "type": "StatevectorSimulator",
+          "seed": null
+        },
+        "error_model": {
+          "type": "QSystemErrorModel",
+          "seed": null,
+          "name": "alpha"
+        },
+        "runtime": {
+          "type": "HeliosRuntime",
+          "seed": null
+        }
+      },
+      "max_cost": null,
+      "attempt_batching": false,
+      "batch_id": null,
+      "max_batch_cost": null,
+      "options": null
+    },
+    "max_emu_hqc": 387,
+    "status": "COMPLETED",
+    "raw_sha256": "bc9d59c2e95bc40d12b62428b3a13cf25ed834dcd8f57ce7f0ac59c2bd25ce94",
+    "emulator_hqc": 357.0
+  },
+  "fe2_14_15_re": {
+    "job_id": "f9fbd0f4-580f-45de-a4a7-46da61af1d5c",
+    "qir_id": "7c4ec44f-7bf9-4b81-b745-fc78ff855617",
+    "sha256": "e4ef4e88ad6dfc8eee56d5304565dc7b512b3cbef58454ad4f50630177103a5f",
+    "shots": 500,
+    "width": 40,
+    "config": {
+      "type": "HeliosConfig",
+      "system_name": "Helios-2E",
+      "emulator_config": {
+        "n_qubits": null,
+        "simulator": {
+          "type": "MatrixProductStateSimulator",
+          "seed": null,
+          "backend": "auto",
+          "precision": 64,
+          "chi": 128,
+          "truncation_fidelity": null,
+          "zero_threshold": null
+        },
+        "error_model": {
+          "type": "QSystemErrorModel",
+          "seed": null,
+          "name": "alpha"
+        },
+        "runtime": {
+          "type": "HeliosRuntime",
+          "seed": null
+        }
+      },
+      "max_cost": null,
+      "attempt_batching": false,
+      "batch_id": null,
+      "max_batch_cost": null,
+      "options": null
+    },
+    "max_emu_hqc": 344,
+    "status": "COMPLETED",
+    "raw_sha256": "a01a4f377e243f09e883f81a9a9834b93ea15b377286dc62908657a131b05b70",
+    "emulator_hqc": 317.9
+  },
+  "fe2_14_15_im": {
+    "job_id": "e0a9bc50-b07e-4af7-9930-8f41af22e55c",
+    "qir_id": "12c3ff5d-dfa5-4fde-afc7-e58ed9194a05",
+    "sha256": "4eb1aea3bf8e33180855081f8eb07a2a316eb12425c335d571fcf7d875616de6",
+    "shots": 500,
+    "width": 40,
+    "config": {
+      "type": "HeliosConfig",
+      "system_name": "Helios-2E",
+      "emulator_config": {
+        "n_qubits": null,
+        "simulator": {
+          "type": "MatrixProductStateSimulator",
+          "seed": null,
+          "backend": "auto",
+          "precision": 64,
+          "chi": 128,
+          "truncation_fidelity": null,
+          "zero_threshold": null
+        },
+        "error_model": {
+          "type": "QSystemErrorModel",
+          "seed": null,
+          "name": "alpha"
+        },
+        "runtime": {
+          "type": "HeliosRuntime",
+          "seed": null
+        }
+      },
+      "max_cost": null,
+      "attempt_batching": false,
+      "batch_id": null,
+      "max_batch_cost": null,
+      "options": null
+    },
+    "max_emu_hqc": 344,
+    "status": "COMPLETED",
+    "raw_sha256": "5a46245f36e806d00c546c85f623b6d0062f3f886c464af8593892a000e7b797",
+    "emulator_hqc": 317.9
+  },
+  "fe2_12_15_re": {
+    "job_id": "0edac0a9-b717-4566-a4e4-27a6956fe2f4",
+    "qir_id": "2cd01870-13db-4c3a-a8d6-68d3ad1c8d92",
+    "sha256": "24278526f4d9320965efa48f5f9515dea4c58242b0814b4278c8467dc1d5807f",
+    "shots": 500,
+    "width": 40,
+    "config": {
+      "type": "HeliosConfig",
+      "system_name": "Helios-2E",
+      "emulator_config": {
+        "n_qubits": null,
+        "simulator": {
+          "type": "MatrixProductStateSimulator",
+          "seed": null,
+          "backend": "auto",
+          "precision": 64,
+          "chi": 128,
+          "truncation_fidelity": null,
+          "zero_threshold": null
+        },
+        "error_model": {
+          "type": "QSystemErrorModel",
+          "seed": null,
+          "name": "alpha"
+        },
+        "runtime": {
+          "type": "HeliosRuntime",
+          "seed": null
+        }
+      },
+      "max_cost": null,
+      "attempt_batching": false,
+      "batch_id": null,
+      "max_batch_cost": null,
+      "options": null
+    },
+    "max_emu_hqc": 344,
+    "status": "COMPLETED",
+    "raw_sha256": "912c900d699cc83f8030a7b8ed90a56be0e71a0b722d991e7c2ef38aadda2115",
+    "emulator_hqc": 317.9
+  },
+  "fe2_12_15_im": {
+    "job_id": "16bd2e17-eb53-4bff-ae90-a77cd1a3596e",
+    "qir_id": "7c7ba3f1-136d-4b4e-93bc-bcb991c89c00",
+    "sha256": "02d14bdabee77816af34a70b4387958c623a901f52bffb19e634d6d20c2abc95",
+    "shots": 500,
+    "width": 40,
+    "config": {
+      "type": "HeliosConfig",
+      "system_name": "Helios-2E",
+      "emulator_config": {
+        "n_qubits": null,
+        "simulator": {
+          "type": "MatrixProductStateSimulator",
+          "seed": null,
+          "backend": "auto",
+          "precision": 64,
+          "chi": 128,
+          "truncation_fidelity": null,
+          "zero_threshold": null
+        },
+        "error_model": {
+          "type": "QSystemErrorModel",
+          "seed": null,
+          "name": "alpha"
+        },
+        "runtime": {
+          "type": "HeliosRuntime",
+          "seed": null
+        }
+      },
+      "max_cost": null,
+      "attempt_batching": false,
+      "batch_id": null,
+      "max_batch_cost": null,
+      "options": null
+    },
+    "max_emu_hqc": 344,
+    "status": "COMPLETED",
+    "raw_sha256": "49f1596f1c0e130195374dced01be3e2ed237a9956253eef8ae3472171d5a086",
+    "emulator_hqc": 317.9
+  },
+  "fe2_10_19_re": {
+    "job_id": "2675f3c9-f746-4ca6-b0f0-979a3f88723e",
+    "qir_id": "92440d3a-1687-4704-ac12-369186027b29",
+    "sha256": "cf5d1bc6671e4282509f51b96575480f4de9c1d0bb837e464a1871ff472f153c",
+    "shots": 500,
+    "width": 40,
+    "config": {
+      "type": "HeliosConfig",
+      "system_name": "Helios-2E",
+      "emulator_config": {
+        "n_qubits": null,
+        "simulator": {
+          "type": "MatrixProductStateSimulator",
+          "seed": null,
+          "backend": "auto",
+          "precision": 64,
+          "chi": 128,
+          "truncation_fidelity": null,
+          "zero_threshold": null
+        },
+        "error_model": {
+          "type": "QSystemErrorModel",
+          "seed": null,
+          "name": "alpha"
+        },
+        "runtime": {
+          "type": "HeliosRuntime",
+          "seed": null
+        }
+      },
+      "max_cost": null,
+      "attempt_batching": false,
+      "batch_id": null,
+      "max_batch_cost": null,
+      "options": null
+    },
+    "max_emu_hqc": 344,
+    "status": "COMPLETED",
+    "raw_sha256": "4dc44a8400fed842d7cbeb358c14d7ebe662111c919ae5f42daa0af73b7791e0",
+    "emulator_hqc": 317.9
+  },
+  "fe2_10_19_im": {
+    "job_id": "7ee15f6b-08f8-453c-9530-0843a48b86b0",
+    "qir_id": "81fb9a4c-65ba-4cc5-a331-4c3246267255",
+    "sha256": "b48e86a8043317b158f45a387bbac4b107d64506a7cce181a7325a91dbdf70b1",
+    "shots": 500,
+    "width": 40,
+    "config": {
+      "type": "HeliosConfig",
+      "system_name": "Helios-2E",
+      "emulator_config": {
+        "n_qubits": null,
+        "simulator": {
+          "type": "MatrixProductStateSimulator",
+          "seed": null,
+          "backend": "auto",
+          "precision": 64,
+          "chi": 128,
+          "truncation_fidelity": null,
+          "zero_threshold": null
+        },
+        "error_model": {
+          "type": "QSystemErrorModel",
+          "seed": null,
+          "name": "alpha"
+        },
+        "runtime": {
+          "type": "HeliosRuntime",
+          "seed": null
+        }
+      },
+      "max_cost": null,
+      "attempt_batching": false,
+      "batch_id": null,
+      "max_batch_cost": null,
+      "options": null
+    },
+    "max_emu_hqc": 344,
+    "status": "COMPLETED",
+    "raw_sha256": "2afc04ad0e763268a5e2e366ac525158d4ae34811a6b59707e89ef745e4b08db",
+    "emulator_hqc": 317.9
+  }
+}

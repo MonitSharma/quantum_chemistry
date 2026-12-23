@@ -1,0 +1,146 @@
+{
+  "n2_pair_1p10_2_pos": {
+    "system": "Helios-1SC",
+    "shots": 1000,
+    "stats": {
+      "n_qubits": 4,
+      "n_bits": 4,
+      "n_gates": 338,
+      "n_2qb_gates": 66,
+      "n_rzz": 64,
+      "n_cx": 2,
+      "depth": 167,
+      "depth_2qb": 51,
+      "qir_sha256": "830b8dc1d0a03985ce74cd39848f3bdab472c409fbae75bf6bb3e0b62c442654",
+      "qir_bytes": 6140
+    },
+    "design": {
+      "geometry": "1-10",
+      "orbital_order": [
+        5,
+        8,
+        6,
+        7
+      ],
+      "phase_radians": 0.7853981633974483,
+      "time_au": 0.75,
+      "steps": 2,
+      "theta": -0.1491528878026505,
+      "fcidump_sha256": "e7496ffef9b7d890cd1b496ff339125f8c0a9ef4743621ca1b63189cc1f0caf1",
+      "exact_antibonding_pairs": 0.011651566566721696,
+      "compiled_antibonding_pairs": 0.01159929486095753,
+      "ideal_shot_se": 0.0033932499739288903
+    },
+    "job_id": "cbecbd9c-9b92-420f-a0e6-f6bd479435ac",
+    "status": "COMPLETED",
+    "quoted_hardware_hqc": 182.0
+  },
+  "n2_pair_1p10_2_neg": {
+    "system": "Helios-1SC",
+    "shots": 1000,
+    "stats": {
+      "n_qubits": 4,
+      "n_bits": 4,
+      "n_gates": 338,
+      "n_2qb_gates": 66,
+      "n_rzz": 64,
+      "n_cx": 2,
+      "depth": 167,
+      "depth_2qb": 51,
+      "qir_sha256": "6f60ec4bc8aade0f85ccca8c78a10e5907aeb41618971492f719942464c1d776",
+      "qir_bytes": 6128
+    },
+    "design": {
+      "geometry": "1-10",
+      "orbital_order": [
+        5,
+        8,
+        6,
+        7
+      ],
+      "phase_radians": -0.7853981633974483,
+      "time_au": 0.75,
+      "steps": 2,
+      "theta": -0.1491528878026505,
+      "fcidump_sha256": "e7496ffef9b7d890cd1b496ff339125f8c0a9ef4743621ca1b63189cc1f0caf1",
+      "exact_antibonding_pairs": 0.0878163398219385,
+      "compiled_antibonding_pairs": 0.08810664474234525,
+      "ideal_shot_se": 0.009170222027384404
+    },
+    "job_id": "d9729cfc-fef5-43aa-b1b9-18f46cc9a411",
+    "status": "COMPLETED",
+    "quoted_hardware_hqc": 182.0
+  },
+  "n2_pair_1p10_4_pos": {
+    "system": "Helios-1SC",
+    "shots": 1000,
+    "stats": {
+      "n_qubits": 4,
+      "n_bits": 4,
+      "n_gates": 672,
+      "n_2qb_gates": 136,
+      "n_rzz": 134,
+      "n_cx": 2,
+      "depth": 335,
+      "depth_2qb": 105,
+      "qir_sha256": "797ae3d76ce29cd0318914fb86c4ce9dbf7a79872951821019bf0eb402004c13",
+      "qir_bytes": 9484
+    },
+    "design": {
+      "geometry": "1-10",
+      "orbital_order": [
+        5,
+        8,
+        6,
+        7
+      ],
+      "phase_radians": 0.7853981633974483,
+      "time_au": 1.5,
+      "steps": 4,
+      "theta": -0.1491528878026505,
+      "fcidump_sha256": "e7496ffef9b7d890cd1b496ff339125f8c0a9ef4743621ca1b63189cc1f0caf1",
+      "exact_antibonding_pairs": 0.004681120532574725,
+      "compiled_antibonding_pairs": 0.004826370767799587,
+      "ideal_shot_se": 0.002195726691386666
+    },
+    "job_id": "ea09fc3f-21a8-495e-bb88-42eb1219721d",
+    "status": "COMPLETED",
+    "quoted_hardware_hqc": 358.0
+  },
+  "n2_pair_1p10_4_neg": {
+    "system": "Helios-1SC",
+    "shots": 1000,
+    "stats": {
+      "n_qubits": 4,
+      "n_bits": 4,
+      "n_gates": 672,
+      "n_2qb_gates": 136,
+      "n_rzz": 134,
+      "n_cx": 2,
+      "depth": 335,
+      "depth_2qb": 105,
+      "qir_sha256": "91a0f2db878455fe75007d686aed75999f93e824b86261ab0d0b733451ba434b",
+      "qir_bytes": 9472
+    },
+    "design": {
+      "geometry": "1-10",
+      "orbital_order": [
+        5,
+        8,
+        6,
+        7
+      ],
+      "phase_radians": -0.7853981633974483,
+      "time_au": 1.5,
+      "steps": 4,
+      "theta": -0.1491528878026505,
+      "fcidump_sha256": "e7496ffef9b7d890cd1b496ff339125f8c0a9ef4743621ca1b63189cc1f0caf1",
+      "exact_antibonding_pairs": 0.12308997230246023,
+      "compiled_antibonding_pairs": 0.12379058661831431,
+      "ideal_shot_se": 0.010743029805475974
+    },
+    "job_id": "76b8e6c6-7ed4-4fd8-8d8f-81738d909644",
+    "status": "COMPLETED",
+    "quoted_hardware_hqc": 358.0
+  }
+}

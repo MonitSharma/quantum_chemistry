@@ -1,0 +1,42 @@
+{
+  "fe_path": {
+    "sha256": "53aad4744685c6d179663e3d98765ef1b80326a2b74bf8abd6f3a61e03c909ae",
+    "shots": 200,
+    "sc": {
+      "id": "f5b844ab-0c8b-4762-a3d8-03ad52625f3c",
+      "status": "COMPLETED",
+      "cost": 184.0
+    },
+    "emu": {
+      "id": "77472510-4096-4e27-8202-383fdc4afae4",
+      "status": "COMPLETED",
+      "cost": 22.864
+    },
+    "hw": {
+      "max_cost": 199,
+      "id": "4e2c228e-e16f-4fb6-8c2f-3bbcc9b8dc28",
+      "status": "COMPLETED",
+      "cost": 183.64000000055054
+    }
+  },
+  "fe_control": {
+    "sha256": "c699f41bc6bd9b460443cf0452fd23d015aec974b6173f1528cb0792dcee2c3c",
+    "shots": 200,
+    "sc": {
+      "id": "696db775-4c97-49ad-9720-bce4da899d8e",
+      "status": "COMPLETED",
+      "cost": 184.0
+    },
+    "emu": {
+      "id": "28381e6b-d11a-4478-bf8f-2087e76d038b",
+      "status": "COMPLETED",
+      "cost": 22.864
+    },
+    "hw": {
+      "max_cost": 199,
+      "id": "2f0cf7cf-b389-464a-9ca3-2c918a1fa2c7",
+      "status": "COMPLETED",
+      "cost": 183.6400000008631
+    }
+  }
+}

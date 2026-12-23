@@ -1,0 +1,43 @@
+{
+  "stage": "emu",
+  "shots_per_basis": 20,
+  "z_kept": 20,
+  "z_sector_counts": [
+    0,
+    2,
+    5,
+    4,
+    9,
+    0
+  ],
+  "sector_strings": [
+    "0011",
+    "0101",
+    "0110",
+    "1001",
+    "1010",
+    "1100"
+  ],
+  "amplitudes": [
+    0.0,
+    0.31622776601683794,
+    -0.5,
+    -0.4472135954999579,
+    0.6708203932499369,
+    0.0
+  ],
+  "exact_reduced_energy_eh": -108.58337258937686,
+  "fitted_variational_energy_eh": -108.56981543809292,
+  "fitted_error_meh": 13.557151283947633,
+  "overlap_squared": 0.9350796721489896,
+  "heldout_pair_correlation_rmse": 0.37928508831438434,
+  "same_sign_fraction_bootstrap": 0.8566666666666667,
+  "bootstrap_error_meh_percentiles_2p5_50_97p5": [
+    13.557151283947633,
+    28.9983364558708,
+    95.13053954868114
+  ],
+  "supported_subspace_dimension": 4,
+  "supported_subspace_ritz_eh": -108.57055840370633,
+  "bootstrap_interpretation": "shot resampling conditional on model; omits hardware drift and model bias"
+}

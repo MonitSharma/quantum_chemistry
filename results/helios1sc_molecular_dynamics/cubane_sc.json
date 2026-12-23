@@ -1,0 +1,58 @@
+{
+  "fe_path_t25": {
+    "system": "Helios-1SC",
+    "shots": 550,
+    "stats": {
+      "n_qubits": 20,
+      "n_bits": 20,
+      "n_gates": 1271,
+      "n_2qb_gates": 252,
+      "n_rzz": 252,
+      "n_cx": 0,
+      "depth": 163,
+      "depth_2qb": 54,
+      "qir_sha256": "8c59770e485a6110b814700b0db4a2e16401578394247c9c52447a9f11a6fb3b",
+      "qir_bytes": 17232
+    },
+    "design": {
+      "time": 2.5,
+      "steps": 3,
+      "pair": [
+        2,
+        3
+      ],
+      "predicted_Fe3": 0.423109
+    },
+    "job_id": "fab82386-a52f-4315-8898-a5e59cffaec2",
+    "status": "COMPLETED",
+    "quoted_hardware_hqc": 380.0
+  },
+  "fe_control_t25": {
+    "system": "Helios-1SC",
+    "shots": 550,
+    "stats": {
+      "n_qubits": 20,
+      "n_bits": 20,
+      "n_gates": 1270,
+      "n_2qb_gates": 252,
+      "n_rzz": 252,
+      "n_cx": 0,
+      "depth": 172,
+      "depth_2qb": 57,
+      "qir_sha256": "cee180493d750478f7baa0be0ce425eb63604aca2b4d0ef3b162e321feff4a7a",
+      "qir_bytes": 17204
+    },
+    "design": {
+      "time": 2.5,
+      "steps": 3,
+      "pair": [
+        1,
+        2
+      ],
+      "predicted_Fe3": 0.570998
+    },
+    "job_id": "250c600d-b0f7-4d58-9e06-1b9dd533176d",
+    "status": "COMPLETED",
+    "quoted_hardware_hqc": 380.0
+  }
+}

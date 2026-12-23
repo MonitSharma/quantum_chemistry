@@ -1,0 +1,66 @@
+{
+  "physical": {
+    "energy_eh": -108.577543,
+    "energy_se_eh": 0.034327,
+    "e_z": -108.243838,
+    "e_x_plus_ycross": -0.182915,
+    "e_y_intra": -0.150791,
+    "survival": {
+      "Z": 1.0,
+      "X": 1.0,
+      "Y": 1.0
+    },
+    "kept_shots": {
+      "Z": 20,
+      "X": 20,
+      "Y": 20
+    },
+    "energy_direct_y_eh": -108.575824,
+    "energy_direct_y_se_eh": 0.034032,
+    "phys_z_n2_survival": 1.0,
+    "error_meh": 5.829589376858735,
+    "direct_error_meh": 7.5485893768671986
+  },
+  "encoded": {
+    "energy_eh": -108.466944,
+    "energy_se_eh": 0.051415,
+    "e_z": -108.223764,
+    "e_x_plus_ycross": -0.093271,
+    "e_y_intra": -0.149909,
+    "survival": {
+      "Z": 0.95,
+      "X": 0.95,
+      "Y": 0.95
+    },
+    "kept_shots": {
+      "Z": 19,
+      "X": 19,
+      "Y": 19
+    },
+    "error_meh": 116.4285893768664
+  },
+  "shallow": {
+    "energy_eh": -108.583281,
+    "energy_se_eh": 0.032558,
+    "e_z": -108.256525,
+    "e_x_plus_ycross": -0.184343,
+    "e_y_intra": -0.142413,
+    "survival": {
+      "Z": 1.0,
+      "X": 1.0,
+      "Y": 1.0
+    },
+    "kept_shots": {
+      "Z": 20,
+      "X": 20,
+      "Y": 20
+    },
+    "energy_direct_y_eh": -108.577976,
+    "energy_direct_y_se_eh": 0.033095,
+    "phys_z_n2_survival": 1.0,
+    "error_meh": 0.09158937686493118,
+    "direct_error_meh": 5.396589376857719
+  },
+  "encoded_minus_physical_meh": 110.59900000000766,
+  "contrast_se_meh": 61.82107370468423
+}
