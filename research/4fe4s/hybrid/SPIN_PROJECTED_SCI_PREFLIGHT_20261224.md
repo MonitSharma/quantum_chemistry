@@ -41,7 +41,8 @@ Four more shuffles were run at 3.0 M after the result was known (unprojected E o
 | Pool | E (Eh) | E_P (Eh) |
 |---|---:|---:|
 | **Helios-1, 384 valid shots** | **−327.235484** | **−327.238695** |
-| Same shots, orbitals shuffled (one shuffle) | −327.235026 | −327.238238 |
+| Same shots, orbitals shuffled (mean of 5) | −327.234997 | −327.238219 |
+| Same shots, orbitals shuffled (lowest of 5) | −327.235222 | −327.238431 |
 | One reference determinant, no shots | −327.234467 | −327.237671 |
 | All strings, no shots | −327.236415 | −327.239622 |
 
@@ -49,13 +50,17 @@ Four more shuffles were run at 3.0 M after the result was known (unprojected E o
   and E is 0.41 mEh below IBM/RIKEN SQD.
 - **The larger determinant space makes the difference, not better samples.** At the same 3 M determinants our E_P (−327.236080) is 0.78 mEh above
   that paper's.
-- **Both weaker controls also pass −327.23686 Eh in E_P, one of them with no shots.** The measured shots are 0.46 mEh below the shuffled ones and
+- **Both weaker controls also pass −327.23686 Eh in E_P, one of them with no shots.** The measured shots are 0.48 mEh below the mean of five shuffles
+  (0.26 to 0.65 mEh, standard deviation 0.15; below all five) and
   1.02 mEh below the single determinant, and 0.93 mEh above selection from all strings. In E, only the Helios-1 pool and the all-string
   run are below IBM/RIKEN SQD.
 - It is above classical results: DMRG −327.239395 (IBM/RIKEN, D = 4000) and −327.240044 (ours), and the same paper's −327.24175 without samples.
 - Shots, single excitations and the carry-over strings together form the pool. Orbitals and circuit angles come from classical selected CI.
-- Replays of the 60 and 120 leading determinants with the December singlet code agree to 5e-13 Eh. The full 12 M projection has not been
-  replayed by separate code. State SHA-256 `cfa10c7e…c21c0c7c`, on the server as `spsci_v2/runs/g12M_helios1.npz`.
+- With five shuffles, beating all of them has a chance probability of 1 in 6 on ranks alone, so the size of the gap is the evidence, not a significance test.
+- **The full 12 M projections of the Helios-1 pool and all three original controls are confirmed by independent code** (`check_projection.py`: all configuration pairs compared directly, operators
+  applied one at a time, quadrature over spin rotations). Largest differences: E_P 5.2e-10 Eh, E 1.8e-12 Eh, singlet weight 4e-15.
+  The four added shuffles were projected with this code only.
+  State SHA-256 `cfa10c7e…c21c0c7c`, on the server as `spsci_v2/runs/g12M_helios1.npz`.
 
 ## Error-detected version of the circuit (emulator only)
 
@@ -212,7 +217,7 @@ state. The gate-level circuit matches the simulator on 10 random 10-qubit cases.
 
 ## Open
 
-1. The full 3 M and 12 M projections have been replayed by separate code only for their leading determinants.
+1. The 3 M projections have been replayed by separate code only for their leading determinants. The 12 M ones are fully confirmed.
 2. Whether the tracker accepts a projected energy is the maintainers' decision and has not been asked.
 3. Any submission must state that orbitals and circuit angles come from classical selected CI, and give the control energies.
 

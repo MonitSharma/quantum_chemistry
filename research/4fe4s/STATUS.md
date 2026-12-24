@@ -7,13 +7,14 @@
 | Strings used | E (Eh) | E after spin projection (Eh) |
 |---|---:|---:|
 | **Helios-1 shots** | **−327.235484** | **−327.238695** |
-| Same shots, orbitals shuffled | −327.235026 | −327.238238 |
+| Same shots, orbitals shuffled (mean of 5) | −327.234997 | −327.238219 |
 | One determinant, no shots | −327.234467 | −327.237671 |
 | All strings, no shots | −327.236415 | −327.239622 |
 
 - This is the lowest energy from quantum-sampled strings that we know of. Published: −327.23686 projected (arXiv:2612.29406) and −327.235076 unprojected (IBM/RIKEN).
 - It is not a quantum advantage. Classical selection from all strings and DMRG (−327.240044) are lower, and most of the lead over published values comes from using more determinants.
 - An error-detected 72-logical-qubit version kept 6 to 7 of 50 shots on the noisy Helios-1E emulator and is not recommended for hardware.
+- Independent code confirms the full 12 M projections to 5e-10 Eh. The Helios-1 shots are below all five shuffles, by 0.26 to 0.65 mEh.
 - Nothing has been submitted to the tracker. [Full report](hybrid/SPIN_PROJECTED_SCI_PREFLIGHT_20261224.md)
 
 ## Beyond-Workstation `20q → 36q` Spin+Ligand GSE-TDVP Scaling (`0` HQC) · 5 December 2026
