@@ -1,0 +1,10 @@
+[    8.4] {'state': 'runs/p2b12_400k.npz', 'pool': 'draw:2400:2', 'seed': 1, 'closure': 1, 'distinct_alpha': 203, 'distinct_beta': 191, 'n_alpha': 29143, 'n_beta': 26981, 'f': np.float64(0.7502465550971855)}
+[    9.9]     D=32000 E=-327.210418 gen=2.56e+06 nnz/D=387 its=11 sel=0.2s solve=0.3s
+[   10.9]     D=64000 E=-327.215677 gen=4.50e+06 nnz/D=482 its=11 sel=0.4s solve=0.6s
+[   12.2]     D=128000 E=-327.219991 gen=7.88e+06 nnz/D=592 its=11 sel=0.6s solve=0.7s
+[   14.6]     D=256000 E=-327.223470 gen=1.38e+07 nnz/D=715 its=11 sel=0.8s solve=1.6s
+[   20.3]     D=512000 E=-327.226230 gen=2.40e+07 nnz/D=860 its=10 sel=1.6s solve=4.0s
+[   33.2]     D=1024000 E=-327.228365 gen=4.14e+07 nnz/D=1030 its=10 sel=3.1s solve=9.8s
+[   66.6]     D=2048000 E=-327.229983 gen=7.07e+07 nnz/D=1222 its=11 sel=10.6s solve=22.8s
+[  138.6]     D=3000000 E=-327.230728 gen=1.20e+08 nnz/D=1337 its=21 sel=18.7s solve=53.3s
+[  138.6] {'state': 'runs/p2b12_400k.npz', 'pool': 'draw:2400:2', 'seed': 1, 'closure': 1, 'distinct_alpha': 203, 'distinct_beta': 191, 'n_alpha': 29143, 'n_beta': 26981, 'f': np.float64(0.7502465550971855), 'D': 3000000, 'E': np.float64(-327.2307282857607), 'wall_grow_s': 138.62938523292542}

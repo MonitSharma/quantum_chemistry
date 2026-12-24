@@ -1,0 +1,30 @@
+{
+ "utc": "2026-12-24T07:34:02.157716+00:00",
+ "device": "Helios-1",
+ "real_hardware": true,
+ "shots": 500,
+ "max_cost": 350.0,
+ "quoted_hqc": 338.0,
+ "circuit_sha256": "875197332d7949fc924e7991c8fb0c5c0807ab5c591060e77335d70dcbdf059b",
+ "status": "JobStatusEnum.COMPLETED",
+ "compiled_n_qubits": 72,
+ "compiled_n_2q_gates": 188,
+ "compiled_depth": 64,
+ "compiled_depth_2q": 22,
+ "compiled_circuit_sha256": "72eaa2e4739964a1e9ae3cb0f05e545b2fb32c9a780dca786aab812bf2e49cad",
+ "qir_bitcode_sha256": "000ee5dde6ee067aaa75fa9dd9cafaf969b9d405b9be3ac08da8f33038278f1c",
+ "qir_bitcode_bytes": 18684,
+ "job_id": "baec4515-c7f4-4959-838a-9391c104fcc6",
+ "cost_hqc": 337.2000000016796,
+ "completed": "2026-12-24 07:40:47.538391+00:00",
+ "parsed": {
+  "shots": 500,
+  "chunk_sizes": [
+   306,
+   194
+  ],
+  "repeated_first_shots_dropped": 1
+ },
+ "total_shots": 500,
+ "valid_shots": 384
+}

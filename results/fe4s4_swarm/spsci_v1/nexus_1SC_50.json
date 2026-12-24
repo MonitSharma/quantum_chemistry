@@ -1,0 +1,19 @@
+{
+ "utc": "2026-12-24T05:23:58.562267+00:00",
+ "device": "Helios-1SC",
+ "real_hardware": false,
+ "shots": 50,
+ "max_cost": 1200.0,
+ "chi": null,
+ "job_id": "96671bf9-9fd2-4c57-b7ae-c151c7f7c90c",
+ "circuit_sha256": "875197332d7949fc924e7991c8fb0c5c0807ab5c591060e77335d70dcbdf059b",
+ "compiled_n_qubits": 72,
+ "compiled_n_2q_gates": 188,
+ "compiled_depth": 64,
+ "compiled_depth_2q": 22,
+ "compiled_circuit_sha256": "72eaa2e4739964a1e9ae3cb0f05e545b2fb32c9a780dca786aab812bf2e49cad",
+ "qir_bitcode_sha256": "000ee5dde6ee067aaa75fa9dd9cafaf969b9d405b9be3ac08da8f33038278f1c",
+ "qir_bitcode_bytes": 18684,
+ "status": "JobStatusEnum.COMPLETED",
+ "cost_hqc": 39.0
+}

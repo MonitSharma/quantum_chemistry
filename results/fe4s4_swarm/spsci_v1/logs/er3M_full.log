@@ -1,0 +1,10 @@
+[    1.3]     D=32000 E=-327.210183 gen=3.09e+06 nnz/D=412 its=12 sel=0.2s solve=0.2s
+[    1.9]     D=64000 E=-327.215624 gen=5.62e+06 nnz/D=511 its=12 sel=0.2s solve=0.3s
+[    2.9]     D=128000 E=-327.220198 gen=1.02e+07 nnz/D=621 its=12 sel=0.5s solve=0.6s
+[    4.9]     D=256000 E=-327.224027 gen=1.85e+07 nnz/D=744 its=12 sel=0.9s solve=1.1s
+[    9.0]     D=512000 E=-327.227238 gen=3.35e+07 nnz/D=880 its=12 sel=1.3s solve=2.8s
+[   17.5]     D=1024000 E=-327.229928 gen=6.04e+07 nnz/D=1036 its=13 sel=2.4s solve=6.1s
+[   36.4]     D=2048000 E=-327.232178 gen=1.09e+08 nnz/D=1216 its=13 sel=5.3s solve=13.5s
+[   77.8]     D=3000000 E=-327.233320 gen=1.97e+08 nnz/D=1323 its=25 sel=9.5s solve=31.9s
+[   77.8] {'state': 'runs/er12_400k.npz', 'pool': 'full', 'seed': 1, 'closure': 1, 'carry': 0, 'D': 3000000, 'E': np.float64(-327.2333204942143), 'wall_grow_s': 77.79620862007141}
+[  278.1] {"state": "runs/er12_400k.npz", "pool": "full", "seed": 1, "closure": 1, "carry": 0, "D": 3000000, "E": -327.2333204942143, "wall_grow_s": 77.79620862007141, "EP": -327.23664153963256, "w": 0.11974891559139372, "n_conf": 2103722, "wall_s": 278.0604622364044}

@@ -1,0 +1,272 @@
+[
+ {
+  "name": "reference S+D, no shots",
+  "distinct": [
+   244,
+   244
+  ],
+  "pool": [
+   12880,
+   12880
+  ],
+  "f": 0.5266
+ },
+ {
+  "name": "state itself |c|^2",
+  "distinct": [
+   75,
+   79
+  ],
+  "pool": [
+   12078,
+   12935
+  ],
+  "f": 0.7067,
+  "shots": 600
+ },
+ {
+  "name": "state itself |c|^1",
+  "distinct": [
+   249,
+   252
+  ],
+  "pool": [
+   36907,
+   36061
+  ],
+  "f": 0.847,
+  "shots": 600
+ },
+ {
+  "name": "circuit 24 Givens/spin x2",
+  "distinct": [
+   160,
+   142
+  ],
+  "pool": [
+   25354,
+   22873
+  ],
+  "f": 0.6317,
+  "shots": 600,
+  "zz": 96,
+  "hqc_per_shot": 0.341
+ },
+ {
+  "name": "circuit 24 Givens/spin x4",
+  "distinct": [
+   356,
+   374
+  ],
+  "pool": [
+   56419,
+   58572
+  ],
+  "f": 0.5849,
+  "shots": 600,
+  "zz": 96,
+  "hqc_per_shot": 0.341
+ },
+ {
+  "name": "circuit 47 Givens/spin x2",
+  "distinct": [
+   199,
+   200
+  ],
+  "pool": [
+   32576,
+   33256
+  ],
+  "f": 0.7071,
+  "shots": 600,
+  "zz": 188,
+  "hqc_per_shot": 0.598
+ },
+ {
+  "name": "circuit 47 Givens/spin x4",
+  "distinct": [
+   440,
+   444
+  ],
+  "pool": [
+   75307,
+   76745
+  ],
+  "f": 0.6281,
+  "shots": 600,
+  "zz": 188,
+  "hqc_per_shot": 0.598
+ },
+ {
+  "name": "state itself |c|^2",
+  "distinct": [
+   116,
+   108
+  ],
+  "pool": [
+   17757,
+   16988
+  ],
+  "f": 0.77,
+  "shots": 1200
+ },
+ {
+  "name": "state itself |c|^1",
+  "distinct": [
+   390,
+   406
+  ],
+  "pool": [
+   51217,
+   54202
+  ],
+  "f": 0.9024,
+  "shots": 1200
+ },
+ {
+  "name": "circuit 24 Givens/spin x2",
+  "distinct": [
+   248,
+   231
+  ],
+  "pool": [
+   37222,
+   35604
+  ],
+  "f": 0.6666,
+  "shots": 1200,
+  "zz": 96,
+  "hqc_per_shot": 0.341
+ },
+ {
+  "name": "circuit 24 Givens/spin x4",
+  "distinct": [
+   623,
+   615
+  ],
+  "pool": [
+   91016,
+   88827
+  ],
+  "f": 0.6434,
+  "shots": 1200,
+  "zz": 96,
+  "hqc_per_shot": 0.341
+ },
+ {
+  "name": "circuit 47 Givens/spin x2",
+  "distinct": [
+   331,
+   322
+  ],
+  "pool": [
+   50211,
+   49700
+  ],
+  "f": 0.824,
+  "shots": 1200,
+  "zz": 188,
+  "hqc_per_shot": 0.598
+ },
+ {
+  "name": "circuit 47 Givens/spin x4",
+  "distinct": [
+   777,
+   776
+  ],
+  "pool": [
+   122831,
+   123156
+  ],
+  "f": 0.7223,
+  "shots": 1200,
+  "zz": 188,
+  "hqc_per_shot": 0.598
+ },
+ {
+  "name": "state itself |c|^2",
+  "distinct": [
+   205,
+   195
+  ],
+  "pool": [
+   28282,
+   26908
+  ],
+  "f": 0.8372,
+  "shots": 4000
+ },
+ {
+  "name": "state itself |c|^1",
+  "distinct": [
+   822,
+   852
+  ],
+  "pool": [
+   96491,
+   98959
+  ],
+  "f": 0.9621,
+  "shots": 4000
+ },
+ {
+  "name": "circuit 24 Givens/spin x2",
+  "distinct": [
+   415,
+   417
+  ],
+  "pool": [
+   58180,
+   57665
+  ],
+  "f": 0.6883,
+  "shots": 4000,
+  "zz": 96,
+  "hqc_per_shot": 0.341
+ },
+ {
+  "name": "circuit 24 Givens/spin x4",
+  "distinct": [
+   1326,
+   1322
+  ],
+  "pool": [
+   165776,
+   164235
+  ],
+  "f": 0.7036,
+  "shots": 4000,
+  "zz": 96,
+  "hqc_per_shot": 0.341
+ },
+ {
+  "name": "circuit 47 Givens/spin x2",
+  "distinct": [
+   702,
+   617
+  ],
+  "pool": [
+   96510,
+   87075
+  ],
+  "f": 0.8667,
+  "shots": 4000,
+  "zz": 188,
+  "hqc_per_shot": 0.598
+ },
+ {
+  "name": "circuit 47 Givens/spin x4",
+  "distinct": [
+   1969,
+   1960
+  ],
+  "pool": [
+   264943,
+   268053
+  ],
+  "f": 0.8344,
+  "shots": 4000,
+  "zz": 188,
+  "hqc_per_shot": 0.598
+ }
+]

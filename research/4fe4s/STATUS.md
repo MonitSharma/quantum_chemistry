@@ -1,5 +1,21 @@
 # [4Fe-4S] status
 
+## Helios-1 sampling with spin-projected selected CI · 24 December 2026
+
+500 shots on Helios-1 (384 valid, 337.2 HQC, job `baec4515-c7f4-4959-838a-9391c104fcc6`), 12.0 M determinants, no DMRG input:
+
+| Strings used | E (Eh) | E after spin projection (Eh) |
+|---|---:|---:|
+| **Helios-1 shots** | **−327.235484** | **−327.238695** |
+| Same shots, orbitals shuffled | −327.235026 | −327.238238 |
+| One determinant, no shots | −327.234467 | −327.237671 |
+| All strings, no shots | −327.236415 | −327.239622 |
+
+- This is the lowest energy from quantum-sampled strings that we know of. Published: −327.23686 projected (arXiv:2612.29406) and −327.235076 unprojected (IBM/RIKEN).
+- It is not a quantum advantage. Classical selection from all strings and DMRG (−327.240044) are lower, and most of the lead over published values comes from using more determinants.
+- An error-detected 72-logical-qubit version kept 6 to 7 of 50 shots on the noisy Helios-1E emulator and is not recommended for hardware.
+- Nothing has been submitted to the tracker. [Full report](hybrid/SPIN_PROJECTED_SCI_PREFLIGHT_20261224.md)
+
 ## Beyond-Workstation `20q → 36q` Spin+Ligand GSE-TDVP Scaling (`0` HQC) · 5 December 2026
 
 To identify a cubane dynamics regime where classical MPS solvers lose convergence while `Helios-1` remains coherent, we extended the 20-spin ab-initio `Fe-3d` model to `24q, 28q, 32q, 36q` by adding the strongest bridging sulfur couplings from `p2b_circuit_params.npz` and ran complex `pyblock2` **2nd-order factored GSE-TDVP** (`cutoff=0.0`, `M ∈ {32, 64, 128, 256}`, SMU NUMA 2):

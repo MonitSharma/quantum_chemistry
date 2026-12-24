@@ -1,0 +1,8 @@
+[   17.9] {'state': 'runs/p2b12_100k.npz', 'pool': 'file:runs/circ_G47_b2_N2400.npz', 'seed': 1, 'closure': 1, 'carry': 1000, 'distinct_alpha': 523, 'distinct_beta': 496, 'n_alpha': 75900, 'n_beta': 72160, 'f': np.float64(0.8397911151351749)}
+[   23.0]     D=32000 E=-327.210316 gen=2.60e+06 nnz/D=388 its=11 sel=0.9s solve=1.4s
+[   26.9]     D=64000 E=-327.215445 gen=4.59e+06 nnz/D=480 its=11 sel=2.0s solve=1.9s
+[   34.5]     D=100000 E=-327.218329 gen=8.08e+06 nnz/D=541 its=17 sel=2.9s solve=4.7s
+[   47.6] after carry-over {'state': 'runs/p2b12_100k.npz', 'pool': 'file:runs/circ_G47_b2_N2400.npz', 'seed': 1, 'closure': 1, 'carry': 1000, 'distinct_alpha': 523, 'distinct_beta': 496, 'n_alpha': 138584, 'n_beta': 132697, 'f': np.float64(0.9845478507217539), 'E_first': np.float64(-327.21832864669443), 'f_first': np.float64(0.8397911151351749)}
+[   53.1]     D=200000 E=-327.223084 gen=1.37e+07 nnz/D=650 its=19 sel=2.5s solve=3.0s
+[   53.1] {'state': 'runs/p2b12_100k.npz', 'pool': 'file:runs/circ_G47_b2_N2400.npz', 'seed': 1, 'closure': 1, 'carry': 1000, 'distinct_alpha': 523, 'distinct_beta': 496, 'n_alpha': 138584, 'n_beta': 132697, 'f': np.float64(0.9845478507217539), 'E_first': np.float64(-327.21832864669443), 'f_first': np.float64(0.8397911151351749), 'D': 200000, 'E': np.float64(-327.2230844590344), 'wall_grow_s': 53.09420704841614}
+[   53.1] {"state": "runs/p2b12_100k.npz", "pool": "file:runs/circ_G47_b2_N2400.npz", "seed": 1, "closure": 1, "carry": 1000, "distinct_alpha": 523, "distinct_beta": 496, "n_alpha": 138584, "n_beta": 132697, "f": 0.9845478507217539, "E_first": -327.21832864669443, "f_first": 0.8397911151351749, "D": 200000, "E": -327.2230844590344, "wall_grow_s": 53.09420704841614}

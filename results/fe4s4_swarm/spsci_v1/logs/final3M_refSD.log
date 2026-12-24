@@ -1,0 +1,12 @@
+[    6.5] {'state': '../spsci_v1/runs/p2b12_400k.npz', 'pool': 'refSD', 'seed': 1, 'closure': 1, 'carry': 1000, 'n_alpha': 12880, 'n_beta': 12880, 'f': np.float64(0.42235966661206753)}
+[    7.6]     D=32000 E=-327.206217 gen=1.93e+06 nnz/D=427 its=11 sel=0.1s solve=0.3s
+[    8.3]     D=64000 E=-327.210210 gen=3.33e+06 nnz/D=541 its=11 sel=0.2s solve=0.6s
+[    9.5]     D=100000 E=-327.212301 gen=5.72e+06 nnz/D=624 its=17 sel=0.3s solve=0.9s
+[   12.4] after carry-over {'state': '../spsci_v1/runs/p2b12_400k.npz', 'pool': 'refSD', 'seed': 1, 'closure': 1, 'carry': 1000, 'n_alpha': 91358, 'n_beta': 91591, 'f': np.float64(0.9508238943026874), 'E_first': np.float64(-327.2123010074383), 'f_first': np.float64(0.42235966661206753)}
+[   14.4]     D=200000 E=-327.222298 gen=1.24e+07 nnz/D=699 its=14 sel=0.8s solve=1.2s
+[   18.4]     D=400000 E=-327.225975 gen=2.26e+07 nnz/D=805 its=13 sel=1.4s solve=2.6s
+[   26.7]     D=800000 E=-327.228670 gen=4.02e+07 nnz/D=949 its=12 sel=2.5s solve=5.8s
+[   47.4]     D=1600000 E=-327.230799 gen=7.07e+07 nnz/D=1122 its=10 sel=6.0s solve=14.6s
+[  101.8]     D=3000000 E=-327.232362 gen=1.24e+08 nnz/D=1303 its=21 sel=10.7s solve=43.7s
+[  101.8] {'state': '../spsci_v1/runs/p2b12_400k.npz', 'pool': 'refSD', 'seed': 1, 'closure': 1, 'carry': 1000, 'n_alpha': 91358, 'n_beta': 91591, 'f': np.float64(0.9508238943026874), 'E_first': np.float64(-327.2123010074383), 'f_first': np.float64(0.42235966661206753), 'D': 3000000, 'E': np.float64(-327.2323618337189), 'wall_grow_s': 101.76073002815247}
+[  478.4] {"state": "../spsci_v1/runs/p2b12_400k.npz", "pool": "refSD", "seed": 1, "closure": 1, "carry": 1000, "n_alpha": 91358, "n_beta": 91591, "f": 0.9508238943026874, "E_first": -327.2123010074383, "f_first": 0.42235966661206753, "D": 3000000, "E": -327.2323618337189, "wall_grow_s": 101.76073002815247, "EP": -327.2357054239766, "w": 0.11817943215397188, "n_conf": 2099622, "wall_s": 478.3905198574066}

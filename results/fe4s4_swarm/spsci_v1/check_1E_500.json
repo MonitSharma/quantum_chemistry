@@ -1,0 +1,29 @@
+{
+ "requested": 500,
+ "parsed": 500,
+ "valid": 350,
+ "valid_fraction": 0.7,
+ "alpha": {
+  "occupation_corr": 0.9992094473306996,
+  "reversed_corr": -0.047561827598215346,
+  "swapped_corr": -0.35576184165916913,
+  "in_ideal_support": 1.0,
+  "distinct": 106,
+  "reference_fraction": 0.13714285714285715,
+  "ideal_reference_fraction": 0.12244996318726437,
+  "mean_excitations": 1.5771428571428572,
+  "ideal_mean_excitations": 1.646745710877545
+ },
+ "beta": {
+  "occupation_corr": 0.9990789547108877,
+  "reversed_corr": -0.40462448472899487,
+  "swapped_corr": -0.3601441115334602,
+  "in_ideal_support": 0.9971428571428571,
+  "distinct": 119,
+  "reference_fraction": 0.11428571428571428,
+  "ideal_reference_fraction": 0.10569062569277965,
+  "mean_excitations": 1.6685714285714286,
+  "ideal_mean_excitations": 1.7193470145395957
+ },
+ "PASS": true
+}

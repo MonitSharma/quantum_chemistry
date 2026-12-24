@@ -1,0 +1,14 @@
+[    4.4] {'state': 'runs/er12_400k.npz', 'pool': 'file:runs/helios1_500_shuffled.npz', 'seed': 1, 'closure': 1, 'carry': 1000, 'distinct_alpha': 172, 'distinct_beta': 190, 'n_alpha': 24602, 'n_beta': 27329, 'f': np.float64(0.4489962375900751)}
+[    5.3]     D=32000 E=-327.205221 gen=2.00e+06 nnz/D=450 its=11 sel=0.1s solve=0.2s
+[    5.7]     D=64000 E=-327.209187 gen=3.46e+06 nnz/D=565 its=11 sel=0.1s solve=0.3s
+[    6.5]     D=100000 E=-327.211263 gen=5.94e+06 nnz/D=646 its=19 sel=0.2s solve=0.6s
+[    8.7] after carry-over {'state': 'runs/er12_400k.npz', 'pool': 'file:runs/helios1_500_shuffled.npz', 'seed': 1, 'closure': 1, 'carry': 1000, 'distinct_alpha': 172, 'distinct_beta': 190, 'n_alpha': 97080, 'n_beta': 94589, 'f': np.float64(0.9558815786783966), 'E_first': np.float64(-327.2112634482912), 'f_first': np.float64(0.4489962375900751)}
+[   10.3]     D=200000 E=-327.222102 gen=1.31e+07 nnz/D=750 its=14 sel=0.6s solve=1.0s
+[   13.5]     D=400000 E=-327.225747 gen=2.45e+07 nnz/D=857 its=13 sel=1.0s solve=2.1s
+[   20.2]     D=800000 E=-327.228504 gen=4.38e+07 nnz/D=1002 its=13 sel=2.1s solve=4.6s
+[   35.7]     D=1600000 E=-327.230741 gen=7.76e+07 nnz/D=1178 its=13 sel=4.5s solve=11.0s
+[   70.0]     D=3200000 E=-327.232547 gen=1.37e+08 nnz/D=1385 its=12 sel=8.3s solve=26.1s
+[  157.7]     D=6400000 E=-327.233984 gen=2.41e+08 nnz/D=1626 its=13 sel=15.6s solve=72.1s
+[  421.7]     D=12000000 E=-327.235026 gen=4.20e+08 nnz/D=1873 its=27 sel=26.8s solve=237.2s
+[  421.7] {'state': 'runs/er12_400k.npz', 'pool': 'file:runs/helios1_500_shuffled.npz', 'seed': 1, 'closure': 1, 'carry': 1000, 'distinct_alpha': 172, 'distinct_beta': 190, 'n_alpha': 97080, 'n_beta': 94589, 'f': np.float64(0.9558815786783966), 'E_first': np.float64(-327.2112634482912), 'f_first': np.float64(0.4489962375900751), 'D': 12000000, 'E': np.float64(-327.23502568165935), 'wall_grow_s': 421.7061116695404}
+[  422.1] {"state": "runs/er12_400k.npz", "pool": "file:runs/helios1_500_shuffled.npz", "seed": 1, "closure": 1, "carry": 1000, "distinct_alpha": 172, "distinct_beta": 190, "n_alpha": 97080, "n_beta": 94589, "f": 0.9558815786783966, "E_first": -327.2112634482912, "f_first": 0.4489962375900751, "D": 12000000, "E": -327.23502568165935, "wall_grow_s": 421.7061116695404}

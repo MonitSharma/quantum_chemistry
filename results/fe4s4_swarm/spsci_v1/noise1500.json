@@ -1,0 +1,119 @@
+[
+ {
+  "kind": "ideal",
+  "seed": 0,
+  "raw": 1500,
+  "valid": 1500,
+  "distinct": [
+   367,
+   349
+  ],
+  "f": 0.812,
+  "E_100k": -327.218035,
+  "f_carry": 0.9827
+ },
+ {
+  "kind": "noisy",
+  "seed": 0,
+  "raw": 1500,
+  "valid": 1211,
+  "distinct": [
+   327,
+   315
+  ],
+  "f": 0.7925,
+  "E_100k": -327.217719,
+  "f_carry": 0.9812
+ },
+ {
+  "kind": "random excitations",
+  "seed": 0,
+  "raw": 1500,
+  "valid": 1500,
+  "distinct": [
+   1055,
+   1007
+  ],
+  "f": 0.7004,
+  "E_100k": -327.215456,
+  "f_carry": 0.9765
+ },
+ {
+  "kind": "ideal",
+  "seed": 1,
+  "raw": 1500,
+  "valid": 1500,
+  "distinct": [
+   381,
+   375
+  ],
+  "f": 0.82,
+  "E_100k": -327.218148,
+  "f_carry": 0.9835
+ },
+ {
+  "kind": "noisy",
+  "seed": 1,
+  "raw": 1500,
+  "valid": 1195,
+  "distinct": [
+   337,
+   330
+  ],
+  "f": 0.8108,
+  "E_100k": -327.217969,
+  "f_carry": 0.9828
+ },
+ {
+  "kind": "random excitations",
+  "seed": 1,
+  "raw": 1500,
+  "valid": 1500,
+  "distinct": [
+   1025,
+   1029
+  ],
+  "f": 0.6923,
+  "E_100k": -327.215051,
+  "f_carry": 0.9744
+ },
+ {
+  "kind": "ideal",
+  "seed": 2,
+  "raw": 1500,
+  "valid": 1500,
+  "distinct": [
+   350,
+   349
+  ],
+  "f": 0.809,
+  "E_100k": -327.217917,
+  "f_carry": 0.9827
+ },
+ {
+  "kind": "noisy",
+  "seed": 2,
+  "raw": 1500,
+  "valid": 1205,
+  "distinct": [
+   312,
+   322
+  ],
+  "f": 0.8038,
+  "E_100k": -327.217906,
+  "f_carry": 0.9824
+ },
+ {
+  "kind": "random excitations",
+  "seed": 2,
+  "raw": 1500,
+  "valid": 1500,
+  "distinct": [
+   1033,
+   1027
+  ],
+  "f": 0.6647,
+  "E_100k": -327.214098,
+  "f_carry": 0.9686
+ }
+]

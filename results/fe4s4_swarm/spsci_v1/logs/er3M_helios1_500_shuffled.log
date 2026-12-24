@@ -1,0 +1,12 @@
+[    8.0] {'state': 'runs/er12_400k.npz', 'pool': 'file:runs/helios1_500_shuffled.npz', 'seed': 1, 'closure': 1, 'carry': 1000, 'distinct_alpha': 172, 'distinct_beta': 190, 'n_alpha': 24602, 'n_beta': 27329, 'f': np.float64(0.44899623759007273)}
+[    9.1]     D=32000 E=-327.205221 gen=2.00e+06 nnz/D=450 its=11 sel=0.1s solve=0.3s
+[    9.6]     D=64000 E=-327.209187 gen=3.46e+06 nnz/D=565 its=11 sel=0.2s solve=0.3s
+[   10.7]     D=100000 E=-327.211263 gen=5.94e+06 nnz/D=646 its=19 sel=0.3s solve=0.8s
+[   14.3] after carry-over {'state': 'runs/er12_400k.npz', 'pool': 'file:runs/helios1_500_shuffled.npz', 'seed': 1, 'closure': 1, 'carry': 1000, 'distinct_alpha': 172, 'distinct_beta': 190, 'n_alpha': 97080, 'n_beta': 94589, 'f': np.float64(0.9558815786783924), 'E_first': np.float64(-327.2112634482912), 'f_first': np.float64(0.44899623759007273)}
+[   16.6]     D=200000 E=-327.222102 gen=1.31e+07 nnz/D=750 its=14 sel=0.8s solve=1.6s
+[   20.9]     D=400000 E=-327.225747 gen=2.45e+07 nnz/D=857 its=13 sel=1.7s solve=2.6s
+[   30.7]     D=800000 E=-327.228504 gen=4.38e+07 nnz/D=1002 its=13 sel=3.0s solve=6.8s
+[   54.2]     D=1600000 E=-327.230741 gen=7.76e+07 nnz/D=1178 its=13 sel=6.7s solve=16.8s
+[  119.1]     D=3000000 E=-327.232410 gen=1.37e+08 nnz/D=1363 its=25 sel=12.7s solve=52.2s
+[  119.1] {'state': 'runs/er12_400k.npz', 'pool': 'file:runs/helios1_500_shuffled.npz', 'seed': 1, 'closure': 1, 'carry': 1000, 'distinct_alpha': 172, 'distinct_beta': 190, 'n_alpha': 97080, 'n_beta': 94589, 'f': np.float64(0.9558815786783924), 'E_first': np.float64(-327.2112634482912), 'f_first': np.float64(0.44899623759007273), 'D': 3000000, 'E': np.float64(-327.2324097020553), 'wall_grow_s': 119.07546305656433}
+[  671.5] {"state": "runs/er12_400k.npz", "pool": "file:runs/helios1_500_shuffled.npz", "seed": 1, "closure": 1, "carry": 1000, "distinct_alpha": 172, "distinct_beta": 190, "n_alpha": 97080, "n_beta": 94589, "f": 0.9558815786783924, "E_first": -327.2112634482912, "f_first": 0.44899623759007273, "D": 3000000, "E": -327.2324097020553, "wall_grow_s": 119.07546305656433, "EP": -327.2357198366078, "w": 0.11923120823816882, "n_conf": 2090410, "wall_s": 671.4951965808868}

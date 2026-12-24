@@ -1,0 +1,17 @@
+{
+ "state": "runs/er12_400k.npz",
+ "pool": "file:runs/emu500_valid.npz",
+ "seed": 1,
+ "closure": 1,
+ "carry": 1000,
+ "distinct_alpha": 106,
+ "distinct_beta": 119,
+ "n_alpha": 96777,
+ "n_beta": 95008,
+ "f": 0.9639182478168765,
+ "E_first": -327.2131257862855,
+ "f_first": 0.4776473378065687,
+ "D": 100000,
+ "E": -327.2131257862855,
+ "wall_grow_s": 31.502763271331787
+}

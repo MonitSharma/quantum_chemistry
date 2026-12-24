@@ -1,0 +1,7 @@
+Parsing /home/hclau/software/fulqrum/docs/data/fcidump_Fe4S4_MO.txt
+{"D": 25000, "E_replay": -327.20042415097515, "dE": 7.137828106351662e-10, "S2_unprojected": 7.966346390610061, "residual": 7.642256331128313e-06, "wall_s": 269.4}
+Traceback (most recent call last):
+  File "/home/hclau/swarm_runs/fe4s4/spsci_v1/replay_spsci.py", line 36, in <module>
+    from cubane_hardware_singlet_energy import neighbors, overlap  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'cubane_hardware_singlet_energy'

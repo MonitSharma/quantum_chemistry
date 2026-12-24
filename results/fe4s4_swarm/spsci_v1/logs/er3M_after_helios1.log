@@ -1,0 +1,39 @@
+Unknown OpType in BackendInfo: `RZZ`, will omit from BackendInfo. Consider updating your pytket version.
+Unknown OpType in BackendInfo: `Rxxyyzz`, will omit from BackendInfo. Consider updating your pytket version.
+Unknown OpType in BackendInfo: `U1q`, will omit from BackendInfo. Consider updating your pytket version.
+Unknown OpType in BackendInfo: `ZZ`, will omit from BackendInfo. Consider updating your pytket version.
+{"job_id": "baec4515-c7f4-4959-838a-9391c104fcc6", "status": "JobStatusEnum.COMPLETED", "cost_hqc": 337.2000000016796, "parsed": {"shots": 500, "chunk_sizes": [306, 194], "repeated_first_shots_dropped": 1}, "total_shots": 500, "valid_shots": 384}
+{
+ "requested": 500,
+ "parsed": 500,
+ "valid": 384,
+ "valid_fraction": 0.768,
+ "alpha": {
+  "occupation_corr": 0.9988711532508978,
+  "reversed_corr": -0.054214697054396334,
+  "swapped_corr": -0.359539762756019,
+  "in_ideal_support": 1.0,
+  "distinct": 92,
+  "reference_fraction": 0.13541666666666666,
+  "ideal_reference_fraction": 0.12244996318726292,
+  "mean_excitations": 1.4947916666666667,
+  "ideal_mean_excitations": 1.6467457108775494
+ },
+ "beta": {
+  "occupation_corr": 0.9990324349351041,
+  "reversed_corr": -0.3955345080742709,
+  "swapped_corr": -0.3551938656043582,
+  "in_ideal_support": 1.0,
+  "distinct": 112,
+  "reference_fraction": 0.1171875,
+  "ideal_reference_fraction": 0.10569062569277846,
+  "mean_excitations": 1.640625,
+  "ideal_mean_excitations": 1.7193470145396057
+ },
+ "PASS": true
+}
+helios1_500_valid { "state": "runs/er12_400k.npz", "pool": "file:runs/helios1_500_valid.npz", "seed": 1, "closure": 1, "carry": 1000, "distinct_alpha": 92, "distinct_beta": 112, "n_alpha": 96045, "n_beta": 93035, "f": 0.9689895597696048, "E_first": -327.2137834777899, "f_first": 0.4751036609010503, "D": 3000000, "E": -327.2327628434629, "wall_grow_s": 125.99600052833557, "EP": -327.2360798792548, "w": 0.11947811448483894, "n_conf": 2087554, "wall_s": 720.3278560638428}
+{"lead": 60, "EP_replay": -327.06334939400364, "dEP": -2.8421709430404007e-13, "w": 0.10125058151237908, "dw": 0.0, "wall_s": 5.5}
+helios1_500_shuffled { "state": "runs/er12_400k.npz", "pool": "file:runs/helios1_500_shuffled.npz", "seed": 1, "closure": 1, "carry": 1000, "distinct_alpha": 172, "distinct_beta": 190, "n_alpha": 97080, "n_beta": 94589, "f": 0.9558815786783924, "E_first": -327.2112634482912, "f_first": 0.44899623759007273, "D": 3000000, "E": -327.2324097020553, "wall_grow_s": 119.07546305656433, "EP": -327.2357198366078, "w": 0.11923120823816882, "n_conf": 2090410, "wall_s": 671.4951965808868}
+{"lead": 60, "EP_replay": -327.0636348597965, "dEP": 2.8421709430404007e-13, "w": 0.1012455482431569, "dw": 0.0, "wall_s": 3.5}
+ALL DONE
