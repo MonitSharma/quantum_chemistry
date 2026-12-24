@@ -52,8 +52,8 @@ Four more shuffles were run at 3.0 M after the result was known (unprojected E o
   that paper's.
 - **Both weaker controls also pass −327.23686 Eh in E_P, one of them with no shots.** The measured shots are 0.48 mEh below the mean of five shuffles
   (0.26 to 0.65 mEh, standard deviation 0.15; below all five) and
-  1.02 mEh below the single determinant, and 0.93 mEh above selection from all strings. In E, only the Helios-1 pool and the all-string
-  run are below IBM/RIKEN SQD.
+  1.02 mEh below the single determinant, and 0.93 mEh above selection from all strings. In E, the Helios-1 pool, the
+  all-string run and one of the five shuffles (−327.235222) are below IBM/RIKEN SQD.
 - It is above classical results: DMRG −327.239395 (IBM/RIKEN, D = 4000) and −327.240044 (ours), and the same paper's −327.24175 without samples.
 - Shots, single excitations and the carry-over strings together form the pool. Orbitals and circuit angles come from classical selected CI.
 - With five shuffles, beating all of them has a chance probability of 1 in 6 on ranks alone, so the size of the gap is the evidence, not a significance test.
