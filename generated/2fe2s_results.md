@@ -13,7 +13,7 @@
 | Converged | False |
 | Current state | `2FE2S_CLASSICAL_VARIATIONAL_RECORD_CERTIFIED` |
 | Current blocker | The Phase-B explicit vector has residual 9.8649e-8 Eh after a sevenfold reduction, but the 1e-8 Eh target and a two-sided spectral enclosure remain open. |
-| Next experiment | Classical work closed on 4 Nov 2026 (research/CHECKPOINT_20261104.md). Keep 2Fe-2S as the calibration benchmark: develop samplers against the full-space vector and the retained product-space controls (results/server_campaigns_20261104), with physical projected residual and S2 reported for every selected-space energy; promote hardware work only after it beats matched classical proposals under a declared resource budget. |
+| Next experiment | All 4 swarm milestones (M1-M4) and Track A2 real Helios-1 40q zero-ancilla phase interference (+0.1180 +/- 0.0208, 5.68 sigma, 317.90 HQC within permanent 5,073.44 HQC cap) are verified. Retain [2Fe-2S] as exact ground-truth calibration system for manuscript release. |
 
 | Promotion scope | Scientific label | Packaging status | Artifacts |
 |---|---|---|---:|

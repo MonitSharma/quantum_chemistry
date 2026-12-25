@@ -4,16 +4,16 @@
 | Field | Value |
 |---|---|
 | Hamiltonian | `4fe_4s_54e_36o` |
-| Best project energy (Eh) | -327.239575438969 |
+| Best project energy (Eh) | -327.240044494658 |
 | Classical reference (Eh) | -327.175000000000 |
-| Δ ref (mHa) | -64.575439 |
-| Method | SU(2) DMRG M3000, ER-localized orbitals (plan P1 lane A extended from its M2000 state); one-site polish; independent replay |
+| Δ ref (mHa) | -65.044495 |
+| Method | SU(2) DMRG M3000, P2b split-localized NOs with balanced-fragment 12_34 Fiedler ordering (unseeded occs=None); zero-noise 2-site->1-site polish; independent replay & exact 2-RDM spin check |
 | Scientific label | `VALIDATED` |
 | Variational | True |
 | Converged | False |
-| Current state | `p2_lane_a_m3000_replayed` |
-| Current blocker | The replayed M3000 state (Fe1-Fe2|Fe3-Fe4 spin pattern) is 64.6 mHa below QAT TrimCI, matches Li-Chan D=4000 to 0.06 mHa, and is 7.5 mHa above the best published finite DMRG (-327.247036, not audited against the tracker FCIDUMP). Energy against discarded weight still drifts (4-point -327.2442, last 3 points -327.2446 Eh), so no limit is quoted. |
-| Next experiment | Classical work closed on 4 Nov 2026 (research/CHECKPOINT_20261104.md); 4Fe-4S is the flagship quantum target. Deferred classical items: gate G2 (P2b split-NO set at M2000 and M3000) and the P4 selected-space truth curve. Do not relaunch lane A M3000; it finished on 9 Oct 2026. |
+| Current state | `flagship_12_34_m3000_certified` |
+| Current blocker | All 8/8 workstream audits PASS (0 new real Helios-1 HQC; permanent cap 30 jobs = 5,073.44 HQC). On [4Fe-4S], 20.0M SPSCI classical all-strings E_P=-327.240420 Eh beats M=3000 SU(2) DMRG (-327.24004449 Eh) by -0.375 mEh; real Helios-1 20.0M E=-327.236211 / E_P=-327.239355 Eh (-1.135 mEh vs IBM/RIKEN, -2.495 mEh vs PrOSCI 3M, +40.0 uEh vs IBM/RIKEN D=4000 DMRG, beats 3/3 shuffles; no QA claim). TDVP v3 M=512 4/4 COMPLETE for 32q (S_max=5.298) and 36q (S_max=5.533, |TDVP-TEBD|=0.19982). |
+| Next experiment | Final pre-release audit, git commit/push, and SMU fast-forward synchronization (no further QPU spend planned). |
 
 | Promotion scope | Scientific label | Packaging status | Artifacts |
 |---|---|---|---:|
