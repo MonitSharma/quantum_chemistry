@@ -86,9 +86,10 @@ def read_fcidump_numpy(path: Path) -> tuple[int, int, float, np.ndarray, np.ndar
     return norb, nelec, ecore, h1, eri, sha
 
 
-def build_n2_4q_core(act_idx: list[int], hf_bitstring: int) -> dict:
-    """Build exact seniority-0 4-qubit Hamiltonian from pinned QAT N2 R=2.00 A FCIDUMP in ordering `act_idx`."""
-    fci_path = ROOT / "benchmarks/hamiltonians/qat_n2_ccpvdz/n2_2-00_14e_28o.fcidump"
+def build_n2_4q_core(act_idx: list[int], hf_bitstring: int, fci_path: Path | None = None) -> dict:
+    """Build the four-orbital paired Hamiltonian, defaulting to the pinned 2.00 Å integrals."""
+    if fci_path is None:
+        fci_path = ROOT / "benchmarks/hamiltonians/qat_n2_ccpvdz/n2_2-00_14e_28o.fcidump"
     norb, nelec, ecore, h1, eri, fci_sha = read_fcidump_numpy(fci_path)
     n_occ = nelec // 2
     occ_in_act = [o for o in act_idx if o < n_occ]

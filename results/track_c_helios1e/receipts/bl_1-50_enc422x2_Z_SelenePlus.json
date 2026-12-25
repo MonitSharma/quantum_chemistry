@@ -1,0 +1,33 @@
+{
+  "name": "bl_1-50_enc422x2_Z",
+  "backend_config_type": "SelenePlusConfig",
+  "emulator_name": "SelenePlus (HeliosRuntime + QSystemErrorModel)",
+  "simulator": "StatevectorSimulator()",
+  "runtime": "HeliosRuntime()",
+  "error_model": "QSystemErrorModel()",
+  "real_hardware": false,
+  "is_helios1e": false,
+  "n_shots": 1200,
+  "job_id": "f5ba597c-6c6e-48d7-8cc4-a2ba350e6dbe",
+  "submitted_utc": "2026-12-25T02:20:48.601513+00:00",
+  "qir_sha256": "12db166001b7d4572ed170c5facbe9158b9b8f2c393ec21ecd312ebdd0bfc5fa",
+  "circuit_stats": {
+    "n_qubits": 8,
+    "n_bits": 8,
+    "n_gates": 234,
+    "n_2qb_gates": 105,
+    "n_measure": 8,
+    "n_reset": 0,
+    "depth": 116,
+    "depth_2q": 65,
+    "qir_profile": "BASE",
+    "has_mid_circuit_reset": false,
+    "qir_sha256": "12db166001b7d4572ed170c5facbe9158b9b8f2c393ec21ecd312ebdd0bfc5fa",
+    "qir_bytes": 5144
+  },
+  "status": "JobStatusEnum.COMPLETED",
+  "completed_utc": "2026-12-25T02:21:07.818332+00:00",
+  "cost_hqc": 0.0,
+  "raw_tsv_gz": "results/track_c_helios1e/raw/bl_1-50_enc422x2_Z_SelenePlus.tsv.gz",
+  "raw_tsv_gz_sha256": "70133b00d44b4f449f68c5fa91d977984c3cefb00ce22655dbd1e682a456d753"
+}

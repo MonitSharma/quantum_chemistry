@@ -1,0 +1,48 @@
+{
+  "schema": "track-c-selene-plus/1",
+  "backend_config_type": "SelenePlusConfig",
+  "emulator_name": "SelenePlus (HeliosRuntime + QSystemErrorModel)",
+  "real_hardware": false,
+  "is_helios1e": false,
+  "real_helios1_hqc": 0.0,
+  "status_counts": {
+    "QUEUED": 41,
+    "COMPLETED": 2
+  },
+  "updated_utc": "2026-12-25T02:59:42.655583+00:00",
+  "suites": {
+    "bond_lengths": {
+      "1.50A": {
+        "note": "Only Z-basis pair completed prior to #29 cloud-queue halt; X/Y halted unexecuted.",
+        "completed_jobs": {
+          "bl_1-50_phys4q_Z": {
+            "job_id": "fdc4ed0e-1b0f-4680-9240-cdcf04e16151",
+            "status": "COMPLETED",
+            "n_shots": 2400,
+            "raw_chunks": 24,
+            "repeated_first_shots_dropped": 23,
+            "cost_hqc": 0.0,
+            "raw_tsv_gz": "results/track_c_helios1e/raw/bl_1-50_phys4q_Z_SelenePlus.tsv.gz",
+            "raw_tsv_gz_sha256": "ed7a6e972a4fc5885f90c97877f6dc34d0a75a3640ce89194e19bd8d6e4c81a8",
+            "simulator": "StatevectorSimulator()",
+            "real_hardware": false,
+            "is_helios1e": false
+          },
+          "bl_1-50_enc422x2_Z": {
+            "job_id": "f5ba597c-6c6e-48d7-8cc4-a2ba350e6dbe",
+            "status": "COMPLETED",
+            "n_shots": 1200,
+            "raw_chunks": 12,
+            "repeated_first_shots_dropped": 11,
+            "cost_hqc": 0.0,
+            "raw_tsv_gz": "results/track_c_helios1e/raw/bl_1-50_enc422x2_Z_SelenePlus.tsv.gz",
+            "raw_tsv_gz_sha256": "70133b00d44b4f449f68c5fa91d977984c3cefb00ce22655dbd1e682a456d753",
+            "simulator": "StatevectorSimulator()",
+            "real_hardware": false,
+            "is_helios1e": false
+          }
+        }
+      }
+    }
+  }
+}

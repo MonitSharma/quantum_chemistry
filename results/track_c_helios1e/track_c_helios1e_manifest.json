@@ -1,0 +1,490 @@
+{
+  "schema": "track-c-helios1e/1",
+  "real_hardware": false,
+  "real_helios1_hqc": 0.0,
+  "device_label": "Helios-1SC syntax/price checker ONLY (0.0 HQC; US Helios-1E frozen, 0 Helios-1E jobs run)",
+  "suites": {
+    "bond_lengths": {
+      "1.50A": {
+        "geometry": "1.50A",
+        "fcidump_sha256": "947a5413ab8b223e680bfbe5fe139411b5a1d83324921cd1939fe188beec3516",
+        "e_hf_eh": -108.67751384146646,
+        "e_fci_eh": -108.78517524199167,
+        "corr_meh": -107.6614,
+        "hf_overlap_sq": 0.78977,
+        "ansatz_params": [
+          0.323056397590913,
+          -0.11046336142885672
+        ],
+        "fit_err_meh": 0.03826,
+        "quotes": {
+          "bl_1-50_phys4q_Z": {
+            "cost_hqc": 113.0,
+            "n_shots": 1200,
+            "n_2q": 34,
+            "job_id": "388e7e5a-75f1-4950-b3c2-a05eecd2ecc8",
+            "status": "COMPLETED"
+          },
+          "bl_1-50_enc422x2_Z": {
+            "cost_hqc": 167.0,
+            "n_shots": 600,
+            "n_2q": 105,
+            "job_id": "55ad5513-15f9-4af9-9825-32f5e40b3178",
+            "status": "COMPLETED"
+          },
+          "bl_1-50_phys4q_X": {
+            "cost_hqc": 114.0,
+            "n_shots": 1200,
+            "n_2q": 34,
+            "job_id": "36457305-e09b-48b7-b73f-adbfa0d7da91",
+            "status": "COMPLETED"
+          },
+          "bl_1-50_enc422x2_X": {
+            "cost_hqc": 168.0,
+            "n_shots": 600,
+            "n_2q": 105,
+            "job_id": "15f1b598-1e9f-4332-8795-149c10fcf821",
+            "status": "COMPLETED"
+          },
+          "bl_1-50_phys4q_Y": {
+            "cost_hqc": 114.0,
+            "n_shots": 1200,
+            "n_2q": 34,
+            "job_id": "2636b73e-95a2-490f-b91a-412e349319cc",
+            "status": "COMPLETED"
+          },
+          "bl_1-50_enc422x2_Y": {
+            "cost_hqc": 168.0,
+            "n_shots": 600,
+            "n_2q": 105,
+            "job_id": "f68ed634-8454-4d3d-84ad-050e9f3a28a9",
+            "status": "COMPLETED"
+          }
+        },
+        "runs": {}
+      },
+      "3.00A": {
+        "geometry": "3.00A",
+        "fcidump_sha256": "5c80d819ebedf73bfdc3c2a9c9507378aad82a15dd9b27096812194fee47e4fb",
+        "e_hf_eh": -107.99407877464647,
+        "e_fci_eh": -108.45991954506793,
+        "corr_meh": -465.8408,
+        "hf_overlap_sq": 0.2721,
+        "ansatz_params": [
+          0.7637234247856456,
+          0.02173791034407848
+        ],
+        "fit_err_meh": 0.0,
+        "quotes": {
+          "bl_3-00_phys4q_Z": {
+            "cost_hqc": 113.0,
+            "n_shots": 1200,
+            "n_2q": 34,
+            "job_id": "3d6a5c4a-4b2a-4019-b0c6-1c129dd1cb3b",
+            "status": "COMPLETED"
+          },
+          "bl_3-00_enc422x2_Z": {
+            "cost_hqc": 167.0,
+            "n_shots": 600,
+            "n_2q": 105,
+            "job_id": "cb00abe1-8daa-4c8a-abe0-70fb4e1d613f",
+            "status": "COMPLETED"
+          },
+          "bl_3-00_phys4q_X": {
+            "cost_hqc": 114.0,
+            "n_shots": 1200,
+            "n_2q": 34,
+            "job_id": "5c2e4063-7ce6-41c7-8a6b-745d0e90f163",
+            "status": "COMPLETED"
+          },
+          "bl_3-00_enc422x2_X": {
+            "cost_hqc": 168.0,
+            "n_shots": 600,
+            "n_2q": 105,
+            "job_id": "f01a7375-0b05-4071-bd13-fcde6f2dbd4b",
+            "status": "COMPLETED"
+          },
+          "bl_3-00_phys4q_Y": {
+            "cost_hqc": 114.0,
+            "n_shots": 1200,
+            "n_2q": 34,
+            "job_id": "4ee53f6a-50df-4638-b1fe-2397bd78528f",
+            "status": "COMPLETED"
+          },
+          "bl_3-00_enc422x2_Y": {
+            "cost_hqc": 168.0,
+            "n_shots": 600,
+            "n_2q": 105,
+            "job_id": "33532cca-7f3b-45e3-8a80-3a50b19229d3",
+            "status": "COMPLETED"
+          }
+        },
+        "runs": {}
+      }
+    },
+    "mid_circuit": {
+      "geometry": "2.00A",
+      "e_fci_eh": -108.58337258937686,
+      "depths": {
+        "m3": {
+          "n_trotter_steps": 3,
+          "modes": {
+            "none": {
+              "mode": "none",
+              "quotes": {
+                "Z": {
+                  "cost_hqc": 167.0,
+                  "n_shots": 600,
+                  "n_2q": 105,
+                  "job_id": "e8f570ff-dcc6-4e1f-a91a-4b71539ad7f0",
+                  "qir_profile": "BASE",
+                  "status": "COMPLETED"
+                },
+                "X": {
+                  "cost_hqc": 168.0,
+                  "n_shots": 600,
+                  "n_2q": 105,
+                  "job_id": "6ea62ab7-9af3-4eaa-8516-77e60390dc17",
+                  "qir_profile": "BASE",
+                  "status": "COMPLETED"
+                },
+                "Y": {
+                  "cost_hqc": 168.0,
+                  "n_shots": 600,
+                  "n_2q": 105,
+                  "job_id": "018965f2-a454-4bf0-8dfc-55169d051f2c",
+                  "qir_profile": "BASE",
+                  "status": "COMPLETED"
+                }
+              },
+              "runs": {}
+            },
+            "unflagged": {
+              "mode": "unflagged",
+              "quotes": {
+                "Z": {
+                  "cost_hqc": 197.0,
+                  "n_shots": 600,
+                  "n_2q": 122,
+                  "job_id": "f65b990f-57b9-463d-b6ac-dae02dc28b23",
+                  "qir_profile": "BASE",
+                  "status": "COMPLETED"
+                },
+                "X": {
+                  "cost_hqc": 198.0,
+                  "n_shots": 600,
+                  "n_2q": 122,
+                  "job_id": "6ccce257-44b1-4950-a8fb-957fe6a9c8c6",
+                  "qir_profile": "BASE",
+                  "status": "COMPLETED"
+                },
+                "Y": {
+                  "cost_hqc": 198.0,
+                  "n_shots": 600,
+                  "n_2q": 122,
+                  "job_id": "b9ff966d-ca3d-4992-9c2c-e6303c6933cb",
+                  "qir_profile": "BASE",
+                  "status": "COMPLETED"
+                }
+              },
+              "runs": {}
+            },
+            "flagged": {
+              "mode": "flagged",
+              "quotes": {
+                "Z": {
+                  "cost_hqc": 215.0,
+                  "n_shots": 600,
+                  "n_2q": 130,
+                  "job_id": "753dff54-9af6-4709-852e-bbbe53b888c2",
+                  "qir_profile": "BASE",
+                  "status": "COMPLETED"
+                },
+                "X": {
+                  "cost_hqc": 216.0,
+                  "n_shots": 600,
+                  "n_2q": 130,
+                  "job_id": "8f1ffb97-a547-4916-98db-9c6f63d1286b",
+                  "qir_profile": "BASE",
+                  "status": "COMPLETED"
+                },
+                "Y": {
+                  "cost_hqc": 216.0,
+                  "n_shots": 600,
+                  "n_2q": 130,
+                  "job_id": "e2223ebd-4bf7-4592-b289-c63d9b3f80e8",
+                  "qir_profile": "BASE",
+                  "status": "COMPLETED"
+                }
+              },
+              "runs": {}
+            }
+          }
+        },
+        "m6": {
+          "n_trotter_steps": 6,
+          "modes": {
+            "none": {
+              "mode": "none",
+              "quotes": {
+                "Z": {
+                  "cost_hqc": 278.0,
+                  "n_shots": 600,
+                  "n_2q": 183,
+                  "job_id": "6efd1a30-1333-4076-b5b2-12f46c12bb90",
+                  "qir_profile": "BASE",
+                  "status": "COMPLETED"
+                },
+                "X": {
+                  "cost_hqc": 279.0,
+                  "n_shots": 600,
+                  "n_2q": 183,
+                  "job_id": "149ca2cf-4a33-4e6e-82df-9ca699b4b194",
+                  "qir_profile": "BASE",
+                  "status": "COMPLETED"
+                },
+                "Y": {
+                  "cost_hqc": 279.0,
+                  "n_shots": 600,
+                  "n_2q": 183,
+                  "job_id": "c17d53ec-4b62-491e-9f88-aa08d2cd95b2",
+                  "qir_profile": "BASE",
+                  "status": "COMPLETED"
+                }
+              },
+              "runs": {}
+            },
+            "unflagged": {
+              "mode": "unflagged",
+              "quotes": {
+                "Z": {
+                  "cost_hqc": 338.0,
+                  "n_shots": 600,
+                  "n_2q": 217,
+                  "job_id": "ab1e41c3-5b49-46c0-b48e-eefbd026e04d",
+                  "qir_profile": "BASE",
+                  "status": "COMPLETED"
+                },
+                "X": {
+                  "cost_hqc": 339.0,
+                  "n_shots": 600,
+                  "n_2q": 217,
+                  "job_id": "5199557d-3e31-4f00-b458-8bcb09f3010c",
+                  "qir_profile": "BASE",
+                  "status": "COMPLETED"
+                },
+                "Y": {
+                  "cost_hqc": 339.0,
+                  "n_shots": 600,
+                  "n_2q": 217,
+                  "job_id": "a0b7d73b-82c9-4d73-942a-0e4fba016373",
+                  "qir_profile": "BASE",
+                  "status": "COMPLETED"
+                }
+              },
+              "runs": {}
+            },
+            "flagged": {
+              "mode": "flagged",
+              "quotes": {
+                "Z": {
+                  "cost_hqc": 372.0,
+                  "n_shots": 600,
+                  "n_2q": 233,
+                  "job_id": "98157397-0d97-4db6-aab3-706bcf1b8279",
+                  "qir_profile": "BASE",
+                  "status": "COMPLETED"
+                },
+                "X": {
+                  "cost_hqc": 373.0,
+                  "n_shots": 600,
+                  "n_2q": 233,
+                  "job_id": "8ce269f6-654e-4175-b755-109c6b3a43ed",
+                  "qir_profile": "BASE",
+                  "status": "COMPLETED"
+                },
+                "Y": {
+                  "cost_hqc": 373.0,
+                  "n_shots": 600,
+                  "n_2q": 233,
+                  "job_id": "5e3e25d2-8dd3-439a-bdf7-0027ebb2460b",
+                  "qir_profile": "BASE",
+                  "status": "COMPLETED"
+                }
+              },
+              "runs": {}
+            }
+          }
+        }
+      }
+    },
+    "iceberg": {
+      "geometry": "2.00A",
+      "act_idx": [
+        4,
+        9,
+        5,
+        7,
+        6,
+        8
+      ],
+      "fcidump_sha256": "946fa3c8aff867deb008cd3498c940fb23f582f9478c7101ba523a327114a00a",
+      "e_hf_eh": -108.33058275365978,
+      "e_fci_eh": -108.64844406234583,
+      "corr_meh": -317.8613,
+      "hf_overlap_sq": 0.39433,
+      "ansatz_params": [
+        0.3415627684515414,
+        0.5297347912817194,
+        -0.38414218715401666,
+        -0.00012996602561740685
+      ],
+      "fit_err_meh": 0.6481,
+      "quotes": {
+        "ice_phys6q_Z": {
+          "cost_hqc": 163.0,
+          "n_shots": 1200,
+          "n_2q": 51,
+          "job_id": "7f6c10ba-5e95-4bf4-8bd7-f79f4488fb42",
+          "status": "COMPLETED"
+        },
+        "ice_iceberg862_Z": {
+          "cost_hqc": 153.0,
+          "n_shots": 600,
+          "n_2q": 97,
+          "job_id": "5fc0a7d7-a7b8-4ced-90a7-840c9ab1a558",
+          "status": "COMPLETED"
+        },
+        "ice_phys6q_X": {
+          "cost_hqc": 165.0,
+          "n_shots": 1200,
+          "n_2q": 51,
+          "job_id": "3d6193bc-b59a-41f1-b1ec-e24690a88ff3",
+          "status": "COMPLETED"
+        },
+        "ice_iceberg862_X": {
+          "cost_hqc": 154.0,
+          "n_shots": 600,
+          "n_2q": 97,
+          "job_id": "f4933b8a-3588-4f5a-9f7f-248457229d64",
+          "status": "COMPLETED"
+        },
+        "ice_phys6q_Y": {
+          "cost_hqc": 165.0,
+          "n_shots": 1200,
+          "n_2q": 51,
+          "job_id": "d53cf9be-48f9-49b3-8ae1-1bb447f6e06e",
+          "status": "COMPLETED"
+        },
+        "ice_iceberg862_Y": {
+          "cost_hqc": 154.0,
+          "n_shots": 600,
+          "n_2q": 97,
+          "job_id": "6e91be6f-76eb-45ae-9617-91c3ce276025",
+          "status": "COMPLETED"
+        }
+      },
+      "runs": {}
+    },
+    "phase_56q": {
+      "meta": {
+        "norb": 28,
+        "n_qubits": 56,
+        "occ_orbs": [
+          0,
+          1,
+          2,
+          15,
+          16,
+          22,
+          25
+        ],
+        "primary_pair": {
+          "i": 25,
+          "a": 8,
+          "g2_iaia": 0.231026,
+          "theta": 0.55
+        },
+        "spectator_pairs": [
+          {
+            "i": 2,
+            "a": 17,
+            "g2_iaia": 0.22191,
+            "theta": 0.18
+          },
+          {
+            "i": 22,
+            "a": 11,
+            "g2_iaia": 0.204198,
+            "theta": 0.18
+          },
+          {
+            "i": 16,
+            "a": 3,
+            "g2_iaia": 0.052222,
+            "theta": 0.18
+          },
+          {
+            "i": 1,
+            "a": 18,
+            "g2_iaia": 0.037535,
+            "theta": 0.18
+          }
+        ],
+        "active_orbs": [
+          1,
+          2,
+          3,
+          8,
+          11,
+          16,
+          17,
+          18,
+          22,
+          25
+        ],
+        "n_zz_phase_gates": 190,
+        "delta_e_eh": 0.148873,
+        "dt_phase": 10.551226,
+        "fcidump_sha256": "946fa3c8aff867deb008cd3498c940fb23f582f9478c7101ba523a327114a00a",
+        "exact_ideal_prediction": {
+          "two_im_cross": -0.782326,
+          "p_plus_ideal": 0.047751,
+          "p_minus_ideal": 0.830076,
+          "ratio_plus_over_minus": 0.058,
+          "expected_snr_500sh": 33.93
+        },
+        "interference_qubits": [
+          25,
+          53,
+          8,
+          36
+        ],
+        "quadrature": "im",
+        "n_ancillas": 0
+      },
+      "stats": {
+        "n_qubits": 56,
+        "n_bits": 56,
+        "n_gates": 415,
+        "n_2qb_gates": 263,
+        "n_measure": 56,
+        "n_reset": 0,
+        "depth": 65,
+        "depth_2q": 53,
+        "qir_profile": "BASE",
+        "has_mid_circuit_reset": false,
+        "qir_sha256": "143f5655244e867154890918454225f33e98e4dc8aa2dcbce6dd65b4b982b9e4",
+        "qir_bytes": 11504
+      },
+      "quote": {
+        "cost_hqc": 347.0,
+        "n_shots": 500,
+        "job_id": "85b7ce52-8207-4594-8b5d-423abbbad2f2",
+        "status": "COMPLETED"
+      }
+    }
+  },
+  "updated_utc": "2026-12-25T02:23:46.769129+00:00",
+  "helios1e_jobs_run": 0
+}

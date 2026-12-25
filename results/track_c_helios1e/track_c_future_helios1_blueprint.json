@@ -1,0 +1,386 @@
+{
+  "schema": "track-c-future-helios1-blueprint/1",
+  "timestamp_utc": "2026-12-25T03:01:40.426985+00:00",
+  "status": "READY_FOR_REPLAY_WHEN_CREDITS_RETURN",
+  "real_helios1_hqc_spent_here": 0.0,
+  "total_quoted_jobs": 37,
+  "total_quoted_hqc_all_37_jobs": 7702.0,
+  "by_suite_hqc": {
+    "bond_lengths": 1688.0,
+    "mid_circuit": 4713.0,
+    "iceberg": 954.0,
+    "phase_56q": 347.0
+  },
+  "jobs": [
+    {
+      "suite": "bond_lengths",
+      "group": "1.50A",
+      "name": "bl_1-50_phys4q_Z",
+      "helios1sc_job_id": "388e7e5a-75f1-4950-b3c2-a05eecd2ecc8",
+      "n_shots": 1200,
+      "n_2q": 34,
+      "quoted_hqc": 113.0,
+      "recommended_max_cost_8pct": 123
+    },
+    {
+      "suite": "bond_lengths",
+      "group": "1.50A",
+      "name": "bl_1-50_enc422x2_Z",
+      "helios1sc_job_id": "55ad5513-15f9-4af9-9825-32f5e40b3178",
+      "n_shots": 600,
+      "n_2q": 105,
+      "quoted_hqc": 167.0,
+      "recommended_max_cost_8pct": 181
+    },
+    {
+      "suite": "bond_lengths",
+      "group": "1.50A",
+      "name": "bl_1-50_phys4q_X",
+      "helios1sc_job_id": "36457305-e09b-48b7-b73f-adbfa0d7da91",
+      "n_shots": 1200,
+      "n_2q": 34,
+      "quoted_hqc": 114.0,
+      "recommended_max_cost_8pct": 124
+    },
+    {
+      "suite": "bond_lengths",
+      "group": "1.50A",
+      "name": "bl_1-50_enc422x2_X",
+      "helios1sc_job_id": "15f1b598-1e9f-4332-8795-149c10fcf821",
+      "n_shots": 600,
+      "n_2q": 105,
+      "quoted_hqc": 168.0,
+      "recommended_max_cost_8pct": 182
+    },
+    {
+      "suite": "bond_lengths",
+      "group": "1.50A",
+      "name": "bl_1-50_phys4q_Y",
+      "helios1sc_job_id": "2636b73e-95a2-490f-b91a-412e349319cc",
+      "n_shots": 1200,
+      "n_2q": 34,
+      "quoted_hqc": 114.0,
+      "recommended_max_cost_8pct": 124
+    },
+    {
+      "suite": "bond_lengths",
+      "group": "1.50A",
+      "name": "bl_1-50_enc422x2_Y",
+      "helios1sc_job_id": "f68ed634-8454-4d3d-84ad-050e9f3a28a9",
+      "n_shots": 600,
+      "n_2q": 105,
+      "quoted_hqc": 168.0,
+      "recommended_max_cost_8pct": 182
+    },
+    {
+      "suite": "bond_lengths",
+      "group": "3.00A",
+      "name": "bl_3-00_phys4q_Z",
+      "helios1sc_job_id": "3d6a5c4a-4b2a-4019-b0c6-1c129dd1cb3b",
+      "n_shots": 1200,
+      "n_2q": 34,
+      "quoted_hqc": 113.0,
+      "recommended_max_cost_8pct": 123
+    },
+    {
+      "suite": "bond_lengths",
+      "group": "3.00A",
+      "name": "bl_3-00_enc422x2_Z",
+      "helios1sc_job_id": "cb00abe1-8daa-4c8a-abe0-70fb4e1d613f",
+      "n_shots": 600,
+      "n_2q": 105,
+      "quoted_hqc": 167.0,
+      "recommended_max_cost_8pct": 181
+    },
+    {
+      "suite": "bond_lengths",
+      "group": "3.00A",
+      "name": "bl_3-00_phys4q_X",
+      "helios1sc_job_id": "5c2e4063-7ce6-41c7-8a6b-745d0e90f163",
+      "n_shots": 1200,
+      "n_2q": 34,
+      "quoted_hqc": 114.0,
+      "recommended_max_cost_8pct": 124
+    },
+    {
+      "suite": "bond_lengths",
+      "group": "3.00A",
+      "name": "bl_3-00_enc422x2_X",
+      "helios1sc_job_id": "f01a7375-0b05-4071-bd13-fcde6f2dbd4b",
+      "n_shots": 600,
+      "n_2q": 105,
+      "quoted_hqc": 168.0,
+      "recommended_max_cost_8pct": 182
+    },
+    {
+      "suite": "bond_lengths",
+      "group": "3.00A",
+      "name": "bl_3-00_phys4q_Y",
+      "helios1sc_job_id": "4ee53f6a-50df-4638-b1fe-2397bd78528f",
+      "n_shots": 1200,
+      "n_2q": 34,
+      "quoted_hqc": 114.0,
+      "recommended_max_cost_8pct": 124
+    },
+    {
+      "suite": "bond_lengths",
+      "group": "3.00A",
+      "name": "bl_3-00_enc422x2_Y",
+      "helios1sc_job_id": "33532cca-7f3b-45e3-8a80-3a50b19229d3",
+      "n_shots": 600,
+      "n_2q": 105,
+      "quoted_hqc": 168.0,
+      "recommended_max_cost_8pct": 182
+    },
+    {
+      "suite": "mid_circuit",
+      "group": "m3_none",
+      "name": "mc_m3_none_Z",
+      "helios1sc_job_id": "e8f570ff-dcc6-4e1f-a91a-4b71539ad7f0",
+      "n_shots": 600,
+      "n_2q": 105,
+      "quoted_hqc": 167.0,
+      "recommended_max_cost_8pct": 181
+    },
+    {
+      "suite": "mid_circuit",
+      "group": "m3_none",
+      "name": "mc_m3_none_X",
+      "helios1sc_job_id": "6ea62ab7-9af3-4eaa-8516-77e60390dc17",
+      "n_shots": 600,
+      "n_2q": 105,
+      "quoted_hqc": 168.0,
+      "recommended_max_cost_8pct": 182
+    },
+    {
+      "suite": "mid_circuit",
+      "group": "m3_none",
+      "name": "mc_m3_none_Y",
+      "helios1sc_job_id": "018965f2-a454-4bf0-8dfc-55169d051f2c",
+      "n_shots": 600,
+      "n_2q": 105,
+      "quoted_hqc": 168.0,
+      "recommended_max_cost_8pct": 182
+    },
+    {
+      "suite": "mid_circuit",
+      "group": "m3_unflagged",
+      "name": "mc_m3_unflagged_Z",
+      "helios1sc_job_id": "f65b990f-57b9-463d-b6ac-dae02dc28b23",
+      "n_shots": 600,
+      "n_2q": 122,
+      "quoted_hqc": 197.0,
+      "recommended_max_cost_8pct": 213
+    },
+    {
+      "suite": "mid_circuit",
+      "group": "m3_unflagged",
+      "name": "mc_m3_unflagged_X",
+      "helios1sc_job_id": "6ccce257-44b1-4950-a8fb-957fe6a9c8c6",
+      "n_shots": 600,
+      "n_2q": 122,
+      "quoted_hqc": 198.0,
+      "recommended_max_cost_8pct": 214
+    },
+    {
+      "suite": "mid_circuit",
+      "group": "m3_unflagged",
+      "name": "mc_m3_unflagged_Y",
+      "helios1sc_job_id": "b9ff966d-ca3d-4992-9c2c-e6303c6933cb",
+      "n_shots": 600,
+      "n_2q": 122,
+      "quoted_hqc": 198.0,
+      "recommended_max_cost_8pct": 214
+    },
+    {
+      "suite": "mid_circuit",
+      "group": "m3_flagged",
+      "name": "mc_m3_flagged_Z",
+      "helios1sc_job_id": "753dff54-9af6-4709-852e-bbbe53b888c2",
+      "n_shots": 600,
+      "n_2q": 130,
+      "quoted_hqc": 215.0,
+      "recommended_max_cost_8pct": 233
+    },
+    {
+      "suite": "mid_circuit",
+      "group": "m3_flagged",
+      "name": "mc_m3_flagged_X",
+      "helios1sc_job_id": "8f1ffb97-a547-4916-98db-9c6f63d1286b",
+      "n_shots": 600,
+      "n_2q": 130,
+      "quoted_hqc": 216.0,
+      "recommended_max_cost_8pct": 234
+    },
+    {
+      "suite": "mid_circuit",
+      "group": "m3_flagged",
+      "name": "mc_m3_flagged_Y",
+      "helios1sc_job_id": "e2223ebd-4bf7-4592-b289-c63d9b3f80e8",
+      "n_shots": 600,
+      "n_2q": 130,
+      "quoted_hqc": 216.0,
+      "recommended_max_cost_8pct": 234
+    },
+    {
+      "suite": "mid_circuit",
+      "group": "m6_none",
+      "name": "mc_m6_none_Z",
+      "helios1sc_job_id": "6efd1a30-1333-4076-b5b2-12f46c12bb90",
+      "n_shots": 600,
+      "n_2q": 183,
+      "quoted_hqc": 278.0,
+      "recommended_max_cost_8pct": 301
+    },
+    {
+      "suite": "mid_circuit",
+      "group": "m6_none",
+      "name": "mc_m6_none_X",
+      "helios1sc_job_id": "149ca2cf-4a33-4e6e-82df-9ca699b4b194",
+      "n_shots": 600,
+      "n_2q": 183,
+      "quoted_hqc": 279.0,
+      "recommended_max_cost_8pct": 302
+    },
+    {
+      "suite": "mid_circuit",
+      "group": "m6_none",
+      "name": "mc_m6_none_Y",
+      "helios1sc_job_id": "c17d53ec-4b62-491e-9f88-aa08d2cd95b2",
+      "n_shots": 600,
+      "n_2q": 183,
+      "quoted_hqc": 279.0,
+      "recommended_max_cost_8pct": 302
+    },
+    {
+      "suite": "mid_circuit",
+      "group": "m6_unflagged",
+      "name": "mc_m6_unflagged_Z",
+      "helios1sc_job_id": "ab1e41c3-5b49-46c0-b48e-eefbd026e04d",
+      "n_shots": 600,
+      "n_2q": 217,
+      "quoted_hqc": 338.0,
+      "recommended_max_cost_8pct": 366
+    },
+    {
+      "suite": "mid_circuit",
+      "group": "m6_unflagged",
+      "name": "mc_m6_unflagged_X",
+      "helios1sc_job_id": "5199557d-3e31-4f00-b458-8bcb09f3010c",
+      "n_shots": 600,
+      "n_2q": 217,
+      "quoted_hqc": 339.0,
+      "recommended_max_cost_8pct": 367
+    },
+    {
+      "suite": "mid_circuit",
+      "group": "m6_unflagged",
+      "name": "mc_m6_unflagged_Y",
+      "helios1sc_job_id": "a0b7d73b-82c9-4d73-942a-0e4fba016373",
+      "n_shots": 600,
+      "n_2q": 217,
+      "quoted_hqc": 339.0,
+      "recommended_max_cost_8pct": 367
+    },
+    {
+      "suite": "mid_circuit",
+      "group": "m6_flagged",
+      "name": "mc_m6_flagged_Z",
+      "helios1sc_job_id": "98157397-0d97-4db6-aab3-706bcf1b8279",
+      "n_shots": 600,
+      "n_2q": 233,
+      "quoted_hqc": 372.0,
+      "recommended_max_cost_8pct": 402
+    },
+    {
+      "suite": "mid_circuit",
+      "group": "m6_flagged",
+      "name": "mc_m6_flagged_X",
+      "helios1sc_job_id": "8ce269f6-654e-4175-b755-109c6b3a43ed",
+      "n_shots": 600,
+      "n_2q": 233,
+      "quoted_hqc": 373.0,
+      "recommended_max_cost_8pct": 403
+    },
+    {
+      "suite": "mid_circuit",
+      "group": "m6_flagged",
+      "name": "mc_m6_flagged_Y",
+      "helios1sc_job_id": "5e3e25d2-8dd3-439a-bdf7-0027ebb2460b",
+      "n_shots": 600,
+      "n_2q": 233,
+      "quoted_hqc": 373.0,
+      "recommended_max_cost_8pct": 403
+    },
+    {
+      "suite": "iceberg",
+      "group": "CAS(6e,6o)_2.00A",
+      "name": "ice_phys6q_Z",
+      "helios1sc_job_id": "7f6c10ba-5e95-4bf4-8bd7-f79f4488fb42",
+      "n_shots": 1200,
+      "n_2q": 51,
+      "quoted_hqc": 163.0,
+      "recommended_max_cost_8pct": 177
+    },
+    {
+      "suite": "iceberg",
+      "group": "CAS(6e,6o)_2.00A",
+      "name": "ice_iceberg862_Z",
+      "helios1sc_job_id": "5fc0a7d7-a7b8-4ced-90a7-840c9ab1a558",
+      "n_shots": 600,
+      "n_2q": 97,
+      "quoted_hqc": 153.0,
+      "recommended_max_cost_8pct": 166
+    },
+    {
+      "suite": "iceberg",
+      "group": "CAS(6e,6o)_2.00A",
+      "name": "ice_phys6q_X",
+      "helios1sc_job_id": "3d6193bc-b59a-41f1-b1ec-e24690a88ff3",
+      "n_shots": 1200,
+      "n_2q": 51,
+      "quoted_hqc": 165.0,
+      "recommended_max_cost_8pct": 179
+    },
+    {
+      "suite": "iceberg",
+      "group": "CAS(6e,6o)_2.00A",
+      "name": "ice_iceberg862_X",
+      "helios1sc_job_id": "f4933b8a-3588-4f5a-9f7f-248457229d64",
+      "n_shots": 600,
+      "n_2q": 97,
+      "quoted_hqc": 154.0,
+      "recommended_max_cost_8pct": 167
+    },
+    {
+      "suite": "iceberg",
+      "group": "CAS(6e,6o)_2.00A",
+      "name": "ice_phys6q_Y",
+      "helios1sc_job_id": "d53cf9be-48f9-49b3-8ae1-1bb447f6e06e",
+      "n_shots": 1200,
+      "n_2q": 51,
+      "quoted_hqc": 165.0,
+      "recommended_max_cost_8pct": 179
+    },
+    {
+      "suite": "iceberg",
+      "group": "CAS(6e,6o)_2.00A",
+      "name": "ice_iceberg862_Y",
+      "helios1sc_job_id": "6e91be6f-76eb-45ae-9617-91c3ce276025",
+      "n_shots": 600,
+      "n_2q": 97,
+      "quoted_hqc": 154.0,
+      "recommended_max_cost_8pct": 167
+    },
+    {
+      "suite": "phase_56q",
+      "group": "N2_56q_2.00A",
+      "name": "n2_56q_im_phase",
+      "helios1sc_job_id": "85b7ce52-8207-4594-8b5d-423abbbad2f2",
+      "n_shots": 500,
+      "n_2q": 263,
+      "quoted_hqc": 347.0,
+      "recommended_max_cost_8pct": 375
+    }
+  ]
+}

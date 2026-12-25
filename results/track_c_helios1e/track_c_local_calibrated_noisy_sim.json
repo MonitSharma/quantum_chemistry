@@ -1,0 +1,1477 @@
+{
+  "schema": "track-c-local-calibrated-noisy-sim/1",
+  "source": "local_calibrated_noisy_sim",
+  "real_hardware": false,
+  "helios1e_emulator": false,
+  "disclaimer": "Exact gate-level Pauli-fault Monte Carlo simulation (0 HQC). NOT real Helios-1 hardware and NOT Helios-1E cloud emulator.",
+  "timestamp_utc": "2026-12-25T02:11:51.295499+00:00",
+  "dec2_calibration_anchor": {
+    "bond_length": "2.00A",
+    "m_steps": 3,
+    "real_helios1_phys_n2_bias_meh": 9.9518,
+    "real_helios1_enc_n2_bias_meh": 6.5623,
+    "real_helios1_enc_survival": {
+      "Z": 0.95625,
+      "X": 0.94167,
+      "Y": 0.9275
+    },
+    "real_helios1_crossover_b_star_hqc": 196.4
+  },
+  "suites": {
+    "bond_lengths": {
+      "1.50A": {
+        "noise_model": "helios1_spec_p2q_7p9e4",
+        "n_shots_per_basis": 4000,
+        "e_fci_eh": -108.78517524199167,
+        "corr_meh": -107.6614,
+        "phys_raw": {
+          "energy_eh": -108.750843,
+          "energy_se_eh": 0.004635,
+          "kept_shots": {
+            "Z": 4000,
+            "X": 4000,
+            "Y": 4000
+          },
+          "total_shots": {
+            "Z": 4000,
+            "X": 4000,
+            "Y": 4000
+          },
+          "survival": {
+            "Z": 1.0,
+            "X": 1.0,
+            "Y": 1.0
+          },
+          "var_per_raw_shot_eh2": {
+            "Z": 0.07133746,
+            "X": 0.00788299,
+            "Y": 0.00670998
+          },
+          "err_meh": 34.332
+        },
+        "phys_n2_ps": {
+          "energy_eh": -108.775652,
+          "energy_se_eh": 0.003347,
+          "kept_shots": {
+            "Z": 3914,
+            "X": 4000,
+            "Y": 4000
+          },
+          "total_shots": {
+            "Z": 4000,
+            "X": 4000,
+            "Y": 4000
+          },
+          "survival": {
+            "Z": 0.9785,
+            "X": 1.0,
+            "Y": 1.0
+          },
+          "var_per_raw_shot_eh2": {
+            "Z": 0.03020902,
+            "X": 0.00788299,
+            "Y": 0.00670998
+          },
+          "err_meh": 9.523
+        },
+        "enc_stab": {
+          "energy_eh": -108.764616,
+          "energy_se_eh": 0.003983,
+          "kept_shots": {
+            "Z": 3763,
+            "X": 3780,
+            "Y": 3777
+          },
+          "total_shots": {
+            "Z": 4000,
+            "X": 4000,
+            "Y": 4000
+          },
+          "survival": {
+            "Z": 0.94075,
+            "X": 0.945,
+            "Y": 0.94425
+          },
+          "var_per_raw_shot_eh2": {
+            "Z": 0.04763943,
+            "X": 0.00879337,
+            "Y": 0.0070311
+          },
+          "err_meh": 20.559
+        },
+        "enc_stab_n2_ps": {
+          "energy_eh": -108.777157,
+          "energy_se_eh": 0.003434,
+          "kept_shots": {
+            "Z": 3697,
+            "X": 3780,
+            "Y": 3777
+          },
+          "total_shots": {
+            "Z": 4000,
+            "X": 4000,
+            "Y": 4000
+          },
+          "survival": {
+            "Z": 0.92425,
+            "X": 0.945,
+            "Y": 0.94425
+          },
+          "var_per_raw_shot_eh2": {
+            "Z": 0.03134642,
+            "X": 0.00879337,
+            "Y": 0.0070311
+          },
+          "err_meh": 8.018
+        },
+        "hqc_slopes": {
+          "phys": {
+            "Z": 0.082,
+            "X": 0.0888,
+            "Y": 0.0888
+          },
+          "enc": {
+            "Z": 0.22,
+            "X": 0.2216,
+            "Y": 0.2212
+          }
+        },
+        "var_hqc_product_meh2_hqc": {
+          "phys_n2_ps": 3773.0,
+          "enc_n2_ps": 10400.1
+        },
+        "crossover_budget_hqc": 266.03
+      },
+      "2.00A": {
+        "noise_model": "helios1_spec_p2q_7p9e4",
+        "n_shots_per_basis": 4000,
+        "e_fci_eh": -108.58337258937686,
+        "corr_meh": -252.7898,
+        "phys_raw": {
+          "energy_eh": -108.54419,
+          "energy_se_eh": 0.003995,
+          "kept_shots": {
+            "Z": 4000,
+            "X": 4000,
+            "Y": 4000
+          },
+          "total_shots": {
+            "Z": 4000,
+            "X": 4000,
+            "Y": 4000
+          },
+          "survival": {
+            "Z": 1.0,
+            "X": 1.0,
+            "Y": 1.0
+          },
+          "var_per_raw_shot_eh2": {
+            "Z": 0.04869953,
+            "X": 0.00946074,
+            "Y": 0.00567867
+          },
+          "err_meh": 39.183
+        },
+        "phys_n2_ps": {
+          "energy_eh": -108.568487,
+          "energy_se_eh": 0.002481,
+          "kept_shots": {
+            "Z": 3910,
+            "X": 4000,
+            "Y": 4000
+          },
+          "total_shots": {
+            "Z": 4000,
+            "X": 4000,
+            "Y": 4000
+          },
+          "survival": {
+            "Z": 0.9775,
+            "X": 1.0,
+            "Y": 1.0
+          },
+          "var_per_raw_shot_eh2": {
+            "Z": 0.00947339,
+            "X": 0.00946074,
+            "Y": 0.00567867
+          },
+          "err_meh": 14.886
+        },
+        "enc_stab": {
+          "energy_eh": -108.557935,
+          "energy_se_eh": 0.003863,
+          "kept_shots": {
+            "Z": 3763,
+            "X": 3780,
+            "Y": 3777
+          },
+          "total_shots": {
+            "Z": 4000,
+            "X": 4000,
+            "Y": 4000
+          },
+          "survival": {
+            "Z": 0.94075,
+            "X": 0.945,
+            "Y": 0.94425
+          },
+          "var_per_raw_shot_eh2": {
+            "Z": 0.04414226,
+            "X": 0.01032157,
+            "Y": 0.00523559
+          },
+          "err_meh": 25.438
+        },
+        "enc_stab_n2_ps": {
+          "energy_eh": -108.573974,
+          "energy_se_eh": 0.00253,
+          "kept_shots": {
+            "Z": 3692,
+            "X": 3780,
+            "Y": 3777
+          },
+          "total_shots": {
+            "Z": 4000,
+            "X": 4000,
+            "Y": 4000
+          },
+          "survival": {
+            "Z": 0.923,
+            "X": 0.945,
+            "Y": 0.94425
+          },
+          "var_per_raw_shot_eh2": {
+            "Z": 0.01004328,
+            "X": 0.01032157,
+            "Y": 0.00523559
+          },
+          "err_meh": 9.399
+        },
+        "hqc_slopes": {
+          "phys": {
+            "Z": 0.082,
+            "X": 0.0888,
+            "Y": 0.0888
+          },
+          "enc": {
+            "Z": 0.22,
+            "X": 0.2216,
+            "Y": 0.2212
+          }
+        },
+        "var_hqc_product_meh2_hqc": {
+          "phys_n2_ps": 2121.2,
+          "enc_n2_ps": 5654.89
+        },
+        "crossover_budget_hqc": 41.52
+      },
+      "3.00A": {
+        "noise_model": "helios1_spec_p2q_7p9e4",
+        "n_shots_per_basis": 4000,
+        "e_fci_eh": -108.45991954506793,
+        "corr_meh": -465.8408,
+        "phys_raw": {
+          "energy_eh": -108.430521,
+          "energy_se_eh": 0.002435,
+          "kept_shots": {
+            "Z": 4000,
+            "X": 4000,
+            "Y": 4000
+          },
+          "total_shots": {
+            "Z": 4000,
+            "X": 4000,
+            "Y": 4000
+          },
+          "survival": {
+            "Z": 1.0,
+            "X": 1.0,
+            "Y": 1.0
+          },
+          "var_per_raw_shot_eh2": {
+            "Z": 0.01975571,
+            "X": 0.00198283,
+            "Y": 0.00197642
+          },
+          "err_meh": 29.399
+        },
+        "phys_n2_ps": {
+          "energy_eh": -108.445087,
+          "energy_se_eh": 0.001042,
+          "kept_shots": {
+            "Z": 3917,
+            "X": 4000,
+            "Y": 4000
+          },
+          "total_shots": {
+            "Z": 4000,
+            "X": 4000,
+            "Y": 4000
+          },
+          "survival": {
+            "Z": 0.97925,
+            "X": 1.0,
+            "Y": 1.0
+          },
+          "var_per_raw_shot_eh2": {
+            "Z": 0.00038149,
+            "X": 0.00198283,
+            "Y": 0.00197642
+          },
+          "err_meh": 14.833
+        },
+        "enc_stab": {
+          "energy_eh": -108.436141,
+          "energy_se_eh": 0.00203,
+          "kept_shots": {
+            "Z": 3763,
+            "X": 3780,
+            "Y": 3777
+          },
+          "total_shots": {
+            "Z": 4000,
+            "X": 4000,
+            "Y": 4000
+          },
+          "survival": {
+            "Z": 0.94075,
+            "X": 0.945,
+            "Y": 0.94425
+          },
+          "var_per_raw_shot_eh2": {
+            "Z": 0.01285066,
+            "X": 0.00222959,
+            "Y": 0.00139763
+          },
+          "err_meh": 23.779
+        },
+        "enc_stab_n2_ps": {
+          "energy_eh": -108.446017,
+          "energy_se_eh": 0.000987,
+          "kept_shots": {
+            "Z": 3698,
+            "X": 3780,
+            "Y": 3777
+          },
+          "total_shots": {
+            "Z": 4000,
+            "X": 4000,
+            "Y": 4000
+          },
+          "survival": {
+            "Z": 0.9245,
+            "X": 0.945,
+            "Y": 0.94425
+          },
+          "var_per_raw_shot_eh2": {
+            "Z": 0.00027249,
+            "X": 0.00222959,
+            "Y": 0.00139763
+          },
+          "err_meh": 13.903
+        },
+        "hqc_slopes": {
+          "phys": {
+            "Z": 0.082,
+            "X": 0.0888,
+            "Y": 0.0888
+          },
+          "enc": {
+            "Z": 0.22,
+            "X": 0.2216,
+            "Y": 0.2212
+          }
+        },
+        "var_hqc_product_meh2_hqc": {
+          "phys_n2_ps": 382.86,
+          "enc_n2_ps": 863.18
+        },
+        "crossover_budget_hqc": 32.97
+      }
+    },
+    "mid_circuit": {
+      "helios1_spec_p2q_7p9e4": {
+        "m3": {
+          "none": {
+            "mode": "none",
+            "n_shots": 1500,
+            "end_of_circuit_only": {
+              "energy_eh": -108.572932,
+              "energy_se_eh": 0.004118,
+              "kept_shots": {
+                "Z": 1383,
+                "X": 1440,
+                "Y": 1418
+              },
+              "total_shots": {
+                "Z": 1500,
+                "X": 1500,
+                "Y": 1500
+              },
+              "survival": {
+                "Z": 0.922,
+                "X": 0.96,
+                "Y": 0.94533
+              },
+              "var_per_raw_shot_eh2": {
+                "Z": 0.0101543,
+                "X": 0.01024167,
+                "Y": 0.00503791
+              },
+              "err_meh": 10.441
+            },
+            "mid_circuit_stats": {
+              "Z": {
+                "syn_rej": 0.0,
+                "flg_rej": 0.0,
+                "mid_accept": 1.0
+              },
+              "X": {
+                "syn_rej": 0.0,
+                "flg_rej": 0.0,
+                "mid_accept": 1.0
+              },
+              "Y": {
+                "syn_rej": 0.0,
+                "flg_rej": 0.0,
+                "mid_accept": 1.0
+              }
+            }
+          },
+          "unflagged": {
+            "mode": "unflagged",
+            "n_shots": 1500,
+            "end_of_circuit_only": {
+              "energy_eh": -108.570277,
+              "energy_se_eh": 0.004161,
+              "kept_shots": {
+                "Z": 1386,
+                "X": 1419,
+                "Y": 1396
+              },
+              "total_shots": {
+                "Z": 1500,
+                "X": 1500,
+                "Y": 1500
+              },
+              "survival": {
+                "Z": 0.924,
+                "X": 0.946,
+                "Y": 0.93067
+              },
+              "var_per_raw_shot_eh2": {
+                "Z": 0.01000544,
+                "X": 0.01047827,
+                "Y": 0.0054909
+              },
+              "err_meh": 13.096
+            },
+            "mid_circuit_stats": {
+              "Z": {
+                "syn_rej": 0.0527,
+                "flg_rej": 0.0,
+                "mid_accept": 0.9473
+              },
+              "X": {
+                "syn_rej": 0.05,
+                "flg_rej": 0.0,
+                "mid_accept": 0.95
+              },
+              "Y": {
+                "syn_rej": 0.048,
+                "flg_rej": 0.0,
+                "mid_accept": 0.952
+              }
+            },
+            "with_mid_circuit_ps": {
+              "energy_eh": -108.573277,
+              "energy_se_eh": 0.004153,
+              "kept_shots": {
+                "Z": 1358,
+                "X": 1385,
+                "Y": 1369
+              },
+              "total_shots": {
+                "Z": 1500,
+                "X": 1500,
+                "Y": 1500
+              },
+              "survival": {
+                "Z": 0.90533,
+                "X": 0.92333,
+                "Y": 0.91267
+              },
+              "var_per_raw_shot_eh2": {
+                "Z": 0.00968546,
+                "X": 0.00976057,
+                "Y": 0.00511859
+              },
+              "err_meh": 10.096
+            }
+          },
+          "flagged": {
+            "mode": "flagged",
+            "n_shots": 1500,
+            "end_of_circuit_only": {
+              "energy_eh": -108.571587,
+              "energy_se_eh": 0.004176,
+              "kept_shots": {
+                "Z": 1400,
+                "X": 1426,
+                "Y": 1401
+              },
+              "total_shots": {
+                "Z": 1500,
+                "X": 1500,
+                "Y": 1500
+              },
+              "survival": {
+                "Z": 0.93333,
+                "X": 0.95067,
+                "Y": 0.934
+              },
+              "var_per_raw_shot_eh2": {
+                "Z": 0.0097438,
+                "X": 0.01103122,
+                "Y": 0.0053794
+              },
+              "err_meh": 11.786
+            },
+            "mid_circuit_stats": {
+              "Z": {
+                "syn_rej": 0.0487,
+                "flg_rej": 0.0073,
+                "mid_accept": 0.9473
+              },
+              "X": {
+                "syn_rej": 0.038,
+                "flg_rej": 0.012,
+                "mid_accept": 0.9527
+              },
+              "Y": {
+                "syn_rej": 0.05,
+                "flg_rej": 0.0093,
+                "mid_accept": 0.9453
+              }
+            },
+            "with_mid_circuit_ps": {
+              "energy_eh": -108.573171,
+              "energy_se_eh": 0.004209,
+              "kept_shots": {
+                "Z": 1362,
+                "X": 1386,
+                "Y": 1366
+              },
+              "total_shots": {
+                "Z": 1500,
+                "X": 1500,
+                "Y": 1500
+              },
+              "survival": {
+                "Z": 0.908,
+                "X": 0.924,
+                "Y": 0.91067
+              },
+              "var_per_raw_shot_eh2": {
+                "Z": 0.00949129,
+                "X": 0.01050785,
+                "Y": 0.00522704
+              },
+              "err_meh": 10.202
+            }
+          }
+        },
+        "m6": {
+          "none": {
+            "mode": "none",
+            "n_shots": 1500,
+            "end_of_circuit_only": {
+              "energy_eh": -108.554921,
+              "energy_se_eh": 0.004471,
+              "kept_shots": {
+                "Z": 1316,
+                "X": 1387,
+                "Y": 1355
+              },
+              "total_shots": {
+                "Z": 1500,
+                "X": 1500,
+                "Y": 1500
+              },
+              "survival": {
+                "Z": 0.87733,
+                "X": 0.92467,
+                "Y": 0.90333
+              },
+              "var_per_raw_shot_eh2": {
+                "Z": 0.01109585,
+                "X": 0.01302166,
+                "Y": 0.00586065
+              },
+              "err_meh": 28.452
+            },
+            "mid_circuit_stats": {
+              "Z": {
+                "syn_rej": 0.0,
+                "flg_rej": 0.0,
+                "mid_accept": 1.0
+              },
+              "X": {
+                "syn_rej": 0.0,
+                "flg_rej": 0.0,
+                "mid_accept": 1.0
+              },
+              "Y": {
+                "syn_rej": 0.0,
+                "flg_rej": 0.0,
+                "mid_accept": 1.0
+              }
+            }
+          },
+          "unflagged": {
+            "mode": "unflagged",
+            "n_shots": 1500,
+            "end_of_circuit_only": {
+              "energy_eh": -108.55516,
+              "energy_se_eh": 0.004366,
+              "kept_shots": {
+                "Z": 1306,
+                "X": 1381,
+                "Y": 1339
+              },
+              "total_shots": {
+                "Z": 1500,
+                "X": 1500,
+                "Y": 1500
+              },
+              "survival": {
+                "Z": 0.87067,
+                "X": 0.92067,
+                "Y": 0.89267
+              },
+              "var_per_raw_shot_eh2": {
+                "Z": 0.01038218,
+                "X": 0.01232416,
+                "Y": 0.0058867
+              },
+              "err_meh": 28.213
+            },
+            "mid_circuit_stats": {
+              "Z": {
+                "syn_rej": 0.1207,
+                "flg_rej": 0.0,
+                "mid_accept": 0.8793
+              },
+              "X": {
+                "syn_rej": 0.11,
+                "flg_rej": 0.0,
+                "mid_accept": 0.89
+              },
+              "Y": {
+                "syn_rej": 0.1147,
+                "flg_rej": 0.0,
+                "mid_accept": 0.8853
+              }
+            },
+            "with_mid_circuit_ps": {
+              "energy_eh": -108.563358,
+              "energy_se_eh": 0.004406,
+              "kept_shots": {
+                "Z": 1244,
+                "X": 1295,
+                "Y": 1287
+              },
+              "total_shots": {
+                "Z": 1500,
+                "X": 1500,
+                "Y": 1500
+              },
+              "survival": {
+                "Z": 0.82933,
+                "X": 0.86333,
+                "Y": 0.858
+              },
+              "var_per_raw_shot_eh2": {
+                "Z": 0.00965218,
+                "X": 0.01097819,
+                "Y": 0.005137
+              },
+              "err_meh": 20.015
+            }
+          },
+          "flagged": {
+            "mode": "flagged",
+            "n_shots": 1500,
+            "end_of_circuit_only": {
+              "energy_eh": -108.558007,
+              "energy_se_eh": 0.004395,
+              "kept_shots": {
+                "Z": 1302,
+                "X": 1370,
+                "Y": 1323
+              },
+              "total_shots": {
+                "Z": 1500,
+                "X": 1500,
+                "Y": 1500
+              },
+              "survival": {
+                "Z": 0.868,
+                "X": 0.91333,
+                "Y": 0.882
+              },
+              "var_per_raw_shot_eh2": {
+                "Z": 0.01085948,
+                "X": 0.01175804,
+                "Y": 0.00636198
+              },
+              "err_meh": 25.366
+            },
+            "mid_circuit_stats": {
+              "Z": {
+                "syn_rej": 0.114,
+                "flg_rej": 0.0227,
+                "mid_accept": 0.8747
+              },
+              "X": {
+                "syn_rej": 0.1153,
+                "flg_rej": 0.0213,
+                "mid_accept": 0.8713
+              },
+              "Y": {
+                "syn_rej": 0.1247,
+                "flg_rej": 0.0233,
+                "mid_accept": 0.8647
+              }
+            },
+            "with_mid_circuit_ps": {
+              "energy_eh": -108.564098,
+              "energy_se_eh": 0.004467,
+              "kept_shots": {
+                "Z": 1243,
+                "X": 1260,
+                "Y": 1235
+              },
+              "total_shots": {
+                "Z": 1500,
+                "X": 1500,
+                "Y": 1500
+              },
+              "survival": {
+                "Z": 0.82867,
+                "X": 0.84,
+                "Y": 0.82333
+              },
+              "var_per_raw_shot_eh2": {
+                "Z": 0.00996675,
+                "X": 0.01060586,
+                "Y": 0.00550006
+              },
+              "err_meh": 19.275
+            }
+          }
+        }
+      },
+      "elevated_p2q_2p0e3": {
+        "m3": {
+          "none": {
+            "mode": "none",
+            "n_shots": 1500,
+            "end_of_circuit_only": {
+              "energy_eh": -108.561916,
+              "energy_se_eh": 0.004425,
+              "kept_shots": {
+                "Z": 1264,
+                "X": 1335,
+                "Y": 1329
+              },
+              "total_shots": {
+                "Z": 1500,
+                "X": 1500,
+                "Y": 1500
+              },
+              "survival": {
+                "Z": 0.84267,
+                "X": 0.89,
+                "Y": 0.886
+              },
+              "var_per_raw_shot_eh2": {
+                "Z": 0.01113707,
+                "X": 0.01162727,
+                "Y": 0.00660286
+              },
+              "err_meh": 21.457
+            },
+            "mid_circuit_stats": {
+              "Z": {
+                "syn_rej": 0.0,
+                "flg_rej": 0.0,
+                "mid_accept": 1.0
+              },
+              "X": {
+                "syn_rej": 0.0,
+                "flg_rej": 0.0,
+                "mid_accept": 1.0
+              },
+              "Y": {
+                "syn_rej": 0.0,
+                "flg_rej": 0.0,
+                "mid_accept": 1.0
+              }
+            }
+          },
+          "unflagged": {
+            "mode": "unflagged",
+            "n_shots": 1500,
+            "end_of_circuit_only": {
+              "energy_eh": -108.559157,
+              "energy_se_eh": 0.00449,
+              "kept_shots": {
+                "Z": 1234,
+                "X": 1308,
+                "Y": 1263
+              },
+              "total_shots": {
+                "Z": 1500,
+                "X": 1500,
+                "Y": 1500
+              },
+              "survival": {
+                "Z": 0.82267,
+                "X": 0.872,
+                "Y": 0.842
+              },
+              "var_per_raw_shot_eh2": {
+                "Z": 0.01073442,
+                "X": 0.01337715,
+                "Y": 0.00612928
+              },
+              "err_meh": 24.216
+            },
+            "mid_circuit_stats": {
+              "Z": {
+                "syn_rej": 0.118,
+                "flg_rej": 0.0,
+                "mid_accept": 0.882
+              },
+              "X": {
+                "syn_rej": 0.1213,
+                "flg_rej": 0.0,
+                "mid_accept": 0.8787
+              },
+              "Y": {
+                "syn_rej": 0.1207,
+                "flg_rej": 0.0,
+                "mid_accept": 0.8793
+              }
+            },
+            "with_mid_circuit_ps": {
+              "energy_eh": -108.567407,
+              "energy_se_eh": 0.004498,
+              "kept_shots": {
+                "Z": 1183,
+                "X": 1226,
+                "Y": 1199
+              },
+              "total_shots": {
+                "Z": 1500,
+                "X": 1500,
+                "Y": 1500
+              },
+              "survival": {
+                "Z": 0.78867,
+                "X": 0.81733,
+                "Y": 0.79933
+              },
+              "var_per_raw_shot_eh2": {
+                "Z": 0.00972932,
+                "X": 0.01181628,
+                "Y": 0.00516679
+              },
+              "err_meh": 15.966
+            }
+          },
+          "flagged": {
+            "mode": "flagged",
+            "n_shots": 1500,
+            "end_of_circuit_only": {
+              "energy_eh": -108.56689,
+              "energy_se_eh": 0.004445,
+              "kept_shots": {
+                "Z": 1262,
+                "X": 1311,
+                "Y": 1278
+              },
+              "total_shots": {
+                "Z": 1500,
+                "X": 1500,
+                "Y": 1500
+              },
+              "survival": {
+                "Z": 0.84133,
+                "X": 0.874,
+                "Y": 0.852
+              },
+              "var_per_raw_shot_eh2": {
+                "Z": 0.01083086,
+                "X": 0.01172967,
+                "Y": 0.00707369
+              },
+              "err_meh": 16.483
+            },
+            "mid_circuit_stats": {
+              "Z": {
+                "syn_rej": 0.1313,
+                "flg_rej": 0.026,
+                "mid_accept": 0.858
+              },
+              "X": {
+                "syn_rej": 0.1207,
+                "flg_rej": 0.0353,
+                "mid_accept": 0.8573
+              },
+              "Y": {
+                "syn_rej": 0.1193,
+                "flg_rej": 0.0287,
+                "mid_accept": 0.8673
+              }
+            },
+            "with_mid_circuit_ps": {
+              "energy_eh": -108.571998,
+              "energy_se_eh": 0.004529,
+              "kept_shots": {
+                "Z": 1180,
+                "X": 1206,
+                "Y": 1202
+              },
+              "total_shots": {
+                "Z": 1500,
+                "X": 1500,
+                "Y": 1500
+              },
+              "survival": {
+                "Z": 0.78667,
+                "X": 0.804,
+                "Y": 0.80133
+              },
+              "var_per_raw_shot_eh2": {
+                "Z": 0.01014439,
+                "X": 0.0100108,
+                "Y": 0.00630481
+              },
+              "err_meh": 11.375
+            }
+          }
+        },
+        "m6": {
+          "none": {
+            "mode": "none",
+            "n_shots": 1500,
+            "end_of_circuit_only": {
+              "energy_eh": -108.536997,
+              "energy_se_eh": 0.004948,
+              "kept_shots": {
+                "Z": 1146,
+                "X": 1252,
+                "Y": 1177
+              },
+              "total_shots": {
+                "Z": 1500,
+                "X": 1500,
+                "Y": 1500
+              },
+              "survival": {
+                "Z": 0.764,
+                "X": 0.83467,
+                "Y": 0.78467
+              },
+              "var_per_raw_shot_eh2": {
+                "Z": 0.01184912,
+                "X": 0.01677784,
+                "Y": 0.00809581
+              },
+              "err_meh": 46.376
+            },
+            "mid_circuit_stats": {
+              "Z": {
+                "syn_rej": 0.0,
+                "flg_rej": 0.0,
+                "mid_accept": 1.0
+              },
+              "X": {
+                "syn_rej": 0.0,
+                "flg_rej": 0.0,
+                "mid_accept": 1.0
+              },
+              "Y": {
+                "syn_rej": 0.0,
+                "flg_rej": 0.0,
+                "mid_accept": 1.0
+              }
+            }
+          },
+          "unflagged": {
+            "mode": "unflagged",
+            "n_shots": 1500,
+            "end_of_circuit_only": {
+              "energy_eh": -108.531626,
+              "energy_se_eh": 0.004932,
+              "kept_shots": {
+                "Z": 1038,
+                "X": 1236,
+                "Y": 1137
+              },
+              "total_shots": {
+                "Z": 1500,
+                "X": 1500,
+                "Y": 1500
+              },
+              "survival": {
+                "Z": 0.692,
+                "X": 0.824,
+                "Y": 0.758
+              },
+              "var_per_raw_shot_eh2": {
+                "Z": 0.01303655,
+                "X": 0.01537056,
+                "Y": 0.00807966
+              },
+              "err_meh": 51.747
+            },
+            "mid_circuit_stats": {
+              "Z": {
+                "syn_rej": 0.2507,
+                "flg_rej": 0.0,
+                "mid_accept": 0.7493
+              },
+              "X": {
+                "syn_rej": 0.2493,
+                "flg_rej": 0.0,
+                "mid_accept": 0.7507
+              },
+              "Y": {
+                "syn_rej": 0.24,
+                "flg_rej": 0.0,
+                "mid_accept": 0.76
+              }
+            },
+            "with_mid_circuit_ps": {
+              "energy_eh": -108.549879,
+              "energy_se_eh": 0.004947,
+              "kept_shots": {
+                "Z": 964,
+                "X": 1048,
+                "Y": 1030
+              },
+              "total_shots": {
+                "Z": 1500,
+                "X": 1500,
+                "Y": 1500
+              },
+              "survival": {
+                "Z": 0.64267,
+                "X": 0.69867,
+                "Y": 0.68667
+              },
+              "var_per_raw_shot_eh2": {
+                "Z": 0.0103302,
+                "X": 0.01125169,
+                "Y": 0.00603371
+              },
+              "err_meh": 33.494
+            }
+          },
+          "flagged": {
+            "mode": "flagged",
+            "n_shots": 1500,
+            "end_of_circuit_only": {
+              "energy_eh": -108.534562,
+              "energy_se_eh": 0.005117,
+              "kept_shots": {
+                "Z": 1044,
+                "X": 1237,
+                "Y": 1127
+              },
+              "total_shots": {
+                "Z": 1500,
+                "X": 1500,
+                "Y": 1500
+              },
+              "survival": {
+                "Z": 0.696,
+                "X": 0.82467,
+                "Y": 0.75133
+              },
+              "var_per_raw_shot_eh2": {
+                "Z": 0.01309064,
+                "X": 0.01723138,
+                "Y": 0.00895474
+              },
+              "err_meh": 48.811
+            },
+            "mid_circuit_stats": {
+              "Z": {
+                "syn_rej": 0.2713,
+                "flg_rej": 0.0507,
+                "mid_accept": 0.7107
+              },
+              "X": {
+                "syn_rej": 0.2513,
+                "flg_rej": 0.054,
+                "mid_accept": 0.7253
+              },
+              "Y": {
+                "syn_rej": 0.284,
+                "flg_rej": 0.0493,
+                "mid_accept": 0.696
+              }
+            },
+            "with_mid_circuit_ps": {
+              "energy_eh": -108.552636,
+              "energy_se_eh": 0.005318,
+              "kept_shots": {
+                "Z": 927,
+                "X": 1031,
+                "Y": 960
+              },
+              "total_shots": {
+                "Z": 1500,
+                "X": 1500,
+                "Y": 1500
+              },
+              "survival": {
+                "Z": 0.618,
+                "X": 0.68733,
+                "Y": 0.64
+              },
+              "var_per_raw_shot_eh2": {
+                "Z": 0.01037184,
+                "X": 0.01346319,
+                "Y": 0.0064509
+              },
+              "err_meh": 30.737
+            }
+          }
+        }
+      }
+    },
+    "iceberg": {
+      "helios1_spec_p2q_7p9e4": {
+        "n_shots_per_basis": 3000,
+        "e_fci_eh": -108.64844406234583,
+        "corr_meh": -317.8613,
+        "phys6q_raw": {
+          "energy_eh": -108.601896,
+          "energy_se_eh": 0.006046,
+          "kept_shots": {
+            "Z": 3000,
+            "X": 3000,
+            "Y": 3000
+          },
+          "total_shots": {
+            "Z": 3000,
+            "X": 3000,
+            "Y": 3000
+          },
+          "survival": {
+            "Z": 1.0,
+            "X": 1.0,
+            "Y": 1.0
+          },
+          "components_eh": {
+            "id": -106.871165,
+            "Z": -1.301393,
+            "X": -0.214573,
+            "Y": -0.214766
+          },
+          "err_meh": 46.548
+        },
+        "phys6q_n3_ps": {
+          "energy_eh": -108.633715,
+          "energy_se_eh": 0.004288,
+          "kept_shots": {
+            "Z": 2905,
+            "X": 3000,
+            "Y": 3000
+          },
+          "total_shots": {
+            "Z": 3000,
+            "X": 3000,
+            "Y": 3000
+          },
+          "survival": {
+            "Z": 0.96833,
+            "X": 1.0,
+            "Y": 1.0
+          },
+          "components_eh": {
+            "id": -106.871165,
+            "Z": -1.333212,
+            "X": -0.214573,
+            "Y": -0.214766
+          },
+          "err_meh": 14.729
+        },
+        "iceberg862_stab": {
+          "energy_eh": -108.61649,
+          "energy_se_eh": 0.006624,
+          "kept_shots": {
+            "Z": 2847,
+            "X": 2845,
+            "Y": 2843
+          },
+          "total_shots": {
+            "Z": 3000,
+            "X": 3000,
+            "Y": 3000
+          },
+          "survival": {
+            "Z": 0.949,
+            "X": 0.94833,
+            "Y": 0.94767
+          },
+          "components_eh": {
+            "id": -106.871165,
+            "Z": -1.312965,
+            "X": -0.214576,
+            "Y": -0.217785
+          },
+          "err_meh": 31.954
+        },
+        "iceberg862_stab_n3_ps": {
+          "energy_eh": -108.639946,
+          "energy_se_eh": 0.00435,
+          "kept_shots": {
+            "Z": 2820,
+            "X": 2845,
+            "Y": 2843
+          },
+          "total_shots": {
+            "Z": 3000,
+            "X": 3000,
+            "Y": 3000
+          },
+          "survival": {
+            "Z": 0.94,
+            "X": 0.94833,
+            "Y": 0.94767
+          },
+          "components_eh": {
+            "id": -106.871165,
+            "Z": -1.336421,
+            "X": -0.214576,
+            "Y": -0.217785
+          },
+          "err_meh": 8.498
+        }
+      },
+      "elevated_p2q_2p0e3": {
+        "n_shots_per_basis": 3000,
+        "e_fci_eh": -108.64844406234583,
+        "corr_meh": -317.8613,
+        "phys6q_raw": {
+          "energy_eh": -108.531117,
+          "energy_se_eh": 0.008416,
+          "kept_shots": {
+            "Z": 3000,
+            "X": 3000,
+            "Y": 3000
+          },
+          "total_shots": {
+            "Z": 3000,
+            "X": 3000,
+            "Y": 3000
+          },
+          "survival": {
+            "Z": 1.0,
+            "X": 1.0,
+            "Y": 1.0
+          },
+          "components_eh": {
+            "id": -106.871165,
+            "Z": -1.250678,
+            "X": -0.203747,
+            "Y": -0.205527
+          },
+          "err_meh": 117.327
+        },
+        "phys6q_n3_ps": {
+          "energy_eh": -108.619404,
+          "energy_se_eh": 0.004434,
+          "kept_shots": {
+            "Z": 2758,
+            "X": 3000,
+            "Y": 3000
+          },
+          "total_shots": {
+            "Z": 3000,
+            "X": 3000,
+            "Y": 3000
+          },
+          "survival": {
+            "Z": 0.91933,
+            "X": 1.0,
+            "Y": 1.0
+          },
+          "components_eh": {
+            "id": -106.871165,
+            "Z": -1.338965,
+            "X": -0.203747,
+            "Y": -0.205527
+          },
+          "err_meh": 29.04
+        },
+        "iceberg862_stab": {
+          "energy_eh": -108.544453,
+          "energy_se_eh": 0.010573,
+          "kept_shots": {
+            "Z": 2675,
+            "X": 2635,
+            "Y": 2659
+          },
+          "total_shots": {
+            "Z": 3000,
+            "X": 3000,
+            "Y": 3000
+          },
+          "survival": {
+            "Z": 0.89167,
+            "X": 0.87833,
+            "Y": 0.88633
+          },
+          "components_eh": {
+            "id": -106.871165,
+            "Z": -1.258313,
+            "X": -0.207677,
+            "Y": -0.207299
+          },
+          "err_meh": 103.991
+        },
+        "iceberg862_stab_n3_ps": {
+          "energy_eh": -108.625054,
+          "energy_se_eh": 0.004547,
+          "kept_shots": {
+            "Z": 2587,
+            "X": 2635,
+            "Y": 2659
+          },
+          "total_shots": {
+            "Z": 3000,
+            "X": 3000,
+            "Y": 3000
+          },
+          "survival": {
+            "Z": 0.86233,
+            "X": 0.87833,
+            "Y": 0.88633
+          },
+          "components_eh": {
+            "id": -106.871165,
+            "Z": -1.338913,
+            "X": -0.207677,
+            "Y": -0.207299
+          },
+          "err_meh": 23.39
+        }
+      }
+    },
+    "phase_56q": {
+      "meta": {
+        "norb": 28,
+        "n_qubits": 56,
+        "occ_orbs": [
+          0,
+          1,
+          2,
+          15,
+          16,
+          22,
+          25
+        ],
+        "primary_pair": {
+          "i": 25,
+          "a": 8,
+          "g2_iaia": 0.231026,
+          "theta": 0.55
+        },
+        "spectator_pairs": [
+          {
+            "i": 2,
+            "a": 17,
+            "g2_iaia": 0.22191,
+            "theta": 0.18
+          },
+          {
+            "i": 22,
+            "a": 11,
+            "g2_iaia": 0.204198,
+            "theta": 0.18
+          },
+          {
+            "i": 16,
+            "a": 3,
+            "g2_iaia": 0.052222,
+            "theta": 0.18
+          },
+          {
+            "i": 1,
+            "a": 18,
+            "g2_iaia": 0.037535,
+            "theta": 0.18
+          }
+        ],
+        "active_orbs": [
+          1,
+          2,
+          3,
+          8,
+          11,
+          16,
+          17,
+          18,
+          22,
+          25
+        ],
+        "n_zz_phase_gates": 190,
+        "delta_e_eh": 0.148873,
+        "dt_phase": 10.551226,
+        "fcidump_sha256": "946fa3c8aff867deb008cd3498c940fb23f582f9478c7101ba523a327114a00a",
+        "exact_ideal_prediction": {
+          "two_im_cross": -0.782326,
+          "p_plus_ideal": 0.047751,
+          "p_minus_ideal": 0.830076,
+          "ratio_plus_over_minus": 0.058,
+          "expected_snr_500sh": 33.93
+        },
+        "interference_qubits": [
+          25,
+          53,
+          8,
+          36
+        ],
+        "quadrature": "im",
+        "n_ancillas": 0
+      },
+      "n_2q_gates": 263,
+      "predictions": {
+        "helios1_spec_p2q_7p9e4": {
+          "f_gate": 0.8123,
+          "f_ro_56q": 0.935,
+          "f_total": 0.7595,
+          "expected_two_im_500sh": -0.59418,
+          "expected_se_500sh": 0.02505,
+          "expected_z_vs_zero_500sh": 23.72
+        },
+        "elevated_p2q_2p0e3": {
+          "f_gate": 0.5907,
+          "f_ro_56q": 0.8939,
+          "f_total": 0.528,
+          "expected_two_im_500sh": -0.41308,
+          "expected_se_500sh": 0.0242,
+          "expected_z_vs_zero_500sh": 17.07
+        }
+      }
+    }
+  },
+  "wall_s": 416.64
+}
