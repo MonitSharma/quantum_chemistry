@@ -20,14 +20,32 @@ static inline bool op(Det &d, int p, int t, bool create, int &sign) {
   return true;
 }
 // configurations sorted by (occ, dbl); determinants ptr[K]..ptr[K+1] with alpha words al, beta words be, coefficients c (interleaved phase)
-// ov[k*20+f]: projector element for k open shells and f exchanged pairs. out = {w, HP, H, connected pairs}
+// ov[k*20+f]: projector element for k open shells and f exchanged pairs. out = {w, HP, H, connected pairs, <psi|S^2|psi>}
+extern "C" void check_s2(int n, L nc, const W *occ, const W *dbl, const L *ptr, const W *al, const double *c, const double *ov, double *out) {
+  (void)n;
+  double w = 0, s2 = 0;
+  #pragma omp parallel for schedule(dynamic, 256) reduction(+ : w, s2)
+  for (L K = 0; K < nc; K++) {
+    int n_open = POP(occ[K] & ~dbl[K]);
+    const double *O = ov + 20 * n_open;
+    for (L i = ptr[K]; i < ptr[K + 1]; i++) {
+      s2 += c[i] * c[i] * (0.5 * n_open);
+      for (L j = ptr[K]; j < ptr[K + 1]; j++) {
+        int f = POP(al[i] ^ al[j]) / 2;
+        w += c[i] * c[j] * O[f];
+        if (f == 1) s2 += c[i] * c[j];
+      }
+    }
+  }
+  out[0] = w; out[1] = s2;
+}
 extern "C" void check(int n, const double *h, const double *g, L nc, const W *occ, const W *dbl, const L *ptr, const W *al, const W *be,
                       const double *c, const double *ov, int verbose, double *out) {
   std::vector<L> gp;
   for (L k = 0; k < nc; k++) if (!k || occ[k] != occ[k - 1]) gp.push_back(k);
   L ng = gp.size(); gp.push_back(nc);
   auto G = [&](int p, int q, int r, int s) { return g[((p * n + q) * n + r) * n + s]; };
-  double w = 0, ep = 0, eu = 0; L np = 0, done = 0; double t0 = omp_get_wtime();
+  double w = 0, ep = 0, eu = 0, s2 = 0; L np = 0, done = 0; double t0 = omp_get_wtime();
   auto pair = [&](L K, L M, double &hp, double &hu) {  // bra K, ket M
     if (ptr[K + 1] - ptr[K] > ptr[M + 1] - ptr[M]) std::swap(K, M);
     W open = occ[M] & ~dbl[M]; const double *O = ov + 20 * POP(open);
@@ -66,10 +84,18 @@ extern "C" void check(int n, const double *h, const double *g, L nc, const W *oc
       hp += c[i] * vp; hu += c[i] * vu;
     }
   };
-  #pragma omp parallel for schedule(dynamic, 256) reduction(+ : w, ep, eu, np)
+  #pragma omp parallel for schedule(dynamic, 256) reduction(+ : w, ep, eu, s2, np)
   for (L K = 0; K < nc; K++) {
-    const double *O = ov + 20 * POP(occ[K] & ~dbl[K]);
-    for (L i = ptr[K]; i < ptr[K + 1]; i++) for (L j = ptr[K]; j < ptr[K + 1]; j++) w += c[i] * c[j] * O[POP(al[i] ^ al[j]) / 2];
+    int n_open = POP(occ[K] & ~dbl[K]);
+    const double *O = ov + 20 * n_open;
+    for (L i = ptr[K]; i < ptr[K + 1]; i++) {
+      s2 += c[i] * c[i] * (0.5 * n_open);
+      for (L j = ptr[K]; j < ptr[K + 1]; j++) {
+        int f = POP(al[i] ^ al[j]) / 2;
+        w += c[i] * c[j] * O[f];
+        if (f == 1) s2 += c[i] * c[j];
+      }
+    }
     double p = 0, u = 0; pair(K, K, p, u);
     double p2 = 0, u2 = 0; W d = dbl[K];
     L gk = std::upper_bound(gp.begin(), gp.end(), K) - gp.begin() - 1;
@@ -84,5 +110,5 @@ extern "C" void check(int n, const double *h, const double *g, L nc, const W *oc
       z = ++done;
       if (z % (nc / 20 + 1) == 0) { printf("  %lld/%lld configurations, %.0f s\n", (long long)z, (long long)nc, omp_get_wtime() - t0); fflush(stdout); } }
   }
-  out[0] = w; out[1] = ep; out[2] = eu; out[3] = double(np);
+  out[0] = w; out[1] = ep; out[2] = eu; out[3] = double(np); out[4] = s2;
 }

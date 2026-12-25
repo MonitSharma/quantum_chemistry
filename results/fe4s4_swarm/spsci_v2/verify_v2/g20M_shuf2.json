@@ -1,0 +1,20 @@
+{
+ "state": "runs/er12_400k.npz",
+ "pool": "file:runs/shuf2.npz",
+ "seed": 1,
+ "closure": 1,
+ "carry": 1000,
+ "distinct_alpha": 176,
+ "distinct_beta": 196,
+ "n_alpha": 98382,
+ "n_beta": 96213,
+ "f": 0.9626274613296245,
+ "E_first": -327.2076200128765,
+ "f_first": 0.44737425168461775,
+ "warm_from": "runs/shuf12M_2.npz",
+ "warm_D": 12000000,
+ "warm_E": -327.2348772021178,
+ "D": 20000000,
+ "E": -327.23554159166974,
+ "wall_grow_s": 4917.991347312927
+}

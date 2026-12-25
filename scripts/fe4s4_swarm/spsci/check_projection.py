@@ -37,6 +37,30 @@ def interleave_phase(A, B, n):
     return 1 - 2 * (swaps & 1)
 
 
+def file_sha256(path: Path) -> str:
+    import hashlib
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def run_s2_only(n, A, B, c):
+    A, B = A.astype(np.uint64), B.astype(np.uint64)
+    occ, dbl = A | B, A & B
+    o = np.lexsort((A, dbl, occ))
+    A, B, occ, dbl = A[o], B[o], occ[o], dbl[o]
+    c = (c[o] * interleave_phase(A, B, n)).astype(float)
+    first = np.flatnonzero(np.r_[True, (occ[1:] != occ[:-1]) | (dbl[1:] != dbl[:-1])])
+    ptr = np.r_[first, len(A)].astype(np.int64)
+    occ, dbl, ov, out = occ[first].copy(), dbl[first].copy(), overlaps(), np.zeros(2)
+    P = lambda x: x.ctypes.data_as(ctypes.c_void_p)
+    library().check_s2(ctypes.c_int(n), ctypes.c_int64(len(first)), P(occ), P(dbl), P(ptr), P(A), P(c), P(ov), P(out))
+    norm2 = float(c @ c)
+    return dict(w=float(out[0]) / norm2, s2=float(out[1]) / norm2, n_conf=len(first), norm2=norm2)
+
+
 def run(h, g, A, B, c, verbose=0):
     n = len(h)
     A, B = A.astype(np.uint64), B.astype(np.uint64)
@@ -46,12 +70,13 @@ def run(h, g, A, B, c, verbose=0):
     c = (c[o] * interleave_phase(A, B, n)).astype(float)
     first = np.flatnonzero(np.r_[True, (occ[1:] != occ[:-1]) | (dbl[1:] != dbl[:-1])])
     ptr = np.r_[first, len(A)].astype(np.int64)
-    occ, dbl, ov, out = occ[first].copy(), dbl[first].copy(), overlaps(), np.zeros(4)
+    occ, dbl, ov, out = occ[first].copy(), dbl[first].copy(), overlaps(), np.zeros(5)
     h, g = np.ascontiguousarray(h), np.ascontiguousarray(g)
     P = lambda x: x.ctypes.data_as(ctypes.c_void_p)
     library().check(ctypes.c_int(n), P(h), P(g), ctypes.c_int64(len(first)), P(occ), P(dbl), P(ptr), P(A), P(B), P(c), P(ov),
                     ctypes.c_int(verbose), P(out))
-    return dict(w=out[0], EP=out[1] / out[0], E=out[2] / (c @ c), n_conf=len(first), pairs=int(out[3]))
+    norm2 = float(c @ c)
+    return dict(w=float(out[0]) / norm2, EP=float(out[1] / out[0]), E=float(out[2] / norm2), s2=float(out[4] / norm2), n_conf=len(first), pairs=int(out[3]))
 
 
 def self_test():
@@ -82,15 +107,20 @@ def self_test():
         ev, V = np.linalg.eigh((Sp.T @ Sp)[np.ix_(k, k)])  # Ms = 0: S^2 = S- S+
         V = V[:, np.abs(ev) < 1e-8]
         Hk, Pk = H[np.ix_(k, k)], V @ V.T
+        S2k = (Sp.T @ Sp)[np.ix_(k, k)]
         bits = (k[:, None] >> (2 * n - 1 - np.arange(2 * n))) & 1
         A, B = bits[:, :n] @ (1 << np.arange(n)), bits[:, n:] @ (1 << np.arange(n))
         for frac in (1.0, 0.4):
             m = rng.random(len(k)) < frac
             v = rng.normal(size=len(k)) * m
             r = run(h, g, A[m], B[m], v[m])
+            rs = run_s2_only(n, A[m], B[m], v[m])
             w = v @ Pk @ v
-            worst = max(worst, abs(r["w"] - w), abs(r["EP"] - v @ Hk @ Pk @ v / w), abs(r["E"] - v @ Hk @ v / (v @ v)))
-    print("PASS" if worst < 1e-9 else "FAIL", f"self-test, worst difference {worst:.1e}", flush=True)
+            s2_ref = (v @ S2k @ v) / (v @ v)
+            worst = max(worst, abs(r["w"] - w / (v @ v)), abs(r["EP"] - v @ Hk @ Pk @ v / w),
+                        abs(r["E"] - v @ Hk @ v / (v @ v)), abs(r["s2"] - s2_ref), abs(rs["s2"] - s2_ref),
+                        abs(rs["w"] - w / (v @ v)))
+    print("PASS" if worst < 1e-9 else "FAIL", f"self-test (incl. <S^2>), worst difference {worst:.1e}", flush=True)
     return worst < 1e-9
 
 
@@ -101,16 +131,28 @@ def main():
     p.add_argument("--expect", type=Path)
     p.add_argument("--lead", type=int, default=0, help="only the leading determinants, compared with spsci.project")
     p.add_argument("--self-test", action="store_true")
+    p.add_argument("--s2-only", action="store_true", help="fast exact <S^2>, singlet weight w, n_conf, and SHA-256 only")
     p.add_argument("--out", type=Path)
     a = p.parse_args()
     if not self_test():
         raise SystemExit(1)
     if a.self_test:
         return
+    t = time.time()
+    z = np.load(a.state)
+    sha = file_sha256(a.state)
+    if a.s2_only:
+        A, B, c = z["A"], z["B"], z["c"]
+        n = int(z["u"].shape[0])
+        r = run_s2_only(n, A, B, c)
+        r.update(state=str(a.state), state_sha256=sha, D=len(A), wall_s=round(time.time() - t, 1))
+        print(json.dumps(r), flush=True)
+        if a.out:
+            a.out.write_text(json.dumps(r, indent=1))
+        return
     from pyscf import ao2mo
     from pyscf.tools import fcidump
-    t = time.time()
-    z, d = np.load(a.state), fcidump.read(a.fcidump, verbose=False)
+    d = fcidump.read(a.fcidump, verbose=False)
     n, u, A, B, c = d["NORB"], z["u"], z["A"], z["B"], z["c"]
     h = u.T @ d["H1"] @ u
     g = ao2mo.restore(1, ao2mo.incore.full(ao2mo.restore(8, d["H2"], n), u), n)
@@ -120,7 +162,7 @@ def main():
     r = run(h, g, A, B, c, verbose=1)
     r["EP"] += d["ECORE"]
     r["E"] += d["ECORE"]
-    r.update(state=str(a.state), D=len(A), wall_s=round(time.time() - t, 1))
+    r.update(state=str(a.state), state_sha256=sha, D=len(A), wall_s=round(time.time() - t, 1))
     if a.lead:
         from spsci import SCI, read_fcidump
         _, h0, g0, e0 = read_fcidump(a.fcidump)

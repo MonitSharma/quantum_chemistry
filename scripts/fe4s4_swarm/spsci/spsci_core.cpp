@@ -141,6 +141,72 @@ extern "C" void matvec(const double*x,double*y){
       for(i64 k=K.ptr[r];k<K.ptr[r+1];k++)s+=(double)K.val[k]*x[K.idx[k]];
       y[i0+r]=s;}}}
 extern "C" void getdiag(double*d){std::memcpy(d,Hd.data(),Hd.size()*8);}
+extern "C" void diag_init(){
+  i64 D=V.D;Hd.resize(D);
+  #pragma omp parallel for schedule(static)
+  for(i64 i=0;i<D;i++)Hd[i]=diag(V.A[i],V.B[i]);
+}
+// Symmetric matrix-free matvec: visits each pair (i < j) ONCE with hoisted opposite-spin indices/integrals.
+static std::vector<std::vector<double>> mf_ybuf;
+extern "C" void matvec_mf(const double*x,double*y){
+  const i64 D=V.D;const int n=H.n;const int nt=omp_get_max_threads();
+  if((int)mf_ybuf.size()!=nt)mf_ybuf.resize(nt);
+  for(int t=0;t<nt;t++)if((i64)mf_ybuf[t].size()!=D)mf_ybuf[t].assign(D,0.);
+  #pragma omp parallel
+  {
+    const int tid=omp_get_thread_num();
+    double*ly=mf_ybuf[tid].data();
+    std::memset(ly,0,sizeof(double)*(size_t)D);
+    #pragma omp for schedule(dynamic,128)
+    for(i64 i=0;i<D;i++){
+      const u64 a=V.A[i],b=V.B[i];const int ka=V.aid[i],kb=V.bid[i];
+      const double xi=x[i];double si=Hd[i]*xi;
+      // Branch 1: same alpha (j > i)
+      const i64 ahi=V.ap[ka+1];
+      for(i64 j=i+1;j<ahi;j++){
+        const u64 b2=V.B[j];const int db=pc(b^b2);
+        if(db<=4){
+          const double v=(db==2)?el1(b,a,tz(b&~b2),tz(b2&~b)):el2s(b,b2);
+          if(std::fabs(v)>1e-10){si+=v*x[j];ly[j]+=v*xi;}
+        }
+      }
+      // Branch 2: same beta (j > i)
+      const i64 blo=V.bp[kb],bhi=V.bp[kb+1];
+      for(i64 k=blo;k<bhi;k++){
+        const i64 j=V.bord[k];
+        if(j>i){
+          const u64 a2=V.ba[k];const int da=pc(a^a2);
+          if(da<=4){
+            const double v=(da==2)?el1(a,b,tz(a&~a2),tz(a2&~a)):el2s(a,a2);
+            if(std::fabs(v)>1e-10){si+=v*x[j];ly[j]+=v*xi;}
+          }
+        }
+      }
+      // Branch 3: opposite spin (m > ka guarantees j > i), hoist alpha index/sign & integral slice
+      for(int m:V.sa[ka]){
+        if(m<=ka)continue;
+        const u64 a2=V.ua[m];
+        const int ii=tz(a&~a2),aa=tz(a2&~a);
+        const double sa_x=sg(a,ii,aa);
+        const double*Gp=&H.g[((size_t)(aa*n+ii)*n)*n];
+        scan2(V.B,V.ap[m],V.ap[m+1],b,[&](i64 j){
+          const u64 b2=V.B[j];
+          const int jj=tz(b&~b2),bb=tz(b2&~b);
+          const double v=sa_x*sg(b,jj,bb)*Gp[bb*n+jj];
+          if(std::fabs(v)>1e-10){si+=v*x[j];ly[j]+=v*xi;}
+        });
+      }
+      ly[i]+=si;
+    }
+  }
+  #pragma omp parallel for schedule(static)
+  for(i64 i=0;i<D;i++){
+    double s=0.;
+    for(int t=0;t<nt;t++)s+=mf_ybuf[t][i];
+    y[i]=s;
+  }
+}
+extern "C" void matvec_mf_free(){std::vector<std::vector<double>>().swap(mf_ybuf);}
 // double-precision Rayleigh quotient without the stored matrix
 extern "C" double rayleigh(const double*c){
   double e=0;

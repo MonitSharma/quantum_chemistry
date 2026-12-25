@@ -29,6 +29,9 @@ def main():
     p.add_argument("--no-grow", action="store_true", help="only project the stored state")
     p.add_argument("--no-project", action="store_true")
     p.add_argument("--project-eps", type=float, default=0.0)
+    p.add_argument("--mf-above", type=int, default=0, help="use matrix-free Davidson above this determinant count (low RAM)")
+    p.add_argument("--warm-state", type=Path, default=None, help="warm-start growth from this large checkpoint (after computing pool+carry from --state)")
+    p.add_argument("--tol", type=float, default=1e-5)
     p.add_argument("--out", type=Path, required=True)
     a = p.parse_args()
     t0 = time.time()
@@ -65,21 +68,37 @@ def main():
             log(r)
             k = np.isin(A, x) & np.isin(B, y)  # seed: the leading 2,000 state determinants that lie in the pool
             A, B, c = A[k], B[k], c[k]
-        o = np.argsort(-np.abs(c))[:2000]
-        M.set_space(A[o], B[o], c[o])
-        M.solve(3e-4)
-        if a.carry and x is not None:
-            M.grow(100000, x, y)
-            new = []
-            for S, pool in ((M.A, x), (M.B, y)):
-                q, inv = np.unique(S, return_inverse=True)
-                new.append(np.union1d(pool, singles(q[np.argsort(-np.bincount(inv, M.c ** 2))[:a.carry]])))
-            r.update(E_first=M.E, f_first=r["f"])
-            x, y = new
-            i = M.ext(0, 2e-6, x, y, restrict=False)[2]
-            r.update(n_alpha=len(x), n_beta=len(y), f=i["e2_pool"] / i["e2"])
-            log("after carry-over", r)
-        M.grow(a.target, x, y)
+        if a.warm_state and (not a.carry or x is None):
+            zw = np.load(a.warm_state)
+            M.set_space(zw["A"], zw["B"], zw["c"])
+            M.E = float(zw["E"]) if "E" in zw else M.L.rayleigh(M.c) + e0
+            M.solve(tol=3e-4, maxit=1, matrix_free=bool(a.mf_above and len(M.A) > a.mf_above))
+            r.update(warm_from=str(a.warm_state), warm_D=len(M.A), warm_E=M.E)
+            log("warm-started", r)
+            M.grow(a.target, x, y, tol=a.tol, mf_above=a.mf_above)
+        else:
+            o = np.argsort(-np.abs(c))[:2000]
+            M.set_space(A[o], B[o], c[o])
+            M.solve(3e-4)
+            if a.carry and x is not None:
+                M.grow(100000, x, y, mf_above=a.mf_above)
+                new = []
+                for S, pool in ((M.A, x), (M.B, y)):
+                    q, inv = np.unique(S, return_inverse=True)
+                    new.append(np.union1d(pool, singles(q[np.argsort(-np.bincount(inv, M.c ** 2))[:a.carry]])))
+                r.update(E_first=M.E, f_first=r["f"])
+                x, y = new
+                i = M.ext(0, 2e-6, x, y, restrict=False)[2]
+                r.update(n_alpha=len(x), n_beta=len(y), f=i["e2_pool"] / i["e2"])
+                log("after carry-over", r)
+            if a.warm_state:
+                zw = np.load(a.warm_state)
+                M.set_space(zw["A"], zw["B"], zw["c"])
+                M.E = float(zw["E"]) if "E" in zw else M.L.rayleigh(M.c) + e0
+                M.solve(tol=3e-4, maxit=1, matrix_free=bool(a.mf_above and len(M.A) > a.mf_above))
+                r.update(warm_from=str(a.warm_state), warm_D=len(M.A), warm_E=M.E)
+                log("warm-started after carry-over", r)
+            M.grow(a.target, x, y, tol=a.tol, mf_above=a.mf_above)
     r.update(D=len(M.A), E=M.E, wall_grow_s=time.time() - t0)
     log(r)
     np.savez(a.out.with_suffix(".npz"), u=M.u, A=M.A, B=M.B, c=M.c, E=M.E)

@@ -1,0 +1,18 @@
+Ad hoc follow-up check, run 2026-12-16 on smu_server against the arm_*.npz files in this folder
+(same Hamiltonian, same singlet_ritz from scripts/hardware/cubane_370_hamiltonian_control.py).
+Question: does each arm contain the Helios circuit's reference determinant (REF_A, REF_B)?
+For shuffles without it, one member (rng seed 7) was replaced by the reference and re-solved.
+
+ref det counts in shots: 8  max count: 8
+A         contains_ref_occ=True ref_weight=0.847 max|c|^2=0.847
+B_K64     contains_ref_occ=True ref_weight=0.656 max|c|^2=0.656
+C_occ_s0  contains_ref_occ=False ref_weight=0.000 max|c|^2=0.998  with_ref_swapped_in E=-326.794434 gap=445.61
+C_occ_s1  contains_ref_occ=False ref_weight=0.000 max|c|^2=0.990  with_ref_swapped_in E=-326.795227 gap=444.82
+C_occ_s2  contains_ref_occ=False ref_weight=0.000 max|c|^2=0.989  with_ref_swapped_in E=-326.813152 gap=426.89
+C_occ_s3  contains_ref_occ=False ref_weight=0.000 max|c|^2=0.507  with_ref_swapped_in E=-326.799182 gap=440.86
+C_occ_s4  contains_ref_occ=False ref_weight=0.000 max|c|^2=0.999  with_ref_swapped_in E=-326.792764 gap=447.28
+C_occ_s5  contains_ref_occ=True ref_weight=0.600 max|c|^2=0.600
+C_occ_s6  contains_ref_occ=False ref_weight=0.000 max|c|^2=0.989  with_ref_swapped_in E=-326.783880 gap=456.16
+C_occ_s7  contains_ref_occ=False ref_weight=0.000 max|c|^2=0.864  with_ref_swapped_in E=-326.781396 gap=458.65
+C_occ_s8  contains_ref_occ=True ref_weight=0.918 max|c|^2=0.918
+C_occ_s9  contains_ref_occ=True ref_weight=0.970 max|c|^2=0.970

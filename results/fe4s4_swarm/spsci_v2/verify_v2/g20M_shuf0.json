@@ -1,0 +1,20 @@
+{
+ "state": "runs/er12_400k.npz",
+ "pool": "file:runs/helios1_500_shuffled.npz",
+ "seed": 1,
+ "closure": 1,
+ "carry": 1000,
+ "distinct_alpha": 172,
+ "distinct_beta": 190,
+ "n_alpha": 97080,
+ "n_beta": 94589,
+ "f": 0.9558815786783422,
+ "E_first": -327.2112634482914,
+ "f_first": 0.4489962375900823,
+ "warm_from": "runs/g12M_shuffled.npz",
+ "warm_D": 12000000,
+ "warm_E": -327.2350256832761,
+ "D": 20000000,
+ "E": -327.23571361680104,
+ "wall_grow_s": 4705.339189052582
+}

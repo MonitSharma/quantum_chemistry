@@ -1,0 +1,32 @@
+{
+ "utc": "2026-12-25T02:04:44.252515+00:00",
+ "tag": "g0_phi180_100",
+ "device": "Helios-1E",
+ "real_hardware": false,
+ "emulator_label": "Helios-1E (noisy emulator)",
+ "error_model": "QSystemErrorModel(name=alpha)",
+ "error_params": null,
+ "shots": 100,
+ "max_cost": 150.0,
+ "chi": 128,
+ "job_id": "a7eb485c-f6b6-4bf1-b5ff-f4e7f34bd7b9",
+ "circuit_info": {
+  "k": 72,
+  "ncat": 8,
+  "echo": false,
+  "n_gates": 0,
+  "phase_rad": 3.141592653589793,
+  "x_before_cat": false,
+  "mid_dd": false,
+  "n_qubits": 84,
+  "zz_gates": 158,
+  "x_gates": 54,
+  "depth_2q": 48,
+  "bare_sha256": "875197332d7949fc924e7991c8fb0c5c0807ab5c591060e77335d70dcbdf059b",
+  "ref_alpha": 68718851785,
+  "ref_beta": 68719192374,
+  "sha256": "9e2af96f3679bc30ca11f1b20ac7597c6f801fd06df40ccea35271731bf2cbbd"
+ },
+ "circuit_sha256": "9e2af96f3679bc30ca11f1b20ac7597c6f801fd06df40ccea35271731bf2cbbd",
+ "qir_sha256": "792c615bb1bfcc959e6d2dda4a52abc64cfcf78bab07e2f8818b461bb8e63ea9"
+}

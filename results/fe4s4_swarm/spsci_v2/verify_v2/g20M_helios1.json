@@ -1,0 +1,20 @@
+{
+ "state": "runs/er12_400k.npz",
+ "pool": "file:runs/helios1_500_valid.npz",
+ "seed": 1,
+ "closure": 1,
+ "carry": 1000,
+ "distinct_alpha": 92,
+ "distinct_beta": 112,
+ "n_alpha": 96045,
+ "n_beta": 93035,
+ "f": 0.9689895597695851,
+ "E_first": -327.2137834777893,
+ "f_first": 0.47510366090105166,
+ "warm_from": "runs/g12M_helios1.npz",
+ "warm_D": 12000000,
+ "warm_E": -327.23548353925594,
+ "D": 20000000,
+ "E": -327.23621107759027,
+ "wall_grow_s": 4538.285346508026
+}

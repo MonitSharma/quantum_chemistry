@@ -24,6 +24,9 @@ def load():
     L.space_set.argtypes = [C.c_int64, U, U]
     L.hbuild.restype = C.c_int64
     L.matvec.argtypes = [F, F]
+    L.matvec_mf.argtypes = [F, F]
+    L.diag_init.argtypes = []
+    L.matvec_mf_free.argtypes = []
     L.getdiag.argtypes = [F]
     L.diagonal.argtypes = [C.c_int64, U, U, F]
     L.rayleigh.argtypes, L.rayleigh.restype = [F], C.c_double
@@ -81,10 +84,16 @@ class SCI:
         self.c = None if c is None else c[o]
         self.L.space_set(len(o), self.A, self.B)
 
-    def solve(self, tol=1e-6, maxit=60, maxsub=8):
+    def solve(self, tol=1e-6, maxit=60, maxsub=8, matrix_free=False):
         """Davidson for the lowest eigenpair, warm-started from self.c. tol = residual norm."""
         D = len(self.A)
-        self.nnz = self.L.hbuild()
+        if matrix_free:
+            self.L.diag_init()
+            self.nnz = -1
+            mv = self.L.matvec_mf
+        else:
+            self.nnz = self.L.hbuild()
+            mv = self.L.matvec
         d = np.empty(D)
         self.L.getdiag(d)
         x = self.c if self.c is not None else (np.arange(D) == np.argmin(d)).astype(float)
@@ -94,7 +103,7 @@ class SCI:
         X, Y, x = [], [], x / np.linalg.norm(x)
         for it in range(maxit):
             y = np.empty(D)
-            self.L.matvec(x, y)
+            mv(x, y)
             X.append(x), Y.append(y)
             S = np.array([[a @ b for b in Y] for a in X])
             w, v = np.linalg.eigh((S + S.T) / 2)
@@ -115,6 +124,8 @@ class SCI:
                 for a in X:
                     t -= (a @ t) * a
             x = t / np.linalg.norm(t)
+        if matrix_free:
+            self.L.matvec_mf_free()
         self.c, self.E, self.its = xr / np.linalg.norm(xr), w[0] + self.ecore, it + 1
         return self.E
 
@@ -125,21 +136,24 @@ class SCI:
                               int(restrict), nadd, oa, ob, o2)
         return oa[:k], ob[:k], dict(e2=o2[0], e2_pool=o2[1], n_ext=int(o2[2]), n_gen=int(o2[3]))
 
-    def grow(self, target, pa=None, pb=None, factor=2.0, tol=1e-5, npass=None):
+    def grow(self, target, pa=None, pb=None, factor=2.0, tol=1e-5, npass=None, mf_above=0):
         """CIPSI growth from the current space to `target` determinants."""
         while len(self.A) < target:
             D, t = len(self.A), time.time()
             nadd = int(min(target, max(D + 1, factor * D))) - D
             eps = max(2e-7, min(1e-4, 3e-3 / D ** 0.5)) if D > 50 else 1e-6
-            a, b, i = self.ext(nadd, eps, pa, pb, npass=npass or (1 if D < 6e5 else 4))
+            n_pass = npass or (1 if D < 6e5 else (8 if D >= 10_000_000 else 4))
+            a, b, i = self.ext(nadd, eps, pa, pb, npass=n_pass)
             if len(a) == 0:
                 self.log(f"    pool exhausted at D={D}")
                 break
             t1 = time.time()
             self.set_space(np.r_[self.A, a], np.r_[self.B, b], np.r_[self.c, np.zeros(len(a))])
-            self.solve(tol=tol if len(self.A) >= target else 3e-4)
+            use_mf = bool(mf_above and len(self.A) > mf_above)
+            self.solve(tol=tol if len(self.A) >= target else 3e-4, matrix_free=use_mf)
             if len(self.A) > 2e4:
-                self.log(f"    D={len(self.A)} E={self.E:.6f} gen={i['n_gen']:.2e} nnz/D={self.nnz/len(self.A):.0f} its={self.its} "
+                nnz_s = "mf" if use_mf else f"{self.nnz/len(self.A):.0f}"
+                self.log(f"    D={len(self.A)} E={self.E:.6f} gen={i['n_gen']:.2e} nnz/D={nnz_s} its={self.its} res={self.res:.1e} "
                          f"sel={t1-t:.1f}s solve={time.time()-t1:.1f}s")
         return self.E
 
