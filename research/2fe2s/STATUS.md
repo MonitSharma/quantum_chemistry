@@ -1,5 +1,9 @@
 # [2Fe-2S] status
 
+## Helios-1 phase measurement and calibration
+
+The 40-qubit circuit detected interference between two electron configurations. The measured phase-sensitive signal was +0.1180 ± 0.0208 versus +0.16278 for the ideal circuit, using 500 shots at 317.90 HQC. The exact classical reference makes this system a calibration for future measurements of phase. The programme prioritizes 4Fe–4S and N₂ for new experiments. [Hardware audit](../../results/audits/track_a_real_helios1_CERT.md) · [Quantum roadmap](../QUANTUM_TRACKS_ROADMAP.md#where-to-use-helios-1-next)
+
 ## Swarm Campaign Closeout (4/4 Milestones Project-Verified, 0 Real QPU) — 2026-11-28
 
 All four `[2Fe–2S]` swarm milestones are verified by the project (`results/audits/`, `0` real QPU submissions; `2,500` `Helios-2E` emulator shots / `1,534.18 HQC`) and merged into `main`:
@@ -67,7 +71,7 @@ The certified classical record below is unchanged. Paid execution remains on hol
 - Certified energy: `-116.60560912042881 Eh` (`PySCF direct_spin1 Davidson Phase B with independent Rayleigh verification`)
 - Exploratory energy: `-116.60560902656542 Eh` (`PySCF direct FCI`, unconverged)
 - Blocker: The Phase-B explicit vector has residual 9.8649e-8 Eh after a sevenfold reduction, but the 1e-8 Eh target and a two-sided spectral enclosure remain open.
-- Next experiment: All 4 swarm milestones (M1 DMRG transition audit, M2 40q Helios-2E MPS calibration, M3 COO vs DMRG-NO, M4 Spin-Adapted QRE + phase-sensitive interference + 10M deployable hybrid singlet at -116.60558238 Eh / +26.74 uEh) passed the project checks (0 real QPU; results/audits/2fe2s_m4_part_b2_hybrid_singlet_CERT.json). Ready for manuscript integration and optional future hardware evaluation only after user authorization.
+- Next experiment: All 4 swarm milestones (M1-M4) and Track A2 real Helios-1 40q zero-ancilla phase interference (+0.1180 +/- 0.0208, 5.68 sigma, 317.90 HQC within permanent 5,073.44 HQC cap) are verified. Retain [2Fe-2S] as exact ground-truth calibration system for manuscript release.
 <!-- CANONICAL-STATUS:END -->
 
 ## Phase 1 disposition

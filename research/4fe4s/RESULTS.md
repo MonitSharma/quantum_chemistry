@@ -2,6 +2,22 @@
 
 All tables use the accepted external classical TrimCI value, `−327.175 Ha`, as the reference for `Δ ref`.
 
+## 0. Certified Headline Results (25 December 2026 — `0` New Real `Helios-1` HQC)
+
+| Result | Energy (`Eh`) | `Δ` vs TrimCI (`mEh`) | Verification / Cert |
+|---|---:|---:|---|
+| **Balanced-fragment `12_34` SU(2) DMRG `M = 3000`** | **−327.2400444947** | **−65.044** | `⟨S²⟩ = 2.96×10⁻¹⁴`, `dE = 6.25×10⁻¹³` ([`4fe4s_m3c_flagship_12_34_m3000_CERT.md`](../../results/audits/4fe4s_m3c_flagship_12_34_m3000_CERT.md)) |
+| **Givens EMO-DMRG `M = 1000 v2` (`E_sw / E_ray`)** | **−327.23419908 / −327.23412737** | **−59.199 / −59.127** | `⟨S²⟩ = 0.0`, `dE = 5.68×10⁻¹⁴`, `−0.802 mEh` vs flagship `sw5` ([`4fe4s_emo_dmrg_CERT.md`](../../results/audits/4fe4s_emo_dmrg_CERT.md)) |
+| **Givens EMO-DMRG `M = 500` (`E_ray`, matched ladder)** | **−327.22762915** | **−52.629** | `−1.234 mEh` & `RSS −4.94%` vs `fixed_12_34` (`dE = 5.68×10⁻¹⁴`) |
+| **Givens EMO-DMRG `M = 250` (`E_ray`, `bipartite_local m1`)** | **−327.21891060** | **−43.911** | `−2.012 mEh` vs `fixed m1`, `Fe_IPR = 0.9481` |
+| **`20.0M` classical `all-strings` (`E` / `E_P`)** | **−327.23728983 / −327.24041979** | **−62.290 / −65.420** | Matrix-free (`1fdfd366e103…`), **`dE=−4.04×10⁻¹²`**, **`−0.375 mEh`** vs our `M=3000` DMRG |
+| **`20.0M` real `Helios-1` `SPSCI` (`E` / `E_P`)** | **−327.23621108 / −327.23935495** | **−61.211 / −64.355** | Matrix-free (`4aee51b2ab14…`), **`−1.135 mEh`** vs IBM/RIKEN, **`−2.495 mEh`** vs PrOSCI `3M`, **`+40.0 µEh`** vs IBM/RIKEN `D=4000` DMRG, `3/3` shuffles, **no QA claim** |
+| **Real `Helios-1` 72q `SPSCI` `12.0M` (`E` / `E_P`)** | **−327.23548354 / −327.23869465** | **−60.484 / −63.695** | Dec 24 job `baec4515` (`337.20 HQC`, `384/500`), beats `10/10` shuffles (`p=1/11=0.0909`), **no QA claim** ([`4fe4s_spsci_12m_helios1_CERT.md`](../../results/audits/4fe4s_spsci_12m_helios1_CERT.md)) |
+| Classical `all-strings` `12.0M` (`E` / `E_P`) | −327.23641514 / −327.23962231 | −61.415 / −64.622 | Same `12.0M` pipeline, zero shots (strictly below `Helios-1`) |
+| `1-det` `12.0M` (`E` / `E_P`) | −327.23446724 / −327.23767111 | −59.467 / −62.671 | Same `12.0M` pipeline, zero shots |
+
+**`20q–36q` Spin+Ligand Dynamics (`PASS`, [`4fe4s_dynamics_32q36q_CERT.md`](../../results/audits/4fe4s_dynamics_32q36q_CERT.md)):** Independent `U(1)`-MPS TEBD `M=512` vs `TDVP v2 M=256` diverges **`958.5×` MAE / `854.4×` max** (`36q/20q`, `t = 4.0`). Full `4/4` **`TDVP v3 M=512`** completed: `32q S_max = 5.298` (`|TDVP-TEBD| = 0.04538`) and **`36q S_max = 5.533`** (`e^S ≈ 253`, `|TDVP-TEBD| = 0.19982`, opposite `Fe4` sign `−0.0405` vs `+0.0234`). Bridging-S ablation `0.8773` (`32q`, `504 RZZ`) / `1.0164` (`36q`, `648 RZZ`); `39/39` `Helios-1SC` quotes (`31,976.0 HQC`), `SelenePlus` (`0.0 HQC`); v1 archived.
+
 ## 1. External reference results
 
 | Method | Energy (Ha) | Δ ref (mHa) | Variational? | Converged? | Scale | Runtime | Status |

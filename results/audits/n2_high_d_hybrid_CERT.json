@@ -1,0 +1,42 @@
+{
+  "certificate_id": "n2_high_d_hybrid_CERT",
+  "verdict": "PASS",
+  "date_utc": "2026-12-25T10:15:30Z",
+  "scope": "n2_closure Task 1 COMPLETE: N2 deployable high-D hybrid v2 (D=2.5M/6M/8M) + v3 (D=9.5M, max_open=12) across all 4 primary anchors x {vgsqd_pooled_qre, classical_control}",
+  "real_helios1_jobs_added": 0,
+  "real_helios1_hqc_added": 0.0,
+  "source_json": "results/n2_swarm/high_d_hybrid/n2_high_d_hybrid_v3_summary.json",
+  "sha256_verified": {
+    "n2_high_d_hybrid_v3_summary.json": "025c41ecfbd7",
+    "n2_high_d_hybrid_v2_summary.json": "2e6a696fd866",
+    "run_v3.log": "45fde91a516f"
+  },
+  "all_24_checkpoints_passed_gates": {
+    "max_abs_s2": 1.4526883872466228e-16,
+    "s2_threshold": 1e-14,
+    "max_physical_residual_eh": 1.9561543477238678e-8,
+    "residual_threshold_eh": 1e-7,
+    "max_orth_err": 1.2212453270876722e-15,
+    "all_sha256_present": true,
+    "peak_rss_gib": 32.123
+  },
+  "d8m_results": {
+    "1.10A": {"vgsqd_eh": -109.28103716163615, "ctrl_eh": -109.281037158953, "vs_hivqe_ueh": 7.94, "vs_hci_ueh": 85.04, "X_Q_ueh": 0.003, "beats_hivqe": false, "max_abs_s2": 7.28e-19, "max_res_eh": 1.96e-8},
+    "1.50A": {"vgsqd_eh": -109.12836215632072, "ctrl_eh": -109.12836216705924, "vs_hivqe_ueh": 58.04, "vs_hci_ueh": 184.84, "X_Q_ueh": -0.011, "beats_hivqe": false, "max_abs_s2": 1.94e-18, "max_res_eh": 1.19e-8},
+    "2.00A": {"vgsqd_eh": -108.98475700894402, "ctrl_eh": -108.98475700617267, "vs_hivqe_ueh": 223.39, "vs_hci_ueh": 431.69, "X_Q_ueh": 0.003, "beats_hivqe": false, "max_abs_s2": 1.45e-16, "max_res_eh": 1.46e-8},
+    "3.00A": {"vgsqd_eh": -108.96100563832667, "ctrl_eh": -108.96100559446892, "vs_hivqe_ueh": 223.06, "vs_hci_ueh": 490.56, "X_Q_ueh": 0.044, "beats_hivqe": false, "max_abs_s2": 1.18e-16, "max_res_eh": 1.81e-8}
+  },
+  "v3_d9p5m_results": {
+    "warm_start_chain_sha256_verified": true,
+    "all_4_anchors_both_arms_below_hivqe": true,
+    "max_abs_s2": 1.4607652842534768e-16,
+    "max_physical_residual_eh": 1.7125332019783552e-8,
+    "max_peak_rss_gib": 39.244,
+    "1.10A": {"vgsqd_eh": -109.2810874625648, "ctrl_eh": -109.281087465965, "vs_hivqe_ueh": -42.36, "vs_hci_ueh": 34.74, "drop_from_v2_ueh": -50.3, "X_Q_ueh": -0.003, "n_open_10_added": 671328, "n_open_12_added": 6468, "beats_hivqe": true},
+    "1.50A": {"vgsqd_eh": -109.12846691145238, "ctrl_eh": -109.12846691070789, "vs_hivqe_ueh": -46.71, "vs_hci_ueh": 80.09, "drop_from_v2_ueh": -104.8, "X_Q_ueh": 0.001, "n_open_10_added": 731808, "n_open_12_added": 12012, "beats_hivqe": true},
+    "2.00A": {"vgsqd_eh": -108.98501105082806, "ctrl_eh": -108.98501105022125, "vs_hivqe_ueh": -30.65, "vs_hci_ueh": 177.65, "drop_from_v2_ueh": -254.0, "X_Q_ueh": 0.001, "n_open_10_added": 1024632, "n_open_12_added": 15708, "beats_hivqe": true},
+    "3.00A": {"vgsqd_eh": -108.96134397286627, "ctrl_eh": -108.96134398109375, "vs_hivqe_ueh": -115.27, "vs_hci_ueh": 152.23, "drop_from_v2_ueh": -338.3, "X_Q_ueh": -0.008, "n_open_10_added": 1407924, "n_open_12_added": 35112, "beats_hivqe": true}
+  },
+  "honest_null_attribution": "All 4 anchors yield |X_Q| <= 0.008 uEh at D=9.5M; transparently disclosed as null asymptotic quantum-seed attribution.",
+  "pending": null
+}

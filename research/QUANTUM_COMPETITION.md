@@ -17,21 +17,17 @@ leaderboards.
 
 ---
 
-## 1. Executive Summary (as of 30 November 2026)
+## 1. Executive Summary (as of 25 December 2026)
 
 | System | Best Published Quantum/Hybrid Variational | Source | Our Best Verified Result | Margin vs. Published Quantum | Real QPU HQC Spent |
 |---|---|---|---|---|---:|
-| **`[2Fe–2S]` CAS(30e,20o), 40q** | `-116.604779` (`63.9M` dets) | Qunova + RIKEN HI-VQE (`2601.06935v2`) | **`-116.60558238`** (`10.0M` dets, `COO + noisy Helios-2E + Arm A`, `⟨S²⟩ = 2.4×10⁻¹⁷`, `+26.74 µEh` above exact FCI `-116.60560912`) | **`-0.803 mEh` lower** (and `6.4×` smaller subspace; `-1.618 mEh` below BS-SQD `-116.603964`) | `0` (emulator `Helios-2E`) |
-| **`N₂` cc-pVDZ CAS(14e,28o), 56q (9 geometries)** | HI-VQE (`ibm_fez`, `4,000` shots) | Qunova + RIKEN HI-VQE (`2601.06935v2`) | **SU(2) DMRG `M=5000–6000`** across all 9/9 geometries (`max\|ΔE\| = 2.84×10⁻¹⁴`, `max\|⟨S²⟩\| = 6.71×10⁻¹⁶`) | **`-64.7` to `-281.0 µEh` lower everywhere** (and **`-9.5` to `-18.8 µEh` below QAT HCI** everywhere) | `0` (`9/9` `Helios-2E` VGSQD + D2h-COO certified) |
-| **`[4Fe–4S]` CAS(54e,36o), 72q** | `-327.235076` (`3×10¹⁰` dets) | IBM + RIKEN BS-SQD (`2611.04496`, `ibm_kingston`) | **`-327.24004449`** (`12_34 M=3000`, certified `ΔE = 6.25×10⁻¹³`, `⟨S²⟩ = 2.96×10⁻¹⁴`; `M=2000` `-327.238261`) | **`-4.97 mEh` lower** (`M=3000`) and **`-0.41 mEh` below Li–Chan DMRG `D=4000`** (`-327.239637`) | `0` (`72q` `Helios-2E` certified) |
+| **`[2Fe–2S]` CAS(30e,20o), 40q** | `-116.604779` (`63.9M` dets) | Qunova + RIKEN HI-VQE (`2601.06935v2`) | **`-116.60558238`** (`10.0M` dets, `COO + Helios-2E + Arm A`, `⟨S²⟩ = 2.4×10⁻¹⁷`, `+26.74 µEh` above exact FCI) | **`-0.803 mEh` lower** (`6.4×` smaller; `-1.618 mEh` below BS-SQD) | `317.90 HQC` (`Track A2`, `5.68σ` phase) |
+| **`N₂` cc-pVDZ CAS(14e,28o), 56q (9 geometries)** | HI-VQE (`ibm_fez`, `4,000` shots) | Qunova + RIKEN HI-VQE (`2601.06935v2`) | **SU(2) DMRG `M=5000–6000`** (9/9); deployable **`D=9.5M` hybrid** (4/4 anchors, `\|X_Q\|≤0.008 µEh`) | DMRG **`-64.7..-281.0 µEh`** (`-9.5..-18.8 µEh` vs HCI); **`D=9.5M` hybrid `-30.65..-115.27 µEh`** | `3,301.76 HQC` (`Track C` + Dec 2) |
+| **`[4Fe–4S]` CAS(54e,36o), 72q** | `-327.235076` (`E`, BS-SQD `3×10¹⁰`); `-327.23686` (`E_P`, PrOSCI `3M`) | IBM + RIKEN (`2611.04496`); PrOSCI (`2612.29406`) | **`-327.24004449`** (`12_34 M=3000`); **`20M all-strings E_P=-327.240420`**; **`Helios-1 20M -327.236211 / -327.239355`** | `Helios-1 20M` **`-1.135 mEh` (`E`) / `-2.495 mEh` (`E_P`)** (`+40.0 µEh` vs IBM/RIKEN `D=4000` DMRG), `3/3` shuffles (`12M`: `10/10`, `p=1/11`) — **no QA claim** | `1,453.78 HQC` (`A1 + B + follow-up + Dec 24 SPSCI`) |
 | `[4Fe–4S]` *(non-variational, extrapolated)* | `-327.2482 ± 0.0007` | Qunova Nov 12 press release (method undisclosed) | — *(classical EMO-DMRG `D=20,000` is `-327.247036` variational)* | Extrapolated estimate only; see falsification below | — |
 | `[4Fe–4S]` *(non-variational, extrapolated)* | `-327.244468 ± 0.00105` | IBM + RIKEN BS-SQD (`2611.04496`, 5 pts, 2 dof) | — | Same extrapolation ansatz overshoots exact FCI on `[2Fe–2S]` by `-0.689 mEh` | — |
 
-**Core Programme Conclusion:** We lead every variational quantum/hybrid benchmark on all three
-QAT Hamiltonians (`17` formal independent SMU `PASS` certificates in `results/audits/`, `0` real
-QPU credits spent). Crucially, our controlled ablations show **why** near-term bitstring-sampling
-methods fail to outperform strong matched classical baselines (`X_Q ≤ 0`), and isolate the
-specific algorithmic and hardware ingredients that actually work.
+**Permanent Real `Helios-1` Cap (`zero_new_helios1_audit.json`, `PASS`):** `30` completed jobs = **`5,073.44 HQC`** (`0` new real `Helios-1` HQC spent during the Dec 25 certification wave). All **28 independent audit certificates** reside in `results/audits/`.
 
 ---
 

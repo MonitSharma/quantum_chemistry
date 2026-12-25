@@ -1,5 +1,24 @@
 # N₂ dissociation results
 
+## Certified Closure Additions (25 December 2026 — `0` New Real `Helios-1` HQC)
+
+### Deployable `D = 9.5M` (`max_open = 12`) Hybrid Singlets (`PASS`, [`n2_high_d_hybrid_CERT.md`](../../results/audits/n2_high_d_hybrid_CERT.md))
+
+Warm-started from `v2` (`D = 2.5M / 6.0M / 8.0M`; all `24/24` `v2` + `8/8` `v3` checkpoints passed `⟨S²⟩ < 1e-14` and `res < 1e-7 Eh`). **All 4/4 primary anchors × both arms lie strictly below QAT HI-VQE.** Honest attribution: `|X_Q| ≤ 0.008 µEh`.
+
+| Geom | `vgsqd_pooled_qre` (`Eh`) | `classical_control` (`Eh`) | `Δ` vs HI-VQE (`µEh`) | `Δ` vs HCI (`µEh`) | `v2→v3` Drop (`µEh`) | `X_Q` (`µEh`) | `n_open=10 / 12` |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `1.10 Å` | `−109.28108746` | `−109.28108747` | **`−42.36`** | `+34.74` | `−50.3` | `−0.003` | `671,328 / 6,468` |
+| `1.50 Å` | `−109.12846691` | `−109.12846691` | **`−46.71`** | `+80.09` | `−104.8` | `+0.001` | `731,808 / 12,012` |
+| `2.00 Å` | `−108.98501105` | `−108.98501105` | **`−30.65`** | `+177.65` | `−254.0` | `+0.001` | `1,024,632 / 15,708` |
+| `3.00 Å` | `−108.96134397` | `−108.96134398` | **`−115.27`** | `+152.23` | `−338.3` | `−0.008` | `1,407,924 / 35,112` |
+
+### Early-FTQC Track C Blueprint (`PASS`, [`n2_early_ftqc_helios1e_CERT.md`](../../results/audits/n2_early_ftqc_helios1e_CERT.md))
+
+- **`37/37` `Helios-1SC` quotes:** `7,702.0 HQC` total replay blueprint (`bond_lengths` 12 / `1,688.0`, `mid_circuit` 18 / `4,713.0`, `iceberg` 6 / `954.0`, `phase_56q` 1 / `347.0`; `0.0 HQC` spent).
+- **`2` `SelenePlus` receipts (`0.0 HQC`, `real_hardware=false`, `is_helios1e=false`):** `bl_1-50_phys4q_Z` (`fdc4ed0e`, 24 chunks, 23 chunk-0 dups dropped) & `bl_1-50_enc422x2_Z` (`f5ba597c`, 12 chunks, 11 chunk-0 dups dropped).
+- **Exact proofs:** `[[8,6,2]]` `CAS(6e,6o)` (`1.866×` HQC ratio), Chao–Reichardt mid-circuit flag (`0.0 → 1.0`), `56q` zero-ancilla `S+H` (`2Im = −0.782325`, `SNR@500 = 33.93σ`), exact crossover `B* = 196.40 HQC` matching Dec 2 real `Helios-1` to `0.00 HQC`.
+
 ## Swarm Campaign Results (2026-11-27/28): 9/9 High-M Classical Curve, 9/9 WP0.1 Teachers & 9/9 56q `Helios-2E` Hybrid Transfer
 
 All 9/9 high-`M` classical SU(2) DMRG states (`0.80–1.00 Å` `--mode qat-direct` `M=5000`; `1.10–3.00 Å` `M=6000`) passed fresh-process Rayleigh replay (`|ΔE| <= 1.42e-13 Eh`, `|<S^2>| <= 6.71e-16`, `Tr(1-RDM) = 14.0`) and exact Gate-1 orthogonal `U` equivalence (`max|Δg2| <= 6.29e-13 Eh`, `0` HQC, `0` real QPU). Label: `VALIDATED` finite-`M` variational records (honest 2-site `dw > 1e-12` diagnostic bounds in `MILESTONE2_HIGH_M_REPORT.md`; NOT claimed exact FCI).

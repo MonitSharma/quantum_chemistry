@@ -7,13 +7,17 @@ directories stay at their original paths.
 
 | Programme | Active space | Fixed-MS determinants | Best project result | Page |
 |---|---|---:|---|---|
-| N₂ dissociation, cc-pVDZ | CAS(14e,28o), nine bond lengths | 1.4×10¹² | All nine geometries 9.5–18.8 µEh below QAT HCI (DMRG M=5000–6000, project-verified) | [n2/README.md](n2/README.md) |
-| [2Fe–2S] | CAS(30e,20o) | 2.4×10⁸ | −116.60560912042881 Eh exact FCI; deployable COO+Helios-2E singlet −116.60558238 Eh (+26.74 µEh) | [2fe2s/README.md](2fe2s/README.md) |
-| [4Fe–4S] | CAS(54e,36o) | 8.9×10¹⁵ | −327.24004449 Eh, 12_34 DMRG M = 3000, certified (beats Li–Chan D=4000 by −0.41 mEh, BS-SQD by −4.97 mEh) | [4fe4s/README.md](4fe4s/README.md) |
+| N₂ dissociation, cc-pVDZ | CAS(14e,28o), nine bond lengths | 1.4×10¹² | DMRG `M=5000–6000` 9.5–18.8 µEh below HCI; **`D=9.5M` hybrid** 30.7–115.3 µEh below HI-VQE on 4/4 anchors (`\|X_Q\|≤0.008 µEh`) | [n2/README.md](n2/README.md) |
+| [2Fe–2S] | CAS(30e,20o) | 2.4×10⁸ | −116.60560912042881 Eh exact FCI; deployable COO+Helios-2E singlet −116.60558238 Eh (+26.74 µEh); real `Helios-1` `40q` `5.68σ` phase | [2fe2s/README.md](2fe2s/README.md) |
+| [4Fe–4S] | CAS(54e,36o) | 8.9×10¹⁵ | −327.24004449 Eh (`12_34 M=3000`); **`20M all-strings E_P=−327.240420`**; **`Helios-1 20M −327.236211 / −327.239355`** (`3/3` shuffles; `12M` `10/10`) | [4fe4s/README.md](4fe4s/README.md) |
 
-Start with the [**Complete 2026 Research Report (plots, benchmarks & causal audits)**](RESEARCH_REPORT_2026.md)
-and the [Literature & Falsification Ledger](QUANTUM_COMPETITION.md). Historical context lives in
-the [4 November 2026 classical closeout](CHECKPOINT_20261104.md) and the
+Start with the [**Manuscript Draft (`MANUSCRIPT.md`)**](../docs/manuscript/MANUSCRIPT.md),
+[**Supplementary Info (`SUPPLEMENTARY_INFO.md`)**](../docs/manuscript/SUPPLEMENTARY_INFO.md),
+[**`[4Fe-4S]` QAT Packet**](../docs/submissions/4fe4s_qat_packet.md),
+[**Complete 2026 Research Report**](RESEARCH_REPORT_2026.md), and
+[Literature & Falsification Ledger](QUANTUM_COMPETITION.md).
+**Permanent Real `Helios-1` Cap (`zero_new_helios1_audit.json`, `PASS`):** `30` completed jobs = **`5,073.44 HQC`** (`0` new real `Helios-1` HQC).
+Historical context lives in the [4 November 2026 classical closeout](CHECKPOINT_20261104.md) and the
 [8 October checkpoint](CHECKPOINT_20261008.md).
 
 Every programme folder has the same documents:

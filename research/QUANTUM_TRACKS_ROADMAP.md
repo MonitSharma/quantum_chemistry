@@ -6,6 +6,15 @@
 
 ---
 
+## Certified 25 December 2026 Closure (`0` New Real `Helios-1` HQC; Permanent Cap `30 jobs = 5,073.44 HQC`)
+
+- **Permanent real `Helios-1` cap ([`zero_new_helios1_audit.json`](../results/audits/zero_new_helios1_audit.json), `PASS`):** `30` jobs = **`5,073.44 HQC`** (`29` Dec 1–2 jobs = `4,736.24 HQC` + Dec 24 job `baec4515` = `337.20 HQC`). `0` new real `Helios-1` HQC spent.
+- **Track A (`4fe4s_spsci_12m_helios1_CERT.json`, `PASS`):** Dec 24 `72q SPSCI 12.0M` (`E=-327.23548354`, `E_P=-327.23869465 Eh`, `10/10` shuffles `p=1/11=0.0909`) + full 6-state **`20.0M` stretch** (`E=-327.236211 / E_P=-327.239355 Eh`, `-1.135 mEh` vs IBM/RIKEN, `-2.495 mEh` vs PrOSCI `3M`, `+40.0 µEh` vs IBM/RIKEN `D=4000` DMRG, `3/3` shuffles; classical `all-strings E_P=-327.240420 Eh`; no QA claim) + `[[74,72,2]]` X-check diagnosis (`4fe4s_iceberg_74_72_2_diag_CERT.json`, `PASS_WITH_MINOR_NOTES`).
+- **Track B (`4fe4s_dynamics_32q36q_CERT.json`, `PASS`):** `20q–36q` spin+ligand dynamics with independent `U(1)`-MPS TEBD (`958.5× MAE` / `854.4× max` divergence at `36q/20q`) + full `4/4` **`TDVP v3 M=512`** (`32q S_max=5.298`, **`36q S_max=5.533`**, `|TDVP-TEBD|=0.19982`, opposite `Fe4` sign), bridging-S ablation `0.8773`/`1.0164`, `39/39` official `Helios-1SC` quotes (`31,976.0 HQC`), `SelenePlus` (`0.0 HQC`) calibration; v1 archived.
+- **Track C (`n2_early_ftqc_helios1e_CERT.json`, `PASS`):** `37/37` `Helios-1SC` quotes (`7,702.0 HQC` replay blueprint), exact `[[8,6,2]]` / mid-circuit flag (`0.0 → 1.0`) / `56q` (`2Im = -0.782325`, `33.93σ`) proofs, `2` `SelenePlus` (`0.0 HQC`) receipts.
+- **`N₂` High-`D` Deployable (`n2_high_d_hybrid_CERT.json`, `PASS`):** `D = 9.5M` (`max_open = 12`) crosses **strictly below QAT HI-VQE on ALL 4/4 primary anchors** (`-30.65` to `-115.27 µEh`; honest null `|X_Q| ≤ 0.008 µEh`).
+- **`[4Fe–4S]` Classical EMO (`4fe4s_emo_dmrg_CERT.json`, `PASS`):** Bipartite-cut 2-site Givens SU(2) EMO-DMRG (`M=250: -2.012`, `M=500: -1.234 / RSS -4.94%`, `M=1000 v2: E_sw=-327.23419908 / E_ray=-327.23412737 Eh`, `-0.802 mEh` vs flagship `sw5`, `-3.735 mEh` vs `S1-EMO`).
+
 ## Zero-HQC follow-up analyses and beyond-workstation scaling (5–6 December 2026)
 
 Three zero-HQC campaigns (`0` additional QPU credits) closed the immediate Dec 2 analysis items and mapped the beyond-workstation dynamics window on SMU (`LHC-104-070`):

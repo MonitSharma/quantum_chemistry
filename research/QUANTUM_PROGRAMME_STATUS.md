@@ -1,6 +1,20 @@
 # Quantum programme: where we are and what comes next
 
-Last updated **23 December 2026 (Singapore time)**.
+Last updated **25 December 2026 (Singapore time)**.
+
+## 25 December 2026: Final Certified Synthesis (`0` New Real `Helios-1` HQC)
+
+Permanent real **`Helios-1`** cap ([`zero_new_helios1_audit.json`](../results/audits/zero_new_helios1_audit.json), `PASS`): **`30` completed jobs = `5,073.44 HQC`** (`29` Dec 1–2 jobs = `4,736.24 HQC` + Dec 24 job `baec4515-c7f4-4959-838a-9391c104fcc6` = `337.20 HQC`). All 8 new packages passed independent audit (`results/audits/`):
+1. **`4fe4s_spsci_12m_helios1_CERT.json` (`PASS`):** Real `Helios-1` 72q `SPSCI` `12.0M` (`E=-327.23548354`, `E_P=-327.23869465 Eh`, `10/10` shuffles `p=1/11=0.0909`) + full 6-state **`20.0M` stretch** (`E=-327.236211 / E_P=-327.239355 Eh`, `-1.135 mEh` vs IBM/RIKEN, `-2.495 mEh` vs PrOSCI `3M`, `+40.0 µEh` vs IBM/RIKEN `D=4000` DMRG, `3/3` shuffles; classical `all-strings E_P=-327.240420 Eh`, `-0.375 mEh` below our `M=3000` DMRG; no QA claim) + final QAT packet [`docs/submissions/4fe4s_qat_packet.md`](../docs/submissions/4fe4s_qat_packet.md).
+2. **`4fe4s_iceberg_74_72_2_diag_CERT.json` (`PASS_WITH_MINOR_NOTES`):** `[[74,72,2]]` X-check coherent-dephasing diagnosis (`14/50 → 16/20`, `P(X|gczn) 13/52 → 7/9`, `n_gates=0` confound disclosed).
+3. **`4fe4s_emo_dmrg_CERT.json` (`PASS`):** Complete bipartite-cut 2-site Givens EMO-DMRG (`M=250 −2.012`, `M=500 −1.234 / RSS −4.94%`, `M=1000 v2 E_sw=−327.23419908 / E_ray=−327.23412737 Eh`, `−0.802 mEh` vs flagship `sw5`, `−3.735 mEh` vs `S1-EMO`).
+4. **`4fe4s_dynamics_32q36q_CERT.json` (`PASS`):** `20q–36q` spin+ligand dynamics (`U(1)`-MPS TEBD `958.5× MAE` / `854.4× max` divergence at `36q/20q`, full `4/4` **`TDVP v3 M=512`** `32q S_max=5.298` / **`36q S_max=5.533`**, `|TDVP-TEBD|=0.19982`, opposite `Fe4` sign, bridging-S ablation `0.8773`/`1.0164`, `39/39` `Helios-1SC` quotes = `31,976.0 HQC`, `SelenePlus` `0.0 HQC`; v1 archived).
+5. **`n2_high_d_hybrid_CERT.json` (`PASS`):** `N₂` deployable `D=9.5M` (`max_open=12`) crosses **strictly below QAT HI-VQE on ALL 4/4 primary anchors** (`−30.65` to `−115.27 µEh`; honest null `|X_Q| ≤ 0.008 µEh`).
+6. **`n2_early_ftqc_helios1e_CERT.json` (`PASS`):** `37/37` `Helios-1SC` quotes (`7,702.0 HQC`), exact `[[8,6,2]]` / mid-circuit flag (`0.0 → 1.0`) / `56q` (`2Im = −0.782325`, `33.93σ`), `2` `SelenePlus` (`0.0 HQC`) receipts.
+7. **`cubane_370_control_CERT.json` (`PASS_WITH_MINOR_NOTES`):** Dec 16 `370`-det Hamiltonian control (`465.71 mEh` gap verified; README typo fixed).
+8. **`zero_new_helios1_audit.json` (`PASS`):** Exact 30-job / `5,073.44 HQC` hardware cap verified.
+
+Manuscript & Supplementary Info: [`docs/manuscript/MANUSCRIPT.md`](../docs/manuscript/MANUSCRIPT.md) · [`docs/manuscript/SUPPLEMENTARY_INFO.md`](../docs/manuscript/SUPPLEMENTARY_INFO.md).
 
 ## December hardware & zero-HQC follow-up results
 

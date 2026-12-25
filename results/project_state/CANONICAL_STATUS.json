@@ -1,13 +1,90 @@
 {
   "schema_version": 1,
   "generated_by": "scripts/certification/validate_project_state.py",
-  "last_reviewed": "2026-11-28",
+  "last_reviewed": "2026-12-25",
   "policy": {
     "energy_units": "Eh",
     "lower_energy_is_better": true,
     "null_means_not_established": true,
     "historical_artifacts_are_immutable": true,
     "external_upstream_values_require_provenance": true
+  },
+  "real_helios1_cap": {
+    "audit_certificate": "results/audits/zero_new_helios1_audit.json",
+    "verdict": "PASS",
+    "total_completed_jobs": 30,
+    "total_hqc": 5073.44,
+    "dec1_2_jobs": 29,
+    "dec1_2_hqc": 4736.24,
+    "dec24_jobs": 1,
+    "dec24_job_id": "baec4515-c7f4-4959-838a-9391c104fcc6",
+    "dec24_hqc": 337.2,
+    "new_jobs_since_baseline": 0,
+    "new_hqc_since_baseline": 0.0,
+    "strict_separation_policy": "Real Helios-1 HQC (5,073.44 across 30 jobs) is strictly separated from Helios-1E, Helios-2E, SelenePlus (0.0 HQC), Helios-1SC quotes (0.0 HQC), and local calibrated Monte Carlo simulations."
+  },
+  "certified_packages_20261225": {
+    "zero_new_helios1_audit": {
+      "verdict": "PASS",
+      "certificate": "results/audits/zero_new_helios1_audit.json",
+      "real_helios1_jobs": 30,
+      "real_helios1_hqc": 5073.44,
+      "new_real_helios1_hqc": 0.0
+    },
+    "cubane_370_control": {
+      "verdict": "PASS_WITH_MINOR_NOTES",
+      "certificate": "results/audits/cubane_370_control_CERT.json",
+      "report": "results/cubane_370_hamiltonian_control_20261216/README.md",
+      "real_helios1_hqc_added": 0.0
+    },
+    "4fe4s_iceberg_74_72_2_diag": {
+      "verdict": "PASS_WITH_MINOR_NOTES",
+      "certificate": "results/audits/4fe4s_iceberg_74_72_2_diag_CERT.json",
+      "report": "research/4fe4s/hybrid/ICEBERG_74_72_2_XCHECK_DIAGNOSIS.md",
+      "real_helios1_hqc_added": 0.0,
+      "emulator_hqc_note": "Helios-1E smoke_no_coh (16.184 HQC, coherent_dephasing=False, n_gates=0) + SelenePlus 0.0 HQC smoke receipts + Helios-1SC quotes (0.0 HQC)."
+    },
+    "4fe4s_spsci_12m_helios1": {
+      "verdict": "PASS",
+      "certificate": "results/audits/4fe4s_spsci_12m_helios1_CERT.json",
+      "qat_packet_md": "docs/submissions/4fe4s_qat_packet.md",
+      "qat_packet_json": "docs/submissions/4fe4s_qat_packet.json",
+      "prior_dec24_job_id": "baec4515-c7f4-4959-838a-9391c104fcc6",
+      "prior_dec24_hqc": 337.2,
+      "real_helios1_hqc_added": 0.0,
+      "stretch_20m_complete": true
+    },
+    "4fe4s_dynamics_32q36q": {
+      "verdict": "PASS",
+      "certificate": "results/audits/4fe4s_dynamics_32q36q_CERT.json",
+      "real_helios1_hqc_added": 0.0,
+      "helios1sc_quotes": 39,
+      "helios1sc_total_quoted_hqc": 31976.0,
+      "seleneplus_completed_hqc": 0.0,
+      "tdvp_v3_m512_complete": true
+    },
+    "4fe4s_emo_dmrg": {
+      "verdict": "PASS",
+      "certificate": "results/audits/4fe4s_emo_dmrg_CERT.json",
+      "report": "results/fe4s4_swarm/emo_dmrg/EMO_DMRG_DIAGNOSTIC.md",
+      "real_helios1_hqc_added": 0.0
+    },
+    "n2_high_d_hybrid": {
+      "verdict": "PASS",
+      "certificate": "results/audits/n2_high_d_hybrid_CERT.json",
+      "report": "results/n2_swarm/high_d_hybrid/N2_HIGH_D_HYBRID_REPORT.md",
+      "real_helios1_hqc_added": 0.0
+    },
+    "n2_early_ftqc_helios1e": {
+      "verdict": "PASS",
+      "certificate": "results/audits/n2_early_ftqc_helios1e_CERT.json",
+      "report": "research/n2/quantum/TRACK_C_EARLY_FTQC_REPORT.md",
+      "real_helios1_hqc_added": 0.0,
+      "helios1sc_quotes": 37,
+      "helios1sc_total_quoted_hqc": 7702.0,
+      "seleneplus_completed_jobs": 2,
+      "seleneplus_completed_hqc": 0.0
+    }
   },
   "systems": {
     "2fe2s": {
@@ -129,15 +206,21 @@
       },
       "numerical_convergence": "OPEN_NONPRIORITY",
       "current_blocker": "The Phase-B explicit vector has residual 9.8649e-8 Eh after a sevenfold reduction, but the 1e-8 Eh target and a two-sided spectral enclosure remain open.",
-      "next_experiment": "All 4 swarm milestones (M1 DMRG transition audit, M2 40q Helios-2E MPS calibration, M3 COO vs DMRG-NO, M4 Spin-Adapted QRE + phase-sensitive interference + 10M deployable hybrid singlet at -116.60558238 Eh / +26.74 uEh) passed the project checks (0 real QPU; results/audits/2fe2s_m4_part_b2_hybrid_singlet_CERT.json). Ready for manuscript integration and optional future hardware evaluation only after user authorization.",
+      "next_experiment": "All 4 swarm milestones (M1-M4) and Track A2 real Helios-1 40q zero-ancilla phase interference (+0.1180 +/- 0.0208, 5.68 sigma, 317.90 HQC within permanent 5,073.44 HQC cap) are verified. Retain [2Fe-2S] as exact ground-truth calibration system for manuscript release.",
       "resources": {
         "hpc": {
           "used": true,
           "summary": "LHC-104-070; 18 physical threads, NUMA node 3, 90 GB limit, peak RSS 71.9 GB."
         },
         "qpu": {
-          "used": false,
-          "hqc": 0
+          "used": true,
+          "backend": "Helios-1 (Track A2 completed Dec 1, 2026)",
+          "real_helios1_job_id": "81865ee4-9afe-4f03-8151-628749019d2a",
+          "hqc": 317.9,
+          "emulator_backend": "Helios-2E",
+          "emulator_shots": 2500,
+          "emulator_hqc": 1534.18,
+          "note": "Track A2 (317.90 HQC) is included in the permanent 30-job / 5,073.44 HQC real Helios-1 baseline cap; 0 new real Helios-1 HQC spent."
         }
       },
       "our_best_deployable_hybrid": {
@@ -1242,19 +1325,80 @@
         "evidence": "research/n2/MILESTONE2_HIGH_M_REPORT.md"
       },
       "current_state": "d2h_no_high_m_9geoms_replayed",
-      "current_blocker": "All nine geometries (0.80-3.00 A) have replayed energies 9.5-18.8 microHa below QAT HCI and 64.7-281.0 microHa below QAT HI-VQE with exact tensor-level U equivalence (<= 6.29e-13 Eh), 9/9 WP0.1 teachers, and 9/9 Helios-2E hybrid VGSQD/mixed benchmarks; finite-M DMRG remains an upper bound rather than an exact FCI limit.",
-      "next_experiment": "All 4 N2 swarm milestones (M1 9/9 exact U, M2 9/9 M=5000-6000 curve, M3 9/9 WP0.1 teachers, M4 9/9 Helios-2E 56q VGSQD+mixed; 0 real QPU) passed the project checks (results/audits/n2_m2_full_9geoms_CERT.json, n2_m4_part_b2_final_9geoms_CERT.json). Ready for QAT submission decision and publication.",
+      "current_blocker": "All 9/9 geometries beat QAT HCI (-9.5 to -18.8 uEh) and HI-VQE (-64.7 to -281.0 uEh) via SU(2) DMRG M=5000-6000; deployable D=9.5M hybrid (max_open=12) beats QAT HI-VQE on all 4/4 primary anchors (-30.65 to -115.27 uEh; honest null |X_Q|<=0.008 uEh); finite-M DMRG remains an upper bound rather than an exact FCI limit.",
+      "next_experiment": "All N2 classical, deployable high-D v3 (n2_high_d_hybrid_CERT.json, PASS), and early-FTQC Track C blueprint packages (n2_early_ftqc_helios1e_CERT.json, PASS; 37 Helios-1SC quotes = 7,702.0 HQC, 2 SelenePlus 0.0 HQC receipts, 0 new real Helios-1 HQC) are audited and ready for manuscript release.",
+      "our_best_deployable_hybrid_d9p5m": {
+        "schema": "n2-high-d-hybrid-v3/1",
+        "audit_certificate": "results/audits/n2_high_d_hybrid_CERT.json",
+        "verdict": "PASS",
+        "determinants": 9500000,
+        "max_open": 12,
+        "peak_rss_gib": 39.244,
+        "max_abs_s2": 1.4607652842534768e-16,
+        "max_physical_residual_eh": 1.7125332019783552e-8,
+        "all_4_anchors_below_hivqe": true,
+        "honest_null_max_abs_x_q_ueh": 0.008,
+        "anchors": {
+          "1.10A": {
+            "vgsqd_eh": -109.2810874625648,
+            "ctrl_eh": -109.281087465965,
+            "vs_hivqe_ueh": -42.36,
+            "vs_hci_ueh": 34.74,
+            "X_Q_ueh": -0.003
+          },
+          "1.50A": {
+            "vgsqd_eh": -109.12846691145238,
+            "ctrl_eh": -109.12846691070789,
+            "vs_hivqe_ueh": -46.71,
+            "vs_hci_ueh": 80.09,
+            "X_Q_ueh": 0.001
+          },
+          "2.00A": {
+            "vgsqd_eh": -108.98501105082806,
+            "ctrl_eh": -108.98501105022125,
+            "vs_hivqe_ueh": -30.65,
+            "vs_hci_ueh": 177.65,
+            "X_Q_ueh": 0.001
+          },
+          "3.00A": {
+            "vgsqd_eh": -108.96134397286627,
+            "ctrl_eh": -108.96134398109375,
+            "vs_hivqe_ueh": -115.27,
+            "vs_hci_ueh": 152.23,
+            "X_Q_ueh": -0.008
+          }
+        }
+      },
+      "early_ftqc_track_c_20261225": {
+        "audit_certificate": "results/audits/n2_early_ftqc_helios1e_CERT.json",
+        "verdict": "PASS",
+        "helios1sc_quotes_count": 37,
+        "helios1sc_total_quoted_hqc": 7702.0,
+        "seleneplus_completed_jobs": 2,
+        "seleneplus_cost_hqc": 0.0,
+        "real_helios1_new_hqc": 0.0,
+        "dec2_real_anchor_b_star_hqc": 196.4,
+        "iceberg_862_hqc_ratio": 1.8661,
+        "phase_56q_exact_2im": -0.782325,
+        "phase_56q_snr_500sh": 33.93,
+        "report": "research/n2/quantum/TRACK_C_EARLY_FTQC_REPORT.md"
+      },
       "resources": {
         "hpc": {
           "used": true,
-          "summary": "2026-11-27/28 N2 swarm campaign: all 9 geometries M=5000 (0.80-1.00A qat-direct) and M=6000 (1.10-3.00A) + independent SMU NUMA 3 replays (total worker wall 20,604 s, max RSS 72.6 GiB; audit wall 5,694 s, max RSS 9.05 GiB)."
+          "summary": "2026-11-27/28 N2 swarm campaign (9/9 M=5000-6000 + replays; max RSS 72.6 GiB) plus 2026-12-25 deployable D=9.5M high-D hybrid v3 (max RSS 39.24 GiB, 24/24 v2+v3 checkpoints gated PASS)."
         },
         "qpu": {
-          "used": false,
-          "hqc": 0,
-          "emulator_backend": "Helios-2E",
+          "used": true,
+          "backend": "Helios-1 (Dec 1-2 Track C completed)",
+          "real_helios1_jobs": 21,
+          "hqc": 3301.76,
+          "emulator_backend": "Helios-2E / SelenePlus / Helios-1SC",
           "emulator_shots": 1600,
-          "emulator_hqc": 949.28
+          "emulator_hqc": 949.28,
+          "seleneplus_hqc": 0.0,
+          "helios1sc_quoted_hqc": 7702.0,
+          "note": "Real Helios-1 spend comprises 12 Dec 1 Track C jobs (817.40 HQC) + 9 Dec 2 follow-up N2 jobs (2,484.36 HQC) = 3,301.76 HQC within the permanent 30-job / 5,073.44 HQC cap. 0 new real Helios-1 HQC spent; Helios-1SC/SelenePlus/local MC strictly separated."
         }
       }
     },
@@ -1365,19 +1509,148 @@
         "evidence": "results/fe4s4_swarm/flagship_12_34_m3000/replay_M3000.json"
       },
       "current_state": "flagship_12_34_m3000_certified",
-      "current_blocker": "Balanced-fragment 12_34 M=3000 (-327.24004449 Eh, replay dE=6.25e-13, <S^2>=2.96e-14) now beats Li-Chan D=4000 by -0.408 mEh, Lane A M=3000 by -0.469 mEh, BS-SQD by -4.97 mEh, and QAT TrimCI by -65.04 mEh; Option 1 orbital-optimization (S1-EMO) diagnostic is running on SMU to test closing the remaining 6.99 mEh gap to EMO-DMRG D=20,000.",
-      "next_experiment": "Complete Option 1 EMO-DMRG M=1000 gate on SMU, then proceed to Option 2 (manuscript synthesis & portfolio update) and Option 3 (user-authorized surgical Helios experiment).",
+      "current_blocker": "All 8/8 workstream audits PASS (0 new real Helios-1 HQC; permanent cap 30 jobs = 5,073.44 HQC). On [4Fe-4S], 20.0M SPSCI classical all-strings E_P=-327.240420 Eh beats M=3000 SU(2) DMRG (-327.24004449 Eh) by -0.375 mEh; real Helios-1 20.0M E=-327.236211 / E_P=-327.239355 Eh (-1.135 mEh vs IBM/RIKEN, -2.495 mEh vs PrOSCI 3M, +40.0 uEh vs IBM/RIKEN D=4000 DMRG, beats 3/3 shuffles; no QA claim). TDVP v3 M=512 4/4 COMPLETE for 32q (S_max=5.298) and 36q (S_max=5.533, |TDVP-TEBD|=0.19982).",
+      "next_experiment": "Final pre-release audit, git commit/push, and SMU fast-forward synchronization (no further QPU spend planned).",
+      "real_helios1_spsci_12m_20261224": {
+        "audit_certificate": "results/audits/4fe4s_spsci_12m_helios1_CERT.json",
+        "verdict": "PASS",
+        "qat_packet_md": "docs/submissions/4fe4s_qat_packet.md",
+        "qat_packet_json": "docs/submissions/4fe4s_qat_packet.json",
+        "job_id": "baec4515-c7f4-4959-838a-9391c104fcc6",
+        "cost_hqc": 337.2,
+        "shots_valid": 384,
+        "shots_total": 500,
+        "determinants": 12000000,
+        "E_eh": -327.2354835392555,
+        "EP_eh": -327.23869465473905,
+        "w_singlet": 0.12793766913287924,
+        "unprojected_S2": 6.878432162658947,
+        "beats_shuffles_10_of_10": true,
+        "exact_onesided_rank_p": 0.09090909090909091,
+        "E_gap_mean_meh": 0.495986,
+        "E_ttest_t": 9.2981,
+        "EP_gap_mean_meh": 0.485496,
+        "EP_ttest_t": 10.0568,
+        "E_vs_ibm_riken_sqd_meh": -0.40753925549097403,
+        "EP_vs_prosci_3m_meh": -1.8346547390706291,
+        "E_vs_all_strings_meh": 0.9316005930486426,
+        "EP_vs_our_dmrg_m3000_meh": 1.3498399192144461,
+        "claims_quantum_advantage": false,
+        "stretch_20m": {
+          "determinants": 20000000,
+          "all_6_verified": true,
+          "max_abs_dE_eh": 4.035882739117369e-12,
+          "g20M_helios1": {
+            "E_eh": -327.2362110775893,
+            "EP_eh": -327.2393549518295,
+            "w_singlet": 0.13204884866705865,
+            "unprojected_S2": 6.629939608457692,
+            "dE_eh": 9.663381206337363e-13,
+            "state_sha256": "4aee51b2ab1491a941c70f386606a6367719446419163620b251a1919a109f52"
+          },
+          "g20M_full_classical": {
+            "E_eh": -327.23728983224953,
+            "EP_eh": -327.24041978557227,
+            "w_singlet": 0.13341351159789022,
+            "unprojected_S2": 6.548940346084749,
+            "dE_eh": -4.035882739117369e-12,
+            "state_sha256": "1fdfd366e10360503c895a61f945226482b7df68cceabc182d50000ce6fec208"
+          },
+          "g20M_refSD": {
+            "E_eh": -327.23511829651494,
+            "EP_eh": -327.2382658635584,
+            "dE_eh": -2.8421709430404007e-13
+          },
+          "beats_shuf_E": "3/3",
+          "beats_shuf_EP": "3/3",
+          "gap_shuf_E_mean_meh": 0.6403,
+          "gap_shuf_EP_mean_meh": 0.6019,
+          "helios1_E_vs_ibm_riken_sqd_meh": -1.1351,
+          "helios1_EP_vs_prosci_3m_meh": -2.495,
+          "helios1_EP_vs_ibm_riken_dmrg_D4000_meh": 0.04,
+          "helios1_EP_vs_our_dmrg_M3000_meh": 0.6895,
+          "all_strings_EP_vs_our_dmrg_M3000_meh": -0.3753,
+          "all_strings_EP_vs_ibm_riken_dmrg_D4000_meh": -1.0248,
+          "n_shuffles_beating_ibm_riken_E": 3,
+          "n_shuffles_beating_prosci_3m_EP": 3
+        }
+      },
+      "emo_dmrg_bipartite_givens_20261225": {
+        "audit_certificate": "results/audits/4fe4s_emo_dmrg_CERT.json",
+        "verdict": "PASS",
+        "report": "results/fe4s4_swarm/emo_dmrg/EMO_DMRG_DIAGNOSTIC.md",
+        "m250_dE_vs_fixed_m1_meh": -2.012,
+        "m500_dE_ray_vs_fixed_meh": -1.234,
+        "m500_rss_pct_vs_fixed": -4.94,
+        "m1000_v2_E_sw_eh": -327.2341990761497,
+        "m1000_v2_E_ray_eh": -327.23412737245377,
+        "m1000_v2_replay_abs_dE_eh": 5.684341886080802e-14,
+        "m1000_v2_dE_vs_flagship_sw5_meh": -0.802,
+        "m1000_v2_dE_vs_flagship_sw6_meh": -0.704,
+        "m1000_v2_dE_vs_flagship_1site_meh": -0.631,
+        "m1000_v2_dE_vs_s1_emo_meh": -3.735,
+        "total_fe_weight_per_center": [5.0, 5.0, 5.0, 5.0],
+        "fe_ipr_mean": 0.9481
+      },
+      "spin_ligand_dynamics_20q36q_20261225": {
+        "audit_certificate": "results/audits/4fe4s_dynamics_32q36q_CERT.json",
+        "verdict": "PASS",
+        "tebd_vs_tdvp_v2_mae_ratio_36q_over_20q": 958.47,
+        "tebd_vs_tdvp_v2_max_ratio_36q_over_20q": 854.4,
+        "tebd_m512_36q_t4p0_s_max": 5.40119,
+        "tdvp_v3_m512_32q_t4p0_s_max": 5.298,
+        "tdvp_v3_m512_32q_vs_tebd512_max": 0.04538,
+        "tdvp_v3_m512_36q_t4p0_s_max": 5.533,
+        "tdvp_v3_m512_36q_t4p0_exp_s_max": 252.86,
+        "tdvp_v3_m512_36q_vs_tebd512_max": 0.19982,
+        "tdvp_v3_m512_36q_fe4_sign_flip": {
+          "tdvp_v3": -0.040522,
+          "tebd_m512": 0.023373
+        },
+        "bridging_s_ablation_m512_32q_contrast": 0.877259,
+        "bridging_s_ablation_m512_36q_contrast": 1.016352,
+        "helios1sc_quotes_count": 39,
+        "helios1sc_total_quoted_hqc": 31976.0,
+        "seleneplus_completed_key": "tb_20q_t0p8_s1",
+        "seleneplus_cost_hqc": 0.0,
+        "real_helios1_hqc_added": 0.0,
+        "archived_superseded_v1": "results/track_b_spin_dynamics/archive/spin_ligand_tdvp_results_v1_SUPERSEDED.json"
+      },
+      "iceberg_74_72_2_diag_20261225": {
+        "audit_certificate": "results/audits/4fe4s_iceberg_74_72_2_diag_CERT.json",
+        "verdict": "PASS_WITH_MINOR_NOTES",
+        "report": "research/4fe4s/hybrid/ICEBERG_74_72_2_XCHECK_DIAGNOSIS.md",
+        "real_helios1_hqc_added": 0.0,
+        "hqc_ratio_enc_over_bare": 1.6251482799525505
+      },
+      "cubane_370_control_20261216": {
+        "audit_certificate": "results/audits/cubane_370_control_CERT.json",
+        "verdict": "PASS_WITH_MINOR_NOTES",
+        "report": "results/cubane_370_hamiltonian_control_20261216/README.md",
+        "real_helios1_hqc_added": 0.0
+      },
       "resources": {
         "hpc": {
           "used": true,
-          "summary": "Balanced-fragment 12_34 M3000: 6.95 h polish (18 threads, twosite_to_onesite=1, Hmem 167 GB), 27.5 min independent replay, 117 min exact 2-RDM spin check (57.7 GiB peak RSS). Lane A M3000: 8.4 h + 3.1 h polish."
+          "summary": "Balanced-fragment 12_34 M3000 (6.95 h polish, 57.7 GiB RSS); bipartite Givens EMO-DMRG M=250/500/1000 v2 (53.02 GiB peak RSS); SPSCI 12M + 10 shuffles; 20q-36q TDVP v2/v3 & independent TEBD M=512."
         },
         "qpu": {
-          "used": false,
-          "hqc": 0,
-          "emulator_backend": "Helios-2E",
+          "used": true,
+          "backend": "Helios-1 (Dec 1-2 & Dec 24 completed)",
+          "real_helios1_jobs": 8,
+          "hqc": 1453.78,
+          "by_group_hqc": {
+            "track_a1_72q": 330.9,
+            "bundle_a_track_b_20q": 418.4,
+            "followup_fe_20q": 367.28,
+            "spsci_dec24_72q": 337.2
+          },
+          "emulator_backend": "Helios-2E / Helios-1E / SelenePlus / Helios-1SC",
           "emulator_shots": 520,
-          "emulator_hqc": 354.45
+          "emulator_hqc": 354.45,
+          "seleneplus_hqc": 0.0,
+          "helios1sc_quoted_hqc": 31976.0,
+          "note": "Real Helios-1 spend (1,453.78 HQC across 8 jobs) is included in the permanent 30-job / 5,073.44 HQC cap. 0 new real Helios-1 HQC spent; Helios-1E/SelenePlus/Helios-1SC/local MC strictly separated."
         }
       },
       "historical_exploratory": [
@@ -1511,7 +1784,13 @@
         "M2b_unbiased_sa3_spin_basin": "results/audits/4fe4s_m2b_spin_basin_CERT.json",
         "M2c_coo_pt2_10M": "results/audits/4fe4s_m2c_coo_pt2_CERT.json",
         "M3a_helios2e_72q_suite": "results/audits/4fe4s_m3a_helios2e_72q_CERT.json",
-        "M3a_qre_sci_replay": "results/audits/4fe4s_m3a_sci_replay_CERT.json"
+        "M3a_qre_sci_replay": "results/audits/4fe4s_m3a_sci_replay_CERT.json",
+        "M3c_flagship_12_34_m3000": "results/audits/4fe4s_m3c_flagship_12_34_m3000_CERT.json",
+        "cubane_370_control_20261216": "results/audits/cubane_370_control_CERT.json",
+        "iceberg_74_72_2_diag_20261225": "results/audits/4fe4s_iceberg_74_72_2_diag_CERT.json",
+        "spsci_12m_helios1_20261225": "results/audits/4fe4s_spsci_12m_helios1_CERT.json",
+        "dynamics_32q36q_20261225": "results/audits/4fe4s_dynamics_32q36q_CERT.json",
+        "emo_dmrg_bipartite_givens_20261225": "results/audits/4fe4s_emo_dmrg_CERT.json"
       }
     }
   }

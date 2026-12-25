@@ -1,21 +1,35 @@
 # [4Fe-4S] status
 
-## Helios-1 sampling with spin-projected selected CI · 24 December 2026
+## Helios-1 sampling with spin-projected selected CI · 24 December 2026 (Audited `PASS`, 25 Dec)
 
-500 shots on Helios-1 (384 valid, 337.2 HQC, job `baec4515-c7f4-4959-838a-9391c104fcc6`), 12.0 M determinants, no DMRG input:
+500 shots on Helios-1 (384 valid, 337.2 HQC, job `baec4515-c7f4-4959-838a-9391c104fcc6`; **`0` new real `Helios-1` HQC on Dec 25**, permanent cap `30 jobs = 5,073.44 HQC`), 12.0 M determinants, no DMRG input. Audited **`PASS`** in [`4fe4s_spsci_12m_helios1_CERT.md`](../../results/audits/4fe4s_spsci_12m_helios1_CERT.md) with QAT packet [`docs/submissions/4fe4s_qat_packet.md`](../../docs/submissions/4fe4s_qat_packet.md):
 
-| Strings used | E (Eh) | E after spin projection (Eh) |
-|---|---:|---:|
-| **Helios-1 shots** | **−327.235484** | **−327.238695** |
-| Same shots, orbitals shuffled (mean of 5) | −327.234997 | −327.238219 |
-| One determinant, no shots | −327.234467 | −327.237671 |
-| All strings, no shots | −327.236415 | −327.239622 |
+| Strings used | E (Eh) [QAT Primary] | E_P after spin projection (Eh) | `w = ⟨Ψ\|P₀\|Ψ⟩` | `⟨S²⟩` |
+|---|---:|---:|---:|---:|
+| **Helios-1 shots (384 valid)** | **−327.2354835393** | **−327.2386946547** | 0.127938 | 6.8784 |
+| Same shots, orbitals shuffled (mean of `n = 10`) | −327.234988 ± 0.000169 | −327.238209 ± 0.000153 | — | — |
+| One determinant (`1-det`, no shots) | −327.2344672405 | −327.2376711143 | 0.126743 | 6.9513 |
+| All strings (no shots, classical) | −327.2364151398 | −327.2396223089 | 0.128868 | 6.8201 |
 
-- This is the lowest energy from quantum-sampled strings that we know of. Published: −327.23686 projected (arXiv:2612.29406) and −327.235076 unprojected (IBM/RIKEN).
-- It is not a quantum advantage. Classical selection from all strings and DMRG (−327.240044) are lower, and most of the lead over published values comes from using more determinants.
-- An error-detected 72-logical-qubit version kept 6 to 7 of 50 shots on the noisy Helios-1E emulator and is not recommended for hardware.
-- Independent code confirms the full 12 M projections to 5e-10 Eh. The Helios-1 shots are below all five shuffles, by 0.26 to 0.65 mEh.
-- Nothing has been submitted to the tracker. [Full report](hybrid/SPIN_PROJECTED_SCI_PREFLIGHT_20261224.md)
+- **Exact 10-shuffle statistics:** Helios-1 beats **`10/10`** matched orbital-frequency-preserving shuffles on all 4 metrics (`E`, `E_P`, `w`, `⟨S²⟩`); exact one-sided rank `p = 1/11 = 0.0909`; `E` mean gap `+0.496 mEh` (`z = -2.94`, `t = 9.30`, `p = 3.27×10⁻⁶`); `E_P` mean gap `+0.485 mEh` (`z = -3.18`, `t = 10.06`, `p = 1.71×10⁻⁶`). `4/10` shuffles beat IBM/RIKEN `E` and `10/10` beat PrOSCI `3M` `E_P`.
+- **No quantum advantage claim:** Classical `all-strings` (`-327.236415 / -327.239622 Eh`) and SU(2) DMRG (`-327.24004449 Eh`) remain strictly lower; `12M` is `+0.932 mEh` (`E`) above `all-strings` and `+1.350 mEh` (`E_P`) above our DMRG `M=3000`.
+- **`[[74,72,2]]` X-Check Diagnosis (`PASS_WITH_MINOR_NOTES`, [`4fe4s_iceberg_74_72_2_diag_CERT.md`](../../results/audits/4fe4s_iceberg_74_72_2_diag_CERT.md)):** Default `Helios-1E` (`QSystemErrorModel`) hits systematic X-check inversion (`P(X|gczn) = 13/52 = 25.0%`); disabling coherent dephasing (`smoke_no_coh`, `16.184 HQC`, `n_gates=0` confound disclosed) raises X pass from `14/50 → 16/20` and `P(X|gczn) → 7/9 (77.8%)`. `SelenePlus` (`0.0 HQC`) smoke receipts verified. Bare 72q SPSCI (`0.878 HQC/usable`) remains preferred (`1.625×` encoding HQC overhead).
+- **Full 6-state `20.0M` matrix-free stretch (`PASS`, `|dE| ≤ 4.04×10⁻¹² Eh`, `0.0` new HQC):** **`g20M_helios1`** (`4aee51b2ab14…`): `E = −327.236211` (**`−1.135 mEh`** vs IBM/RIKEN), `E_P = −327.239355` (**`−2.495 mEh`** vs PrOSCI `3M`, **`+40.0 µEh`** vs IBM/RIKEN `D=4000` DMRG, `w = 0.132049`, `⟨S²⟩ = 6.6299`), beats `3/3` shuffles (`+0.640 / +0.602 mEh`) and `1-det` (`−1.093 / −1.089 mEh`). **`g20M_full`** (classical `all-strings`, `1fdfd366e103…`): `E = −327.237290`, **`E_P = −327.240420`** (**`−0.375 mEh`** below our `M=3000` DMRG, `−1.025 mEh` below IBM/RIKEN `D=4000` DMRG). Honest disclosure: `3/3` shuffles beat IBM/RIKEN `E` and PrOSCI `3M` `E_P`; zero quantum advantage claim.
+- **Independent checks:** `13/13` `3M` states, `10/10` `12M` shuffles, and `6/6` `20M` states verified. Nothing submitted to QAT yet.
+
+## Complete Bipartite-Cut 2-Site Givens EMO-DMRG Ladder (`PASS`, 0 HQC) · 25 December 2026
+
+Audited **`PASS`** in [`4fe4s_emo_dmrg_CERT.md`](../../results/audits/4fe4s_emo_dmrg_CERT.md) ([EMO_DMRG_DIAGNOSTIC.md](../../results/fe4s4_swarm/emo_dmrg/EMO_DMRG_DIAGNOSTIC.md)):
+- **`M = 250` matched branch:** `bipartite_local m1` `-327.21891060 Eh` (**`-2.012 mEh`** vs `fixed m1`, `S_red_max -0.0749`, `Fe_IPR = 0.9481`, `dimer_purity = 0.9966`).
+- **`M = 500` matched ladder (`250:4, 500:6`):** `bipartite_local` `E_ray = -327.22762915 Eh` (**`-1.234 mEh`** vs `fixed_12_34`, `E_sw -1.225 mEh`, `peak RSS -4.94%`, `dE_replay = 5.68×10⁻¹⁴ Eh`).
+- **`M = 1000 v2` final run (`5/5` sweeps, `⟨S²⟩ = 0.0`):** `E_sw = -327.2341990761 Eh`, `E_ray = -327.2341273725 Eh` (replay `dE = 5.68×10⁻¹⁴ Eh`, **`-0.802 / -0.704 / -0.631 mEh`** vs flagship `sw5/sw6/1-site`, **`-3.735 mEh`** vs `S1-EMO`, `Fe = [5,5,5,5]`, `Fe_IPR = 0.9481`, `wall -18.9%`).
+
+## Beyond-Workstation `20q → 36q` Spin+Ligand Dynamics (`PASS`, 0 Real HQC) · 25 December 2026
+
+Audited **`PASS`** in [`4fe4s_dynamics_32q36q_CERT.md`](../../results/audits/4fe4s_dynamics_32q36q_CERT.md) — extends Dec 5 `TDVP v2` with **independent pure-NumPy/SciPy `U(1)`-MPS TEBD** (`M = 64..512`), `M = 512` bridging-S ablation, `39/39` official `Helios-1SC` quotes (`31,976.0 HQC`), `SelenePlus` (`0.0 HQC`) calibration (`tb_20q_t0p8_s1`), and local calibrated forecast:
+- **Independent solver divergence wall:** At `t = 4.0`, `TEBD M=512` vs `TDVP v2 M=256` diverges **`958.5×` in MAE** and **`854.4×` in max diff** (`36q` vs `20q`), with `36q M=512 S_max = 5.401` (`exp(S_max) = 221.63`).
+- **Matched bridging-S pathway ablation (`M = 512`):** `32q` (`504 RZZ`): **`0.8773`** (`M256→M512` drift `0.00105`); `36q` (`648 RZZ`): **`1.0164`** (local calibrated 500-shot forecast `z = 14.39σ` / `16.11σ`, NOT real hardware).
+- **TDVP `v3` `M=512` COMPLETE (`4/4` each, `|tot_Sz| ≤ 1e-6`, v1 archived):** `32q t=4.00` **`S_max = 5.298`** (`drift = 0.12517`, `|TDVP-TEBD| = 0.04538`); **`36q t=4.00` `S_max = 5.533`** (`e^S ≈ 253`, `drift = 0.11910`, **`|TDVP-TEBD| = 0.19982`**, opposite `Fe4` sign `−0.0405` vs `+0.0234`).
 
 ## Beyond-Workstation `20q → 36q` Spin+Ligand GSE-TDVP Scaling (`0` HQC) · 5 December 2026
 
@@ -124,6 +138,6 @@ server run passes replay (gate G1 in [PLAN.md](PLAN.md)).
 - Hamiltonian: `4fe_4s_54e_36o`
 - Certified energy: `null`
 - Exploratory energy: `-327.24004449465826 Eh` (`SU(2) DMRG M3000, P2b split-localized NOs with balanced-fragment 12_34 Fiedler ordering (unseeded occs=None); zero-noise 2-site->1-site polish; independent replay & exact 2-RDM spin check`, unconverged)
-- Blocker: Balanced-fragment 12_34 M=3000 (-327.24004449 Eh, replay dE=6.25e-13, <S^2>=2.96e-14) now beats Li-Chan D=4000 by -0.408 mEh, Lane A M=3000 by -0.469 mEh, BS-SQD by -4.97 mEh, and QAT TrimCI by -65.04 mEh; Option 1 orbital-optimization (S1-EMO) diagnostic is running on SMU to test closing the remaining 6.99 mEh gap to EMO-DMRG D=20,000.
-- Next experiment: Complete Option 1 EMO-DMRG M=1000 gate on SMU, then proceed to Option 2 (manuscript synthesis & portfolio update) and Option 3 (user-authorized surgical Helios experiment).
+- Blocker: All 8/8 workstream audits PASS (0 new real Helios-1 HQC; permanent cap 30 jobs = 5,073.44 HQC). On [4Fe-4S], 20.0M SPSCI classical all-strings E_P=-327.240420 Eh beats M=3000 SU(2) DMRG (-327.24004449 Eh) by -0.375 mEh; real Helios-1 20.0M E=-327.236211 / E_P=-327.239355 Eh (-1.135 mEh vs IBM/RIKEN, -2.495 mEh vs PrOSCI 3M, +40.0 uEh vs IBM/RIKEN D=4000 DMRG, beats 3/3 shuffles; no QA claim). TDVP v3 M=512 4/4 COMPLETE for 32q (S_max=5.298) and 36q (S_max=5.533, |TDVP-TEBD|=0.19982).
+- Next experiment: Final pre-release audit, git commit/push, and SMU fast-forward synchronization (no further QPU spend planned).
 <!-- CANONICAL-STATUS:END -->

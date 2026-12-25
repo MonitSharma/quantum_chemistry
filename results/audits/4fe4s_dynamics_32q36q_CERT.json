@@ -1,0 +1,56 @@
+{
+  "certificate_id": "4fe4s_dynamics_32q36q_CERT",
+  "verdict": "PASS",
+  "date_utc": "2026-12-25T14:06:00Z",
+  "scope": "fe4s4_dynamics COMPLETE: 20q-36q spin+ligand dynamics, Trotter error, independent TEBD (M=64..512), bridging-S ablation (M=512), 39/39 Helios-1SC quotes, SelenePlus point, local forecast, FULL 4/4 32q & 36q TDVP v3 M=512",
+  "real_helios1_jobs_added": 0,
+  "real_helios1_hqc_added": 0.0,
+  "verified_device_locks": {
+    "run_helios1_track_b_campaign.py": "ALLOWED_DEVICES = frozenset({'Helios-1E', 'Helios-1SC', 'Helios-2SC'})",
+    "run_seleneplus_track_b_campaign.py": "FORBIDDEN_SYSTEMS = frozenset({'Helios-1', 'Helios-2', 'H2-1', 'H2-2', 'Helios-1E'})"
+  },
+  "sha256_all_9_artifacts_verified": true,
+  "zero_v1_tdvp_leakage": {
+    "v1_file_untouched": true,
+    "v2_sha256_verified": "8b8c1a79617d2bf68ef40a2d9360e3ae2010aafacdb619240727d830e0cf624a",
+    "v3_uses_cpx_cdcd_cutoff0": true,
+    "v3_all_s_cut_max_gt_0p1": true
+  },
+  "key_verifications": {
+    "two_time_identity_20q_max_err": 1.1546319456101628e-14,
+    "two_time_identity_24q_max_err": 9.281464485866309e-14,
+    "tebd_vs_tdvp_v2_m256_t4p0_ratios": {
+      "mae_36q_over_20q": 958.47,
+      "max_36q_over_20q": 854.40,
+      "fe4_36q_sign_flip": {"tdvp_v2": -0.085229, "tebd": 0.170820}
+    },
+    "bridging_s_ablation_m512": {
+      "32q_matched_504_rzz": 0.877259,
+      "32q_m256_to_m512_drift": 0.001052,
+      "36q_matched_648_rzz": 1.016352
+    },
+    "helios1sc_quotes": {"count": 39, "unique_ids": 39, "all_completed": true, "total_hqc": 31976.0, "traj_hqc": 11341.0, "s32_s36_hqc": 9495.0, "real_hardware": false},
+    "seleneplus_completed": {"key": "tb_20q_t0p8_s1", "job_id": "b95afaae-b15e-4f32-881b-f0b656ae61ec", "cost_hqc": 0.0, "real_hardware": false, "is_helios1e": false, "raw_sha_ok": true, "repeated_first_shots_dropped": 4, "sz0_survival_frac": 0.964},
+    "helios1e_rejected_attempts": {"count": 4, "status": "ERROR (code 1002)", "cost_hqc": 0.0},
+    "local_calibrated_forecast": {"real_hardware": false, "nexus_emulator": false, "provenance_warning_present": true, "32q_500sh_z_attenuated": 14.39, "36q_500sh_z_attenuated": 16.11},
+    "tdvp_v3_32q_m512_t0p8_verified": {"wall_s": 3962.38, "peak_rss_gib": 1.496, "total_sz": 0.0},
+    "tdvp_v3_32q_m512_t1p6_verified": {"fe_sz": [-0.069201, 1.168152, 0.592805, -0.590093], "s_cut_max": 4.10766, "s_cut_fe12_fe34": 3.00153, "max_diff_vs_tebd_m512": 0.00223},
+    "tebd_m512_verified": {
+      "sha256": "f055e023a41e60a4cdfd5744e9530164b90cccc4c85ab8fa1c6dfedc49b4bc93",
+      "32q_t4p0": {"fe_sz": [-0.506464, 0.965729, 0.235801, 0.178231], "s_max": 5.19977, "drift_max_vs_m256": 0.0481, "max_diff_vs_tdvp_v2_m256": 0.1610},
+      "36q_t4p0": {"fe_sz": [-0.35108, 1.498252, 0.160918, 0.023373], "s_max": 5.40119, "exp_s_max": 221.63, "drift_max_vs_m256": 0.1474, "max_diff_vs_tdvp_v2_m256": 0.3189}
+    },
+    "tdvp_v3_updated_sha256": "c2515ffbd4b4a1d0c76f06d65c96bd141509b3a9e0d88fe0a052cff0665c627e",
+    "consolidated_analysis_sha256": "2f7e4ff628e77ea1203203173d9f4f371bdfaf7fa55d4501085cb03dfd985162",
+    "tdvp_v3_m512_final": {
+      "32q_4of4": {"wall_s": 20616.87, "peak_rss_gib": 1.511, "t4p0_fe_sz": [-0.486673, 0.920352, 0.271647, 0.177387], "t4p0_s_max": 5.298, "t4p0_dS_vs_m256": 0.332, "t4p0_drift_max_vs_m256": 0.12517, "t4p0_vs_tebd512_max": 0.04538, "t4p0_vs_tebd512_mae": 0.02546},
+      "36q_4of4": {"wall_s": 20271.2, "peak_rss_gib": 1.534, "t2p5_fe_sz": [-0.382607, 0.75915, 0.424667, 0.443317], "t2p5_s_max": 3.894, "t2p5_drift_max_vs_m256": 0.10148, "t2p5_vs_tebd512_max": 0.07604, "t4p0_fe_sz": [-0.33153, 1.298435, 0.214626, -0.040522], "t4p0_s_max": 5.533, "t4p0_exp_s_max": 252.86, "t4p0_dS_vs_m256": 0.576, "t4p0_drift_max_vs_m256": 0.11910, "t4p0_vs_tebd512_max": 0.19982, "t4p0_vs_tebd512_mae": 0.08424, "fe4_sign_flip_m512": {"tdvp_v3": -0.040522, "tebd_m512": 0.023373}}
+    },
+    "m1024_omitted_no_extrapolation": true
+  },
+  "minor_notes": [],
+  "resolved_notes": [
+    "SPIN_LIGAND_DYNAMICS_REPORT.md section 5 fixed: 32q weak4_ablated_s_orbs now reads [7,13,8,15], matching bridging_s_ablation_converged.json verbatim."
+  ],
+  "pending": null
+}

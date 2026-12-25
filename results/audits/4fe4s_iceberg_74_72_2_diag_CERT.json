@@ -1,0 +1,46 @@
+{
+  "certificate_id": "4fe4s_iceberg_74_72_2_diag_CERT",
+  "verdict": "PASS_WITH_MINOR_NOTES",
+  "date_utc": "2026-12-25T02:11:00Z",
+  "scope": "fe4s4_spsci Task 4: [[74,72,2]] Iceberg Helios-1E X-check loss diagnosis & break-even model",
+  "real_helios1_jobs_added": 0,
+  "real_helios1_hqc_added": 0.0,
+  "verified_device_lock": "ALLOWED = ('Helios-1E', 'Helios-1SC', 'Helios-2SC') in scripts/fe4s4_swarm/spsci/encoded_diag.py",
+  "emulator_runs_verified": {
+    "smoke_no_coh": {
+      "device": "Helios-1E",
+      "real_hardware": false,
+      "job_id": "ae85e591-0117-469c-bbd5-df1d15ea3964",
+      "cost_hqc": 16.184,
+      "error_model": "HeliosCustomErrorModel({'coherent_dephasing': False})",
+      "raw_sha256": "222acefd1c65243fd62b470f25606b5991f8ed6ed075a68723e4fe38bd5b97a2",
+      "parsed": {"shots": 20, "chunk_sizes": [20], "repeated_first_shots_dropped": 0},
+      "checks": {"ghz": 14, "cat": 20, "X": 16, "Z": 12, "right_number": 10, "accepted": 7, "accepted_right_number": 7, "X_given_gczn": "7/9"},
+      "median_hamming_dist": {"X1": 0.5, "X0": 9.0, "num": 0.0}
+    },
+    "v1_baselines_reverified": {
+      "enc_1E_50": {"job_id": "1c710184-4e44-45d8-a6ce-01431f788711", "cost_hqc": 59.28, "parsed": {"shots": 50, "chunk_sizes": [32, 18], "repeated_first_shots_dropped": 1}, "X_given_gczn": "6/26"},
+      "enc_echo_1E_50": {"job_id": "5c391cd3-847d-404f-a7b6-4948a695a85d", "cost_hqc": 60.28, "parsed": {"shots": 50, "chunk_sizes": [32, 18], "repeated_first_shots_dropped": 1}, "X_given_gczn": "7/26"},
+      "enc_echo_1E_ideal20": {"job_id": "de70c574-9516-48f0-a305-469dc7a3b042", "cost_hqc": 27.112, "parsed": {"shots": 20, "chunk_sizes": [20], "repeated_first_shots_dropped": 0}, "X_given_gczn": "20/20"}
+    }
+  },
+  "helios1sc_quotes_verified": {
+    "quote_g0_20": {"job_id": "c9ae6da4-b9ca-4ab7-8cab-72b4dd804ee4", "cost_hqc": 17.0, "real_hardware": false},
+    "quote_g0_50": {"job_id": "ff25aa15-8088-413b-a6bc-eade8c29f8d7", "cost_hqc": 34.0, "real_hardware": false},
+    "quote_g47_20": {"job_id": "8330ccde-38d9-41d6-b8e7-041d39bbac7c", "cost_hqc": 22.0, "real_hardware": false}
+  },
+  "statistics_and_model_verified": {
+    "all_12_fisher_binom_pvalues_exact_match": true,
+    "hqc_ratio_enc_over_bare": 1.6251482799525505,
+    "required_p_acc_enc_vs_bare_hw": 1.2481138790035589,
+    "coherent_phase_inversion_table_exact_match": true,
+    "analytic_thresholds_reverified": {
+      "p_acc_ge_50pct": {"max_p2": 5.334306899108915e-4, "fidelity_2q_needed": 0.9994665693100891, "p_acc_enc": 0.500000, "hqc_per_acc": 2.192},
+      "p_acc_ge_70pct": {"max_p2": 1.265718790026331e-4, "fidelity_2q_needed": 0.9998734281209973, "p_acc_enc": 0.700000, "hqc_per_acc": 1.566}
+    }
+  },
+  "minor_notes": [
+    "smoke_no_coh changed both coherent_dephasing (True->False) and n_gates (94->0); this confound is explicitly disclosed in ICEBERG_74_72_2_XCHECK_DIAGNOSIS.md with the minimal 2-job Helios-1E follow-up quoted on Helios-1SC.",
+    "In breakeven_model.json, p_acc_ge_85pct and p_acc_ge_90pct hit the p2=1e-6 search floor because fixed SPAM (p_init=1e-3, p_meas=2e-3 across 84 qubits) caps p_acc_enc at ~0.777 regardless of p2. The markdown report correctly omits those two unachievable rows."
+  ]
+}

@@ -1,5 +1,12 @@
 # 2Fe–2S results
 
+## Verified Hybrid Singlet & Real `Helios-1` Phase Interference (Updated 25 Dec 2026)
+
+| Result | Value | Verification / Notes |
+|---|---|---|
+| Deployable `COO + Helios-2E + Arm A` (`D = 10.0M`) | **`−116.6055823783 Eh`** (`+26.74 µEh` vs FCI) | `⟨S²⟩ = 2.39×10⁻¹⁷`, `res = 9.82×10⁻⁹ Eh`, `dE = −7.11×10⁻¹⁴ Eh` ([`2fe2s_m4_part_b2_hybrid_singlet_CERT.md`](../../results/audits/2fe2s_m4_part_b2_hybrid_singlet_CERT.md)); `−0.157 mEh` vs HCI, `−0.803 mEh` vs HI-VQE |
+| Real `Helios-1` Track A2 `40q` Zero-Ancilla `S+H` Phase | **`2 Im = +0.1180 ± 0.0208` (`5.68σ`)** | Dec 1 job `81865ee4` (`317.90 HQC`, within permanent `30 jobs = 5,073.44 HQC` cap; `0` new real HQC); `72.5%` visibility, `99.40%` core survival ([`track_a_real_helios1_CERT.md`](../../results/audits/track_a_real_helios1_CERT.md)) |
+
 ## Retained product-space vectors — 2026-11-04
 
 Stage A natural-orbital product spaces, replayed in a fresh process and in the full space with

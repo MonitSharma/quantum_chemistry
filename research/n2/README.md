@@ -10,6 +10,10 @@ replayed on SMU to within `1.6×10⁻¹³ Eh` (`|<S²>| ≤ 6.7×10⁻¹⁶`). A
 [M3 WP0.1 Teachers](MILESTONE3_WP01_TEACHERS_REPORT.md) · [M4 Helios-2E VGSQD](MILESTONE4_HELIOS2E_VGSQD_QRE_REPORT.md) ·
 [Audit Certificate](../../results/audits/n2_m2_full_9geoms_CERT.md).
 
+**Certified 25 December 2026 Additions (`0` new real `Helios-1` HQC):**
+- **Deployable `D = 9.5M` (`max_open = 12`) Hybrid Singlets (`PASS`, [`n2_high_d_hybrid_CERT.md`](../../results/audits/n2_high_d_hybrid_CERT.md)):** Strictly **below QAT HI-VQE on ALL 4/4 primary anchors** (`1.10 Å: −42.36`, `1.50 Å: −46.71`, `2.00 Å: −30.65`, `3.00 Å: −115.27 µEh`; `max |⟨S²⟩| = 1.46×10⁻¹⁶`, `res ≤ 1.71×10⁻⁸ Eh`, `RSS ≤ 39.24 GiB`; honest null `|X_Q| ≤ 0.008 µEh`).
+- **Early-FTQC Track C Blueprint (`PASS`, [`n2_early_ftqc_helios1e_CERT.md`](../../results/audits/n2_early_ftqc_helios1e_CERT.md)):** `37/37` `Helios-1SC` quotes (`7,702.0 HQC`), exact `[[8,6,2]]` `CAS(6e,6o)` / Chao–Reichardt flag (`0.0 → 1.0`) / `56q` zero-ancilla `S+H` (`2Im = −0.782325`, `33.93σ`) proofs, `2` `SelenePlus` (`0.0 HQC`) receipts, and exact `B* = 196.40 HQC` crossover on Dec 2 real `Helios-1`. Report: [TRACK_C_EARLY_FTQC_REPORT.md](quantum/TRACK_C_EARLY_FTQC_REPORT.md).
+
 ![N2 energies against the QAT HCI and HI-VQE references](figures/current/n2_curve_vs_tracker.png)
 
 *(a) Potential-energy curve: project DMRG (points) over QAT HCI (line). (b) Energy relative to

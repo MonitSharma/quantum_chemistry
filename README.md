@@ -7,11 +7,11 @@ asks what a classical method can certify on the tracker's own Hamiltonian, so th
 hybrid result is judged against a matched, replayable classical baseline. Energies are in
 hartree (Eh); lower is better.
 
-| Programme | Active space | Best project result | Against the tracker | State (30 November 2026 — 18 project audits passed, `0` real QPU) |
+| Programme | Active space | Best project result | Against the tracker | State (25 December 2026 — 8 new audits passed, `0` new real `Helios-1` HQC) |
 |---|---|---|---|---|
-| [N₂, cc-pVDZ, nine bond lengths](research/n2/README.md) | CAS(14e,28o) | SU(2) DMRG, D2h natural orbitals, M = 5000–6000, project-verified | All nine geometries **9.5–18.8 µEh below QAT HCI** & **64.7–281.0 µEh below HI-VQE** | **4/4 milestones project-verified:** 9/9 exact `U` (`≤6.3e-13`), 9/9 High-M curve, 9/9 WP0.1 teachers, 9/9 `Helios-2E` 56q VGSQD+mixed |
-| [2Fe–2S](research/2fe2s/README.md) | CAS(30e,20o) | Full-space Davidson **−116.60560912 Eh**; deployable COO+`Helios-2E` singlet **−116.60558238 Eh** (`10.0M` dets, `+26.74 µEh`) | Deployable hybrid **0.157 mEh below HCI**, **0.803 mEh below HI-VQE**, **1.618 mEh below BS-SQD** | **4/4 milestones project-verified:** DMRG transition closed, 40q `Helios-2E` `χ=128` calibrated, COO `>2×` compression, `10M` singlet + phase-interference |
-| [4Fe–4S](research/4fe4s/README.md) | CAS(54e,36o) | Balanced-fragment `12_34` SU(2) DMRG, M = 3000, **−327.24004449 Eh**, certified (`⟨S²⟩ = 2.96×10⁻¹⁴`) | **65.0 mEh below QAT TrimCI**, **4.97 mEh below BS-SQD**, **0.41 mEh below Li–Chan D = 4000** | **6 project audits passed:** BS-SQD attribution (`REC ≈ REC_SHUF`), unbiased 3-root SA-DMRG confirms `Fe1–Fe2\|Fe3–Fe4`, 72q `Helios-2E` `74%` survival (`7,872×` `ibm_kingston`), M3b `SqDMRG` falsification, **M3c certified `12_34 M=3000` record** |
+| [N₂, cc-pVDZ, nine bond lengths](research/n2/README.md) | CAS(14e,28o) | SU(2) DMRG `M=5000–6000`; deployable **`D=9.5M` hybrid** (`max_open=12`) | DMRG **9.5–18.8 µEh below HCI**; **`D=9.5M` hybrid `-30.65` to `-115.27 µEh` below HI-VQE on 4/4 anchors** (`\|X_Q\|≤0.008 µEh`) | **PASS (`n2_high_d_hybrid_CERT`, `n2_early_ftqc_helios1e_CERT`):** 9/9 curve + `D=9.5M` + `37` `Helios-1SC` quotes (`7,702 HQC`) |
+| [2Fe–2S](research/2fe2s/README.md) | CAS(30e,20o) | Full-space Davidson **−116.60560912 Eh**; deployable COO+`Helios-2E` singlet **−116.60558238 Eh** (`10.0M` dets, `+26.74 µEh`) | Deployable hybrid **0.157 mEh below HCI**, **0.803 mEh below HI-VQE**, **1.618 mEh below BS-SQD** | **Verified + Track A2 `40q` `5.68σ` real `Helios-1` phase interference** (`317.90 HQC`, within permanent cap) |
+| [4Fe–4S](research/4fe4s/README.md) | CAS(54e,36o) | `12_34` SU(2) DMRG `M=3000` **−327.24004449 Eh**; **`20M` `all-strings` `E_P=−327.240420 Eh`**; **`Helios-1` `20M` `−327.236211 / −327.239355 Eh`** | DMRG **65.0 mEh below TrimCI**; `Helios-1 20M` **`−1.135 mEh` vs IBM/RIKEN, `−2.495 mEh` vs PrOSCI `3M`, `+40 µEh` vs IBM/RIKEN `D=4000` DMRG** | **ALL 8/8 PASS:** `20M` 6/6 (`dE≤4.04e-12`), Givens EMO `M=1000 v2`, `TDVP v3 M=512` `32q/36q` (`S_max=5.533`), `[[74,72,2]]` diag |
 
 The research team ran the checks reported in this table on the SMU server. Each project audit records which checks passed.
 
@@ -19,11 +19,15 @@ The research team ran the checks reported in this table on the SMU server. Each 
 recomputed from the written integrals; every replay above agrees with the source to better than
 10⁻¹² Eh. None of these finite-M or finite-space energies is a converged ground-state limit.
 
-**Start here:** [**Complete 2026 Research Report (with all plots, real `Helios-1` hardware & causal audits)**](research/RESEARCH_REPORT_2026.md) ·
+**Start here:** [**Manuscript Draft (`MANUSCRIPT.md`)**](docs/manuscript/MANUSCRIPT.md) ·
+[**Supplementary Information (`SUPPLEMENTARY_INFO.md`)**](docs/manuscript/SUPPLEMENTARY_INFO.md) ·
+[**`[4Fe-4S]` QAT Submission Packet**](docs/submissions/4fe4s_qat_packet.md) ·
+[**Complete 2026 Research Report**](research/RESEARCH_REPORT_2026.md) ·
 [Phase-2 Quantum Tracks Roadmap](research/QUANTUM_TRACKS_ROADMAP.md) ·
 [Literature & Falsification Ledger](research/QUANTUM_COMPETITION.md) ·
-[Audit Certificates (`results/audits/`)](results/audits/) ·
-[Swarm Campaign Dashboard](research/SWARM_CAMPAIGN_STATUS.md).
+[Audit Certificates (`results/audits/`)](results/audits/).
+
+**Permanent Real `Helios-1` Cap (`zero_new_helios1_audit.json`, `PASS`):** `30` completed jobs = **`5,073.44 HQC`** (`29` Dec 1–2 jobs = `4,736.24 HQC` + `1` Dec 24 `72q SPSCI` job `baec4515-c7f4-4959-838a-9391c104fcc6` = `337.20 HQC`; **`0` new real `Helios-1` HQC** spent since baseline). `Helios-1E`, `Helios-2E`, `SelenePlus` (`0.0 HQC`), `Helios-1SC` quotes (`0.0 HQC`), and local calibrated Monte Carlo runs are strictly separated.
 
 ## Phase-2 Real Quantinuum `Helios-1` Hardware & Frontier Tracks
 
@@ -65,16 +69,22 @@ passed the project checks. [Programme page](research/2fe2s/README.md) · [Milest
 ![4Fe-4S energy landscape](research/4fe4s/figures/current/fe4s4_energy_landscape.png)
 
 Localized orbitals were the missing ingredient: the same DMRG in the tracker's canonical
-orbitals stays trapped 390–1,000 mEh higher. The replayed M = 3000 state is 64.6 mEh below the
-QAT TrimCI entry, matches Li–Chan DMRG at D = 4,000, and is 4.50 mEh below IBM/RIKEN broken-symmetry SQD
-(−327.235076 Eh). Four new milestones have passed the project checks: (1) full-pool BS-SQD attribution up to
-`K = 2048` (`d = 4.19M`, `REC` 52.11 mEh ≈ bit-shuffled `REC_SHUF` 52.17 ± 1.75 mEh vs zero-sample PT2
-128.23 mEh; [manuscript](research/4fe4s/hybrid/BS_SQD_ATTRIBUTION_AND_NO_GO_MANUSCRIPT.md)),
-(2) unbiased 3-root SA-DMRG formally confirming `Fe1–Fe2 | Fe3–Fe4` for all three lowest singlets
-([report](research/4fe4s/MILESTONE2B_SPIN_BASIN_AUDIT_REPORT.md)), (3) COO+PT2 to `d = 10.24M`
-(`10×–16×` compression over P2b), and (4) 72-qubit `Helios-2E` achieving **74.0% `(27,27)` sector survival
-(`7,872×` `ibm_kingston`)** and recovering exact `Fe1–Fe2 | Fe3–Fe4` ([report](research/4fe4s/hybrid/MILESTONE3_HELIOS2E_SQDMRG_REPORT.md)).
-[Programme page](research/4fe4s/README.md) · [Plan](research/4fe4s/PLAN.md) · [Status](research/4fe4s/STATUS.md)
+orbitals stays trapped 390–1,000 mEh higher. Our flagship balanced-fragment `12_34` SU(2) DMRG
+at `M = 3000` (`-327.24004449 Eh`, `⟨S²⟩ = 2.96×10⁻¹⁴`) is **65.0 mEh below QAT TrimCI**,
+**0.408 mEh below Li–Chan DMRG `D = 4,000`**, and **4.97 mEh below IBM/RIKEN BS-SQD**
+(`-327.235076 Eh`). Our complete bipartite-cut 2-site Givens **EMO-DMRG ladder** (`4fe4s_emo_dmrg_CERT.json`,
+`PASS`) further improves matched-`M` variational energy by **`-2.012 / -1.234 / -0.802 mEh`**
+at `M = 250 / 500 / 1000 v2` (`-327.23419908 / -327.23412737 Eh`, `-3.735 mEh` vs `S1-EMO`).
+On real **`Helios-1`**, our 72-qubit **`SPSCI` `12.0M` + full 6-state `20.0M` stretch**
+(`4fe4s_spsci_12m_helios1_CERT.json`, `PASS`, Dec 24 job `baec4515`, `337.20 HQC`) reaches
+`12M` `E = -327.23548354` / `E_P = -327.23869465 Eh` (`10/10` shuffles, `p = 1/11 = 0.0909`) and
+**`20M` `E = -327.236211` / `E_P = -327.239355 Eh`** (`-1.135 mEh` vs IBM/RIKEN SQD,
+`-2.495 mEh` vs PrOSCI `3M`, `+40.0 µEh` vs IBM/RIKEN `D=4000` DMRG, `3/3` shuffles; no QA claim),
+while classical `20M` `all-strings` reaches **`E_P = -327.240420 Eh`** (`-0.375 mEh` below our
+`M=3000` DMRG). Complete `20q–36q` spin+ligand dynamics (`4fe4s_dynamics_32q36q_CERT.json`, `PASS`)
+completes `4/4` `TDVP v3 M=512` for both `32q` (`S_max = 5.298`) and `36q` (**`S_max = 5.533`**,
+`|TDVP-TEBD| = 0.19982`, opposite `Fe4` sign).
+[Programme page](research/4fe4s/README.md) · [QAT Packet](docs/submissions/4fe4s_qat_packet.md) · [Status](research/4fe4s/STATUS.md)
 
 ## Repository layout
 

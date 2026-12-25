@@ -1,0 +1,62 @@
+{
+  "certificate_id": "n2_early_ftqc_helios1e_CERT",
+  "verdict": "PASS",
+  "date_utc": "2026-12-25T03:05:00Z",
+  "scope": "n2_closure Track C: [[4,2,2]]x2 multi-R, mid-circuit flagged checks, Iceberg [[8,6,2]], 56q S+H phase interference",
+  "real_helios1_jobs_added": 0,
+  "real_helios1_hqc_added": 0.0,
+  "verified_device_lock": "ALLOWED_DEVICES = frozenset({'Helios-1E', 'Helios-1SC', 'Helios-2SC'}) in scripts/track_c/run_track_c_helios1e.py",
+  "helios1sc_quotes_verified": {
+    "count": 37,
+    "unique_job_ids": 37,
+    "total_quoted_hqc": 7702.0,
+    "by_suite": {
+      "bond_lengths": {"jobs": 12, "hqc": 1688.0},
+      "mid_circuit": {"jobs": 18, "hqc": 4713.0},
+      "iceberg": {"jobs": 6, "hqc": 954.0},
+      "phase_56q": {"jobs": 1, "hqc": 347.0}
+    },
+    "real_hardware": false
+  },
+  "selene_plus_receipts_verified": {
+    "bl_1-50_phys4q_Z": {
+      "job_id": "fdc4ed0e-1b0f-4680-9240-cdcf04e16151",
+      "backend_config_type": "SelenePlusConfig",
+      "real_hardware": false,
+      "is_helios1e": false,
+      "cost_hqc": 0.0,
+      "n_shots_target": 2400,
+      "raw_chunks": 24,
+      "excess_output_shots_chunk0": 23,
+      "raw_tsv_gz_sha256_verified": "ed7a6e972a4fc5885f90c97877f6dc34d0a75a3640ce89194e19bd8d6e4c81a8"
+    },
+    "bl_1-50_enc422x2_Z": {
+      "job_id": "f5ba597c-6c6e-48d7-8cc4-a2ba350e6dbe",
+      "backend_config_type": "SelenePlusConfig",
+      "real_hardware": false,
+      "is_helios1e": false,
+      "cost_hqc": 0.0,
+      "n_shots_target": 1200,
+      "raw_chunks": 12,
+      "excess_output_shots_chunk0": 11,
+      "raw_tsv_gz_sha256_verified": "70133b00d44b4f449f68c5fa91d977984c3cefb00ce22655dbd1e682a456d753"
+    }
+  },
+  "math_and_physics_verified": {
+    "crossover_formula": "B* = 15.0 + (V_enc - V_phys) / (b_phys^2 - b_enc^2)",
+    "dec2_real_anchor_b_star_hqc": 196.40,
+    "dec2_real_anchor_diff_hqc": 0.00,
+    "all_6_local_mc_crossover_diffs_lt_0p01_hqc": true,
+    "iceberg_862_hqc_ratio": 1.8661,
+    "phase_56q_exact_2im": -0.782325,
+    "phase_56q_snr_500sh": 33.93,
+    "mid_circuit_table_exact_match": true,
+    "provenance_layers_cleanly_separated": true
+  },
+  "minor_notes": [],
+  "resolved_notes": [
+    "track_c_helios1e_manifest.json updated: device_label now reads 'Helios-1SC syntax/price checker ONLY (0.0 HQC; US Helios-1E frozen, 0 Helios-1E jobs run)' and all 37 quotes have status: 'COMPLETED'.",
+    "track_c_selene_plus_manifest.json updated: suites.bond_lengths.1.50A.completed_jobs populated with both exact SelenePlus receipts.",
+    "TRACK_C_EARLY_FTQC_REPORT.md updated: documents both 23 (phys4q) and 11 (enc422x2) chunk-0 duplicates stripped."
+  ]
+}

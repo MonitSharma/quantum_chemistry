@@ -1,0 +1,644 @@
+{
+  "cubane_370": {
+    "shots_sha256": "2f4f5e8fe2997855745d018e149b01cf310b5e5f56d8bfa9312093d0a344a097",
+    "fcidump_sha256_raw_crlf": "ba2838015618fd2fc097f40c84046a7b309e49cd501ee4943334ca75e3e39d6f",
+    "fcidump_sha256_lf": "ba2838015618fd2fc097f40c84046a7b309e49cd501ee4943334ca75e3e39d6f",
+    "script_sha256": "c0000c5c6ce448c6e32cb1b28ac0bdad77f14c58ad519397aa2a57fb433d43d8",
+    "protocol_sha256": "5e4d9c24e2fe3408b341ff237a8ced7f640f594e82f9a2a88848e7e93536cde3",
+    "result_sha256": "78b65220d544e26b68459c4ecf08595a5b504eab82d928dfdb9a1aa26726c60b",
+    "reference_check_sha256": "8c6413bf81507e9d344a047c45254b621d773efb44b6086f94b011a72f6f6b8d",
+    "readme_sha256": "06f73d2d5483cd442e5e5e262564f2bb2316f3e246d21f16b550fbb045fbbc88",
+    "arm_A_vs_archived_abs_eh": 2.2737367544323206e-13,
+    "ref_det_count_in_shots": 8,
+    "max_det_count_in_shots": 8,
+    "total_shots_sum_counts": 500,
+    "shared_A_B_K32": 27,
+    "shared_A_B_K64": 29,
+    "reference_singlet_eh": -326.7743330798459,
+    "reference_singlet_gap_dmrg_meh": 465.7114148123469,
+    "lowering_A_meh": 93.77120002136508,
+    "lowering_B_K32_meh": 210.8052483815186,
+    "lowering_B_K64_meh": 237.111080699151,
+    "ratio_B_K64_over_A": 2.528613056515508,
+    "A_minus_B_K64_370_meh": 143.3398806777859,
+    "expansion_A_minus_B_K64_meh": {
+      "740": 20.3628178096551,
+      "1480": 16.693969899279182,
+      "3700": 15.76137903111885
+    },
+    "C_occ_matched_mean_eh": -326.79293932526235,
+    "C_occ_matched_mean_gap_meh": 447.10516939591116,
+    "C_occ_matched_best_eh": -326.813152,
+    "C_occ_matched_best_gap_meh": 426.8924946582615,
+    "A_lead_over_C_occ_matched_mean_meh": 75.16495460492933,
+    "A_lead_over_C_occ_matched_best_meh": 54.952279867279685,
+    "max_ladder_residual": 6.785231125111753e-11,
+    "max_expand_residual": 5.451758102466422e-13,
+    "ladder_crosscheck_abs_eh": 2.2737367544323206e-13,
+    "arms_verified": {
+      "A": {
+        "energy_eh": -326.8681042798673,
+        "gap_to_dmrg_meh": 371.9402147909818,
+        "residual_eh": 1.7270519020045284e-13,
+        "occupation_sha256_verified": "ea6f14fdad8c323861445102e9d6cf0542d5450ea6301bd21f27994680b55cae",
+        "npz_sha256": "fea505d0fb27c8bede44f83ca588e44ad8d4519a1273a8c552b97d886db80db0",
+        "coeff_norm": 1.0,
+        "contains_ref_occ": true,
+        "ref_weight": 0.8469148468449896,
+        "max_coeff_sq": 0.8469148468449896,
+        "orbital_freq_preserved": null
+      },
+      "B_K32": {
+        "energy_eh": -326.98513832822744,
+        "gap_to_dmrg_meh": 254.9061664308283,
+        "residual_eh": 1.2696855338105129e-13,
+        "occupation_sha256_verified": "5eee0c3a767c36b0321466c3053ada89691977d70398ded854f141043e362e0d",
+        "npz_sha256": "49a86f03dc873b41302e0dcd8f8ba047bc8315059a00236232f07a378fc19614",
+        "coeff_norm": 1.0000000000000002,
+        "contains_ref_occ": true,
+        "ref_weight": 0.6646922122062296,
+        "max_coeff_sq": 0.6646922122062296,
+        "orbital_freq_preserved": null
+      },
+      "B_K64": {
+        "energy_eh": -327.01144416054507,
+        "gap_to_dmrg_meh": 228.6003341131959,
+        "residual_eh": 1.5373923323153008e-13,
+        "occupation_sha256_verified": "6d32d699c2c220c0910b646f940a071defef7b9a03070f017f230dffd4219a0a",
+        "npz_sha256": "1cc898b191d8d5c2d1ee98ed0414e03db05ead995bd86149a1e088020d46812b",
+        "coeff_norm": 1.0000000000000002,
+        "contains_ref_occ": true,
+        "ref_weight": 0.6555156975177904,
+        "max_coeff_sq": 0.6555156975177904,
+        "orbital_freq_preserved": null
+      },
+      "C_occ_s0": {
+        "energy_eh": -326.6941529417348,
+        "gap_to_dmrg_meh": 545.8915529234787,
+        "residual_eh": 1.5407278900263847e-13,
+        "occupation_sha256_verified": "1310ea5e88c1ff2d58405f5d9b843423a4ebf08608bbdfc63cdedea833773f69",
+        "npz_sha256": "1ad866abde038cc1d5e8733893d7217ed409562fe68b0a9755bbd890fdfb2ea3",
+        "coeff_norm": 0.9999999999999999,
+        "contains_ref_occ": false,
+        "ref_weight": 0.0,
+        "max_coeff_sq": 0.998409640660024,
+        "orbital_freq_preserved": true
+      },
+      "C_occ_s1": {
+        "energy_eh": -326.6956735720174,
+        "gap_to_dmrg_meh": 544.3709226408373,
+        "residual_eh": 1.3089148045523996e-13,
+        "occupation_sha256_verified": "397e086d71a920eb00a13d0bb36ba94e30b3eaf152896c563d35d2ee7cd5e918",
+        "npz_sha256": "71c9409a666633cb7b1984e413e2d5af12054902f39afddebcea8f82da770c9d",
+        "coeff_norm": 1.0000000000000004,
+        "contains_ref_occ": false,
+        "ref_weight": 0.0,
+        "max_coeff_sq": 0.9902045320312626,
+        "orbital_freq_preserved": true
+      },
+      "C_occ_s2": {
+        "energy_eh": -326.6807659317279,
+        "gap_to_dmrg_meh": 559.2785629303876,
+        "residual_eh": 1.9164806359679107e-13,
+        "occupation_sha256_verified": "9a5c99be9651537760f351c772ec47f28ba3ae51e5db05579bf59c0933e33778",
+        "npz_sha256": "e978381b333c8e02d2627c192d596a41f83ceb4ee261eea8846b0c2a0fc69e36",
+        "coeff_norm": 1.0,
+        "contains_ref_occ": false,
+        "ref_weight": 0.0,
+        "max_coeff_sq": 0.9894358979239438,
+        "orbital_freq_preserved": true
+      },
+      "C_occ_s3": {
+        "energy_eh": -326.71831054840646,
+        "gap_to_dmrg_meh": 521.7339462517998,
+        "residual_eh": 3.4130041499716114e-13,
+        "occupation_sha256_verified": "8b22b55233a85c05f3032b59048358e1871d151b47a97a1d1a64e81cc6674036",
+        "npz_sha256": "8dc34e917659fe1489b11ea8daf2347836adf768cc43b5f862b5e45f647f6342",
+        "coeff_norm": 1.0000000000000002,
+        "contains_ref_occ": false,
+        "ref_weight": 0.0,
+        "max_coeff_sq": 0.5073865179829923,
+        "orbital_freq_preserved": true
+      },
+      "C_occ_s4": {
+        "energy_eh": -326.60313493217274,
+        "gap_to_dmrg_meh": 636.9095624855277,
+        "residual_eh": 1.5886432858623007e-13,
+        "occupation_sha256_verified": "946304eb24e41f37c4b79337e1164f764767e98064fe44a3480ffe5173cf7593",
+        "npz_sha256": "197addf864c6dc8eeeb9b07e59e87dcd4fb9a68488b31e25dc85d7019ff43802",
+        "coeff_norm": 1.0,
+        "contains_ref_occ": false,
+        "ref_weight": 0.0,
+        "max_coeff_sq": 0.9989313828700025,
+        "orbital_freq_preserved": true
+      },
+      "C_occ_s5": {
+        "energy_eh": -326.79378587335987,
+        "gap_to_dmrg_meh": 446.2586212983979,
+        "residual_eh": 3.9238009475029763e-13,
+        "occupation_sha256_verified": "7b34b29542666be05061314c838f7e02811c3cc63bbd94dbfc9f013f5c2169cf",
+        "npz_sha256": "1e339e232ecb67672c284d3db77cd0c6a4d66491620da3a840b431ced669da3c",
+        "coeff_norm": 1.0000000000000002,
+        "contains_ref_occ": true,
+        "ref_weight": 0.6004006528846378,
+        "max_coeff_sq": 0.6004006528846378,
+        "orbital_freq_preserved": true
+      },
+      "C_occ_s6": {
+        "energy_eh": -326.68145007381423,
+        "gap_to_dmrg_meh": 558.594420844031,
+        "residual_eh": 2.63306474921383e-13,
+        "occupation_sha256_verified": "cb4d2a97bc502e0dfc1d631cafc9222d0f37e88b88d30a5bdf451b7495d12271",
+        "npz_sha256": "40d4c49860d1ea70143d2b6d503f30f48b26bca7ec1eb3100b88e033ed89a9ee",
+        "coeff_norm": 1.0000000000000002,
+        "contains_ref_occ": false,
+        "ref_weight": 0.0,
+        "max_coeff_sq": 0.9888172841766267,
+        "orbital_freq_preserved": true
+      },
+      "C_occ_s7": {
+        "energy_eh": -326.6121768644885,
+        "gap_to_dmrg_meh": 627.8676301697601,
+        "residual_eh": 1.896195160402522e-13,
+        "occupation_sha256_verified": "58f7931feec7084b55021fe1590b8e0c3dbd97865cb82060e3a9acf95b7ffbcd",
+        "npz_sha256": "1c49f29ece9afd8e8cce5209ffc8c777003d3777d33d45cec70b34854f613836",
+        "coeff_norm": 1.0,
+        "contains_ref_occ": false,
+        "ref_weight": 0.0,
+        "max_coeff_sq": 0.8642782655269231,
+        "orbital_freq_preserved": true
+      },
+      "C_occ_s8": {
+        "energy_eh": -326.7952511991785,
+        "gap_to_dmrg_meh": 444.7932954797693,
+        "residual_eh": 1.1352527992904151e-13,
+        "occupation_sha256_verified": "15cf068cd153b49b73fc79db4eaee366bbf30316868b37c3093e5908870d397f",
+        "npz_sha256": "c23d9087cd74be7d80b8d2eb3836635b0e2a3fdc75a5040a4ffcb6ee45d48aaa",
+        "coeff_norm": 1.0,
+        "contains_ref_occ": true,
+        "ref_weight": 0.9179748145645072,
+        "max_coeff_sq": 0.9179748145645072,
+        "orbital_freq_preserved": true
+      },
+      "C_occ_s9": {
+        "energy_eh": -326.7803211800853,
+        "gap_to_dmrg_meh": 459.7233145729547,
+        "residual_eh": 2.686676292056374e-13,
+        "occupation_sha256_verified": "324c8eb7e8453f77826bae343e6ed61cba2964e07895d83b2f04ea2e67d73fd6",
+        "npz_sha256": "6e52bfacb21059c3abb9df8c33afc97be0ad02126e56d1af78c6d8c07db7613d",
+        "coeff_norm": 1.0,
+        "contains_ref_occ": true,
+        "ref_weight": 0.9699937092655322,
+        "max_coeff_sq": 0.9699937092655322,
+        "orbital_freq_preserved": true
+      },
+      "C_rand_s0": {
+        "energy_eh": -325.3359745463253,
+        "gap_to_dmrg_meh": 1904.0699483329604,
+        "residual_eh": 0.0,
+        "occupation_sha256_verified": "ee10853aedd89c4b32ca7e9257b0c01c22246cf6e8056695ffbea1d10e22ab3a",
+        "npz_sha256": "5f573a335dc9130bf2967b1932bf23e1c78ca94322a684bbea0125ed77471102",
+        "coeff_norm": 1.0,
+        "contains_ref_occ": false,
+        "ref_weight": 0.0,
+        "max_coeff_sq": 1.0,
+        "orbital_freq_preserved": null
+      },
+      "C_rand_s1": {
+        "energy_eh": -324.44022568194765,
+        "gap_to_dmrg_meh": 2799.818812710612,
+        "residual_eh": 0.0,
+        "occupation_sha256_verified": "5f550e733a25f4f6fade340bfea37416e3e88fced32c4128abe02c6c48262216",
+        "npz_sha256": "8812313283935b9a1ebd4be3fb075d4d43e81dd5fa5dad55530f8d83dd68b89a",
+        "coeff_norm": 1.0,
+        "contains_ref_occ": false,
+        "ref_weight": 0.0,
+        "max_coeff_sq": 1.0,
+        "orbital_freq_preserved": null
+      },
+      "C_rand_s2": {
+        "energy_eh": -325.1850673590356,
+        "gap_to_dmrg_meh": 2054.9771356226643,
+        "residual_eh": 0.0,
+        "occupation_sha256_verified": "4d101c86a125f43fc75412f99f942bc3928c47700f86de0d3bcdd2801cf6db48",
+        "npz_sha256": "24b1ba0a4f280630a1510ebe38c487219feeaef2f2988fd3c6551685f50f4017",
+        "coeff_norm": 1.0,
+        "contains_ref_occ": false,
+        "ref_weight": 0.0,
+        "max_coeff_sq": 1.0,
+        "orbital_freq_preserved": null
+      },
+      "C_rand_s3": {
+        "energy_eh": -325.1732900877949,
+        "gap_to_dmrg_meh": 2066.7544068633674,
+        "residual_eh": 0.0,
+        "occupation_sha256_verified": "fcfef41dfa8c87d9f091c55d1e0d05edc5f902384cc46661aac435bded7d5d72",
+        "npz_sha256": "fc96637e90e04d94b803bcc8ad45a4658f86dfbce6683075a298c52fa6d9ce8e",
+        "coeff_norm": 1.0,
+        "contains_ref_occ": false,
+        "ref_weight": 0.0,
+        "max_coeff_sq": 1.0,
+        "orbital_freq_preserved": null
+      },
+      "C_rand_s4": {
+        "energy_eh": -324.965144187786,
+        "gap_to_dmrg_meh": 2274.9003068722686,
+        "residual_eh": 0.0,
+        "occupation_sha256_verified": "ce7e3296b1fe3ca285221ebdc86d5df7839f0384b43f59b3f1700d4e7f4d706e",
+        "npz_sha256": "d1fd3ca097aef62bd9638207b0d1ee0958ecbfd24dc9d55138cc73476a4ba0ea",
+        "coeff_norm": 1.0,
+        "contains_ref_occ": false,
+        "ref_weight": 0.0,
+        "max_coeff_sq": 1.0,
+        "orbital_freq_preserved": null
+      }
+    },
+    "minor_notes": [
+      "README line 'gap 465.67 mEh' for ref singlet should be 465.71 mEh (0.04 mEh rounding/typo).",
+      "README table says 'C_occ_s0..s2' in expansion are NOT matched because they lack the reference determinant \u2014 properly disclosed.",
+      "reference_check.txt is an ad hoc follow-up without saved .npz artifacts for the 7 ref-swapped shuffles (needs independent re-solve or saved .npz if promoted to headline table).",
+      "fe4s4_p2b.fcidump SHA-256 is ba2838015618fd2fc097f40c84046a7b309e49cd501ee4943334ca75e3e39d6f (both raw and LF-normalized)."
+    ],
+    "independent_reserves_verified": {
+      "reference_singlet": {
+        "energy_eh": -326.77433307984614,
+        "recorded_eh": -326.7743330798459,
+        "abs_dE_eh": 2.2737367544323206e-13,
+        "residual_eh": 0.0
+      },
+      "A": {
+        "energy_eh": -326.8681042798675,
+        "recorded_eh": -326.8681042798673,
+        "abs_dE_eh": 2.2737367544323206e-13,
+        "residual_eh": 9.630515485266529e-14,
+        "coeff_overlap": 1.0,
+        "seconds": 0.74
+      },
+      "B_K32": {
+        "energy_eh": -326.98513832822766,
+        "recorded_eh": -326.98513832822744,
+        "abs_dE_eh": 2.2737367544323206e-13,
+        "residual_eh": 8.691337534102622e-14,
+        "coeff_overlap": 1.0000000000000004,
+        "seconds": 1.49
+      },
+      "B_K64": {
+        "energy_eh": -327.0114441605452,
+        "recorded_eh": -327.01144416054507,
+        "abs_dE_eh": 1.1368683772161603e-13,
+        "residual_eh": 1.8066409268023343e-13,
+        "coeff_overlap": 1.0000000000000004,
+        "seconds": 1.69
+      },
+      "C_occ_s0": {
+        "energy_eh": -326.6941529417349,
+        "recorded_eh": -326.6941529417348,
+        "abs_dE_eh": 1.1368683772161603e-13,
+        "residual_eh": 2.587661124020789e-13,
+        "coeff_overlap": 0.9999999999999999,
+        "seconds": 0.8
+      },
+      "C_occ_s5": {
+        "energy_eh": -326.79378587336004,
+        "recorded_eh": -326.79378587335987,
+        "abs_dE_eh": 1.7053025658242404e-13,
+        "residual_eh": 2.0232863846148382e-13,
+        "coeff_overlap": 1.0000000000000004,
+        "seconds": 0.69
+      },
+      "C_occ_s8": {
+        "energy_eh": -326.79525119917884,
+        "recorded_eh": -326.7952511991785,
+        "abs_dE_eh": 3.410605131648481e-13,
+        "residual_eh": 7.763545984461535e-14,
+        "coeff_overlap": 1.0,
+        "seconds": 0.82
+      },
+      "C_occ_s9": {
+        "energy_eh": -326.7803211800854,
+        "recorded_eh": -326.7803211800853,
+        "abs_dE_eh": 1.1368683772161603e-13,
+        "residual_eh": 1.789327634057986e-13,
+        "coeff_overlap": 1.0000000000000004,
+        "seconds": 0.75
+      },
+      "C_rand_s0": {
+        "energy_eh": -325.3359745463253,
+        "recorded_eh": -325.3359745463253,
+        "abs_dE_eh": 0.0,
+        "residual_eh": 0.0,
+        "coeff_overlap": 1.0,
+        "seconds": 0.45
+      },
+      "total_seconds": 7.45
+    }
+  },
+  "helios1_baseline": {
+    "total_completed_jobs": 30,
+    "unique_job_ids": 30,
+    "dec1_2_jobs": 29,
+    "dec1_2_hqc": 4736.24,
+    "dec24_jobs": 1,
+    "dec24_job_id": "baec4515-c7f4-4959-838a-9391c104fcc6",
+    "dec24_hqc": 337.2,
+    "total_hqc": 5073.44,
+    "by_group": {
+      "track_a": {
+        "count": 2,
+        "hqc": 648.8
+      },
+      "bundle_a_track_b": {
+        "count": 4,
+        "hqc": 418.4
+      },
+      "bundle_a_track_c": {
+        "count": 12,
+        "hqc": 817.4
+      },
+      "followup_fe": {
+        "count": 2,
+        "hqc": 367.28
+      },
+      "followup_n2": {
+        "count": 9,
+        "hqc": 2484.36
+      },
+      "spsci_dec24": {
+        "count": 1,
+        "hqc": 337.2
+      }
+    },
+    "jobs": [
+      {
+        "group": "track_a",
+        "label": "track_a1_fe4s4_72q",
+        "job_id": "5f665668-d0e7-480c-a24c-b08e01b357c8",
+        "cost_hqc": 330.90000000160876,
+        "status": "JobStatusEnum.COMPLETED",
+        "completed_utc": "2026-12-01 01:40:15.539502+00:00",
+        "source_manifest": "results/hardware_track_a_helios1/track_a_helios1_HARVESTED_FINAL.json"
+      },
+      {
+        "group": "track_a",
+        "label": "track_a2_fe2s2_40q_im",
+        "job_id": "81865ee4-9afe-4f03-8151-628749019d2a",
+        "cost_hqc": 317.9000000009142,
+        "status": "JobStatusEnum.COMPLETED",
+        "completed_utc": "2026-12-01 01:51:59.609727+00:00",
+        "source_manifest": "results/hardware_track_a_helios1/track_a_helios1_HARVESTED_FINAL.json"
+      },
+      {
+        "group": "bundle_a_track_b",
+        "label": "t0.8",
+        "job_id": "9fbf64c9-6ac6-4a15-90b9-20bf1316fe6e",
+        "cost_hqc": 49.879999999990325,
+        "status": "JobStatusEnum.COMPLETED",
+        "completed_utc": "2026-12-01 04:40:10.715314+00:00",
+        "source_manifest": "results/hardware_bundle_a_helios1/bundle_a_helios1_HARVESTED_FINAL.json"
+      },
+      {
+        "group": "bundle_a_track_b",
+        "label": "t1.6",
+        "job_id": "81a9866a-b1fa-4c0b-aca0-b1c4dc2e337a",
+        "cost_hqc": 86.36000000008445,
+        "status": "JobStatusEnum.COMPLETED",
+        "completed_utc": "2026-12-01 04:52:52.058635+00:00",
+        "source_manifest": "results/hardware_bundle_a_helios1/bundle_a_helios1_HARVESTED_FINAL.json"
+      },
+      {
+        "group": "bundle_a_track_b",
+        "label": "t2.5",
+        "job_id": "ec3df2e7-e5b8-4466-94e6-d4bdc016133b",
+        "cost_hqc": 122.8400000000094,
+        "status": "JobStatusEnum.COMPLETED",
+        "completed_utc": "2026-12-01 04:56:32.159028+00:00",
+        "source_manifest": "results/hardware_bundle_a_helios1/bundle_a_helios1_HARVESTED_FINAL.json"
+      },
+      {
+        "group": "bundle_a_track_b",
+        "label": "t4.0",
+        "job_id": "94ea6854-4c09-4323-b939-2df850a6d308",
+        "cost_hqc": 159.32000000060583,
+        "status": "JobStatusEnum.COMPLETED",
+        "completed_utc": "2026-12-01 04:59:58.385327+00:00",
+        "source_manifest": "results/hardware_bundle_a_helios1/bundle_a_helios1_HARVESTED_FINAL.json"
+      },
+      {
+        "group": "bundle_a_track_c",
+        "label": "m0_phys_4q_Z",
+        "job_id": "bc685b87-b55c-45a2-8a4b-b16609ffa374",
+        "cost_hqc": 14.400000000000725,
+        "status": "JobStatusEnum.COMPLETED",
+        "completed_utc": "2026-12-01 04:57:50.002085+00:00",
+        "source_manifest": "results/hardware_bundle_a_helios1/bundle_a_helios1_HARVESTED_FINAL.json"
+      },
+      {
+        "group": "bundle_a_track_c",
+        "label": "m0_phys_4q_X",
+        "job_id": "fcd790c6-0d7b-49ef-8cfe-7633aa19df49",
+        "cost_hqc": 14.40000000000015,
+        "status": "JobStatusEnum.COMPLETED",
+        "completed_utc": "2026-12-01 05:03:23.621738+00:00",
+        "source_manifest": "results/hardware_bundle_a_helios1/bundle_a_helios1_HARVESTED_FINAL.json"
+      },
+      {
+        "group": "bundle_a_track_c",
+        "label": "m0_phys_4q_Y",
+        "job_id": "e0d1896a-be5a-4dca-a06c-a1c66252e2d2",
+        "cost_hqc": 14.400000000000727,
+        "status": "JobStatusEnum.COMPLETED",
+        "completed_utc": "2026-12-01 05:04:40.510178+00:00",
+        "source_manifest": "results/hardware_bundle_a_helios1/bundle_a_helios1_HARVESTED_FINAL.json"
+      },
+      {
+        "group": "bundle_a_track_c",
+        "label": "m0_log_8q_Z",
+        "job_id": "38537fe8-3f8f-4542-b843-2cd6bb5dc36a",
+        "cost_hqc": 51.39999999998918,
+        "status": "JobStatusEnum.COMPLETED",
+        "completed_utc": "2026-12-01 05:07:05.974251+00:00",
+        "source_manifest": "results/hardware_bundle_a_helios1/bundle_a_helios1_HARVESTED_FINAL.json"
+      },
+      {
+        "group": "bundle_a_track_c",
+        "label": "m0_log_8q_X",
+        "job_id": "e444e284-537f-4f8b-b750-7f96501add98",
+        "cost_hqc": 51.39999999999442,
+        "status": "JobStatusEnum.COMPLETED",
+        "completed_utc": "2026-12-01 05:13:09.375878+00:00",
+        "source_manifest": "results/hardware_bundle_a_helios1/bundle_a_helios1_HARVESTED_FINAL.json"
+      },
+      {
+        "group": "bundle_a_track_c",
+        "label": "m0_log_8q_Y",
+        "job_id": "f7c1f6eb-5a92-4bb2-b0c8-e37d575c06ff",
+        "cost_hqc": 51.999999999988894,
+        "status": "JobStatusEnum.COMPLETED",
+        "completed_utc": "2026-12-01 05:20:35.582460+00:00",
+        "source_manifest": "results/hardware_bundle_a_helios1/bundle_a_helios1_HARVESTED_FINAL.json"
+      },
+      {
+        "group": "bundle_a_track_c",
+        "label": "m3_phys_4q_Z",
+        "job_id": "bd5909ff-5d5a-4bc8-90b8-834b376c4455",
+        "cost_hqc": 45.99999999999194,
+        "status": "JobStatusEnum.COMPLETED",
+        "completed_utc": "2026-12-01 05:15:40.874752+00:00",
+        "source_manifest": "results/hardware_bundle_a_helios1/bundle_a_helios1_HARVESTED_FINAL.json"
+      },
+      {
+        "group": "bundle_a_track_c",
+        "label": "m3_phys_4q_X",
+        "job_id": "d72f48a8-17a3-4d8d-8738-15f0d3ea5ebe",
+        "cost_hqc": 49.39999999999414,
+        "status": "JobStatusEnum.COMPLETED",
+        "completed_utc": "2026-12-01 05:29:42.259217+00:00",
+        "source_manifest": "results/hardware_bundle_a_helios1/bundle_a_helios1_HARVESTED_FINAL.json"
+      },
+      {
+        "group": "bundle_a_track_c",
+        "label": "m3_phys_4q_Y",
+        "job_id": "34421cab-9846-42ec-8338-356e58dfa5f6",
+        "cost_hqc": 49.39999999999134,
+        "status": "JobStatusEnum.COMPLETED",
+        "completed_utc": "2026-12-01 05:32:21.881015+00:00",
+        "source_manifest": "results/hardware_bundle_a_helios1/bundle_a_helios1_HARVESTED_FINAL.json"
+      },
+      {
+        "group": "bundle_a_track_c",
+        "label": "m3_log_8q_Z",
+        "job_id": "791b3461-22db-4924-b913-b13ac5dba76a",
+        "cost_hqc": 157.0000000000095,
+        "status": "JobStatusEnum.COMPLETED",
+        "completed_utc": "2026-12-01 05:27:20.753088+00:00",
+        "source_manifest": "results/hardware_bundle_a_helios1/bundle_a_helios1_HARVESTED_FINAL.json"
+      },
+      {
+        "group": "bundle_a_track_c",
+        "label": "m3_log_8q_X",
+        "job_id": "20f9b1a2-39b2-4486-80aa-aab7e903189f",
+        "cost_hqc": 158.80000000005506,
+        "status": "JobStatusEnum.COMPLETED",
+        "completed_utc": "2026-12-01 05:40:20.672894+00:00",
+        "source_manifest": "results/hardware_bundle_a_helios1/bundle_a_helios1_HARVESTED_FINAL.json"
+      },
+      {
+        "group": "bundle_a_track_c",
+        "label": "m3_log_8q_Y",
+        "job_id": "8ad5b7c4-91ed-4488-a9b4-7c40a90c37a9",
+        "cost_hqc": 158.80000000001084,
+        "status": "JobStatusEnum.COMPLETED",
+        "completed_utc": "2026-12-01 05:48:23.934676+00:00",
+        "source_manifest": "results/hardware_bundle_a_helios1/bundle_a_helios1_HARVESTED_FINAL.json"
+      },
+      {
+        "group": "followup_fe",
+        "label": "fe_path",
+        "job_id": "4e2c228e-e16f-4fb6-8c2f-3bbcc9b8dc28",
+        "cost_hqc": 183.64000000055054,
+        "status": "COMPLETED",
+        "completed_utc": "2026-12-01..02",
+        "source_manifest": "results/helios1_pathways_n2_followup/fe_receipts.json"
+      },
+      {
+        "group": "followup_fe",
+        "label": "fe_control",
+        "job_id": "2f0cf7cf-b389-464a-9ca3-2c918a1fa2c7",
+        "cost_hqc": 183.6400000008631,
+        "status": "COMPLETED",
+        "completed_utc": "2026-12-01..02",
+        "source_manifest": "results/helios1_pathways_n2_followup/fe_receipts.json"
+      },
+      {
+        "group": "followup_n2",
+        "label": "n2_physical_Z",
+        "job_id": "68084412-f1e5-42be-9c38-3002628afead",
+        "cost_hqc": 201.79999999997975,
+        "status": "COMPLETED",
+        "completed_utc": "2026-12-01..02",
+        "source_manifest": "results/helios1_pathways_n2_followup/n2_receipts.json"
+      },
+      {
+        "group": "followup_n2",
+        "label": "n2_encoded_Z",
+        "job_id": "a9690179-b079-4abd-971f-a30043d93b03",
+        "cost_hqc": 533.0000000000457,
+        "status": "COMPLETED",
+        "completed_utc": "2026-12-01..02",
+        "source_manifest": "results/helios1_pathways_n2_followup/n2_receipts.json"
+      },
+      {
+        "group": "followup_n2",
+        "label": "n2_shallow_Z",
+        "job_id": "0204c5c3-dfa8-46a7-8a02-49f9329a1db5",
+        "cost_hqc": 80.19999999999199,
+        "status": "COMPLETED",
+        "completed_utc": "2026-12-01..02",
+        "source_manifest": "results/helios1_pathways_n2_followup/n2_receipts.json"
+      },
+      {
+        "group": "followup_n2",
+        "label": "n2_physical_X",
+        "job_id": "1d2a05df-ef43-40ad-9d79-adaea92ec537",
+        "cost_hqc": 218.1199999999883,
+        "status": "COMPLETED",
+        "completed_utc": "2026-12-01..02",
+        "source_manifest": "results/helios1_pathways_n2_followup/n2_receipts.json"
+      },
+      {
+        "group": "followup_n2",
+        "label": "n2_encoded_X",
+        "job_id": "a8440beb-2670-45de-a629-4021e0cfdfd4",
+        "cost_hqc": 536.8399999999872,
+        "status": "COMPLETED",
+        "completed_utc": "2026-12-01..02",
+        "source_manifest": "results/helios1_pathways_n2_followup/n2_receipts.json"
+      },
+      {
+        "group": "followup_n2",
+        "label": "n2_shallow_X",
+        "job_id": "2cc176f2-4cd2-4591-8be3-b3d80151ee0f",
+        "cost_hqc": 80.19999999999172,
+        "status": "COMPLETED",
+        "completed_utc": "2026-12-01..02",
+        "source_manifest": "results/helios1_pathways_n2_followup/n2_receipts.json"
+      },
+      {
+        "group": "followup_n2",
+        "label": "n2_physical_Y",
+        "job_id": "f5f6343c-e0cb-4b1b-b5e3-d959bddeb785",
+        "cost_hqc": 218.11999999998838,
+        "status": "COMPLETED",
+        "completed_utc": "2026-12-01..02",
+        "source_manifest": "results/helios1_pathways_n2_followup/n2_receipts.json"
+      },
+      {
+        "group": "followup_n2",
+        "label": "n2_encoded_Y",
+        "job_id": "564e927d-47f1-4062-b7d4-ee13d7f811d1",
+        "cost_hqc": 535.8800000000451,
+        "status": "COMPLETED",
+        "completed_utc": "2026-12-01..02",
+        "source_manifest": "results/helios1_pathways_n2_followup/n2_receipts.json"
+      },
+      {
+        "group": "followup_n2",
+        "label": "n2_shallow_Y",
+        "job_id": "bb54c4d2-7990-4bce-9e03-6f2e3a5fc499",
+        "cost_hqc": 80.19999999999179,
+        "status": "COMPLETED",
+        "completed_utc": "2026-12-01..02",
+        "source_manifest": "results/helios1_pathways_n2_followup/n2_receipts.json"
+      },
+      {
+        "group": "spsci_dec24",
+        "label": "helios1_500",
+        "job_id": "baec4515-c7f4-4959-838a-9391c104fcc6",
+        "cost_hqc": 337.2000000016796,
+        "status": "JobStatusEnum.COMPLETED",
+        "completed_utc": "2026-12-24 07:40:47.538391+00:00",
+        "source_manifest": "results/fe4s4_swarm/spsci_v1/helios1_500.json"
+      }
+    ]
+  }
+}

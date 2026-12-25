@@ -1,0 +1,339 @@
+{
+  "audit_id": "zero_new_helios1_audit",
+  "verdict": "PASS",
+  "updated_utc": "2026-12-25T18:46:01.209325+00:00",
+  "baseline_confirmed": true,
+  "cap_policy": "ZERO new real Helios-1 QPU jobs or HQC spend permitted during swarm campaign.",
+  "baseline_cap": {
+    "total_completed_real_helios1_jobs": 30,
+    "unique_job_ids": 30,
+    "dec1_2_jobs": 29,
+    "dec1_2_hqc": 4736.24,
+    "dec24_jobs": 1,
+    "dec24_job_id": "baec4515-c7f4-4959-838a-9391c104fcc6",
+    "dec24_hqc": 337.2,
+    "total_hqc": 5073.44,
+    "by_group": {
+      "track_a": {
+        "count": 2,
+        "hqc": 648.8
+      },
+      "bundle_a_track_b": {
+        "count": 4,
+        "hqc": 418.4
+      },
+      "bundle_a_track_c": {
+        "count": 12,
+        "hqc": 817.4
+      },
+      "followup_fe": {
+        "count": 2,
+        "hqc": 367.28
+      },
+      "followup_n2": {
+        "count": 9,
+        "hqc": 2484.36
+      },
+      "spsci_dec24": {
+        "count": 1,
+        "hqc": 337.2
+      }
+    }
+  },
+  "new_real_helios1_jobs_since_baseline": 0,
+  "new_real_helios1_hqc_since_baseline": 0.0,
+  "milestone_checks": [
+    {
+      "milestone": "baseline_initialization",
+      "checked_utc": "2026-12-25T02:02:38.194367+00:00",
+      "observed_real_helios1_jobs": 30,
+      "observed_real_helios1_hqc": 5073.44,
+      "delta_jobs": 0,
+      "delta_hqc": 0.0,
+      "verdict": "PASS",
+      "notes": "Exact match: 29 Dec 1-2 jobs (4,736.24 HQC) + 1 Dec 24 job baec4515-c7f4-4959-838a-9391c104fcc6 (337.20 HQC) = 30 jobs, 5,073.44 HQC."
+    },
+    {
+      "milestone": "final_pre_release_audit",
+      "checked_utc": "2026-12-25T18:46:01.209325+00:00",
+      "observed_real_helios1_jobs": 30,
+      "observed_real_helios1_hqc": 5073.44,
+      "delta_jobs": 0,
+      "delta_hqc": 0.0,
+      "verdict": "PASS",
+      "notes": "All 8/8 workstream certs verified (6 PASS, 2 PASS_WITH_MINOR_NOTES). ZERO new real Helios-1 QPU jobs or HQC spend across the entire swarm campaign. ZERO orphan QC processes on LHC-104-070."
+    }
+  ],
+  "jobs_ledger": [
+    {
+      "group": "track_a",
+      "label": "track_a1_fe4s4_72q",
+      "job_id": "5f665668-d0e7-480c-a24c-b08e01b357c8",
+      "cost_hqc": 330.90000000160876,
+      "status": "JobStatusEnum.COMPLETED",
+      "completed_utc": "2026-12-01 01:40:15.539502+00:00",
+      "source_manifest": "results/hardware_track_a_helios1/track_a_helios1_HARVESTED_FINAL.json"
+    },
+    {
+      "group": "track_a",
+      "label": "track_a2_fe2s2_40q_im",
+      "job_id": "81865ee4-9afe-4f03-8151-628749019d2a",
+      "cost_hqc": 317.9000000009142,
+      "status": "JobStatusEnum.COMPLETED",
+      "completed_utc": "2026-12-01 01:51:59.609727+00:00",
+      "source_manifest": "results/hardware_track_a_helios1/track_a_helios1_HARVESTED_FINAL.json"
+    },
+    {
+      "group": "bundle_a_track_b",
+      "label": "t0.8",
+      "job_id": "9fbf64c9-6ac6-4a15-90b9-20bf1316fe6e",
+      "cost_hqc": 49.879999999990325,
+      "status": "JobStatusEnum.COMPLETED",
+      "completed_utc": "2026-12-01 04:40:10.715314+00:00",
+      "source_manifest": "results/hardware_bundle_a_helios1/bundle_a_helios1_HARVESTED_FINAL.json"
+    },
+    {
+      "group": "bundle_a_track_b",
+      "label": "t1.6",
+      "job_id": "81a9866a-b1fa-4c0b-aca0-b1c4dc2e337a",
+      "cost_hqc": 86.36000000008445,
+      "status": "JobStatusEnum.COMPLETED",
+      "completed_utc": "2026-12-01 04:52:52.058635+00:00",
+      "source_manifest": "results/hardware_bundle_a_helios1/bundle_a_helios1_HARVESTED_FINAL.json"
+    },
+    {
+      "group": "bundle_a_track_b",
+      "label": "t2.5",
+      "job_id": "ec3df2e7-e5b8-4466-94e6-d4bdc016133b",
+      "cost_hqc": 122.8400000000094,
+      "status": "JobStatusEnum.COMPLETED",
+      "completed_utc": "2026-12-01 04:56:32.159028+00:00",
+      "source_manifest": "results/hardware_bundle_a_helios1/bundle_a_helios1_HARVESTED_FINAL.json"
+    },
+    {
+      "group": "bundle_a_track_b",
+      "label": "t4.0",
+      "job_id": "94ea6854-4c09-4323-b939-2df850a6d308",
+      "cost_hqc": 159.32000000060583,
+      "status": "JobStatusEnum.COMPLETED",
+      "completed_utc": "2026-12-01 04:59:58.385327+00:00",
+      "source_manifest": "results/hardware_bundle_a_helios1/bundle_a_helios1_HARVESTED_FINAL.json"
+    },
+    {
+      "group": "bundle_a_track_c",
+      "label": "m0_phys_4q_Z",
+      "job_id": "bc685b87-b55c-45a2-8a4b-b16609ffa374",
+      "cost_hqc": 14.400000000000725,
+      "status": "JobStatusEnum.COMPLETED",
+      "completed_utc": "2026-12-01 04:57:50.002085+00:00",
+      "source_manifest": "results/hardware_bundle_a_helios1/bundle_a_helios1_HARVESTED_FINAL.json"
+    },
+    {
+      "group": "bundle_a_track_c",
+      "label": "m0_phys_4q_X",
+      "job_id": "fcd790c6-0d7b-49ef-8cfe-7633aa19df49",
+      "cost_hqc": 14.40000000000015,
+      "status": "JobStatusEnum.COMPLETED",
+      "completed_utc": "2026-12-01 05:03:23.621738+00:00",
+      "source_manifest": "results/hardware_bundle_a_helios1/bundle_a_helios1_HARVESTED_FINAL.json"
+    },
+    {
+      "group": "bundle_a_track_c",
+      "label": "m0_phys_4q_Y",
+      "job_id": "e0d1896a-be5a-4dca-a06c-a1c66252e2d2",
+      "cost_hqc": 14.400000000000727,
+      "status": "JobStatusEnum.COMPLETED",
+      "completed_utc": "2026-12-01 05:04:40.510178+00:00",
+      "source_manifest": "results/hardware_bundle_a_helios1/bundle_a_helios1_HARVESTED_FINAL.json"
+    },
+    {
+      "group": "bundle_a_track_c",
+      "label": "m0_log_8q_Z",
+      "job_id": "38537fe8-3f8f-4542-b843-2cd6bb5dc36a",
+      "cost_hqc": 51.39999999998918,
+      "status": "JobStatusEnum.COMPLETED",
+      "completed_utc": "2026-12-01 05:07:05.974251+00:00",
+      "source_manifest": "results/hardware_bundle_a_helios1/bundle_a_helios1_HARVESTED_FINAL.json"
+    },
+    {
+      "group": "bundle_a_track_c",
+      "label": "m0_log_8q_X",
+      "job_id": "e444e284-537f-4f8b-b750-7f96501add98",
+      "cost_hqc": 51.39999999999442,
+      "status": "JobStatusEnum.COMPLETED",
+      "completed_utc": "2026-12-01 05:13:09.375878+00:00",
+      "source_manifest": "results/hardware_bundle_a_helios1/bundle_a_helios1_HARVESTED_FINAL.json"
+    },
+    {
+      "group": "bundle_a_track_c",
+      "label": "m0_log_8q_Y",
+      "job_id": "f7c1f6eb-5a92-4bb2-b0c8-e37d575c06ff",
+      "cost_hqc": 51.999999999988894,
+      "status": "JobStatusEnum.COMPLETED",
+      "completed_utc": "2026-12-01 05:20:35.582460+00:00",
+      "source_manifest": "results/hardware_bundle_a_helios1/bundle_a_helios1_HARVESTED_FINAL.json"
+    },
+    {
+      "group": "bundle_a_track_c",
+      "label": "m3_phys_4q_Z",
+      "job_id": "bd5909ff-5d5a-4bc8-90b8-834b376c4455",
+      "cost_hqc": 45.99999999999194,
+      "status": "JobStatusEnum.COMPLETED",
+      "completed_utc": "2026-12-01 05:15:40.874752+00:00",
+      "source_manifest": "results/hardware_bundle_a_helios1/bundle_a_helios1_HARVESTED_FINAL.json"
+    },
+    {
+      "group": "bundle_a_track_c",
+      "label": "m3_phys_4q_X",
+      "job_id": "d72f48a8-17a3-4d8d-8738-15f0d3ea5ebe",
+      "cost_hqc": 49.39999999999414,
+      "status": "JobStatusEnum.COMPLETED",
+      "completed_utc": "2026-12-01 05:29:42.259217+00:00",
+      "source_manifest": "results/hardware_bundle_a_helios1/bundle_a_helios1_HARVESTED_FINAL.json"
+    },
+    {
+      "group": "bundle_a_track_c",
+      "label": "m3_phys_4q_Y",
+      "job_id": "34421cab-9846-42ec-8338-356e58dfa5f6",
+      "cost_hqc": 49.39999999999134,
+      "status": "JobStatusEnum.COMPLETED",
+      "completed_utc": "2026-12-01 05:32:21.881015+00:00",
+      "source_manifest": "results/hardware_bundle_a_helios1/bundle_a_helios1_HARVESTED_FINAL.json"
+    },
+    {
+      "group": "bundle_a_track_c",
+      "label": "m3_log_8q_Z",
+      "job_id": "791b3461-22db-4924-b913-b13ac5dba76a",
+      "cost_hqc": 157.0000000000095,
+      "status": "JobStatusEnum.COMPLETED",
+      "completed_utc": "2026-12-01 05:27:20.753088+00:00",
+      "source_manifest": "results/hardware_bundle_a_helios1/bundle_a_helios1_HARVESTED_FINAL.json"
+    },
+    {
+      "group": "bundle_a_track_c",
+      "label": "m3_log_8q_X",
+      "job_id": "20f9b1a2-39b2-4486-80aa-aab7e903189f",
+      "cost_hqc": 158.80000000005506,
+      "status": "JobStatusEnum.COMPLETED",
+      "completed_utc": "2026-12-01 05:40:20.672894+00:00",
+      "source_manifest": "results/hardware_bundle_a_helios1/bundle_a_helios1_HARVESTED_FINAL.json"
+    },
+    {
+      "group": "bundle_a_track_c",
+      "label": "m3_log_8q_Y",
+      "job_id": "8ad5b7c4-91ed-4488-a9b4-7c40a90c37a9",
+      "cost_hqc": 158.80000000001084,
+      "status": "JobStatusEnum.COMPLETED",
+      "completed_utc": "2026-12-01 05:48:23.934676+00:00",
+      "source_manifest": "results/hardware_bundle_a_helios1/bundle_a_helios1_HARVESTED_FINAL.json"
+    },
+    {
+      "group": "followup_fe",
+      "label": "fe_path",
+      "job_id": "4e2c228e-e16f-4fb6-8c2f-3bbcc9b8dc28",
+      "cost_hqc": 183.64000000055054,
+      "status": "COMPLETED",
+      "completed_utc": "2026-12-01..02",
+      "source_manifest": "results/helios1_pathways_n2_followup/fe_receipts.json"
+    },
+    {
+      "group": "followup_fe",
+      "label": "fe_control",
+      "job_id": "2f0cf7cf-b389-464a-9ca3-2c918a1fa2c7",
+      "cost_hqc": 183.6400000008631,
+      "status": "COMPLETED",
+      "completed_utc": "2026-12-01..02",
+      "source_manifest": "results/helios1_pathways_n2_followup/fe_receipts.json"
+    },
+    {
+      "group": "followup_n2",
+      "label": "n2_physical_Z",
+      "job_id": "68084412-f1e5-42be-9c38-3002628afead",
+      "cost_hqc": 201.79999999997975,
+      "status": "COMPLETED",
+      "completed_utc": "2026-12-01..02",
+      "source_manifest": "results/helios1_pathways_n2_followup/n2_receipts.json"
+    },
+    {
+      "group": "followup_n2",
+      "label": "n2_encoded_Z",
+      "job_id": "a9690179-b079-4abd-971f-a30043d93b03",
+      "cost_hqc": 533.0000000000457,
+      "status": "COMPLETED",
+      "completed_utc": "2026-12-01..02",
+      "source_manifest": "results/helios1_pathways_n2_followup/n2_receipts.json"
+    },
+    {
+      "group": "followup_n2",
+      "label": "n2_shallow_Z",
+      "job_id": "0204c5c3-dfa8-46a7-8a02-49f9329a1db5",
+      "cost_hqc": 80.19999999999199,
+      "status": "COMPLETED",
+      "completed_utc": "2026-12-01..02",
+      "source_manifest": "results/helios1_pathways_n2_followup/n2_receipts.json"
+    },
+    {
+      "group": "followup_n2",
+      "label": "n2_physical_X",
+      "job_id": "1d2a05df-ef43-40ad-9d79-adaea92ec537",
+      "cost_hqc": 218.1199999999883,
+      "status": "COMPLETED",
+      "completed_utc": "2026-12-01..02",
+      "source_manifest": "results/helios1_pathways_n2_followup/n2_receipts.json"
+    },
+    {
+      "group": "followup_n2",
+      "label": "n2_encoded_X",
+      "job_id": "a8440beb-2670-45de-a629-4021e0cfdfd4",
+      "cost_hqc": 536.8399999999872,
+      "status": "COMPLETED",
+      "completed_utc": "2026-12-01..02",
+      "source_manifest": "results/helios1_pathways_n2_followup/n2_receipts.json"
+    },
+    {
+      "group": "followup_n2",
+      "label": "n2_shallow_X",
+      "job_id": "2cc176f2-4cd2-4591-8be3-b3d80151ee0f",
+      "cost_hqc": 80.19999999999172,
+      "status": "COMPLETED",
+      "completed_utc": "2026-12-01..02",
+      "source_manifest": "results/helios1_pathways_n2_followup/n2_receipts.json"
+    },
+    {
+      "group": "followup_n2",
+      "label": "n2_physical_Y",
+      "job_id": "f5f6343c-e0cb-4b1b-b5e3-d959bddeb785",
+      "cost_hqc": 218.11999999998838,
+      "status": "COMPLETED",
+      "completed_utc": "2026-12-01..02",
+      "source_manifest": "results/helios1_pathways_n2_followup/n2_receipts.json"
+    },
+    {
+      "group": "followup_n2",
+      "label": "n2_encoded_Y",
+      "job_id": "564e927d-47f1-4062-b7d4-ee13d7f811d1",
+      "cost_hqc": 535.8800000000451,
+      "status": "COMPLETED",
+      "completed_utc": "2026-12-01..02",
+      "source_manifest": "results/helios1_pathways_n2_followup/n2_receipts.json"
+    },
+    {
+      "group": "followup_n2",
+      "label": "n2_shallow_Y",
+      "job_id": "bb54c4d2-7990-4bce-9e03-6f2e3a5fc499",
+      "cost_hqc": 80.19999999999179,
+      "status": "COMPLETED",
+      "completed_utc": "2026-12-01..02",
+      "source_manifest": "results/helios1_pathways_n2_followup/n2_receipts.json"
+    },
+    {
+      "group": "spsci_dec24",
+      "label": "helios1_500",
+      "job_id": "baec4515-c7f4-4959-838a-9391c104fcc6",
+      "cost_hqc": 337.2000000016796,
+      "status": "JobStatusEnum.COMPLETED",
+      "completed_utc": "2026-12-24 07:40:47.538391+00:00",
+      "source_manifest": "results/fe4s4_swarm/spsci_v1/helios1_500.json"
+    }
+  ]
+}

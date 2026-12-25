@@ -1,0 +1,141 @@
+{
+  "certificate_id": "cubane_370_control_CERT",
+  "verdict": "PASS_WITH_MINOR_NOTES",
+  "date_utc": "2026-12-25T02:02:38.194367+00:00",
+  "target_dir": "results/cubane_370_hamiltonian_control_20261216",
+  "script": "scripts/hardware/cubane_370_hamiltonian_control.py",
+  "new_helios1_hqc": 0.0,
+  "prior_helios1_job": "5f665668-d0e7-480c-a24c-b08e01b357c8",
+  "provenance_sha256": {
+    "shots_npz": "2f4f5e8fe2997855745d018e149b01cf310b5e5f56d8bfa9312093d0a344a097",
+    "fcidump_raw_and_lf": "ba2838015618fd2fc097f40c84046a7b309e49cd501ee4943334ca75e3e39d6f",
+    "script": "c0000c5c6ce448c6e32cb1b28ac0bdad77f14c58ad519397aa2a57fb433d43d8",
+    "protocol_json": "5e4d9c24e2fe3408b341ff237a8ced7f640f594e82f9a2a88848e7e93536cde3",
+    "result_json": "78b65220d544e26b68459c4ecf08595a5b504eab82d928dfdb9a1aa26726c60b",
+    "reference_check_txt": "8c6413bf81507e9d344a047c45254b621d773efb44b6086f94b011a72f6f6b8d",
+    "readme_md": "06f73d2d5483cd442e5e5e262564f2bb2316f3e246d21f16b550fbb045fbbc88"
+  },
+  "key_verifications": {
+    "arm_A_vs_archived_abs_dE_eh": 2.2737367544323206e-13,
+    "total_shots_sum_counts": 500,
+    "ref_det_count_in_shots": 8,
+    "max_det_count_in_shots": 8,
+    "all_18_arms_sha_and_norm_ok": true,
+    "all_10_c_occ_orbital_freq_preserved": true,
+    "all_residuals_below_1e8_eh": true,
+    "max_ladder_residual_eh": 6.785231125111753e-11,
+    "max_expand_residual_eh": 5.451758102466422e-13,
+    "ladder_crosscheck_abs_eh": 2.2737367544323206e-13,
+    "shared_occupations_A_B_K32": 27,
+    "shared_occupations_A_B_K64": 29,
+    "independent_reserves_verified": {
+      "reference_singlet": {
+        "energy_eh": -326.77433307984614,
+        "recorded_eh": -326.7743330798459,
+        "abs_dE_eh": 2.2737367544323206e-13,
+        "residual_eh": 0.0
+      },
+      "A": {
+        "energy_eh": -326.8681042798675,
+        "recorded_eh": -326.8681042798673,
+        "abs_dE_eh": 2.2737367544323206e-13,
+        "residual_eh": 9.630515485266529e-14,
+        "coeff_overlap": 1.0,
+        "seconds": 0.74
+      },
+      "B_K32": {
+        "energy_eh": -326.98513832822766,
+        "recorded_eh": -326.98513832822744,
+        "abs_dE_eh": 2.2737367544323206e-13,
+        "residual_eh": 8.691337534102622e-14,
+        "coeff_overlap": 1.0000000000000004,
+        "seconds": 1.49
+      },
+      "B_K64": {
+        "energy_eh": -327.0114441605452,
+        "recorded_eh": -327.01144416054507,
+        "abs_dE_eh": 1.1368683772161603e-13,
+        "residual_eh": 1.8066409268023343e-13,
+        "coeff_overlap": 1.0000000000000004,
+        "seconds": 1.69
+      },
+      "C_occ_s0": {
+        "energy_eh": -326.6941529417349,
+        "recorded_eh": -326.6941529417348,
+        "abs_dE_eh": 1.1368683772161603e-13,
+        "residual_eh": 2.587661124020789e-13,
+        "coeff_overlap": 0.9999999999999999,
+        "seconds": 0.8
+      },
+      "C_occ_s5": {
+        "energy_eh": -326.79378587336004,
+        "recorded_eh": -326.79378587335987,
+        "abs_dE_eh": 1.7053025658242404e-13,
+        "residual_eh": 2.0232863846148382e-13,
+        "coeff_overlap": 1.0000000000000004,
+        "seconds": 0.69
+      },
+      "C_occ_s8": {
+        "energy_eh": -326.79525119917884,
+        "recorded_eh": -326.7952511991785,
+        "abs_dE_eh": 3.410605131648481e-13,
+        "residual_eh": 7.763545984461535e-14,
+        "coeff_overlap": 1.0,
+        "seconds": 0.82
+      },
+      "C_occ_s9": {
+        "energy_eh": -326.7803211800854,
+        "recorded_eh": -326.7803211800853,
+        "abs_dE_eh": 1.1368683772161603e-13,
+        "residual_eh": 1.789327634057986e-13,
+        "coeff_overlap": 1.0000000000000004,
+        "seconds": 0.75
+      },
+      "C_rand_s0": {
+        "energy_eh": -325.3359745463253,
+        "recorded_eh": -325.3359745463253,
+        "abs_dE_eh": 0.0,
+        "residual_eh": 0.0,
+        "coeff_overlap": 1.0,
+        "seconds": 0.45
+      },
+      "total_seconds": 7.45
+    }
+  },
+  "physics_summary": {
+    "dmrg_m3000_ref_eh": -327.24004449465826,
+    "reference_singlet_eh": -326.7743330798459,
+    "reference_singlet_gap_dmrg_meh": 465.7114148123469,
+    "arm_A_eh": -326.8681042798673,
+    "arm_B_K32_eh": -326.98513832822744,
+    "arm_B_K64_eh": -327.01144416054507,
+    "lowering_A_meh": 93.77120002136508,
+    "lowering_B_K32_meh": 210.8052483815186,
+    "lowering_B_K64_meh": 237.111080699151,
+    "ratio_B_K64_over_A": 2.528613056515508,
+    "A_minus_B_K64_at_370_meh": 143.3398806777859,
+    "expansion_A_minus_B_K64_meh": {
+      "740": 20.3628178096551,
+      "1480": 16.693969899279182,
+      "3700": 15.76137903111885
+    },
+    "C_occ_matched_mean_eh": -326.79293932526235,
+    "C_occ_matched_mean_gap_meh": 447.10516939591116,
+    "C_occ_matched_best_eh": -326.813152,
+    "A_lead_over_C_occ_matched_mean_meh": 75.16495460492933,
+    "A_lead_over_C_occ_matched_best_meh": 54.952279867279685
+  },
+  "scientific_claim_audit": {
+    "claims_quantum_advantage": false,
+    "honest_negative_on_370_vs_H": true,
+    "discloses_unmatched_expansion_shuffles": true,
+    "discloses_classical_work_arm_B": true,
+    "verdict_note": "All core numerical claims verified independently to <= 3.41e-13 Eh. Minor notes only: README states 465.67 mEh for ref singlet gap instead of 465.71 mEh (0.04 mEh typo), and reference_check.txt lacks saved .npz files for the 7 ref-swapped shuffles."
+  },
+  "minor_notes": [
+    "README line 'gap 465.67 mEh' for ref singlet should be 465.71 mEh (0.04 mEh rounding/typo).",
+    "README table says 'C_occ_s0..s2' in expansion are NOT matched because they lack the reference determinant \u2014 properly disclosed.",
+    "reference_check.txt is an ad hoc follow-up without saved .npz artifacts for the 7 ref-swapped shuffles (needs independent re-solve or saved .npz if promoted to headline table).",
+    "fe4s4_p2b.fcidump SHA-256 is ba2838015618fd2fc097f40c84046a7b309e49cd501ee4943334ca75e3e39d6f (both raw and LF-normalized)."
+  ]
+}

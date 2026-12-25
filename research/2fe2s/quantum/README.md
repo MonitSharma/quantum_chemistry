@@ -1,5 +1,9 @@
 # 2Fe-2S quantum lane
 
+The December Helios-1 experiment measured a phase-sensitive interference signal of +0.1180 ± 0.0208 in 500 shots. We use this system to calibrate measurements against an exact reference. [Hardware result](../STATUS.md#helios-1-phase-measurement-and-calibration)
+
+## October preparation studies
+
 **Strategy review, 2026-10-05:** [docs/STRATEGY_REVIEW_20261005.md](../../../docs/STRATEGY_REVIEW_20261005.md).
 New zero-HQC product-space runs in natural orbitals reach −116.5951 Eh at 12.25M determinants,
 10.5 mEh above Phase B. That is ~140 mEh below every canonical-basis sampled result.

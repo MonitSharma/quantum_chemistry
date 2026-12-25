@@ -5,9 +5,19 @@
 - Hamiltonian: `n2_ccpvdz_geometry_family`
 - Certified energy: `null`
 - Exploratory energy: `-108.96150974729332 Eh` (`DMRG M6000 at 3.00A, D2h natural orbitals; one-site polish; fresh-process energy replay by the project`, unconverged)
-- Blocker: All nine geometries (0.80-3.00 A) have replayed energies 9.5-18.8 microHa below QAT HCI and 64.7-281.0 microHa below QAT HI-VQE with exact tensor-level U equivalence (<= 6.29e-13 Eh), 9/9 WP0.1 teachers, and 9/9 Helios-2E hybrid VGSQD/mixed benchmarks; finite-M DMRG remains an upper bound rather than an exact FCI limit.
-- Next experiment: All 4 N2 swarm milestones (M1 9/9 exact U, M2 9/9 M=5000-6000 curve, M3 9/9 WP0.1 teachers, M4 9/9 Helios-2E 56q VGSQD+mixed; 0 real QPU) passed the project checks (results/audits/n2_m2_full_9geoms_CERT.json, n2_m4_part_b2_final_9geoms_CERT.json). Ready for QAT submission decision and publication.
+- Blocker: All 9/9 geometries beat QAT HCI (-9.5 to -18.8 uEh) and HI-VQE (-64.7 to -281.0 uEh) via SU(2) DMRG M=5000-6000; deployable D=9.5M hybrid (max_open=12) beats QAT HI-VQE on all 4/4 primary anchors (-30.65 to -115.27 uEh; honest null |X_Q|<=0.008 uEh); finite-M DMRG remains an upper bound rather than an exact FCI limit.
+- Next experiment: All N2 classical, deployable high-D v3 (n2_high_d_hybrid_CERT.json, PASS), and early-FTQC Track C blueprint packages (n2_early_ftqc_helios1e_CERT.json, PASS; 37 Helios-1SC quotes = 7,702.0 HQC, 2 SelenePlus 0.0 HQC receipts, 0 new real Helios-1 HQC) are audited and ready for manuscript release.
 <!-- CANONICAL-STATUS:END -->
+
+## Certified Closure Update · 25 December 2026 (`0` New Real `Helios-1` HQC)
+
+- **Deployable `D = 9.5M` (`max_open = 12`) Hybrid Singlet — BELOW QAT HI-VQE on ALL 4/4 Anchors (`PASS`, [`n2_high_d_hybrid_CERT.md`](../../results/audits/n2_high_d_hybrid_CERT.md)):** Warm-started from `v2` (`D = 2.5M / 6.0M / 8.0M`), all 24 `v2` checkpoints + 8 `v3` solves pass exact singlet (`max |⟨S²⟩| = 1.46×10⁻¹⁶`), physical residual (`≤ 1.71×10⁻⁸ Eh`), and RAM (`≤ 39.24 GiB`) gates:
+  - `1.10 Å`: **`-109.28108746 Eh`** (`-42.36 µEh` vs HI-VQE, `+34.74 µEh` vs HCI, `X_Q = -0.003 µEh`)
+  - `1.50 Å`: **`-109.12846691 Eh`** (`-46.71 µEh` vs HI-VQE, `+80.09 µEh` vs HCI, `X_Q = +0.001 µEh`)
+  - `2.00 Å`: **`-108.98501105 Eh`** (`-30.65 µEh` vs HI-VQE, `+177.65 µEh` vs HCI, `X_Q = +0.001 µEh`)
+  - `3.00 Å`: **`-108.96134397 Eh`** (`-115.27 µEh` vs HI-VQE, `+152.23 µEh` vs HCI, `X_Q = -0.008 µEh`)
+  - **Honest Attribution:** `|X_Q| ≤ 0.008 µEh` across all 4 anchors — transparently disclosed as a null asymptotic quantum-seed attribution.
+- **Early-FTQC Track C Blueprint (`PASS`, [`n2_early_ftqc_helios1e_CERT.md`](../../results/audits/n2_early_ftqc_helios1e_CERT.md)):** `37/37` unique `Helios-1SC` quotes (`7,702.0 HQC` replay blueprint; `0.0 HQC` spent), exact noiseless proofs (`[[8,6,2]]` `CAS(6e,6o)`, Chao–Reichardt mid-circuit flag `0.0 → 1.0`, `56q` zero-ancilla `S+H` `2Im = -0.782325`, `33.93σ`), `2` completed `SelenePlus` (`0.0 HQC`, `real_hardware=false`, `is_helios1e=false`) receipts (`bl_1-50_phys4q_Z`, `bl_1-50_enc422x2_Z`), and exact `B* = 15.0 + (V_enc - V_phys)/(b_phys^2 - b_enc^2)` crossover matched to `0.00 HQC` on the Dec 2 real `Helios-1` anchor (`196.40 HQC`). Report: [TRACK_C_EARLY_FTQC_REPORT.md](quantum/TRACK_C_EARLY_FTQC_REPORT.md).
 
 ## Zero-HQC Follow-up: Equal-HQC Error Detection & High-D Hybrid Singlet (5–6 December 2026)
 
