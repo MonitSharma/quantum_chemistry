@@ -1,0 +1,65 @@
+{
+  "status": "running",
+  "host": "LHC-104-070",
+  "pid": 371537,
+  "fcidump": "/home/hclau/swarm_runs/fe4s4/bipartite_emo_v1_m250/M250_bipartite_local/fe4s4_bipartite_local_M250_M250.fcidump",
+  "fcidump_sha256": "d06ce4971756ae3f746ee1aaae42e2593afe90bc4a603399c1df5df459d22530",
+  "src_mps_dir": "/home/hclau/swarm_runs/fe4s4/bipartite_emo_v1_m500_local",
+  "M": 1000,
+  "sweeps_target": 6,
+  "sweeps_done": 2,
+  "sweeps": [
+    {
+      "sw": 1,
+      "energy": -327.2308454075011,
+      "dw": 6.7926257326184685e-06,
+      "noise": 1e-05,
+      "thrd": 1e-08,
+      "wall_s": 741.6122043132782,
+      "vmrss_gib": 23.948211669921875,
+      "peak_rss_gib": 28.476028442382812
+    },
+    {
+      "sw": 2,
+      "energy": -327.2328167341389,
+      "dw": 4.1739035526351305e-05,
+      "noise": 1e-05,
+      "thrd": 1e-08,
+      "wall_s": 1725.1301908493042,
+      "vmrss_gib": 35.020713806152344,
+      "peak_rss_gib": 43.34119415283203
+    }
+  ],
+  "locality": {
+    "n_fe_dominated_orbs": 20,
+    "fe_ipr_mean": 0.9480892794594149,
+    "fe_ipr_min": 0.5182728806152955,
+    "fe_center_ent_mean": 0.08557692993999737,
+    "dimer_purity_mean": 0.9965797651235638,
+    "dimer_half_match_frac": 1.0,
+    "loc_ipr_mean": 0.38717255733802797,
+    "er_sum": 19.285344690451435,
+    "k_cross_cut": 0.665228033132862,
+    "k_cross_frac": 0.16324293831142084,
+    "max_fe_weight_per_center": [
+      0.9414,
+      0.9417,
+      0.9588,
+      0.9507
+    ],
+    "total_fe_weight_per_center": [
+      5.0,
+      5.0,
+      5.0,
+      5.0
+    ]
+  },
+  "threads": 12,
+  "stack_gib": 22.0,
+  "max_rss_gib": 38.0,
+  "timebox_s": 5400.0,
+  "peak_rss_gib": 43.34119415283203,
+  "current_vmrss_gib": 35.020713806152344,
+  "wall_s": 2486.9214227199554,
+  "updated_utc": "2026-12-25T05:30:44Z"
+}

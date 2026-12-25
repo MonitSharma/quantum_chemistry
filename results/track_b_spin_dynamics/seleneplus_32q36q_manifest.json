@@ -1,0 +1,733 @@
+{
+  "schema": "track-b-seleneplus-campaign/1",
+  "backend_config_type": "SelenePlusConfig",
+  "device": "SelenePlus",
+  "real_hardware": false,
+  "is_helios1e": false,
+  "emulator_label": "SelenePlus noisy emulator (HeliosRuntime + qsystem, NOT Helios-1E and NOT real Helios-1 QPU)",
+  "project": "qchem-track-b-spin-dynamics",
+  "created_utc": "2026-12-25T02:24:27.409106+00:00",
+  "jobs": {
+    "tb_32q_t0p8_s1": {
+      "key": "tb_32q_t0p8_s1",
+      "kind": "trajectory",
+      "n_qubits": 32,
+      "n_sulfur": 12,
+      "t": 0.8,
+      "n_steps": 1,
+      "shots": 500,
+      "chi": 128,
+      "precision": 64,
+      "error_model_kind": "qsystem",
+      "backend_config_type": "SelenePlusConfig",
+      "backend_config_dump": {
+        "n_qubits": 32,
+        "type": "SelenePlusConfig",
+        "simulator": {
+          "type": "MatrixProductStateSimulator",
+          "seed": null,
+          "backend": "auto",
+          "precision": 64,
+          "chi": 128,
+          "truncation_fidelity": null,
+          "zero_threshold": null
+        },
+        "runtime": {
+          "type": "HeliosRuntime",
+          "seed": null
+        },
+        "error_model": {
+          "type": "QSystemErrorModel",
+          "seed": null,
+          "name": "alpha"
+        }
+      },
+      "device": "SelenePlus",
+      "real_hardware": false,
+      "is_helios1e": false,
+      "job_id": "0d5e02cb-b4a8-483f-9ae0-0b885e69a819",
+      "submitted_utc": "2026-12-25T02:24:27.957453+00:00",
+      "qir_sha256": "7d92999002e3da7910c60a55d8b32109fd87fd49d19efcfa6846c164ada7a491",
+      "qir_stats": {
+        "n_qubits": 32,
+        "n_bits": 32,
+        "n_gates": 1096,
+        "n_2qb_gates": 216,
+        "n_rzz": 216,
+        "n_cx": 0,
+        "depth": 144,
+        "depth_2qb": 48,
+        "qir_sha256": "7d92999002e3da7910c60a55d8b32109fd87fd49d19efcfa6846c164ada7a491",
+        "qir_bytes": 16604
+      },
+      "status": "QUEUED"
+    },
+    "tb_32q_t1p6_s2": {
+      "key": "tb_32q_t1p6_s2",
+      "kind": "trajectory",
+      "n_qubits": 32,
+      "n_sulfur": 12,
+      "t": 1.6,
+      "n_steps": 2,
+      "shots": 500,
+      "chi": 128,
+      "precision": 64,
+      "error_model_kind": "qsystem",
+      "backend_config_type": "SelenePlusConfig",
+      "backend_config_dump": {
+        "n_qubits": 32,
+        "type": "SelenePlusConfig",
+        "simulator": {
+          "type": "MatrixProductStateSimulator",
+          "seed": null,
+          "backend": "auto",
+          "precision": 64,
+          "chi": 128,
+          "truncation_fidelity": null,
+          "zero_threshold": null
+        },
+        "runtime": {
+          "type": "HeliosRuntime",
+          "seed": null
+        },
+        "error_model": {
+          "type": "QSystemErrorModel",
+          "seed": null,
+          "name": "alpha"
+        }
+      },
+      "device": "SelenePlus",
+      "real_hardware": false,
+      "is_helios1e": false,
+      "job_id": "a913f191-f19b-4554-a74f-f3aa322dfe18",
+      "submitted_utc": "2026-12-25T02:24:28.610443+00:00",
+      "qir_sha256": "14e05457b60854eb52593ea24cc809eafbeccb1fbc18df4dc547e16cb2e6033d",
+      "qir_stats": {
+        "n_qubits": 32,
+        "n_bits": 32,
+        "n_gates": 2176,
+        "n_2qb_gates": 432,
+        "n_rzz": 432,
+        "n_cx": 0,
+        "depth": 270,
+        "depth_2qb": 90,
+        "qir_sha256": "14e05457b60854eb52593ea24cc809eafbeccb1fbc18df4dc547e16cb2e6033d",
+        "qir_bytes": 28684
+      },
+      "status": "RUNNING"
+    },
+    "tb_32q_t2p5_s3": {
+      "key": "tb_32q_t2p5_s3",
+      "kind": "trajectory",
+      "n_qubits": 32,
+      "n_sulfur": 12,
+      "t": 2.5,
+      "n_steps": 3,
+      "shots": 500,
+      "chi": 128,
+      "precision": 64,
+      "error_model_kind": "qsystem",
+      "backend_config_type": "SelenePlusConfig",
+      "backend_config_dump": {
+        "n_qubits": 32,
+        "type": "SelenePlusConfig",
+        "simulator": {
+          "type": "MatrixProductStateSimulator",
+          "seed": null,
+          "backend": "auto",
+          "precision": 64,
+          "chi": 128,
+          "truncation_fidelity": null,
+          "zero_threshold": null
+        },
+        "runtime": {
+          "type": "HeliosRuntime",
+          "seed": null
+        },
+        "error_model": {
+          "type": "QSystemErrorModel",
+          "seed": null,
+          "name": "alpha"
+        }
+      },
+      "device": "SelenePlus",
+      "real_hardware": false,
+      "is_helios1e": false,
+      "job_id": "93434b14-218e-4ee4-917a-4f2877b752c5",
+      "submitted_utc": "2026-12-25T02:24:29.445540+00:00",
+      "qir_sha256": "c2eb417efdcea19fbc1a44a6fab746fe37569361cbbd577da24c9d8003419d31",
+      "qir_stats": {
+        "n_qubits": 32,
+        "n_bits": 32,
+        "n_gates": 3256,
+        "n_2qb_gates": 648,
+        "n_rzz": 648,
+        "n_cx": 0,
+        "depth": 396,
+        "depth_2qb": 132,
+        "qir_sha256": "c2eb417efdcea19fbc1a44a6fab746fe37569361cbbd577da24c9d8003419d31",
+        "qir_bytes": 40764
+      },
+      "status": "QUEUED"
+    },
+    "tb_32q_t4p0_s4": {
+      "key": "tb_32q_t4p0_s4",
+      "kind": "trajectory",
+      "n_qubits": 32,
+      "n_sulfur": 12,
+      "t": 4.0,
+      "n_steps": 4,
+      "shots": 500,
+      "chi": 128,
+      "precision": 64,
+      "error_model_kind": "qsystem",
+      "backend_config_type": "SelenePlusConfig",
+      "backend_config_dump": {
+        "n_qubits": 32,
+        "type": "SelenePlusConfig",
+        "simulator": {
+          "type": "MatrixProductStateSimulator",
+          "seed": null,
+          "backend": "auto",
+          "precision": 64,
+          "chi": 128,
+          "truncation_fidelity": null,
+          "zero_threshold": null
+        },
+        "runtime": {
+          "type": "HeliosRuntime",
+          "seed": null
+        },
+        "error_model": {
+          "type": "QSystemErrorModel",
+          "seed": null,
+          "name": "alpha"
+        }
+      },
+      "device": "SelenePlus",
+      "real_hardware": false,
+      "is_helios1e": false,
+      "job_id": "b56cc466-686c-45c0-b893-026361a3ca2f",
+      "submitted_utc": "2026-12-25T02:24:30.611786+00:00",
+      "qir_sha256": "ddafcd52c08d043d1e2252bddb33a623c7a999696e5e04d51e0b6531b4d2a754",
+      "qir_stats": {
+        "n_qubits": 32,
+        "n_bits": 32,
+        "n_gates": 4336,
+        "n_2qb_gates": 864,
+        "n_rzz": 864,
+        "n_cx": 0,
+        "depth": 522,
+        "depth_2qb": 174,
+        "qir_sha256": "ddafcd52c08d043d1e2252bddb33a623c7a999696e5e04d51e0b6531b4d2a754",
+        "qir_bytes": 52844
+      },
+      "status": "QUEUED"
+    },
+    "tb_36q_t0p8_s1": {
+      "key": "tb_36q_t0p8_s1",
+      "kind": "trajectory",
+      "n_qubits": 36,
+      "n_sulfur": 16,
+      "t": 0.8,
+      "n_steps": 1,
+      "shots": 500,
+      "chi": 128,
+      "precision": 64,
+      "error_model_kind": "qsystem",
+      "backend_config_type": "SelenePlusConfig",
+      "backend_config_dump": {
+        "n_qubits": 36,
+        "type": "SelenePlusConfig",
+        "simulator": {
+          "type": "MatrixProductStateSimulator",
+          "seed": null,
+          "backend": "auto",
+          "precision": 64,
+          "chi": 128,
+          "truncation_fidelity": null,
+          "zero_threshold": null
+        },
+        "runtime": {
+          "type": "HeliosRuntime",
+          "seed": null
+        },
+        "error_model": {
+          "type": "QSystemErrorModel",
+          "seed": null,
+          "name": "alpha"
+        }
+      },
+      "device": "SelenePlus",
+      "real_hardware": false,
+      "is_helios1e": false,
+      "job_id": "f83b08cf-5400-407c-a51b-32dfeaaf8cee",
+      "submitted_utc": "2026-12-25T02:24:31.289881+00:00",
+      "qir_sha256": "b80b31be83bb708236e0cbee9b106703e13cc766ac637811d37bd0492ab1becc",
+      "qir_stats": {
+        "n_qubits": 36,
+        "n_bits": 36,
+        "n_gates": 1338,
+        "n_2qb_gates": 264,
+        "n_rzz": 264,
+        "n_cx": 0,
+        "depth": 198,
+        "depth_2qb": 66,
+        "qir_sha256": "b80b31be83bb708236e0cbee9b106703e13cc766ac637811d37bd0492ab1becc",
+        "qir_bytes": 19672
+      },
+      "status": "QUEUED"
+    },
+    "tb_36q_t1p6_s2": {
+      "key": "tb_36q_t1p6_s2",
+      "kind": "trajectory",
+      "n_qubits": 36,
+      "n_sulfur": 16,
+      "t": 1.6,
+      "n_steps": 2,
+      "shots": 500,
+      "chi": 128,
+      "precision": 64,
+      "error_model_kind": "qsystem",
+      "backend_config_type": "SelenePlusConfig",
+      "backend_config_dump": {
+        "n_qubits": 36,
+        "type": "SelenePlusConfig",
+        "simulator": {
+          "type": "MatrixProductStateSimulator",
+          "seed": null,
+          "backend": "auto",
+          "precision": 64,
+          "chi": 128,
+          "truncation_fidelity": null,
+          "zero_threshold": null
+        },
+        "runtime": {
+          "type": "HeliosRuntime",
+          "seed": null
+        },
+        "error_model": {
+          "type": "QSystemErrorModel",
+          "seed": null,
+          "name": "alpha"
+        }
+      },
+      "device": "SelenePlus",
+      "real_hardware": false,
+      "is_helios1e": false,
+      "job_id": "4b9a94b0-fd27-4083-91eb-36134ed4a553",
+      "submitted_utc": "2026-12-25T02:24:32.164015+00:00",
+      "qir_sha256": "c1b04fa0d47ab4fa84c4b5c8164ce890842f50a2130f95d058c4dd1d89ec8682",
+      "qir_stats": {
+        "n_qubits": 36,
+        "n_bits": 36,
+        "n_gates": 2658,
+        "n_2qb_gates": 528,
+        "n_rzz": 528,
+        "n_cx": 0,
+        "depth": 396,
+        "depth_2qb": 132,
+        "qir_sha256": "c1b04fa0d47ab4fa84c4b5c8164ce890842f50a2130f95d058c4dd1d89ec8682",
+        "qir_bytes": 34452
+      },
+      "status": "QUEUED"
+    },
+    "tb_36q_t2p5_s3": {
+      "key": "tb_36q_t2p5_s3",
+      "kind": "trajectory",
+      "n_qubits": 36,
+      "n_sulfur": 16,
+      "t": 2.5,
+      "n_steps": 3,
+      "shots": 500,
+      "chi": 128,
+      "precision": 64,
+      "error_model_kind": "qsystem",
+      "backend_config_type": "SelenePlusConfig",
+      "backend_config_dump": {
+        "n_qubits": 36,
+        "type": "SelenePlusConfig",
+        "simulator": {
+          "type": "MatrixProductStateSimulator",
+          "seed": null,
+          "backend": "auto",
+          "precision": 64,
+          "chi": 128,
+          "truncation_fidelity": null,
+          "zero_threshold": null
+        },
+        "runtime": {
+          "type": "HeliosRuntime",
+          "seed": null
+        },
+        "error_model": {
+          "type": "QSystemErrorModel",
+          "seed": null,
+          "name": "alpha"
+        }
+      },
+      "device": "SelenePlus",
+      "real_hardware": false,
+      "is_helios1e": false,
+      "job_id": "a985215b-5fa9-4ebc-86f0-26809560d5c5",
+      "submitted_utc": "2026-12-25T02:24:33.323175+00:00",
+      "qir_sha256": "42f6879b39a457db29a0533d4be8e0629a7d5b9652a842cb8e52d9d3ee8f0292",
+      "qir_stats": {
+        "n_qubits": 36,
+        "n_bits": 36,
+        "n_gates": 3978,
+        "n_2qb_gates": 792,
+        "n_rzz": 792,
+        "n_cx": 0,
+        "depth": 594,
+        "depth_2qb": 198,
+        "qir_sha256": "42f6879b39a457db29a0533d4be8e0629a7d5b9652a842cb8e52d9d3ee8f0292",
+        "qir_bytes": 49232
+      },
+      "status": "QUEUED"
+    },
+    "tb_36q_t4p0_s4": {
+      "key": "tb_36q_t4p0_s4",
+      "kind": "trajectory",
+      "n_qubits": 36,
+      "n_sulfur": 16,
+      "t": 4.0,
+      "n_steps": 4,
+      "shots": 500,
+      "chi": 128,
+      "precision": 64,
+      "error_model_kind": "qsystem",
+      "backend_config_type": "SelenePlusConfig",
+      "backend_config_dump": {
+        "n_qubits": 36,
+        "type": "SelenePlusConfig",
+        "simulator": {
+          "type": "MatrixProductStateSimulator",
+          "seed": null,
+          "backend": "auto",
+          "precision": 64,
+          "chi": 128,
+          "truncation_fidelity": null,
+          "zero_threshold": null
+        },
+        "runtime": {
+          "type": "HeliosRuntime",
+          "seed": null
+        },
+        "error_model": {
+          "type": "QSystemErrorModel",
+          "seed": null,
+          "name": "alpha"
+        }
+      },
+      "device": "SelenePlus",
+      "real_hardware": false,
+      "is_helios1e": false,
+      "job_id": "8604233e-6cff-44f3-94cf-eabeb5c054a9",
+      "submitted_utc": "2026-12-25T02:24:34.509740+00:00",
+      "qir_sha256": "faa4b9b9d8be4563320a553de0bedd16d7af9dc18dd14a6b89ee4d0b59fcab0f",
+      "qir_stats": {
+        "n_qubits": 36,
+        "n_bits": 36,
+        "n_gates": 5298,
+        "n_2qb_gates": 1056,
+        "n_rzz": 1056,
+        "n_cx": 0,
+        "depth": 792,
+        "depth_2qb": 264,
+        "qir_sha256": "faa4b9b9d8be4563320a553de0bedd16d7af9dc18dd14a6b89ee4d0b59fcab0f",
+        "qir_bytes": 64012
+      },
+      "status": "QUEUED"
+    },
+    "tb_32q_t2p5_s3_ablate_top4_mu3s": {
+      "key": "tb_32q_t2p5_s3_ablate_top4_mu3s",
+      "kind": "bridging_s_ablation",
+      "n_qubits": 32,
+      "n_sulfur": 12,
+      "t": 2.5,
+      "n_steps": 3,
+      "shots": 500,
+      "chi": 128,
+      "precision": 64,
+      "error_model_kind": "qsystem",
+      "backend_config_type": "SelenePlusConfig",
+      "backend_config_dump": {
+        "n_qubits": 32,
+        "type": "SelenePlusConfig",
+        "simulator": {
+          "type": "MatrixProductStateSimulator",
+          "seed": null,
+          "backend": "auto",
+          "precision": 64,
+          "chi": 128,
+          "truncation_fidelity": null,
+          "zero_threshold": null
+        },
+        "runtime": {
+          "type": "HeliosRuntime",
+          "seed": null
+        },
+        "error_model": {
+          "type": "QSystemErrorModel",
+          "seed": null,
+          "name": "alpha"
+        }
+      },
+      "device": "SelenePlus",
+      "real_hardware": false,
+      "is_helios1e": false,
+      "job_id": "2939768f-5e7e-40d3-87ac-aa0c2e127d33",
+      "submitted_utc": "2026-12-25T02:24:35.224886+00:00",
+      "qir_sha256": "f6f0b7a1366f6cb651aca566deb1344c848ffb67084398e22873a2cc0d418ccb",
+      "qir_stats": {
+        "n_qubits": 32,
+        "n_bits": 32,
+        "n_gates": 2541,
+        "n_2qb_gates": 504,
+        "n_rzz": 504,
+        "n_cx": 0,
+        "depth": 316,
+        "depth_2qb": 105,
+        "qir_sha256": "f6f0b7a1366f6cb651aca566deb1344c848ffb67084398e22873a2cc0d418ccb",
+        "qir_bytes": 32564
+      },
+      "status": "QUEUED",
+      "ablation_role": "ablate_top4_mu3s",
+      "ablation_meta": {
+        "top4_ablated_s_orbs": [
+          5,
+          2,
+          9,
+          12
+        ],
+        "weak4_ablated_s_orbs": [
+          7,
+          13,
+          8,
+          15
+        ],
+        "top4_sum_abs_J": 5.617,
+        "weak4_sum_abs_J": 3.1754,
+        "n_edges_each": 56
+      }
+    },
+    "tb_32q_t2p5_s3_control_weak4_s": {
+      "key": "tb_32q_t2p5_s3_control_weak4_s",
+      "kind": "bridging_s_ablation",
+      "n_qubits": 32,
+      "n_sulfur": 12,
+      "t": 2.5,
+      "n_steps": 3,
+      "shots": 500,
+      "chi": 128,
+      "precision": 64,
+      "error_model_kind": "qsystem",
+      "backend_config_type": "SelenePlusConfig",
+      "backend_config_dump": {
+        "n_qubits": 32,
+        "type": "SelenePlusConfig",
+        "simulator": {
+          "type": "MatrixProductStateSimulator",
+          "seed": null,
+          "backend": "auto",
+          "precision": 64,
+          "chi": 128,
+          "truncation_fidelity": null,
+          "zero_threshold": null
+        },
+        "runtime": {
+          "type": "HeliosRuntime",
+          "seed": null
+        },
+        "error_model": {
+          "type": "QSystemErrorModel",
+          "seed": null,
+          "name": "alpha"
+        }
+      },
+      "device": "SelenePlus",
+      "real_hardware": false,
+      "is_helios1e": false,
+      "job_id": "612fcc87-aa8a-44f5-997f-9630f7929707",
+      "submitted_utc": "2026-12-25T02:24:35.862766+00:00",
+      "qir_sha256": "531dfc37182543fb2f69bd27b42248216d825e2d03ec104b4a237e3c82e277c7",
+      "qir_stats": {
+        "n_qubits": 32,
+        "n_bits": 32,
+        "n_gates": 2540,
+        "n_2qb_gates": 504,
+        "n_rzz": 504,
+        "n_cx": 0,
+        "depth": 360,
+        "depth_2qb": 120,
+        "qir_sha256": "531dfc37182543fb2f69bd27b42248216d825e2d03ec104b4a237e3c82e277c7",
+        "qir_bytes": 32552
+      },
+      "status": "QUEUED",
+      "ablation_role": "control_weak4_s",
+      "ablation_meta": {
+        "top4_ablated_s_orbs": [
+          5,
+          2,
+          9,
+          12
+        ],
+        "weak4_ablated_s_orbs": [
+          7,
+          13,
+          8,
+          15
+        ],
+        "top4_sum_abs_J": 5.617,
+        "weak4_sum_abs_J": 3.1754,
+        "n_edges_each": 56
+      }
+    },
+    "tb_36q_t2p5_s3_ablate_top4_mu3s": {
+      "key": "tb_36q_t2p5_s3_ablate_top4_mu3s",
+      "kind": "bridging_s_ablation",
+      "n_qubits": 36,
+      "n_sulfur": 16,
+      "t": 2.5,
+      "n_steps": 3,
+      "shots": 500,
+      "chi": 128,
+      "precision": 64,
+      "error_model_kind": "qsystem",
+      "backend_config_type": "SelenePlusConfig",
+      "backend_config_dump": {
+        "n_qubits": 36,
+        "type": "SelenePlusConfig",
+        "simulator": {
+          "type": "MatrixProductStateSimulator",
+          "seed": null,
+          "backend": "auto",
+          "precision": 64,
+          "chi": 128,
+          "truncation_fidelity": null,
+          "zero_threshold": null
+        },
+        "runtime": {
+          "type": "HeliosRuntime",
+          "seed": null
+        },
+        "error_model": {
+          "type": "QSystemErrorModel",
+          "seed": null,
+          "name": "alpha"
+        }
+      },
+      "device": "SelenePlus",
+      "real_hardware": false,
+      "is_helios1e": false,
+      "job_id": "0534e6aa-bc3d-4f32-8921-f5530592e687",
+      "submitted_utc": "2026-12-25T02:24:36.688897+00:00",
+      "qir_sha256": "5f46893fcf7552b552f5c850985702fcf6ff3e7360ec049cc0e3d892da43ffdd",
+      "qir_stats": {
+        "n_qubits": 36,
+        "n_bits": 36,
+        "n_gates": 3262,
+        "n_2qb_gates": 648,
+        "n_rzz": 648,
+        "n_cx": 0,
+        "depth": 514,
+        "depth_2qb": 171,
+        "qir_sha256": "5f46893fcf7552b552f5c850985702fcf6ff3e7360ec049cc0e3d892da43ffdd",
+        "qir_bytes": 41020
+      },
+      "status": "QUEUED",
+      "ablation_role": "ablate_top4_mu3s",
+      "ablation_meta": {
+        "top4_ablated_s_orbs": [
+          5,
+          2,
+          9,
+          12
+        ],
+        "weak4_ablated_s_orbs": [
+          7,
+          13,
+          8,
+          14
+        ],
+        "top4_sum_abs_J": 5.617,
+        "weak4_sum_abs_J": 3.048,
+        "n_edges_each": 72
+      }
+    },
+    "tb_36q_t2p5_s3_control_weak4_s": {
+      "key": "tb_36q_t2p5_s3_control_weak4_s",
+      "kind": "bridging_s_ablation",
+      "n_qubits": 36,
+      "n_sulfur": 16,
+      "t": 2.5,
+      "n_steps": 3,
+      "shots": 500,
+      "chi": 128,
+      "precision": 64,
+      "error_model_kind": "qsystem",
+      "backend_config_type": "SelenePlusConfig",
+      "backend_config_dump": {
+        "n_qubits": 36,
+        "type": "SelenePlusConfig",
+        "simulator": {
+          "type": "MatrixProductStateSimulator",
+          "seed": null,
+          "backend": "auto",
+          "precision": 64,
+          "chi": 128,
+          "truncation_fidelity": null,
+          "zero_threshold": null
+        },
+        "runtime": {
+          "type": "HeliosRuntime",
+          "seed": null
+        },
+        "error_model": {
+          "type": "QSystemErrorModel",
+          "seed": null,
+          "name": "alpha"
+        }
+      },
+      "device": "SelenePlus",
+      "real_hardware": false,
+      "is_helios1e": false,
+      "job_id": "24b49c20-fb15-4507-a929-3d067368b501",
+      "submitted_utc": "2026-12-25T02:24:37.439038+00:00",
+      "qir_sha256": "30d6eed77bbb1e6835854135106aa92d3418ed05ce1344279946727521fbf783",
+      "qir_stats": {
+        "n_qubits": 36,
+        "n_bits": 36,
+        "n_gates": 3262,
+        "n_2qb_gates": 648,
+        "n_rzz": 648,
+        "n_cx": 0,
+        "depth": 567,
+        "depth_2qb": 189,
+        "qir_sha256": "30d6eed77bbb1e6835854135106aa92d3418ed05ce1344279946727521fbf783",
+        "qir_bytes": 41020
+      },
+      "status": "QUEUED",
+      "ablation_role": "control_weak4_s",
+      "ablation_meta": {
+        "top4_ablated_s_orbs": [
+          5,
+          2,
+          9,
+          12
+        ],
+        "weak4_ablated_s_orbs": [
+          7,
+          13,
+          8,
+          14
+        ],
+        "top4_sum_abs_J": 5.617,
+        "weak4_sum_abs_J": 3.048,
+        "n_edges_each": 72
+      }
+    }
+  },
+  "updated_utc": "2026-12-25T02:59:35.329374+00:00"
+}

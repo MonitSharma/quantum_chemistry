@@ -23,11 +23,41 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import resource
 import sys
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 
 import numpy as np
+
+
+def _get_peak_rss_gib() -> float:
+    """Return peak RSS in GiB via Linux /proc/self/status VmHWM (fallback: getrusage)."""
+    try:
+        with open("/proc/self/status", "r", encoding="utf-8") as fh:
+            for line in fh:
+                if line.startswith("VmHWM:"):
+                    kb = int(line.split()[1])
+                    return kb / (1024.0 * 1024.0)
+    except OSError:
+        pass
+    ru = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    # Linux returns KiB; macOS returns bytes.
+    return ru / (1024.0 * 1024.0) if sys.platform.startswith("linux") else ru / (1024.0 ** 3)
+
+
+def _get_cur_rss_gib() -> float:
+    """Return current RSS in GiB via Linux /proc/self/status VmRSS."""
+    try:
+        with open("/proc/self/status", "r", encoding="utf-8") as fh:
+            for line in fh:
+                if line.startswith("VmRSS:"):
+                    kb = int(line.split()[1])
+                    return kb / (1024.0 * 1024.0)
+    except OSError:
+        pass
+    return _get_peak_rss_gib()
 
 ROOT = Path(__file__).resolve().parents[2]
 if not (ROOT / "results").exists():
@@ -187,6 +217,7 @@ def run_tdvp_benchmark(
     stack_gib: int,
     out_entry: dict,
     save_fn=None,
+    max_ram_gib: float = 42.0,
 ) -> dict:
     """Run pyblock2 complex SZ-conserving real-time TDVP (`td_dmrg`) across bond dimensions M."""
     import shutil
@@ -197,10 +228,25 @@ def run_tdvp_benchmark(
     edges = model["edges"]
     init_bits = model["init_bits"]
     n_up = sum(init_bits)
+    fe_sz_0 = [sum(1 if init_bits[q] else 0 for q in range(5 * f, 5 * f + 5)) - 2.5 for f in range(4)]
 
     results_by_m = out_entry.setdefault("tdvp", {})
     for M in bond_dims:
-        if str(M) in results_by_m:
+        if str(M) in results_by_m and len(results_by_m[str(M)].get("trajectory", [])) == len(times):
+            continue
+        cur_rss = _get_cur_rss_gib()
+        if cur_rss > max_ram_gib:
+            print(
+                f"    [SKIP TDVP {nq}q M={M}] current RSS {cur_rss:.2f} GiB > max_ram_gib {max_ram_gib:.1f}",
+                flush=True,
+            )
+            results_by_m[str(M)] = {
+                "bond_dim": M,
+                "skipped_reason": f"cur_rss_gib={cur_rss:.2f} > max_ram_gib={max_ram_gib:.1f}",
+                "trajectory": [],
+            }
+            if save_fn is not None:
+                save_fn()
             continue
         tmp = tempfile.mkdtemp(prefix=f"tdvp_{nq}q_M{M}_")
         t0 = time.time()
@@ -238,7 +284,7 @@ def run_tdvp_benchmark(
             e_pin = float(np.real(drv.expectation(ket0, mpo_pin, ket0, iprint=0)))
             assert abs(e_pin + float(nq)) < 1e-10, f"Product state pin failed: {e_pin} vs {-nq}"
 
-            # Site Sz MPOs for the 4 Fe centers
+            # Site Sz MPOs for the 4 Fe centers (+ total sulfur Sz MPO when nq > 20)
             fe_mpos = []
             for f in range(4):
                 bf = drv.expr_builder()
@@ -246,6 +292,13 @@ def run_tdvp_benchmark(
                     bf.add_term("cd", [q, q], 0.5)
                     bf.add_term("CD", [q, q], -0.5)
                 fe_mpos.append(drv.get_mpo(bf.finalize(), iprint=0))
+            s_mpo = None
+            if nq > 20:
+                bs_tot = drv.expr_builder()
+                for q in range(20, nq):
+                    bs_tot.add_term("cd", [q, q], 0.5)
+                    bs_tot.add_term("CD", [q, q], -0.5)
+                s_mpo = drv.get_mpo(bs_tot.finalize(), iprint=0)
 
             # Multi-pair 2nd-order complex-factored Global Subspace Expansion (GSE) seed:
             # (1 + (1-i)/2 * dt_pair * H)(1 - (1+i)/2 * dt_pair * H) = 1 - i*dt_pair*H - 0.5*dt_pair^2*H^2 + O(dt^3).
@@ -278,6 +331,22 @@ def run_tdvp_benchmark(
             t_cur = n_pairs * dt_pair
 
             traj = []
+            results_by_m[str(M)] = {
+                "bond_dim": M,
+                "status": "running",
+                "started_utc": datetime.now(timezone.utc).isoformat(),
+                "dt": dt,
+                "threads": threads,
+                "stack_gib": stack_gib,
+                "gse_pairs": n_pairs,
+                "gse_dt_pair": dt_pair,
+                "wall_s": 0.0,
+                "peak_rss_gib": round(_get_peak_rss_gib(), 3),
+                "trajectory": traj,
+            }
+            if save_fn is not None:
+                save_fn()
+
             for t_tgt in times:
                 rem = t_tgt - t_cur
                 n_sub = max(0, int(round(rem / dt)))
@@ -290,30 +359,69 @@ def run_tdvp_benchmark(
                     )
                     t_cur += n_sub * step_dt
                 fe_sz = [round(float(np.real(drv.expectation(ket, fm, ket, iprint=0))), 6) for fm in fe_mpos]
+                s_sz = float(np.real(drv.expectation(ket, s_mpo, ket, iprint=0))) if s_mpo is not None else 0.0
                 ent = drv.get_bipartite_entanglement(ket)
+                ent_list = [round(float(x), 5) for x in ent]
                 s_cut_mid = float(ent[9]) if len(ent) > 9 else float(max(ent))
                 s_cut_max = float(max(ent)) if len(ent) else 0.0
+                peak_rss = _get_peak_rss_gib()
+                cur_rss = _get_cur_rss_gib()
                 traj.append({
                     "t": round(t_cur, 4),
                     "fe_sz": fe_sz,
+                    "sulfur_sz_sum": round(s_sz, 6),
+                    "total_sz": round(sum(fe_sz) + s_sz, 6),
+                    "two_time_fe_sz_corr": [[round(fe_sz[a] * fe_sz_0[b], 6) for b in range(4)] for a in range(4)],
                     "s_cut_fe12_fe34": round(s_cut_mid, 5),
                     "s_cut_max": round(s_cut_max, 5),
+                    "s_cut_max_bond_idx": int(np.argmax(ent)) if len(ent) else -1,
+                    "ent_profile": ent_list,
                     "elapsed_s": round(time.time() - t0, 2),
+                    "cur_rss_gib": round(cur_rss, 3),
+                    "peak_rss_gib": round(peak_rss, 3),
                 })
+                results_by_m[str(M)]["wall_s"] = round(time.time() - t0, 2)
+                results_by_m[str(M)]["peak_rss_gib"] = round(peak_rss, 3)
                 print(
-                    f"    [TDVP {nq}q M={M:3d} t={t_cur:4.2f}] Fe_Sz={fe_sz} | S_mid={s_cut_mid:.3f} S_max={s_cut_max:.3f} | {time.time()-t0:.1f}s",
+                    f"    [TDVP {nq}q M={M:4d} t={t_cur:4.2f}] Fe_Sz={fe_sz} | tot_Sz={sum(fe_sz)+s_sz:+.2e} | "
+                    f"S_mid={s_cut_mid:.3f} S_max={s_cut_max:.3f} | RSS={cur_rss:.2f}/{peak_rss:.2f}G | {time.time()-t0:.1f}s",
                     flush=True,
                 )
-            results_by_m[str(M)] = {
-                "bond_dim": M,
-                "wall_s": round(time.time() - t0, 2),
-                "trajectory": traj,
-            }
+                if save_fn is not None:
+                    save_fn()
+            results_by_m[str(M)]["status"] = "completed"
+            results_by_m[str(M)]["completed_utc"] = datetime.now(timezone.utc).isoformat()
+            results_by_m[str(M)]["wall_s"] = round(time.time() - t0, 2)
+            results_by_m[str(M)]["peak_rss_gib"] = round(_get_peak_rss_gib(), 3)
             if save_fn is not None:
                 save_fn()
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
     return results_by_m
+
+
+def _compute_bond_drifts(entry: dict) -> dict:
+    """Compute observable drift between consecutive completed bond dimensions (e.g., 256->512, 512->1024)."""
+    tdvp = entry.get("tdvp", {})
+    ms = sorted(int(k) for k, v in tdvp.items() if v.get("trajectory"))
+    drifts = {}
+    for m_lo, m_hi in zip(ms[:-1], ms[1:]):
+        t_lo = {round(p["t"], 2): p for p in tdvp[str(m_lo)]["trajectory"]}
+        t_hi = {round(p["t"], 2): p for p in tdvp[str(m_hi)]["trajectory"]}
+        rows = []
+        for tk in sorted(set(t_lo) & set(t_hi)):
+            d = np.abs(np.array(t_hi[tk]["fe_sz"]) - np.array(t_lo[tk]["fe_sz"]))
+            rows.append({
+                "t": tk,
+                "mae_fe_sz": round(float(np.mean(d)), 6),
+                "max_abs_fe_sz": round(float(np.max(d)), 6),
+                "delta_s_cut_max": round(float(t_hi[tk]["s_cut_max"] - t_lo[tk]["s_cut_max"]), 5),
+                "s_cut_max_lo": t_lo[tk]["s_cut_max"],
+                "s_cut_max_hi": t_hi[tk]["s_cut_max"],
+            })
+        if rows:
+            drifts[f"{m_lo}->{m_hi}"] = rows
+    return drifts
 
 
 def main() -> int:
@@ -325,6 +433,8 @@ def main() -> int:
     ap.add_argument("--dt", type=float, default=0.05)
     ap.add_argument("--threads", type=int, default=8)
     ap.add_argument("--stack-gib", type=int, default=16)
+    ap.add_argument("--max-ram-gib", type=float, default=42.0)
+    ap.add_argument("--resume-from", default="", help="Optional v2 JSON path to seed completed M<=256 results into v3 output.")
     ap.add_argument("--params-path", default=str(ROOT / "results/fe4s4_swarm/p2b_circuit_params.npz"))
     ap.add_argument("--out-json", default=str(ROOT / "results/track_b_spin_dynamics/spin_ligand_scaling_design.json"))
     args = ap.parse_args()
@@ -332,12 +442,33 @@ def main() -> int:
     params_path = Path(args.params_path)
     out_path = Path(args.out_json)
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out = json.loads(out_path.read_text(encoding="utf-8")) if out_path.exists() and args.mode == "tdvp" else {
-        "mode": args.mode, "params_sha256": EXPECTED_PARAMS_SHA, "models": {}
-    }
+    if out_path.exists() and args.mode == "tdvp":
+        out = json.loads(out_path.read_text(encoding="utf-8"))
+    elif args.resume_from and Path(args.resume_from).exists():
+        out = json.loads(Path(args.resume_from).read_text(encoding="utf-8"))
+        out["schema"] = "track-b-fe4s4-spin-ligand-tdvp/3"
+        out["seeded_from"] = str(args.resume_from)
+        out["updated_utc"] = datetime.now(timezone.utc).isoformat()
+        for mk, mv in out.get("models", {}).items():
+            for bk, bv in mv.get("tdvp", {}).items():
+                bv.setdefault("source", "seeded_from_v2")
+    else:
+        out = {
+            "mode": args.mode,
+            "schema": "track-b-fe4s4-spin-ligand-tdvp/3" if args.mode == "tdvp" else "track-b-design/1",
+            "params_sha256": EXPECTED_PARAMS_SHA,
+            "created_utc": datetime.now(timezone.utc).isoformat(),
+            "models": {},
+        }
 
     def save_now():
-        out_path.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
+        out["updated_utc"] = datetime.now(timezone.utc).isoformat()
+        for _mk, _mv in out.get("models", {}).items():
+            if _mv.get("tdvp"):
+                _mv["bond_dim_drifts"] = _compute_bond_drifts(_mv)
+        tmp_p = out_path.with_suffix(".json.tmp")
+        tmp_p.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
+        tmp_p.replace(out_path)
 
     print("=== [4Fe-4S] Ab-Initio Fe-3d + Bridging-Sulfur Scaling (20q -> 36q) ===", flush=True)
     for ns in args.sulfur_counts:
@@ -369,7 +500,7 @@ def main() -> int:
         )
         save_now()
         if args.mode == "tdvp":
-            if ns == 0:
+            if ns == 0 and "exact_krylov_compressed_24edges" not in entry:
                 # Exact Krylov reference on 20q compressed graph for direct TDVP parity verification!
                 from scipy.sparse.linalg import expm_multiply
                 from exact_20q_fe4s4_spin_quench import build_heisenberg_sparse, enumerate_sector_basis, site_observables
@@ -390,7 +521,10 @@ def main() -> int:
                 entry["exact_krylov_compressed_24edges"] = ex_traj
                 print(f"    [EXACT 20q compressed] t={args.times[-1]} Fe_Sz={ex_traj[-1]['fe_sz']}", flush=True)
                 save_now()
-            run_tdvp_benchmark(model, args.times, args.bond_dims, args.dt, args.threads, args.stack_gib, entry, save_fn=save_now)
+            run_tdvp_benchmark(
+                model, args.times, args.bond_dims, args.dt, args.threads, args.stack_gib,
+                entry, save_fn=save_now, max_ram_gib=args.max_ram_gib,
+            )
 
     save_now()
     print(f"\nSaved -> {out_path}", flush=True)

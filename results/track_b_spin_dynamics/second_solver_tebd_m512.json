@@ -1,0 +1,233 @@
+{
+  "schema": "track-b-independent-tebd-solver/1",
+  "method": "U(1) Sz-conserving Swap-Network MPS TEBD (pure NumPy/SciPy, independent of pyblock2)",
+  "params_sha256": "113007e155401814ace8a9ac5757a1ea68fd8aec1a6a56638b113f7991720a52",
+  "created_utc": "2026-12-25T03:00:04.614740+00:00",
+  "models": {
+    "32q": {
+      "n_qubits": 32,
+      "n_edges": 72,
+      "tebd_2nd_order": {
+        "512": {
+          "n_qubits": 32,
+          "bond_dim": 512,
+          "dt": 0.1,
+          "order": 2,
+          "wall_s": 2584.19,
+          "peak_rss_gib": 0.135,
+          "trajectory": [
+            {
+              "t": 0.8,
+              "fe_sz": [
+                0.326623,
+                2.053936,
+                -0.122697,
+                -1.907253
+              ],
+              "total_sz": -0.0,
+              "trunc_err_sum": 3e-06,
+              "max_chi_seen": 512,
+              "elapsed_s": 537.7,
+              "peak_rss_gib": 0.125,
+              "s_cut_fe12_fe34": 1.71891,
+              "s_cut_max": 2.53105
+            },
+            {
+              "t": 1.6,
+              "fe_sz": [
+                -0.067926,
+                1.16899,
+                0.593252,
+                -0.592318
+              ],
+              "total_sz": -0.0,
+              "trunc_err_sum": 0.001981,
+              "max_chi_seen": 512,
+              "elapsed_s": 1040.17,
+              "peak_rss_gib": 0.132,
+              "s_cut_fe12_fe34": 2.99195,
+              "s_cut_max": 4.09536
+            },
+            {
+              "t": 2.5,
+              "fe_sz": [
+                -0.449511,
+                0.608028,
+                0.947567,
+                0.55111
+              ],
+              "total_sz": 0.0,
+              "trunc_err_sum": 0.014507,
+              "max_chi_seen": 512,
+              "elapsed_s": 1608.15,
+              "peak_rss_gib": 0.134,
+              "s_cut_fe12_fe34": 3.36117,
+              "s_cut_max": 4.07206
+            },
+            {
+              "t": 4.0,
+              "fe_sz": [
+                -0.506464,
+                0.965729,
+                0.235801,
+                0.178231
+              ],
+              "total_sz": 0.0,
+              "trunc_err_sum": 0.089198,
+              "max_chi_seen": 512,
+              "elapsed_s": 2559.36,
+              "peak_rss_gib": 0.135,
+              "s_cut_fe12_fe34": 3.46961,
+              "s_cut_max": 5.19977
+            }
+          ]
+        }
+      },
+      "tebd_vs_tdvp_v2_m256": {
+        "512": [
+          {
+            "t": 0.8,
+            "mae_tebd_vs_tdvp256": 0.00046,
+            "max_diff_tebd_vs_tdvp256": 0.000965,
+            "s_max_tebd": 2.53105,
+            "s_max_tdvp256": 2.53326
+          },
+          {
+            "t": 1.6,
+            "mae_tebd_vs_tdvp256": 0.002443,
+            "max_diff_tebd_vs_tdvp256": 0.003271,
+            "s_max_tebd": 4.09536,
+            "s_max_tdvp256": 4.06544
+          },
+          {
+            "t": 2.5,
+            "mae_tebd_vs_tdvp256": 0.007939,
+            "max_diff_tebd_vs_tdvp256": 0.022451,
+            "s_max_tebd": 4.07206,
+            "s_max_tdvp256": 3.98158
+          },
+          {
+            "t": 4.0,
+            "mae_tebd_vs_tdvp256": 0.077675,
+            "max_diff_tebd_vs_tdvp256": 0.161018,
+            "s_max_tebd": 5.19977,
+            "s_max_tdvp256": 4.96554
+          }
+        ]
+      }
+    },
+    "36q": {
+      "n_qubits": 36,
+      "n_edges": 88,
+      "tebd_2nd_order": {
+        "512": {
+          "n_qubits": 36,
+          "bond_dim": 512,
+          "dt": 0.1,
+          "order": 2,
+          "wall_s": 3775.42,
+          "peak_rss_gib": 0.142,
+          "trajectory": [
+            {
+              "t": 0.8,
+              "fe_sz": [
+                0.327783,
+                2.055199,
+                -0.240914,
+                -1.885665
+              ],
+              "total_sz": -0.0,
+              "trunc_err_sum": 9.8e-05,
+              "max_chi_seen": 512,
+              "elapsed_s": 748.85,
+              "peak_rss_gib": 0.136,
+              "s_cut_fe12_fe34": 1.72944,
+              "s_cut_max": 2.9566
+            },
+            {
+              "t": 1.6,
+              "fe_sz": [
+                -0.049266,
+                1.211595,
+                0.222296,
+                -0.566314
+              ],
+              "total_sz": 0.0,
+              "trunc_err_sum": 0.013018,
+              "max_chi_seen": 512,
+              "elapsed_s": 1518.25,
+              "peak_rss_gib": 0.14,
+              "s_cut_fe12_fe34": 2.93927,
+              "s_cut_max": 4.66176
+            },
+            {
+              "t": 2.5,
+              "fe_sz": [
+                -0.384533,
+                0.779739,
+                0.416314,
+                0.519356
+              ],
+              "total_sz": 0.0,
+              "trunc_err_sum": 0.090395,
+              "max_chi_seen": 512,
+              "elapsed_s": 2340.78,
+              "peak_rss_gib": 0.141,
+              "s_cut_fe12_fe34": 3.2609,
+              "s_cut_max": 3.76094
+            },
+            {
+              "t": 4.0,
+              "fe_sz": [
+                -0.35108,
+                1.498252,
+                0.160918,
+                0.023373
+              ],
+              "total_sz": 0.0,
+              "trunc_err_sum": 0.414919,
+              "max_chi_seen": 512,
+              "elapsed_s": 3744.97,
+              "peak_rss_gib": 0.142,
+              "s_cut_fe12_fe34": 3.38787,
+              "s_cut_max": 5.40119
+            }
+          ]
+        }
+      },
+      "tebd_vs_tdvp_v2_m256": {
+        "512": [
+          {
+            "t": 0.8,
+            "mae_tebd_vs_tdvp256": 0.000336,
+            "max_diff_tebd_vs_tdvp256": 0.000487,
+            "s_max_tebd": 2.9566,
+            "s_max_tdvp256": 2.95467
+          },
+          {
+            "t": 1.6,
+            "mae_tebd_vs_tdvp256": 0.017289,
+            "max_diff_tebd_vs_tdvp256": 0.046297,
+            "s_max_tebd": 4.66176,
+            "s_max_tdvp256": 4.49679
+          },
+          {
+            "t": 2.5,
+            "mae_tebd_vs_tdvp256": 0.059148,
+            "max_diff_tebd_vs_tdvp256": 0.177515,
+            "s_max_tebd": 3.76094,
+            "s_max_tdvp256": 3.68266
+          },
+          {
+            "t": 4.0,
+            "mae_tebd_vs_tdvp256": 0.139551,
+            "max_diff_tebd_vs_tdvp256": 0.318913,
+            "s_max_tebd": 5.40119,
+            "s_max_tdvp256": 4.95703
+          }
+        ]
+      }
+    }
+  },
+  "updated_utc": "2026-12-25T04:46:04.272405+00:00"
+}
