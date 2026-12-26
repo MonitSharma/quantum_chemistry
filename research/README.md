@@ -11,11 +11,14 @@ directories stay at their original paths.
 | [2Fe–2S] | CAS(30e,20o) | 2.4×10⁸ | −116.60560912042881 Eh exact FCI; deployable COO+Helios-2E singlet −116.60558238 Eh (+26.74 µEh); real `Helios-1` `40q` `5.68σ` phase | [2fe2s/README.md](2fe2s/README.md) |
 | [4Fe–4S] | CAS(54e,36o) | 8.9×10¹⁵ | −327.24004449 Eh (`12_34 M=3000`); **`20M all-strings E_P=−327.240420`**; **`Helios-1 20M −327.236211 / −327.239355`** (`3/3` shuffles; `12M` `10/10`) | [4fe4s/README.md](4fe4s/README.md) |
 
-Start with the [**Manuscript Draft (`MANUSCRIPT.md`)**](../docs/manuscript/MANUSCRIPT.md),
+Start with the [**Preprint PDF (`paper.pdf`)**](../docs/manuscript/paper.pdf) ([LaTeX source](../docs/manuscript/paper.tex)),
+**project webpage** (<https://monitsharma.github.io/portfolio/work/quantum-chemistry/>),
+[**Manuscript (`MANUSCRIPT.md`)**](../docs/manuscript/MANUSCRIPT.md),
 [**Supplementary Info (`SUPPLEMENTARY_INFO.md`)**](../docs/manuscript/SUPPLEMENTARY_INFO.md),
-[**`[4Fe-4S]` QAT Packet**](../docs/submissions/4fe4s_qat_packet.md),
-[**Complete 2026 Research Report**](RESEARCH_REPORT_2026.md), and
-[Literature & Falsification Ledger](QUANTUM_COMPETITION.md).
+[**`[4Fe–4S]` QAT Packet**](../docs/submissions/4fe4s_qat_packet.md),
+[**Complete 2026 Research Report**](RESEARCH_REPORT_2026.md),
+[Literature & Falsification Ledger](QUANTUM_COMPETITION.md), and the four publication figures
+([Fig. 1](figures/fig1_portfolio_overview.png) · [Fig. 2](figures/fig2_fe4s4_72q_spsci.png) · [Fig. 3](figures/fig3_fe4s4_dynamics_20q36q.png) · [Fig. 4](figures/fig4_n2_hybrid_and_early_ftqc.png)).
 **Permanent Real `Helios-1` Cap (`zero_new_helios1_audit.json`, `PASS`):** `30` completed jobs = **`5,073.44 HQC`** (`0` new real `Helios-1` HQC).
 Historical context lives in the [4 November 2026 classical closeout](CHECKPOINT_20261104.md) and the
 [8 October checkpoint](CHECKPOINT_20261008.md).
@@ -34,7 +37,8 @@ Every programme folder has the same documents:
 
 2Fe–2S is the calibration system: its full-space vector is the ground truth used to measure
 sampling and selected-CI methods. N₂ tests geometry-wide accuracy against the tracker's HCI and
-HI-VQE entries. 4Fe–4S is the frontier system, where classical baselines are still being built.
+HI-VQE entries. 4Fe–4S is the flagship system, with verified `M=3000` SU(2) DMRG, bipartite-cut
+Givens EMO-DMRG, real `Helios-1` `12M`/`20M` SPSCI, and `20q–36q` `M=512` spin-ligand dynamics.
 
 The published quantum and hybrid results on all three Hamiltonians, with who reported them and
 how far our retained results sit from them, are in [QUANTUM_COMPETITION.md](QUANTUM_COMPETITION.md).

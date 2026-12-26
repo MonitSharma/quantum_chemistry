@@ -1,6 +1,8 @@
 # Quantum programme: where we are and what comes next
 
-Last updated **25 December 2026 (Singapore time)**.
+Last updated **26 December 2026 (Singapore time)**.
+
+**Preprint PDF:** [`docs/manuscript/paper.pdf`](../docs/manuscript/paper.pdf) ([LaTeX source](../docs/manuscript/paper.tex)) · **Project webpage:** <https://monitsharma.github.io/portfolio/work/quantum-chemistry/>
 
 ## 25 December 2026: Final Certified Synthesis (`0` New Real `Helios-1` HQC)
 
@@ -42,7 +44,7 @@ All planned 40q, 56q, and 72q **Quantinuum `Helios-2E` emulator** suites (`4,620
   - **M1 Publishable BS-SQD Attribution & No-Go Manuscript:** Full-pool `K=512..2048` (`d=4.19M`, `21/21` states replayed): `REC` (`52.11 mEh`) ≈ bit-shuffled `REC_SHUF` (`52.17 ± 1.75 mEh`) vs zero-sample PT2 `H` (`128.23 mEh`, `-327.209148 Eh`); [`BS_SQD_ATTRIBUTION_AND_NO_GO_MANUSCRIPT.md`](4fe4s/hybrid/BS_SQD_ATTRIBUTION_AND_NO_GO_MANUSCRIPT.md), cert: [`4fe4s_m1_bs_sqd_attribution_CERT.md`](../results/audits/4fe4s_m1_bs_sqd_attribution_CERT.md).
   - **M2b Unbiased 3-Root SA-DMRG Spin-Basin Audit:** Formally resolves the provisional spin-basin ordering — all 3 lowest singlets (`0 / +14.40 / +15.15 mEh`, `max|<i|j>| = 6.66e-16`, `max|<S²>| = 1.83e-13`) lie unambiguously in **`Fe1–Fe2 | Fe3–Fe4`** ([`MILESTONE2B_SPIN_BASIN_AUDIT_REPORT.md`](4fe4s/MILESTONE2B_SPIN_BASIN_AUDIT_REPORT.md), cert: [`4fe4s_m2b_spin_basin_CERT.md`](../results/audits/4fe4s_m2b_spin_basin_CERT.md)).
   - **M2c COO+PT2 (`d=10.24M`) & M3a 72q `Helios-2E`:** `10×–16×` COO compression over P2b (`4fe4s_m2c_coo_pt2_CERT.md`), and 72q `Helios-2E` under `QSystemErrorModel` achieves **`74.0%` `(27,27)` sector survival (`7,872×` higher than `ibm_kingston`)**, recovers exact `Fe1–Fe2|Fe3–Fe4`, and crushes bit-shuffled noise by `+853.6 mEh` at `K=512` (`4fe4s_m3a_helios2e_72q_CERT.md`, `4fe4s_m3a_sci_replay_CERT.md`).
-  - **Unattended SMU continuation:** Balanced-fragment `12_34` SU(2) DMRG (`M=1000` replayed `-327.233568 Eh`, `-1.89 mEh` below polished P2b `M=1000` and `-3.09 mEh` below Lane A `M=1000`) is running `M=2000 → M=3000` (`PID 393929`, already `-327.238060 Eh` on Sweep 3) alongside `M2a` (`P2b M=2000` replay + 2-RDM) and `M3b` controls.
+  - **Historical SMU continuation (subsequently completed 30 November):** Balanced-fragment `12_34` SU(2) DMRG (`M=1000` replayed `-327.233568 Eh`, `-1.89 mEh` below polished P2b `M=1000` and `-3.09 mEh` below Lane A `M=1000`) completed `M=2000 → M=3000` at **`-327.24004449 Eh`** (certified 30 Nov, `4fe4s_m3c_flagship_12_34_m3000_CERT.md`).
 
 ---
 

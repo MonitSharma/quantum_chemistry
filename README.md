@@ -1,15 +1,18 @@
-# Quantum chemistry benchmark programmes
+# Ground States and Spin Dynamics of `[2Fe–2S]`, `N₂`, and `[4Fe–4S]`
 
-Classical reference calculations for three strongly correlated benchmarks tracked by the
+Variational classical benchmarks, controlled hybrid causal attribution, and real Quantinuum `Helios-1` trapped-ion experiments across the three strongly correlated electronic-structure systems tracked by the
 [Quantum Advantage Tracker](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io)
-(QAT): the N₂ dissociation curve, the [2Fe–2S] cluster and the [4Fe–4S] cubane. Each programme
-asks what a classical method can certify on the tracker's own Hamiltonian, so that any quantum or
-hybrid result is judged against a matched, replayable classical baseline. Energies are in
-hartree (Eh); lower is better.
+(QAT): **`[2Fe–2S]`** (40q), **`N₂`** across nine bond lengths (56q), and **`[4Fe–4S]`** (72q). Every headline number is replayed independently from a retained wavefunction or deduplicated hardware record and verified against matched classical controls. Energies are in hartree (Eh); lower is better.
 
-| Programme | Active space | Best project result | Against the tracker | State (25 December 2026 — 8 new audits passed, `0` new real `Helios-1` HQC) |
+> **Preprint PDF (13 pages):** [**`docs/manuscript/paper.pdf`**](docs/manuscript/paper.pdf) ([LaTeX source](docs/manuscript/paper.tex) · [BibTeX](docs/manuscript/references.bib))  
+> **Project Webpage:** <https://monitsharma.github.io/portfolio/work/quantum-chemistry/>  
+> **Key Packages:** [`MANUSCRIPT.md`](docs/manuscript/MANUSCRIPT.md) · [`SUPPLEMENTARY_INFO.md`](docs/manuscript/SUPPLEMENTARY_INFO.md) · [`[4Fe–4S]` QAT Submission Packet](docs/submissions/4fe4s_qat_packet.md) · [2026 Research Report](research/RESEARCH_REPORT_2026.md) · [Literature & Falsification Ledger](research/QUANTUM_COMPETITION.md) · [Audit Certificates (`results/audits/`)](results/audits/)
+
+![Three-system QAT electronic-structure benchmark portfolio](research/figures/fig1_portfolio_overview.png)
+
+| Programme | Active space | Best project result | Against the tracker | State (26 December 2026 — all 8/8 audits passed, `0` new real `Helios-1` HQC) |
 |---|---|---|---|---|
-| [N₂, cc-pVDZ, nine bond lengths](research/n2/README.md) | CAS(14e,28o) | SU(2) DMRG `M=5000–6000`; deployable **`D=9.5M` hybrid** (`max_open=12`) | DMRG **9.5–18.8 µEh below HCI**; **`D=9.5M` hybrid `-30.65` to `-115.27 µEh` below HI-VQE on 4/4 anchors** (`\|X_Q\|≤0.008 µEh`) | **PASS (`n2_high_d_hybrid_CERT`, `n2_early_ftqc_helios1e_CERT`):** 9/9 curve + `D=9.5M` + `37` `Helios-1SC` quotes (`7,702 HQC`) |
+| [N₂, cc-pVDZ, nine bond lengths](research/n2/README.md) | CAS(14e,28o) | SU(2) DMRG `M=5000–6000`; deployable **`D=9.5M` hybrid** (`max_open=12`) | DMRG **9.5–18.8 µEh below HCI**; **`D=9.5M` hybrid `-30.7` to `-115.3 µEh` below HI-VQE on 4/4 anchors** (`\|X_Q\|≤0.008 µEh`) | **PASS (`n2_high_d_hybrid_CERT`, `n2_early_ftqc_helios1e_CERT`):** 9/9 curve + `D=9.5M` + `37` `Helios-1SC` quotes (`7,702 HQC`) |
 | [2Fe–2S](research/2fe2s/README.md) | CAS(30e,20o) | Full-space Davidson **−116.60560912 Eh**; deployable COO+`Helios-2E` singlet **−116.60558238 Eh** (`10.0M` dets, `+26.74 µEh`) | Deployable hybrid **0.157 mEh below HCI**, **0.803 mEh below HI-VQE**, **1.618 mEh below BS-SQD** | **Verified + Track A2 `40q` `5.68σ` real `Helios-1` phase interference** (`317.90 HQC`, within permanent cap) |
 | [4Fe–4S](research/4fe4s/README.md) | CAS(54e,36o) | `12_34` SU(2) DMRG `M=3000` **−327.24004449 Eh**; **`20M` `all-strings` `E_P=−327.240420 Eh`**; **`Helios-1` `20M` `−327.236211 / −327.239355 Eh`** | DMRG **65.0 mEh below TrimCI**; `Helios-1 20M` **`−1.135 mEh` vs IBM/RIKEN, `−2.495 mEh` vs PrOSCI `3M`, `+40 µEh` vs IBM/RIKEN `D=4000` DMRG** | **ALL 8/8 PASS:** `20M` 6/6 (`dE≤4.04e-12`), Givens EMO `M=1000 v2`, `TDVP v3 M=512` `32q/36q` (`S_max=5.533`), `[[74,72,2]]` diag |
 
@@ -19,9 +22,10 @@ The research team ran the checks reported in this table on the SMU server. Each 
 recomputed from the written integrals; every replay above agrees with the source to better than
 10⁻¹² Eh. None of these finite-M or finite-space energies is a converged ground-state limit.
 
-**Start here:** [**Manuscript Draft (`MANUSCRIPT.md`)**](docs/manuscript/MANUSCRIPT.md) ·
+**Start here:** [**Preprint PDF (`paper.pdf`)**](docs/manuscript/paper.pdf) ·
+[**Manuscript (`MANUSCRIPT.md`)**](docs/manuscript/MANUSCRIPT.md) ·
 [**Supplementary Information (`SUPPLEMENTARY_INFO.md`)**](docs/manuscript/SUPPLEMENTARY_INFO.md) ·
-[**`[4Fe-4S]` QAT Submission Packet**](docs/submissions/4fe4s_qat_packet.md) ·
+[**`[4Fe–4S]` QAT Submission Packet**](docs/submissions/4fe4s_qat_packet.md) ·
 [**Complete 2026 Research Report**](research/RESEARCH_REPORT_2026.md) ·
 [Phase-2 Quantum Tracks Roadmap](research/QUANTUM_TRACKS_ROADMAP.md) ·
 [Literature & Falsification Ledger](research/QUANTUM_COMPETITION.md) ·
@@ -46,10 +50,16 @@ recomputed from the written integrals; every replay above agrees with the source
 Switching from canonical to D2h natural orbitals and pushing to M = 5000–6000 (with direct QAT-rotated
 integrals on 0.80–1.00 Å achieving `≤ 2.66e-15 Eh` tensor equivalence) moved all nine geometries to
 **9.5–18.8 µEh below QAT HCI** and **64.7–281.0 µEh below QAT HI-VQE**, verified by the project
-([`n2_m2_full_9geoms_CERT.md`](results/audits/n2_m2_full_9geoms_CERT.md)). All 9/9 WP0.1 oracle teachers
-and all 9/9 56-qubit `Helios-2E` hybrid VGSQD + D2h-COO + mixed-estimator benchmarks (`0` real QPU) are
-also verified by the project. [Programme page](research/n2/README.md) ·
-[High-M report](research/n2/MILESTONE2_HIGH_M_REPORT.md) · [Helios-2E VGSQD](research/n2/MILESTONE4_HELIOS2E_VGSQD_QRE_REPORT.md)
+([`n2_m2_full_9geoms_CERT.md`](results/audits/n2_m2_full_9geoms_CERT.md)). Lifting the open-shell
+truncation cap from `n_open = 8` to `12` at **`D = 9.5M`** places our deployable spin-complete hybrid
+strictly below QAT HI-VQE on all **4/4 primary anchors** (`−30.7` to `−115.3 µEh`; honest null
+`|X_Q| ≤ 0.008 µEh`, [`n2_high_d_hybrid_CERT.md`](results/audits/n2_high_d_hybrid_CERT.md)). On
+real Dec 2 `Helios-1` stretched `N₂` (`R = 2.00 Å`), `[[4,2,2]]×2 + N_L = 2` crosses over to beat
+physical `4q` past **`B* = 196.4 HQC`**; a verified **37-circuit `Helios-1SC` blueprint** (`7,702 HQC`)
+covers multi-`R`, mid-circuit flagged checks, Iceberg `[[8,6,2]]` `CAS(6e,6o)`, and a `56q` phase witness
+([`n2_early_ftqc_helios1e_CERT.md`](results/audits/n2_early_ftqc_helios1e_CERT.md)).
+[Programme page](research/n2/README.md) ·
+[High-M report](research/n2/MILESTONE2_HIGH_M_REPORT.md) · [Track C early-FTQC](research/n2/quantum/TRACK_C_EARLY_FTQC_REPORT.md) · [Helios-2E VGSQD](research/n2/MILESTONE4_HELIOS2E_VGSQD_QRE_REPORT.md)
 
 ## 2Fe–2S
 
@@ -90,26 +100,33 @@ completes `4/4` `TDVP v3 M=512` for both `32q` (`S_max = 5.298`) and `36q` (**`S
 
 | Path | Contents |
 |---|---|
-| [`research/`](research/README.md) | One folder per programme: README, STATUS, RESULTS, METHODS, PLAN, HISTORY, REPRODUCE, figures |
+| [`docs/manuscript/`](docs/manuscript/) | Compiled 13-page Zenodo preprint (`paper.pdf`, `paper.tex`, `references.bib`), `MANUSCRIPT.md`, and `SUPPLEMENTARY_INFO.md` |
+| [`docs/submissions/`](docs/submissions/) | Turnkey QAT tracker submission packet (`4fe4s_qat_packet.md`) |
+| [`research/`](research/README.md) | One folder per programme (`2fe2s`, `n2`, `4fe4s`), publication figures (`research/figures/`), and synthesis reports |
+| [`results/audits/`](results/audits/) | 28 independent audit certificates (`*_CERT.{json,md}` and `zero_new_helios1_audit.json`) |
 | [`results/project_state/CANONICAL_STATUS.json`](results/project_state/CANONICAL_STATUS.json) | The authoritative ledger of project results, references and provenance |
 | [`results/server_campaigns_20261006/`](results/server_campaigns_20261006/README.md) | Records of the 6–7 October server campaigns |
+| [`scripts/plotting/generate_publication_figures.py`](scripts/plotting/generate_publication_figures.py) | Reproducible generator for publication Figs. 1–4 (`PNG`/`PDF`/`SVG`) |
 | [`scripts/server/`](scripts/server/) | Resumable nohup workers, replays and launchers for the SMU server |
 | [`scripts/reporting/`](scripts/reporting/) | Ledger harvest, figure builders and page generators |
 | [`chemistry/`](chemistry/), [`methods/`](methods/README.md) | Shared scientific implementations |
 | [`benchmarks/`](benchmarks/) | Tracker Hamiltonians and reference values with hashes |
 
-Rebuild the figures with `python scripts/reporting/build_programme_figures.py` (matplotlib) and
-the status pages with `python scripts/reporting/build_system_pages.py` and
-`python scripts/certification/generate_readme.py`. Server work follows the
-[access guide](docs/server/SMU_SERVER_ACCESS.md) and [agent instructions](AGENTS.md).
+Rebuild publication Figs. 1–4 with `python scripts/plotting/generate_publication_figures.py`, the
+programme figures with `python scripts/reporting/build_programme_figures.py`, and the status pages
+with `python scripts/reporting/build_system_pages.py` and `python scripts/certification/generate_readme.py`.
+Compile the preprint PDF with `tectonic -X compile docs/manuscript/paper.tex`. Server work follows
+the [access guide](docs/server/SMU_SERVER_ACCESS.md) and [agent instructions](AGENTS.md).
 
 ## Cite this repository
 
-Please cite Monit Sharma and Hoong Chuin Lau when using the software, methods, or benchmark results for N₂, [2Fe–2S], or [4Fe–4S]. Include the commit you used so readers can recover the same version.
+> Sharma, M., & Lau, H. C. (2026). *Ground States and Spin Dynamics of [2Fe–2S], N₂, and [4Fe–4S]: Variational Benchmarks and Trapped-Ion Experiments*. Singapore Management University. GitHub: <https://github.com/MonitSharma/quantum_chemistry> | Project webpage: <https://monitsharma.github.io/portfolio/work/quantum-chemistry/>
 
-> Sharma, M., & Lau, H. C. (2026). *Quantum chemistry benchmark programmes* [Research software and benchmark results]. GitHub. [Repository](https://github.com/MonitSharma/quantum_chemistry)
+The [project citation file](CITATION.cff) provides machine-readable metadata (`paper.bib`: [`docs/manuscript/references.bib`](docs/manuscript/references.bib)).
 
-The [project citation file](CITATION.cff) provides machine-readable metadata. For the nine-geometry N₂ dataset, use the [version-specific benchmark citation](https://github.com/MonitSharma/quantum_chemistry/blob/n2/README.md#cite-the-benchmark).
+## Acknowledgments
+
+This project is supported by the National Research Foundation, Singapore through the National Quantum Office, hosted in A*STAR, under its Advanced Quantum Computing Infrastructure Funding Initiative (S25Q8D9001). Classical calculations were performed on the shared high-memory compute server at Singapore Management University, and physical quantum circuits were executed on Quantinuum's `Helios-1` platform via Quantinuum Nexus.
 
 ## Navigation
 

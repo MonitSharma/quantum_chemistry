@@ -1,8 +1,9 @@
 # Variational Benchmarks, Causal Attribution, and Quantum-Hardware Audits on Strongly Correlated Chemistry
 
 **Research Report — Complete Verified Programme Synthesis**  
-**Date:** 25 December 2026 (Updated with 8 New Audited Packages; `0` New Real `Helios-1` HQC)
+**Date:** 26 December 2026 (Updated with Zenodo Preprint PDF & 8/8 Audited Packages; `0` New Real `Helios-1` HQC)
 
+**Preprint PDF:** [`docs/manuscript/paper.pdf`](../docs/manuscript/paper.pdf) ([LaTeX source](../docs/manuscript/paper.tex) · [BibTeX](../docs/manuscript/references.bib)) · **Project webpage:** <https://monitsharma.github.io/portfolio/work/quantum-chemistry/>  
 **Repository:** `https://github.com/MonitSharma/quantum_chemistry` (`main`)  
 All **28 independent audit certificates** cover the campaign through 25 December 2026. The permanent real **`Helios-1`** cap is **`30` completed jobs = `5,073.44 HQC`** (`29` Dec 1–2 jobs = `4,736.24 HQC` + `1` Dec 24 `72q SPSCI` job `baec4515-c7f4-4959-838a-9391c104fcc6` = `337.20 HQC`; **`0` new real `Helios-1` HQC** spent since baseline per [`zero_new_helios1_audit.json`](../results/audits/zero_new_helios1_audit.json)). `Helios-1E`, `Helios-2E`, `SelenePlus` (`0.0 HQC`), `Helios-1SC` quotes (`0.0 HQC`), and local calibrated Monte Carlo runs are strictly separated. See also the publication-ready [`docs/manuscript/MANUSCRIPT.md`](../docs/manuscript/MANUSCRIPT.md) and [`docs/manuscript/SUPPLEMENTARY_INFO.md`](../docs/manuscript/SUPPLEMENTARY_INFO.md).
 

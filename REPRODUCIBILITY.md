@@ -60,7 +60,7 @@ For the existing 3.00 Å operational workflow, run its preflight before any long
 bash scripts/hardware/run_n2_overnight.sh --preflight
 ```
 
-The script is an HPC operation and should be launched only after checking current process, memory, scratch, and scheduler state. Record bond length, ordering, bond dimension, sweep history, discarded weight, wall time, CPU affinity, and result hash. The current 3.00 Å project result remains exploratory; it is not a certified nine-point curve.
+The script is an HPC operation and should be launched only after checking current process, memory, scratch, and scheduler state. Record bond length, ordering, bond dimension, sweep history, discarded weight, wall time, CPU affinity, and result hash. All nine geometries (`0.80–3.00 Å`) are now validated with SU(2) DMRG `M = 5000–6000` (see [`n2_m2_full_9geoms_CERT.md`](results/audits/n2_m2_full_9geoms_CERT.md)) and deployable `D = 9.5M` hybrid singlets cover all four primary anchors ([`n2_high_d_hybrid_CERT.md`](results/audits/n2_high_d_hybrid_CERT.md)).
 
 ## 4Fe–4S selected CI
 
@@ -76,6 +76,15 @@ python scripts/full_trimci_coo/strict_redial.py \
 ```
 
 Record the selected determinant count, variational energy, residual, vector/basis hash, FCIDUMP hash, runtime, peak memory, and whether the result is a selected-space certificate or a full-CAS claim. The EN-PT2 value is diagnostic and must not be promoted as variational.
+
+## Publication figures and LaTeX preprint
+
+```bash
+python scripts/plotting/generate_publication_figures.py
+tectonic -X compile docs/manuscript/paper.tex
+```
+
+The first command regenerates Figs. 1–4 (`PNG`/`PDF`/`SVG`) in `research/figures/` directly from audited JSON artifacts. The second compiles the 13-page preprint PDF at [`docs/manuscript/paper.pdf`](docs/manuscript/paper.pdf).
 
 ## Detailed programme pages
 

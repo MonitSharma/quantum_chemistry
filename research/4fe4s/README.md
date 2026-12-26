@@ -1,5 +1,7 @@
 # [4Fe–4S] cubane · CAS(54e,36o)
 
+> **Preprint PDF:** [`docs/manuscript/paper.pdf`](../../docs/manuscript/paper.pdf) · **Project webpage:** <https://monitsharma.github.io/portfolio/work/quantum-chemistry/>
+
 **The best replayed classical project result is −327.24004449 Eh**, balanced-fragment `12_34` SU(2) DMRG in P2b split-localized natural orbitals at bond dimension `M = 3000` (certified 30 November 2026, `ΔE = 6.25×10⁻¹³ Eh`, `⟨S²⟩ = 2.96×10⁻¹⁴`; [`4fe4s_m3c_flagship_12_34_m3000_CERT.md`](../../results/audits/4fe4s_m3c_flagship_12_34_m3000_CERT.md)). It is **65.04 mEh below QAT TrimCI**, **0.408 mEh below published Li–Chan DMRG `D = 4,000`**, **0.469 mEh below our earlier Lane A `M = 3000` (−327.2395754 Eh)**, and **4.97 mEh below IBM/RIKEN BS-SQD (−327.235076 Eh)**. The decisive change was the orbital basis and balanced-fragment topology: the same solver in the tracker's canonical orbitals stays trapped 390–1,000 mEh higher.
 
 **Certified 25 December 2026 Additions (`0` new real `Helios-1` HQC; permanent cap `30 jobs = 5,073.44 HQC`):**
@@ -8,6 +10,7 @@
 - **`20q–36q` Spin+Ligand Dynamics (`PASS`, [`4fe4s_dynamics_32q36q_CERT.md`](../../results/audits/4fe4s_dynamics_32q36q_CERT.md)):** Independent `U(1)`-MPS TEBD vs `TDVP v2` diverges **`958.5×` MAE / `854.4×` max** (`36q/20q`, `t = 4.0`). Full `4/4` **`TDVP v3 M=512`** completed: `32q S_max = 5.298` (`|TDVP-TEBD| = 0.04538`) and **`36q S_max = 5.533`** (`|TDVP-TEBD| = 0.19982`, opposite `Fe4` sign `−0.0405` vs `+0.0234`). Bridging-S ablation `0.8773` (`32q`) / `1.0164` (`36q`); `39/39` `Helios-1SC` quotes (`31,976.0 HQC`), `SelenePlus` (`0.0 HQC`); v1 archived.
 - **`[[74,72,2]]` X-Check Diagnosis (`PASS_WITH_MINOR_NOTES`, [`4fe4s_iceberg_74_72_2_diag_CERT.md`](../../results/audits/4fe4s_iceberg_74_72_2_diag_CERT.md)):** Coherent dephasing dominates X-check inversion (`14/50 → 16/20`, `P(X|gczn) 13/52 → 7/9`, `n_gates=0` confound disclosed); bare 72q `SPSCI` (`0.878 HQC/usable`) remains preferred (`1.625×` encoding overhead).
 - **Dec 16 `370`-Det Hamiltonian Control (`PASS_WITH_MINOR_NOTES`, [`cubane_370_control_CERT.md`](../../results/audits/cubane_370_control_CERT.md)):** Reference singlet gap verified at `465.71 mEh` (typo fixed in README).
+
 ![4Fe-4S energy landscape](figures/current/fe4s4_energy_landscape.png)
 
 *Energies relative to QAT TrimCI (−327.175 Eh), sorted. Vermilion diamonds: quantum-assisted
@@ -25,7 +28,7 @@ results, including the zero-HQC no-sample selection at d = 65,536; purple: publi
 
 ![4Fe-4S COO compression and 72-qubit Helios-2E benchmark](figures/current/fe4s4_coo_and_helios2e_72q.png)
 
-*Core-Optimized Orbitals (`COO+PT2` to d = 10.24M, 10×–16× compression over P2b) and 72-qubit `Helios-2E` (`QSystemErrorModel` achieves **74.0% `(27,27)` sector survival = 7,872× `ibm_kingston`**, unambiguously recovers `Fe1–Fe2 | Fe3–Fe4`, and beats bit-shuffled noise by +853.6 mEh at K = 512). Extending the unseeded balanced-fragment `12_34` ordering to `M = 2000` reached **`−327.23826068 Eh`** (`<S²> = 1.51×10⁻¹³`, −1.26 mEh below Lane A `M = 2000`, −3.19 mEh below BS-SQD; zero-noise `M = 3000` continuation live on SMU). Reports: [M2b Unbiased 3-Root SA-DMRG Spin-Basin Audit](MILESTONE2B_SPIN_BASIN_AUDIT_REPORT.md) · [M2c COO+PT2](MILESTONE2C_COO_PT2_10M_REPORT.md) · [M3a 72q Helios-2E](hybrid/MILESTONE3_HELIOS2E_SQDMRG_REPORT.md) · [M3b SqDMRG & Balanced-Fragment M=2000](MILESTONE3B_SQDMRG_AND_M2000_REPORT.md).*
+*Core-Optimized Orbitals (`COO+PT2` to d = 10.24M, 10×–16× compression over P2b) and 72-qubit `Helios-2E` (`QSystemErrorModel` achieves **74.0% `(27,27)` sector survival = 7,872× `ibm_kingston`**, unambiguously recovers `Fe1–Fe2 | Fe3–Fe4`, and beats bit-shuffled noise by +853.6 mEh at K = 512). Extending the unseeded balanced-fragment `12_34` ordering to `M = 2000` reached **`−327.23826068 Eh`** (`<S²> = 1.51×10⁻¹³`, −1.26 mEh below Lane A `M = 2000`, −3.19 mEh below BS-SQD; subsequent zero-noise `M = 3000` continuation completed at `−327.24004449 Eh`, certified 30 Nov). Reports: [M2b Unbiased 3-Root SA-DMRG Spin-Basin Audit](MILESTONE2B_SPIN_BASIN_AUDIT_REPORT.md) · [M2c COO+PT2](MILESTONE2C_COO_PT2_10M_REPORT.md) · [M3a 72q Helios-2E](hybrid/MILESTONE3_HELIOS2E_SQDMRG_REPORT.md) · [M3b SqDMRG & Balanced-Fragment M=2000](MILESTONE3B_SQDMRG_AND_M2000_REPORT.md).*
 
 ### Public BS-SQD samples and extrapolation (24 November 2026)
 

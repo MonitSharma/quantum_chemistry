@@ -1,5 +1,7 @@
 # [2Fe–2S] · CAS(30e,20o)
 
+> **Preprint PDF:** [`docs/manuscript/paper.pdf`](../../docs/manuscript/paper.pdf) · **Project webpage:** <https://monitsharma.github.io/portfolio/work/quantum-chemistry/>
+
 **2Fe–2S is solved classically and now serves as ground truth.** The project holds a full-space
 variational vector at **−116.60560912042881 Eh** (residual 9.9×10⁻⁸ Eh), 0.93 mEh below the
 Quantum Advantage Tracker (QAT) HI-VQE entry and 0.18 mEh below QAT HCI. With that vector, the

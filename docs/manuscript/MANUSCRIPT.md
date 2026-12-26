@@ -1,7 +1,8 @@
-# Variational Benchmarks, Controlled Causal Attribution, and Early-FTQC Diagnostics Across Strongly Correlated Quantum Chemistry
+# Ground States and Spin Dynamics of `[2Fe–2S]`, `N₂`, and `[4Fe–4S]`: Variational Benchmarks and Trapped-Ion Experiments
 
-**Authors:** Monit Sharma & Hoong Chuin Lau  
-**Date:** 25 December 2026 (Release Candidate — All 8/8 Workstream Audits `PASS`)  
+**Authors:** Monit Sharma & Hoong Chuin Lau (Singapore Management University, Singapore)  
+**Date:** 26 December 2026 (All 8/8 Workstream Audits `PASS`)  
+**Preprint PDF (13 pages):** [**`paper.pdf`**](paper.pdf) ([LaTeX source](paper.tex) · [BibTeX](references.bib)) · **Project Webpage:** <https://monitsharma.github.io/portfolio/work/quantum-chemistry/>  
 **Repository:** `https://github.com/MonitSharma/quantum_chemistry` (`main`)  
 **Companion Documents:** [Supplementary Information (`SUPPLEMENTARY_INFO.md`)](SUPPLEMENTARY_INFO.md) · [`[4Fe–4S]` QAT Submission Packet (`4fe4s_qat_packet.md`)](../submissions/4fe4s_qat_packet.md) · [Canonical State Ledger (`CANONICAL_STATUS.json`)](../../results/project_state/CANONICAL_STATUS.json)
 
@@ -101,7 +102,7 @@ Scaling our grid-free spin-complete `D₂h-A_g` sparse-CSR hybrid workflow (`vgs
 | `2.00 Å` | `-108.98501105` | `-108.98501105` | **`-30.65`** | `+177.65` | `-254.0` | `+0.001` | `1,024,632 / 15,708` |
 | `3.00 Å` | `-108.96134397` | `-108.96134398` | **`-115.27`** | `+152.23` | `-338.3` | `-0.008` | `1,407,924 / 35,112` |
 
-Because `|X_Q| ≤ 0.008 µEh` everywhere at `D = 9.5M`, we transparently record a **null asymptotic quantum-seed attribution**: expanding `max_open` from `10 → 12` drives the decisive energy drop (`-50.3` to `-338.3 µEh`), converging both seeds to identical spin-complete variational manifolds.
+Because `|X_Q| ≤ 0.008 µEh` everywhere at `D = 9.5M`, we transparently record a **null asymptotic quantum-seed attribution**: expanding `max_open` from `8 → 12` drives the decisive energy drop (`-50.3` to `-338.3 µEh`), converging both seeds to identical spin-complete variational manifolds.
 
 ### 5.2 Early-FTQC Track C Blueprint (`37/37` `Helios-1SC` Quotes = `7,702.0 HQC`)
 
@@ -112,7 +113,7 @@ On our Dec 2 real `Helios-1` stretched-`N₂` archive (`R = 2.00 Å`, `m = 3`), 
 - `56q` zero-ancilla `S+H` coherent phase-interference witness (`2 Im = -0.782325`, `SNR@500 = 33.93σ`; `1` quote / `347.0 HQC`).
 
 ![N2 Deployable High-D Hybrid (D=9.5M) & Early-FTQC Track C Blueprint](../../research/figures/fig4_n2_hybrid_and_early_ftqc.png)
-*Figure 4. (a) `N₂` deployable spin-complete hybrid energy (`v2 → v3`, `max_open = 10 → 12`) crossing strictly below QAT HI-VQE on all `4/4` primary anchors (`|X_Q| ≤ 0.008 µEh`). (b) Analytical equal-HQC RMSE crossover anchored to Dec 2 real `Helios-1` data (`B* = 196.4 HQC`). (c) Audited `37`-quote `Helios-1SC` Track C replay blueprint (`7,702.0 HQC`, `0` spent).*
+*Figure 4. (a) `N₂` deployable spin-complete hybrid energy (`v2 → v3`, `max_open = 8 → 12`) crossing strictly below QAT HI-VQE on all `4/4` primary anchors (`|X_Q| ≤ 0.008 µEh`). (b) Analytical equal-HQC RMSE crossover anchored to Dec 2 real `Helios-1` data (`B* = 196.4 HQC`). (c) Audited `37`-quote `Helios-1SC` Track C replay blueprint (`7,702.0 HQC`, `0` spent).*
 
 ---
 
@@ -124,4 +125,8 @@ Our complete cross-system evidence clarifies exactly where classical tensor-netw
 
 ## 7. Data and Code Availability
 
-All numerical values, SHA-256 digests, audit certificates (`results/audits/*.{json,md}`), QAT submission packet (`docs/submissions/4fe4s_qat_packet.{md,json}`), and reproducible figure scripts (`scripts/plotting/generate_publication_figures.py`) are versioned in `https://github.com/MonitSharma/quantum_chemistry`. Project-state integrity is verified deterministically by `scripts/certification/validate_project_state.py`.
+All numerical values, SHA-256 digests, audit certificates (`results/audits/*.{json,md}`), QAT submission packet (`docs/submissions/4fe4s_qat_packet.{md,json}`), and reproducible figure scripts (`scripts/plotting/generate_publication_figures.py`) are versioned in `https://github.com/MonitSharma/quantum_chemistry`, with a project overview at `https://monitsharma.github.io/portfolio/work/quantum-chemistry/`. Project-state integrity is verified deterministically by `scripts/certification/validate_project_state.py`.
+
+## Acknowledgments
+
+This project is supported by the National Research Foundation, Singapore through the National Quantum Office, hosted in A*STAR, under its Advanced Quantum Computing Infrastructure Funding Initiative (S25Q8D9001). Classical calculations were performed on the shared high-memory compute server at Singapore Management University, and physical quantum circuits were executed on Quantinuum's `Helios-1` platform via Quantinuum Nexus.

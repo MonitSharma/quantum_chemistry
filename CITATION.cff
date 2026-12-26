@@ -1,10 +1,23 @@
 cff-version: 1.2.0
-message: "If you use this software or report results from these benchmarks, please cite this repository and identify the commit you used."
+message: "If you use this software or report results from these benchmarks, please cite this work."
 type: software
-title: "Quantum chemistry benchmark programmes"
+title: "Ground States and Spin Dynamics of [2Fe-2S], N2, and [4Fe-4S]: Variational Benchmarks and Trapped-Ion Experiments"
 authors:
   - family-names: Sharma
     given-names: Monit
+    affiliation: "Singapore Management University"
   - family-names: Lau
     given-names: Hoong Chuin
+    affiliation: "Singapore Management University"
+date-released: "2026-12-26"
+url: "https://monitsharma.github.io/portfolio/work/quantum-chemistry/"
 repository-code: "https://github.com/MonitSharma/quantum_chemistry"
+keywords:
+  - quantum chemistry
+  - strongly correlated electrons
+  - iron-sulfur clusters
+  - DMRG
+  - trapped-ion quantum computing
+  - spin-projected selected CI
+  - quantum error detection
+  - spin dynamics

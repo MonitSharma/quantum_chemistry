@@ -1,5 +1,7 @@
 # N₂ dissociation · cc-pVDZ CAS(14e,28o)
 
+> **Preprint PDF:** [`docs/manuscript/paper.pdf`](../../docs/manuscript/paper.pdf) · **Project webpage:** <https://monitsharma.github.io/portfolio/work/quantum-chemistry/>
+
 **Across all nine geometries from 0.80 to 3.00 Å, the replayed DMRG energies are 9.5–18.8 µEh below the Quantum Advantage
 Tracker (QAT) HCI reference and 64.7–281.0 µEh below QAT HI-VQE** (28 November 2026), each a spin-adapted
 DMRG state (`M = 5000` short-bond `qat-direct`, `M = 6000` equilibrium/stretched) with exact orthogonal
@@ -38,12 +40,10 @@ geometry, which sets the bar any quantum entry has to clear.
 | Geometries | 0.80, 0.90, 1.00, 1.10, 1.20, 1.50, 2.00, 2.50, 3.00 Å |
 | Hamiltonians | Tracker FCIDUMPs in [`benchmarks/hamiltonians/qat_n2_ccpvdz/`](../../benchmarks/hamiltonians/qat_n2_ccpvdz/); live-file hashes per geometry in the [canonical ledger](../../results/project_state/CANONICAL_STATUS.json) |
 
-The tracker FCIDUMPs match the PySCF D2h Hamiltonian in every invariant checked (identical
-constant, one- and two-electron integral eigenvalues equal to 3×10⁻¹²), and every run re-checks
-this against both the tracker copy and the live file before it starts. That is strong consistency
-evidence, not a proof of equivalence: the single orbital transformation mapping both tensors onto
-the tracker's was not retained, so tensor-level equivalence remains open (see the
-[classical closeout](../CHECKPOINT_20261104.md)).
+Exact tensor-level orthogonal `U`-transformation equivalence between every tracker FCIDUMP and our
+D2h natural-orbital runs was closed on 28 November 2026 across all 9/9 geometries (`≤ 6.29×10⁻¹³ Eh`,
+short bonds `0.80–1.00 Å` `≤ 2.66×10⁻¹⁵ Eh`; see Table C below and
+[`n2_m2_full_9geoms_CERT.md`](../../results/audits/n2_m2_full_9geoms_CERT.md)).
 
 ## C. Current answer (Project-Verified, 28 November 2026)
 
