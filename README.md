@@ -4,7 +4,7 @@ Variational classical benchmarks, controlled hybrid causal attribution, and real
 [Quantum Advantage Tracker](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io)
 (QAT): **`[2Fe–2S]`** (40q), **`N₂`** across nine bond lengths (56q), and **`[4Fe–4S]`** (72q). Every headline number is replayed independently from a retained wavefunction or deduplicated hardware record and verified against matched classical controls. Energies are in hartree (Eh); lower is better.
 
-> **Preprint PDF (13 pages):** [**`docs/manuscript/paper.pdf`**](docs/manuscript/paper.pdf) ([LaTeX source](docs/manuscript/paper.tex) · [BibTeX](docs/manuscript/references.bib))  
+> **Preprint PDF (13 pages, CC BY 4.0):** [**`docs/manuscript/paper.pdf`**](docs/manuscript/paper.pdf) ([Direct raw PDF](https://raw.githubusercontent.com/MonitSharma/quantum_chemistry/main/docs/manuscript/paper.pdf) · [LaTeX source](docs/manuscript/paper.tex) · [BibTeX](docs/manuscript/references.bib) · [Manuscript License](docs/manuscript/LICENSE))  
 > **Project Webpage:** <https://monitsharma.github.io/portfolio/work/quantum-chemistry/>  
 > **Key Packages:** [`MANUSCRIPT.md`](docs/manuscript/MANUSCRIPT.md) · [`SUPPLEMENTARY_INFO.md`](docs/manuscript/SUPPLEMENTARY_INFO.md) · [`[4Fe–4S]` QAT Submission Packet](docs/submissions/4fe4s_qat_packet.md) · [2026 Research Report](research/RESEARCH_REPORT_2026.md) · [Literature & Falsification Ledger](research/QUANTUM_COMPETITION.md) · [Audit Certificates (`results/audits/`)](results/audits/)
 
@@ -127,6 +127,11 @@ The [project citation file](CITATION.cff) provides machine-readable metadata (`p
 ## Acknowledgments
 
 This project is supported by the National Research Foundation, Singapore through the National Quantum Office, hosted in A*STAR, under its Advanced Quantum Computing Infrastructure Funding Initiative (S25Q8D9001). Classical calculations were performed on the shared high-memory compute server at Singapore Management University, and physical quantum circuits were executed on Quantinuum's `Helios-1` platform via Quantinuum Nexus.
+
+## License
+
+- **Code & scripts:** [MIT License](LICENSE)
+- **Preprint manuscript (`docs/manuscript/paper.pdf`, `paper.tex`), figures, and benchmark data:** [CC BY 4.0](docs/manuscript/LICENSE)
 
 ## Navigation
 
