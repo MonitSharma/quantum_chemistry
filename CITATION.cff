@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this software or report results from these benchmarks, please cite this work."
+message: "If you use this software or report results from these benchmarks, please cite the Zenodo preprint."
 type: software
 title: "Ground States and Spin Dynamics of [2Fe-2S], N2, and [4Fe-4S]: Variational Benchmarks and Trapped-Ion Experiments"
 authors:
@@ -10,9 +10,33 @@ authors:
     given-names: Hoong Chuin
     affiliation: "Singapore Management University"
 date-released: "2026-12-26"
+doi: "10.5281/zenodo.25650255"
 license: MIT
 url: "https://monitsharma.github.io/portfolio/work/quantum-chemistry/"
 repository-code: "https://github.com/MonitSharma/quantum_chemistry"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25650255"
+    description: "Zenodo preprint record"
+  - type: url
+    value: "https://zenodo.org/records/25650255"
+    description: "Zenodo preprint landing page"
+preferred-citation:
+  type: article
+  title: "Ground States and Spin Dynamics of [2Fe-2S], N2, and [4Fe-4S]: Variational Benchmarks and Trapped-Ion Experiments"
+  authors:
+    - family-names: Sharma
+      given-names: Monit
+      affiliation: "Singapore Management University"
+    - family-names: Lau
+      given-names: Hoong Chuin
+      affiliation: "Singapore Management University"
+  year: 2026
+  month: 12
+  publisher:
+    name: "Zenodo"
+  doi: "10.5281/zenodo.25650255"
+  url: "https://zenodo.org/records/25650255"
 keywords:
   - quantum chemistry
   - strongly correlated electrons

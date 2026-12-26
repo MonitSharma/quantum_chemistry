@@ -1,10 +1,15 @@
 # Ground States and Spin Dynamics of `[2Fe–2S]`, `N₂`, and `[4Fe–4S]`
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25650255.svg)](https://doi.org/10.5281/zenodo.25650255)
+[![Preprint](https://img.shields.io/badge/Zenodo-Preprint-blue)](https://zenodo.org/records/25650255)
+[![Code License: MIT](https://img.shields.io/badge/Code-MIT-green.svg)](LICENSE)
+[![Manuscript License: CC BY 4.0](https://img.shields.io/badge/Manuscript-CC%20BY%204.0-lightgrey.svg)](docs/manuscript/LICENSE)
+
 Variational classical benchmarks, controlled hybrid causal attribution, and real Quantinuum `Helios-1` trapped-ion experiments across the three strongly correlated electronic-structure systems tracked by the
 [Quantum Advantage Tracker](https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io)
 (QAT): **`[2Fe–2S]`** (40q), **`N₂`** across nine bond lengths (56q), and **`[4Fe–4S]`** (72q). Every headline number is replayed independently from a retained wavefunction or deduplicated hardware record and verified against matched classical controls. Energies are in hartree (Eh); lower is better.
 
-> **Preprint PDF (13 pages, CC BY 4.0):** [**`docs/manuscript/paper.pdf`**](docs/manuscript/paper.pdf) ([Direct raw PDF](https://raw.githubusercontent.com/MonitSharma/quantum_chemistry/main/docs/manuscript/paper.pdf) · [LaTeX source](docs/manuscript/paper.tex) · [BibTeX](docs/manuscript/references.bib) · [Manuscript License](docs/manuscript/LICENSE))  
+> **Preprint (Zenodo, CC BY 4.0):** [**`10.5281/zenodo.25650255`**](https://zenodo.org/records/25650255) · [In-repo PDF (`docs/manuscript/paper.pdf`)](docs/manuscript/paper.pdf) · [LaTeX source](docs/manuscript/paper.tex) · [BibTeX](docs/manuscript/references.bib)  
 > **Project Webpage:** <https://monitsharma.github.io/portfolio/work/quantum-chemistry/>  
 > **Key Packages:** [`MANUSCRIPT.md`](docs/manuscript/MANUSCRIPT.md) · [`SUPPLEMENTARY_INFO.md`](docs/manuscript/SUPPLEMENTARY_INFO.md) · [`[4Fe–4S]` QAT Submission Packet](docs/submissions/4fe4s_qat_packet.md) · [2026 Research Report](research/RESEARCH_REPORT_2026.md) · [Literature & Falsification Ledger](research/QUANTUM_COMPETITION.md) · [Audit Certificates (`results/audits/`)](results/audits/)
 
@@ -120,7 +125,19 @@ the [access guide](docs/server/SMU_SERVER_ACCESS.md) and [agent instructions](AG
 
 ## Cite this repository
 
-> Sharma, M., & Lau, H. C. (2026). *Ground States and Spin Dynamics of [2Fe–2S], N₂, and [4Fe–4S]: Variational Benchmarks and Trapped-Ion Experiments*. Singapore Management University. GitHub: <https://github.com/MonitSharma/quantum_chemistry> | Project webpage: <https://monitsharma.github.io/portfolio/work/quantum-chemistry/>
+> Sharma, M., & Lau, H. C. (2026). *Ground States and Spin Dynamics of [2Fe–2S], N₂, and [4Fe–4S]: Variational Benchmarks and Trapped-Ion Experiments*. Zenodo. <https://doi.org/10.5281/zenodo.25650255>
+
+```bibtex
+@misc{sharma2026groundstates,
+  author       = {Sharma, Monit and Lau, Hoong Chuin},
+  title        = {{Ground States and Spin Dynamics of [2Fe-2S], N2, and [4Fe-4S]: Variational Benchmarks and Trapped-Ion Experiments}},
+  month        = dec,
+  year         = 2026,
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25650255},
+  url          = {https://zenodo.org/records/25650255}
+}
+```
 
 The [project citation file](CITATION.cff) provides machine-readable metadata (`paper.bib`: [`docs/manuscript/references.bib`](docs/manuscript/references.bib)).
 
