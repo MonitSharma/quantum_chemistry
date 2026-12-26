@@ -10,7 +10,7 @@ The canonical JSON is the machine-readable source of truth. Human labels are def
 |---|---|---:|---|---|
 | 2Fe–2S | `2FE2S_CLASSICAL_VARIATIONAL_RECORD_CERTIFIED` | −116.605609120429 Ha (FCI); −116.60558238 Ha (10M hybrid) | Certified variational energy | Manuscript release (`Track A2` 40q `5.68σ` phase verified) |
 | N₂ | `d2h_no_high_m_9geoms_replayed` | −108.961509747293 Ha at 3.00 Å (DMRG M6000); `D=9.5M` hybrid **below HI-VQE on 4/4 anchors** | Validated finite-M & deployable `D=9.5M` singlets (`n2_high_d_hybrid_CERT.json`) | Manuscript release (`Track C` `7,702 HQC` blueprint certified) |
-| 4Fe–4S | `flagship_12_34_m3000_certified` | −327.240044494658 Ha (`12_34 M=3000`); **`20M` `all-strings` `E_P=−327.240420 Eh`**; **`Helios-1` `20M` `−327.236211 / −327.239355 Eh`** | All 8/8 workstream audits **`PASS`** (`TDVP v3 M=512` `32q/36q` complete) | Final pre-release audit & commit/push |
+| 4Fe–4S | `flagship_12_34_m3000_certified` | −327.240044494658 Ha (`12_34 M=3000`); **`20M` `all-strings` `E_P=−327.240420 Eh`**; **`Helios-1` `20M` `−327.236211 / −327.239355 Eh`** | All 8/8 workstream audits **`PASS`** (`TDVP v3 M=512` `32q/36q` complete) | QAT submission & Zenodo preprint release |
 
 **Permanent Real `Helios-1` Hardware Cap (`zero_new_helios1_audit.json`, `PASS`):** `30` completed jobs = **`5,073.44 HQC`** (`29` Dec 1–2 jobs = `4,736.24 HQC` + `1` Dec 24 job `baec4515-c7f4-4959-838a-9391c104fcc6` = `337.20 HQC`). **`0` new real `Helios-1` HQC** spent during the Dec 25 swarm campaign; `Helios-1E`, `Helios-2E`, `SelenePlus` (`0.0 HQC`), `Helios-1SC` quotes (`0.0 HQC`), and local calibrated Monte Carlo runs are strictly separated.
 
