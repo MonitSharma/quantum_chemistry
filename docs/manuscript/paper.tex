@@ -1,54 +1,61 @@
-\documentclass[11pt,a4paper]{article}
+\documentclass[10pt,twocolumn,letterpaper]{article}
 
-% Typography & layout
-\usepackage[utf8]{inputenc}
+% Typography & geometry (Physical Review / PRX Quantum aesthetic, pure black)
 \usepackage[T1]{fontenc}
-\usepackage{lmodern}
+\usepackage{mathpazo}
+\linespread{1.03}
 \usepackage{microtype}
-\usepackage[margin=0.88in]{geometry}
-\usepackage{setspace}
-\setstretch{1.11}
-\usepackage{parskip}
+\usepackage[letterpaper,margin=0.68in,top=0.72in,bottom=0.72in,columnsep=0.22in]{geometry}
 
 % Math & tables
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
 \usepackage{tabularx}
 \usepackage{array}
-\usepackage{multirow}
 
 % Figures & captions
 \usepackage{graphicx}
-\usepackage[font=small,labelfont=bf,margin=6pt]{caption}
-\usepackage{float}
+\usepackage[font=small,labelfont=bf,labelsep=period,singlelinecheck=false]{caption}
+\usepackage{placeins}
 
-% Colors, lists & links
-\usepackage[dvipsnames]{xcolor}
-\definecolor{accent}{RGB}{24,54,96}
-\definecolor{muted}{RGB}{90,100,115}
-\usepackage{enumitem}
-\setlist[itemize]{topsep=3pt,itemsep=2pt,parsep=0pt}
-\setlist[enumerate]{topsep=3pt,itemsep=2pt,parsep=0pt}
+% Pure black links & restrained styling
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black,pdfauthor={Monit Sharma and Hoong Chuin Lau},pdftitle={Audited Variational Benchmarks, Causal Attribution, and Trapped-Ion Experiments for Strongly Correlated Quantum Chemistry}]{hyperref}
 
+% Section headings: pure black, Physical Review Roman/letter style
 \usepackage{titlesec}
-\titleformat{\section}{\large\bfseries\color{accent}}{\thesection.}{0.6em}{}[\vspace{-0.4em}\color{accent!25}\rule{\textwidth}{0.6pt}]
-\titleformat{\subsection}{\normalsize\bfseries\color{accent!90!black}}{\thesubsection}{0.6em}{}
-\titleformat{\subsubsection}{\normalsize\itshape\color{black!85}}{\thesubsubsection}{0.6em}{}
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\Alph{subsection}}
+\renewcommand{\thesubsubsection}{\arabic{subsubsection}}
+\titleformat{\section}{\normalfont\small\bfseries\centering}{\thesection.}{0.5em}{\MakeUppercase}
+\titlespacing*{\section}{0pt}{1.35em}{0.55em}
+\titleformat{\subsection}{\normalfont\small\bfseries}{\thesubsection.}{0.45em}{}
+\titlespacing*{\subsection}{0pt}{0.95em}{0.32em}
+\titleformat{\subsubsection}{\normalfont\small\itshape}{\thesubsubsection.}{0.45em}{}
+\titlespacing*{\subsubsection}{0pt}{0.75em}{0.25em}
 
+% Running headers (pure black, subtle rule)
 \usepackage{fancyhdr}
 \pagestyle{fancy}
 \fancyhf{}
-\lhead{\small\color{muted}Sharma \& Lau (2026) --- Audited Benchmarks on [2Fe--2S], $\mathrm{N}_2$, and [4Fe--4S]}
-\rhead{\small\color{muted}Preprint}
-\cfoot{\small\thepage}
-\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[L]{\footnotesize SHARMA AND LAU}
+\fancyhead[R]{\footnotesize AUDITED BENCHMARKS FOR STRONGLY CORRELATED QUANTUM CHEMISTRY}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0pt}
 
+% Citations
 \usepackage[numbers,sort&compress]{natbib}
-\usepackage{xurl}
-\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent]{hyperref}
 
-% Convenience macros
+% Subtle float spacing for clean two-column balance
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{13pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{2pt}
+
+% Domain macros
 \newcommand{\Eh}{\,\mathrm{E_h}}
 \newcommand{\mEh}{\,\mathrm{mE_h}}
 \newcommand{\uEh}{\,\mu\mathrm{E_h}}
@@ -61,486 +68,567 @@
 \begin{document}
 
 % ------------------------------------------------------------
-% Title Block
+% Full-Width Journal Title Block
 % ------------------------------------------------------------
-\thispagestyle{plain}
-\begin{center}
-  {\Large\bfseries\color{accent}
-    Honest Benchmarks for Strongly Correlated Quantum Chemistry:\\[0.15em]
-    \large Audited Classical, Hybrid, and Trapped-Ion Results on $\feii$, $\nn$, and $\feiv$
-  }\\[0.65em]
-  {\normalsize\bfseries Monit Sharma \quad and \quad Hoong Chuin Lau}\\[0.15em]
-  {\small\color{black!80} Singapore Management University, Singapore}\\[0.35em]
-  {\footnotesize
-    \textbf{Project Webpage:} \href{https://monitsharma.github.io/portfolio/work/quantum-chemistry/}{\texttt{monitsharma.github.io/portfolio/work/quantum-chemistry/}}\\[0.08em]
-    \textbf{Code \& Audit Archive:} \href{https://github.com/MonitSharma/quantum_chemistry}{\texttt{github.com/MonitSharma/quantum\_chemistry}} (commit \texttt{8f4ff9f})\\[0.08em]
-    December 26, 2026 \quad$\cdot$\quad Zenodo Open-Access Preprint
-  }
-\end{center}
-
-\vspace{0.05em}
-\noindent\color{accent!30}\rule{\textwidth}{0.8pt}\color{black}
-\vspace{-0.2em}
-
-\begin{abstract}
-\setlength{\parskip}{3pt}\noindent\footnotesize\setstretch{1.02}
-Predicting the electronic energy of molecules with strongly interacting electrons is one of the most widely advertised applications of quantum computing. Yet comparing recent papers in this area is surprisingly difficult. One team reports a strict variational energy, another reports a curve fit extrapolated to infinite basis size, a third mixes quantum hardware samples with heavy classical post-processing without checking whether shuffled noise works just as well, and emulator runs are sometimes discussed alongside real quantum processor measurements.
-
-In this preprint, we present a single, transparent, independently audited benchmark across all three electronic-structure problems on the Quantum Advantage Tracker (QAT): the iron--sulfur dimer $\feii$ (40 qubits, exact answer known), the breaking of the nitrogen triple bond $\nn$ across nine bond lengths (56 qubits), and the larger cubane cluster $\feiv$ (72 qubits). All real quantum hardware measurements come from a permanently capped ledger of 30 completed jobs on Quantinuum's 98-qubit trapped-ion processor, \texttt{Helios-1} (5,073.44 HQC total). Every headline number is replayed from a saved wavefunction in a fresh software process, checked for exact spin symmetry, matched against simple classical controls, and verified by one of 28 written audit certificates.
-
-Our main findings are straightforward to state:
-\begin{itemize}[topsep=2pt,itemsep=1.5pt,parsep=0pt]
-  \item \textbf{Where classical methods still win:} On all three molecules, well-designed classical calculations still achieve the lowest verified ground-state energies. On $\nn$, our SU(2) DMRG beats both QAT classical (HCI) and hybrid (HI-VQE) benchmarks at all 9 bond lengths. On $\feiv$, our classical 20-million-determinant all-strings spin-projected CI calculation reaches $E_P = -327.240420\Eh$, beating even our own $M=3000$ SU(2) DMRG ($-327.240044\Eh$) and published $D=4000$ DMRG ($-327.239637\Eh$).
-  \item \textbf{New best deployable hybrid and quantum-sampled energies:} On $\feii$, our 10-million-determinant hybrid singlet sits just $26.7\uEh$ above the exact answer ($-116.605582\Eh$). On $\nn$, lifting an open-shell truncation limit ($8 \to 12$ unpaired orbitals) at 9.5 million determinants places our deployable hybrid strictly below QAT HI-VQE at all 4 primary bond lengths (by $30.6$ to $115.3\uEh$), although a matched classical seed reaches the same energy. On $\feiv$, 384 valid shots from real \texttt{Helios-1} hardware (337.20 HQC, zero DMRG input) expanded to 20 million determinants reach $E = -327.236211\Eh$ (unprojected, $1.135\mEh$ below IBM/RIKEN's QAT SQD entry) and $E_P = -327.239355\Eh$ (spin-projected, $2.495\mEh$ below PrOSCI and within $40\uEh$ of IBM/RIKEN's classical $D=4000$ DMRG). The hardware shots beat 10/10 orbital-preserving shuffles at 12M determinants and 3/3 at 20M. Because classical all-strings selection still scores lower, we make \emph{no} claim of quantum advantage.
-  \item \textbf{Better orbitals help DMRG without losing locality:} Using a locality-preserving two-site Givens orbital optimization (bipartite-cut EMO-DMRG), we beat our earlier fixed-orbital $\feiv$ DMRG at $M=250$ ($-2.01\mEh$), $M=500$ ($-1.23\mEh$ with $4.9\%$ less memory), and $M=1000$ ($-0.80\mEh$ vs.\ the flagship sweep, and $-3.74\mEh$ better than a naive single-orbital version that delocalized the iron atoms).
-  \item \textbf{Where quantum hardware shows clearer future promise:} Rather than static ground-state sampling, two other tasks stand out. First, measuring coherent phase interference directly on real \texttt{Helios-1} hardware succeeds at $5.68\sigma$ on 40-qubit $\feii$ with zero extra ancilla qubits, and an early error-detection test on stretched $\nn$ crosses over to beat an unencoded circuit past 196.4 HQC at equal budget. Second, real-time spin dynamics on $\feiv$ extended from 20 to 36 qubits hit a genuine classical entanglement wall: at 36 qubits and time $t=4.0$, two independent matrix-product-state solvers (TDVP and TEBD at bond dimension $M=512$) reach entanglement entropy $S_{\max}=5.533$ and still disagree by $0.200$---giving opposite signs for the magnetization of iron center Fe4.
-\end{itemize}
-\end{abstract}
-
-\vspace{0.1em}
-\noindent\color{accent!30}\rule{\textwidth}{0.8pt}\color{black}
-\vspace{0.5em}
+\twocolumn[{
+\begin{@twocolumnfalse}
+  \thispagestyle{plain}
+  \vspace*{-0.9em}
+  \noindent\rule{\textwidth}{1.0pt}
+  \vspace{0.9em}
+  \begin{center}
+    {\Large\bfseries
+      Audited Variational Benchmarks, Causal Attribution, and\\[0.14em]
+      Trapped-Ion Experiments for Strongly Correlated Quantum Chemistry\par
+    }
+    \vspace{0.75em}
+    {\normalsize Monit Sharma and Hoong Chuin Lau\par}
+    \vspace{0.22em}
+    {\small\itshape Singapore Management University, Singapore\par}
+    \vspace{0.18em}
+    {\footnotesize December 26, 2026\par}
+    \vspace{0.45em}
+    {\footnotesize
+      Project webpage: \url{https://monitsharma.github.io/portfolio/work/quantum-chemistry/}\par
+    }
+  \end{center}
+  \vspace{0.45em}
+  \begin{center}
+    \begin{minipage}{0.88\textwidth}
+      \small
+      \noindent\textbf{Abstract.}\hspace{0.4em}%
+      Predicting the electronic structure of molecules with strongly interacting electrons is widely regarded as a flagship testbed for quantum computing, yet published comparisons across methods are frequently distorted by inconsistent metrics. Variational upper bounds are placed beside unconstrained extrapolations, noisy hardware samples are combined with extensive classical post-processing without matched noise controls, and emulator data are occasionally discussed alongside physical processor measurements. Here we establish a unified, independently verified benchmark covering all three electronic-structure problems on the Quantum Advantage Tracker (QAT): the iron--sulfur dimer $\feii$ (40 qubits, where the exact full-space energy is known), triple-bond dissociation in molecular nitrogen $\nn$ across nine geometries (56 qubits), and the iron--sulfur cubane $\feiv$ (72 qubits). All physical quantum measurements come from a permanently capped campaign of 30 completed jobs on Quantinuum's 98-qubit trapped-ion processor \texttt{Helios-1} (5,073.44 HQC total), kept strictly separate from emulators, syntax-check quotes, and analytical models. Across all three molecules, well-constructed classical calculations still attain the lowest verified ground-state energies: exact full-space diagonalization on $\feii$ ($-116.605609\Eh$), spin-adapted SU(2) DMRG beating both QAT benchmarks on all nine $\nn$ geometries, and classical 20-million-determinant all-strings spin-projected selected CI on $\feiv$ ($E_P = -327.240420\Eh$). Within hybrid pipelines, our deployable calculations achieve a $26.7\uEh$ error on $\feii$, cross strictly below QAT HI-VQE at all four primary $\nn$ geometries (by $30.6$ to $115.3\uEh$) once an open-shell truncation cap is lifted from 8 to 12 unpaired orbitals, and expand 384 valid real \texttt{Helios-1} shots on $\feiv$ (337.20 HQC, zero DMRG input) to 20 million determinants to reach $E = -327.236211\Eh$ unprojected and $E_P = -327.239355\Eh$ spin-projected. Those hardware shots outperform 10 of 10 orbital-frequency-preserving shuffles at 12 million determinants and 3 of 3 at 20 million, demonstrating genuine joint-orbital structure, yet classical all-strings selection in the same pipeline still scores lower, so we make no claim of quantum advantage. Beyond static ground states, we identify three regimes with clearer near-term promise: zero-ancilla coherent phase interference ($5.68\sigma$ on real 40-qubit $\feii$), low-overhead early error detection ($[[4,2,2]]\times 2$ with logical particle-number post-selection crossing over to beat unencoded $\nn$ past 196.4 HQC), and real-time spin-ligand quench dynamics on $\feiv$ from 20 to 36 qubits, where two independent matrix-product-state solvers at bond dimension $M=512$ reach entanglement entropy $S_{\max}=5.533$ and still disagree by $0.200$---yielding opposite signs for the magnetization of iron center Fe4.
+    \end{minipage}
+  \end{center}
+  \vspace{0.6em}
+  \noindent\rule{\textwidth}{0.6pt}
+  \vspace{0.9em}
+\end{@twocolumnfalse}
+}]
 
 % ------------------------------------------------------------
-% Section 1
+% Section I: Introduction
 % ------------------------------------------------------------
-\section{Introduction: Asking an Honest Question About Quantum Chemistry}
+\section{Introduction}
 
-How electrons arrange themselves inside a molecule determines its color, stability, magnetism, and chemical reactivity. For simple molecules, standard software on a laptop can solve the underlying quantum equations accurately. For \emph{strongly correlated} molecules---such as iron--sulfur clusters found in biological enzymes, or a nitrogen molecule whose strong triple bond is being pulled apart---many electronic arrangements contribute at the same time. The exact space of possible configurations grows exponentially with the number of electrons and orbitals, quickly outstripping brute-force diagonalization.
+The chemical behavior of any molecule---its stability, color, magnetism, and catalytic activity---is governed by the collective motion of its electrons. For weakly correlated molecules near their equilibrium shapes, mature classical methods on ordinary workstations solve the electronic Schr\"odinger equation routinely. Strongly correlated molecules are far harder. In biological iron--sulfur clusters, where multiple transition-metal centers share unpaired electrons, or in molecular nitrogen ($\nn$) as its triple bond is stretched apart, dozens of competing electronic configurations carry comparable weight at the same time. Because the number of possible configurations grows exponentially with the number of active orbitals, direct diagonalization quickly becomes impossible.
 
-Quantum computers have long been proposed as a natural way to handle such systems~\cite{reiher2017femoco,sharma2014fes}. To keep the community focused on concrete, shared targets, the Quantum Advantage Tracker (QAT)~\cite{qat_tracker} hosts three benchmark molecular Hamiltonians with fixed integral files:
-\begin{enumerate}
-  \item \textbf{$\feii$ (40 qubits, 30 electrons in 20 spatial orbitals):} A two-iron, two-sulfur cluster small enough that a strong classical server can still compute its exact ground-state energy across all $2.40 \times 10^8$ singlet-sector determinants. This makes it an ideal ruler for catching bugs and checking extrapolations.
-  \item \textbf{$\nn$ (56 qubits, 14 electrons in 28 spatial orbitals):} Molecular nitrogen evaluated at nine bond lengths from compressed ($0.80\ang$) to stretched ($3.00\ang$), tracing how a chemical triple bond breaks.
-  \item \textbf{$\feiv$ (72 qubits, 54 electrons in 36 spatial orbitals):} A four-iron, four-sulfur cubane cluster with roughly $8.9 \times 10^{15}$ possible determinants---far beyond exact diagonalization and currently the main battleground for published hybrid quantum--classical chemistry papers~\cite{yoo2026hivqe,ibm_riken_bssqd2026,prosci2026,shirakawa2025sqd}.
-\end{enumerate}
+Quantum computers have long been proposed as a natural simulator for such many-electron systems~\cite{reiher2017femoco,sharma2014fes}. To anchor progress around shared, reproducible problems rather than toy examples, the Quantum Advantage Tracker (QAT)~\cite{qat_tracker} collects community benchmarks on fixed molecular Hamiltonians. Three of those systems span a natural ladder of difficulty: the two-iron, two-sulfur dimer $\feii$ (30 electrons in 20 orbitals, 40 qubits), whose full singlet space of $2.40 \times 10^8$ configurations can still be diagonalized exactly on a high-memory classical server; molecular nitrogen $\nn$ (14 electrons in 28 orbitals, 56 qubits) evaluated across nine bond lengths from $0.80$ to $3.00\ang$; and the four-iron, four-sulfur cubane $\feiv$ (54 electrons in 36 orbitals, 72 qubits), whose Hilbert space exceeds $8.9 \times 10^{15}$ determinants and serves as the primary arena for recent hybrid quantum--classical chemistry studies~\cite{yoo2026hivqe,ibm_riken_bssqd2026,prosci2026,shirakawa2025sqd}.
 
-When we began comparing published results on these three molecules, we noticed a recurring problem: different papers often appear to beat each other only because they are measuring slightly different things. One number may be a strict \emph{variational upper bound} (an energy computed from a real wavefunction, which by quantum mechanics can never fall below the true ground state). Another number may be a curve-fit \emph{extrapolation} predicting what the energy \emph{might} become at infinite computational effort---which carries no such guarantee and can actually overshoot below the true answer. Still another number may mix noisy quantum measurements with a massive classical search loop without asking the obvious control question: \emph{if we destroy the quantum information by shuffling the bitstrings, does the classical loop get the same answer?}
-
-This paper is our attempt to put all three molecules on one honest, apples-to-apples footing. Every result reported here---both our successes and our negative findings---is backed by saved files, cryptographic SHA-256 checksums, independent replay checks, and clear labels separating real hardware from emulators and simulations.
-
-\begin{figure}[H]
+\begin{figure*}[t]
   \centering
-  \includegraphics[width=\textwidth]{../../research/figures/fig1_portfolio_overview.pdf}
-  \caption{\textbf{Overview of all three QAT benchmark molecules and our permanent real hardware ledger.}
-    \emph{(a)} On $\feii$ (40 qubits), where the exact answer is known, our 10-million-determinant hybrid singlet sits just $0.027\mEh$ above exact FCI.
-    \emph{(b)} On $\nn$ (56 qubits), both our SU(2) DMRG and our new 9.5-million-determinant deployable hybrid sit strictly below QAT HI-VQE at every primary bond length shown.
-    \emph{(c)} On $\feiv$ (72 qubits), energies are shown relative to QAT's accepted classical TrimCI entry ($-327.175\Eh$; more negative is better). Our classical 20M all-strings spin-projected CI ($-327.240420\Eh$) and $M=3000$ SU(2) DMRG ($-327.240044\Eh$) lead, followed closely by our real \texttt{Helios-1} 20M results.
-    \emph{(d)} Exact breakdown of all 30 real Quantinuum \texttt{Helios-1} hardware jobs ($5{,}073.44$ HQC total; zero additional real hardware spend in our December~25 verification wave).}
+  \includegraphics[width=0.98\textwidth]{../../research/figures/fig1_portfolio_overview.pdf}
+  \caption{Summary of verified variational benchmarks across the three QAT molecular systems and our real quantum hardware ledger. (a) On $\feii$ (40 qubits), where the exact full-space energy is known, our 10-million-determinant deployable hybrid singlet lies $0.027\mEh$ above exact FCI. (b) On $\nn$ (56 qubits), both our spin-adapted SU(2) DMRG and our 9.5-million-determinant deployable hybrid lie strictly below QAT HI-VQE across all four primary bond lengths shown. (c) On $\feiv$ (72 qubits), variational energies are plotted relative to QAT's accepted classical TrimCI benchmark ($-327.175\Eh$; more negative is better), showing our classical 20M all-strings spin-projected CI, $M=3000$ SU(2) DMRG, and real \texttt{Helios-1} 20M results. (d) Allocation of the 30 completed real \texttt{Helios-1} hardware jobs totaling 5,073.44 HQC (see Appendix~A for full ledger).}
   \label{fig:portfolio}
-\end{figure}
+\end{figure*}
 
-\begin{table}[H]
+Comparing published results across these benchmarks is surprisingly difficult because different studies frequently optimize or report incompatible quantities. One paper cites a strict variational expectation value computed from a normalized wavefunction; another cites a curve-fit extrapolation to infinite subspace size that carries no lower-bound guarantee; a third pairs noisy quantum bitstrings with a large classical diagonalization loop without testing whether randomly shuffled bitstrings produce the same energy. Still others blend results from noisy cloud emulators with measurements from physical quantum processors. Without a single consistent protocol, apparent breakthroughs can reflect accounting differences rather than physical progress.
+
+The aim of this work is to place $\feii$, $\nn$, and $\feiv$ on a single transparent, independently audited footing, written so that chemists, quantum-computing researchers, and non-specialists alike can see clearly what works, what fails, and why. Every headline number in this paper is computed from an archived wavefunction or raw measurement record, replayed independently in a separate software process, verified for exact spin symmetry where applicable, and tested against matched classical controls. Both positive achievements and negative controls are reported on equal terms.
+
+Figure~\ref{fig:portfolio} and Table~\ref{tab:overview} summarize the portfolio at a glance. The remainder of the paper is organized as follows. Section~II explains our methods, definitions, and evaluation standards in plain language. Sections~III--V present our results on $\feii$, $\nn$, and $\feiv$, respectively, including negative controls that directly shaped our conclusions. Section~VI moves beyond static ground states to real-time spin and ligand quench dynamics from 20 to 36 qubits, where classical tensor networks encounter an acute entanglement wall. Section~VII synthesizes practical lessons for the field, and Appendices~A--D collect the full hardware ledger, complete shuffle and scaling verification tables, orbital-optimization invariants, and pre-quoted blueprints for future hardware campaigns.
+
+\begin{table*}[t]
   \centering
-  \small
-  \caption{\textbf{High-level scorecard comparing our best verified results with accepted QAT benchmarks.}
-    Energies are in Hartree ($\Eh$; lower is better). One millihartree ($\mEh$) is $10^{-3}\Eh \approx 0.628\ \mathrm{kcal/mol}$, and chemical accuracy is commonly taken as $1.6\mEh$. Every entry here is variational (strictly computed from a saved wavefunction or subspace).}
+  \caption{Summary of best verified variational energies in this work compared against accepted QAT benchmarks. All energies are reported in Hartree ($\Eh$; lower is better). One millihartree ($1\mEh = 10^{-3}\Eh$) corresponds to $0.628\ \mathrm{kcal/mol}$, and chemical accuracy is commonly taken as $1.6\mEh$. No extrapolated values appear in this table.}
   \label{tab:overview}
-  \begin{tabularx}{\textwidth}{@{}l p{2.2cm} >{\raggedright\arraybackslash}X r r@{}}
+  \small
+  \setlength{\tabcolsep}{7pt}
+  \begin{tabular}{@{}l l l r r@{}}
     \toprule
-    \textbf{System} & \textbf{Qubits / Space} & \textbf{Best Verified Result (This Work)} & \textbf{Energy ($\Eh$)} & \textbf{QAT Ref.\ ($\Eh$)} \\
+    System & Active Space & Best Verified Result (This Work) & Energy ($\Eh$) & QAT Reference ($\Eh$) \\
     \midrule
-    $\feii$ & 40q (30e, 20o) & Exact full-space Davidson (FCI) & $-116.605609$ & $-116.605425$ (HCI) \\
-            &                & Deployable hybrid singlet (10M) & $-116.605582$ & $-116.604682$ (HI-VQE) \\[4pt]
-    $\nn$   & 56q (14e, 28o) & SU(2) DMRG, $M=6000$ ($3.00\ang$) & $-108.961510$ & $-108.961496$ (HCI) \\
-            & (9 geometries) & Deployable hybrid, $9.5\mathrm{M}$ ($3.00\ang$) & $-108.961344$ & $-108.961229$ (HI-VQE) \\[4pt]
-    $\feiv$ & 72q (54e, 36o) & Classical all-strings 20M ($E_P$) & $-327.240420$ & $-327.175000$ (TrimCI) \\
-            &                & SU(2) DMRG $12\_34$, $M=3000$      & $-327.240044$ & $-327.175000$ (TrimCI) \\
-            &                & Real \texttt{Helios-1} 20M ($E_P$) & $-327.239355$ & $-326.913000$ (SQD) \\
-            &                & Real \texttt{Helios-1} 20M ($E$)  & $-327.236211$ & $-326.913000$ (SQD) \\
+    $\feii$ & 40q, CAS(30e,20o) & Exact full-space Davidson (FCI) & $-116.605609$ & $-116.605425$ (HCI) \\
+            &                   & Deployable hybrid singlet ($10\mathrm{M}$ dets) & $-116.605582$ & $-116.604682$ (HI-VQE) \\[4pt]
+    $\nn$   & 56q, CAS(14e,28o) & SU(2) DMRG, $M=6000$ ($R=3.00\ang$) & $-108.961510$ & $-108.961496$ (HCI) \\
+            & (9 geometries)    & Deployable hybrid, $9.5\mathrm{M}$ ($R=3.00\ang$) & $-108.961344$ & $-108.961229$ (HI-VQE) \\[4pt]
+    $\feiv$ & 72q, CAS(54e,36o) & Classical all-strings $20\mathrm{M}$ ($E_P$) & $-327.240420$ & $-327.175000$ (TrimCI) \\
+            &                   & SU(2) DMRG $12\_34$, $M=3000$ & $-327.240044$ & $-327.175000$ (TrimCI) \\
+            &                   & Real \texttt{Helios-1} $20\mathrm{M}$ ($E_P$) & $-327.239355$ & $-326.913000$ (SQD) \\
+            &                   & Real \texttt{Helios-1} $20\mathrm{M}$ ($E$) & $-327.236211$ & $-326.913000$ (SQD) \\
     \bottomrule
-  \end{tabularx}
-\end{table}
+  \end{tabular}
+\end{table*}
 
 % ------------------------------------------------------------
-% Section 2
+% Section II: Methodology
 % ------------------------------------------------------------
-\section{Plain-English Guide to Our Methods and Rules}
+\section{Methodology and Evaluation Standards}
 
-Before diving into each molecule, it helps to define five recurring ideas in ordinary language.
+Five methodological principles govern every calculation in this study. Stating them clearly up front allows the numbers in later sections to be read without ambiguity.
 
-\paragraph{1. Active spaces and configurations (Slater determinants).}
-A molecule contains many electrons, but most core electrons stay tightly locked near the atomic nuclei. In an \emph{active space} calculation, we freeze those passive electrons and focus on the active electrons moving among the chemically important orbitals. Because each spatial orbital can hold up to two electrons (spin-up $\alpha$ and spin-down $\beta$), mapping $N$ orbitals to qubits requires $2N$ qubits under standard Jordan--Wigner encoding. One specific pattern of occupied and empty orbitals is called a \emph{Slater determinant} (or configuration). The true ground state is a weighted quantum superposition of many such configurations.
+\subsection{Active Spaces, Configurations, and Variational Bounds}
 
-\paragraph{2. Variational bounds versus extrapolations.}
-If you build any legitimate trial wavefunction $|\Psi\rangle$ and directly compute its average energy $E = \langle \Psi | H | \Psi \rangle / \langle \Psi | \Psi \rangle$, quantum mechanics guarantees that $E$ is \emph{greater than or equal to} the true ground-state energy $E_0$. Lower is genuinely better, and you cannot cheat past $E_0$. An \emph{extrapolation}, by contrast, plots a few finite-size calculations and fits a curve toward infinite size. That can be a useful diagnostic, but it has no mathematical lower bound and can easily drop below $E_0$. In this paper, we keep extrapolations strictly out of variational leaderboards.
+In a typical molecule, deeply bound core electrons remain largely inert during chemical bonding. An \emph{active-space} model freezes those passive electrons and treats explicitly a smaller set of chemically active electrons moving among $N$ spatial orbitals. Because each spatial orbital can accommodate one spin-up ($\alpha$) and one spin-down ($\beta$) electron, standard Jordan--Wigner encoding maps an $N$-orbital active space to $2N$ qubits. A single assignment of electrons to spin-orbitals is a \emph{Slater determinant}, and the true electronic state is a quantum superposition of many such determinants.
 
-\paragraph{3. Spin symmetry and spin projection ($E$ vs.\ $E_P$).}
-All three benchmark ground states are \emph{spin singlets}, meaning their total electron spin vanishes ($\sSq = 0$). Many classical and hybrid solvers work in a determinant basis that fixes the number of spin-up and spin-down electrons ($S_z = 0$) but does not automatically enforce total spin $S = 0$. As a result, the raw state mixes in unwanted higher-spin contamination ($\sSq > 0$). We can cleanly remove that contamination using an exact mathematical spin projector $P_0$, yielding a spin-projected Rayleigh quotient:
+For any legitimate, normalized trial wavefunction $|\Psi\rangle$, the variational principle guarantees that its expectation value $E = \langle \Psi | H | \Psi \rangle / \langle \Psi | \Psi \rangle$ lies at or above the exact ground-state energy $E_0$. Lower variational energies are therefore strictly more accurate, and no legal wavefunction can fall below $E_0$. By contrast, curve-fit \emph{extrapolations} estimate the limiting energy as subspace size or bond dimension tends to infinity. Although extrapolations can offer qualitative guidance, they obey no variational bound and can overshoot below $E_0$. Throughout this paper, variational energies and extrapolations are never mixed in the same ranking.
+
+\subsection{Spin Symmetry and Exact Projection}
+
+The ground states of all three benchmark systems are \emph{spin singlets}, meaning their total spin quantum number is $S = 0$ and $\sSq = 0$. Many determinant-based solvers conserve only the spin projection $S_z = 0$ (equal numbers of $\alpha$ and $\beta$ electrons), allowing higher-spin states ($S = 1, 2, \dots$) to contaminate the trial wavefunction. Applying the exact singlet projection operator $P_0$ removes that contamination and yields the spin-projected Rayleigh quotient,
 \begin{equation}
   E_P = \frac{\langle \Psi | H P_0 | \Psi \rangle}{\langle \Psi | P_0 | \Psi \rangle}.
   \label{eq:ep}
 \end{equation}
-Because $P_0|\Psi\rangle$ is itself a valid singlet wavefunction, $E_P$ is also a strict variational upper bound on the true singlet ground-state energy. Throughout this paper, we always list unprojected $E$ (the standard QAT primary metric) and spin-projected $E_P$ in separate columns, and we verify both independently using a second piece of software to better than $10^{-8}\Eh$.
+Because $P_0|\Psi\rangle$ is itself a valid singlet wavefunction whenever $\langle \Psi | P_0 | \Psi \rangle > 0$, $E_P$ remains a strict variational upper bound on the singlet ground-state energy. To maintain strict comparability with QAT rules, we always report the unprojected determinant-space energy $E$ as the primary bound and the spin-projected energy $E_P$ in a separate column, verifying both independently via a second standalone projection routine to better than $10^{-8}\Eh$.
 
-\paragraph{4. Matched classical controls and the quantum contribution $X_Q$.}
-Suppose a hybrid algorithm takes bitstrings from a quantum chip, adds single-electron excitations, runs an iterative classical selection step, and produces a low energy. How do we know the quantum chip actually helped? We run the \emph{exact same} classical pipeline using three controls:
-\begin{itemize}
-  \item \textbf{Orbital-frequency-preserving shuffles:} We scramble the measured bitstrings across orbitals while keeping each orbital's average occupation frequency unchanged. If the real shots beat the shuffles, the \emph{joint correlations} between orbitals in the quantum data carry real information.
-  \item \textbf{Single-determinant (\texttt{1-det}) control:} We give the classical loop zero quantum shots---just one reference configuration---and let it expand to the same final size.
-  \item \textbf{All-strings classical control:} We allow the classical selector to consider every available string with zero quantum sampling cost. This tells us whether the quantum sampler offers an advantage over a purely classical calculation of the same method.
-\end{itemize}
-We call the energy difference between the quantum-seeded run and its matched classical control the quantum-value attribution, $X_Q$. Reporting $X_Q$ honestly keeps us from confusing clever classical post-processing with quantum advantage.
+\subsection{Matched Classical Controls and Quantum Attribution}
 
-\paragraph{5. Strict provenance: real hardware is kept completely separate from everything else.}
-We use Quantinuum's \texttt{Helios-1} 98-qubit all-to-all $^{137}\mathrm{Ba}^+$ trapped-ion processor for all real hardware experiments. Its trapped-ion qubits can interact directly across arbitrary pairs without lengthy swap chains, which dramatically cuts noise on chemistry circuits. Our cumulative real hardware spending is permanently capped at \textbf{30 completed jobs totaling 5,073.44 HQC} (Table~\ref{tab:helios_ledger}). Note one subtle software quirk we caught and fixed across every download: Quantinuum Nexus's QIRResult v2.1 multi-chunk output repeats shot~0 at each chunk boundary, yielding e.g.\ 501 rows for a 500-shot job. Our parser verifies exact bitwise duplication before dropping those boundary copies and preserves the raw verbatim archives with SHA-256 hashes.
+In hybrid sample-based diagonalization, bitstrings measured on a quantum processor are combined with classical orbital expansions and iterative selection to form a large subspace Hamiltonian. To determine whether the quantum measurements actually improve the final energy, we pass three matched controls through the identical classical pipeline. First, \emph{orbital-frequency-preserving shuffles} permute measured bits across realizations while preserving every orbital's marginal occupation probability; outperforming these shuffles proves that joint inter-orbital correlations in the hardware data carry real information. Second, a \emph{single-determinant} (\texttt{1-det}) seedless control runs the same expansion starting from zero quantum shots. Third, an \emph{all-strings} classical control gives the selector access to the entire candidate string pool without quantum sampling. We denote the energy gain of the quantum-seeded run over its matched classical control by $X_Q$, keeping genuine quantum-sampling signal strictly distinct from classical post-processing power.
 
-All other runs are strictly labeled as what they actually are: \texttt{Helios-1E} and \texttt{Helios-2E} (cloud noisy emulators), \texttt{SelenePlus} (cloud simulation with 0.0 HQC cost), \texttt{Helios-1SC} (free official syntax checks and price quotes), or local hardware-calibrated Monte Carlo simulations. They are never mixed with real \texttt{Helios-1} measurements.
+\subsection{Classical Tensor-Network Reference Methods}
 
-\begin{table}[H]
-  \centering
-  \small
-  \caption{\textbf{Complete permanent ledger of real Quantinuum \texttt{Helios-1} hardware jobs.}
-    Verified by \texttt{results/audits/zero\_new\_helios1\_audit.json} (\texttt{PASS}). Zero new real hardware jobs were submitted during the December~25 audit and completion wave.}
-  \label{tab:helios_ledger}
-  \begin{tabularx}{\textwidth}{@{}l l r r >{\raggedright\arraybackslash}X@{}}
-    \toprule
-    \textbf{Campaign Group} & \textbf{System} & \textbf{Jobs} & \textbf{HQC} & \textbf{Purpose} \\
-    \midrule
-    Track A1 (Dec 1)       & $\feiv$ (72q) & 1  &   330.90 & Spin pairing \& $(27\alpha,27\beta)$ survival \\
-    Track A2 (Dec 1)       & $\feii$ (40q) & 1  &   317.90 & Zero-ancilla $S+H$ phase witness \\
-    Bundle A, Track B      & $\feiv$ (20q) & 4  &   418.40 & Spin quench dynamics ($t=0.8$--$4.0$) \\
-    Bundle A, Track C      & $\nn$ (4q/8q) & 12 &   817.40 & Phys.\ 4q vs.\ $[[4,2,2]]\times 2$ ($2.00\ang$) \\
-    Follow-up Fe (Dec 2)   & $\feiv$ (20q) & 2  &   367.28 & Equal-gate Fe3 intervention ($t=4.0$) \\
-    Follow-up $\nn$ (Dec 2)& $\nn$ (4q/8q) & 9  & 2,484.36 & High-shot equal-HQC $R=2.00\ang$ \\
-    SPSCI (Dec 24)         & $\feiv$ (72q) & 1  &   337.20 & 500 shots for spin-projected SCI \\
-    \midrule
-    \textbf{Total Real QPU}& \textbf{All 3}& \textbf{30} & \textbf{5,073.44} & \textbf{Permanent cap (0 new jobs)} \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
+Our primary classical reference for static ground states is spin-adapted SU(2) Density Matrix Renormalization Group (DMRG), which represents a many-electron wavefunction as a chain of tensors joined by bonds of tunable dimension $M$ (often written $D$ in the literature). Enforcing full SU(2) symmetry ensures exact singlet purity ($\sSq \approx 10^{-14}$ to $10^{-16}$) while reducing effective bond-dimension cost. Because energy alone can be lowered by numerical mistakes or inconsistent orbital integrals, we verify orthogonal basis invariance and replay final matrix-product states in fresh processes to check both energy and total spin. For real-time dynamics (Section~VI), we pair complex-factored generalized-subspace-expansion TDVP (time-dependent variational principle) in \texttt{pyblock2} with an independent pure-NumPy/SciPy U(1) swap-network MPS TEBD (time-evolving block decimation) solver, eliminating single-implementation bias.
 
-Finally, our independent classical workhorse for ground states is \emph{spin-adapted SU(2) DMRG} (Density Matrix Renormalization Group), which represents the wavefunction as a chain of matrices with a tunable size called the \emph{bond dimension} $M$ (sometimes written $D$ in other papers). Larger $M$ captures more quantum entanglement at higher memory cost. Every DMRG and selected-CI result in this paper passes an independent fresh-process energy replay, exact spin check, and written audit certificate (28 certificates total under \texttt{results/audits/}).
+\subsection{Hardware Provenance and Emulator Separation}
+
+All physical quantum experiments in this work were executed on Quantinuum's \texttt{Helios-1} 98-qubit trapped-ion quantum processor, whose all-to-all $^{137}\mathrm{Ba}^+$ connectivity compiles chemistry interactions with minimal routing overhead. Cumulative real hardware usage is permanently capped at 30 completed jobs totaling 5,073.44 HQC (Quantinuum compute credits); no additional real hardware jobs were executed during the final scaling and verification phase of this study. During data harvesting, we also identified and deterministically corrected a QIRResult v2.1 multi-chunk export artifact that duplicates shot~0 at chunk boundaries (e.g., returning 501 rows for a 500-shot job), verifying bitwise equality of every stripped row. All non-hardware results---\texttt{Helios-1E} and \texttt{Helios-2E} noisy cloud emulators, \texttt{SelenePlus} cloud simulations, \texttt{Helios-1SC} syntax and pricing quotes, and local hardware-calibrated Monte Carlo forecasts---are labeled explicitly and never combined with physical \texttt{Helios-1} measurements (Appendix~A).
 
 % ------------------------------------------------------------
-% Section 3: [2Fe-2S]
+% Section III: [2Fe-2S]
 % ------------------------------------------------------------
-\section{$\feii$ (40 Qubits): Our Exact Ground-Truth Ruler}
+\section{Exact Calibration on \texorpdfstring{$\feii$}{[2Fe-2S]} (40 Qubits)}
 
-Before trusting any method on a cluster too big to solve exactly, we should test it where we know the right answer. The $\feii$ cluster, with 30 electrons in 20 orbitals (40 qubits), has $240{,}300{,}000$ singlet-sector determinants---huge by laptop standards, yet reachable on a high-memory server. Using PySCF's direct Davidson solver on a single SMU server node, we computed and independently replayed a full-space variational reference energy of
+Any credible benchmark on systems too large to solve exactly must first be calibrated on a molecule where the true answer is known. The $\feii$ dimer in its $\mathrm{CAS}(30e,20o)$ active space (40 qubits) spans $240{,}300{,}000$ singlet-sector determinants---far beyond ordinary desktop software, yet tractable with direct Davidson diagonalization on a large-memory server. Using PySCF on a single compute node at Singapore Management University, we obtained and independently replayed the exact full-space ground-state energy,
 \begin{equation}
   E_{\mathrm{exact}}^{\feii} = -116.60560912\Eh,
 \end{equation}
-with residual $9.9 \times 10^{-8}\Eh$. This matches the published reference value in Yoo et~al.~\cite{yoo2026hivqe} to all six printed decimal places, confirming that we are solving the exact same Hamiltonian.
+with physical residual $9.9 \times 10^{-8}\Eh$. This reproduces the reference value quoted by Yoo et~al.~\cite{yoo2026hivqe} to every printed decimal place, confirming exact Hamiltonian equivalence.
 
-\subsection{Deployable hybrid accuracy and why extrapolations can mislead}
+\subsection{Deployable Hybrid Accuracy}
 
-With the exact energy in hand, Table~\ref{tab:fe2s2} compares published methods against our deployable hybrid singlet pipeline. Our pipeline uses compact \emph{core-optimized orbitals} (COO) derived from an inexpensive $M=500$ DMRG calculation, samples from the noisy \texttt{Helios-2E} emulator (2,500 shots, strictly emulator-only), and expands to 10.0 million determinants (just $4.16\%$ of the full space). It reaches $-116.605582\Eh$, only \textbf{$26.7\uEh$ above exact FCI}, with exact singlet spin ($\sSq = 2.39 \times 10^{-17}$). That is $0.803\mEh$ lower than the best published HI-VQE result~\cite{yoo2026hivqe} while using $6.4\times$ fewer determinants, and $0.157\mEh$ lower than QAT's accepted classical HCI benchmark~\cite{qat_tracker}.
+Table~\ref{tab:fe2s2} places our $\feii$ results alongside published benchmarks. Using compact core-optimized orbitals (COO) constructed from an inexpensive $M=500$ DMRG calculation, seed bitstrings drawn from the noisy \texttt{Helios-2E} cloud emulator (2,500 shots; strictly emulator-only), and a spin-complete selected-CI expansion to $10.0$ million determinants ($4.16\%$ of the full space), our deployable hybrid pipeline reaches $-116.605582\Eh$. This lies just $26.7\uEh$ ($0.017\ \mathrm{kcal/mol}$) above the exact answer while preserving exact singlet spin ($\sSq = 2.39 \times 10^{-17}$). It improves upon the best published HI-VQE energy~\cite{yoo2026hivqe} by $0.803\mEh$ using $6.4\times$ fewer determinants and improves upon QAT's accepted classical HCI reference~\cite{qat_tracker} by $0.157\mEh$.
 
-Equally important is what $\feii$ teaches us about \emph{extrapolation}. In Ref.~\cite{ibm_riken_bssqd2026}, IBM and RIKEN fit their broken-symmetry SQD energies with a smooth Gaussian curve in $\ln d$ and extrapolated to $d \to \infty$, reporting $-116.606298 \pm 0.73\mEh$. Because we know the true exact energy of $\feii$, we can see right away that this extrapolated number lies \textbf{$0.689\mEh$ \emph{below} exact FCI}---which is physically impossible. When we applied the same functional form to our own five-point variational ladder, it overshot exact FCI by $-1.29 \pm 0.16\mEh$ ($-8.2\sigma$). That is why we never treat an extrapolation as a settled ground-state energy on $\feiv$, where the exact answer is unknown.
-
-\begin{table}[H]
+\begin{table}[t]
   \centering
-  \small
-  \caption{\textbf{Benchmark comparison on $\feii$ $\mathrm{CAS}(30e,20o)$ (40 qubits).}
-    All energies are measured relative to our certified exact full-space energy $E_{\mathrm{exact}} = -116.605609\Eh$. Notice that the extrapolated BS-SQD fit falls unphysically \emph{below} zero.}
+  \caption{Variational benchmarks on $\feii$ $\mathrm{CAS}(30e,20o)$ (40 qubits) measured relative to our exact full-space energy $E_{\mathrm{exact}} = -116.605609\Eh$. The bottom row shows an unconstrained extrapolation falling unphysically below zero.}
   \label{tab:fe2s2}
-  {\footnotesize
-  \setlength{\tabcolsep}{4pt}
-  \begin{tabular}{@{}l r r r l@{}}
+  \scriptsize
+  \setlength{\tabcolsep}{3.2pt}
+  \begin{tabular}{@{}l r r r@{}}
     \toprule
-    \textbf{Method} & \textbf{Energy ($\Eh$)} & \textbf{Error ($\mEh$)} & \textbf{Dets} & \textbf{Type / Spin} \\
+    Method & Energy ($\Eh$) & $\Delta E$ ($\mEh$) & Dets \\
     \midrule
-    \textbf{Exact full-space Davidson (ours)} & $-116.605609$ & $0.000$ & $240.3\mathrm{M}$ & Variational, singlet \\
-    \textbf{COO + \texttt{Helios-2E} + Arm A (ours)} & $-116.605582$ & $+0.027$ & $10.0\mathrm{M}$ & Variational, $\sSq=2.4\times 10^{-17}$ \\
-    QAT HCI (classical ref.)~\cite{qat_tracker} & $-116.605425$ & $+0.184$ & --- & Variational \\
-    Classical Arm A, DMRG-NO (ours) & $-116.605372$ & $+0.237$ & $7.85\mathrm{M}$ & Variational, singlet \\
-    HI-VQE case 1.3~\cite{yoo2026hivqe} & $-116.604779$ & $+0.830$ & $63.9\mathrm{M}$ & Variational, $\sSq$ n/r \\
-    HI-VQE QAT issue \#114~\cite{qat_tracker} & $-116.604682$ & $+0.927$ & $65.5\mathrm{M}$ & Variational, $\sSq$ n/r \\
-    BS-SQD deepest point~\cite{ibm_riken_bssqd2026} & $-116.603964$ & $+1.645$ & $210\mathrm{M}$ & Variational, $\sSq$ n/r \\
-    SQD (Robledo-Moreno et~al.)~\cite{robledomoreno2024sqd} & $\approx -116.4537$ & $+151.9$ & $56\mathrm{M}$ & Variational \\
+    Exact Davidson (ours) & $-116.605609$ & $0.000$ & $240.3\mathrm{M}$ \\
+    COO+\texttt{Helios-2E}+Arm A & $-116.605582$ & $+0.027$ & $10.0\mathrm{M}$ \\
+    QAT HCI (classical)~\cite{qat_tracker} & $-116.605425$ & $+0.184$ & --- \\
+    Arm A, DMRG-NO (ours) & $-116.605372$ & $+0.237$ & $7.85\mathrm{M}$ \\
+    HI-VQE case 1.3~\cite{yoo2026hivqe} & $-116.604779$ & $+0.830$ & $63.9\mathrm{M}$ \\
+    HI-VQE QAT \#114~\cite{qat_tracker} & $-116.604682$ & $+0.927$ & $65.5\mathrm{M}$ \\
+    BS-SQD deepest~\cite{ibm_riken_bssqd2026} & $-116.603964$ & $+1.645$ & $210\mathrm{M}$ \\
+    SQD~\cite{robledomoreno2024sqd} & $\approx -116.4537$ & $+151.9$ & $56\mathrm{M}$ \\
     \midrule
-    BS-SQD $d\to\infty$ fit~\cite{ibm_riken_bssqd2026} & $-116.606298$ & \textbf{$-0.689$} & --- & \textbf{Extrapolated (below FCI!)} \\
+    BS-SQD $d\to\infty$ fit~\cite{ibm_riken_bssqd2026} & $-116.606298$ & $-0.689$ & Extrap. \\
     \bottomrule
-  \end{tabular}}
+  \end{tabular}
 \end{table}
 
-\subsection{Measuring coherent quantum phase on real 40-qubit \texttt{Helios-1} hardware}
+\subsection{Why Unconstrained Extrapolations Can Mislead}
 
-In our controlled 4-arm ablation on $\feii$, we also found that once compact orbitals are used, pure classical energy-weighted selection matches or outperforms bitstring-histogram sampling ($X_Q \le 0$), echoing recent critiques of SQD~\cite{reinholdt2025critique}. However, quantum processors can do something bitstring histograms cannot: directly measure the \emph{relative quantum phase} between two competing electronic configurations.
+The known exact energy of $\feii$ exposes a concrete danger in extrapolating finite-subspace energies. In Ref.~\cite{ibm_riken_bssqd2026}, broken-symmetry SQD energies are fitted to a smooth Gaussian function of $\ln d$ and extrapolated to $d \to \infty$, yielding $-116.606298 \pm 0.73\mEh$. Because exact FCI sits at $-116.605609\Eh$, that extrapolated value lies $0.689\mEh$ \emph{below} the true physical ground state. Applying the same extrapolation form to our own five-point variational ladder overshoots exact FCI even more sharply, by $-1.29 \pm 0.16\mEh$ ($-8.2\sigma$). This empirical test motivates our strict rule against placing extrapolations in variational tables on $\feiv$, where the exact answer is unavailable.
 
-On December~1, 2026, we ran a 40-qubit circuit on real \texttt{Helios-1} hardware (500 shots, 317.90 HQC, 231 two-qubit gates, \emph{zero} extra ancilla qubits) that applied a single-qubit $S+H$ interference gate between the Hartree--Fock reference and a dominant double excitation. The hardware measured a phase-sensitive signal of
+\subsection{Coherent Phase Interference on Real 40-Qubit Hardware}
+
+In a controlled four-arm ablation on $\feii$, we observed that once compact orbitals are constructed, classical energy-weighted selection matches or beats bitstring-histogram sampling ($X_Q \le 0$), consistent with recent critiques of sample-based diagonalization~\cite{reinholdt2025critique}. Computational-basis histograms, however, throw away relative quantum phases between competing configurations. To test whether a 40-qubit processor can measure such coherent phases directly without ancilla overhead, we ran a real \texttt{Helios-1} experiment (500 shots, 317.90 HQC, 231 two-qubit gates: 228 \texttt{RZZ} and 3 \texttt{CX}, zero extra ancillas) applying an $S+H$ interference gate between the Hartree--Fock reference and a dominant double excitation. The processor recovered
 \begin{equation}
-  2\,\mathrm{Im}\!\left(c_{\mathrm{HF}}^* c_{D_k}\right) = +0.1180 \pm 0.0208
+  2\,\mathrm{Im}\!\left(c_{\mathrm{HF}}^* c_{D_k}\right) = +0.1180 \pm 0.0208,
 \end{equation}
-against an ideal value of $+0.16278$ ($72.5\%$ visibility, constructive/destructive contrast $3.11\times$ vs.\ $3.18\times$ ideal, and $99.40\%$ survival across the 20 spectator qubits). That is a \textbf{$5.68\sigma$ detection of coherent quantum phase} across 40 physical qubits---giving us a clean hardware calibration before moving to $\nn$ and $\feiv$.
+compared with the ideal value $+0.16278$. This corresponds to $72.5\%$ interferometric visibility, a constructive-to-destructive contrast ratio of $3.11\times$ ($3.18\times$ ideal), $99.40\%$ survival across the 20 spectator qubits, and a $5.68\sigma$ direct detection of coherent phase across 40 physical qubits.
 
 % ------------------------------------------------------------
-% Section 4: N2
+% Section IV: N2
 % ------------------------------------------------------------
-\section{Molecular Nitrogen $\nn$ (56 Qubits): Breaking a Triple Bond and Testing Early Error Detection}
+\section{Triple-Bond Dissociation and Early Error Detection in \texorpdfstring{$\nn$}{N2} (56 Qubits)}
 
-Pulling apart the triple bond of $\nn$ is a classic stress test of quantum chemistry. Near equilibrium ($R = 1.10\ang$), one dominant configuration accounts for most of the wavefunction. As the two nitrogen atoms separate ($2.00$--$3.00\ang$), six bonding and antibonding electrons become strongly entangled simultaneously, causing single-reference methods to fail.
+Stretching the nitrogen triple bond tests a method's ability to transition smoothly from weak to severe multireference correlation. Near equilibrium ($R = 1.10\ang$), a single determinant dominates the electronic structure. At stretched geometries ($2.00$--$3.00\ang$), six bonding and antibonding electrons become strongly entangled at once, creating dense open-shell superpositions that defeat single-reference approximations.
 
-\subsection{Classical SU(2) DMRG across all nine geometries}
+\subsection{Spin-Adapted DMRG Across Nine Geometries}
 
-Using the pinned QAT cc-pVDZ $\mathrm{CAS}(14e,28o)$ Hamiltonians (56 qubits) with exact orthogonal basis equivalence verified to $\le 6.29 \times 10^{-13}\Eh$ across all nine geometries ($0.80$--$3.00\ang$), our SU(2) DMRG calculations ($M=5000$ for $0.80$--$1.00\ang$; $M=6000$ for $1.10$--$3.00\ang$) achieve exact singlet purity ($\max\sSq = 6.71 \times 10^{-16}$) and pass fresh-process replay to $\le 2.84 \times 10^{-14}\Eh$. Across all \textbf{9 out of 9 geometries}, our DMRG beats both accepted QAT benchmarks:
-\begin{itemize}
-  \item \textbf{vs.\ QAT classical HCI:} lower by $9.5\uEh$ to $18.8\uEh$ on every geometry.
-  \item \textbf{vs.\ QAT HI-VQE (\texttt{ibm\_fez}, 4,000 shots)~\cite{yoo2026hivqe}:} lower by $64.7\uEh$ to $281.0\uEh$ on every geometry.
-\end{itemize}
+We studied the pinned QAT cc-pVDZ $\mathrm{CAS}(14e,28o)$ active space (56 qubits) across all nine bond lengths from $0.80$ to $3.00\ang$, verifying orthogonal integral equivalence to within $6.29 \times 10^{-13}\Eh$ at every geometry. Our SU(2) DMRG calculations ($M=5000$ at $0.80$--$1.00\ang$ and $M=6000$ at $1.10$--$3.00\ang$) maintain exact singlet purity ($\max\sSq = 6.71 \times 10^{-16}$) and pass fresh-process replay to $\le 2.84 \times 10^{-14}\Eh$. On all nine geometries, SU(2) DMRG strictly beats both accepted QAT benchmarks: it lies $9.5$ to $18.8\uEh$ below QAT classical HCI and $64.7$ to $281.0\uEh$ below QAT HI-VQE~\cite{yoo2026hivqe} (executed on \texttt{ibm\_fez} with 4,000 shots).
 
-\subsection{Closing our deployable hybrid gap at $D = 9.5$ million determinants}
+\subsection{Lifting the Open-Shell Bottleneck in Deployable Hybrid CI}
 
-Before the work reported here, our deployable spin-complete $\nn$ hybrid pipeline (which uses the symmetry group $D_{2h}\text{-}A_g$ to store zero wasted elements and starts from compact $M=250$ natural orbitals) stopped at $D = 2.5$ million determinants. At that size, it sat $181$ to $680\uEh$ \emph{above} QAT's accepted HI-VQE benchmark across the four primary bond lengths ($1.10, 1.50, 2.00, 3.00\ang$).
+In our earlier deployable spin-complete $\nn$ hybrid pipeline---which exploits $D_{2h}\text{-}A_g$ spatial symmetry and starts from inexpensive $M=250$ natural orbitals---the subspace was capped at $D = 2.5$ million determinants. At that size, all four primary bond lengths ($1.10, 1.50, 2.00, 3.00\ang$) remained $181.2$ to $679.7\uEh$ above QAT's HI-VQE reference.
 
-When we pushed a faster sparse-matrix solver (\texttt{fast-sym-upper-csr}) to $D = 8.0\mathrm{M}$ determinants (32.1 GiB RAM, 0 new HQC), the equilibrium gap nearly closed ($+7.9\uEh$ at $1.10\ang$), yet the stretched geometries stalled at $+223\uEh$. Inspecting the wavefunction revealed the exact physical bottleneck: the fraction of weight sitting at our artificial cap of $n_{\mathrm{open}} = 8$ singly occupied orbitals jumped \textbf{$10.2\times$} between $1.10\ang$ ($0.057\%$) and $3.00\ang$ ($0.583\%$). In plain terms, breaking a triple bond creates configurations with 10 and 12 unpaired electrons that our earlier cap simply forbade.
-
-Pruning tail weight below $3.5 \times 10^{-6}$ from $8.0\mathrm{M}$ down to $4.5\mathrm{M}$ and lifting the cap to $n_{\mathrm{open}} = 12$ at $D = 9.5\mathrm{M}$ determinants (peak RAM $\le 39.2\text{ GiB}$) immediately dropped energies by $50.3\uEh$ ($1.10\ang$), $104.8\uEh$ ($1.50\ang$), $254.0\uEh$ ($2.00\ang$), and $338.3\uEh$ ($3.00\ang$). As shown in Table~\ref{tab:n2} and Figure~\ref{fig:n2}(a), \textbf{all four primary bond lengths now sit strictly below QAT HI-VQE}, with exact singlet purity ($\sSq \le 1.46 \times 10^{-16}$) and physical residuals $\le 1.71 \times 10^{-8}\Eh$.
-
-Equally important is our honest control result: at $D = 9.5\mathrm{M}$, the matched classical-seed run reaches the exact same energy as the quantum-seeded run ($|X_Q| \le 0.008\uEh$ across all four anchors). Once the perturbative expansion includes millions of configurations with up to 12 open shells, the choice of initial seed washes out completely.
-
-\begin{table}[H]
+\begin{table}[t]
   \centering
-  \small
-  \caption{\textbf{$\nn$ $\mathrm{CAS}(14e,28o)$ (56 qubits) benchmark comparison on the four primary geometries.}
-    Our new deployable hybrid ($D=9.5\mathrm{M}$, $n_{\mathrm{open}}\le 12$, \texttt{v3}) crosses strictly below QAT HI-VQE at all 4/4 anchors (negative $\Delta$ means lower/better). Classical QAT HCI and our $M=6000$ SU(2) DMRG remain lower still.}
+  \caption{Benchmark comparison on $\nn$ $\mathrm{CAS}(14e,28o)$ (56 qubits) at the four primary bond lengths. Our deployable hybrid ($D=9.5\mathrm{M}$, $n_{\mathrm{open}}\le 12$) crosses strictly below QAT HI-VQE at all four geometries (negative $\Delta$ is lower/better). Classical HCI and our $M=6000$ SU(2) DMRG remain lower.}
   \label{tab:n2}
-  {\scriptsize
-  \setlength{\tabcolsep}{3.5pt}
-  \begin{tabular}{@{}c r r r r r r@{}}
+  \scriptsize
+  \setlength{\tabcolsep}{2.7pt}
+  \begin{tabular}{@{}c r r r r r@{}}
     \toprule
-    \textbf{$R$} & \textbf{QAT HI-VQE} & \textbf{Prior $2.5\mathrm{M}$} & \textbf{New Hybrid $9.5\mathrm{M}$} & \textbf{$\Delta$ vs.\ HI-VQE} & \textbf{QAT HCI} & \textbf{DMRG $M=6000$} \\
-    ($\ang$) & ($\Eh$) & (vs.\ HI-VQE, $\uEh$) & ($\Eh$) & ($\uEh$) & ($\Eh$) & ($\Eh$) \\
+    $R$ & QAT HI-VQE & New Hybrid & $\Delta$ vs. & QAT HCI & DMRG \\
+    ($\ang$) & ($\Eh$) & $9.5\mathrm{M}$ ($\Eh$) & HI-VQE ($\uEh$) & ($\Eh$) & $M=6000$ ($\Eh$) \\
     \midrule
-    1.10 & $-109.281045$ & $+181.2$ & $-109.281087$ & $\mathbf{-42.4}$  & $-109.281122$ & $-109.281136$ \\
-    1.50 & $-109.128420$ & $+325.8$ & $-109.128467$ & $\mathbf{-46.7}$  & $-109.128547$ & $-109.128566$ \\
-    2.00 & $-108.984980$ & $+679.7$ & $-108.985011$ & $\mathbf{-30.6}$  & $-108.985189$ & $-108.985204$ \\
-    3.00 & $-108.961229$ & $+571.7$ & $-108.961344$ & $\mathbf{-115.3}$ & $-108.961496$ & $-108.961510$ \\
+    1.10 & $-109.281045$ & $-109.281087$ & $-42.4$  & $-109.281122$ & $-109.281136$ \\
+    1.50 & $-109.128420$ & $-109.128467$ & $-46.7$  & $-109.128547$ & $-109.128566$ \\
+    2.00 & $-108.984980$ & $-108.985011$ & $-30.6$  & $-108.985189$ & $-108.985204$ \\
+    3.00 & $-108.961229$ & $-108.961344$ & $-115.3$ & $-108.961496$ & $-108.961510$ \\
     \bottomrule
-  \end{tabular}}
+  \end{tabular}
 \end{table}
 
-\subsection{Early quantum error detection on real \texttt{Helios-1} hardware and Track C blueprint}
+Pushing a memory-efficient symmetric sparse solver to $D = 8.0\mathrm{M}$ determinants (32.1 GiB peak RAM, zero additional HQC) brought $1.10\ang$ to within $+7.9\uEh$ of HI-VQE, yet stretched geometries stalled near $+223\uEh$. Diagnostic analysis exposed a clear physical cause: the wavefunction weight sitting directly at our previous open-shell truncation cap ($n_{\mathrm{open}} = 8$ singly occupied orbitals) increased by a factor of $10.2\times$ from $1.10\ang$ ($0.057\%$) to $3.00\ang$ ($0.583\%$). Dissociating a triple bond populates 10- and 12-open-shell configurations that the earlier cap excluded.
 
-Can simple quantum error-detecting codes already pay for themselves on today's hardware, even after accounting for their extra gate count? We tested this directly on stretched $\nn$ ($R = 2.00\ang$, four-orbital paired core, $252.8\mEh$ of static correlation) on real \texttt{Helios-1} hardware using the $[[4,2,2]] \times 2$ error-detecting code, which encodes 4 logical qubits inside 8 physical qubits and checks \texttt{ZZZZ}, \texttt{XXXX}, and \texttt{YYYY} stabilizers for free during final readout.
+Pruning negligible tail weight below $3.5 \times 10^{-6}$ and expanding to $D = 9.5\mathrm{M}$ determinants with $n_{\mathrm{open}} \le 12$ (peak RAM $\le 39.2\text{ GiB}$) added between $6.78 \times 10^5$ ($1.10\ang$) and $1.44 \times 10^6$ ($3.00\ang$) ten- and twelve-open-shell determinants. Energies dropped immediately by $50.3\uEh$ ($1.10\ang$), $104.8\uEh$ ($1.50\ang$), $254.0\uEh$ ($2.00\ang$), and $338.3\uEh$ ($3.00\ang$), placing all four primary geometries strictly below QAT HI-VQE with exact singlet purity ($\sSq \le 1.46 \times 10^{-16}$) and residuals $\le 1.71 \times 10^{-8}\Eh$ (Table~\ref{tab:n2} and Fig.~\ref{fig:n2}(a)). Crucially, our matched classical-seed control converges to the exact same energy as the quantum-seeded run at every anchor ($|X_Q| \le 0.008\uEh$): once millions of open-shell configurations are retained, the influence of the initial seed vanishes.
 
-At depth $m = 3$ Trotter steps (120 vs.\ 34 two-qubit gates), post-selecting on the stabilizers removed $58.90\mEh$ of hardware error ($+92.39 \to +33.49\mEh$, a $2.76\times$ reduction) and lowered the error \emph{per two-qubit gate} by $3.09\times$. Adding free logical particle-number post-selection ($N_L = 2$) in our December~2 follow-up lowered the error further to $+6.56 \pm 3.21\mEh$ (RMSE $7.69\mEh$ at $638.04$ HQC). Comparing error versus total HQC budget against the unencoded 4-qubit circuit (Figure~\ref{fig:n2}(b)) gives an exact equal-HQC crossover at
+\subsection{Early Error Detection on Real \texttt{Helios-1} Hardware}
+
+Beyond ground-state CI, stretched $\nn$ provides a compact laboratory for testing whether small quantum error-detecting codes can repay their gate-count overhead on current hardware. On December~1, 2026, we ran a four-orbital paired model of stretched $\nn$ ($R = 2.00\ang$, $252.8\mEh$ static correlation) on real \texttt{Helios-1} hardware, comparing an unencoded four-qubit circuit against an eight-qubit $[[4,2,2]]\times 2$ encoding whose \texttt{ZZZZ}, \texttt{XXXX}, and \texttt{YYYY} stabilizers are measured transversally at readout. At depth $m = 3$ Trotter steps (120 vs.\ 34 two-qubit gates), stabilizer post-selection cut the energy error from $+92.39$ to $+33.49\mEh$ (a $2.76\times$ reduction, and $3.09\times$ lower error per two-qubit gate), with survival rates of $92.8\%$, $88.0\%$, and $87.4\%$ across the three measurement bases.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../../research/figures/fig4_n2_hybrid_and_early_ftqc.pdf}
+  \caption{Ground-state closure and early error detection on molecular nitrogen $\nn$ (56 qubits). (a) Expanding our deployable spin-complete hybrid from $D=2.5\mathrm{M}$ to $D=9.5\mathrm{M}$ while raising the open-shell cap from $n_{\mathrm{open}}=8$ to $12$ moves all four primary bond lengths strictly below QAT HI-VQE. (b) Equal-HQC energy-error crossover anchored to our December~2 real \texttt{Helios-1} measurements at $R=2.00\ang$: beyond $B^* = 196.4$ HQC, the encoded $[[4,2,2]]\times 2$ circuit with free logical particle-number post-selection beats the physical four-qubit circuit at identical machine budget. (c) Pre-quoted budget of our 37-circuit \texttt{Helios-1SC} follow-up design (7,702 HQC total; Appendix~D).}
+  \label{fig:n2}
+\end{figure*}
+
+In our December~2 equal-budget follow-up (2,484.36 HQC across nine real \texttt{Helios-1} jobs), adding free logical particle-number post-selection ($N_L = 2$) brought the encoded error down to $+6.56 \pm 3.21\mEh$ (RMSE $7.69\mEh$ at $638.04$ HQC), compared with $+9.95\mEh$ (RMSE $10.46\mEh$) for the physical arm at the same cost. Fitting variance and bias yields an exact equal-budget crossover at
 \begin{equation}
   B^* = 196.4\ \mathrm{HQC},
 \end{equation}
-past which the encoded circuit outperforms the unencoded circuit at the same total machine budget.
+beyond which the encoded circuit outperforms the unencoded one in $75.4\%$ of matched-budget realizations (Fig.~\ref{fig:n2}(b)).
 
-To generalize this test across the full bond-breaking curve whenever hardware credits are replenished, we verified a turnkey 37-circuit Track~C blueprint using official free \texttt{Helios-1SC} syntax checks and quotes (total 7,702.0 HQC, 0 spent so far; Figure~\ref{fig:n2}(c)). It covers: (i) multi-geometry $[[4,2,2]]\times 2$ at $1.50$, $2.00$, and $3.00\ang$ (1,688 HQC; two completed 0.0-HQC \texttt{SelenePlus} check receipts archived), (ii) Chao--Reichardt mid-circuit flagged checks where exact hook-fault detection jumps from $0.0$ to $1.0$ (4,713 HQC), (iii) an Iceberg $[[8,6,2]]$ encoding of the full triple-bond $\mathrm{CAS}(6e,6o)$ active space ($1.866\times$ HQC per shot; 954 HQC), and (iv) a 56-qubit zero-ancilla $S+H$ phase-interference witness for full $\nn$ ($2\,\mathrm{Im} = -0.782325$, expected $33.93\sigma$ at 500 shots; 347 HQC).
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\textwidth]{../../research/figures/fig4_n2_hybrid_and_early_ftqc.pdf}
-  \caption{\textbf{Results on molecular nitrogen $\nn$ (56 qubits) and early error detection.}
-    \emph{(a)} Pushing our deployable spin-complete hybrid from $D=2.5\mathrm{M}$ to $D=9.5\mathrm{M}$ and lifting the open-shell cap from $n_{\mathrm{open}}=8\text{--}10$ to $12$ drops all four primary bond lengths strictly below QAT HI-VQE (dashed line).
-    \emph{(b)} Analytical equal-HQC error crossover anchored to our December~2 real \texttt{Helios-1} measurements at $R=2.00\ang$: past $B^*=196.4$ HQC, $[[4,2,2]]\times 2$ with logical particle-number post-selection beats the physical 4-qubit circuit at equal cost.
-    \emph{(c)} Pre-quoted budget of our 37-circuit \texttt{Helios-1SC} Track~C blueprint ($7,702$ HQC total, ready for future replay).}
-  \label{fig:n2}
-\end{figure}
+To prepare a full dissociation-curve generalization without spending additional hardware credits now, we assembled and syntax-verified a 37-circuit follow-up blueprint using free \texttt{Helios-1SC} quotes (7,702.0 HQC total; Fig.~\ref{fig:n2}(c) and Appendix~D). It comprises multi-geometry $[[4,2,2]]\times 2$ tests at $1.50$ and $3.00\ang$ (plus two completed 0.0-HQC \texttt{SelenePlus} validation runs at $1.50\ang$), Chao--Reichardt mid-circuit flagged syndrome checks whose exact statevector hook-fault detection rises from $0.0$ to $1.0$, an Iceberg $[[8,6,2]]$ encoding of the full triple-bond $\mathrm{CAS}(6e,6o)$ active space at a $1.866\times$ HQC-per-shot ratio, and a 56-qubit zero-ancilla $S+H$ phase-interference witness predicting $2\,\mathrm{Im} = -0.782326$ ($33.9\sigma$ ideal SNR at 500 shots).
 
 % ------------------------------------------------------------
-% Section 5: [4Fe-4S]
+% Section V: [4Fe-4S]
 % ------------------------------------------------------------
-\section{The $\feiv$ Cubane (72 Qubits): Flagship Ground-State Results}
+\section{The \texorpdfstring{$\feiv$}{[4Fe-4S]} Cubane Cluster (72 Qubits)}
 
-The four-iron, four-sulfur cubane $\feiv$ ($\mathrm{CAS}(54e,36o)$, 72 qubits) is one of the hardest benchmarks in computational quantum chemistry. The four iron atoms sit at alternating corners of a cube bridged by sulfur atoms; pairs of iron spins align ferromagnetically and then couple antiferromagnetically against the other pair to form a net singlet. Because the three possible pairings ($\mathrm{Fe1\text{--}Fe2|Fe3\text{--}Fe4}$, $\mathrm{Fe1\text{--}Fe4|Fe2\text{--}Fe3}$, and $\mathrm{Fe1\text{--}Fe3|Fe2\text{--}Fe4}$) sit close in energy, both classical and quantum methods can easily lock into the wrong basin.
+The four-iron, four-sulfur cubane $\feiv$ ($\mathrm{CAS}(54e,36o)$, 72 qubits) is the most demanding benchmark in the QAT suite. Structurally, four iron atoms occupy alternating vertices of a cube linked by bridging sulfur ligands. Two pairs of iron centers align internally with high spin and then couple antiferromagnetically to form a global singlet. Because three competing pairing topologies ($\mathrm{Fe1\text{--}Fe2|Fe3\text{--}Fe4}$, $\mathrm{Fe1\text{--}Fe4|Fe2\text{--}Fe3}$, and $\mathrm{Fe1\text{--}Fe3|Fe2\text{--}Fe4}$) lie close together in energy, solvers can readily become trapped in the wrong spin basin.
 
-\subsection{Classical benchmarks and locality-preserving orbital optimization}
+\subsection{Spin Basin, Reference DMRG, and Locality-Preserving Orbital Optimization}
 
-First, using unbiased three-root state-averaged SU(2) DMRG ($M=1000$, zero pairing bias, all three split roots replayed with $\sSq \le 1.83 \times 10^{-13}$), we confirmed that the three lowest singlets ($0$, $+14.40$, and $+15.15\mEh$) all belong to the $\mathrm{Fe1\text{--}Fe2|Fe3\text{--}Fe4}$ spin basin. Using balanced-fragment orbital ordering (\texttt{12\_34}) in split-localized natural orbitals (\texttt{P2b}), our flagship SU(2) DMRG at $M=3000$ reached
+Unbiased three-root state-averaged SU(2) DMRG ($M=1000$, zero pairing bias, all split roots verified with $\sSq \le 1.83 \times 10^{-13}$) established that all three lowest singlets ($0$, $+14.40$, and $+15.15\mEh$) belong to the $\mathrm{Fe1\text{--}Fe2|Fe3\text{--}Fe4}$ basin. Ordering split-localized natural orbitals (\texttt{P2b}) in a balanced-fragment layout (\texttt{12\_34}), our flagship SU(2) DMRG calculation at $M=3000$ reached
 \begin{equation}
-  E_{\mathrm{DMRG}, M=3000}^{12\_34} = -327.24004449\Eh \qquad (\sSq = 2.96 \times 10^{-14}),
+\begin{aligned}
+  E_{\mathrm{DMRG},\,M=3000}^{12\_34} &= -327.24004449\Eh, \\
+  \sSq &= 2.96 \times 10^{-14},
+\end{aligned}
 \end{equation}
-already $0.408\mEh$ below the published Li--Chan $D=4000$ DMRG benchmark ($-327.239637\Eh$)~\cite{li2017sp_mps} at $25\%$ smaller bond dimension, and $65.04\mEh$ below QAT's accepted classical TrimCI entry ($-327.175\Eh$).
+improving by $0.408\mEh$ over the published Li--Chan $D=4000$ DMRG benchmark ($-327.239637\Eh$)~\cite{li2017sp_mps} at $25\%$ smaller bond dimension, and by $65.04\mEh$ over QAT's accepted classical TrimCI entry ($-327.175\Eh$).
 
-{\sloppy
-Can we reduce entanglement further by rotating the orbitals themselves? A naive single-orbital entanglement minimizer (\texttt{S1-EMO}) previously failed on $\feiv$, because it mixed orbitals across different iron centers and actually \emph{raised} the energy by $+3.1\mEh$ at $M=1000$. To fix this, we implemented a \textbf{bipartite-cut two-site Givens EMO-DMRG} optimizer inside \texttt{pyblock2} that explicitly minimizes entanglement across the central MPS cut while keeping the four iron centers localized ($\mathrm{Fe\ weights} = [5,5,5,5]$, iron inverse participation ratio $\mathrm{IPR} = 0.9481$, dimer purity $0.9966$; orthogonal invariance verified to $\le 1.14 \times 10^{-13}$). Across the full tested ladder (Figure~\ref{fig:fe4s4}(c)), it beats fixed-orbital DMRG at every bond dimension:
-}
-\begin{itemize}
-  \item \textbf{$M = 250$ (matched branch):} $-327.218911\Eh$, beating fixed orbitals by \textbf{$-2.012\mEh$} ($S_{\mathrm{red,max}}$ down by $0.075$).
-  \item \textbf{$M = 500$ (matched ladder):} $E_{\mathrm{ray}} = -327.227629\Eh$, beating fixed orbitals by \textbf{$-1.234\mEh$} while using \textbf{$4.9\%$ less peak RAM} ($13.01$ vs.\ $13.68\text{ GiB}$, fresh replay $\Delta E = 5.68 \times 10^{-14}\Eh$).
-  \item \textbf{$M = 1000$ (\texttt{v2}, 5 sweeps):} $E_{\mathrm{sw}} = -327.234199\Eh$ ($E_{\mathrm{ray}} = -327.234127\Eh$, replay $\Delta E = 5.68 \times 10^{-14}\Eh$), beating our flagship \texttt{12\_34} sweep~5 by \textbf{$-0.802\mEh$}, sweep~6 by $-0.704\mEh$, and one-site polish by $-0.631\mEh$---and beating the earlier delocalized \texttt{S1-EMO} by \textbf{$-3.735\mEh$}, with $18.9\%$ shorter runtime. (The gain tapers smoothly from $-2.01 \to -1.23 \to -0.80\mEh$ as $M$ grows, which we report openly.)
-\end{itemize}
+Orbital rotation can further reduce entanglement across the central MPS cut, yet naive optimization fails: an earlier single-orbital entanglement minimizer (\texttt{S1-EMO}) mixed orbitals across distinct iron atoms and \emph{worsened} the $M=1000$ energy by $+3.1\mEh$. To prevent delocalization, we implemented a locality-preserving \emph{bipartite-cut two-site Givens EMO-DMRG} procedure in \texttt{pyblock2} that preserves five $3d$-like orbitals per iron atom ($\mathrm{Fe\ weights}=[5,5,5,5]$, iron inverse participation ratio $\mathrm{IPR}=0.9481$, dimer purity $0.9966$; orthogonal invariants verified to $\le 1.14 \times 10^{-13}$, see Appendix~C). Across the entire tested ladder (Fig.~\ref{fig:fe4s4}(c)), it outperforms fixed-orbital \texttt{12\_34} DMRG at matched bond dimension: by $-2.012\mEh$ at $M=250$ ($-327.218911\Eh$), by $-1.234\mEh$ at $M=500$ ($E_{\mathrm{ray}} = -327.227629\Eh$, with $4.9\%$ less peak RAM), and at $M=1000$ by $-0.802\mEh$ against sweep~5 ($E_{\mathrm{sw}} = -327.234199\Eh$, $E_{\mathrm{ray}} = -327.234127\Eh$, $18.9\%$ shorter runtime, and $-3.735\mEh$ better than delocalized \texttt{S1-EMO}). The relative advantage tapers smoothly from $2.01$ to $0.80\mEh$ as $M$ grows, which we report transparently.
 
-Even more strikingly, our classical \textbf{20-million-determinant all-strings spin-projected CI} control (\texttt{g20M\_full}, run matrix-free in just $9.2\text{ GiB}$ RAM with zero DMRG input and zero quantum samples) reached
-\begin{equation}
-  E_P^{\mathrm{all\text{-}str},\,20\mathrm{M}} = -327.240420\Eh,
-\end{equation}
-which is \textbf{$0.375\mEh$ \emph{below} our own $M=3000$ SU(2) DMRG} and $1.025\mEh$ below IBM/RIKEN's classical $D=4000$ DMRG. The overall published classical ceiling remains GPU EMO-DMRG at $D=20{,}000$ ($-327.247036\Eh$, not on QAT), still $6.62\mEh$ lower.
+Remarkably, our purely classical \emph{all-strings} spin-projected selected-CI baseline expanded to $20.0$ million determinants (zero DMRG input, zero quantum shots, matrix-free Davidson in $9.2\text{ GiB}$ RAM) reaches $E_P = -327.240420\Eh$---lying $0.375\mEh$ \emph{below} our own $M=3000$ SU(2) DMRG and $1.025\mEh$ below IBM/RIKEN's classical $D=4000$ DMRG~\cite{ibm_riken_bssqd2026}. The lowest published classical variational energy in the wider literature remains GPU EMO-DMRG at $D=20{,}000$ ($-327.247036\Eh$), $6.62\mEh$ lower still.
 
-\subsection{Real \texttt{Helios-1} 72-qubit spin-projected SCI (\texttt{12M} and \texttt{20M} determinants)}
+\subsection{Real \texttt{Helios-1} 72-Qubit Spin-Projected Selected CI}
 
-On December~24, 2026, we ran a 72-qubit state-preparation circuit on real \texttt{Helios-1} hardware (Nexus job {\small\texttt{baec4515-c7f4-4959-838a-9391c104fcc6}}, 337.20 HQC, 188 two-qubit gates, two-qubit depth 22, \emph{zero DMRG input}). The circuit prepares spin-up and spin-down sectors independently using orbitals and angles from classical selected CI, making it classically simulable; our goal is to test whether real 72-qubit hardware shots yield clean, structured samples when paired with spin-projected selected CI (\texttt{SPSCI}).
+On December~24, 2026, we executed a 72-qubit state-preparation circuit on real \texttt{Helios-1} hardware (337.20 HQC, 188 two-qubit gates, two-qubit depth 22, zero DMRG input). Because the circuit prepares $\alpha$ and $\beta$ spin sectors independently using angles derived from classical selected CI, it is classically simulable; our objective is to measure how cleanly real 72-qubit hardware shots feed into spin-projected selected CI (SPSCI) relative to strict matched controls.
 
-Of 500 deduplicated shots (1 chunk-boundary duplicate stripped), \textbf{384 shots (76.8\%) landed cleanly in the target $(27\alpha, 27\beta)$ sector} ($0.878\text{ HQC}$ per usable shot, orbital-occupation correlation $0.999$ against the ideal circuit, and $100\%$ of valid strings inside the ideal circuit's support). Compare that with $0.0094\%$ raw survival in the public \texttt{ibm\_kingston} dataset~\cite{ibm_riken_bssqd2026}---more than an $8{,}000\times$ survival improvement (though circuit depths and orbital choices also differ).
+Out of 500 deduplicated shots (one chunk-boundary duplicate removed), 384 shots ($76.8\%$) landed inside the physical $(27\alpha,27\beta)$ particle-number sector, corresponding to $0.878$ HQC per usable shot, orbital-occupation correlation $0.999$ against the ideal circuit, and $100\%$ of valid bitstrings within the ideal support. By comparison, the raw particle-number survival in the public \texttt{ibm\_kingston} dataset~\cite{ibm_riken_bssqd2026} is $0.0094\%$---more than an $8{,}000\times$ survival gap, though circuit depths and orbital bases also differ.
 
-We expanded those exact 384 valid shots first to \textbf{12.0 million determinants}, and then---using a new symmetric matrix-free Davidson solver in $\le 9.2\text{ GiB}$ RAM (versus $\sim 320\text{ GiB}$ if stored explicitly) with zero new hardware cost---to \textbf{20.0 million determinants}. Every single state was independently re-verified by our separate spin-projection program \texttt{check\_projection.py} (to $\le 5.2 \times 10^{-10}\Eh$ at 12M and $\le 4.0 \times 10^{-12}\Eh$ at 20M).
-
-Table~\ref{tab:fe4s4} and Figure~\ref{fig:fe4s4}(a) tell the whole story clearly:
-\begin{itemize}\sloppy
-  \item \textbf{At 12.0M determinants:} Real \texttt{Helios-1} gives unprojected $E = -327.235484\Eh$ ($0.408\mEh$ below IBM/RIKEN's QAT SQD entry at $-327.235076\Eh$) and spin-projected $E_P = -327.238695\Eh$ ($1.835\mEh$ below PrOSCI's 3M-determinant \texttt{ibm\_phoenix} result at $-327.23686\Eh$~\cite{prosci2026}). It beats \textbf{all 10 of 10} orbital-frequency-preserving shuffles on every metric ($E$, $E_P$, singlet weight $w=0.1279$, and $\sSq=6.8784$): exact one-sided rank $p = 1/11 = 0.0909$, mean $E$ gap $+0.496\mEh$ ($t = 9.30$, 95\% bootstrap CI $[0.402, 0.599]\mEh$), and mean $E_P$ gap $+0.485\mEh$ ($t = 10.06$).
-  \item \textbf{At 20.0M determinants (all margins widen):} Real \texttt{Helios-1} drops to \textbf{$E = -327.236211\Eh$} (\textbf{$1.135\mEh$ below IBM/RIKEN SQD}, $2.8\times$ wider than at 12M) and \textbf{$E_P = -327.239355\Eh$} (\textbf{$2.495\mEh$ below PrOSCI 3M}, and only \textbf{$40\uEh$} above IBM/RIKEN's classical $D=4000$ SU(2) DMRG at $-327.239395\Eh$). It beats all 3 of 3 matched 20M shuffles (mean gap $+0.640\mEh$ in $E$ and $+0.602\mEh$ in $E_P$) and beats the single-determinant start by $1.093\mEh$ in $E$ and $1.089\mEh$ in $E_P$.
-  \item \textbf{Honest caveat --- no quantum advantage claim:} At 12M, 4/10 shuffles also beat IBM/RIKEN's $E$ and 10/10 beat PrOSCI's 3M $E_P$; at 20M, all 3/3 shuffles do. More importantly, our classical \texttt{all-strings} run reaches $-327.237290\Eh$ unprojected and $-327.240420\Eh$ spin-projected---strictly lower than the quantum-sampled runs at both sizes. The real \texttt{Helios-1} shots genuinely carry useful joint-orbital structure over matched shuffles, and achieve the lowest verified quantum-sampled variational energy we know of on $\feiv$, but they do \emph{not} beat classical selection.
-\end{itemize}
-
-\begin{table}[htbp]
+\begin{table*}[t]
   \centering
-  \small
-  \caption{\textbf{Comprehensive variational comparison on $\feiv$ $\mathrm{CAS}(54e,36o)$ (72 qubits).}
-    Unprojected energy $E$ (QAT primary bound) and spin-projected energy $E_P$ (companion variational singlet bound) are kept strictly separate. Extrapolations are listed only in the bottom block for context and are not variational.}
+  \caption{Variational energy comparison on $\feiv$ $\mathrm{CAS}(54e,36o)$ (72 qubits). Unprojected determinant-space energy $E$ (primary QAT variational bound) and spin-projected singlet Rayleigh quotient $E_P$ (companion variational bound) are listed in separate columns. Non-variational extrapolations appear only in the bottom block for context.}
   \label{tab:fe4s4}
-  {\footnotesize
-  \setlength{\tabcolsep}{4.5pt}
-  \begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}X r r >{\raggedright\arraybackslash}p{3.4cm}@{}}
+  \small
+  \setlength{\tabcolsep}{7pt}
+  \begin{tabular}{@{}l r r l@{}}
     \toprule
-    \textbf{Method} & \textbf{$E$ ($\Eh$)} & \textbf{$E_P$ ($\Eh$)} & \textbf{Determinants / Notes} \\
+    Method & $E$ ($\Eh$) & $E_P$ ($\Eh$) & Subspace / Notes \\
     \midrule
     \multicolumn{4}{@{}l}{\textit{Classical variational benchmarks}} \\
-    EMO-DMRG, $D=20{,}000$ (ext.\ lit.) & $-327.247036$ & --- & Literature ceiling \\
-    \textbf{All-strings \texttt{20M} (ours, 0 HQC)} & $\mathbf{-327.237290}$ & $\mathbf{-327.240420}$ & $9.2\text{ GiB}$ RAM, no DMRG \\
-    \textbf{SU(2) DMRG $12\_34$, $M=3000$ (ours)} & $-327.240044$ & $-327.240044$ & $\sSq = 2.96\times 10^{-14}$ \\
+    EMO-DMRG, $D=20{,}000$ (ext.\ lit.) & $-327.247036$ & --- & Literature ceiling (not on QAT) \\
+    All-strings SPSCI, $20\mathrm{M}$ (ours, 0 HQC) & $-327.237290$ & $-327.240420$ & $9.2\text{ GiB}$ RAM, zero DMRG input \\
+    SU(2) DMRG $12\_34$, $M=3000$ (ours) & $-327.240044$ & $-327.240044$ & $\sSq = 2.96 \times 10^{-14}$ \\
     Li--Chan SU(2) DMRG, $D=4000$~\cite{li2017sp_mps} & $-327.239637$ & $-327.239637$ & Published reference \\
     IBM/RIKEN SU(2) DMRG, $D=4000$~\cite{ibm_riken_bssqd2026} & $-327.239395$ & $-327.239395$ & Published reference \\
-    \textbf{Givens EMO-DMRG, $M=1000$ (ours)} & $-327.234199$ & $-327.234199$ & $\mathrm{IPR}=0.9481$, 0 HQC \\
-    QAT TrimCI (\#58)~\cite{qat_tracker} & $-327.175000$ & --- & $6.2\times 10^7$ dets \\
+    Givens EMO-DMRG, $M=1000$ (ours) & $-327.234199$ & $-327.234199$ & $\mathrm{IPR}=0.9481$, 0 HQC \\
+    QAT TrimCI (\#58)~\cite{qat_tracker} & $-327.175000$ & --- & $6.2 \times 10^7$ dets \\
     \midrule
-    \multicolumn{4}{@{}l}{\textit{Quantum-sampled variational benchmarks (zero DMRG input for ours)}} \\
-    \textbf{Real \texttt{Helios-1} \texttt{20M} (ours)} & $\mathbf{-327.236211}$ & $\mathbf{-327.239355}$ & 384 shots, 337.2 HQC \\
-    \texttt{20M} shuffled mean ($n=3$, ours) & $-327.235571$ & $-327.238753$ & Matched freq.\ shuffles \\
-    \texttt{20M} \texttt{1-det} control (ours) & $-327.235118$ & $-327.238266$ & No quantum shots \\
-    \textbf{Real \texttt{Helios-1} \texttt{12M} (ours)} & $\mathbf{-327.235484}$ & $\mathbf{-327.238695}$ & Beats 10/10 shuffles \\
-    \texttt{12M} shuffled mean ($n=10$, ours) & $-327.234988$ & $-327.238209$ & $p = 1/11 = 0.0909$ \\
-    \texttt{12M} \texttt{1-det} control (ours) & $-327.234467$ & $-327.237671$ & No quantum shots \\
-    PrOSCI (\texttt{ibm\_phoenix})~\cite{prosci2026} & $-327.23341\phantom{0}$ & $-327.23686\phantom{0}$ & $3\mathrm{M}$ dets, 10M shots \\
-    IBM/RIKEN BS-SQD~\cite{ibm_riken_bssqd2026} & $-327.235076$ & --- & $3\times 10^{10}$ dets \\
-    Qunova HI-VQE, iter.\ 32~\cite{yoo2026hivqe} & $-327.175733$ & --- & $225\mathrm{M}$ dets, 66k node-h \\
+    \multicolumn{4}{@{}l}{\textit{Quantum-sampled variational benchmarks (zero DMRG input in our SPSCI runs)}} \\
+    Real \texttt{Helios-1} SPSCI, $20\mathrm{M}$ (ours) & $-327.236211$ & $-327.239355$ & 384 valid shots, 337.2 HQC \\
+    Matched $20\mathrm{M}$ shuffle mean ($n=3$, ours) & $-327.235571$ & $-327.238753$ & Orbital-freq.-preserving shuffles \\
+    Seedless $20\mathrm{M}$ \texttt{1-det} control (ours) & $-327.235118$ & $-327.238266$ & Zero quantum shots \\
+    Real \texttt{Helios-1} SPSCI, $12\mathrm{M}$ (ours) & $-327.235484$ & $-327.238695$ & Beats 10/10 shuffles \\
+    Matched $12\mathrm{M}$ shuffle mean ($n=10$, ours) & $-327.234988$ & $-327.238209$ & Rank $p = 1/11 = 0.0909$ \\
+    Seedless $12\mathrm{M}$ \texttt{1-det} control (ours) & $-327.234467$ & $-327.237671$ & Zero quantum shots \\
+    PrOSCI (\texttt{ibm\_phoenix})~\cite{prosci2026} & $-327.23341\phantom{0}$ & $-327.23686\phantom{0}$ & $3\mathrm{M}$ dets, $10\mathrm{M}$ shots \\
+    IBM/RIKEN BS-SQD~\cite{ibm_riken_bssqd2026} & $-327.235076$ & --- & $3 \times 10^{10}$ dets \\
+    Qunova HI-VQE, iter.\ 32~\cite{yoo2026hivqe} & $-327.175733$ & --- & $225\mathrm{M}$ dets, $66\mathrm{k}$ node-h \\
     QAT SQD closed loop (\#8)~\cite{qat_tracker} & $-326.913000$ & --- & $10^{10}$ dets \\
     \midrule
-    \multicolumn{4}{@{}l}{\textit{Non-variational extrapolations (context only, excluded from leaderboards)}} \\
-    Qunova press release~\cite{qunova_press_2026} & \multicolumn{2}{c}{$-327.2482 \pm 0.0007$} & Method undisclosed \\
-    IBM/RIKEN $d\to\infty$ fit~\cite{ibm_riken_bssqd2026} & \multicolumn{2}{c}{$-327.244468 \pm 0.00105$} & Fails on $\feii$ \\
+    \multicolumn{4}{@{}l}{\textit{Non-variational extrapolations (context only; excluded from leaderboards)}} \\
+    Qunova press release~\cite{qunova_press_2026} & \multicolumn{2}{c}{$-327.2482 \pm 0.0007$} & Extrapolation; method undisclosed \\
+    IBM/RIKEN $d \to \infty$ fit~\cite{ibm_riken_bssqd2026} & \multicolumn{2}{c}{$-327.244468 \pm 0.00105$} & Overshoots exact FCI on $\feii$ \\
     \bottomrule
-  \end{tabularx}}
-\end{table}
+  \end{tabular}
+\end{table*}
 
-\subsection{Negative controls that changed our strategy: BS-SQD, SqDMRG, and $[[74,72,2]]$}
+We expanded those exact 384 real shots first to $12.0$ million determinants and subsequently, using a symmetric matrix-free Davidson solver requiring $\le 9.2\text{ GiB}$ RAM (rather than $\sim 320\text{ GiB}$ explicitly) at zero additional hardware cost, to $20.0$ million determinants. Independent spin-projection replay matches every energy to within $5.2 \times 10^{-10}\Eh$ at $12\mathrm{M}$ and $4.0 \times 10^{-12}\Eh$ at $20\mathrm{M}$ (full tables in Appendix~B).
 
-Good science reports what did \emph{not} work just as carefully as what did. Three causal checks shaped our conclusions on $\feiv$:
-\begin{enumerate}
-  \item \textbf{IBM \texttt{ibm\_kingston} BS-SQD carries no detectable orbital signal up to $d=4.19\mathrm{M}$.} Re-analyzing the public Zenodo pool~\cite{ibm_riken_bssqd2026} with exact UHF spin checks and fresh-process replay, recovered real hardware shots (\texttt{REC}: $52.11\mEh$ correlation energy at $K=2048$) are statistically indistinguishable from bit-shuffled noise (\texttt{REC\_SHUF}: $52.17 \pm 1.75\mEh$). Zero-sample classical PT2 selection reaches $128.23\mEh$ ($-327.209148\Eh$) in 195 seconds on one CPU node.
-  \item \textbf{One-body occupation seeding hurts SU(2) DMRG.} In a six-arm controlled test at $M=1000$, feeding quantum-sampled 1-body orbital occupations into DMRG initialization trapped the solver $+5.15$ to $+17.55\mEh$ \emph{higher} than unseeded runs. Likewise, our December~16 370-determinant Hamiltonian control showed that Hamiltonian-selected configurations (\texttt{B\_K64}: $-327.011444\Eh$) capture $2.53\times$ more correlation energy than raw measured shots ($-326.868104\Eh$) at equal determinant count.
-  \item \textbf{Why error-detecting $[[74,72,2]]$ lost to bare 72-qubit SPSCI.} We also tested an Iceberg $[[74,72,2]]$ error-detected version of our 72-qubit circuit (84 physical qubits, 346 two-qubit gates, $1.625\times$ HQC overhead) on Quantinuum's \texttt{Helios-1E} noisy emulator (Figure~\ref{fig:fe4s4}(b)). Noiseless simulation passed $20/20$ on every check, confirming the circuit is bug-free. Under default noise, however, the $X$-stabilizer check passed only $13/52$ times ($25.0\%$) among shots that passed every other test. When we disabled coherent dephasing in the emulator noise model (\texttt{smoke\_no\_coh}, 16.184 HQC; note the explicitly disclosed $n_{\mathrm{gates}}=0$ confound), overall $X$-check survival jumped from $14/50$ ($28\%$) to $16/20$ ($80\%$, $p = 0.000115$), conditional $P(X|\mathrm{gczn})$ jumped to $7/9$ ($77.8\%$), and total usable yield rose from $12\%$ to $35\%$. Even with that fix, the $1.625\times$ encoding overhead leaves bare 72-qubit SPSCI ($0.878\text{ HQC}$ per usable shot at $76.8\%$ survival) strictly cheaper per usable shot today.
-\end{enumerate}
+As detailed in Table~\ref{tab:fe4s4} and Fig.~\ref{fig:fe4s4}(a), at $12.0\mathrm{M}$ determinants real \texttt{Helios-1} attains $E = -327.235484\Eh$ ($0.408\mEh$ below IBM/RIKEN's QAT SQD entry at $-327.235076\Eh$) and $E_P = -327.238695\Eh$ ($1.835\mEh$ below PrOSCI's $3\mathrm{M}$-determinant \texttt{ibm\_phoenix} result~\cite{prosci2026}). It outperforms all 10 of 10 orbital-frequency-preserving shuffles across $E$, $E_P$, singlet weight ($w = 0.1279$), and $\sSq = 6.8784$ (exact one-sided rank $p = 1/11 = 0.0909$; mean $E$ gap $+0.496\mEh$, $t = 9.30$, 95\% bootstrap CI $[0.402, 0.599]\mEh$; mean $E_P$ gap $+0.485\mEh$, $t = 10.06$). At $20.0\mathrm{M}$ determinants, every margin widens: real \texttt{Helios-1} reaches $E = -327.236211\Eh$ ($1.135\mEh$ below IBM/RIKEN SQD) and $E_P = -327.239355\Eh$ ($2.495\mEh$ below PrOSCI $3\mathrm{M}$, and within $40\uEh$ of IBM/RIKEN's classical $D=4000$ SU(2) DMRG). It beats all 3 of 3 matched $20\mathrm{M}$ shuffles (by $+0.640\mEh$ in $E$ and $+0.602\mEh$ in $E_P$) and beats the seedless \texttt{1-det} baseline by $1.093\mEh$ in $E$ and $1.089\mEh$ in $E_P$.
 
-\begin{figure}[H]
+\begin{figure*}[t]
   \centering
-  \includegraphics[width=\textwidth]{../../research/figures/fig2_fe4s4_72q_spsci.pdf}
-  \caption{\textbf{Flagship $\feiv$ (72 qubits) results: SPSCI, error-detection diagnosis, and Givens EMO-DMRG.}
-    \emph{(a)} Energies plotted relative to our $M=3000$ SU(2) DMRG ($-327.240044\Eh$). From $12\mathrm{M}$ to $20\mathrm{M}$ determinants, real \texttt{Helios-1} shots widen their lead over matched shuffles, single-determinant controls, IBM/RIKEN SQD, and PrOSCI 3M---while classical all-strings at $20\mathrm{M}$ drops below even our $M=3000$ DMRG.
-    \emph{(b)} On \texttt{Helios-1E} emulation, disabling coherent dephasing dramatically lifts $[[74,72,2]]$ $X$-check survival ($28\% \to 80\%$; $n_{\mathrm{gates}}=0$ confound disclosed).
-    \emph{(c)} Our bipartite-cut two-site Givens EMO-DMRG beats fixed orbitals at $M=250$, $500$, and $1000$, reversing the earlier \texttt{S1-EMO} delocalization failure by $-3.735\mEh$.}
+  \includegraphics[width=0.98\textwidth]{../../research/figures/fig2_fe4s4_72q_spsci.pdf}
+  \caption{Flagship $\feiv$ (72 qubits) analysis. (a) Variational energies relative to our $M=3000$ SU(2) DMRG ($-327.240044\Eh$). Scaling real \texttt{Helios-1} SPSCI from $12\mathrm{M}$ to $20\mathrm{M}$ determinants widens its margin over matched shuffles, seedless \texttt{1-det} controls, IBM/RIKEN SQD, and PrOSCI $3\mathrm{M}$, while classical all-strings selection at $20\mathrm{M}$ reaches lower than both. (b) On \texttt{Helios-1E} noisy emulation, disabling coherent dephasing raises $[[74,72,2]]$ $X$-check survival from $28\%$ to $80\%$ (the $n_{\mathrm{gates}}=0$ confound is noted explicitly in the text). (c) Locality-preserving two-site Givens EMO-DMRG lowers energy relative to fixed-orbital \texttt{12\_34} DMRG at $M=250$, $500$, and $1000$, overcoming the earlier \texttt{S1-EMO} delocalization penalty by $-3.735\mEh$.}
   \label{fig:fe4s4}
-\end{figure}
+\end{figure*}
+
+Honest accounting requires stating the boundary plainly. At $12\mathrm{M}$ determinants, 4 of 10 shuffles also beat IBM/RIKEN's unprojected $E$ and all 10 of 10 beat PrOSCI's $3\mathrm{M}$ projected $E_P$; at $20\mathrm{M}$, all 3 of 3 shuffles do. Moreover, our classical all-strings selector within the exact same pipeline remains strictly lower than the quantum-seeded runs at both $12\mathrm{M}$ and $20\mathrm{M}$ (by $0.93\mEh$ and $1.08\mEh$, respectively). Thus, while real \texttt{Helios-1} shots encode genuine joint-orbital structure and yield the lowest verified quantum-sampled variational energies known to us on $\feiv$, they do not demonstrate quantum advantage over classical selected CI.
+
+\subsection{Negative Controls and Error-Detection Diagnostics}
+
+Three negative controls proved equally informative. First, re-analyzing the public \texttt{ibm\_kingston} BS-SQD dataset~\cite{ibm_riken_bssqd2026} with exact spin verification shows that recovered hardware shots capture $52.11\mEh$ of correlation energy at $K=2048$ (up to $d = 4.19\mathrm{M}$), statistically indistinguishable from bit-shuffled noise ($52.17 \pm 1.75\mEh$), whereas zero-sample classical perturbative selection captures $128.23\mEh$ ($-327.209148\Eh$) in 195 seconds on one CPU node. Second, feeding quantum-sampled one-body orbital occupations into SU(2) DMRG initialization across a six-arm test at $M=1000$ worsened energies by $+5.15$ to $+17.55\mEh$ relative to unseeded runs; similarly, an equal-size 370-determinant Hamiltonian control showed that Hamiltonian-selected configurations ($-327.011444\Eh$) capture $2.53\times$ more correlation energy than raw measured shots ($-326.868104\Eh$). Third, encoding our 72-qubit SPSCI circuit in an Iceberg $[[74,72,2]]$ error-detecting code (84 physical qubits, 346 two-qubit gates, $1.625\times$ HQC overhead) passed $20/20$ noiseless checks on \texttt{Helios-1E}, yet under default emulator noise the $X$-stabilizer check survived only $13/52$ times ($25.0\%$) conditioned on passing all other checks (Fig.~\ref{fig:fe4s4}(b)). Disabling coherent dephasing in the emulator noise model lifted overall $X$-check survival from $14/50$ ($28\%$) to $16/20$ ($80\%$, Fisher exact $p = 1.15 \times 10^{-4}$), conditional survival to $7/9$ ($77.8\%$), and usable yield from $12\%$ to $35\%$ (we disclose explicitly that the emulator test also changed compiled gate count from $n_{\mathrm{gates}}=94$ to $0$, warranting a future controlled follow-up). Even at $35\%$ yield, the $1.625\times$ overhead leaves bare 72-qubit SPSCI ($0.878$ HQC per usable shot) strictly more economical than error-detected encoding on present-day noise profiles.
 
 % ------------------------------------------------------------
-% Section 6: Real-time spin dynamics
+% Section VI: Real-time spin dynamics
 % ------------------------------------------------------------
-\section{Beyond Static Energies: Real-Time Spin Dynamics ($\mathbf{20 \to 36}$ Qubits)}
+\section{Real-Time Spin and Ligand Dynamics (\texorpdfstring{$20 \to 36$}{20 to 36} Qubits)}
 
-Static ground states obey an \emph{area-like} entanglement law: splitting a molecule in two produces a manageable amount of entanglement across the cut, which is why SU(2) DMRG works so well. Watching electron spins \emph{evolve in real time} after a sudden quench is fundamentally different. Entanglement spreads rapidly across the whole cluster (volume-law growth), causing classical matrix-product-state bond dimensions to explode exponentially with time.
+Static ground states obey an area-like entanglement scaling that allows matrix-product states to succeed remarkably well even on 72-qubit clusters. Real-time dynamics following a sudden spin quench behave very differently: quantum entanglement grows rapidly across the entire cluster (volume-law growth), driving the required bond dimension of classical tensor networks up exponentially with simulation time.
 
-\subsection{Real \texttt{Helios-1} 20-qubit spin quench and pathway intervention}
+\subsection{Ab-Initio Model and Real \texttt{Helios-1} 20-Qubit Quench}
 
-We extracted the ab-initio iron--iron magnetic exchange couplings directly from our $\feiv$ \texttt{P2b} Hamiltonian and compiled the exact Heisenberg interaction $\exp(-i\theta\,\mathbf{S}_i\cdot\mathbf{S}_j)$ into three native \texttt{ZZPhase} gates on \texttt{Helios-1}'s all-to-all hardware---with zero CNOTs and zero SWAP gates. On real \texttt{Helios-1} hardware (418.40 HQC, 200 shots per time point), our 20-qubit quench tracked the complete spin inversion of iron center Fe1 out to $t=4.0$ (288 native two-qubit gates) with $88.5\%$--$97.5\%$ symmetry survival and mean absolute error $\mathrm{MAE} = 0.027$--$0.050$ (Figure~\ref{fig:dynamics}(a)). In our December~2 equal-gate pathway intervention at $t=4.0$ (367.28 HQC), toggling four exchange links shifted the Fe3 magnetization by $0.381 \pm 0.082$, matching the exact prediction of $0.390$ ($4.66\sigma$ signal).
+We extracted effective magnetic exchange couplings $J_{ij}$ directly from the $\feiv$ \texttt{P2b} integrals to build an $S_z^{\mathrm{tot}} = 0$ Heisenberg model $H = \sum_{(i,j)} J_{ij}\,\mathbf{S}_i \cdot \mathbf{S}_j$. Every two-body evolution term $\exp(-i\theta\,\mathbf{S}_i\cdot\mathbf{S}_j)$ compiles exactly into three native \texttt{ZZPhase} gates on \texttt{Helios-1}'s all-to-all hardware, using zero \texttt{CX} and zero \texttt{SWAP} gates. On real \texttt{Helios-1} hardware (418.40 HQC, 200 shots per point), our 20-qubit iron-only quench tracked the full spin inversion of Fe1 out to $t = 4.0$ (288 two-qubit gates) with $88.5\%$--$97.5\%$ symmetry survival and mean absolute error $\mathrm{MAE} = 0.027$--$0.050$ (Fig.~\ref{fig:dynamics}(a)). In a December~2 equal-gate causal intervention at $t = 4.0$ (367.28 HQC), toggling four exchange links shifted the Fe3 magnetization by $0.381 \pm 0.082$, matching the exact theoretical shift of $0.390$ ($4.66\sigma$).
 
-\subsection{Scaling to 32 and 36 qubits: hitting the classical entanglement wall}
-
-To locate the exact regime where classical solvers stop agreeing with each other, we added the strongest bridging sulfur ligand orbitals from \texttt{P2b} to form a systematic ladder: 20q (0 sulfur), 24q (4 sulfur, exact dimension $2.70\mathrm{M}$), 28q (8 sulfur, $40.1\mathrm{M}$), 32q (12 sulfur, $601\mathrm{M}$), and 36q (16 sulfur, $9.08\text{ billion}$ configurations).
-
-We ran \emph{two completely independent} classical time-evolution solvers on SMU: (1) \texttt{pyblock2} complex second-order factored GSE-TDVP (carefully avoiding known first-order and binary-initialization traps), and (2) an independent pure-NumPy/SciPy U(1) swap-network MPS TEBD solver. Table~\ref{tab:dynamics} and Figure~\ref{fig:dynamics}(b) show the stark breakdown:
-\begin{itemize}\sloppy
-  \item \textbf{At 20q and 24q (easy regime):} Both solvers agree cleanly with exact Krylov evolution (within $0.0002$ at 20q and $0.0038$ at 24q MAE at $t=4.0$).
-  \item \textbf{At 32q and 36q (entanglement wall):} Between 20q and 36q at $t=4.0$, the disagreement between \texttt{TDVP v2} ($M=256$) and \texttt{TEBD} ($M=256$) explodes by \textbf{$958.5\times$ in MAE} and \textbf{$854.4\times$ in maximum iron-spin error}. Pushing \emph{both} independent solvers to $M=512$ confirms that this wall does not go away: at 32q, entanglement entropy climbs to $S_{\max} = 5.298$ (drift $0.125$, solver gap $0.045$). At 36q, entropy climbs to \textbf{$S_{\max} = 5.533$} ($e^S \approx 253$ effective states per bond), \texttt{TDVP v3} drifts by $0.119$ from $M=256$ to $M=512$, and the two $M=512$ solvers still disagree by \textbf{$0.1998$ on Fe2}---even giving \textbf{opposite signs for Fe4} ($-0.0405$ vs.\ $+0.0234$).
-\end{itemize}
-
-\begin{table}[H]
+\begin{table}[t]
   \centering
-  \small
-  \caption{\textbf{Real-time $\feiv$ spin+ligand dynamics ($t=4.0$): classical solver divergence and official \texttt{Helios-1SC} quotes.}
-    All quotes are free syntax/pricing checks (0 HQC spent); real hardware execution is ready whenever credits return.}
+  \caption{Real-time $\feiv$ spin and ligand quench dynamics at $t=4.0$: Hilbert-space dimension, entanglement entropy $S_{\max}$, disagreement between two independent MPS solvers (TDVP and U(1)-TEBD), two-qubit gate count at $t=2.5$, and official free \texttt{Helios-1SC} 500-shot price quotes.}
   \label{tab:dynamics}
-  {\footnotesize
-  \setlength{\tabcolsep}{4pt}
-  \begin{tabular}{@{}l r r r r r@{}}
+  \scriptsize
+  \setlength{\tabcolsep}{2.9pt}
+  \begin{tabular}{@{}l r c c r r@{}}
     \toprule
-    \textbf{Model} & \textbf{Hilbert Dim} & \textbf{$S_{\max}$} & \textbf{$|$TDVP--TEBD$|$} & \textbf{2Q Gates} & \textbf{\texttt{Helios-1SC} Quote} \\
-    & & ($M=512$) & ($t=4.0$) & ($t=2.5$) & (500 shots, HQC) \\
+    Model & Dim & $S_{\max}$ & $|\text{TDVP}-\text{TEBD}|$ & 2Q & Quote \\
+          &     & ($M=512$)  & ($t=4.0$) & ($t=2.5$) & (HQC) \\
     \midrule
-    20q (0 S)  & $1.85\times 10^5$  & $2.467^*$ & $0.0004$ ($M=256$) & 216 & 300 \\
-    24q (4 S)  & $2.70\times 10^6$  & $3.248^*$ & $0.0079$ ($M=256$) & 360 & 487 \\
-    32q (12 S) & $6.01\times 10^8$  & $5.298$   & $0.0454$ ($M=512$) & 648 & 860 \\
-    36q (16 S) & $9.08\times 10^9$  & $\mathbf{5.533}$ & $\mathbf{0.1998}$ ($M=512$, Fe4 $\pm$) & 792 & 1,047 \\
+    20q (0 S)  & $1.85\times 10^5$ & $2.467^*$ & $0.0004$ ($M=256$) & 216 & 300 \\
+    24q (4 S)  & $2.70\times 10^6$ & $3.248^*$ & $0.0079$ ($M=256$) & 360 & 487 \\
+    32q (12 S) & $6.01\times 10^8$ & $5.298$   & $0.0454$ ($M=512$) & 648 & 860 \\
+    36q (16 S) & $9.08\times 10^9$ & $5.533$   & $0.1998$ ($M=512$) & 792 & 1,047 \\
     \bottomrule
-  \end{tabular}}
+  \end{tabular}
   \\[2pt]
-  {\footnotesize $^*$Converged at $M=256$. Full 39-quote \texttt{Helios-1SC} blueprint totals $31{,}976\text{ HQC}$ ($11{,}341\text{ HQC}$ for the $20\text{q}\text{--}36\text{q}$ trajectory subset; $1{,}356\text{ HQC}$ for the gate-count-matched 32q bridging-sulfur ablation pair, $1{,}728\text{ HQC}$ for the 36q pair).}
+  {\scriptsize $^*$Converged at $M=256$. At 36q and $M=512$, the two solvers yield opposite signs for Fe4 ($-0.0405$ vs.\ $+0.0234$).}
 \end{table}
 
-\begin{figure}[H]
+\subsection{Entanglement Wall and Solver Divergence at 32--36 Qubits}
+
+Adding the strongest bridging sulfur orbitals progressively yields a controlled ladder from 20q (0 sulfur) through 24q (4 sulfur, exact dimension $2.70\times 10^6$), 28q (8 sulfur, $4.01\times 10^7$), 32q (12 sulfur, $6.01\times 10^8$), and 36q (16 sulfur, $9.08\times 10^9$). Moreover, because the initial state $|\psi(0)\rangle$ is a $Z$-basis eigenstate, two-time spin correlations reduce identically to single-shot trajectory observables, $\langle S_{z,A}(t) S_{z,B}(0) \rangle = s_B(0)\langle S_{z,A}(t)\rangle$ (verified numerically to $1.15 \times 10^{-14}$ on 20q and $9.28 \times 10^{-14}$ on 24q), giving dynamical correlation data at zero extra circuit cost.
+
+Comparing our two independent classical solvers---complex second-order factored GSE-TDVP (\texttt{pyblock2}) and pure-NumPy/SciPy U(1) swap-network MPS TEBD---reveals a dramatic regime transition (Table~\ref{tab:dynamics} and Fig.~\ref{fig:dynamics}(b)). At 20q and 24q, both solvers track exact Krylov evolution faithfully (MAE $\le 0.0002$ and $0.0038$ at $t=4.0$). Moving from 20q to 36q at fixed bond dimension $M=256$, however, blows up the solver-to-solver discrepancy by $958.5\times$ in MAE and $854.4\times$ in maximum iron-spin error. Doubling both independent solvers to $M=512$ confirms that the barrier persists: at 32q and $t=4.0$, entanglement reaches $S_{\max} = 5.298$ (TDVP drift $0.125$ from $M=256 \to 512$, solver gap $0.045$); at 36q and $t=4.0$, entanglement climbs to $S_{\max} = 5.533$ ($e^S \approx 253$ effective Schmidt states per bond), TDVP drifts by $0.119$, and the two $M=512$ solvers still disagree by $0.1998$ on Fe2 while predicting \emph{opposite signs} for Fe4 ($-0.0405$ vs.\ $+0.0234$). Independent Trotter-error analysis confirms that at our shallow circuit schedule (3 steps at $t=2.5$, 4 steps at $t=4.0$), first-order Trotter MAE is $0.015$--$0.057$, roughly $3$--$6\times$ smaller than the classical solver disagreement at $32\text{--}36\mathrm{q}$.
+
+\begin{figure*}[t]
   \centering
-  \includegraphics[width=\textwidth]{../../research/figures/fig3_fe4s4_dynamics_20q36q.pdf}
-  \caption{\textbf{Real-time spin+ligand dynamics on $\feiv$ from 20 to 36 qubits.}
-    \emph{(a)} Exact 20-qubit Krylov quench compared with real \texttt{Helios-1} hardware measurements (200 shots/point) and the December~2 Fe3 pathway intervention ($4.66\sigma$).
-    \emph{(b)} Divergence between two independent MPS solvers (\texttt{TDVP} vs.\ \texttt{U(1)-MPS TEBD}) at $t=4.0$. At 36q, the gap jumps nearly three orders of magnitude over 20q, and persists at $M=512$ with $S_{\max}=5.533$ and opposite signs for Fe4.
-    \emph{(c)} Gate-count-matched bridging-sulfur ablation contrast at $t=2.5$ ($M=512$): switching off the four strongest bridging sulfurs produces a contrast of $0.877$ at 32q and $1.016$ at 36q---over twice as large as our verified 20q intervention.}
+  \includegraphics[width=0.98\textwidth]{../../research/figures/fig3_fe4s4_dynamics_20q36q.pdf}
+  \caption{Real-time spin and ligand quench dynamics on $\feiv$ from 20 to 36 qubits. (a) Exact 20-qubit Krylov evolution compared with real \texttt{Helios-1} measurements (200 shots/point) and the December~2 equal-gate Fe3 pathway intervention ($4.66\sigma$). (b) Disagreement between independent classical MPS solvers (GSE-TDVP vs.\ U(1)-MPS TEBD) at $t=4.0$, jumping nearly three orders of magnitude from 20q to 36q and persisting at $M=512$ with $S_{\max}=5.533$ and opposite signs for Fe4. (c) Gate-count-matched bridging-sulfur pathway ablation at $t=2.5$ ($M=512$), producing converged contrasts of $0.877$ at 32q and $1.016$ at 36q.}
   \label{fig:dynamics}
-\end{figure}
+\end{figure*}
 
-This gives us a concrete, testable future hardware experiment. Switching off the four strongest bridging sulfur couplings versus four weak controls at \emph{identical} gate count ($t=2.5$, $M=512$) produces a strong, converged physical signal of \textbf{$0.8773$} at 32q (504 \texttt{RZZ}) and \textbf{$1.0164$} at 36q (648 \texttt{RZZ})---more than double our verified 20q hardware intervention (Figure~\ref{fig:dynamics}(c)). Our 39 official \texttt{Helios-1SC} quotes, circuit files, and a calibrated local noise forecast ($14.4\sigma$ at 32q and $16.1\sigma$ at 36q for 500 shots per arm---explicitly labeled a local forecast, not real hardware) are archived and ready for immediate replay whenever hardware credits become available.
+\subsection{Gate-Count-Matched Bridging-Sulfur Intervention}
 
-% ------------------------------------------------------------
-% Section 7: Discussion
-% ------------------------------------------------------------
-\clearpage
-\section{Discussion: Where Classical Wins and Where Quantum Fits}
-
-Stepping back across all three molecules, 30 real hardware jobs, and 28 independent audit certificates, a clear and practical picture emerges:
-
-\begin{itemize}
-  \item \textbf{Do not buy near-term QPU time for raw ground-state bitstring sampling.} On static ground states, classical SU(2) DMRG with good localized or entanglement-minimized orbitals, together with spin-complete selected CI, consistently beats every published and tested hybrid energy optimization across $\feii$, $\nn$, and $\feiv$. Even when real \texttt{Helios-1} shots cleanly outperform matched shuffles---as in our 72-qubit $\feiv$ SPSCI runs---classical all-strings selection in the exact same pipeline still finds a lower energy.
-  \item \textbf{Always check spin symmetry, classical controls, and extrapolations.} On $\feii$, an unconstrained extrapolation dropped $0.689\mEh$ below the exact answer; on $\feiv$, bit-shuffled noise matched real \texttt{ibm\_kingston} BS-SQD recovery up to 4.19 million determinants; on $\nn$ at $9.5\mathrm{M}$ determinants, a classical seed matched the quantum seed to $0.008\uEh$. Simple negative controls prevent expensive mistakes.
-  \item \textbf{Three regimes show genuine, defensible quantum signal today:}
-    \begin{enumerate}
-      \item \emph{Coherent phase measurements:} Zero-ancilla $S+H$ interference cleanly reads out relative amplitudes ($5.68\sigma$ on real 40-qubit $\feii$; $33.9\sigma$ designed on 56-qubit $\nn$).
-      \item \emph{Early error detection with low overhead:} On stretched $\nn$, $[[4,2,2]]\times 2$ plus free logical particle-number post-selection already beats an unencoded circuit at equal HQC budget past $196.4\text{ HQC}$, while our $\feiv$ $[[74,72,2]]$ diagnostic pinpoints coherent dephasing as the specific bottleneck to fix next.
-      \item \emph{Real-time spin and ligand quench dynamics:} At 32--36 qubits, classical tensor networks run straight into a volume-law entanglement wall ($S_{\max}=5.533$, persistent $0.200$ solver disagreement at $M=512$), while all-to-all trapped-ion circuits stay shallow enough to test crisp, gate-matched physical interventions.
-    \end{enumerate}
-\end{itemize}
+To convert this entanglement wall into a sharp future hardware test, we designed an equal-gate-count bridging-sulfur pathway ablation at $t = 2.5$ ($n_{\mathrm{steps}}=3$). Turning off the four strongest bridging $\mu_3$-sulfur couplings versus four weaker control sulfurs yields identical non-zero \texttt{RZZ} counts ($504$ at 32q; $648$ at 36q; zero \texttt{CX} or \texttt{SWAP} gates), cancelling gate-error bias. At $M=512$, the predicted causal contrast on Fe4 reaches $0.8773$ at 32q (converged to $0.0010$ from $M=256 \to 512$) and $1.0164$ at 36q---over twice the magnitude of our verified real-hardware 20q intervention (Fig.~\ref{fig:dynamics}(c)). Official free \texttt{Helios-1SC} quotes place the minimum 32q ablation pair at 1,356 HQC and the 36q pair at 1,728 HQC (500 shots per arm; Appendix~D). A local noise forecast calibrated strictly to our four December~2 real 20q survival rates ($\lambda_{\mathrm{eff}} = 4.56 \times 10^{-4}/\mathrm{RZZ}$; explicitly a local forecast, not hardware data) estimates $14.4\sigma$ at 32q and $16.1\sigma$ at 36q.
 
 % ------------------------------------------------------------
-% Section 8: Data, Code & Reproducibility
+% Section VII: Discussion
 % ------------------------------------------------------------
-\section{Data, Code, and Reproducibility}
+\section{Discussion and Outlook}
 
-All wavefunctions, raw deduplicated hardware shot archives, official \texttt{Helios-1SC} quotes, plotting scripts, QAT submission packets, and all 28 audit certificates are publicly archived for independent inspection~\cite{sharma_lau_repo2026}:
-\begin{itemize}
-  \item \textbf{Project Webpage (interactive overview \& future updates):}\\
-    \url{https://monitsharma.github.io/portfolio/work/quantum-chemistry/}
-  \item \textbf{GitHub Repository (pinned commit \texttt{8f4ff9f}):}\\
-    \url{https://github.com/MonitSharma/quantum_chemistry}
-  \item \textbf{Key Companion Files Inside the Repository:}
-    \begin{itemize}
-      \item Canonical machine-readable state: {\footnotesize\texttt{results/project\_state/CANONICAL\_STATUS.json}}
-      \item Turnkey $\feiv$ QAT submission packet: {\footnotesize\texttt{docs/submissions/4fe4s\_qat\_packet.md}}
-      \item Audit certificates (28 total, all \texttt{PASS}): {\footnotesize\texttt{results/audits/}}
-      \item Permanent real hardware cap verification: {\footnotesize\texttt{results/audits/zero\_new\_helios1\_audit.json}}
-      \item Reproducible figure generator: {\footnotesize\texttt{scripts/plotting/generate\_publication\_figures.py}}
-    \end{itemize}
-  \item \textbf{Verification Suite:} Both {\footnotesize\texttt{scripts/certification/validate\_project\_state.py}} and our automated test suite (\texttt{20 passed, 1 skipped, 0 failed}) pass identically on local and SMU server checkouts.
-\end{itemize}
+Viewed together across 30 real trapped-ion hardware jobs, three benchmark molecular systems, and rigorous classical controls, our results draw a clear boundary between areas where classical methods remain decisive and areas where near-term quantum processors already offer informative physics.
 
-\paragraph{Acknowledgments.}
-Classical calculations were carried out on the shared \texttt{LHC-104-070} compute server at Singapore Management University. Real quantum hardware and syntax-check jobs were executed on Quantinuum's \texttt{Helios-1} platform via Quantinuum Nexus under the project's capped hardware budget. We note explicitly that Quantinuum cloud emulator queues stalled during part of our December~25 completion run; those pending cloud emulator jobs were dropped in favor of verified zero-cloud classical compute and our already-archived real \texttt{Helios-1} measurements.
+For static ground-state energies computed from computational-basis sampling, classical algorithms remain firmly ahead. On $\feii$, exact full-space diagonalization resolves the true answer directly; on $\nn$, spin-adapted SU(2) DMRG beats both accepted QAT benchmarks across all nine bond lengths; and on $\feiv$, classical 20-million-determinant all-strings spin-projected CI beats even our $M=3000$ SU(2) DMRG and sits $6.6\mEh$ above published $D=20{,}000$ EMO-DMRG. Even when physical quantum hardware samples carry statistically clear joint-orbital structure over matched shuffles---as our 72-qubit \texttt{Helios-1} SPSCI shots do at both 12M and 20M determinants---a purely classical all-strings selector running inside the same pipeline still reaches a lower variational energy. Reporting that distinction openly is essential if the field is to track genuine quantum advantage rather than improvements in classical post-processing.
+
+Equally practical is the lesson taught by our negative controls. Unconstrained curve-fit extrapolations can fall unphysically below exact FCI, as verified on $\feii$. Without matched frequency-preserving shuffles and seedless controls, it is impossible to tell whether low energies originate from quantum hardware or from perturbative classical selection---as demonstrated by \texttt{ibm\_kingston} BS-SQD up to $4.19\mathrm{M}$ determinants and by our own $9.5\mathrm{M}$ $\nn$ runs, where classical and quantum seeds converge to within $0.008\uEh$. Similarly, small error-detecting encodings do not automatically help at every circuit size: our diagnostic on $[[74,72,2]]$ identifies coherent dephasing as a plausible driver of $X$-check loss, leaving bare 72-qubit execution cheaper per usable shot today.
+
+At the same time, three experimental directions emerge with far cleaner scientific footing for near-term trapped-ion hardware. First, zero-ancilla coherent phase interference directly probes non-classical phase information inaccessible to computational-basis histograms, succeeding at $5.68\sigma$ on real 40-qubit $\feii$ and scaling cleanly to a designed $33.9\sigma$ witness on 56-qubit $\nn$. Second, compact error-detecting codes with free transversal stabilizer checks can already outperform unencoded circuits at equal total compute budget when paired with logical symmetry post-selection, as verified past $B^* = 196.4$ HQC on stretched $\nn$. Third, real-time spin and ligand quench dynamics push classical tensor networks directly into a volume-law entanglement wall at 32--36 qubits, where all-to-all native \texttt{ZZPhase} compilation keeps physical circuits shallow enough to test crisp, gate-count-matched causal hypotheses. Focusing future hardware budgets on those regimes---under the same variational, provenance, and control standards enforced here---offers the most direct path from proof-of-principle demonstrations to verifiable quantum advantage in chemistry.
+
+% ------------------------------------------------------------
+% Data Availability & Acknowledgments
+% ------------------------------------------------------------
+\section*{Data and Code Availability}
+
+All molecular Hamiltonians, deduplicated raw hardware measurement records, verified wavefunction archives, SHA-256 digests, figure-generation scripts, and independent verification reports are publicly available in the companion repository~\cite{sharma_lau_repo2026}:\\[0.3em]
+{\footnotesize\url{https://github.com/MonitSharma/quantum_chemistry}}\\[0.35em]
+An accessible project overview and future updates are hosted at:\\[0.3em]
+{\scriptsize\url{https://monitsharma.github.io/portfolio/work/quantum-chemistry/}}
+
+\section*{Acknowledgments}
+
+Classical calculations were performed on the shared high-memory compute server at Singapore Management University. Physical quantum circuits and official syntax/pricing checks were executed on Quantinuum's \texttt{Helios-1} platform through Quantinuum Nexus under a fixed hardware allocation. We thank the maintainers of the Quantum Advantage Tracker and the authors of the public $\feii$, $\nn$, and $\feiv$ benchmark datasets for enabling transparent, reproducible comparisons.
+
+% ------------------------------------------------------------
+% Appendices (Physical Review style, before References)
+% ------------------------------------------------------------
+\appendix
+\renewcommand{\thesection}{APPENDIX \Alph{section}}
+\renewcommand{\thetable}{\Alph{section}\arabic{table}}
+\setcounter{table}{0}
+\titleformat{\section}{\normalfont\small\bfseries\centering}{\thesection:}{0.45em}{\MakeUppercase}
+
+% --- Appendix A ---
+\section{Real Hardware Ledger and Data Provenance}
+\setcounter{table}{0}
+
+Table~\ref{tab:app_ledger} lists every physical quantum processor job included in this study. Cumulative real \texttt{Helios-1} spend is permanently capped at 30 completed jobs totaling 5,073.44 HQC. No additional real hardware jobs were executed after December~24, 2026.
+
+\begin{table}[h]
+  \centering
+  \caption{Permanent ledger of completed real Quantinuum \texttt{Helios-1} hardware jobs.}
+  \label{tab:app_ledger}
+  \scriptsize
+  \setlength{\tabcolsep}{3.0pt}
+  \begin{tabular}{@{}l l r r@{}}
+    \toprule
+    Campaign (2026) & System & Jobs & HQC \\
+    \midrule
+    Track A1 (Dec 1)       & $\feiv$ (72q) &  1 &   330.90 \\
+    Track A2 (Dec 1)       & $\feii$ (40q) &  1 &   317.90 \\
+    Bundle A, Track B      & $\feiv$ (20q) &  4 &   418.40 \\
+    Bundle A, Track C      & $\nn$ (4q/8q) & 12 &   817.40 \\
+    Fe3 intervention (Dec 2) & $\feiv$ (20q) &  2 &   367.28 \\
+    Equal-HQC $\nn$ (Dec 2)  & $\nn$ (4q/8q) &  9 & 2,484.36 \\
+    SPSCI 500 shots (Dec 24) & $\feiv$ (72q) &  1 &   337.20 \\
+    \midrule
+    \textbf{Total real QPU}  & \textbf{All 3} & \textbf{30} & \textbf{5,073.44} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+All non-hardware runs are strictly segregated by provenance class: (i) \texttt{Helios-1E} noisy cloud emulator runs ($16.184$ HQC for the $[[74,72,2]]$ dephasing test plus earlier v1 diagnostics), (ii) \texttt{Helios-2E} noisy cloud emulator runs used during initial orbital-selection studies ($\feii$: $1{,}534.18$ HQC; $\nn$: $949.28$ HQC; $\feiv$: $354.45$ HQC), (iii) zero-cost \texttt{SelenePlus} cloud simulations (one 20q dynamics validation point at $t=0.8$ and two $\nn$ $1.50\ang$ circuit checks), (iv) zero-cost official \texttt{Helios-1SC} syntax and price quotes (37 Track~C and 39 Track~B circuits), and (v) local hardware-calibrated Monte Carlo forecasts.
+
+During harvesting of Quantinuum Nexus QIRResult v2.1 multi-chunk downloads, shot~0 is duplicated at every internal chunk boundary (e.g., 501 rows for a 500-shot job, or 23 excess rows across 24 chunks). Our deterministic parser checks exact bitwise identity before stripping those boundary copies and preserves verbatim raw archives with SHA-256 digests.
+
+% --- Appendix B ---
+\section{Complete \texorpdfstring{$\feiv$}{[4Fe-4S]} SPSCI Verification Tables}
+\setcounter{table}{0}
+
+Tables~\ref{tab:app_12m} and~\ref{tab:app_20m} report the complete independently replayed energies, singlet weights $w = \langle \Psi | P_0 | \Psi \rangle$, unprojected spin expectations $\sSq$, and numerical replay discrepancies for our $\feiv$ 72-qubit SPSCI benchmarks at $12.0\mathrm{M}$ and $20.0\mathrm{M}$ determinants.
+
+\begin{table*}[t]
+  \centering
+  \caption{Complete $12.0\mathrm{M}$-determinant $\feiv$ SPSCI control table. Every row is expanded from the identical December~24 \texttt{Helios-1} shot pool (384 valid shots, 337.20 HQC) or matched classical control and independently verified via exact spin projection. Across the 10 orbital-frequency-preserving shuffles, the mean unprojected energy is $-327.234988 \pm 0.000169\Eh$ (gap $+0.496\mEh$, $t=9.30$, 95\% bootstrap CI $[0.402, 0.599]\mEh$) and the mean spin-projected energy is $-327.238209 \pm 0.000153\Eh$ (gap $+0.485\mEh$, $t=10.06$, CI $[0.400, 0.578]\mEh$); \texttt{Helios-1} ranks 1/11 (exact one-sided rank $p = 0.0909$) on every metric.}
+  \label{tab:app_12m}
+  \footnotesize
+  \setlength{\tabcolsep}{7pt}
+  \begin{tabular}{@{}l r r r r l@{}}
+    \toprule
+    State ($12.0\mathrm{M}$ dets) & $E$ ($\Eh$) & $E_P$ ($\Eh$) & $w$ & $\sSq$ & Digest (SHA-256 prefix) \\
+    \midrule
+    \textbf{\texttt{Helios-1} (384 valid shots)} & $\mathbf{-327.2354835393}$ & $\mathbf{-327.2386946547}$ & $0.127938$ & $6.8784$ & \texttt{cfa10c7e98d8} \\
+    Shuffle 0 (seed 20261224)  & $-327.2350256833$ & $-327.2382376329$ & $0.127161$ & $6.9259$ & \texttt{7215fafb8e5c} \\
+    Shuffle 1                  & $-327.2347921926$ & $-327.2380414084$ & $0.126318$ & $6.9837$ & \texttt{76ed6b1eee0c} \\
+    Shuffle 2                  & $-327.2348772021$ & $-327.2381092197$ & $0.126350$ & $6.9814$ & \texttt{320f05a29e8b} \\
+    Shuffle 3                  & $-327.2352216440$ & $-327.2384307826$ & $0.127513$ & $6.9041$ & \texttt{09c1bdd90b6e} \\
+    Shuffle 4                  & $-327.2350693258$ & $-327.2382738851$ & $0.127243$ & $6.9203$ & \texttt{68c85c99e99d} \\
+    Shuffle 5 (seed 2026122505) & $-327.2349141837$ & $-327.2381445323$ & $0.126456$ & $6.9733$ & \texttt{0eeacd80f8ce} \\
+    Shuffle 6 (seed 2026122506) & $-327.2346746182$ & $-327.2379236559$ & $0.125996$ & $7.0052$ & \texttt{0db103209de9} \\
+    Shuffle 7 (seed 2026122507) & $-327.2351300590$ & $-327.2383380009$ & $0.127244$ & $6.9203$ & \texttt{1f73f398db58} \\
+    Shuffle 8 (seed 2026122508) & $-327.2350913534$ & $-327.2383010708$ & $0.127439$ & $6.9086$ & \texttt{a34511b8a076} \\
+    Shuffle 9 (seed 2026122509) & $-327.2350792688$ & $-327.2382914030$ & $0.127247$ & $6.9198$ & \texttt{21b29349112f} \\
+    Seedless \texttt{1-det} (no shots) & $-327.2344672405$ & $-327.2376711143$ & $0.126743$ & $6.9513$ & \texttt{73208ba979d9} \\
+    Classical \texttt{all-strings} (no shots) & $-327.2364151398$ & $-327.2396223089$ & $0.128868$ & $6.8201$ & \texttt{1a2cfa48380f} \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+  \centering
+  \caption{Complete $20.0\mathrm{M}$-determinant matrix-free $\feiv$ SPSCI scaling stretch (zero additional real hardware spend; peak RAM $\le 9.2\text{ GiB}$). Column $\Delta E_{\mathrm{rep}}$ gives the independent fresh-process energy replay difference.}
+  \label{tab:app_20m}
+  \footnotesize
+  \setlength{\tabcolsep}{6.5pt}
+  \begin{tabular}{@{}l r r r r r l@{}}
+    \toprule
+    State ($20.0\mathrm{M}$ dets) & $E$ ($\Eh$) & $E_P$ ($\Eh$) & $w$ & $\sSq$ & $\Delta E_{\mathrm{rep}}$ ($\Eh$) & Digest \\
+    \midrule
+    \textbf{\texttt{Helios-1} (384 valid shots)} & $\mathbf{-327.2362110776}$ & $\mathbf{-327.2393549518}$ & $0.132049$ & $6.6299$ & $+9.66\times 10^{-13}$ & \texttt{4aee51b2ab14} \\
+    Shuffle 0 & $-327.2357136168$ & $-327.2388679281$ & $0.130800$ & $6.7020$ & $-1.25\times 10^{-12}$ & \texttt{0712f07401ad} \\
+    Shuffle 1 & $-327.2354570833$ & $-327.2386637649$ & $0.129405$ & $6.7933$ & $+3.98\times 10^{-13}$ & \texttt{09e6c2894c79} \\
+    Shuffle 2 & $-327.2355415917$ & $-327.2387274431$ & $0.129547$ & $6.7840$ & $+1.08\times 10^{-12}$ & \texttt{8bd0c38c310c} \\
+    Seedless \texttt{1-det} (no shots) & $-327.2351182965$ & $-327.2382658636$ & $0.130297$ & $6.7313$ & $-2.84\times 10^{-13}$ & \texttt{bccd28f04090} \\
+    \textbf{Classical \texttt{all-strings}} & $\mathbf{-327.2372898322}$ & $\mathbf{-327.2404197856}$ & $0.133414$ & $6.5489$ & $-4.04\times 10^{-12}$ & \texttt{1fdfd366e103} \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+% --- Appendix C ---
+\section{Givens EMO-DMRG Invariants and Resource Trade-Offs}
+\setcounter{table}{0}
+
+To ensure our bipartite-cut two-site Givens orbital optimization on $\feiv$ strictly represents an exact orthogonal rotation of the pinned \texttt{P2b} Hamiltonian rather than a perturbed model, we checked five unitary invariants directly on the transformed one- and two-electron integrals: $|\Delta \mathrm{Tr}(h_1)| \le 1.14 \times 10^{-13}$, $|\Delta \|h_1\|_F| \le 2.84 \times 10^{-14}$, $|\Delta \|g_2\|_F| \le 3.55 \times 10^{-15}$, $\max |\Delta \mathrm{eig}(h_1)| \le 4.62 \times 10^{-14}$, and $\|U^T U - I\|_\infty \le 4.44 \times 10^{-15}$. Preserving cluster locality keeps integral fill-in ($\mathrm{nnz}(|g_2|>10^{-3})$) at $1.3248\times$ compared with $1.4230\times$ for unconstrained rotation.
+
+Table~\ref{tab:app_emo} summarizes the matched bond-dimension ladder against fixed-orbital \texttt{12\_34} SU(2) DMRG. At $M=1000$, transient peak memory reached $53.02\text{ GiB}$ with settled resident memory at $49.67\text{ GiB}$, discarded weight dropped $5.6\%$ to $9.09 \times 10^{-5}$, and wall time decreased $18.9\%$ relative to the fixed-orbital flagship run.
+
+\begin{table}[h]
+  \centering
+  \caption{Matched $\feiv$ Givens EMO-DMRG trade-offs versus fixed-orbital \texttt{12\_34} SU(2) DMRG ($M=1000$ delta is relative to flagship sweep~5; peak transient RSS was $53.02\text{ GiB}$ with settled RSS $49.67\text{ GiB}$). Independent fresh-process replay agrees to $5.68 \times 10^{-14}\Eh$ at both $M=500$ and $M=1000$.}
+  \label{tab:app_emo}
+  \scriptsize
+  \setlength{\tabcolsep}{3.0pt}
+  \begin{tabular}{@{}l r r r r@{}}
+    \toprule
+    Run & Energy ($\Eh$) & $\Delta$ vs.\ fixed & Wall (s) & RSS (GiB) \\
+    \midrule
+    $M=250$ EMO & $-327.218911$ & $-2.012\mEh$ & --- & --- \\
+    $M=500$ fixed & $-327.226395$ & --- & 1,628 & 13.68 \\
+    $M=500$ EMO ($E_{\mathrm{ray}}$) & $-327.227629$ & $-1.234\mEh$ & 1,905 & 13.01 \\
+    $M=1000$ EMO ($E_{\mathrm{sw}}$) & $-327.234199$ & $-0.802\mEh$ & 7,597 & 49.67 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% --- Appendix D ---
+\section{Pre-Quoted Future Hardware Blueprints}
+\setcounter{table}{0}
+
+All circuits described in Sections~IV.C and~VI.C have been compiled, syntax-checked, and priced using free official \texttt{Helios-1SC} quotes (0.0 HQC spent), ready for direct replay when future hardware allocations become available. Tables~\ref{tab:app_trackc} and~\ref{tab:app_trackb} summarize the exact budget totals.
+
+\begin{table}[h]
+  \centering
+  \caption{Official \texttt{Helios-1SC} quotes for the 37-circuit $\nn$ Track~C follow-up blueprint (0.0 HQC spent).}
+  \label{tab:app_trackc}
+  \scriptsize
+  \setlength{\tabcolsep}{3.2pt}
+  \begin{tabular}{@{}l r r@{}}
+    \toprule
+    Experimental Suite & Circuits & Quoted HQC \\
+    \midrule
+    $[[4,2,2]]\times 2$ at $1.50\ang$ and $3.00\ang$ & 12 & 1,688.0 \\
+    Mid-circuit flagged checks ($m=3,6$) & 18 & 4,713.0 \\
+    Iceberg $[[8,6,2]]$ $\mathrm{CAS}(6e,6o)$ ($2.00\ang$) & 6 & 954.0 \\
+    56q zero-ancilla $S+H$ phase witness & 1 & 347.0 \\
+    \midrule
+    \textbf{Total Track~C blueprint} & \textbf{37} & \textbf{7,702.0} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[h]
+  \centering
+  \caption{Official \texttt{Helios-1SC} quotes (500 shots/circuit) for the 39-circuit $\feiv$ spin+ligand dynamics blueprint (0.0 HQC spent).}
+  \label{tab:app_trackb}
+  \scriptsize
+  \setlength{\tabcolsep}{3.0pt}
+  \begin{tabular}{@{}l r r r r@{}}
+    \toprule
+    System & Trajectory & Trotter & Ablation & Total \\
+           & (4 pts)    & (3 pts) & pair     & (HQC) \\
+    \midrule
+    20q (0 S)  & 1,018 & 1,539 & ---   & 2,557 \\
+    24q (4 S)  & 1,644 & 2,525 & ---   & 4,169 \\
+    28q (8 S)  & 2,268 & 3,510 & ---   & 5,778 \\
+    32q (12 S) & 2,893 & 4,496 & 1,356 & 8,745 \\
+    36q (16 S) & 3,518 & 5,481 & 1,728 & 10,727 \\
+    \midrule
+    \textbf{Total (39)} & \textbf{11,341} & \textbf{17,551} & \textbf{3,084} & \textbf{31,976} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
 % ------------------------------------------------------------
 % References
 % ------------------------------------------------------------
+\FloatBarrier
+\section*{References}
+\renewcommand{\refname}{}
+\vspace{-1.6em}
 {\sloppy
+\small
 \bibliographystyle{unsrtnat}
 \bibliography{references}
 }
