@@ -30,8 +30,8 @@ This work enforces four strict methodological invariants across every experiment
 3. **Matched Classical & Statistical Null Controls:** Every sampled determinant pool is tested against orbital-frequency-preserving shuffles, `1-det` baselines, zero-sample `all-strings` classical selection, and SU(2) DMRG. When classical controls match or beat a quantum seed (e.g., `N₂ D = 9.5M` `|X_Q| ≤ 0.008 µEh`, `[4Fe–4S]` `12M` vs `all-strings`), the null or negative attribution is stated plainly.
 4. **Reproducible Cryptographic Verification:** Every retained wavefunction, FCIDUMP, shot archive (with chunk-boundary duplicate stripping audited verbatim), and audit certificate is pinned by SHA-256 hash.
 
-![Three-System QAT Benchmark Portfolio & Permanent Real Helios-1 Hardware Ledger](../../research/figures/fig1_portfolio_overview.png)
-*Figure 1. Overview of certified variational results across `[2Fe–2S]` (40q), `N₂` (56q), and `[4Fe–4S]` (72q), alongside the permanent real `Helios-1` HQC ledger (`30` jobs = `5,073.44 HQC`, `0` new real HQC in the Dec 25 verification wave). Generated reproducibly by `scripts/plotting/generate_publication_figures.py`.*
+![Three-System QAT Electronic-Structure Benchmark Portfolio](../../research/figures/fig1_portfolio_overview.png)
+*Figure 1. Overview of certified variational results across `[2Fe–2S]` (40q), `N₂` (56q), and `[4Fe–4S]` (72q). Generated reproducibly by `scripts/plotting/generate_publication_figures.py`.*
 
 ---
 
@@ -92,7 +92,7 @@ Static ground-state chemistry obeys an area-like entanglement structure amenable
 
 ### 5.1 Crossing Strictly Below QAT HI-VQE on All 4/4 Primary Anchors (`0.0 HQC`)
 
-Scaling our grid-free spin-complete `D₂h-A_g` sparse-CSR hybrid workflow (`vgsqd_pooled_qre` and matched `classical_control`) from `v2` (`D = 2.5M, 6.0M, 8.0M`, `max_open = 10`) to **`v3` (`D = 9.5M`, `max_open = 12`)** with chained SHA-256 warm starts (`n2_high_d_hybrid_CERT.json`, `PASS`) passes all gates (`max |⟨S²⟩| = 1.46 × 10⁻¹⁶`, `max residual = 1.71 × 10⁻⁸ Eh`, `RSS ≤ 39.24 GiB`) and places **both arms strictly below QAT HI-VQE on all `4/4` primary anchors (`8/8` solves)**:
+Scaling our grid-free spin-complete `D₂h-A_g` sparse-CSR hybrid workflow (`vgsqd_pooled_qre` and matched `classical_control`) from `v2` (`D = 2.5M, 6.0M, 8.0M`, `max_open = 8`) to **`v3` (`D = 9.5M`, `max_open = 12`)** with chained SHA-256 warm starts (`n2_high_d_hybrid_CERT.json`, `PASS`) passes all gates (`max |⟨S²⟩| = 1.46 × 10⁻¹⁶`, `max residual = 1.71 × 10⁻⁸ Eh`, `RSS ≤ 39.24 GiB`) and places **both arms strictly below QAT HI-VQE on all `4/4` primary anchors (`8/8` solves)**:
 
 | Geometry | `vgsqd_pooled_qre` (`Eh`) | `classical_control` (`Eh`) | `Δ` vs QAT HI-VQE (`µEh`) | `Δ` vs QAT HCI (`µEh`) | `v2 → v3` Drop (`µEh`) | `X_Q` (`µEh`) | `n_open = 10 / 12` Added |
 |---:|---:|---:|---:|---:|---:|---:|---:|

@@ -76,10 +76,9 @@ def build_fig1() -> None:
     spsci = load_json("results/audits/4fe4s_spsci_12m_helios1_CERT.json")
     s20 = load_json("results/fe4s4_swarm/spsci_v2/stretch_20M_summary.json")
     emo = load_json("results/audits/4fe4s_emo_dmrg_CERT.json")
-    cap = load_json("results/audits/zero_new_helios1_audit.json")
 
-    fig = plt.figure(figsize=(13.2, 4.6))
-    gs = gridspec.GridSpec(1, 4, width_ratios=[1.15, 1.35, 1.25, 1.15], wspace=0.40)
+    fig = plt.figure(figsize=(11.6, 4.35))
+    gs = gridspec.GridSpec(1, 3, width_ratios=[1.12, 1.35, 1.28], wspace=0.35)
 
     # Panel A: [2Fe-2S] 40q relative to exact FCI
     ax = fig.add_subplot(gs[0])
@@ -161,28 +160,7 @@ def build_fig1() -> None:
     ax.set_xlim(-71, 2)
     ax.set_title("c  [4Fe–4S] CAS(54e,36o) · 72q")
 
-    # Panel D: Permanent Real Helios-1 HQC Budget Cap (30 jobs = 5,073.44 HQC)
-    ax = fig.add_subplot(gs[3])
-    grp = cap["baseline_cap"]["by_group"]
-    g_labels = ["Track A\n(2 jobs)", "Track B\n(4 jobs)", "Track C\n(12 jobs)", "Dec 2 Fe\n(2 jobs)", "Dec 2 N₂\n(9 jobs)", "Dec 24\nSPSCI (1)"]
-    g_keys = ["track_a", "bundle_a_track_b", "bundle_a_track_c", "followup_fe", "followup_n2", "spsci_dec24"]
-    g_vals = [grp[k]["hqc"] for k in g_keys]
-    g_cols = [C_NAVY, C_TEAL, C_ORANGE, C_SKY, C_VERM, C_BLUE]
-    y = np.arange(len(g_labels))
-    bars = ax.barh(y, g_vals, color=g_cols, height=0.62, edgecolor="#1F2937", lw=0.45)
-    for b, v in zip(bars, g_vals):
-        ax.text(v + 45, b.get_y() + b.get_height() / 2, f"{v:.1f}", ha="left", va="center", fontsize=6.7)
-    ax.set_yticks(y)
-    ax.set_yticklabels(g_labels, fontsize=6.9)
-    ax.invert_yaxis()
-    ax.set_xlabel("Real Helios-1 HQC")
-    ax.set_xlim(0, 3200)
-    ax.set_title("d  Real Helios-1 Cap (0 New)")
-    ax.text(0.97, 0.80, f"Total: {cap['baseline_cap']['total_hqc']:,.2f} HQC\n30 jobs · 0 new",
-            transform=ax.transAxes, ha="right", va="center", fontsize=6.4, fontweight="bold",
-            bbox=dict(boxstyle="round,pad=0.25", fc="#FEF3C7", ec=C_ORANGE, lw=0.6))
-
-    fig.suptitle("Three-System QAT Benchmark Portfolio & Permanent Real Helios-1 Hardware Ledger",
+    fig.suptitle("Three-System QAT Electronic-Structure Benchmark Portfolio",
                  fontsize=11.5, fontweight="bold", y=1.03)
     save_all(fig, "fig1_portfolio_overview")
 
@@ -449,7 +427,7 @@ def build_fig4() -> None:
         ax.plot(dims, vals_v2 + [val_v3], marker=mk, color=col, lw=1.6, ms=5.0, label=f"{glbl} (v3: {val_v3:.1f} µEh)")
     ax.axhline(0.0, color="#111827", ls="--", lw=1.1, label="QAT HI-VQE = 0 µEh")
     ax.axvline(8.75, color=C_GRAY, ls=":", lw=0.9)
-    ax.text(8.67, 360, "max_open\n10 → 12", fontsize=6.2, color=C_GRAY, va="top", ha="right")
+    ax.text(8.67, 360, "max_open\n8 → 12", fontsize=6.2, color=C_GRAY, va="top", ha="right")
     ax.set_xticks(dims)
     ax.set_xticklabels(["2.5M", "6.0M", "8.0M", "9.5M\n(v3)"])
     ax.set_xlabel("Spin-complete D₂h-A_g determinant count D")
